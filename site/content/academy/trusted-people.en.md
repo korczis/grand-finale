@@ -176,21 +176,21 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
 [[extra.guide.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

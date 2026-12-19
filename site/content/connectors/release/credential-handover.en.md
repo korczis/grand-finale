@@ -82,7 +82,7 @@ a = "Better not. From then on two people have the account, and neither knows wha
 q = "Can I simply tell Marek the password today?"
 
 [[extra.article.questions]]
-a = "Then this route is not for you yet. A locked file with its password in the next message is only a more elaborate form of the same mistake. Begin with what needs no key: an export, a second administrator, or the service's own tool. Talk beforehand about what [a recipient](/grand-finale/en/people/recipient/) has to manage."
+a = "Then this route is not for you yet. A locked file with its password in the next message is only a more elaborate form of the same mistake. Begin with what needs no key: an export, a second administrator, or the service's own tool. Talk beforehand about what [a recipient](/en/people/recipient/) has to manage."
 q = "What if the other person has no key I could encrypt for?"
 
 [[extra.article.sections]]
@@ -91,7 +91,7 @@ Jana signs in to the family album a few times a year. She uploads Christmas, del
 
 One line further down her list is something else. The account where the family pays for its domain and its mail is in her name. There is nothing to download there. Someone has to sign in now and then, pay, and correct the contact, or the mail stops for everybody. This one is a real candidate. But even here Jana should first find out whether Marek can be added as a second administrator.
 
-Go through your own list like this. On many lines you will see that the other person does not need your password but the thing behind it. You can give them that now, or put it among your [private documents](/grand-finale/en/connectors/release/private-document-handover/)."""
+Go through your own list like this. On many lines you will see that the other person does not need your password but the thing behind it. You can give them that now, or put it among your [private documents](/en/connectors/release/private-document-handover/)."""
 id = "article-day"
 title = "Who needs the password and who only wants the photos"
 
@@ -99,29 +99,29 @@ title = "Who needs the password and who only wants the photos"
 body = """
 The whole choice rests on this question. If only the content matters, do not hand over the password at all. An export is smaller, nothing in it can be spoiled and nobody has to pass for you. The price is that a copy ages and you have to make it again now and then.
 
-If the account should live on, look for a place in it for a second person. A sign-in of one's own is always better than a borrowed one. And if you have dozens of accounts, do not hand them over one by one: [emergency access in a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/) opens them together. This connector is then left with a few stubborn exceptions.
+If the account should live on, look for a place in it for a second person. A sign-in of one's own is always better than a borrowed one. And if you have dozens of accounts, do not hand them over one by one: [emergency access in a password manager](/en/connectors/release/password-manager-emergency-access/) opens them together. This connector is then left with a few stubborn exceptions.
 
-For those, expect the highest price. Whoever comes with your password is you, as far as the service can tell. They can write, order and delete in your name, and afterwards nobody can say which of you it was. Some services also forbid it in their terms. Then the terms decide, not your [plan](/grand-finale/en/glossary/#plan). A password to your bank does not belong here at all: money is a matter for the contract with the bank, a power of attorney and, in an inheritance, [a notary](https://www.nkcr.cz/)."""
+For those, expect the highest price. Whoever comes with your password is you, as far as the service can tell. They can write, order and delete in your name, and afterwards nobody can say which of you it was. Some services also forbid it in their terms. Then the terms decide, not your [plan](/en/glossary/#plan). A password to your bank does not belong here at all: money is a matter for the contract with the bank, a power of attorney and, in an inheritance, [a notary](https://www.nkcr.cz/)."""
 id = "article-choose"
 title = "Should the account live on, or does someone just want something from it?"
 
 [[extra.article.sections]]
 body = """
-Marek sits at home at his own computer and copies the password without a mistake. The service replies that it has sent a code to a known device. That is Jana's phone. From its side, a new place and an [unknown](/grand-finale/en/glossary/#unknown) browser look exactly like a theft. After a few more tries it locks the account, and Marek is worse off than if he had tried nothing.
+Marek sits at home at his own computer and copies the password without a mistake. The service replies that it has sent a code to a known device. That is Jana's phone. From its side, a new place and an [unknown](/en/glossary/#unknown) browser look exactly like a theft. After a few more tries it locks the account, and Marek is worse off than if he had tried nothing.
 
-You can find this out in advance. Sign in yourself from a device the service has never seen, perhaps an old tablet you have wiped. What it wanted from you it will want from him too. If it asks for a second step, the password alone is not enough and you have to settle the [recovery codes](/grand-finale/en/connectors/release/recovery-codes/) as well. Sign the old tablet out again afterwards.
+You can find this out in advance. Sign in yourself from a device the service has never seen, perhaps an old tablet you have wiped. What it wanted from you it will want from him too. If it asks for a second step, the password alone is not enough and you have to settle the [recovery codes](/en/connectors/release/recovery-codes/) as well. Sign the old tablet out again afterwards.
 
-Think also of the people who know nothing about this. The shared album has pictures of cousins and their children, and the mailbox has messages from people who wrote to Jana, not to Marek. A new password shuts the account again. But nobody forgets a message they have read, and nobody can call back one that was sent. That is why the last word is Jana's until [the hold](/grand-finale/en/rules/hold-and-stand-down/) ends, and nobody's after that."""
+Think also of the people who know nothing about this. The shared album has pictures of cousins and their children, and the mailbox has messages from people who wrote to Jana, not to Marek. A new password shuts the account again. But nobody forgets a message they have read, and nobody can call back one that was sent. That is why the last word is Jana's until [the hold](/en/rules/hold-and-stand-down/) ends, and nobody's after that."""
 id = "article-trouble"
 title = "The right password, and still shut out"
 
 [[extra.article.sections]]
 body = """
-This version only simulates and accepts no password. Play [Petra's last-minute stand-down](/grand-finale/en/simulate/confidential-bundle-release/) in it. The [hold](/grand-finale/en/glossary/#hold) there lasts 24 hours and Petra speaks up after 11 hours. Ask yourself honestly whether you would get to your key in that time, say from a hospital or from someone else's flat.
+This version only simulates and accepts no password. Play [Petra's last-minute stand-down](/en/simulate/confidential-bundle-release/) in it. The [hold](/en/glossary/#hold) there lasts 24 hours and Petra speaks up after 11 hours. Ask yourself honestly whether you would get to your key in that time, say from a hospital or from someone else's flat.
 
-With pencil and paper you can do even more. Write out the accounts, and next to each one word for what should happen to it. Leave the passwords out. You can show such a list to Marek over Sunday lunch and settle a few lines on the spot. For the rest there is a lesson on [who should have what and who may stop it](/grand-finale/en/academy/recipient-and-control/).
+With pencil and paper you can do even more. Write out the accounts, and next to each one word for what should happen to it. Leave the passwords out. You can show such a list to Marek over Sunday lunch and settle a few lines on the spot. For the rest there is a lesson on [who should have what and who may stop it](/en/academy/recipient-and-control/).
 
-Meanwhile do not send the password by e-mail or in a chat. It would lie in two mailboxes long after you have both forgotten it. With the big services you often do not need it anyway: [Google lets you decide in advance](https://support.google.com/accounts/answer/3036546) who gets selected data when you have not used the account for a long time. How it all fits together is described on the page about [a digital legacy](/grand-finale/en/for/digital-legacy/)."""
+Meanwhile do not send the password by e-mail or in a chat. It would lie in two mailboxes long after you have both forgotten it. With the big services you often do not need it anyway: [Google lets you decide in advance](https://support.google.com/accounts/answer/3036546) who gets selected data when you have not used the account for a long time. How it all fits together is described on the page about [a digital legacy](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "Make a list without a single password in it"
 
@@ -145,6 +145,19 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[extra.contract]
+issue = "I0359"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
 
 [[extra.crumbs]]
 label = "Home"

@@ -131,21 +131,21 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [[extra.related.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

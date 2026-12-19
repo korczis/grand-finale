@@ -13,18 +13,18 @@ cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.jso
 connectors_release = []
 editor = "simulace/"
 id = "regular-check-in"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, [okno](/grand-finale/slovnik/#window) 7 dní", "Odpověď vázaná na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle) a výzvu"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, [okno](/slovnik/#window) 7 dní", "Odpověď vázaná na [plán](/slovnik/#plan), [cyklus](/slovnik/#cycle) a výzvu"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a…"
 og_image = "social/cs/use-case-regular-check-in.png"
-outcome = "Okno skončí [potvrzením](/grand-finale/slovnik/#confirmation), [cyklus se uzavře](/grand-finale/slovnik/#complete), [přátelé](/grand-finale/slovnik/#friend) se nic nedozví a nic se neodešle."
+outcome = "Okno skončí [potvrzením](/slovnik/#confirmation), [cyklus se uzavře](/slovnik/#complete), [přátelé](/slovnik/#friend) se nic nedozví a nic se neodešle."
 path = "scenare/bezne-potvrzeni/"
 readers = ["living-alone", "walking-home"]
 recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 sim_path = "simulace/bezne-potvrzeni/"
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
-table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Odpověď na starou výzvu", "Nepočítá se, okno běží dál", ["Cyklus běží dál"]], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál", ["Cyklus běží dál"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
 view = "story"
@@ -108,11 +108,11 @@ path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.article.questions]]
-a = "Nic se nepokazí. Ve vzorovém plánu cyklus zavře první platná odpověď a druhá na tom už nic nezmění. Neprodlouží ti klid a nepočítá se dopředu na příští výzvu. Jak se posuzuje každá z nich, popisuje [ověření důkazů](/grand-finale/funkce/overeni-dukazu/)."
+a = "Nic se nepokazí. Ve vzorovém plánu cyklus zavře první platná odpověď a druhá na tom už nic nezmění. Neprodlouží ti klid a nepočítá se dopředu na příští výzvu. Jak se posuzuje každá z nich, popisuje [ověření důkazů](/funkce/overeni-dukazu/)."
 q = "Co když odpovím dvěma cestami zároveň?"
 
 [[extra.article.questions]]
-a = "Ne. Platí jen odpověď na výzvu, která právě běží. Co se stane, když se Klára pokusí vyřídit příští cyklus předem, ukazuje její [odvolání podepsané před túrou](/grand-finale/scenare/planovana-nepritomnost/). Když budeš pryč déle, potřebuješ delší okno."
+a = "Ne. Platí jen odpověď na výzvu, která právě běží. Co se stane, když se Klára pokusí vyřídit příští cyklus předem, ukazuje její [odvolání podepsané před túrou](/scenare/planovana-nepritomnost/). Když budeš pryč déle, potřebuješ delší okno."
 q = "Můžu odpovědět dopředu, než odjedu?"
 
 [[extra.article.questions]]
@@ -124,52 +124,52 @@ a = "Protože každá další výzva je i další příležitost na ni zapomenou
 q = "Proč se plán neptá častěji, když je odpověď tak snadná?"
 
 [[extra.article.questions]]
-a = "Jen tehdy, když mu chybí tvůj klíč nebo správný kód. Takové pokusy skončí odmítnutím, jak uvidíš u [podvržených odpovědí Petry](/grand-finale/scenare/podvrzene-odpovedi/). Kdo má tvůj odemčený telefon, pošle odpověď platnou a plán ji přijme jako tvoji. Proto se vyplatí hlídat telefon víc než plán samotný."
+a = "Jen tehdy, když mu chybí tvůj klíč nebo správný kód. Takové pokusy skončí odmítnutím, jak uvidíš u [podvržených odpovědí Petry](/scenare/podvrzene-odpovedi/). Kdo má tvůj odemčený telefon, pošle odpověď platnou a plán ji přijme jako tvoji. Proto se vyplatí hlídat telefon víc než plán samotný."
 q = "Pozná plán, že místo mě odpověděl někdo jiný?"
 
 [[extra.article.sections]]
 body = """
 Tenhle běh se rozhodne v jediné chvíli: když plán přijme Klářin podepsaný commit. Okno tím končí okamžitě. Plán nečeká, až uplyne celých 7 dní, a nic si neschovává na později. Od té chvíle je cyklus hotový.
 
-Vypadá to jako maličkost. Jenže všechno, co tě na plánu může znepokojovat, leží až za oknem, které skončilo bez odpovědi. Otázka přátelům, [shoda serverů](/grand-finale/slovnik/#node-agreement), [ochranná lhůta](/grand-finale/slovnik/#hold), předání. Klára k těm dveřím ani nepřišla. Pokud ti ostatní [scénáře](/grand-finale/slovnik/#scenario) připadají složité, začni tady. Každý z nich vypráví, co se děje, když chybí právě tahle jedna odpověď.
+Vypadá to jako maličkost. Jenže všechno, co tě na plánu může znepokojovat, leží až za oknem, které skončilo bez odpovědi. Otázka přátelům, [shoda serverů](/slovnik/#node-agreement), [ochranná lhůta](/slovnik/#hold), předání. Klára k těm dveřím ani nepřišla. Pokud ti ostatní [scénáře](/slovnik/#scenario) připadají složité, začni tady. Každý z nich vypráví, co se děje, když chybí právě tahle jedna odpověď.
 
-Stejně důležité je, co se po odpovědi nestane. Nikdo Kláře nepřipíše body za spolehlivost. Plán si po zavření nenechá žádnou zásobu důvěry a příště začne znovu od nuly. I kdyby odpovídala vzorně celé roky, jediné zmeškané okno by vzorové pravidlo posoudilo stejně přísně jako u nováčka. Proto má smysl vědět, co přesně odpověď dělá platnou. Vyzkoušíš si to v krátké [lekci o vědomé odpovědi](/grand-finale/akademie/vedome-potvrzeni/)."""
+Stejně důležité je, co se po odpovědi nestane. Nikdo Kláře nepřipíše body za spolehlivost. Plán si po zavření nenechá žádnou zásobu důvěry a příště začne znovu od nuly. I kdyby odpovídala vzorně celé roky, jediné zmeškané okno by vzorové pravidlo posoudilo stejně přísně jako u nováčka. Proto má smysl vědět, co přesně odpověď dělá platnou. Vyzkoušíš si to v krátké [lekci o vědomé odpovědi](/akademie/vedome-potvrzeni/)."""
 id = "article-point"
 title = "Dveře, které zůstaly zavřené"
 
 [[extra.article.sections]]
 body = """
-U prvního cyklu prověřil podpis a to, k čemu se hlásí. Musel patřit Kláře a mířit k této výzvě, ne k nějaké jiné. Tomu se říká [vazba důkazu na výzvu](/grand-finale/pravidla/vazba-dukazu/). Víc k zavření nepotřeboval.
+U prvního cyklu prověřil podpis a to, k čemu se hlásí. Musel patřit Kláře a mířit k této výzvě, ne k nějaké jiné. Tomu se říká [vazba důkazu na výzvu](/pravidla/vazba-dukazu/). Víc k zavření nepotřeboval.
 
 Všimni si, co v záznamu chybí. Není tam jediná zpráva o tom, jestli fungoval e-mail, SMS nebo repozitář. Není to nedbalost. Stav cest plán zajímá teprve ve chvíli, kdy má posoudit ticho. Když odpověď přišla, není co posuzovat.
 
 Podruhé Klára odepsala kódem z SMS a výsledek byl stejný, i když to znamená něco jiného. Podpis říká, že odpověděl někdo s jejím klíčem. Kód říká, že odpověděl někdo, kdo četl její zprávu. Plán bere první platnou odpověď, ať přijde kudykoli. Je tedy přesně tak přísný jako nejméně chráněná z jeho cest.
 
-A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](/grand-finale/funkce/pravidelne-vyzvy/) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl."""
+A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](/funkce/pravidelne-vyzvy/) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl."""
 id = "article-reasons"
 title = "Co plán zkontroloval a na co se ani nezeptal"
 
 [[extra.article.sections]]
 body = """
-Ana, Ben a Cyril z obou cyklů neviděli nic, ani to, že nějaká výzva odešla. Pro Kláru je to dobře, nikdo ji nesleduje. Pro ně to má háček. Kdyby se plán kdykoli později [pozastavil](/grand-finale/zpetna-vazba/plan-pozastaven/), z jejich strany by to vypadalo úplně stejně. Ticho plánu jim tedy neřekne, že je Klára v pořádku, ba ani že plán běží. Ať se zeptají jí.
+Ana, Ben a Cyril z obou cyklů neviděli nic, ani to, že nějaká výzva odešla. Pro Kláru je to dobře, nikdo ji nesleduje. Pro ně to má háček. Kdyby se plán kdykoli později [pozastavil](/zpetna-vazba/plan-pozastaven/), z jejich strany by to vypadalo úplně stejně. Ticho plánu jim tedy neřekne, že je Klára v pořádku, ba ani že plán běží. Ať se zeptají jí.
 
 Redaktor a právník, kterým by jednou mohl připadnout její materiál, nevědí o ničem. Servery plán vůbec nezavolal.
 
-A Klára? Ta by si měla všimnout jedné věci: odeslat odpověď a mít ji přijatou není totéž. V hotovém plánu jí to řekne [potvrzení přijetí](/grand-finale/zpetna-vazba/potvrzeni-prijeti/) spolu s tím, kdy začne další cyklus. Dokud ho nemáš, ber odpověď jen jako odeslanou. Dnes totéž vyčteš ze záznamu simulace.
+A Klára? Ta by si měla všimnout jedné věci: odeslat odpověď a mít ji přijatou není totéž. V hotovém plánu jí to řekne [potvrzení přijetí](/zpetna-vazba/potvrzeni-prijeti/) spolu s tím, kdy začne další cyklus. Dokud ho nemáš, ber odpověď jen jako odeslanou. Dnes totéž vyčteš ze záznamu simulace.
 
-Nejvíc uvidí ten, kdo má přístup k záznamu. Obsah Klářiny pošty v něm není. Je tam ale čas každé odpovědi a cesta, kterou přišla. Z jednoho cyklu nevyčteš nic, po delší době se ukáže zvyk: kdy odpovídá z počítače a kdy z telefonu. Jestli ti plán hostuje někdo jiný, čte to taky. Co smí a co ne, popisuje stránka o [provozovateli](/grand-finale/lide/provozovatel/)."""
+Nejvíc uvidí ten, kdo má přístup k záznamu. Obsah Klářiny pošty v něm není. Je tam ale čas každé odpovědi a cesta, kterou přišla. Z jednoho cyklu nevyčteš nic, po delší době se ukáže zvyk: kdy odpovídá z počítače a kdy z telefonu. Jestli ti plán hostuje někdo jiný, čte to taky. Co smí a co ne, popisuje stránka o [provozovateli](/lide/provozovatel/)."""
 id = "article-seen"
 title = "Zdravý plán a stojící plán mlčí stejně"
 
 [[extra.article.sections]]
 body = """
-Nejmenší změna, která by běh otočila, není vidět na první pohled. Klára by do repozitáře uložila commit jako každý jiný den a odpověď na výzvu by v něm chyběla. Na stránce repozitáře by to vypadalo skoro stejně. Plán by ho zapsal jako běžný provoz a čekal dál. Jak to dopadne, když nic lepšího nepřijde, ukazuje Tomáš a jeho [týden plný aktivity bez odpovědi](/grand-finale/scenare/aktivita-neni-potvrzeni/).
+Nejmenší změna, která by běh otočila, není vidět na první pohled. Klára by do repozitáře uložila commit jako každý jiný den a odpověď na výzvu by v něm chyběla. Na stránce repozitáře by to vypadalo skoro stejně. Plán by ho zapsal jako běžný provoz a čekal dál. Jak to dopadne, když nic lepšího nepřijde, ukazuje Tomáš a jeho [týden plný aktivity bez odpovědi](/scenare/aktivita-neni-potvrzeni/).
 
-Splést se dá i s podepsanou odpovědí v ruce. V telefonu leží dvě zprávy od plánu a Klára odepíše kódem z té spodní, minulé. Plán ji odmítne, protože patří k zavřenému cyklu, a okno běží dál. Nic se tím nezkazilo, dokud si toho všimne. Důvod najde ve [vysvětleném odmítnutí](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/) a má čas odpovědět znovu.
+Splést se dá i s podepsanou odpovědí v ruce. V telefonu leží dvě zprávy od plánu a Klára odepíše kódem z té spodní, minulé. Plán ji odmítne, protože patří k zavřenému cyklu, a okno běží dál. Nic se tím nezkazilo, dokud si toho všimne. Důvod najde ve [vysvětleném odmítnutí](/zpetna-vazba/vysvetlene-odmitnuti/) a má čas odpovědět znovu.
 
-Další změna je čas. Táž odpověď poslaná až po konci okna by cyklus také zavřela, ale mezitím by plán stihl oslovit přátele. To se Kláře opravdu jednou stane a popisuje to scénář, kdy její [odpověď přijde den po termínu](/grand-finale/scenare/pozdni-odpoved/).
+Další změna je čas. Táž odpověď poslaná až po konci okna by cyklus také zavřela, ale mezitím by plán stihl oslovit přátele. To se Kláře opravdu jednou stane a popisuje to scénář, kdy její [odpověď přijde den po termínu](/scenare/pozdni-odpoved/).
 
-A kdyby neodpověděla vůbec? Pak by záleželo na lidech. Stačilo by, aby se jí někdo z trojice dovolal a podepsal to. Takhle [uzavře cyklus přítelkyně](/grand-finale/scenare/potvrzeni-pritelem/). Konec je pak podobně klidný, jen o něm ví víc lidí."""
+A kdyby neodpověděla vůbec? Pak by záleželo na lidech. Stačilo by, aby se jí někdo z trojice dovolal a podepsal to. Takhle [uzavře cyklus přítelkyně](/scenare/potvrzeni-pritelem/). Konec je pak podobně klidný, jen o něm ví víc lidí."""
 id = "article-otherwise"
 title = "Stejný commit, jen bez podpisu výzvy"
 
@@ -177,11 +177,11 @@ title = "Stejný commit, jen bez podpisu výzvy"
 body = """
 Vzorovému plánu stačí jedna odpověď kteroukoli cestou. Dá se nastavit i tak, aby chtěl potvrzení dvěma. Kdo by ti pak četl jen esemesky, tvoji odpověď nenapodobí. Zaplatíš za to ve chvíli, kdy ztratíš telefon a nedostaneš se ani k poště: podpis pošleš, kód ne, okno skončí jako nepotvrzené a plán se zeptá přátel, přestože ses ozval. Pro většinu lidí je rozumnější jedna odpověď a dobře hlídaný telefon.
 
-Nejslabší místo bývá směšně obyčejné. Mobil leží displejem nahoru, zpráva blikne a kód je vidět i bez odemčení. Než začneš řešit klíče, vypni náhledy. Co všechno tahle cesta umí a neumí, rozebírá [odpověď kódem z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/).
+Nejslabší místo bývá směšně obyčejné. Mobil leží displejem nahoru, zpráva blikne a kód je vidět i bez odemčení. Než začneš řešit klíče, vypni náhledy. Co všechno tahle cesta umí a neumí, rozebírá [odpověď kódem z SMS](/konektory/detekce/potvrzeni-sms/).
 
-Druhé pokušení je napsat si na odpovědi skript. Podpis by seděl, kód taky a [vědomé potvrzení](/grand-finale/pravidla/vedome-potvrzeni/) by přitom zmizelo. Plán to nepozná. Každých 14 dní by poctivě zapsal platnou odpověď, ale svědčila by jen o tvém skriptu.
+Druhé pokušení je napsat si na odpovědi skript. Podpis by seděl, kód taky a [vědomé potvrzení](/pravidla/vedome-potvrzeni/) by přitom zmizelo. Plán to nepozná. Každých 14 dní by poctivě zapsal platnou odpověď, ale svědčila by jen o tvém skriptu.
 
-Tahle verze všechno jen simuluje, žádnou výzvu ti nepošle. O to snáz si můžeš [pustit oba Klářiny cykly](/grand-finale/simulace/bezne-potvrzeni/) a zkusit si, co u tebe doma znamená odpovědět do konce okna."""
+Tahle verze všechno jen simuluje, žádnou výzvu ti nepošle. O to snáz si můžeš [pustit oba Klářiny cykly](/simulace/bezne-potvrzeni/) a zkusit si, co u tebe doma znamená odpovědět do konce okna."""
 id = "article-yours"
 title = "Jedna odpověď, nebo dvě?"
 
@@ -440,6 +440,151 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "dostaneš výzvu e-mailem, sms a do git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
+text = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+text = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odpověď na starou výzvu"
+text = "Odpověď na starou výzvu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "nepočítá se, okno běží dál"
+text = "Nepočítá se, okno běží dál"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus běží dál"
+text = "Cyklus běží dál"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jen aktivita (commit bez podpisu výzvy)"
+text = "Jen aktivita (commit bez podpisu výzvy)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "nepotvrzuje, okno běží dál"
+text = "Nepotvrzuje, okno běží dál"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus běží dál"
+text = "Cyklus běží dál"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

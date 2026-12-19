@@ -13,18 +13,18 @@ cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json
 connectors_detection = []
 editor = "en/simulate/"
 id = "confidential-bundle"
-inputs = ["[Verified silence](/grand-finale/en/glossary/#verified-silence) and the [friends' quorum](/grand-finale/en/glossary/#quorum)", "[Node agreement](/grand-finale/en/glossary/#node-agreement)", "A signed [stand-down](/grand-finale/en/glossary/#stand-down) during the [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["[Verified silence](/en/glossary/#verified-silence) and the [friends' quorum](/en/glossary/#quorum)", "[Node agreement](/en/glossary/#node-agreement)", "A signed [stand-down](/en/glossary/#stand-down) during the [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card picturing the made-up people the page is for: Who may decide the handover of a confidential bundle, and how a signed…"
 og_image = "social/en/use-case-confidential-bundle.png"
-outcome = "The stand-down wins; the [cycle closes](/grand-finale/en/glossary/#complete) with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
+outcome = "The stand-down wins; the [cycle closes](/en/glossary/#complete) with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
 path = "en/use-cases/confidential-bundle-release/"
 readers = ["whistleblowers", "human-rights-defenders"]
 recipients = "The recipients receive nothing."
 sim_path = "en/simulate/confidential-bundle-release/"
 situation = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
-table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated.", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues", ["The handover happens (simulated)"]], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "A confidential bundle and a stand-down in the hold · Grand Finale"
 view = "story"
@@ -100,11 +100,11 @@ a = "No, the cycle is closed and does not open again. In practice that does no h
 q = "Can a stand-down be taken back?"
 
 [[extra.article.questions]]
-a = "The time it came in. The plan pays no attention to a date that senders write themselves, or else anyone could sign for yesterday. Signing just before the end on a weak signal is therefore a gamble. All the moments when you still have a say are covered by the topic of [when you can stop it](/grand-finale/en/topics/when-you-can-stop-it/)."
+a = "The time it came in. The plan pays no attention to a date that senders write themselves, or else anyone could sign for yesterday. Signing just before the end on a weak signal is therefore a gamble. All the moments when you still have a say are covered by the topic of [when you can stop it](/en/topics/when-you-can-stop-it/)."
 q = "What counts, the time Petra signed or the time the signature came in?"
 
 [[extra.article.questions]]
-a = "Not at all. She could have stood it down at any time since the cycle began. Had she managed it within her own [window](/grand-finale/en/glossary/#window), the plan would not even have asked the friends, and nobody would have worried. The hold at the end is the last chance, not the best one."
+a = "Not at all. She could have stood it down at any time since the cycle began. Had she managed it within her own [window](/en/glossary/#window), the plan would not even have asked the friends, and nobody would have worried. The hold at the end is the last chance, not the best one."
 q = "Did Petra have to wait for the hold?"
 
 [[extra.article.questions]]
@@ -113,23 +113,23 @@ q = "What is the hold for, if I trust both the editor and the lawyer?"
 
 [[extra.article.sections]]
 body = """
-The silence was verified. The [friends](/grand-finale/en/glossary/#friend) had signed. The nodes agreed. Why should one signature of Petra's sweep away the work of so many who did nothing wrong?
+The silence was verified. The [friends](/en/glossary/#friend) had signed. The nodes agreed. Why should one signature of Petra's sweep away the work of so many who did nothing wrong?
 
 Because none of those conditions said "hand it over". All of them together said only this: it seems that nobody can get through to her right now. It was a decision made on her behalf. Once Petra is back and can decide for herself, there is nobody to stand in for. So the stand-down did not outvote anyone. It took the question back to the person it belongs to.
 
-That is why the part of the run that matters most is the 11 hours before the stand-down came. From outside, nothing happened in them. Inside, it was the only time when everything was ready and everything could still be stopped. The rule about [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) goes further still: had Petra's signature come at the exact moment the hold ended, it would have won as well."""
+That is why the part of the run that matters most is the 11 hours before the stand-down came. From outside, nothing happened in them. Inside, it was the only time when everything was ready and everything could still be stopped. The rule about [the hold and the stand-down](/en/rules/hold-and-stand-down/) goes further still: had Petra's signature come at the exact moment the hold ended, it would have won as well."""
 id = "article-point"
 title = "Conditions met are not an order"
 
 [[extra.article.sections]]
 body = """
-Add up what each side needed. A handover took 7 days of proven silence, the signatures of two of the three friends, the consent of two of the three nodes, and then more waiting. Stopping took one signature. The [plan](/grand-finale/en/glossary/#plan) did not ask why, called for no witnesses and did not wait to see whether Petra would change her mind. A needless stop costs one [cycle](/grand-finale/en/glossary/#cycle), whereas a needless handover can never be taken back.
+Add up what each side needed. A handover took 7 days of proven silence, the signatures of two of the three friends, the consent of two of the three nodes, and then more waiting. Stopping took one signature. The [plan](/en/glossary/#plan) did not ask why, called for no witnesses and did not wait to see whether Petra would change her mind. A needless stop costs one [cycle](/en/glossary/#cycle), whereas a needless handover can never be taken back.
 
 Nor did the plan know anything about the hospital. It had written down silence, proof about the ways and two signatures, but no explanation. That is why it asked Petra for no excuse either. If it wanted a reason, it would have to judge which one is good enough, and that is a power nobody wants to give it.
 
-There is a reason, too, why the hold began only after [the nodes agreed](/grand-finale/en/rules/node-agreement/). It gives the hold one clear beginning. If every node counted it in its own way, they would end up arguing whether Petra was still inside her 24-hour hold.
+There is a reason, too, why the hold began only after [the nodes agreed](/en/rules/node-agreement/). It gives the hold one clear beginning. If every node counted it in its own way, they would end up arguing whether Petra was still inside her 24-hour hold.
 
-Cheap stopping does not mean that anybody can do it. A stand-down signed with someone else's key is refused, and the handover runs on as if nothing had come. Being strict makes sense here: otherwise it would be enough to flood the plan with forgeries and it would never finish. The [scenario](/grand-finale/en/glossary/#scenario) of [forged replies](/grand-finale/en/use-cases/forged-replies/) is about such attempts."""
+Cheap stopping does not mean that anybody can do it. A stand-down signed with someone else's key is refused, and the handover runs on as if nothing had come. Being strict makes sense here: otherwise it would be enough to flood the plan with forgeries and it would never finish. The [scenario](/en/glossary/#scenario) of [forged replies](/en/use-cases/forged-replies/) is about such attempts."""
 id = "article-reasons"
 title = "Stopping should be cheap, starting costly"
 
@@ -137,7 +137,7 @@ title = "Stopping should be cheap, starting costly"
 body = """
 Not Ana and Ben. They had signed that they could not reach her, and in this run nobody wrote to them again. Petra may well be back at home while they go on worrying. The plan will not make that phone call for her, and yet it is the first thing to do after a stand-down.
 
-The one who did notice is somebody easily forgotten: the person on whose computer the plan runs. The [operator](/grand-finale/en/people/operator/) sees the time of every signature in the record. The stand-down does not say where Petra was, but it does say that from a certain hour she is acting again. Anyone preparing confidential material should know that even the word "stop" leaves a [trace](/grand-finale/en/glossary/#trace), and choose the operator with that in mind.
+The one who did notice is somebody easily forgotten: the person on whose computer the plan runs. The [operator](/en/people/operator/) sees the time of every signature in the record. The stand-down does not say where Petra was, but it does say that from a certain hour she is acting again. Anyone preparing confidential material should know that even the word "stop" leaves a [trace](/en/glossary/#trace), and choose the operator with that in mind.
 
 Petra herself will see in the record who signed that they could not reach her, and when the nodes agreed. That is useful for something other than blame: how much time she really had left at the end, and whether she would like more of it next time.
 
@@ -147,11 +147,11 @@ title = "Who noticed that Petra was back"
 
 [[extra.article.sections]]
 body = """
-Change a single number: the time. Petra gets to her key not halfway through the hold but shortly after it has ended. The signature is the same, so is the reason, so is the key. The plan accepts it, writes it down as late and leaves the handover as it is. If you want to see a run in which nobody stepped in until the end, look at [Jana and the family archive](/grand-finale/en/use-cases/digital-archive-handover/).
+Change a single number: the time. Petra gets to her key not halfway through the hold but shortly after it has ended. The signature is the same, so is the reason, so is the key. The plan accepts it, writes it down as late and leaves the handover as it is. If you want to see a run in which nobody stepped in until the end, look at [Jana and the family archive](/en/use-cases/digital-archive-handover/).
 
-You can also miss on the other side. A stand-down signed before its cycle begins stops nothing, because the cycle it speaks of does not exist yet. [Klára, before she left for the mountains](/grand-finale/en/use-cases/planned-absence/), was caught out by that and had to do the same thing again.
+You can also miss on the other side. A stand-down signed before its cycle begins stops nothing, because the cycle it speaks of does not exist yet. [Klára, before she left for the mountains](/en/use-cases/planned-absence/), was caught out by that and had to do the same thing again.
 
-The key is not the only option, though. Even during the hold it was possible to answer this cycle's check-in, for instance with the code from an e-mail, and a [late reply](/grand-finale/en/use-cases/late-reply/) would have stopped everything in just the same way. For someone without their own phone that is often the easier road. Just bear in mind that whoever reads Petra's mail can use the code to stop the handover in her place.
+The key is not the only option, though. Even during the hold it was possible to answer this cycle's check-in, for instance with the code from an e-mail, and a [late reply](/en/use-cases/late-reply/) would have stopped everything in just the same way. For someone without their own phone that is often the easier road. Just bear in mind that whoever reads Petra's mail can use the code to stop the handover in her place.
 
 And what if Ana finds Petra in the hospital? While the 3 days for friends were running, her signature saying "I reached her" would have been enough. Once they were over, Ana can stop nothing, even if she sits at the bedside all afternoon. The only way she can help is to bring Petra her key, or to lend her a computer so that she can get to her mail."""
 id = "article-otherwise"
@@ -159,11 +159,11 @@ title = "An hour later it would only have been a note"
 
 [[extra.article.sections]]
 body = """
-Petra stopped one cycle, not her plan. It still names the same editor and the same lawyer, and the next check-in goes out at its usual time. Ana's and Ben's signatures do not carry over; counting starts from nothing again. If she realised in hospital that they should not have the bundle, she needs a second step: change the recipients and [sign a new version of the plan](/grand-finale/en/rules/authorized-revision/). In that order. First stop what is running, then rewrite in peace.
+Petra stopped one cycle, not her plan. It still names the same editor and the same lawyer, and the next check-in goes out at its usual time. Ana's and Ben's signatures do not carry over; counting starts from nothing again. If she realised in hospital that they should not have the bundle, she needs a second step: change the recipients and [sign a new version of the plan](/en/rules/authorized-revision/). In that order. First stop what is running, then rewrite in peace.
 
 Next comes the length of the hold. Do not measure it by your trust in friends, but by the road to your key. A hospital, a strange town, a lost bag: how soon could you sign? A day is too little for somebody who keeps the key only in a drawer at home and travels a lot. A longer hold does no harm as long as the contents of the bundle are not urgent. The editor simply gets that much later something they were not expecting anyway.
 
-And be careful with the word "confidential". The [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is not finished, nor are [separate conditions for the editor and the lawyer](/grand-finale/en/features/separate-effect-conditions/). The run that you [can go through step by step](/grand-finale/en/simulate/confidential-bundle-release/) works with a made-up document and only simulates. In it you can practise a move that is worth knowing by heart: find the key and stop it. How and when that is possible is summed up in the guide to [standing a cycle down](/grand-finale/en/actions/stand-down/)."""
+And be careful with the word "confidential". The [encrypted bundle](/en/features/encrypted-bundle/) is not finished, nor are [separate conditions for the editor and the lawyer](/en/features/separate-effect-conditions/). The run that you [can go through step by step](/en/simulate/confidential-bundle-release/) works with a made-up document and only simulates. In it you can practise a move that is worth knowing by heart: find the key and stop it. How and when that is possible is summed up in the guide to [standing a cycle down](/en/actions/stand-down/)."""
 id = "article-yours"
 title = "The stand-down did not fix anything"
 
@@ -761,6 +761,151 @@ path = "en/"
 label = "Use cases"
 path = "en/use-cases/"
 
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "every condition holds and a 24-hour hold is running. the principal signs a stand-down."
+text = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the stand-down wins; the cycle closes with no handover. the encrypted bundle is only proposed in this version; a synthetic document is simulated."
+text = "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a stand-down signed with another key"
+text = "A stand-down signed with another key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "rejected, the handover continues"
+text = "Rejected, the handover continues"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a stand-down after the handover"
+text = "A stand-down after the handover"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "recorded as late; history is not rewritten"
+text = "Recorded as late; history is not rewritten"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
 [[extra.features]]
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
 id = "encrypted-bundle"
@@ -782,7 +927,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 

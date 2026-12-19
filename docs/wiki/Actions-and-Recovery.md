@@ -8,7 +8,7 @@ document's id and its recipients to a local outbox, and nothing leaves the proce
 > **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-engine/src/adapters.rs`. Threshold
 > custody is [ADR 0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md),
 > status proposed.
-> The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
+> The reader's version: [Distributed coordination](https://ifever.dev/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
 ## Status
 
@@ -117,5 +117,5 @@ Scenarios `silent-release`, `cancel-during-hold`, `cancel-after-effect`, `partit
 ## Related
 
 [[Threat Model]] · [[Evidence and Trust]] ·
-[The hold and the stand-down](https://korczis.github.io/grand-finale/en/rules/hold-and-stand-down/) ·
-[A safe path to an effect (S1 and R1)](https://korczis.github.io/grand-finale/en/rules/safe-path-to-an-effect/)
+[The hold and the stand-down](https://ifever.dev/en/rules/hold-and-stand-down/) ·
+[A safe path to an effect (S1 and R1)](https://ifever.dev/en/rules/safe-path-to-an-effect/)

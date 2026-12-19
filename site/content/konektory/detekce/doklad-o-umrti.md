@@ -73,7 +73,7 @@ path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.article.questions]]
-a = "Dokud běží [ochranná lhůta](/grand-finale/slovnik/#hold), vyhraješ ty: stačí podepsané [odvolání](/grand-finale/slovnik/#stand-down), nebo platná pozdní odpověď. Jakmile se věc předá, zápis o tvém návratu na tom nic nezmění. Proto má smysl dát u nevratných kroků lhůtu raději delší a podmínek raději víc."
+a = "Dokud běží [ochranná lhůta](/slovnik/#hold), vyhraješ ty: stačí podepsané [odvolání](/slovnik/#stand-down), nebo platná pozdní odpověď. Jakmile se věc předá, zápis o tvém návratu na tom nic nezmění. Proto má smysl dát u nevratných kroků lhůtu raději delší a podmínek raději víc."
 q = "Co když se ozvu ve chvíli, kdy už někdo doklad předložil?"
 
 [[extra.article.questions]]
@@ -86,21 +86,21 @@ q = "Nebude pro děti těžké o takové podmínce mluvit?"
 
 [[extra.article.sections]]
 body = """
-Pro tebe by tahle podmínka znamenala jediný večer práce. Sedneš si, projdeš, co v [plánu](/grand-finale/slovnik/#plan) máš, a u některé věci si řekneš: tady chci víc než ticho a podpisy [přátel](/grand-finale/slovnik/#friend). Určíš dva lidi, napíšeš jim pár řádků a zavřeš to. V žádném z dalších týdnů se tě na to nikdo nezeptá.
+Pro tebe by tahle podmínka znamenala jediný večer práce. Sedneš si, projdeš, co v [plánu](/slovnik/#plan) máš, a u některé věci si řekneš: tady chci víc než ticho a podpisy [přátel](/slovnik/#friend). Určíš dva lidi, napíšeš jim pár řádků a zavřeš to. V žádném z dalších týdnů se tě na to nikdo nezeptá.
 
 Jinak to vypadá z druhé strany. Rodina po ztrátě vyřizuje spoustu papírů a stejnou listinu chce vidět úřad, banka i pojišťovna. Každé další „ještě nám pošlete“ bolí. Plán by neměl být další přepážka v té řadě.
 
-Proto má smysl nechtít skoro nic. Jeden určený člověk by doklad z matriky jednou ukázal druhému a tím by to skončilo. Nikdo nic nenahrává. Napiš to rodině přesně takhle prostě: „Eva to ukáže Lee. Nic víc po vás nikdo chtít nebude.“ Že to nikam nespěchá, jim ale neslibuj, dokud nevíš, jak dlouho by plán na papír čekal. Co všechno se jinak může při předání pokazit a co plán ohlídá, shrnuje téma [bezpečného předání](/grand-finale/temata/bezpecne-predani/)."""
+Proto má smysl nechtít skoro nic. Jeden určený člověk by doklad z matriky jednou ukázal druhému a tím by to skončilo. Nikdo nic nenahrává. Napiš to rodině přesně takhle prostě: „Eva to ukáže Lee. Nic víc po vás nikdo chtít nebude.“ Že to nikam nespěchá, jim ale neslibuj, dokud nevíš, jak dlouho by plán na papír čekal. Co všechno se jinak může při předání pokazit a co plán ohlídá, shrnuje téma [bezpečného předání](/temata/bezpecne-predani/)."""
 id = "article-day"
 title = "Jedno rozhodnutí za jeden klidný večer"
 
 [[extra.article.sections]]
 body = """
-Odpověď se liší věc od věci, a právě proto nepatří všechny pod stejnou podmínku. Rodinné fotky o pár týdnů dřív málokdy někomu ublíží, zato čekání by bratra trápilo. Stačí jim cesta, kterou jde [Janin archiv](/grand-finale/scenare/predani-digitalniho-archivu/). Číslo pojistky nebo klíče od sklepa ať má rodina hned dnes, bez jakéhokoli plánu.
+Odpověď se liší věc od věci, a právě proto nepatří všechny pod stejnou podmínku. Rodinné fotky o pár týdnů dřív málokdy někomu ublíží, zato čekání by bratra trápilo. Stačí jim cesta, kterou jde [Janin archiv](/scenare/predani-digitalniho-archivu/). Číslo pojistky nebo klíče od sklepa ať má rodina hned dnes, bez jakéhokoli plánu.
 
-Na druhém konci leží věci, u kterých je omyl horší. Zveřejněný [deník](/grand-finale/slovnik/#evidence-log) už nikdo nesmaže a lidé, o kterých se v něm píše, s tím budou žít dál. Když se jeho autor vrátí domů, bude mezi nimi i on. Tady má podmínka smysl: raději ať zůstane archiv zavřený příliš dlouho než otevřený příliš brzy. Stejně přísný má být plán u všeho, co se stane [veřejným dokumentem](/grand-finale/konektory/predani/zverejneni-dokumentu/).
+Na druhém konci leží věci, u kterých je omyl horší. Zveřejněný [deník](/slovnik/#evidence-log) už nikdo nesmaže a lidé, o kterých se v něm píše, s tím budou žít dál. Když se jeho autor vrátí domů, bude mezi nimi i on. Tady má podmínka smysl: raději ať zůstane archiv zavřený příliš dlouho než otevřený příliš brzy. Stejně přísný má být plán u všeho, co se stane [veřejným dokumentem](/konektory/predani/zverejneni-dokumentu/).
 
-Příbuzné konektory odpovídají na jiné otázky. [Právní dokument](/grand-finale/konektory/detekce/overeni-pravniho-dokumentu/) říká, kdo smí jednat. [Svědectví přátel](/grand-finale/pravidla/atestace-pritele/) říká, jestli tě někdo zastihl. Ani jedno, ani samotné ticho nevypovídá nic o tvém životě. Cena podmínky je poctivá a tvrdá: když listina nikdy nevznikne, zavřená věc zůstane zavřená, možná napořád."""
+Příbuzné konektory odpovídají na jiné otázky. [Právní dokument](/konektory/detekce/overeni-pravniho-dokumentu/) říká, kdo smí jednat. [Svědectví přátel](/pravidla/atestace-pritele/) říká, jestli tě někdo zastihl. Ani jedno, ani samotné ticho nevypovídá nic o tvém životě. Cena podmínky je poctivá a tvrdá: když listina nikdy nevznikne, zavřená věc zůstane zavřená, možná napořád."""
 id = "article-choose"
 title = "Co by uškodilo víc: čekat, nebo se splést?"
 
@@ -110,7 +110,7 @@ Lidé přemýšlejí o podvodu a o chybě v matrice. Pravděpodobnější je ně
 
 To se dá ošetřit dvěma větami, které napíšeš už teď. První: kdo ji zastoupí, když nebude chtít nebo moct. Druhá: nic se nestane, když to neudělá nikdo. Ta druhá je důležitější. Vezme z ramen povinnost a řekne pravdu, protože bez listiny se věc jednoduše nepředá.
 
-Druhé překvapení je technické. Plán neumí čekat donekonečna. Nejde jen o tenhle doklad: dnešní verze má u každého čekání konec. Když do té doby chybí něco, co potřebuje, [zastaví se a znovu ji spustí jen autorův podpis](/grand-finale/zpetna-vazba/plan-pozastaven/). Jak by měl plán čekat na listinu, která přijde za dlouhou dobu nebo vůbec, musí návrh teprve vyřešit. Poznáš to snadno: zeptej se u každého svého „až“ na to, co se stane, když to nepřijde. Když odpověď neznáš, svěř tu věc raději člověku než plánu."""
+Druhé překvapení je technické. Plán neumí čekat donekonečna. Nejde jen o tenhle doklad: dnešní verze má u každého čekání konec. Když do té doby chybí něco, co potřebuje, [zastaví se a znovu ji spustí jen autorův podpis](/zpetna-vazba/plan-pozastaven/). Jak by měl plán čekat na listinu, která přijde za dlouhou dobu nebo vůbec, musí návrh teprve vyřešit. Poznáš to snadno: zeptej se u každého svého „až“ na to, co se stane, když to nepřijde. Když odpověď neznáš, svěř tu věc raději člověku než plánu."""
 id = "article-trouble"
 title = "Ten, kdo ho měl přinést, nemůže"
 
@@ -120,7 +120,7 @@ Z tohohle konektoru dnes nefunguje nic, je to návrh a nezná ho ani simulace. P
 
 Pro účty mají velké služby vlastní cestu. Google nabízí [správce neaktivních účtů](https://support.google.com/accounts/answer/3036546), kde sám určíš, komu a po jaké době se co zpřístupní. Apple má [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). U něj si vybereš člověka předem a on pak potřebuje přístupový klíč i úřední listinu. O majetku rozhoduje závěť, a když žádná není, zákon. Poraď se o tom s notářem.
 
-Jak se plán chová, když mu jedna podmínka chybí, ukazuje [běh s opatrným pravidlem](/grand-finale/simulace/opatrna-politika/). Dva podpisy nestačí, třetí nepřijde, a nic se nepředá. Až ho uvidíš, vrať se ke svému seznamu a zeptej se, u kterých věcí by ti takový konec vyhovoval. Pro celou tu úvahu je napsaná stránka o [digitálním dědictví](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Jak se plán chová, když mu jedna podmínka chybí, ukazuje [běh s opatrným pravidlem](/simulace/opatrna-politika/). Dva podpisy nestačí, třetí nepřijde, a nic se nepředá. Až ho uvidíš, vrať se ke svému seznamu a zeptej se, u kterých věcí by ti takový konec vyhovoval. Pro celou tu úvahu je napsaná stránka o [digitálním dědictví](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Co má rodina najít na jednom listu"
 
@@ -137,6 +137,15 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0326"
+state = "declined"
+text = "Nestaví se: vlastník rozhodl, viz issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "rozhodnutí vlastníka (ADR 0024): dokument zvenčí nikdy není důkaz, proto se nestaví"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -91,7 +91,7 @@ a = "Most of it, yes. What is to help her on the first evening she must have in 
 q = "Should I not give Eva the runbook straight away, without a plan?"
 
 [[extra.article.questions]]
-a = "After every change ask whether Eva would still succeed by it. A new disk, another provider, a service you closed: any of these is enough. Then the change in the file has to get into the plan too, and you must [sign the new version](/grand-finale/en/rules/authorized-revision/), or the old one would be handed over."
+a = "After every change ask whether Eva would still succeed by it. A new disk, another provider, a service you closed: any of these is enough. Then the change in the file has to get into the plan too, and you must [sign the new version](/en/rules/authorized-revision/), or the old one would be handed over."
 q = "How can I tell that the runbook is out of date?"
 
 [[extra.article.sections]]
@@ -100,7 +100,7 @@ Photos from the phone have stopped backing up, and somebody from the club writes
 
 At such a moment nobody reads twenty pages on how the network is laid out. What helps is a single sheet with the heading "When something does not work". What each light means. What may be switched off. Whom in the club to tell. And one sentence in bold: do not touch the disk marked Backup.
 
-Everything else can come after it and be read at home at a desk. But there too, write for Eva, not for yourself. A guide is there for [the one who receives it](/grand-finale/en/people/recipient/), and that person will probably have no way to ask its author anything. Abbreviations and the pet names of machines tell her nothing. And think of those who pay if she gets it wrong: the family loses photos that exist nowhere else."""
+Everything else can come after it and be read at home at a desk. But there too, write for Eva, not for yourself. A guide is there for [the one who receives it](/en/people/recipient/), and that person will probably have no way to ask its author anything. Abbreviations and the pet names of machines tell her nothing. And think of those who pay if she gets it wrong: the family loses photos that exist nowhere else."""
 id = "article-day"
 title = "Eva is in the basement and an orange light is blinking"
 
@@ -108,9 +108,9 @@ title = "Eva is in the basement and an orange light is blinking"
 body = """
 Answer this for each service separately, because the answer decides what the runbook should teach at all. Nobody has to operate the backups of family photos. It is enough to copy them to a disk and switch the server off. Eva can manage that in an afternoon. The club's website, on the other hand, should run, only not in a basement. Let somebody from the club take it over, and let the runbook describe the move, not the upkeep.
 
-If you mark everything "must run", you are not handing over a guide but a second job. For a company the right way may be an [operational handover](/grand-finale/en/connectors/release/operational-handover/), where the successor also gets roles with the individual services. But that is still a proposal. If the successor is to repair things alone, they need [access to the repositories](/grand-finale/en/connectors/release/collaborator-access-grant/) as well as the runbook.
+If you mark everything "must run", you are not handing over a guide but a second job. For a company the right way may be an [operational handover](/en/connectors/release/operational-handover/), where the successor also gets roles with the individual services. But that is still a proposal. If the successor is to repair things alone, they need [access to the repositories](/en/connectors/release/collaborator-access-grant/) as well as the runbook.
 
-Passwords do not belong here whatever you choose. Where emergency access cannot be set up, the [recovery package](/grand-finale/en/connectors/release/recovery-package/) is meant for them. The runbook then merely names them. Even so, do not leave the whole of it lying on a desk, because it tells where to find what. Print its first page."""
+Passwords do not belong here whatever you choose. Where emergency access cannot be set up, the [recovery package](/en/connectors/release/recovery-package/) is meant for them. The runbook then merely names them. Even so, do not leave the whole of it lying on a desk, because it tells where to find what. Print its first page."""
 id = "article-choose"
 title = "Should it keep running or come to a quiet end?"
 
@@ -120,17 +120,17 @@ Eva does what everyone advises: she turns it off and on again. The server does n
 
 Reading will not find such a hole, because the author does not see it. Only a real cold start does: switch the machine off for real and let the other person bring it up. Everything they need for that must be within reach while the server is not running.
 
-Expect a similar gap in time. Before the [plan](/grand-finale/en/glossary/#plan) in the sample hands anything over, there are 7 days to answer, and after them the [friends](/grand-finale/en/glossary/#friend) have 3 days. Once the servers have agreed too, the [hold](/grand-finale/en/rules/hold-and-stand-down/) begins. For a full disk or an unpaid bill that is long. Whatever is urgent, Eva has to know today."""
+Expect a similar gap in time. Before the [plan](/en/glossary/#plan) in the sample hands anything over, there are 7 days to answer, and after them the [friends](/en/glossary/#friend) have 3 days. Once the servers have agreed too, the [hold](/en/rules/hold-and-stand-down/) begins. For a full disk or an unpaid bill that is long. Whatever is urgent, Eva has to know today."""
 id = "article-trouble"
 title = "The restart after which the server stayed silent"
 
 [[extra.article.sections]]
 body = """
-The plan delivers no real runbook to anyone today. It only simulates a handover with a made-up document. How it would go is shown by a [family archive on its way to one recipient](/grand-finale/en/simulate/digital-archive-handover/), and a version with a procedure for a successor is in the story of [Marek's project](/grand-finale/en/use-cases/project-handover-to-successor/).
+The plan delivers no real runbook to anyone today. It only simulates a handover with a made-up document. How it would go is shown by a [family archive on its way to one recipient](/en/simulate/digital-archive-handover/), and a version with a procedure for a successor is in the story of [Marek's project](/en/use-cases/project-handover-to-successor/).
 
 The runbook itself, though, you can try out at the weekend. First check that you have a backup somewhere else. Then switch the server off, hand Eva the paper and sit down to one side. You may not advise, only write down what she asks. Each question is a missing line. Stop when the server runs, or when it is clear why it cannot.
 
-Then set up her access to your passwords. [Bitwarden](https://bitwarden.com/help/emergency-access/), for one, has a ready solution in its paid version. Try it from beginning to end, waiting included. If you run your password manager at home, this counts double. What else somebody who manages everything alone thinks of is described in [Vít's story](/grand-finale/en/for/self-hosters/)."""
+Then set up her access to your passwords. [Bitwarden](https://bitwarden.com/help/emergency-access/), for one, has a ready solution in its paid version. Try it from beginning to end, waiting included. If you run your password manager at home, this counts double. What else somebody who manages everything alone thinks of is described in [Vít's story](/en/for/self-hosters/)."""
 id = "article-today"
 title = "An afternoon when Tomáš may only keep quiet"
 
@@ -147,6 +147,19 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[extra.contract]
+issue = "I0334"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
 
 [[extra.crumbs]]
 label = "Home"

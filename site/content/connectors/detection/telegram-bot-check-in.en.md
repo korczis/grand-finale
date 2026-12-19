@@ -86,7 +86,7 @@ q = "What if I change my phone number?"
 
 [[extra.article.sections]]
 body = """
-Tomáš writes to his family all week. They might settle who will pick up Grandma, or he sends a picture of the dog. If a relative asked whether Tomáš is all right, the answer would be plain: he wrote just now. The [plan](/grand-finale/en/glossary/#plan) knows none of it. The bot sees only what Tomáš writes to it, and [ordinary traffic on an account](/grand-finale/en/rules/activity-is-not-confirmation/) would not count anyway.
+Tomáš writes to his family all week. They might settle who will pick up Grandma, or he sends a picture of the dog. If a relative asked whether Tomáš is all right, the answer would be plain: he wrote just now. The [plan](/en/glossary/#plan) knows none of it. The bot sees only what Tomáš writes to it, and [ordinary traffic on an account](/en/rules/activity-is-not-confirmation/) would not count anyway.
 
 For Tomáš this means one more message. He copies the code and carries on, from his phone or from his computer, because he has Telegram on both. The sample plan gives him 7 days to answer, so there is no hurry.
 
@@ -96,9 +96,9 @@ title = "A bot between the family and the football group"
 
 [[extra.article.sections]]
 body = """
-Telegram and [SMS](/grand-finale/en/connectors/detection/sms-check-in/) look like a natural pair. They seem to be two different ways, but a Telegram account belongs to a phone number. Whoever gets [hold](/grand-finale/en/glossary/#hold) of the number reads your texts and can try to sign in to Telegram as well. Only the password for two-step verification stops them. Without it you have one way in two coats. A better partner is [e-mail](/grand-finale/en/connectors/detection/email-check-in/), as long as you can get into it without a code from a text message.
+Telegram and [SMS](/en/connectors/detection/sms-check-in/) look like a natural pair. They seem to be two different ways, but a Telegram account belongs to a phone number. Whoever gets [hold](/en/glossary/#hold) of the number reads your texts and can try to sign in to Telegram as well. Only the password for two-step verification stops them. Without it you have one way in two coats. A better partner is [e-mail](/en/connectors/detection/email-check-in/), as long as you can get into it without a code from a text message.
 
-[Matrix](/grand-finale/en/connectors/detection/matrix-check-in/) gives you an encrypted room, and a server of your own if you care for one. You pay with the setting up, and with the bot probably being the only one you talk to there. Telegram asks for nothing, because you open it already. Its price lies elsewhere: the operator knows that you report to some plan regularly, and when.
+[Matrix](/en/connectors/detection/matrix-check-in/) gives you an encrypted room, and a server of your own if you care for one. You pay with the setting up, and with the bot probably being the only one you talk to there. Telegram asks for nothing, because you open it already. Its price lies elsewhere: the operator knows that you report to some plan regularly, and when.
 
 So decide by what would hurt. If you only want your family not to worry, stay with Telegram, it does no harm. If the mere fact of having such a plan could damage you, do not put it there. And as the only way it suits nobody, because where Telegram runs is not up to you."""
 id = "article-choose"
@@ -106,11 +106,11 @@ title = "Telegram and SMS rest on one number"
 
 [[extra.article.sections]]
 body = """
-Imagine you arrive in a country where Telegram was blocked overnight. At home it still runs, and a plan that checks on it from there sees everything in order. It knows nothing of your network. The silence starts to count, though you had no way to get to the check-in. Only a test made from where you really are protects you, or a second way. When too few ways can be verified, the plan [stops and waits for a person](/grand-finale/en/use-cases/contact-outage/). So once you arrive, send your family one message over Telegram and one by the other way. If only one gets through, you know from the start which to rely on, and not only after the [window](/grand-finale/en/glossary/#window) has ended.
+Imagine you arrive in a country where Telegram was blocked overnight. At home it still runs, and a plan that checks on it from there sees everything in order. It knows nothing of your network. The silence starts to count, though you had no way to get to the check-in. Only a test made from where you really are protects you, or a second way. When too few ways can be verified, the plan [stops and waits for a person](/en/use-cases/contact-outage/). So once you arrive, send your family one message over Telegram and one by the other way. If only one gets through, you know from the start which to rely on, and not only after the [window](/en/glossary/#window) has ended.
 
-Another trap is an account somebody has taken over. An old forwarded message fails, and so does a code from somewhere else. But whoever is signed in as you reads the current code and answers with it correctly. The plan cannot tell the difference, because it [checks the code, not the person](/grand-finale/en/rules/evidence-binding/). You notice it in the list of signed-in devices, and by a check-in marked as read that you never opened.
+Another trap is an account somebody has taken over. An old forwarded message fails, and so does a code from somewhere else. But whoever is signed in as you reads the current code and answers with it correctly. The plan cannot tell the difference, because it [checks the code, not the person](/en/rules/evidence-binding/). You notice it in the list of signed-in devices, and by a check-in marked as read that you never opened.
 
-Watch out for doubles too. A bot with a similar name and the same picture is easy to make. So open the chat from where you pinned it, never from a link somebody sent you. What else may be tried by [someone who wants to block a plan](/grand-finale/en/people/adversary/) has a page of its own."""
+Watch out for doubles too. A bot with a similar name and the same picture is easy to make. So open the chat from where you pinned it, never from a link somebody sent you. What else may be tried by [someone who wants to block a plan](/en/people/adversary/) has a page of its own."""
 id = "article-trouble"
 title = "It works elsewhere, but not where you are"
 
@@ -120,7 +120,7 @@ There is no bot for the plan yet, and it would not send you a check-in even as a
 
 Your account, on the other hand, can be tidied now. Find out in the settings after how long without use it deletes itself. Anyone leaving for a long time may lose it just when they want to use it. And imagine that Telegram does not work in the morning: do you know at least one relative's number by heart? Write it on a piece of paper in your wallet.
 
-Then play the [six attempts to answer for Petra](/grand-finale/en/simulate/forged-replies/). One of them is exactly Tomáš's slip, an old answer sent again. You will see that the plan writes down a reason for each and counts none. If your concern is places where services fail more often, the page for people [where connections break down](/grand-finale/en/for/conflict-zones/) will tell you more."""
+Then play the [six attempts to answer for Petra](/en/simulate/forged-replies/). One of them is exactly Tomáš's slip, an old answer sent again. You will see that the plan writes down a reason for each and counts none. If your concern is places where services fail more often, the page for people [where connections break down](/en/for/conflict-zones/) will tell you more."""
 id = "article-today"
 title = "Tidying your account pays off even without a plan"
 
@@ -144,6 +144,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

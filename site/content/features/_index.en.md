@@ -13,6 +13,7 @@ og_alt = "Features – A Grand Finale card picturing the made-up people the page
 og_image = "social/en/page-features.png"
 path = "en/features/"
 readers = ["everyone"]
+tables = true
 title_tag = "Features · Grand Finale"
 view = "overview"
 
@@ -879,6 +880,1133 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Where to find each feature"
+id = "presence"
+tools = true
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = ["implemented in the simulated core", "proposed", "simulated"]
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = true
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/regular-check-ins/"
+key = "feature"
+kind = "link"
+sort = "regular check-ins"
+text = "Regular check-ins"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/regular-check-ins/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/regular-check-ins/#use-cases"
+key = "situations"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/regular-check-ins/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/regular-check-ins/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/regular-check-ins/#audiences"
+key = "audiences"
+kind = "number"
+sort = "7"
+text = "7"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/regular-challenges.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "simulated"
+text = "simulated"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/regular-check-ins/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/"
+key = "feature"
+kind = "link"
+sort = "trusted contacts"
+text = "Trusted contacts"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#moments"
+key = "moments"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#use-cases"
+key = "situations"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#tests"
+key = "tests"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#audiences"
+key = "audiences"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/trusted-contacts.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/trusted-contacts/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/"
+key = "feature"
+kind = "link"
+sort = "escalation and grace periods"
+text = "Escalation and grace periods"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#moments"
+key = "moments"
+kind = "number"
+sort = "9"
+text = "9"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#use-cases"
+key = "situations"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#tests"
+key = "tests"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#audiences"
+key = "audiences"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/escalation-grace.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/escalation-and-grace/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/"
+key = "feature"
+kind = "link"
+sort = "evidence verification"
+text = "Evidence verification"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#use-cases"
+key = "situations"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#rules"
+key = "rules"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#audiences"
+key = "audiences"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/evidence-verification.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/evidence-verification/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/separate-effect-conditions/"
+key = "feature"
+kind = "link"
+sort = "separate conditions per effect"
+text = "Separate conditions per effect"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/separate-effect-conditions/#moments"
+key = "moments"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/separate-effect-conditions/#use-cases"
+key = "situations"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/separate-effect-conditions/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/separate-effect-conditions/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/separate-effect-conditions/#audiences"
+key = "audiences"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/separate-effect-conditions.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "proposed"
+text = "proposed"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/separate-effect-conditions/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/"
+key = "feature"
+kind = "link"
+sort = "encrypted bundle handover"
+text = "Encrypted bundle handover"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#moments"
+key = "moments"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#audiences"
+key = "audiences"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/encrypted-bundle.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "proposed"
+text = "proposed"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/encrypted-bundle/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/simulator/"
+key = "feature"
+kind = "link"
+sort = "simulator with virtual time"
+text = "Simulator with virtual time"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/simulator/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/simulator/#use-cases"
+key = "situations"
+kind = "number"
+sort = "7"
+text = "7"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/simulator/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/simulator/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/simulator/#audiences"
+key = "audiences"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/simulator.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/simulator/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/"
+key = "feature"
+kind = "link"
+sort = "your own plan rules"
+text = "Your own plan rules"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#tests"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/rhai-policies.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/rhai-policies/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/"
+key = "feature"
+kind = "link"
+sort = "plan editor"
+text = "Plan editor"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#tests"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/visual-editor.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/visual-editor/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/self-hosting/"
+key = "feature"
+kind = "link"
+sort = "self-hosted independent nodes"
+text = "Self-hosted independent nodes"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/self-hosting/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/self-hosting/#use-cases"
+key = "situations"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/self-hosting/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/self-hosting/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/self-hosting/#audiences"
+key = "audiences"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/self-hosting.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "proposed"
+text = "proposed"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/self-hosting/"
 
 [[extra.tags]]
 id = "silence"

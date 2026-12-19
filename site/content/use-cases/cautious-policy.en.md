@@ -12,18 +12,18 @@ alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
 editor = "en/simulate/"
 id = "cautious-policy"
-inputs = ["[Verified silence](/grand-finale/en/glossary/#verified-silence) in two [cycles](/grand-finale/en/glossary/#cycle)", "Two no-contact [attestations](/grand-finale/en/glossary/#attestation)"]
+inputs = ["[Verified silence](/en/glossary/#verified-silence) in two [cycles](/en/glossary/#cycle)", "Two no-contact [attestations](/en/glossary/#attestation)"]
 kind = "use_case"
 lang = "en"
 og_alt = "The same silence, a more cautious rule – A Grand Finale card picturing the made-up people the page is for: A more cautious rule: friends are asked only after the second missed cycle, and all of them…"
 og_image = "social/en/use-case-cautious-policy.png"
-outcome = "Cycle 0 only re-checks; cycle 1 needs all three [friends](/grand-finale/en/glossary/#friend); two are not enough and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
+outcome = "Cycle 0 only re-checks; cycle 1 needs all three [friends](/en/glossary/#friend); two are not enough and the [plan](/en/glossary/#plan) [pauses](/en/glossary/#pause)."
 path = "en/use-cases/cautious-policy/"
 readers = ["self-hosters"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/cautious-policy/"
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
-table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]], ["Exception", "After the first missed cycle it turns out that two channels were down in its window", "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
 view = "story"
@@ -91,7 +91,7 @@ path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.article.questions]]
-a = "It would not have helped. The plan has already stopped, and his signature belonged to a window that is over. The difference from Tomáš is deliberate: the person who wrote the plan may [stop a cycle even late](/grand-finale/en/rules/hold-and-stand-down/) while it is still running. Friends have only their own window."
+a = "It would not have helped. The plan has already stopped, and his signature belonged to a window that is over. The difference from Tomáš is deliberate: the person who wrote the plan may [stop a cycle even late](/en/rules/hold-and-stand-down/) while it is still running. Friends have only their own window."
 q = "What if Cyril had signed the day after the deadline?"
 
 [[extra.article.questions]]
@@ -99,7 +99,7 @@ a = "No, only those that follow one another count. As soon as you answer once, t
 q = "Do missed check-ins add up over a longer time?"
 
 [[extra.article.questions]]
-a = "Because the two pieces of news contradict each other: nobody answered the check-in, yet someone or something is using the account. It may be Tomáš, a bot or a stranger. The usual rule takes no notice of [activity without an answer](/grand-finale/en/use-cases/activity-is-not-proof/) and goes on to the friends. The cautious one hands it to a person to judge."
+a = "Because the two pieces of news contradict each other: nobody answered the check-in, yet someone or something is using the account. It may be Tomáš, a bot or a stranger. The usual rule takes no notice of [activity without an answer](/en/use-cases/activity-is-not-proof/) and goes on to the friends. The cautious one hands it to a person to judge."
 q = "Why does the cautious rule stop the plan when activity turns up in place of an answer?"
 
 [[extra.article.questions]]
@@ -108,27 +108,27 @@ q = "Why did the plan not try Tomáš again straight after the first miss?"
 
 [[extra.article.sections]]
 body = """
-Two people are silent in this run. Tomáš did not answer the check-in and Cyril did not reply to the request sent to the friends. The plan dealt with the first silence thoroughly: it verified that the ways to Tomáš had worked the whole time, and it gave him a second chance as well. The second silence it did not examine at all. It merely waited for the [window](/grand-finale/en/glossary/#window) to end and added up the signatures.
+Two people are silent in this run. Tomáš did not answer the check-in and Cyril did not reply to the request sent to the friends. The plan dealt with the first silence thoroughly: it verified that the ways to Tomáš had worked the whole time, and it gave him a second chance as well. The second silence it did not examine at all. It merely waited for the [window](/en/glossary/#window) to end and added up the signatures.
 
 Yet it was Cyril who decided. Under the usual rule he would not have mattered, because two signatures are enough. Here the plan needed all three, so his doing nothing weighed as much as a spoken "no". Perhaps he was against it. Perhaps he never saw the request because he was on holiday. The plan cannot tell the two apart.
 
-That is the whole point of this [scenario](/grand-finale/en/glossary/#scenario). The [friends' quorum](/grand-finale/en/rules/friends-quorum/) looks like a question of how many people should speak in favour. In fact it also settles how few are enough for nothing to happen. If you want everyone's consent, you give each of them a quiet right to stop the plan. Even the one who does not notice."""
+That is the whole point of this [scenario](/en/glossary/#scenario). The [friends' quorum](/en/rules/friends-quorum/) looks like a question of how many people should speak in favour. In fact it also settles how few are enough for nothing to happen. If you want everyone's consent, you give each of them a quiet right to stop the plan. Even the one who does not notice."""
 id = "article-point"
 title = "Two silences, and only one is checked"
 
 [[extra.article.sections]]
 body = """
-When the first window ended, the rule looked at two numbers: how many times in a row Tomáš had been missing, and whether some activity had turned up in place of an answer. Both were zero, so it proposed to try again. The cycle closed and the friends heard nothing. The check-in for the next cycle went out on [schedule](/grand-finale/en/glossary/#schedule), 14 days after the first.
+When the first window ended, the rule looked at two numbers: how many times in a row Tomáš had been missing, and whether some activity had turned up in place of an answer. Both were zero, so it proposed to try again. The cycle closed and the friends heard nothing. The check-in for the next cycle went out on [schedule](/en/glossary/#schedule), 14 days after the first.
 
-After the second missed window the rule saw one earlier miss and proposed to ask the friends. It added two wishes. It wanted to wait 5 days for them, which fitted the bounds of 1 day to 7 days that Tomáš had approved. And it wanted three signatures rather than two. That passed as well, because [a rule may only make the demands stricter](/grand-finale/en/rules/policy-proposes-host-enforces/). Had it proposed one, the plan would have refused and stopped.
+After the second missed window the rule saw one earlier miss and proposed to ask the friends. It added two wishes. It wanted to wait 5 days for them, which fitted the bounds of 1 day to 7 days that Tomáš had approved. And it wanted three signatures rather than two. That passed as well, because [a rule may only make the demands stricter](/en/rules/policy-proposes-host-enforces/). Had it proposed one, the plan would have refused and stopped.
 
-After 5 days there were two signatures. The plan did not wait for the remaining friend a moment longer, because the length of the window is part of what Tomáš signed. It did not ask the nodes, no [hold](/grand-finale/en/glossary/#hold) began and nothing was being made ready for a handover. Take the rule away and you have a plan that would have gone on."""
+After 5 days there were two signatures. The plan did not wait for the remaining friend a moment longer, because the length of the window is part of what Tomáš signed. It did not ask the nodes, no [hold](/en/glossary/#hold) began and nothing was being made ready for a handover. Take the rule away and you have a plan that would have gone on."""
 id = "article-reasons"
 title = "What the rule wanted and what the plan allowed"
 
 [[extra.article.sections]]
 body = """
-The request to the friends asks one thing only: did you get hold of him or not, and by when must you answer. It does not say how many signatures the plan needs. So Cyril may well have told himself that Ana and Ben would see to it. With another plan he would have been right. What [a friend's attestation](/grand-finale/en/activity/attestation-received/) means, and what it does not, is something he should know before a request comes.
+The request to the friends asks one thing only: did you get hold of him or not, and by when must you answer. It does not say how many signatures the plan needs. So Cyril may well have told himself that Ana and Ben would see to it. With another plan he would have been right. What [a friend's attestation](/en/activity/attestation-received/) means, and what it does not, is something he should know before a request comes.
 
 Ana and Ben did their part, and the result never got to them. They do not even know that their two signatures were not enough. Had they guessed, they could have rung Cyril and asked whether he knew about the request. The plan will not prompt them to.
 
@@ -140,13 +140,13 @@ title = "Cyril had no idea that it all hung on him"
 
 [[extra.article.sections]]
 body = """
-Each of them leads somewhere else. Had he written that he could not get hold of Tomáš either, there would have been three signatures. The nodes would have come next, then the hold, and the end would have looked like the one with [Jana's archive, which the recipient was given](/grand-finale/en/use-cases/digital-archive-handover/). The silence there was the same, only two signatures were enough.
+Each of them leads somewhere else. Had he written that he could not get hold of Tomáš either, there would have been three signatures. The nodes would have come next, then the hold, and the end would have looked like the one with [Jana's archive, which the recipient was given](/en/use-cases/digital-archive-handover/). The silence there was the same, only two signatures were enough.
 
-Had he written "I spoke to him" instead, the cycle would have closed at once. One person is enough for that even in the cautious plan, as [the signature that closed a cycle](/grand-finale/en/use-cases/friend-confirmation/) shows. So the strictness works in one direction only. Going on is harder; stopping is as easy as before.
+Had he written "I spoke to him" instead, the cycle would have closed at once. One person is enough for that even in the cautious plan, as [the signature that closed a cycle](/en/use-cases/friend-confirmation/) shows. So the strictness works in one direction only. Going on is harder; stopping is as easy as before.
 
 Something that happened long before Cyril can stop the plan too. The cautious rule rests on two misses. If it turns out later that two ways were down during the first of them, the support is gone. The plan asks Tomáš once more, and if he does not answer, it stops without a single request to the friends. Both silences have to be proven.
 
-And beware of a case that sounds alike. The same Tomáš also met with [an outage in which the plan did not know](/grand-finale/en/use-cases/contact-outage/) whether the check-in could be read anywhere at all. There it stopped because of the ways, here because of the people. In both you see a pause, but you repair a different thing: there the monitoring of [channels](/grand-finale/en/glossary/#channel), here the agreement with your friends. The record in the [simulation of the cautious rule](/grand-finale/en/simulate/cautious-policy/) shows the difference in a single line."""
+And beware of a case that sounds alike. The same Tomáš also met with [an outage in which the plan did not know](/en/use-cases/contact-outage/) whether the check-in could be read anywhere at all. There it stopped because of the ways, here because of the people. In both you see a pause, but you repair a different thing: there the monitoring of [channels](/en/glossary/#channel), here the agreement with your friends. The record in the [simulation of the cautious rule](/en/simulate/cautious-policy/) shows the difference in a single line."""
 id = "article-otherwise"
 title = "Two sentences Cyril could have signed"
 
@@ -156,9 +156,9 @@ The cautious rule has two parts, and you need not take both. The second try prot
 
 For someone who travels a lot the first part makes sense. On its own it would spare Tomáš an alarm after forgetting once, and one busy friend could not block the plan. Keep the second for people who really do answer and for things that cannot be taken back. Adding one more friend to an "everyone" rule to be on the safe side is well meant, but it makes the rule stricter still: each new person is one more to wait for. A good compromise is often to stay with two signatures and allow more time.
 
-Another compromise, mild conditions for a message and strict ones for documents, is still a design: [each effect with its own conditions](/grand-finale/en/features/separate-effect-conditions/) is not possible within one cycle today.
+Another compromise, mild conditions for a message and strict ones for documents, is still a design: [each effect with its own conditions](/en/features/separate-effect-conditions/) is not possible within one cycle today.
 
-[Your own rules](/grand-finale/en/features/rhai-policies/) are part of the plan. The [editor](/grand-finale/en/features/visual-editor/) shows what the plan looks like after a change, and the simulation what it would do. Simulating is all this version can do: it sends nothing to friends and hands nothing to anyone. A new version counts only once you have signed it, so nobody but you can bring in a different rule on the quiet."""
+[Your own rules](/en/features/rhai-policies/) are part of the plan. The [editor](/en/features/visual-editor/) shows what the plan looks like after a change, and the simulation what it would do. Simulating is all this version can do: it sends nothing to friends and hands nothing to anyone. A new version counts only once you have signed it, so nobody but you can bring in a different rule on the quiet."""
 id = "article-yours"
 title = "When it pays to want everyone"
 
@@ -710,6 +710,151 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = false
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the same verified silence as in the archive handover, but the plan uses policy.cautious."
+text = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."
+text = "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the policy proposes a lower threshold"
+text = "The policy proposes a lower threshold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the host refuses, pause"
+text = "The host refuses, pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the first missed cycle it turns out that two channels were down in its window"
+text = "After the first missed cycle it turns out that two channels were down in its window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends"
+text = "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."

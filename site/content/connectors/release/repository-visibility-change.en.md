@@ -82,24 +82,24 @@ a = "Ask them before you sign the plan. Being let into a private repository does
 q = "What if other people wrote code in the repository too?"
 
 [[extra.article.questions]]
-a = "Not today. A [cycle](/grand-finale/en/glossary/#cycle) has a single [effect](/grand-finale/en/glossary/#action), and [separate conditions for further steps](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. Start with what does less harm, which is the private handover. The successor can then go through the repository and publish it themselves once they know what is in it."
+a = "Not today. A [cycle](/en/glossary/#cycle) has a single [effect](/en/glossary/#action), and [separate conditions for further steps](/en/features/separate-effect-conditions/) are still a proposal. Start with what does less harm, which is the private handover. The successor can then go through the repository and publish it themselves once they know what is in it."
 q = "Can one plan hand the code over first and publish it later?"
 
 [[extra.article.sections]]
 body = """
 A private repository tempts you to be frank. Marek adds a remark to a commit that he is working around some nonsense a colleague insisted on. A user sends him the program's output to show a bug, and the output has the name of the user's customer in it. Marek fixes the bug, says thank you and forgets about the output. None of it looks like a secret. It is an ordinary working week.
 
-The [plan](/grand-finale/en/glossary/#plan) would one day throw that door wide open, along with years nobody remembers any more. The ones to pay for it would be people who know of no plan: the colleague, the user and the customer. They could not ask Marek, and for copies already downloaded there would be nobody to ask for a deletion.
+The [plan](/en/glossary/#plan) would one day throw that door wide open, along with years nobody remembers any more. The ones to pay for it would be people who know of no plan: the colleague, the user and the customer. They could not ask Marek, and for copies already downloaded there would be nobody to ask for a deletion.
 
-So from the moment you add a repository to the plan, write in it as if anyone were reading. The lesson on [who should receive what](/grand-finale/en/academy/recipient-and-control/) helps you settle what belongs to everyone and what to one person only."""
+So from the moment you add a repository to the plan, write in it as if anyone were reading. The lesson on [who should receive what](/en/academy/recipient-and-control/) helps you settle what belongs to everyone and what to one person only."""
 id = "article-day"
 title = "What you write behind closed doors"
 
 [[extra.article.sections]]
 body = """
-Picture the day after it goes public, and the person who starts doing something with the code. If you can name them, you do not need the public. A [transfer of the repository](/grand-finale/en/connectors/release/repository-transfer-to-successor/) or an [encrypted copy of the code](/grand-finale/en/connectors/release/source-code-archive/) is enough. Both go to that person and open nothing to anybody else. Going public makes sense when you have no such person, or when everyone who relies on the library should be able to repair it for themselves.
+Picture the day after it goes public, and the person who starts doing something with the code. If you can name them, you do not need the public. A [transfer of the repository](/en/connectors/release/repository-transfer-to-successor/) or an [encrypted copy of the code](/en/connectors/release/source-code-archive/) is enough. Both go to that person and open nothing to anybody else. Going public makes sense when you have no such person, or when everyone who relies on the library should be able to repair it for themselves.
 
-The price is that you do not choose your readers. Nor does public code look after itself. If Marek writes nowhere that nobody stands behind the project any more, people will go on sending him bugs and waiting. A note on the [project's page](/grand-finale/en/connectors/release/github-pages-publication/) saves them more time than the code alone.
+The price is that you do not choose your readers. Nor does public code look after itself. If Marek writes nowhere that nobody stands behind the project any more, people will go on sending him bugs and waiting. A note on the [project's page](/en/connectors/release/github-pages-publication/) saves them more time than the code alone.
 
 A third option tends to be forgotten. Start a new repository, put only today's state of the files in it, and publish it now, without a plan. You lose the record of why things are written as they are. But that can be left to a successor in private."""
 id = "article-choose"
@@ -111,13 +111,13 @@ Marek found an old password in the history and removed it. He did well, but it m
 
 The second surprise is not in the files. Discussions and the logs of automated builds can become public too. Such a log often holds the address of an internal server, or a path that carries a client's name. A check of the code alone misses it.
 
-A stranger's eye is more likely to notice in time. Ask someone who never worked on the project to look for real people in the repository. Repeat it after a while, because what was added after the first check would go public too. It can be stopped only [until the hold ends](/grand-finale/en/rules/hold-and-stand-down/)."""
+A stranger's eye is more likely to notice in time. Ask someone who never worked on the project to look for real people in the repository. Repeat it after a while, because what was added after the first check would go public too. It can be stopped only [until the hold ends](/en/rules/hold-and-stand-down/)."""
 id = "article-trouble"
 title = "A deleted password that still works"
 
 [[extra.article.sections]]
 body = """
-Today's version makes no repository public and does not even simulate this step. What you can try is the part that matters around it: [stopping things during the hold](/grand-finale/en/simulate/confidential-bundle-release/). The [hold](/grand-finale/en/glossary/#hold) in the sample leaves 24 hours to think. For a step that cannot be undone you would probably find that too little. And instead of the usual two signatures you can ask for [the agreement of all the friends](/grand-finale/en/use-cases/cautious-policy/).
+Today's version makes no repository public and does not even simulate this step. What you can try is the part that matters around it: [stopping things during the hold](/en/simulate/confidential-bundle-release/). The [hold](/en/glossary/#hold) in the sample leaves 24 hours to think. For a step that cannot be undone you would probably find that too little. And instead of the usual two signatures you can ask for [the agreement of all the friends](/en/use-cases/cautious-policy/).
 
 Then download the repository with its whole history into an empty folder. The command `git log --all --format='%an %ae %cn %ce'` prints the names and addresses of the authors and of those who committed their changes. More names often stand in the commit messages themselves. The command `git log --all -p -S 'password'` finds the changes that added or removed that word. Repeat it with a client's name, a server's address and everything a stranger would look for first.
 
@@ -131,6 +131,15 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[extra.contract]
+issue = "I0327"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

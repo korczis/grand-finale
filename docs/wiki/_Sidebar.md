@@ -1,7 +1,7 @@
 **[[Grand Finale|Home]]** · technical wiki
 
 Every effect is simulated. Product story:
-[korczis.github.io/grand-finale/en](https://korczis.github.io/grand-finale/en/)
+[ifever.dev/en](https://ifever.dev/en/)
 
 **Product**
 - [[Features]]
@@ -40,8 +40,11 @@ Every effect is simulated. Product story:
 - `.github`
   - `ISSUE_TEMPLATE`
   - [workflows](github-workflows)
+- [assets](assets)
+  - [photos](assets-photos)
 - [crates](crates)
   - [gf-cli](crates-gf-cli)
+  - [gf-connect](crates-gf-connect)
   - [gf-engine](crates-gf-engine)
   - [gf-model](crates-gf-model)
   - [gf-wasm](crates-gf-wasm)
@@ -50,6 +53,7 @@ Every effect is simulated. Product story:
   - [wiki](docs-wiki)
 - [fixtures](fixtures)
   - [algoglyph](fixtures-algoglyph)
+  - [bindings](fixtures-bindings)
   - [plans](fixtures-plans)
   - [policies](fixtures-policies)
   - [safety](fixtures-safety)
@@ -60,7 +64,9 @@ Every effect is simulated. Product story:
   - [articles](registry-articles)
   - [catalog](registry-catalog)
   - [connectors](registry-connectors)
+  - [images](registry-images)
 - [scripts](scripts)
+  - [fixtures](scripts-fixtures)
   - [vendor](scripts-vendor)
 - [site](site)
   - [static](site-static)
@@ -73,6 +79,6 @@ Every effect is simulated. Product story:
 <!-- readme-index:wiki-tree:end -->
 
 **Elsewhere**
-- [Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/)
-- [Simulations](https://korczis.github.io/grand-finale/en/simulate/)
+- [Mechanisms and principles](https://ifever.dev/en/architecture/)
+- [Simulations](https://ifever.dev/en/simulate/)
 - [Source](https://github.com/korczis/grand-finale)

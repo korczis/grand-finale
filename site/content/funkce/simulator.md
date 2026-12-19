@@ -32,6 +32,7 @@ path = "funkce/simulator/"
 readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
+tables = true
 title_tag = "Simulátor s virtuálním časem · Grand Finale"
 view = "reference"
 
@@ -253,7 +254,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
@@ -327,6 +328,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/"
+key = "feature"
+kind = "link"
+sort = "simulátor s virtuálním časem"
+text = "Simulátor s virtuálním časem"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#use-cases"
+key = "situations"
+kind = "number"
+sort = "7"
+text = "7"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#audiences"
+key = "audiences"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/simulator.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/simulator/"
 
 [[extra.questions]]
 path = "otazky/#ready"
@@ -538,4 +721,4 @@ step = "simulace/vecerni-cesta-domu/?step=7#s7"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
-Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/grand-finale/slovnik/#challenge), [eskalace](/grand-finale/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/grand-finale/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.
+Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/slovnik/#challenge), [eskalace](/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.

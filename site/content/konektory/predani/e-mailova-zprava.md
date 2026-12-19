@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-email-message.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "email-message"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
@@ -94,9 +94,9 @@ q = "Můžu v e-mailu napsat, co se mi stalo?"
 body = """
 Jana píše doma u stolu, s čajem a v klidu. Její sestra Eva by zprávu otevřela úplně jinde: v tramvaji, jednou rukou, cestou do práce. Uvidí předmět a první dva řádky a podle nich se rozhodne, jestli číst dál. „Důležité sdělení“ vypadá jako podvod. „Evo, píše Jana: tři věci, se kterými potřebuju pomoct“ otevře.
 
-Druhé překvapení je čas. V ukázkovém [plánu](/grand-finale/slovnik/#plan) běží nejdřív 7 dní na odpověď, potom 3 dny pro přátele, pak se shodují servery a nakonec trvá 24 hodin [ochranná lhůta](/grand-finale/slovnik/#hold). Text sám je možná ještě z jara. Věty jako „teď jsem na hřebeni“ nebo „zítra měl přijít instalatér“ proto Evu jen spletou. Piš tak, aby to platilo kterýkoli den, a nahoru dej datum, kdy jsi to psal.
+Druhé překvapení je čas. V ukázkovém [plánu](/slovnik/#plan) běží nejdřív 7 dní na odpověď, potom 3 dny pro přátele, pak se shodují servery a nakonec trvá 24 hodin [ochranná lhůta](/slovnik/#hold). Text sám je možná ještě z jara. Věty jako „teď jsem na hřebeni“ nebo „zítra měl přijít instalatér“ proto Evu jen spletou. Piš tak, aby to platilo kterýkoli den, a nahoru dej datum, kdy jsi to psal.
 
-Taková zpráva také není lehčí verze předání. Simulovaný vzkaz s vlastním textem musí projít stejnými kroky jako [archiv pro Janina bratra](/grand-finale/scenare/predani-digitalniho-archivu/), i přes podpisy [přátel](/grand-finale/slovnik/#friend). Na rychlé „zavolej jí“ se tedy nehodí."""
+Taková zpráva také není lehčí verze předání. Simulovaný vzkaz s vlastním textem musí projít stejnými kroky jako [archiv pro Janina bratra](/scenare/predani-digitalniho-archivu/), i přes podpisy [přátel](/slovnik/#friend). Na rychlé „zavolej jí“ se tedy nehodí."""
 id = "article-day"
 title = "Eva ho otevře v tramvaji"
 
@@ -104,9 +104,9 @@ title = "Eva ho otevře v tramvaji"
 body = """
 E-mail vyhrává v jediné věci, zato důležité: dá se najít. Eva si ho může za měsíc vyhledat, vytisknout a odškrtávat v něm, co už zařídila. Komu zavolat kvůli nájmu, kdo se stará o kočku, u koho je pojistka. Jestli je tvoje zpráva seznam, se kterým bude někdo pracovat, jsi tu správně.
 
-Když má zpráva jen zazvonit a říct „něco na tebe čeká“, stačí [krátká SMS](/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/). Té si člověk všimne dřív a nic v ní nehledá. Když jde naopak o věty, které se čtou jednou a o samotě, patří do [osobního dopisu](/grand-finale/konektory/predani/osobni-dopisy/). Mezi účtenkami by působily divně.
+Když má zpráva jen zazvonit a říct „něco na tebe čeká“, stačí [krátká SMS](/konektory/predani/sms-oznameni-o-vyzvednuti/). Té si člověk všimne dřív a nic v ní nehledá. Když jde naopak o věty, které se čtou jednou a o samotě, patří do [osobního dopisu](/konektory/predani/osobni-dopisy/). Mezi účtenkami by působily divně.
 
-Dohledatelnost má svou cenu. Co najde Eva, najde i ten, kdo se k její poště dostane za pět let. Zkus proto u každého řádku jednoduchou otázku: vadilo by mi, kdyby tohle leželo v cizí schránce ještě dlouho po tom, co přestalo platit? Pokud ano, dej to mezi [dokumenty předané stranou](/grand-finale/konektory/predani/predani-soukromych-dokumentu/), nebo to neposílej vůbec."""
+Dohledatelnost má svou cenu. Co najde Eva, najde i ten, kdo se k její poště dostane za pět let. Zkus proto u každého řádku jednoduchou otázku: vadilo by mi, kdyby tohle leželo v cizí schránce ještě dlouho po tom, co přestalo platit? Pokud ano, dej to mezi [dokumenty předané stranou](/konektory/predani/predani-soukromych-dokumentu/), nebo to neposílej vůbec."""
 id = "article-choose"
 title = "Bude se k tomu někdo vracet?"
 
@@ -114,7 +114,7 @@ title = "Bude se k tomu někdo vracet?"
 body = """
 „Klíče jsou pod květináčem.“ Jana to myslí dobře. Jenže ta věta říká i to, že je byt prázdný a jak se do něj dostat. Eva ji v dobré víře přepošle tetě, ať zajde zalít kytky, a teta strýci. Od té chvíle nikdo neví, kdo všechno ji četl. Poškodit to přitom může i lidi, kteří o žádném plánu neslyšeli: souseda s náhradními klíči nebo kamarádku, o jejíž nemoci se Jana zmínila. Přeposlanou kopii nevezme zpátky Jana ani Eva. Napiš raději „klíče má ten, na kom jsme se domluvily“.
 
-Druhá nečekaná chvíle přijde hned potom. Eva klepne na Odpovědět a napíše: „Jano, kde jsi?“ Její zpráva odejde na adresu plánu a Janě do schránky nepřijde. Plán si z ní navíc nic nevezme, protože [za odpověď se počítá jen tvoje](/grand-finale/pravidla/vedome-potvrzeni/). Eva čeká a má strach.
+Druhá nečekaná chvíle přijde hned potom. Eva klepne na Odpovědět a napíše: „Jano, kde jsi?“ Její zpráva odejde na adresu plánu a Janě do schránky nepřijde. Plán si z ní navíc nic nevezme, protože [za odpověď se počítá jen tvoje](/pravidla/vedome-potvrzeni/). Eva čeká a má strach.
 
 A když se Jana za pár dní vrátí, druhý e-mail s omluvou sám neodejde. Předáním plán skončil. Uklidnit Evu musí Jana sama a zavolat jí dřív, než začne vybalovat."""
 id = "article-trouble"
@@ -124,9 +124,9 @@ title = "Nejmilejší věta je návod pro zloděje"
 body = """
 Tahle verze e-maily jen simuluje, takže Evě dnes nic neodejde. Přesto stojí za to zprávu napsat. Vezmi hotový text a u každé věty si řekni, proč by ji příjemce nemohl vědět už teď. Číslo na pojišťovnu, jméno veterináře, den, kdy se platí nájem: to všechno může Eva dostat dnes večer obyčejným e-mailem. Kdo má náhradní klíče, jí řekni radši po telefonu. Co zbude, je opravdová náplň plánu, a bývá toho překvapivě málo.
 
-Pokud máš účet Google, umí [správce neaktivního účtu](https://support.google.com/accounts/answer/3036546) poslat tvůj vzkaz vybraným lidem, když účet dlouho nikdo nepoužívá. To už funguje. Měj ale na paměti, že hlídá používání účtu, ne tebe. A [provoz na účtu není odpověď](/grand-finale/pravidla/aktivita-neni-potvrzeni/), třeba když se o tvoji poštu stará kolega.
+Pokud máš účet Google, umí [správce neaktivního účtu](https://support.google.com/accounts/answer/3036546) poslat tvůj vzkaz vybraným lidem, když účet dlouho nikdo nepoužívá. To už funguje. Měj ale na paměti, že hlídá používání účtu, ne tebe. A [provoz na účtu není odpověď](/pravidla/aktivita-neni-potvrzeni/), třeba když se o tvoji poštu stará kolega.
 
-Nakonec si pusť [předání rodinného archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a u posledního kroku si místo archivu představ svůj text. Dával by v tu chvíli ještě smysl? Co všechno si má člověk před odesláním ujasnit, projde s tebou lekce [o příjemci a o tom, kdo má poslední slovo](/grand-finale/akademie/prijemce-a-kontrola/)."""
+Nakonec si pusť [předání rodinného archivu](/simulace/predani-digitalniho-archivu/) a u posledního kroku si místo archivu představ svůj text. Dával by v tu chvíli ještě smysl? Co všechno si má člověk před odesláním ujasnit, projde s tebou lekce [o příjemci a o tom, kdo má poslední slovo](/akademie/prijemce-a-kontrola/)."""
 id = "article-today"
 title = "Půlku té zprávy pošli rovnou"
 
@@ -150,6 +150,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

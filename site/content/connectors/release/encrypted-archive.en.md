@@ -99,7 +99,7 @@ a = "They would know it at once, so they would not have to wait for any conditio
 q = "Would a password the recipient remembers not be enough?"
 
 [[extra.article.questions]]
-a = "No. It sees a valid signature and [closes the cycle](/grand-finale/en/glossary/#complete). The code from the check-in does the same, so [as long as a handover can be stopped](/grand-finale/en/topics/when-you-can-stop-it/), whoever reads your mail can do it too. If pressure is a real possibility, talk it over with [people who deal with it](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders) before you put a plan together."
+a = "No. It sees a valid signature and [closes the cycle](/en/glossary/#complete). The code from the check-in does the same, so [as long as a handover can be stopped](/en/topics/when-you-can-stop-it/), whoever reads your mail can do it too. If pressure is a real possibility, talk it over with [people who deal with it](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders) before you put a plan together."
 q = "Can the plan tell that somebody forced me to stand down?"
 
 [[extra.article.questions]]
@@ -112,19 +112,19 @@ The editor to whom Lea entrusted her archive has a file on their disk that they 
 
 From then on the archive is shut to them for good and nobody knows it. The editor feels ready. So does Lea.
 
-On her side, meanwhile, the material grows. Every new version means a new file, and soon the editor has several, with almost the same name. Lea cannot delete the old one from the editor's disk. She has to say which one counts and hope it gets written down. With a lock held by several people, most of the work is plain tidiness. That is why it pays for recipients to try out [their key](/grand-finale/en/actions/register-a-key/) now and then, even when there is nothing to open."""
+On her side, meanwhile, the material grows. Every new version means a new file, and soon the editor has several, with almost the same name. Lea cannot delete the old one from the editor's disk. She has to say which one counts and hope it gets written down. With a lock held by several people, most of the work is plain tidiness. That is why it pays for recipients to try out [their key](/en/actions/register-a-key/) now and then, even when there is nothing to open."""
 id = "article-day"
 title = "The file the editor forgot about"
 
 [[extra.article.sections]]
 body = """
-The answer to this question settles almost everything. "From nobody in particular" means that a [private document handover](/grand-finale/en/connectors/release/private-document-handover/) will do. A lock on the boiler manual only adds one more thing to lose, and the family will be standing in front of a closed file.
+The answer to this question settles almost everything. "From nobody in particular" means that a [private document handover](/en/connectors/release/private-document-handover/) will do. A lock on the boiler manual only adds one more thing to lose, and the family will be standing in front of a closed file.
 
-"From whoever runs the [plan](/grand-finale/en/glossary/#plan), or whoever finds the disk" is a good reason. As long as the content is readable, the person who looks after the computer can open it, and no agreement among [friends](/grand-finale/en/glossary/#friend) will stop them. That is what the design of the [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is aimed at. You pay for it in that nobody can help you out of a lost key.
+"From whoever runs the [plan](/en/glossary/#plan), or whoever finds the disk" is a good reason. As long as the content is readable, the person who looks after the computer can open it, and no agreement among [friends](/en/glossary/#friend) will stop them. That is what the design of the [encrypted bundle](/en/features/encrypted-bundle/) is aimed at. You pay for it in that nobody can help you out of a lost key.
 
 "From the editor, until the time comes" is the strictest answer. It is the main reason for holding the key back and splitting it among servers. Consider whether you really mean it. If you do not trust someone to wait, you probably do not trust what they will do with the material afterwards either.
 
-And there is an answer for which a lock is not enough: "Nobody may know that it exists." A cipher hides the content, not the file. Besides, a large archive need not lie with the recipients. It can be [in storage of your own](/grand-finale/en/connectors/release/object-storage-delivery/), where its operator can see it instead."""
+And there is an answer for which a lock is not enough: "Nobody may know that it exists." A cipher hides the content, not the file. Besides, a large archive need not lie with the recipients. It can be [in storage of your own](/en/connectors/release/object-storage-delivery/), where its operator can see it instead."""
 id = "article-choose"
 title = "From whom are you locking it?"
 
@@ -134,7 +134,7 @@ The lawyer is travelling to a conference, and at the border somebody asks them t
 
 At the counter there is nothing more you can do about it. Beforehand there is. Ask the recipients where they travel, and whether the file may be on their computer or should stay at home. And leave them free to refuse. Somebody who holds another person's secret without knowing it never had a choice.
 
-The second trouble comes only after the opening. Inside are the names of people who confided in Lea. They know nothing of the archive, and a released key will not ask them anything. They are the ones a handover can hurt most, and it cannot be taken back. The lock does not tell the editor what may be printed, and once open it hides no names. Replace them with labels before you lock it. Put only rules on the first page, never a list of people. How somebody who works with sources every day thinks about them is shown on the page for [human rights defenders](/grand-finale/en/for/human-rights-defenders/). What the plan itself cannot protect is listed in the [threat model](/grand-finale/en/architecture/threat-model/)."""
+The second trouble comes only after the opening. Inside are the names of people who confided in Lea. They know nothing of the archive, and a released key will not ask them anything. They are the ones a handover can hurt most, and it cannot be taken back. The lock does not tell the editor what may be printed, and once open it hides no names. Replace them with labels before you lock it. Put only rules on the first page, never a list of people. How somebody who works with sources every day thinks about them is shown on the page for [human rights defenders](/en/for/human-rights-defenders/). What the plan itself cannot protect is listed in the [threat model](/en/architecture/threat-model/)."""
 id = "article-trouble"
 title = "A password you really do not have"
 
@@ -144,7 +144,7 @@ Locking a file for one person is possible today. Tools such as GnuPG or age encr
 
 So try out the half that works. Once the editor has made a key, send them a locked soup recipe. After a while send another. If the second one will not open, the key has gone missing somewhere, and you found out over soup and not over evidence. Read the fingerprint of the key out loud to each other, or you do not know for whom you are locking.
 
-Real material should go to a newsroom only through a [channel](/grand-finale/en/glossary/#channel) the newsroom itself offers, and some accept documents through [SecureDrop](https://securedrop.org/). What you can practise here is something else: how to stop a handover. [Petra manages it in the simulation](/grand-finale/en/simulate/confidential-bundle-release/) in the middle of the 24-hour [hold](/grand-finale/en/glossary/#hold), when every condition had already been met. While you watch, try to say where your own key is."""
+Real material should go to a newsroom only through a [channel](/en/glossary/#channel) the newsroom itself offers, and some accept documents through [SecureDrop](https://securedrop.org/). What you can practise here is something else: how to stop a handover. [Petra manages it in the simulation](/en/simulate/confidential-bundle-release/) in the middle of the 24-hour [hold](/en/glossary/#hold), when every condition had already been met. While you watch, try to say where your own key is."""
 id = "article-today"
 title = "A lock knows the person, not the time"
 
@@ -175,6 +175,19 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
+
+[extra.contract]
+issue = "I0341"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
 
 [[extra.crumbs]]
 label = "Home"

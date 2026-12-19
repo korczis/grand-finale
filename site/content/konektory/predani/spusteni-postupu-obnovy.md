@@ -91,15 +91,15 @@ Každé ráno přijde zpráva: záloha proběhla v pořádku. Časem ji přesmě
 
 S přístupy je to podobné. Minulý týden ses přihlásil z tabletu, předtím z počítače u rodičů a loni z notebooku, který jsi pak prodal. Některá z těch přihlášení možná ještě platí. Nic se neděje, dokud se neděje nic. Seznam všech dveří, které jsi otevřel a nezavřel, ti nikdo sám neukáže.
 
-Postup obnovy na těchhle dvou věcech stojí. Zavřel by dveře a přepnul provoz na zálohu. Když nevíš, které dveře to jsou a jestli záloha drží, automat jen rychleji zjistí, že to nefunguje. V běžném týdnu proto neudržuješ žádný [plán](/grand-finale/slovnik/#plan), nýbrž dva seznamy: co se má zavřít a z čeho se má obnovovat. Kdo je má v pořádku, je na tom dobře, i kdyby si [plán nikdy nepostavil](/grand-finale/akce/sestavit-plan/)."""
+Postup obnovy na těchhle dvou věcech stojí. Zavřel by dveře a přepnul provoz na zálohu. Když nevíš, které dveře to jsou a jestli záloha drží, automat jen rychleji zjistí, že to nefunguje. V běžném týdnu proto neudržuješ žádný [plán](/slovnik/#plan), nýbrž dva seznamy: co se má zavřít a z čeho se má obnovovat. Kdo je má v pořádku, je na tom dobře, i kdyby si [plán nikdy nepostavil](/akce/sestavit-plan/)."""
 id = "article-day"
 title = "Zelený e-mail, který nikdo nečte"
 
 [[extra.article.sections]]
 body = """
-Spočítej si to na vzorovém plánu. [Okno](/grand-finale/slovnik/#window) na odpověď má 7 dní, [přátelé](/grand-finale/slovnik/#friend) pak 3 dny. Potom se shodují servery a nakonec běží [ochranná lhůta](/grand-finale/slovnik/#hold). Teprve po ní by se něco spustilo. Když ti spadne server v úterý ráno, do té doby odejde většina zákazníků. Na výpadek patří dohled a kolega s telefonem, ne plán pro případ tvého ticha.
+Spočítej si to na vzorovém plánu. [Okno](/slovnik/#window) na odpověď má 7 dní, [přátelé](/slovnik/#friend) pak 3 dny. Potom se shodují servery a nakonec běží [ochranná lhůta](/slovnik/#hold). Teprve po ní by se něco spustilo. Když ti spadne server v úterý ráno, do té doby odejde většina zákazníků. Na výpadek patří dohled a kolega s telefonem, ne plán pro případ tvého ticha.
 
-Co tedy na plán zbývá? Věci, kterým pár týdnů neuškodí: zavřít přístupy, o které se už nikdo nestará, a předat správu tomu, kdo zůstal. Často stačí [jediný krok](/grand-finale/konektory/predani/spusteni-schvaleneho-postupu/), který se snáz zkouší. A když máš kolegu, kterému věříš, je nejlepší obnovou on sám a k tomu [přehled provozu](/grand-finale/konektory/predani/provozni-predani/).
+Co tedy na plán zbývá? Věci, kterým pár týdnů neuškodí: zavřít přístupy, o které se už nikdo nestará, a předat správu tomu, kdo zůstal. Často stačí [jediný krok](/konektory/predani/spusteni-schvaleneho-postupu/), který se snáz zkouší. A když máš kolegu, kterému věříš, je nejlepší obnovou on sám a k tomu [přehled provozu](/konektory/predani/provozni-predani/).
 
 Pozor na to, komu by omyl ublížil. Přepnutím na zálohu může zmizet všechno, co přibylo po ní: objednávka, lékařský záznam, zpráva od člověka v nouzi. Ti lidé to zjistí až ve chvíli, kdy to budou potřebovat. Zpátky se to nedá složit, protože nikdo neví, co chybí."""
 id = "article-choose"
@@ -109,9 +109,9 @@ title = "Vydrží to tak dlouho čekat?"
 body = """
 Postup odvolá tvoje přístupy, přesně jak jsi chtěl. Druhý den neproběhne záloha. Nikdo na ni nesáhl, jen se celé roky spouštěla pod tvým jménem, protože jsi ji kdysi nastavil ze svého účtu. Se stejným účtem možná zhasne i odesílání faktur a obnova certifikátu. Ochrana před jedním rizikem nadělala tři nová.
 
-Na papíře to nepoznáš, protože správce takové vazby sám nevidí. Pomůže zkouška. Ať ti kolega nejdřív ukáže, že tě umí pustit zpátky. Pak si na jedno odpoledne zakaž vlastní účet a sledujte, co přestane fungovat. Co se ozve, převeď na účet, který nepatří žádnému člověku. Teprve pak má smysl nějaké [odvolání](/grand-finale/slovnik/#stand-down) plánovat.
+Na papíře to nepoznáš, protože správce takové vazby sám nevidí. Pomůže zkouška. Ať ti kolega nejdřív ukáže, že tě umí pustit zpátky. Pak si na jedno odpoledne zakaž vlastní účet a sledujte, co přestane fungovat. Co se ozve, převeď na účet, který nepatří žádnému člověku. Teprve pak má smysl nějaké [odvolání](/slovnik/#stand-down) plánovat.
 
-Druhá překvapivá chvíle přijde při velkém výpadku. Právě tehdy bys obnovu čekal, jenže když nejde ověřit, že cesty k tobě fungovaly, plán nic nespustí. Řídí se pravidlem, že [neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/). Tebe to chrání před zamčenými dveřmi. Servery tím ale nikdo nezachrání, a proto v krajích, [kde vypadává spojení](/grand-finale/pro-koho/konfliktni-oblasti/), potřebuješ člověka na místě. Dej mu jen nejmenší nutný přístup a nejdřív se zeptej, jestli ho chce: kdo tam drží klíč k serverům, může být sám terčem."""
+Druhá překvapivá chvíle přijde při velkém výpadku. Právě tehdy bys obnovu čekal, jenže když nejde ověřit, že cesty k tobě fungovaly, plán nic nespustí. Řídí se pravidlem, že [neznámý stav není ticho](/pravidla/neznamy-stav/). Tebe to chrání před zamčenými dveřmi. Servery tím ale nikdo nezachrání, a proto v krajích, [kde vypadává spojení](/pro-koho/konfliktni-oblasti/), potřebuješ člověka na místě. Dej mu jen nejmenší nutný přístup a nejdřív se zeptej, jestli ho chce: kdo tam drží klíč k serverům, může být sám terčem."""
 id = "article-trouble"
 title = "Zamkl tvoje dveře a vypnul zálohy"
 
@@ -121,7 +121,7 @@ Plán dnes žádnou obnovu nespustí. Je to návrh a simulace ho nezná. Nejlep�
 
 Potom projdi nastavení hlavních služeb a najdi seznam přihlášených zařízení. Odhlas, co nepoznáváš. Zabere to chvíli a uděláš tím dnes přesně to, co by plán jednou dělal za tebe.
 
-V simulaci si pusť [obnovu po výpadku sítě](/grand-finale/simulace/obnova-po-ztrate-spojeni/), jen ať tě nezmate název. Neobnovuje se v ní žádný server. Vidíš plán, který po návratu spojení teprve zjišťuje, jestli jeho servery mluví o tomtéž. Jeden [měl po výpadku sítě starší pohled](/grand-finale/scenare/obnova-po-ztrate-spojeni/), a celé první kolo proto propadlo. Vezmi si z toho otázku pro sebe: jak poznáš, že záloha není jen starší pohled na to, co lidé zapsali dnes ráno? Co je na takové shodě skutečné a co jen návrh, vysvětluje stránka o [spolupráci více serverů](/grand-finale/architektura/distribuovana-koordinace/)."""
+V simulaci si pusť [obnovu po výpadku sítě](/simulace/obnova-po-ztrate-spojeni/), jen ať tě nezmate název. Neobnovuje se v ní žádný server. Vidíš plán, který po návratu spojení teprve zjišťuje, jestli jeho servery mluví o tomtéž. Jeden [měl po výpadku sítě starší pohled](/scenare/obnova-po-ztrate-spojeni/), a celé první kolo proto propadlo. Vezmi si z toho otázku pro sebe: jak poznáš, že záloha není jen starší pohled na to, co lidé zapsali dnes ráno? Co je na takové shodě skutečné a co jen návrh, vysvětluje stránka o [spolupráci více serverů](/architektura/distribuovana-koordinace/)."""
 id = "article-today"
 title = "Obnov něco dřív, než to bude potřeba"
 
@@ -138,6 +138,15 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
+
+[extra.contract]
+issue = "I0338"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

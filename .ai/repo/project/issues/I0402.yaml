@@ -1,0 +1,25 @@
+id: I0402
+milestone: M017
+title: "The defensive catalog in the existing registries: group, trigger, evidence, effect and recovery policy, derived status"
+slug: defense-catalog
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Extend use_cases.toml (and its xtask types) with the defensive fields, refuse unknown keys in safety policies, and derive each scenario's capability status from the engine and its run."
+why: "The owner's brief of 2026-12-19, 'Grand Finale — obranné scénáře, jednotné šablony a fotorealistické ilustrace' (session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7)."
+scope:
+  - "registry/"
+  - "xtask/"
+  - "site/front-matter.schema.json"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A use case's status is derived, never typed"
+  - "A missing evidence or recovery policy is refused"
+  - "Both languages state the same status and limits"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the pinned run, the page and its photograph on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

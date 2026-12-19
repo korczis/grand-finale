@@ -82,14 +82,14 @@ a = "Assume that they can. On GitHub, webhooks, stored secrets and deploy keys s
 q = "Do the deployment keys go along with the repository?"
 
 [[extra.article.questions]]
-a = "You can stop the plan until the [hold](/grand-finale/en/rules/hold-and-stand-down/) ends, with a [stand-down](/grand-finale/en/glossary/#stand-down) or a valid late answer. Marek's [hold](/grand-finale/en/glossary/#hold) lasts 72 hours. But the same code from your mail can also be sent by whoever reads it. After that, all that counts is whether the successor has accepted the request."
+a = "You can stop the plan until the [hold](/en/rules/hold-and-stand-down/) ends, with a [stand-down](/en/glossary/#stand-down) or a valid late answer. Marek's [hold](/en/glossary/#hold) lasts 72 hours. But the same code from your mail can also be sent by whoever reads it. After that, all that counts is whether the successor has accepted the request."
 q = "Until when can I stop the transfer?"
 
 [[extra.article.sections]]
 body = """
 Somebody from the association writes that a tool shows an error. Tomáš fixes it in the evening and nobody else hears of it. That is how it goes while he is the only one. After a transfer the same report would come to Jana. With it would come a request for access from a person she does not know, and a warning that one of the libraries in use has a hole.
 
-Owning a repository, then, mostly means answering. Tomáš should ask Jana whether she has time for it, and what she will do once she has none. Closing the project decently is an acceptable answer too, she only has to know it in advance. In the [plan](/grand-finale/en/glossary/#plan) she is a [recipient](/grand-finale/en/people/recipient/), so she signs nothing in it and does not decide when the transfer comes.
+Owning a repository, then, mostly means answering. Tomáš should ask Jana whether she has time for it, and what she will do once she has none. Closing the project decently is an acceptable answer too, she only has to know it in advance. In the [plan](/en/glossary/#plan) she is a [recipient](/en/people/recipient/), so she signs nothing in it and does not decide when the transfer comes.
 
 It concerns somebody else as well. The members wrote their reports to Tomáš. With the transfer their messages end up with Jana, and nobody asked them. If there are names or addresses in them, tidy them up first."""
 id = "article-day"
@@ -97,11 +97,11 @@ title = "Jana inherits a queue of questions, not code"
 
 [[extra.article.sections]]
 body = """
-If Jana received only a copy and started a repository of her own, what would break? If nothing, a [source code archive](/grand-finale/en/connectors/release/source-code-archive/) is enough for her. A transfer pays off when installation guides, links and other people's programs point to the old address. Code can be copied. An address cannot, and it is the address you transfer for.
+If Jana received only a copy and started a repository of her own, what would break? If nothing, a [source code archive](/en/connectors/release/source-code-archive/) is enough for her. A transfer pays off when installation guides, links and other people's programs point to the old address. Code can be copied. An address cannot, and it is the address you transfer for.
 
-The price is high. Once accepted, the project belongs to Jana, and on his return Tomáš would have to ask her for it. He keeps only the access Jana chooses to leave him, even for the bugs he would fix fastest. An [invited collaborator](/grand-finale/en/connectors/release/collaborator-access-grant/) fixes a bug just as well, and that access can be taken away again. Turn to a transfer only where a fix is not enough: someone has to change settings, bring in people and decide what comes next.
+The price is high. Once accepted, the project belongs to Jana, and on his return Tomáš would have to ask her for it. He keeps only the access Jana chooses to leave him, even for the bugs he would fix fastest. An [invited collaborator](/en/connectors/release/collaborator-access-grant/) fixes a bug just as well, and that access can be taken away again. Turn to a transfer only where a fix is not enough: someone has to change settings, bring in people and decide what comes next.
 
-Besides, the tools belong to the association more than to Tomáš. He can move them under an organisation now and add a second administrator. Then there is nothing to transfer and nothing to wait for. How somebody with other people's projects resting on them thinks about such a choice is described on the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+Besides, the tools belong to the association more than to Tomáš. He can move them under an organisation now and add a second administrator. Then there is nothing to transfer and nothing to wait for. How somebody with other people's projects resting on them thinks about such a choice is described on the page for [maintainers and founders](/en/for/maintainers-and-founders/)."""
 id = "article-choose"
 title = "Does the address matter, or the code?"
 
@@ -109,7 +109,7 @@ title = "Does the address matter, or the code?"
 body = """
 Tomáš verified Jana's account with care and wrote its name into the plan. Later Jana changed it. On many services the old name becomes free and anyone can take it. The plan does not know. It would ask for a transfer to the name it has, and a stranger would only need to accept. Nobody would have broken into anything.
 
-An ordinary agreement helps: Jana knows that she is named in the plan and reports the change. Before every signature Tomáš looks at her profile and rings her to ask whether it is still hers. A corrected name counts only once he [signs a new version of the plan](/grand-finale/en/rules/authorized-revision/).
+An ordinary agreement helps: Jana knows that she is named in the plan and reports the change. Before every signature Tomáš looks at her profile and rings her to ask whether it is still hers. A corrected name counts only once he [signs a new version of the plan](/en/rules/authorized-revision/).
 
 The second trap waits for the one who comes back. After a transfer the old address usually leads on to the new one. But if Tomáš, out of habit, starts a repository with the same name, that redirect may end and every link will lead to his empty folder. Before he starts anything, he should ring Jana."""
 id = "article-trouble"
@@ -117,7 +117,7 @@ title = "Jana has renamed her account"
 
 [[extra.article.sections]]
 body = """
-The plan transfers no repository today. It only simulates, and what it simulates is handing over a document. You can see the whole path with a [made-up family archive](/grand-finale/en/simulate/digital-archive-handover/). Closest to your situation is [Marek's library](/grand-finale/en/use-cases/project-handover-to-successor/), where the successor gets a written procedure and the rights stay where they were.
+The plan transfers no repository today. It only simulates, and what it simulates is handing over a document. You can see the whole path with a [made-up family archive](/en/simulate/digital-archive-handover/). Closest to your situation is [Marek's library](/en/use-cases/project-handover-to-successor/), where the successor gets a written procedure and the rights stay where they were.
 
 A real transfer, though, is something you can try with your successor by hand. Start a repository that does not matter, put one report in it and transfer it. You will both see where the request turns up, how long it stays valid, what happens to the old address and what your successor suddenly lacks. Then have them transfer it back. That is worth knowing too: only they can return a project.
 
@@ -138,6 +138,15 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[extra.contract]
+issue = "I0328"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

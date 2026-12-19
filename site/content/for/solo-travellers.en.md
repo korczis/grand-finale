@@ -120,7 +120,7 @@ a = "It has no switch with a return date. The plan runs only in a signed version
 q = "Can I simply switch the plan off for the hike?"
 
 [[extra.article.questions]]
-a = "Yes. The sample plan also asks by mail, so you only need to open your mailbox and [answer with the code from the e-mail](/grand-finale/en/connectors/detection/email-check-in/). That closes the cycle even after the deadline, as long as it is still running. Check at home that you can get into your mail without a login SMS, which would not come through at the hut."
+a = "Yes. The sample plan also asks by mail, so you only need to open your mailbox and [answer with the code from the e-mail](/en/connectors/detection/email-check-in/). That closes the cycle even after the deadline, as long as it is still running. Check at home that you can get into your mail without a login SMS, which would not come through at the hut."
 q = "The hut has no signal but it does have wi-fi. Does that help?"
 
 [[extra.article.questions]]
@@ -133,13 +133,13 @@ q = "Is such a plan any good for an afternoon walk?"
 
 [[extra.article.sections]]
 body = """
-Klára hikes alone. She always tells people at home when she will be back, and whoever hears it does not wonder until then. She treated the [plan](/grand-finale/en/glossary/#plan) the same way: before she packed, she signed that the next [cycle](/grand-finale/en/glossary/#cycle) should do nothing. To her, that settled it.
+Klára hikes alone. She always tells people at home when she will be back, and whoever hears it does not wonder until then. She treated the [plan](/en/glossary/#plan) the same way: before she packed, she signed that the next [cycle](/en/glossary/#cycle) should do nothing. To her, that settled it.
 
-But a person understands context and a plan does not. To the plan every cycle is a new matter, and a [stand-down](/grand-finale/en/glossary/#stand-down) faces one question: is the cycle it belongs to running? At that time it was not. The signature was genuine, only too early, so the plan did not count it. When the new cycle began, nothing was in its way.
+But a person understands context and a plan does not. To the plan every cycle is a new matter, and a [stand-down](/en/glossary/#stand-down) faces one question: is the cycle it belongs to running? At that time it was not. The signature was genuine, only too early, so the plan did not count it. When the new cycle began, nothing was in its way.
 
-It looks like red tape. But imagine a signature that worked for ever and for everything. You stop something with it in spring, forget about it, and in autumn the plan stays quiet just when you need it. That is why every piece of evidence is [tied to one plan and one cycle](/grand-finale/en/rules/evidence-binding/).
+It looks like red tape. But imagine a signature that worked for ever and for everything. You stop something with it in spring, forget about it, and in autumn the plan stays quiet just when you need it. That is why every piece of evidence is [tied to one plan and one cycle](/en/rules/evidence-binding/).
 
-This page is about a plan that hands something over at its end. If you only want a sister or a [friend](/grand-finale/en/glossary/#friend) to look for you after a long silence, [another Klára and her month out of contact](/grand-finale/en/for/away-for-a-while/) will suit you better."""
+This page is about a plan that hands something over at its end. If you only want a sister or a [friend](/en/glossary/#friend) to look for you after a long silence, [another Klára and her month out of contact](/en/for/away-for-a-while/) will suit you better."""
 id = "article-why"
 title = "Why a signature from home stopped nothing"
 
@@ -147,25 +147,25 @@ title = "Why a signature from home stopped nothing"
 body = """
 The good news is that you can prepare the plan for a hike. Just not the way Klára tried. You have three options:
 
-1. **Answer, then set off.** [Check-ins go out every 14 days](/grand-finale/en/features/regular-check-ins/). Once you have answered, you are free until the next one, and then for the whole of its [window](/grand-finale/en/glossary/#window). A shorter hike fits in with no change at all.
-2. **Set a longer window.** In the sample plan there are 7 days to answer. If you will be out longer, change it at home and [sign the new version](/grand-finale/en/actions/revise-a-plan/). An unsigned change does not count, and the plan stands still with it.
-3. **Stand down right after the start.** When [a new cycle begins](/grand-finale/en/activity/cycle-opened/) and you still have signal, a stand-down closes it before the plan asks anyone. You know the starting day in advance.
+1. **Answer, then set off.** [Check-ins go out every 14 days](/en/features/regular-check-ins/). Once you have answered, you are free until the next one, and then for the whole of its [window](/en/glossary/#window). A shorter hike fits in with no change at all.
+2. **Set a longer window.** In the sample plan there are 7 days to answer. If you will be out longer, change it at home and [sign the new version](/en/actions/revise-a-plan/). An unsigned change does not count, and the plan stands still with it.
+3. **Stand down right after the start.** When [a new cycle begins](/en/activity/cycle-opened/) and you still have signal, a stand-down closes it before the plan asks anyone. You know the starting day in advance.
 
-It is easy to work out how much room you have. For Klára it is 7 days to answer, then 3 days for her friends, and at the end a [hold](/grand-finale/en/glossary/#hold) of 24 hours. Compare that with your longest stretch without signal, and add some bad weather. If it only just fits, it does not fit. And go mainly by the first number: once it has passed, your friends start looking for you and worrying.
+It is easy to work out how much room you have. For Klára it is 7 days to answer, then 3 days for her friends, and at the end a [hold](/en/glossary/#hold) of 24 hours. Compare that with your longest stretch without signal, and add some bad weather. If it only just fits, it does not fit. And go mainly by the first number: once it has passed, your friends start looking for you and worrying.
 
-Then look into your rucksack. A stand-down is signed with a key. If yours is only on the computer at home, signal at the hut will not help. Luckily there is a simpler backup: a late answer with the [code from the SMS](/grand-finale/en/connectors/detection/sms-check-in/) [closes the cycle](/grand-finale/en/glossary/#complete) too, and a phone is enough for it. The [lesson on deciding before you leave](/grand-finale/en/academy/plan-ahead/) helps you settle where your key is and what you really need from the plan."""
+Then look into your rucksack. A stand-down is signed with a key. If yours is only on the computer at home, signal at the hut will not help. Luckily there is a simpler backup: a late answer with the [code from the SMS](/en/connectors/detection/sms-check-in/) [closes the cycle](/en/glossary/#complete) too, and a phone is enough for it. The [lesson on deciding before you leave](/en/academy/plan-ahead/) helps you settle where your key is and what you really need from the plan."""
 id = "article-setup"
 title = "What works before a hike instead of a stand-down"
 
 [[extra.article.sections]]
 body = """
-Klára answered the first check-in within 1 day. Then she called off the next cycle with a signed stand-down and went to pack. The new cycle began on [schedule](/grand-finale/en/glossary/#schedule). By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
+Klára answered the first check-in within 1 day. Then she called off the next cycle with a signed stand-down and went to pack. The new cycle began on [schedule](/en/glossary/#schedule). By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
 
 The plan asked her friends. Ana signed that she had not been able to contact Klára, and Ben signed the same 6 hours later. Two signatures were enough, but the plan still let the friends' window run to its end. Only then did the nodes speak up. When two of the three nodes agreed, a hold of 24 hours began.
 
-Then Klára walked into a hut and her phone came back to life. The nodes had agreed 11 hours earlier. She sent exactly the stand-down she had signed at home. Same text, same signature. The only difference was that the cycle was now running. The plan closed it and nobody got anything. That the last word is Klára's, and not the nodes', is down to the rule on [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/).
+Then Klára walked into a hut and her phone came back to life. The nodes had agreed 11 hours earlier. She sent exactly the stand-down she had signed at home. Same text, same signature. The only difference was that the cycle was now running. The plan closed it and nobody got anything. That the last word is Klára's, and not the nodes', is down to the rule on [the hold and the stand-down](/en/rules/hold-and-stand-down/).
 
-Find those two places in the [simulation of both stand-downs](/grand-finale/en/simulate/planned-absence/) and compare them. After the first one everything goes on just as if nobody had sent it. After the second the story stops in mid-step."""
+Find those two places in the [simulation of both stand-downs](/en/simulate/planned-absence/) and compare them. After the first one everything goes on just as if nobody had sent it. After the second the story stops in mid-step."""
 id = "article-course"
 title = "Two identical stand-downs, two different results"
 
@@ -173,9 +173,9 @@ title = "Two identical stand-downs, two different results"
 body = """
 Klára's story ended well only because the signal came in time. Had a storm kept her on the far side of the ridge for a night longer, the hold could have ended before she got to a phone. In the simulation a handover would then have followed. A stand-down that comes afterwards is only written down and takes nothing back. So do not count on making it. Count on a window that is longer than your hike, with some to spare.
 
-The plan will not help you with that on its own. It checks gateways and servers, not weather and terrain. Your silence looks like any other, and nobody will wait longer because of it. [When to ask your friends and how long to wait](/grand-finale/en/features/escalation-and-grace/) is something you have to teach it beforehand.
+The plan will not help you with that on its own. It checks gateways and servers, not weather and terrain. Your silence looks like any other, and nobody will wait longer because of it. [When to ask your friends and how long to wait](/en/features/escalation-and-grace/) is something you have to teach it beforehand.
 
-One more trap: one stand-down closes one cycle. From the hut Klára stopped the one that was running. Had she walked on, the next check-in would have gone out on its usual date and it would all have begun again. For a long crossing, one signed change is better than a handful of stand-downs. And if you are simply late, [an ordinary answer after the deadline](/grand-finale/en/use-cases/late-reply/) will do."""
+One more trap: one stand-down closes one cycle. From the hut Klára stopped the one that was running. Had she walked on, the next check-in would have gone out on its usual date and it would all have begun again. For a long crossing, one signed change is better than a handful of stand-downs. And if you are simply late, [an ordinary answer after the deadline](/en/use-cases/late-reply/) will do."""
 id = "article-trouble"
 title = "What if Klára had not made it to the hut in time"
 
@@ -183,11 +183,11 @@ title = "What if Klára had not made it to the hut in time"
 body = """
 Ana and Ben did nothing wrong. They tried to contact Klára, failed, and signed it truthfully. Yet it was their two signatures that moved the plan on. One sentence before she left would have spared them: "I'll be up there without signal until Sunday, then I'll ring."
 
-Friends have three days to answer, and nobody makes them sign on the first evening. If they know you mean to call from the valley, they can try again. As soon as one of them really gets through to you, they [sign that](/grand-finale/en/connectors/detection/trusted-friend-attestation/) and the cycle ends. But never ask them to sign for a talk that did not take place. Next time their signature would mean nothing.
+Friends have three days to answer, and nobody makes them sign on the first evening. If they know you mean to call from the valley, they can try again. As soon as one of them really gets through to you, they [sign that](/en/connectors/detection/trusted-friend-attestation/) and the cycle ends. But never ask them to sign for a talk that did not take place. Next time their signature would mean nothing.
 
 Call them from the hut as well. A stand-down is a message to the plan, not to people, and Ana and Ben would otherwise be left with nothing but an unanswered call.
 
-Finally, talk to the person who would be given something at the end. They should know that the decision is yours until the last moment, and that getting nothing is a normal outcome. The [lesson on the recipient and the limits](/grand-finale/en/academy/recipient-and-control/) covers how to choose them. You may like the idea of a short note to your sister at once and the documents only later. The plan cannot do that yet: [separate conditions for each step](/grand-finale/en/features/separate-effect-conditions/) are only a proposal."""
+Finally, talk to the person who would be given something at the end. They should know that the decision is yours until the last moment, and that getting nothing is a normal outcome. The [lesson on the recipient and the limits](/en/academy/recipient-and-control/) covers how to choose them. You may like the idea of a short note to your sister at once and the documents only later. The plan cannot do that yet: [separate conditions for each step](/en/features/separate-effect-conditions/) are only a proposal."""
 id = "article-people"
 title = "What to tell Ana and Ben before you switch off your phone"
 
@@ -199,7 +199,7 @@ Anyone who walks alone mostly needs one person in the valley. That person should
 
 If something happens, call [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112). It works all over the European Union, and the call may get through on another operator's network than yours.
 
-Come back to the plan when you are dry again. A good start is the overview of [when everything can be stopped](/grand-finale/en/topics/when-you-can-stop-it/) and the page on [how to sign a stand-down](/grand-finale/en/actions/stand-down/). It is nicer to find that out at the kitchen table than behind a hut with one bar of signal."""
+Come back to the plan when you are dry again. A good start is the overview of [when everything can be stopped](/en/topics/when-you-can-stop-it/) and the page on [how to sign a stand-down](/en/actions/stand-down/). It is nicer to find that out at the kitchen table than behind a hut with one bar of signal."""
 id = "article-elsewhere"
 title = "Who really helps you in the mountains"
 
@@ -349,6 +349,13 @@ title = "Regular check-ins"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-solo-travellers.webp"
+width = 768
 
 [extra.opens]
 label = "Timeline"

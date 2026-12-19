@@ -82,7 +82,7 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.article.questions]]
-a = "Only if you raise the number of signatures along with the number of people. With five friends and two signatures it is enough for two to be wrong, and the others may never notice. For finding you, on the other hand, more people help: the chance grows that one of them really gets through and [closes the cycle](/grand-finale/en/glossary/#complete)."
+a = "Only if you raise the number of signatures along with the number of people. With five friends and two signatures it is enough for two to be wrong, and the others may never notice. For finding you, on the other hand, more people help: the chance grows that one of them really gets through and [closes the cycle](/en/glossary/#complete)."
 q = "Is it better to have more than three friends in the plan?"
 
 [[extra.article.questions]]
@@ -91,11 +91,11 @@ q = "Do friends learn who else the plan is asking?"
 
 [[extra.article.sections]]
 body = """
-Ben once promised Jana that he would be in her [plan](/grand-finale/en/glossary/#plan). He gave her the public half of his key and went back to his own affairs. Jana answers for herself, so nobody asks Ben anything. He does not even get a message that all is well. After a while he thinks of that promise about as often as of the spare keys he keeps for a neighbour.
+Ben once promised Jana that he would be in her [plan](/en/glossary/#plan). He gave her the public half of his key and went back to his own affairs. Jana answers for herself, so nobody asks Ben anything. He does not even get a message that all is well. After a while he thinks of that promise about as often as of the spare keys he keeps for a neighbour.
 
-Now imagine that he buys a new phone. The photographs move over by themselves, the signing key does not. It bothers nobody until the day Jana misses her [window](/grand-finale/en/glossary/#window). From then on her [friends](/grand-finale/en/glossary/#friend) have 3 days. Ben runs into Jana at the shop straight away, they chat for a while, and he has nothing to sign it with.
+Now imagine that he buys a new phone. The photographs move over by themselves, the signing key does not. It bothers nobody until the day Jana misses her [window](/en/glossary/#window). From then on her [friends](/en/glossary/#friend) have 3 days. Ben runs into Jana at the shop straight away, they chat for a while, and he has nothing to sign it with.
 
-He can make a new key in a moment, but the plan still holds the old one. Only Jana may replace it, and then she has to [sign the plan again](/grand-finale/en/actions/revise-a-plan/). This time it can still be saved: he is standing right in front of her, so she can answer for herself. Next time he may not be so lucky."""
+He can make a new key in a moment, but the plan still holds the old one. Only Jana may replace it, and then she has to [sign the plan again](/en/actions/revise-a-plan/). This time it can still be saved: he is standing right in front of her, so she can answer for herself. Next time he may not be so lucky."""
 id = "article-day"
 title = "A part that is easy to forget"
 
@@ -105,7 +105,7 @@ Two signatures out of three sound like insurance. They are, but only if two diff
 
 So ask one question about every name: how would they look for me if I did not pick up? A good three gives three different answers. One walks over to your door, another asks at work, the third knows the crowd at the climbing wall. They need not be the three closest people you have.
 
-Such variety has a price. You must tell the three more about your life, and accept that they do not know one another. Whom a hospital would ring first is [another question and another person](/grand-finale/en/connectors/detection/emergency-contact/). If you fear that one of them might profit from your silence, look for [a witness who gets nothing from the plan](/grand-finale/en/connectors/detection/independent-witness/). And [the plan's servers](/grand-finale/en/connectors/detection/distributed-node-agreement/) cannot stand in for friends. They compare their records, but they will not come and ring your bell."""
+Such variety has a price. You must tell the three more about your life, and accept that they do not know one another. Whom a hospital would ring first is [another question and another person](/en/connectors/detection/emergency-contact/). If you fear that one of them might profit from your silence, look for [a witness who gets nothing from the plan](/en/connectors/detection/independent-witness/). And [the plan's servers](/en/connectors/detection/distributed-node-agreement/) cannot stand in for friends. They compare their records, but they will not come and ring your bell."""
 id = "article-choose"
 title = "How would each of them find out?"
 
@@ -113,9 +113,9 @@ title = "How would each of them find out?"
 body = """
 Best friends tend to make plans together. Say Jana, Ana, Ben and Cyril all leave for a cottage with no signal. Jana does not see the check-in and misses it. The ways to her worked, though, so the plan turns to three people for help. They are all having dinner with Jana and know nothing of the request.
 
-Nobody signs, the friends' window ends and the plan stops. Nothing is handed over, and that is right. But Jana comes home to a plan that stands still. Until she signs a new version there will be no further check-in, and [nobody writes to tell her about the pause](/grand-finale/en/feedback/plan-paused/). For months she may believe that the plan is looking out for her.
+Nobody signs, the friends' window ends and the plan stops. Nothing is handed over, and that is right. But Jana comes home to a plan that stands still. Until she signs a new version there will be no further check-in, and [nobody writes to tell her about the pause](/en/feedback/plan-paused/). For months she may believe that the plan is looking out for her.
 
-You can spot this beforehand, a glance at the guest list will do. Are all three on it? Then lengthen the window before you set off. What else to think through is in the lesson on [deciding before a longer absence](/grand-finale/en/academy/plan-ahead/). The other option is to have somebody in the three who does not travel with you and knows the number at the cottage. One such call and [one signature close the cycle](/grand-finale/en/rules/friend-attestation/), even while the other two are washing up."""
+You can spot this beforehand, a glance at the guest list will do. Are all three on it? Then lengthen the window before you set off. What else to think through is in the lesson on [deciding before a longer absence](/en/academy/plan-ahead/). The other option is to have somebody in the three who does not travel with you and knows the number at the cottage. One such call and [one signature close the cycle](/en/rules/friend-attestation/), even while the other two are washing up."""
 id = "article-trouble"
 title = "All three were sitting at the same table"
 
@@ -125,7 +125,7 @@ Today the plan writes to no real friend, everything is only simulated. But you c
 
 Put the answers side by side. If two come out the same, one of your three people is a double. If somebody writes "I honestly don't know", they lack an address, a work number or the name of the woman next door. Fill that in at once. It helps even if you never have a plan at all.
 
-Then all watch [the day the plan asks Ana](/grand-finale/en/simulate/friend-confirmation/). Stop it just before she signs, and let each person say what they would sign and why. It usually turns out that for one of them "I reached her" means a message marked as read, and for another a conversation. That is just the sort of thing to clear up over a beer rather than with a deadline behind you. Anyone who prefers to go through it alone can start with [the people you trust](/grand-finale/en/topics/people-you-trust/)."""
+Then all watch [the day the plan asks Ana](/en/simulate/friend-confirmation/). Stop it just before she signs, and let each person say what they would sign and why. It usually turns out that for one of them "I reached her" means a message marked as read, and for another a conversation. That is just the sort of thing to clear up over a beer rather than with a deadline behind you. Anyone who prefers to go through it alone can start with [the people you trust](/en/topics/people-you-trust/)."""
 id = "article-today"
 title = "Three identical messages in one evening"
 
@@ -191,6 +191,10 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

@@ -112,7 +112,7 @@ a = "Technically such a signature would pass, and that is exactly why you should
 q = "Can the station answer for me if I give it my key?"
 
 [[extra.article.questions]]
-a = "Nothing. It does not follow the state of the device or count it as your silence. For gaps in the measurements, use ordinary monitoring that writes to a colleague. Let the message say that the station is silent, not that Arjun is. Why even a [regular signal from a script](/grand-finale/en/connectors/detection/scheduled-heartbeat/) speaks only of the script is explained on a page of its own."
+a = "Nothing. It does not follow the state of the device or count it as your silence. For gaps in the measurements, use ordinary monitoring that writes to a colleague. Let the message say that the station is silent, not that Arjun is. Why even a [regular signal from a script](/en/connectors/detection/scheduled-heartbeat/) speaks only of the script is explained on a page of its own."
 q = "What does the plan do when the station goes silent?"
 
 [[extra.article.questions]]
@@ -120,7 +120,7 @@ a = "No. In the sample plan a code that belongs to the given check-in is enough 
 q = "Do I have to sign my answer even if I only have an old phone?"
 
 [[extra.article.questions]]
-a = "The cycle closes and your friends need not sign anything any more. A late but valid answer weighs as much as a [stand-down](/grand-finale/en/glossary/#stand-down). Write to them yourself as well, because they have probably been looking for you, and consider whether you need a longer window next time."
+a = "The cycle closes and your friends need not sign anything any more. A late but valid answer weighs as much as a [stand-down](/en/glossary/#stand-down). Write to them yourself as well, because they have probably been looking for you, and consider whether you need a longer window next time."
 q = "What if I get in touch while the plan is asking my friends?"
 
 [[extra.article.sections]]
@@ -129,17 +129,17 @@ Arjun went to some trouble so that the measurements at the lake would not need h
 
 It works the other way round too. One day the chart stops, and in the corridor people begin to say that Arjun is not responding. Meanwhile he sits on the shore with pliers in his hand, replacing a cable that an animal has chewed through. If you mistake the device for the person, you are calm at the wrong moment and frightened at the wrong moment.
 
-That is why the [plan](/grand-finale/en/glossary/#plan) keeps the two apart. [Activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/), however much of it there is. The plan writes it down to show that it knows, and goes on waiting for Arjun. Nor does a silent station mean a silent person to it. The page [activity recorded](/grand-finale/en/activity/activity-ignored/) describes how this looks in the record."""
+That is why the [plan](/en/glossary/#plan) keeps the two apart. [Activity is not a confirmation](/en/rules/activity-is-not-confirmation/), however much of it there is. The plan writes it down to show that it knows, and goes on waiting for Arjun. Nor does a silent station mean a silent person to it. The page [activity recorded](/en/activity/activity-ignored/) describes how this looks in the record."""
 id = "article-why"
 title = "The better the station runs, the less they notice you"
 
 [[extra.article.sections]]
 body = """
-The most important setting is not in the plan but on your side. The station should have its own account and its own key. It is tempting to do otherwise: you log it in as yourself, because that was quicker on the first afternoon. But then nobody can tell what it signed and what you signed. If it had your key and a script that answers check-ins, the plan would take its signature for yours. Only a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/) should count, and making sure it is deliberate is up to you.
+The most important setting is not in the plan but on your side. The station should have its own account and its own key. It is tempting to do otherwise: you log it in as yourself, because that was quicker on the first afternoon. But then nobody can tell what it signed and what you signed. If it had your key and a script that answers check-ins, the plan would take its signature for yours. Only a [deliberate answer](/en/rules/deliberate-confirmation/) should count, and making sure it is deliberate is up to you.
 
-Then look at the ways to you. Arjun has three: e-mail, SMS and a signed reply in a repository. If his mail and the station hang on the same modem, they go down together. A message [over the mobile network](/grand-finale/en/connectors/detection/sms-check-in/) needs only a weak signal, while [an answer by e-mail](/grand-finale/en/connectors/detection/email-check-in/) needs a connection. Pick ways that do not depend on the same box. You can prepare a signed reply without a signal once you have the check-in. But what counts is the moment the plan receives it, not when you wrote it.
+Then look at the ways to you. Arjun has three: e-mail, SMS and a signed reply in a repository. If his mail and the station hang on the same modem, they go down together. A message [over the mobile network](/en/connectors/detection/sms-check-in/) needs only a weak signal, while [an answer by e-mail](/en/connectors/detection/email-check-in/) needs a connection. Pick ways that do not depend on the same box. You can prepare a signed reply without a signal once you have the check-in. But what counts is the moment the plan receives it, not when you wrote it.
 
-That leaves the rhythm. The sample sends a [regular check-in](/grand-finale/en/features/regular-check-ins/) every 14 days and gives you 7 days to answer. If you drive to the village for supplies every Saturday, you can answer from there. If you are heading further from people for longer, you need a longer [window](/grand-finale/en/glossary/#window). Take last year's field notebook and find the longest gap between two messages home. The window should be longer than that, or you will alarm people every time things go well."""
+That leaves the rhythm. The sample sends a [regular check-in](/en/features/regular-check-ins/) every 14 days and gives you 7 days to answer. If you drive to the village for supplies every Saturday, you can answer from there. If you are heading further from people for longer, you need a longer [window](/en/glossary/#window). Take last year's field notebook and find the longest gap between two messages home. The window should be longer than that, or you will alarm people every time things go well."""
 id = "article-setup"
 title = "Separate yourself from your instruments"
 
@@ -147,17 +147,17 @@ title = "Separate yourself from your instruments"
 body = """
 After 3 hours it seems that Arjun has opened the link in the message. It was a scanner that looks for dangerous pages in mail. The plan refuses such a visit. After 1 day data from the station appears in the repository, after 2 days a prepared post goes up, after 4 days the payment for storage leaves the account. Watching only this, you would say that Arjun is having a busy week.
 
-Once 7 days have passed, the plan counts differently. The ways to Arjun worked the whole time, and there is no answer. Four [traces](/grand-finale/en/glossary/#trace) of traffic change nothing about that, neither for him nor against him. So the plan asks his [friends](/grand-finale/en/glossary/#friend) and gives them 3 days. Nobody signs that they spoke to him, and nobody signs that they could not reach him either. The plan does not guess at a missing signature. Without the [agreement of friends](/grand-finale/en/rules/friends-quorum/) it ends in a [pause](/grand-finale/en/glossary/#pause) and hands nothing to anybody.
+Once 7 days have passed, the plan counts differently. The ways to Arjun worked the whole time, and there is no answer. Four [traces](/en/glossary/#trace) of traffic change nothing about that, neither for him nor against him. So the plan asks his [friends](/en/glossary/#friend) and gives them 3 days. Nobody signs that they spoke to him, and nobody signs that they could not reach him either. The plan does not guess at a missing signature. Without the [agreement of friends](/en/rules/friends-quorum/) it ends in a [pause](/en/glossary/#pause) and hands nothing to anybody.
 
-In the [simulation with automatic traffic](/grand-finale/en/simulate/activity-is-not-proof/) you can read for each trace why it did not count. Then imagine a single change: the same repository, but this time Arjun himself puts in a signed answer to this very check-in. That would close the [cycle](/grand-finale/en/glossary/#cycle). What matters is what the signature answers, not where it lies. The plan calls this [evidence verification](/grand-finale/en/features/evidence-verification/)."""
+In the [simulation with automatic traffic](/en/simulate/activity-is-not-proof/) you can read for each trace why it did not count. Then imagine a single change: the same repository, but this time Arjun himself puts in a signed answer to this very check-in. That would close the [cycle](/en/glossary/#cycle). What matters is what the signature answers, not where it lies. The plan calls this [evidence verification](/en/features/evidence-verification/)."""
 id = "article-course"
 title = "A week full of traffic and no answer"
 
 [[extra.article.sections]]
 body = """
-The plan itself is not fooled by a chart, but a colleague may be. They get a request to sign, look at the project's page, see today's reading and in good faith sign "I reached him". One such signature [closes the cycle](/grand-finale/en/glossary/#complete), and nobody asks the others any more. The plan has no means of telling what a signature rests on. You have to solve this by talking, not by a setting.
+The plan itself is not fooled by a chart, but a colleague may be. They get a request to sign, look at the project's page, see today's reading and in good faith sign "I reached him". One such signature [closes the cycle](/en/glossary/#complete), and nobody asks the others any more. The plan has no means of telling what a signature rests on. You have to solve this by talking, not by a setting.
 
-A message that went out properly can mislead you too. The plan sees that the gateway sent it, but not that it is still waiting for Arjun's phone to find a network. Such a silence counts, and then the friends are asked. If they know that you have gone up to the inflow for a longer stay, nobody takes fright. It is different when the ways themselves go down. Then the [state is unknown and the plan stops](/grand-finale/en/use-cases/contact-outage/) before it asks anyone.
+A message that went out properly can mislead you too. The plan sees that the gateway sent it, but not that it is still waiting for Arjun's phone to find a network. Such a silence counts, and then the friends are asked. If they know that you have gone up to the inflow for a longer stay, nobody takes fright. It is different when the ways themselves go down. Then the [state is unknown and the plan stops](/en/use-cases/contact-outage/) before it asks anyone.
 
 Easiest of all to overlook is a pause. A paused plan calls nobody, and no siren goes off. The station keeps uploading all the while, so the chart shows nothing unusual. If only the log knew of the pause, it could lie there unnoticed. The person who takes a look has to be agreed on beforehand."""
 id = "article-trouble"
@@ -165,9 +165,9 @@ title = "Mistakes that field data encourages"
 
 [[extra.article.sections]]
 body = """
-Choose the friends in your plan by how well they can find you. Someone who knows you only from meetings is little help by the lake. Arjun would be better served by one from the institute, one local who knows the way to the lake, and somebody from his family. The local can walk to the shore. At home they can tell when a message does not sound like him. Go through the page on what it means to [sign that you reached someone](/grand-finale/en/actions/attest-contact/) together.
+Choose the friends in your plan by how well they can find you. Someone who knows you only from meetings is little help by the lake. Arjun would be better served by one from the institute, one local who knows the way to the lake, and somebody from his family. The local can walk to the shore. At home they can tell when a message does not sound like him. Go through the page on what it means to [sign that you reached someone](/en/actions/attest-contact/) together.
 
-Give them a sentence they will remember: "New data is not me." They should sign only what they have checked themselves: that they spoke to you, saw you, or honestly tried and failed. If they are not sure, it is better not to sign and to call the next person. Ask them too how they would know that it is really you writing. A question only you can answer is worth ten green dots. The lesson on [the people you trust](/grand-finale/en/academy/trusted-people/) sums up the duties and limits of this role.
+Give them a sentence they will remember: "New data is not me." They should sign only what they have checked themselves: that they spoke to you, saw you, or honestly tried and failed. If they are not sure, it is better not to sign and to call the next person. Ask them too how they would know that it is really you writing. A question only you can answer is worth ten green dots. The lesson on [the people you trust](/en/academy/trusted-people/) sums up the duties and limits of this role.
 
 At the institute, name the person who takes over a pause. They need three things: the plan's record, your route, and the number of someone near the place. Do not simply ask the boss, ask the one who picks up the phone in August too.
 
@@ -179,9 +179,9 @@ title = "What to agree on at the institute and at home"
 body = """
 This version only simulates, sends nothing, and no real expedition should rest on it. It will not watch your position or send rescuers one day either. For that, have your institute's field rules, a local guide and agreed times to report in. In the European Union you call for help on the [112 emergency number](https://digital-strategy.ec.europa.eu/en/policies/112), elsewhere look the numbers up in advance. Czech citizens going abroad can enter their trip in the foreign ministry's [DROZD travel register](https://drozd.mzv.gov.cz/). It also asks for a contact person at home.
 
-The other matter is the data. If only Arjun can get to the storage, one expired card is enough to break a series of measurements. You need no plan to fix that. Move the payment to the institute. Give a colleague access now and write them a [guide to the station](/grand-finale/en/connectors/release/infrastructure-runbook-handover/): where it stands, who has the key to the cabinet, how to switch it off and what the odd values from March mean. The code you clean the data with may one day be passed on by an [archive for named people](/grand-finale/en/connectors/release/source-code-archive/), which is only a proposal today.
+The other matter is the data. If only Arjun can get to the storage, one expired card is enough to break a series of measurements. You need no plan to fix that. Move the payment to the institute. Give a colleague access now and write them a [guide to the station](/en/connectors/release/infrastructure-runbook-handover/): where it stands, who has the key to the cabinet, how to switch it off and what the odd values from March mean. The code you clean the data with may one day be passed on by an [archive for named people](/en/connectors/release/source-code-archive/), which is only a proposal today.
 
-What is left for the plan is the one thing nobody else can watch for you: the moment when the silence really is yours. The page for people who are [going away for a while](/grand-finale/en/for/away-for-a-while/) tells how to prepare for a longer absence."""
+What is left for the plan is the one thing nobody else can watch for you: the moment when the silence really is yours. The page for people who are [going away for a while](/en/for/away-for-a-while/) tells how to prepare for a longer absence."""
 id = "article-elsewhere"
 title = "Field safety and care for the data belong elsewhere"
 
@@ -323,6 +323,13 @@ title = "Evidence verification"
 path = "en/features/regular-check-ins/"
 text = "Real e-mail, SMS and Git channels are inert."
 title = "Regular check-ins"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-researchers.webp"
+width = 768
 
 [extra.opens]
 label = "Decisions"

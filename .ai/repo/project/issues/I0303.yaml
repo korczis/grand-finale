@@ -1,0 +1,25 @@
+id: "I0303"
+milestone: "M020"
+title: "Encrypted bundle delivery through the connector contract"
+slug: "bundle-delivery"
+priority: "p1"
+profile: "implementation"
+parallel_safe: false
+objective: "Per-recipient encryption on the principal's side with an established library, delivered through the contract, where the operator holds ciphertext only."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd)."
+scope:
+  - "crates/"
+  - "registry/"
+  - "xtask/"
+  - "formal/"
+  - "tests/"
+depends_on: ["I0300", "I0098"]
+acceptance_criteria:
+  - "A recipient decrypts only their own bundle"
+  - "The operator alone cannot read or release a bundle; where it can, the guarantee is recorded as blocked"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

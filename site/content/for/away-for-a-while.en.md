@@ -113,7 +113,7 @@ a = "The plan does not see your messages, only what Lenka signs. But anybody hol
 q = "Is it enough if I just send Lenka a thumbs up?"
 
 [[extra.article.questions]]
-a = "You need not do anything. The plan does not know that the journey is over, and the next check-in goes out on [schedule](/grand-finale/en/glossary/#schedule). Answer it, and it is an ordinary cycle. If you want a shorter window at home than in the mountains, sign a new version of the plan when you are back."
+a = "You need not do anything. The plan does not know that the journey is over, and the next check-in goes out on [schedule](/en/glossary/#schedule). Answer it, and it is an ordinary cycle. If you want a shorter window at home than in the mountains, sign a new version of the plan when you are back."
 q = "What if I come back earlier than expected?"
 
 [[extra.article.questions]]
@@ -134,21 +134,21 @@ Klára is leaving for a month in the mountains and knows what to expect: signal 
 
 The usual deal is "I'll write every evening". It lasts until the first hut without signal. Then comes a quiet evening, then another, and the promise that was meant to calm everybody starts to frighten them. Klára, for her part, would spend each day looking for a spot where the phone works instead of looking at the view. The opposite deal, "you'll hear from me when I'm back", is honest. But it leaves a whole empty month at home.
 
-There is a third way between the two. You agree beforehand which silence is normal and what happens after it. That is all Klára's [plan](/grand-finale/en/glossary/#plan) does. It has no document and no recipient. Now and then it asks a question, and when no answer comes, it asks three people to try and reach her.
+There is a third way between the two. You agree beforehand which silence is normal and what happens after it. That is all Klára's [plan](/en/glossary/#plan) does. It has no document and no recipient. Now and then it asks a question, and when no answer comes, it asks three people to try and reach her.
 
-You will meet another Klára on this site, with a different problem: her plan does hand something over at the end, and she [stood it down before her hike](/grand-finale/en/for/solo-travellers/). If all you want is for somebody to look for you after a while, you are on the right page."""
+You will meet another Klára on this site, with a different problem: her plan does hand something over at the end, and she [stood it down before her hike](/en/for/solo-travellers/). If all you want is for somebody to look for you after a while, you are on the right page."""
 id = "article-why"
 title = "Why a month without signal is harder on those at home"
 
 [[extra.article.sections]]
 body = """
-The sample plan [asks Klára every 14 days](/grand-finale/en/features/regular-check-ins/) and gives her 7 days to answer. You know those dates in advance, so you can write them straight onto the map. Two of them fit into a month, sometimes three. For each one, see whether you come down to a valley for at least one night while its [window](/grand-finale/en/glossary/#window) is open. If you do, you answer over dinner and that is that. If you do not, change the window, not the walk.
+The sample plan [asks Klára every 14 days](/en/features/regular-check-ins/) and gives her 7 days to answer. You know those dates in advance, so you can write them straight onto the map. Two of them fit into a month, sometimes three. For each one, see whether you come down to a valley for at least one night while its [window](/en/glossary/#window) is open. If you do, you answer over dinner and that is that. If you do not, change the window, not the walk.
 
 Before you set off, answer any check-in that is still open. Then you leave with nothing pending, and the next one is the first you have to think about.
 
-Klára did not compare her route with the dates, and one whole window fell into her week on the ridges. A longer one would have spared three people the search. But it has a price: the longer the plan waits, the later anybody starts asking about you. How much time your people get is [also up to you](/grand-finale/en/features/escalation-and-grace/). Klára gave them three days. Every change then has to be [signed again](/grand-finale/en/actions/revise-a-plan/), which is easier at a table than on a windy pass.
+Klára did not compare her route with the dates, and one whole window fell into her week on the ridges. A longer one would have spared three people the search. But it has a price: the longer the plan waits, the later anybody starts asking about you. How much time your people get is [also up to you](/en/features/escalation-and-grace/). Klára gave them three days. Every change then has to be [signed again](/en/actions/revise-a-plan/), which is easier at a table than on a windy pass.
 
-There are two ways to Klára. An [SMS with a code](/grand-finale/en/connectors/detection/sms-check-in/) is handy where the signal is weak. An [answer by e-mail](/grand-finale/en/connectors/detection/email-check-in/) saves the day when your phone ends up in a stream and the hut lends you a computer. Be ready for that, and do not keep your mail password only in that phone."""
+There are two ways to Klára. An [SMS with a code](/en/connectors/detection/sms-check-in/) is handy where the signal is weak. An [answer by e-mail](/en/connectors/detection/email-check-in/) saves the day when your phone ends up in a stream and the hut lends you a computer. Be ready for that, and do not keep your mail password only in that phone."""
 id = "article-setup"
 title = "Fitting the route to the check-in dates"
 
@@ -156,17 +156,17 @@ title = "Fitting the route to the check-in dates"
 body = """
 The check-in went out and Klára walked on along the ridge. For seven days she did not answer. E-mail and SMS both worked the whole time, as reported, so the plan accepted her silence as silence. It drew no conclusion about how she was. It only turned to Lenka, Ondra and Hana.
 
-Lenka rang the next day and got through. Then she did one more small thing: she [signed that she had reached her sister](/grand-finale/en/actions/attest-contact/). That matters. The plan hears no phone calls, and had the two of them simply had a chat, it would have gone on waiting. With Lenka's signature the [cycle](/grand-finale/en/glossary/#cycle) closed, and Ondra and Hana had nothing left to sort out. The next check-in goes out on its usual date, as if nothing had happened.
+Lenka rang the next day and got through. Then she did one more small thing: she [signed that she had reached her sister](/en/actions/attest-contact/). That matters. The plan hears no phone calls, and had the two of them simply had a chat, it would have gone on waiting. With Lenka's signature the [cycle](/en/glossary/#cycle) closed, and Ondra and Hana had nothing left to sort out. The next check-in goes out on its usual date, as if nothing had happened.
 
-Had Klára come down to a village in the meantime and answered herself, that would have done as well. A late answer is valid, and the [story of an answer after the deadline](/grand-finale/en/use-cases/late-reply/) describes a similar evening.
+Had Klára come down to a village in the meantime and answered herself, that would have done as well. A late answer is valid, and the [story of an answer after the deadline](/en/use-cases/late-reply/) describes a similar evening.
 
-Try [walking through Klára's month in the simulation](/grand-finale/en/simulate/a-trusted-person-gets-in-touch/) and [pause](/grand-finale/en/glossary/#pause) where the window ends. The silence did not set anything off at that point. It only changed whose turn it was: Klára's before, her people's now."""
+Try [walking through Klára's month in the simulation](/en/simulate/a-trusted-person-gets-in-touch/) and [pause](/en/glossary/#pause) where the window ends. The silence did not set anything off at that point. It only changed whose turn it was: Klára's before, her people's now."""
 id = "article-course"
 title = "What happened when Klára stayed up high"
 
 [[extra.article.sections]]
 body = """
-The first one is quiet. If neither e-mail nor SMS could be verified, the rule is that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). The plan stops and turns to nobody at all. That is right, because it cannot say whether Klára is quiet or the network is. But Lenka will not hear about it from the plan, and no new check-in goes out until you sign the plan again. So tell your people plainly: no word from the plan does not mean that all is well. A [gateway outage in the middle of the week](/grand-finale/en/use-cases/contact-outage/) shows what such a stop looks like.
+The first one is quiet. If neither e-mail nor SMS could be verified, the rule is that [unknown is not silence](/en/rules/unknown-is-not-silence/). The plan stops and turns to nobody at all. That is right, because it cannot say whether Klára is quiet or the network is. But Lenka will not hear about it from the plan, and no new check-in goes out until you sign the plan again. So tell your people plainly: no word from the plan does not mean that all is well. A [gateway outage in the middle of the week](/en/use-cases/contact-outage/) shows what such a stop looks like.
 
 The second one is the reverse. The plan can find out that the gateway was sending messages. It cannot find out that your phone was switched off at the bottom of the rucksack. That kind of silence counts, so now and then somebody will look for you because of a perfectly ordinary ridge. Take it as the price of being left in peace, not as an alarm.
 
@@ -176,13 +176,13 @@ title = "Three things that may catch you out on the way"
 
 [[extra.article.sections]]
 body = """
-When Klára has no signal, neither her sister nor her [friend](/grand-finale/en/glossary/#friend) can get through. Three people with the same phone number in hand are therefore almost one person. Choose your [trusted contacts](/grand-finale/en/features/trusted-contacts/) so that each of them can do something different:
+When Klára has no signal, neither her sister nor her [friend](/en/glossary/#friend) can get through. Three people with the same phone number in hand are therefore almost one person. Choose your [trusted contacts](/en/features/trusted-contacts/) so that each of them can do something different:
 
 - **Someone closest to you**, the first person you call when you have signal again. Like her sister Lenka.
 - **Someone who knows the route** and which hut to ask at. That may be a friend like Ondra.
 - **Someone next door**, who notices that your lights are on again. A neighbour like Hana, say.
 
-The most important thing to tell them is this: a single "I reached her" [closes the cycle](/grand-finale/en/glossary/#complete) for everyone. Only a person who has really spoken to you may sign it. "She'll be fine" is not enough, and neither is the warden who saw you yesterday. [Each signs only what they know themselves](/grand-finale/en/rules/friend-attestation/). They can read what such a request looks like from the other side in the story of [Ana, whom a plan asked about her friend](/grand-finale/en/for/family-and-friends/), or go through the [lesson on what your people confirm](/grand-finale/en/academy/trusted-people/).
+The most important thing to tell them is this: a single "I reached her" [closes the cycle](/en/glossary/#complete) for everyone. Only a person who has really spoken to you may sign it. "She'll be fine" is not enough, and neither is the warden who saw you yesterday. [Each signs only what they know themselves](/en/rules/friend-attestation/). They can read what such a request looks like from the other side in the story of [Ana, whom a plan asked about her friend](/en/for/family-and-friends/), or go through the [lesson on what your people confirm](/en/academy/trusted-people/).
 
 Try it out together once, while you are all at the same table. Each of the three signs with a key of their own, and the plan refuses a signature made with somebody else's. So they cannot borrow one from each other. Hana should not be finding out where hers is at the very moment when people are looking for you.
 
@@ -196,7 +196,7 @@ Klára's whole story is a simulation. No SMS went out to her and Lenka got no re
 
 The first one is quite ordinary. Leave one person a sheet of paper with where you sleep on which day, the phone numbers of the huts and the date after which they should act. Put the [Záchranka app](https://www.zachrankaapp.cz/) on your phone; when you call for help, it passes your position to the Czech rescue services. Find out beforehand whether it works in the country you are going to. Czech citizens going abroad can also register in the foreign ministry's [DROZD system](https://drozd.mzv.gov.cz/): the ministry then knows you are there and can contact you in a crisis. Other countries have similar services.
 
-The plan is good for what paper cannot do: after the agreed time it asks by itself, and nobody at home has to watch the calendar. If that appeals to you, start by [rehearsing a plan](/grand-finale/en/topics/rehearsal/), perhaps together with the people you want to put in it."""
+The plan is good for what paper cannot do: after the agreed time it asks by itself, and nobody at home has to watch the calendar. If that appeals to you, start by [rehearsing a plan](/en/topics/rehearsal/), perhaps together with the people you want to put in it."""
 id = "article-elsewhere"
 title = "What to arrange without the plan before you lock the door"
 
@@ -262,6 +262,13 @@ title = "Trusted contacts"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-away-for-a-while.webp"
+width = 768
 
 [extra.opens]
 label = "Story"

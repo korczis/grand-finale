@@ -82,24 +82,24 @@ a = "Zeptej se jich, než plán podepíšeš. Že směli do soukromého repozit�
 q = "Co když v repozitáři psali i jiní?"
 
 [[extra.article.questions]]
-a = "Dnes ne. [Cyklus](/grand-finale/slovnik/#cycle) má jediný [účinek](/grand-finale/slovnik/#action) a [samostatné podmínky pro další kroky](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Začni tím, co nadělá méně škody, tedy soukromým předáním. Nástupce pak může repozitář projít a zveřejnit ho sám, až bude vědět, co v něm je."
+a = "Dnes ne. [Cyklus](/slovnik/#cycle) má jediný [účinek](/slovnik/#action) a [samostatné podmínky pro další kroky](/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Začni tím, co nadělá méně škody, tedy soukromým předáním. Nástupce pak může repozitář projít a zveřejnit ho sám, až bude vědět, co v něm je."
 q = "Můžu jedním plánem kód nejdřív předat a později zveřejnit?"
 
 [[extra.article.sections]]
 body = """
 Soukromý repozitář svádí k upřímnosti. Marek si ke commitu poznamená, že obchází nesmysl, na kterém trvala kolegyně. Uživatel mu pošle výpis z programu, aby ukázal chybu, a ve výpisu je jméno jeho zákazníka. Marek chybu opraví, poděkuje a na výpis zapomene. Nic z toho nevypadá jako tajemství. Je to obyčejný pracovní týden.
 
-[Plán](/grand-finale/slovnik/#plan) by ty dveře jednou otevřel dokořán, i s roky, které si už nikdo nepamatuje. Nejvíc by to odnesli lidé, kteří o žádném plánu nevědí: kolegyně, uživatel a jeho zákazník. Marka by se zeptat nemohli a u stažených kopií by neměli ani koho prosit o smazání.
+[Plán](/slovnik/#plan) by ty dveře jednou otevřel dokořán, i s roky, které si už nikdo nepamatuje. Nejvíc by to odnesli lidé, kteří o žádném plánu nevědí: kolegyně, uživatel a jeho zákazník. Marka by se zeptat nemohli a u stažených kopií by neměli ani koho prosit o smazání.
 
-Od chvíle, kdy repozitář do plánu přidáš, do něj proto piš, jako by ho četl kdokoli. Co patří všem a co jen jednomu člověku, pomůže rozhodnout lekce o [příjemci a hranicích předání](/grand-finale/akademie/prijemce-a-kontrola/)."""
+Od chvíle, kdy repozitář do plánu přidáš, do něj proto piš, jako by ho četl kdokoli. Co patří všem a co jen jednomu člověku, pomůže rozhodnout lekce o [příjemci a hranicích předání](/akademie/prijemce-a-kontrola/)."""
 id = "article-day"
 title = "Co si píšeš za zavřenými dveřmi"
 
 [[extra.article.sections]]
 body = """
-Představ si den po zveřejnění a člověka, který s kódem začne něco dělat. Jestli ho umíš pojmenovat, veřejnost nepotřebuješ. Stačí mu [převod repozitáře](/grand-finale/konektory/predani/predani-repozitare-nastupci/) nebo [zašifrovaná kopie kódu](/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/). Obojí jde k němu a nikomu dalšímu nic neotevírá. Zveřejnění má smysl, když takového člověka nemáš, nebo když si má knihovnu umět opravit každý, kdo na ní stojí.
+Představ si den po zveřejnění a člověka, který s kódem začne něco dělat. Jestli ho umíš pojmenovat, veřejnost nepotřebuješ. Stačí mu [převod repozitáře](/konektory/predani/predani-repozitare-nastupci/) nebo [zašifrovaná kopie kódu](/konektory/predani/archiv-zdrojoveho-kodu/). Obojí jde k němu a nikomu dalšímu nic neotevírá. Zveřejnění má smysl, když takového člověka nemáš, nebo když si má knihovnu umět opravit každý, kdo na ní stojí.
 
-Za to platíš tím, že si čtenáře nevybíráš. Veřejný kód se také sám neudržuje. Když Marek nikde nenapíše, že za projektem už nikdo nestojí, lidé mu budou dál posílat chyby a čekat. Vzkaz na [stránce projektu](/grand-finale/konektory/predani/zverejneni-github-pages/) jim ušetří víc času než samotný kód.
+Za to platíš tím, že si čtenáře nevybíráš. Veřejný kód se také sám neudržuje. Když Marek nikde nenapíše, že za projektem už nikdo nestojí, lidé mu budou dál posílat chyby a čekat. Vzkaz na [stránce projektu](/konektory/predani/zverejneni-github-pages/) jim ušetří víc času než samotný kód.
 
 Na třetí možnost se zapomíná. Založ nový repozitář, vlož do něj jen dnešní podobu souborů a zveřejni ho hned, bez plánu. Přijdeš o záznam, proč je co napsané. Ten ale můžeš nechat nástupci soukromě."""
 id = "article-choose"
@@ -111,13 +111,13 @@ Marek našel v historii staré heslo a odstranil ho. Udělal dobře, jen to nemu
 
 Druhé překvapení neleží v souborech. Veřejné se můžou stát i diskuse a výpisy z automatického sestavení. V takovém výpisu bývá adresa vnitřního serveru nebo cesta, která nese jméno klienta. Kontrola samotného kódu to mine.
 
-Včas si toho všimne spíš cizí oko. Požádej někoho, kdo na projektu nedělal, aby v repozitáři hledal skutečné lidi. A po čase to zopakujte, protože zveřejnit se má i to, co přibylo po první kontrole. Zastavit to jde jen [do konce ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/)."""
+Včas si toho všimne spíš cizí oko. Požádej někoho, kdo na projektu nedělal, aby v repozitáři hledal skutečné lidi. A po čase to zopakujte, protože zveřejnit se má i to, co přibylo po první kontrole. Zastavit to jde jen [do konce ochranné lhůty](/pravidla/ochranna-lhuta-a-odvolani/)."""
 id = "article-trouble"
 title = "Smazané heslo, které pořád platí"
 
 [[extra.article.sections]]
 body = """
-Dnešní verze žádný repozitář nezveřejní a tenhle krok ani nesimuluje. Vyzkoušet si můžeš to podstatné okolo: [zastavení během ochranné lhůty](/grand-finale/simulace/predani-duverneho-balicku/). V ukázce na ni připadá 24 hodin. U kroku, který nejde vrátit, by ti to nejspíš bylo málo. A místo obvyklých dvou podpisů můžeš chtít [souhlas všech přátel](/grand-finale/scenare/opatrna-politika/).
+Dnešní verze žádný repozitář nezveřejní a tenhle krok ani nesimuluje. Vyzkoušet si můžeš to podstatné okolo: [zastavení během ochranné lhůty](/simulace/predani-duverneho-balicku/). V ukázce na ni připadá 24 hodin. U kroku, který nejde vrátit, by ti to nejspíš bylo málo. A místo obvyklých dvou podpisů můžeš chtít [souhlas všech přátel](/scenare/opatrna-politika/).
 
 Pak si stáhni repozitář s celou historií do prázdné složky. Příkaz `git log --all --format='%an %ae %cn %ce'` vypíše jména a adresy autorů i těch, kdo jejich změny uložili. Další jména bývají přímo v popisech změn. Příkaz `git log --all -p -S 'heslo'` najde změny, které to slovo přidaly nebo ubraly. Zopakuj ho se jménem klienta, s adresou serveru a se vším, co by cizí člověk hledal první.
 
@@ -131,6 +131,15 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[extra.contract]
+issue = "I0327"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

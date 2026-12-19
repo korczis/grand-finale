@@ -97,7 +97,7 @@ Jana has written down what she saw in a border camp. A calm tone, no names. Now 
 
 Jana can go home, the people in the camp cannot. So the first reader should look not for typing errors but for places where somebody can be recognised. It takes a person who knows the camp, and also Ondra, who does not, and who will see only what is really on the page.
 
-Such a reading often yields two versions: an exact one for whoever is to investigate, and a more general one for the public. And many a time it turns out that the first does the job. What would have to [hold](/grand-finale/en/glossary/#hold) before the [plan](/grand-finale/en/glossary/#plan) lets go of anything is summed up by the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+Such a reading often yields two versions: an exact one for whoever is to investigate, and a more general one for the public. And many a time it turns out that the first does the job. What would have to [hold](/en/glossary/#hold) before the [plan](/en/glossary/#plan) lets go of anything is summed up by the topic of [a safe handover](/en/topics/safe-handover/)."""
 id = "article-day"
 title = "One page without names, and still a list"
 
@@ -105,9 +105,9 @@ title = "One page without names, and still a list"
 body = """
 A signed statement carries weight. A particular person stands behind it and a journalist knows whom to ask. It is also a short step from there to your job, your visa and your relatives. An unsigned one protects more, but it will be believed less. The file's fingerprint does not settle this. It proves that everyone read the same text, not who wrote it, nor that it is true.
 
-If the name belongs there, and everybody it touches can bear it, a public statement is an honest way. If you cannot put it there, rather hand the text over [privately to chosen people](/grand-finale/en/connectors/release/private-document-handover/). An editor can vouch for knowing the author without naming them. Your price is that what happens to the text is now up to [the recipient](/grand-finale/en/people/recipient/), not you.
+If the name belongs there, and everybody it touches can bear it, a public statement is an honest way. If you cannot put it there, rather hand the text over [privately to chosen people](/en/connectors/release/private-document-handover/). An editor can vouch for knowing the author without naming them. Your price is that what happens to the text is now up to [the recipient](/en/people/recipient/), not you.
 
-And if you want to prove more than your word, do not attach papers to the statement. They are where most of the other people are. [The public evidence archive](/grand-finale/en/connectors/release/public-evidence-archive/) is made for those, with harder conditions of its own."""
+And if you want to prove more than your word, do not attach papers to the statement. They are where most of the other people are. [The public evidence archive](/en/connectors/release/public-evidence-archive/) is made for those, with harder conditions of its own."""
 id = "article-choose"
 title = "Should your name stand under it?"
 
@@ -117,7 +117,7 @@ Imagine that Jana chooses the way without a name. The file is clean, the style s
 
 Cleaning the file better will not mend this. It follows from the whole idea of a plan: one person's silence sets it off. An anonymous text does not belong with such a trigger. Either sign it, or give it to somebody who will choose the day of publication themselves, without regard to you.
 
-Harder still is the time when you are silent because someone is holding you. A loud text may then do you more harm than quiet. You cannot stop it, and [friends who could not reach you](/grand-finale/en/rules/friend-attestation/) will sign the truth, and yet move the plan forward by it. The plan cannot tell why you are silent, and the [threat model](/grand-finale/en/architecture/threat-model/) says so too. Only a person who knows such situations can judge. [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), for one, help with this, and it is best to talk to them before you travel."""
+Harder still is the time when you are silent because someone is holding you. A loud text may then do you more harm than quiet. You cannot stop it, and [friends who could not reach you](/en/rules/friend-attestation/) will sign the truth, and yet move the plan forward by it. The plan cannot tell why you are silent, and the [threat model](/en/architecture/threat-model/) says so too. Only a person who knows such situations can judge. [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), for one, help with this, and it is best to talk to them before you travel."""
 id = "article-trouble"
 title = "The day it comes out gives the author away"
 
@@ -125,9 +125,9 @@ title = "The day it comes out gives the author away"
 body = """
 Today the plan publishes no document, and the simulation does not have this step. The editor's signature, without which Jana would not want to let anything go, is not built either, and nobody will clean the file for you. So do not count on any of it, not even in your thoughts.
 
-What you can try is the principle that without certainty nothing happens. In [Tomáš's cautious run](/grand-finale/en/simulate/cautious-policy/) a single signature is missing and the plan stands still. Do the same with paper in hand. Give the text to three people you trust: one who was there, one who understands the law, and one who knows nothing of the matter. Read it together and leave nobody a copy. You want one thing from each, the sentence that would make them hold it back. Whoever finds none has read too fast.
+What you can try is the principle that without certainty nothing happens. In [Tomáš's cautious run](/en/simulate/cautious-policy/) a single signature is missing and the plan stands still. Do the same with paper in hand. Give the text to three people you trust: one who was there, one who understands the law, and one who knows nothing of the matter. Read it together and leave nobody a copy. You want one thing from each, the sentence that would make them hold it back. Whoever finds none has read too fast.
 
-Do not throw away the sentences you cut. Keep them apart for the editor, because they often contain what can be checked. And bear in mind that the plan does not protect the people in the text. Nor does it protect the clients and files of [a lawyer from another story](/grand-finale/en/for/human-rights-defenders/), it only recognises a forged answer in her case. When two readers point to the same sentence independently, cut it without debate."""
+Do not throw away the sentences you cut. Keep them apart for the editor, because they often contain what can be checked. And bear in mind that the plan does not protect the people in the text. Nor does it protect the clients and files of [a lawyer from another story](/en/for/human-rights-defenders/), it only recognises a forged answer in her case. When two readers point to the same sentence independently, cut it without debate."""
 id = "article-today"
 title = "Three readers and one forbidden sentence"
 
@@ -144,6 +144,10 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

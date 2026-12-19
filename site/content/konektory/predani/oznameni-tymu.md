@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-team-notification.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "team-notification"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
@@ -81,7 +81,7 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.article.questions]]
-a = "Zavolat mu na číslo, které už máte, zeptat se na něco, co ví jen on, a teprve potom mu vracet přístupy. Zpráva z jeho účtu nestačí a hlas se dá napodobit. Do kanálu ať napíše Ondra sám, že je zpátky, protože plán nic neodvolá a po [účinku](/grand-finale/slovnik/#action) už neběží."
+a = "Zavolat mu na číslo, které už máte, zeptat se na něco, co ví jen on, a teprve potom mu vracet přístupy. Zpráva z jeho účtu nestačí a hlas se dá napodobit. Do kanálu ať napíše Ondra sám, že je zpátky, protože plán nic neodvolá a po [účinku](/slovnik/#action) už neběží."
 q = "Co má tým udělat, když se Ondra po zprávě ozve?"
 
 [[extra.article.questions]]
@@ -90,29 +90,29 @@ q = "Má ve zprávě stát, proč nejsem k zastižení?"
 
 [[extra.article.sections]]
 body = """
-Do [kanálu](/grand-finale/slovnik/#channel) #provoz píší hlavně stroje. Záloha hotová, disk z poloviny plný, test prošel, test neprošel. Lidé si zvykli takové řádky přejíždět očima a polovina týmu má kanál ztlumený. A právě sem by jednou přišla věta, že Ondra neodpovídá. Od dalšího robota, se stejnou ikonou a stejně suchým tónem.
+Do [kanálu](/slovnik/#channel) #provoz píší hlavně stroje. Záloha hotová, disk z poloviny plný, test prošel, test neprošel. Lidé si zvykli takové řádky přejíždět očima a polovina týmu má kanál ztlumený. A právě sem by jednou přišla věta, že Ondra neodpovídá. Od dalšího robota, se stejnou ikonou a stejně suchým tónem.
 
 Aby si jí někdo všiml, musí začínat jinak než ostatní. Ne „Upozornění: nedostupnost uživatele“, ale „Evo, od teď máš certifikáty a zálohy ty“. Jméno na začátku udělá víc než tři vykřičníky. Dobrý text má ještě druhou půlku: co počká. Bez ní začne někdo horlivý restartovat servery, které běžely v pořádku.
 
-Zpráva přitom nepřijde hned. Ondrův tým by o pár dnech ticha věděl dřív než [plán](/grand-finale/slovnik/#plan), protože by mu chyběl na poradě. Vzorový plán [posílá výzvu jednou za 14 dní](/grand-finale/funkce/pravidelne-vyzvy/) a na odpověď nechává 7 dní. Hodí se tedy na to, co tým přehlédne, ne na spadlý web. Na ten máte telefon."""
+Zpráva přitom nepřijde hned. Ondrův tým by o pár dnech ticha věděl dřív než [plán](/slovnik/#plan), protože by mu chyběl na poradě. Vzorový plán [posílá výzvu jednou za 14 dní](/funkce/pravidelne-vyzvy/) a na odpověď nechává 7 dní. Hodí se tedy na to, co tým přehlédne, ne na spadlý web. Na ten máte telefon."""
 id = "article-day"
 title = "Robot mezi roboty"
 
 [[extra.article.sections]]
 body = """
-Kanál je výborný na první a slabý na druhé. Když zprávu vidí osm lidí, každý z nich rozumně předpokládá, že ji řeší někdo povolanější. Za hodinu pod ní bude pět smutných obličejů a nula prodloužených certifikátů. Pokud potřebuješ, aby jeden člověk něco udělal, napiš [přímo vybraným kolegům](/grand-finale/konektory/predani/upozorneni-tymu/) a kanál nech být.
+Kanál je výborný na první a slabý na druhé. Když zprávu vidí osm lidí, každý z nich rozumně předpokládá, že ji řeší někdo povolanější. Za hodinu pod ní bude pět smutných obličejů a nula prodloužených certifikátů. Pokud potřebuješ, aby jeden člověk něco udělal, napiš [přímo vybraným kolegům](/konektory/predani/upozorneni-tymu/) a kanál nech být.
 
 Společný kanál si vyber, když má zmatek víc zdrojů: klienti se ptají, kolega čeká na schválení a další už píše Ondrovi třetí zprávu. Tam pomůže, že všichni najednou vědí totéž. Platíš za to soukromím. O Ondrově mlčení se dozví i lidé, kterým do toho nic není, a prosba, ať na to zapomenou, nepomůže.
 
-Kdo stojí jen o to, aby se práce nezastavila, nemusí o sobě oznamovat nic. [Příručka k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/), kterou Eva dostane předem, vyřeší většinu výpadků bez jediné zprávy. A kdo pracuje sám pro několik zákazníků, žádný kanál nemá. Pro něj je lepší [e-mail každému zvlášť](/grand-finale/konektory/predani/e-mailova-zprava/)."""
+Kdo stojí jen o to, aby se práce nezastavila, nemusí o sobě oznamovat nic. [Příručka k provozu](/konektory/predani/provozni-prirucka-infrastruktury/), kterou Eva dostane předem, vyřeší většinu výpadků bez jediné zprávy. A kdo pracuje sám pro několik zákazníků, žádný kanál nemá. Pro něj je lepší [e-mail každému zvlášť](/konektory/predani/e-mailova-zprava/)."""
 id = "article-choose"
 title = "Mají to vědět, nebo to má někdo udělat?"
 
 [[extra.article.sections]]
 body = """
-Ondra odjede na ostrov bez signálu a celý tým mu přeje hezké počasí. Plánu to neřekl. Jeho [přátelé](/grand-finale/slovnik/#friend) popravdě podepíší, že ho nezastihli, servery se shodnou a do kanálu přijde oznámení, že Eva přebírá provoz. Eva je svědomitá. Změní hesla, odebere Ondrovi přístupy a zruší jeho klíče, přesně podle postupu. Ondra se vrátí opálený a nemá se kam přihlásit. Nikdo neudělal chybu, a přesto potrvá dny, než se to dá do pořádku.
+Ondra odjede na ostrov bez signálu a celý tým mu přeje hezké počasí. Plánu to neřekl. Jeho [přátelé](/slovnik/#friend) popravdě podepíší, že ho nezastihli, servery se shodnou a do kanálu přijde oznámení, že Eva přebírá provoz. Eva je svědomitá. Změní hesla, odebere Ondrovi přístupy a zruší jeho klíče, přesně podle postupu. Ondra se vrátí opálený a nemá se kam přihlásit. Nikdo neudělal chybu, a přesto potrvá dny, než se to dá do pořádku.
 
-Předejít se tomu dá před odjezdem. [Odvolání](/grand-finale/slovnik/#stand-down) podepsané dřív, než [cyklus](/grand-finale/slovnik/#cycle) začne, [plán nepočítá](/grand-finale/scenare/planovana-nepritomnost/). Když [výzva](/grand-finale/slovnik/#challenge) vychází ještě před odjezd, odpověz z domova. Když padne do dovolené, podepiš předem verzi s delším [oknem](/grand-finale/slovnik/#window). Pomůže i pomalejší pravidlo: Tomášovo se po prvním zmeškání nikoho neptá a [přátele osloví až po druhém](/grand-finale/scenare/opatrna-politika/).
+Předejít se tomu dá před odjezdem. [Odvolání](/slovnik/#stand-down) podepsané dřív, než [cyklus](/slovnik/#cycle) začne, [plán nepočítá](/scenare/planovana-nepritomnost/). Když [výzva](/slovnik/#challenge) vychází ještě před odjezd, odpověz z domova. Když padne do dovolené, podepiš předem verzi s delším [oknem](/slovnik/#window). Pomůže i pomalejší pravidlo: Tomášovo se po prvním zmeškání nikoho neptá a [přátele osloví až po druhém](/scenare/opatrna-politika/).
 
 Druhý háček najdeš v seznamu členů. V týmových kanálech sedávají i hosté: zákazník, grafička na volné noze, dodavatel. Ti by se o potížích malé neziskovky dozvěděli ve stejnou vteřinu jako Eva. Škodu pak nenese jen Ondra, ale i organizace, které by kvůli jedné větě mohl někdo přestat věřit. Smazat zprávu jde, ale přečtenou už ne."""
 id = "article-trouble"
@@ -124,7 +124,7 @@ Plán dnes do žádného kanálu nenapíše, všechno je jen simulace. Nejlepš�
 
 Z toho seznamu pak vznikne příspěvek, který v kanálu připněte hned: kdo co dělá, když někdo chybí, a kde je postup. K tomu žádný plán nepotřebujete a nikomu se tím nic neprozradí. Připište k němu datum, ať je vidět, kdy ho naposledy někdo prošel.
 
-Nakonec si s týmem pusťte [předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a podívejte se, kdo se na konci něco dozví: jediný člověk. Příspěvek v kanálu by prošel stejnou cestou [podpisů a čekání](/grand-finale/funkce/eskalace-a-ochranna-lhuta/), jen by to pak věděli všichni naráz. Rozhodněte se, jestli to tak chcete, nebo stačí říct to Evě. Pokud na jednom z vás stojí celý projekt, čtěte dál na stránce pro [správce a zakladatele](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+Nakonec si s týmem pusťte [předání archivu](/simulace/predani-digitalniho-archivu/) a podívejte se, kdo se na konci něco dozví: jediný člověk. Příspěvek v kanálu by prošel stejnou cestou [podpisů a čekání](/funkce/eskalace-a-ochranna-lhuta/), jen by to pak věděli všichni naráz. Rozhodněte se, jestli to tak chcete, nebo stačí říct to Evě. Pokud na jednom z vás stojí celý projekt, čtěte dál na stránce pro [správce a zakladatele](/pro-koho/spravci-a-zakladatele/)."""
 id = "article-today"
 title = "Pondělí nanečisto, s Ondrou v kuchyňce"
 
@@ -134,6 +134,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

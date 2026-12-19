@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-sms-retrieval-notice.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "sms-retrieval-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
@@ -87,7 +87,7 @@ a = 'Nobody would be there to read his reply, and the plan would do nothing abou
 q = "What if Dad replies to the message?"
 
 [[extra.article.questions]]
-a = "Not by itself. Once it has been sent, the plan ends and corrects nothing. If you come back too late, ring Dad first and then Lea, so that she keeps the letter. To stop the message from going out at all, it is enough to answer before the [hold](/grand-finale/en/glossary/#hold) ends."
+a = "Not by itself. Once it has been sent, the plan ends and corrects nothing. If you come back too late, ring Dad first and then Lea, so that she keeps the letter. To stop the message from going out at all, it is enough to answer before the [hold](/en/glossary/#hold) ends."
 q = "Can a second text follow to say that all is well?"
 
 [[extra.article.sections]]
@@ -96,17 +96,17 @@ Marek's dad is in his workshop, his hands oily, when the phone beeps in his pock
 
 There is less room than it seems. One text message holds 160 characters, but a single Czech "ř" or "ě" is enough to bring that down to 70. A longer text is split, and an older phone may show it in pieces. Two short sentences are therefore worth more than four nice ones.
 
-Then there is the tone. The words "Marek's [plan](/grand-finale/en/glossary/#plan)" and "letter" side by side will frighten even a man who is afraid of nothing. Yet nobody knows why Marek is not answering, and the plan does not claim to. So add it: "We do not know the reason." It spares his dad a journey full of guesses. The plan will explain nothing more to him, because [a recipient learns nothing of how it went](/grand-finale/en/people/recipient/)."""
+Then there is the tone. The words "Marek's [plan](/en/glossary/#plan)" and "letter" side by side will frighten even a man who is afraid of nothing. Yet nobody knows why Marek is not answering, and the plan does not claim to. So add it: "We do not know the reason." It spares his dad a journey full of guesses. The plan will explain nothing more to him, because [a recipient learns nothing of how it went](/en/people/recipient/)."""
 id = "article-day"
 title = "Dad reads it without his glasses"
 
 [[extra.article.sections]]
 body = """
-Imagine that Dad deletes the message by mistake before he has finished it. Does he still know where to go? If so, a text message is the right choice, because it only reminds him of what you agreed. If not, you are trying to squeeze in something he should have known long ago. Then an [e-mail that explains](/grand-finale/en/connectors/release/email-message/) is better, and one Sunday afternoon together better still.
+Imagine that Dad deletes the message by mistake before he has finished it. Does he still know where to go? If so, a text message is the right choice, because it only reminds him of what you agreed. If not, you are trying to squeeze in something he should have known long ago. Then an [e-mail that explains](/en/connectors/release/email-message/) is better, and one Sunday afternoon together better still.
 
-The same question picks the place. A [friend](/grand-finale/en/glossary/#friend) or a sister knows Dad by his face and does not ask him for a password. You pay for it in that she knows about the letter and carries it in her head. Stored files need no go-between. But an [encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/), for one, is still a proposal, and the recipient would have to look after a key for years. Ask yourself honestly whether your dad would find it.
+The same question picks the place. A [friend](/en/glossary/#friend) or a sister knows Dad by his face and does not ask him for a password. You pay for it in that she knows about the letter and carries it in her head. Stored files need no go-between. But an [encrypted archive](/en/connectors/release/encrypted-archive/), for one, is still a proposal, and the recipient would have to look after a key for years. Ask yourself honestly whether your dad would find it.
 
-Leave links out, even genuine ones. Once you teach Dad that a link from an [unknown](/grand-finale/en/glossary/#unknown) number is there to be tapped, the next such message will not be written by you. In this a text is worse than paper: by looking at them you cannot tell the real one from the false."""
+Leave links out, even genuine ones. Once you teach Dad that a link from an [unknown](/en/glossary/#unknown) number is there to be tapped, the next such message will not be written by you. In this a text is worse than paper: by looking at them you cannot tell the real one from the false."""
 id = "article-choose"
 title = "Would he find the way without it?"
 
@@ -114,9 +114,9 @@ title = "Would he find the way without it?"
 body = """
 The plan writes only to the people it names. If Dad is in it, Dad gets the message. Lea, who keeps the letter, learns nothing at all. So first she hears the doorbell, and then from an upset father that her brother is not answering. Or worse: she is on holiday, and Dad stands before a locked door. Here one message can hurt two people at once, and nobody can give them that evening back. So put Lea in the plan as a recipient too, and write a sentence that makes sense to both: "Dad, the letter is at Lea's. Lea, he will come for it."
 
-The other oddity is in the plan itself. Today a [cycle](/grand-finale/en/glossary/#cycle) ends with one [effect](/grand-finale/en/glossary/#action) at most, so "hand over a document and send a text as well" does not fit in. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. This means that the letter must already be at Lea's before the plan starts to run. The lock here is not the plan, it is Lea. She could hand it over at any time.
+The other oddity is in the plan itself. Today a [cycle](/en/glossary/#cycle) ends with one [effect](/en/glossary/#action) at most, so "hand over a document and send a text as well" does not fit in. [Separate conditions for each thing](/en/features/separate-effect-conditions/) are still a proposal. This means that the letter must already be at Lea's before the plan starts to run. The lock here is not the plan, it is Lea. She could hand it over at any time.
 
-You will notice in time if you ask Lea now and then: do you still have it? When Lea moves house or falls out with Marek, the letter goes with her, but the old sentence stays in the plan. Such a change needs a [new signed version](/grand-finale/en/actions/revise-a-plan/), not just a phone call."""
+You will notice in time if you ask Lea now and then: do you still have it? When Lea moves house or falls out with Marek, the letter goes with her, but the old sentence stays in the plan. Such a change needs a [new signed version](/en/actions/revise-a-plan/), not just a phone call."""
 id = "article-trouble"
 title = "Lea opens the door and knows nothing"
 
@@ -126,7 +126,7 @@ Today the plan sends no text message, everything takes place only as a simulatio
 
 For Dad, write a card for his wallet: "If you get a message about a letter, ring Lea on the number you already have." It protects better than any password. The sender's number will not show him which message is real, because it can be faked. But when he dials a number he knows himself, he knows who picks up. Then send him a trial text from your own phone and let him tell you what he made of it.
 
-In the [simulation of the archive handover](/grand-finale/en/simulate/digital-archive-handover/), notice how long it takes before anything is sent. Then play the run in which [a single server answers](/grand-finale/en/use-cases/no-node-agreement/). Everything else is met, and still Dad would get nothing. How much patience such a handover takes, and why, is summed up in the topic of [safe handover](/grand-finale/en/topics/safe-handover/)."""
+In the [simulation of the archive handover](/en/simulate/digital-archive-handover/), notice how long it takes before anything is sent. Then play the run in which [a single server answers](/en/use-cases/no-node-agreement/). Everything else is met, and still Dad would get nothing. How much patience such a handover takes, and why, is summed up in the topic of [safe handover](/en/topics/safe-handover/)."""
 id = "article-today"
 title = "An envelope, a card and one phone call"
 
@@ -157,6 +157,10 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

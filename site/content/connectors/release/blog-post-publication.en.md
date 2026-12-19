@@ -82,7 +82,7 @@ path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.article.questions]]
-a = "You can, but the blog does not ask whether you are all right. It will publish even when you are sitting at lunch and merely forgot to move the date. Nor does it prove anything to the plan, because [activity alone is not your answer](/grand-finale/en/rules/activity-is-not-confirmation/)."
+a = "You can, but the blog does not ask whether you are all right. It will publish even when you are sitting at lunch and merely forgot to move the date. Nor does it prove anything to the plan, because [activity alone is not your answer](/en/rules/activity-is-not-confirmation/)."
 q = "Can I schedule the post in the blog itself for a certain date?"
 
 [[extra.article.questions]]
@@ -93,7 +93,7 @@ q = "What if somebody asks me to leave them out of the prepared post?"
 body = """
 Lea's investigation into the town's contracts is almost ready. Her editor Marek has read it, and the detail about the source is gone. The encrypted text can wait as long as it has to. But the town will not wait. The official in the third paragraph may change jobs. A court may decide differently from what everyone expected.
 
-In an ordinary week Lea would notice and rewrite the sentence. With a [plan](/grand-finale/en/glossary/#plan) that means more than saving a file. The new text has another fingerprint, the old signature does not cover it, and Lea has to [approve a new version of the whole plan](/grand-finale/en/rules/authorized-revision/). It is a nuisance, and also a useful warning. If it keeps happening to you, the plan holds a post that does not belong there.
+In an ordinary week Lea would notice and rewrite the sentence. With a [plan](/en/glossary/#plan) that means more than saving a file. The new text has another fingerprint, the old signature does not cover it, and Lea has to [approve a new version of the whole plan](/en/rules/authorized-revision/). It is a nuisance, and also a useful warning. If it keeps happening to you, the plan holds a post that does not belong there.
 
 A text that does not change fits better: thanks to the readers, a note on why the blog has gone quiet, a description of unfinished work. A living story belongs with a living person, in Lea's case with Marek."""
 id = "article-day"
@@ -103,9 +103,9 @@ title = "A draft ages faster than a plan"
 body = """
 A post claims something. The person it speaks of may object, and a reader may find a mistake. So decide by a single thing: who will answer them on that day. If nobody comes to mind, do not publish a text about other people, however good it is.
 
-Most often it works out better to give it to an editor. [A private handover of the material](/grand-finale/en/connectors/release/private-document-handover/) leaves them free to add, to cut, or not to run it at all. Even the sample [plan with a confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/) has only two recipients, an editor and a lawyer. A blog is not among them. Your price is that the newsroom has the last word.
+Most often it works out better to give it to an editor. [A private handover of the material](/en/connectors/release/private-document-handover/) leaves them free to add, to cut, or not to run it at all. Even the sample [plan with a confidential bundle](/en/use-cases/confidential-bundle-release/) has only two recipients, an editor and a lawyer. A blog is not among them. Your price is that the newsroom has the last word.
 
-A blog of your own makes sense where you speak only for yourself. Subscribers hear of the post at once, while they would have to find [a separate page](/grand-finale/en/connectors/release/static-website-publication/). That is an advantage as long as everything in the text is right. Once it is not, it turns against you and against the person you wrote about: the mistake goes out to everyone, the correction to hardly anybody."""
+A blog of your own makes sense where you speak only for yourself. Subscribers hear of the post at once, while they would have to find [a separate page](/en/connectors/release/static-website-publication/). That is an advantage as long as everything in the text is right. Once it is not, it turns against you and against the person you wrote about: the mistake goes out to everyone, the correction to hardly anybody."""
 id = "article-choose"
 title = "Who picks up the phone on the day it runs?"
 
@@ -115,17 +115,17 @@ Lea keeps the draft outside the content management system. But say she uploads a
 
 The second surprise comes after publication. A blog may be set to send each new post to subscribers by itself and to announce it on linked accounts. You approved one text in one place. In fact a copy goes to every inbox, and no deletion will get it out of there.
 
-You can find out both in advance with a perfectly innocent post. Upload a picture to it, sign out, and try to open the picture from another computer before the post is out. Then publish it and watch where news of it turns up. And never promise a source safety only because it is still a draft. What is at stake on their side is shown on the page for people with [a confidential bundle of documents](/grand-finale/en/for/whistleblowers/)."""
+You can find out both in advance with a perfectly innocent post. Upload a picture to it, sign out, and try to open the picture from another computer before the post is out. Then publish it and watch where news of it turns up. And never promise a source safety only because it is still a draft. What is at stake on their side is shown on the page for people with [a confidential bundle of documents](/en/for/whistleblowers/)."""
 id = "article-trouble"
 title = "The picture was out before the post"
 
 [[extra.article.sections]]
 body = """
-This version cannot publish a blog post, not even when it only simulates. What is worth watching is the run in which Tomáš has [a stricter rule for the same silence](/grand-finale/en/simulate/cautious-policy/). After the first missed [cycle](/grand-finale/en/glossary/#cycle) the plan merely waits for the next check-in. After the second, two [friends](/grand-finale/en/glossary/#friend) sign, the third signs nothing, and the plan stops. For a post that could ruin somebody's good name, that is the right ending. Just bear in mind that [the plan announces a pause to nobody](/grand-finale/en/feedback/plan-paused/).
+This version cannot publish a blog post, not even when it only simulates. What is worth watching is the run in which Tomáš has [a stricter rule for the same silence](/en/simulate/cautious-policy/). After the first missed [cycle](/en/glossary/#cycle) the plan merely waits for the next check-in. After the second, two [friends](/en/glossary/#friend) sign, the third signs nothing, and the plan stops. For a post that could ruin somebody's good name, that is the right ending. Just bear in mind that [the plan announces a pause to nobody](/en/feedback/plan-paused/).
 
 Today a letter to your editor will serve you better. Say where the text is, what has been checked and what is still only a suspicion. Then add what people leave out: what must not be done with it. Whom not to name, whom to ask first, and after which date nothing should run without a fresh check. This is the part that protects others.
 
-Hand the letter over in person and have them say back what they understood. You will see where you only thought it was clear. How a plan looks to someone on the road is described on the page for [journalists in the field](/grand-finale/en/for/journalists/)."""
+Hand the letter over in person and have them say back what they understood. You will see where you only thought it was clear. How a plan looks to someone on the road is described on the page for [journalists in the field](/en/for/journalists/)."""
 id = "article-today"
 title = "A letter to the editor instead of a finished post"
 
@@ -135,6 +135,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

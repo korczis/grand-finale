@@ -83,7 +83,7 @@ path = "akce/zaregistrovat-klic/"
 title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
 
 [[extra.article.questions]]
-a = "Pak archiv neotevře a nepomůže mu ani ten, u koho plán běží. Musíš ho zašifrovat znovu pro nový klíč a [nový klíč zaregistrovat](/grand-finale/akce/zaregistrovat-klic/). Zeptej se na klíč pokaždé, když archiv obnovuješ. Až to bude potřeba, nebude se koho ptát."
+a = "Pak archiv neotevře a nepomůže mu ani ten, u koho plán běží. Musíš ho zašifrovat znovu pro nový klíč a [nový klíč zaregistrovat](/akce/zaregistrovat-klic/). Zeptej se na klíč pokaždé, když archiv obnovuješ. Až to bude potřeba, nebude se koho ptát."
 q = "Co když nástupce svůj klíč ztratí?"
 
 [[extra.article.questions]]
@@ -96,7 +96,7 @@ Jana archiv otevře a uvidí desítky repozitářů seřazených podle abecedy. 
 
 Nejcennější stránka v celém balíku je proto ta, která kód neobsahuje. Stačí na ni napsat, co běží, kdo to používá, z čeho se to sestaví a co se smí zahodit. Datum nahoře řekne, jak je kopie stará.
 
-Pamatuj i na lidi, kteří v archivu nejsou vidět. Ondra psal nástroje pro redakci. V nastavení nebo v testech mohl zůstat název složky podle zdroje. Archiv otevřou jen dva lidé, ale jeden z nich ho může dát dál a zpátky už ho nikdo nedostane. Jak oddělit potřebné od citlivého, probírá téma [bezpečného předání](/grand-finale/temata/bezpecne-predani/)."""
+Pamatuj i na lidi, kteří v archivu nejsou vidět. Ondra psal nástroje pro redakci. V nastavení nebo v testech mohl zůstat název složky podle zdroje. Archiv otevřou jen dva lidé, ale jeden z nich ho může dát dál a zpátky už ho nikdo nedostane. Jak oddělit potřebné od citlivého, probírá téma [bezpečného předání](/temata/bezpecne-predani/)."""
 id = "article-day"
 title = "Desítky složek a žádný průvodní list"
 
@@ -104,9 +104,9 @@ title = "Desítky složek a žádný průvodní list"
 body = """
 Ondra chce archiv dát Janě i Markovi, protože dvě kopie jsou jistější než jedna. Pro uchování to platí. Pro pokračování ne. Oba dostanou totéž, oba v dobré víře něco opraví a za čas existují dva projekty stejného jména. Napiš proto přímo do archivu, kdo pokračuje. Druhý kopii jen drží pro případ, že by první nemohl.
 
-Má-li každý převzít jinou část, jedna společná kopie je špatně. Lepší je [balíček rozdělený podle příjemců](/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/), kde Jana nevidí, co patří Markovi.
+Má-li každý převzít jinou část, jedna společná kopie je špatně. Lepší je [balíček rozdělený podle příjemců](/konektory/predani/balicek-pro-vice-prijemcu/), kde Jana nevidí, co patří Markovi.
 
-A když jde hlavně o adresu, na kterou jsou lidé zvyklí, archiv nepomůže vůbec. Nový správce z něj projekt postaví znovu, ale jinde. Starou adresu udrží jen [převod repozitáře](/grand-finale/konektory/predani/predani-repozitare-nastupci/), a ten zase závisí na službě a na tom, že ho nástupce přijme. Archiv je záchranná kopie, převod je pokračování. Kdo může, připraví obojí, a archiv jako první, protože k němu nepotřebuje ničí svolení."""
+A když jde hlavně o adresu, na kterou jsou lidé zvyklí, archiv nepomůže vůbec. Nový správce z něj projekt postaví znovu, ale jinde. Starou adresu udrží jen [převod repozitáře](/konektory/predani/predani-repozitare-nastupci/), a ten zase závisí na službě a na tom, že ho nástupce přijme. Archiv je záchranná kopie, převod je pokračování. Kdo může, připraví obojí, a archiv jako první, protože k němu nepotřebuje ničí svolení."""
 id = "article-choose"
 title = "Dva nástupci, dvě pravdy"
 
@@ -116,17 +116,17 @@ Nejhorší vada archivu není, že nejde otevřít. Na tu se přijde hned. Horš
 
 Ondra si toho u svého počítače nevšimne. Všechno chybějící má na disku nebo se mu to potichu stáhne, protože je přihlášený. Proto se obnova zkouší jinde: na cizím počítači, bez jeho účtu a s vypnutou sítí. Co se tam nesestaví, nesestaví ani Jana.
 
-Druhé nemilé zjištění čeká v [plánu](/grand-finale/slovnik/#plan). Marek má ve svém [vzorovém předání projektu](/grand-finale/scenare/predani-projektu-nastupci/) archiv zdrojového kódu zapsaný, ale žádný krok ho nikomu nedává. Nástupce tam dostane jen postup. Dokument v seznamu ještě neznamená, že ho někdo dostane."""
+Druhé nemilé zjištění čeká v [plánu](/slovnik/#plan). Marek má ve svém [vzorovém předání projektu](/scenare/predani-projektu-nastupci/) archiv zdrojového kódu zapsaný, ale žádný krok ho nikomu nedává. Nástupce tam dostane jen postup. Dokument v seznamu ještě neznamená, že ho někdo dostane."""
 id = "article-trouble"
 title = "Kopie se otevře, ale nic z ní nepostavíš"
 
 [[extra.article.sections]]
 body = """
-Předání archivu dnes existuje jen jako simulace s vymyšleným dokumentem. Pusť si ji na příkladu [Jany a jejího bratra](/grand-finale/simulace/predani-digitalniho-archivu/) a všimni si, co všechno se muselo sejít, než dokument dostal. [Šifrovaný balík](/grand-finale/funkce/sifrovany-balik/) je zatím návrh, takže skutečný kód plánu nesvěřuj.
+Předání archivu dnes existuje jen jako simulace s vymyšleným dokumentem. Pusť si ji na příkladu [Jany a jejího bratra](/simulace/predani-digitalniho-archivu/) a všimni si, co všechno se muselo sejít, než dokument dostal. [Šifrovaný balík](/funkce/sifrovany-balik/) je zatím návrh, takže skutečný kód plánu nesvěřuj.
 
 Kopii ale připravíš hned. Příkaz `git clone --mirror` stáhne repozitář se všemi větvemi a značkami. V něm pak `git bundle create projekt.bundle --all` udělá z celé historie jediný soubor a `git bundle verify projekt.bundle` ho zkontroluje. Na druhém počítači stačí `git clone projekt.bundle`. Hlášení chyb v něm nejsou, ta si vyexportuj ve své službě zvlášť.
 
-Soubor ulož na zašifrovaný disk a ten dej někomu, komu věříš. Obejde se to bez plánu i bez serverů. Jen na něj napiš datum a domluv si, kdy ho vyměníš. Komu jde spíš o data a postupy z výzkumu, najde podobnou úvahu u [výzkumníků](/grand-finale/pro-koho/vyzkumnici-v-terenu/)."""
+Soubor ulož na zašifrovaný disk a ten dej někomu, komu věříš. Obejde se to bez plánu i bez serverů. Jen na něj napiš datum a domluv si, kdy ho vyměníš. Komu jde spíš o data a postupy z výzkumu, najde podobnou úvahu u [výzkumníků](/pro-koho/vyzkumnici-v-terenu/)."""
 id = "article-today"
 title = "Zálohuj a hned obnov"
 
@@ -150,6 +150,19 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[extra.contract]
+issue = "I0331"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

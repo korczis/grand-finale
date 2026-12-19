@@ -1,0 +1,176 @@
+# The style contract of Grand Finale's editorial photographs (I0401).
+#
+# Every photograph in registry/images/manifest.toml names this contract as <id>@<version>.
+# scripts/images.mjs --check validates this file against registry/images/manifest.schema.json
+# (#/$defs/style) and checks every variant against the slot it names.
+#
+# Coordinates are normalised to [0,1]: origin top-left, x to the right, y down.
+# The look below was observed on 2026-12-19 by opening the reference files as images, not read
+# from earlier prose; the pixel sizes were measured with `magick identify`.
+
+id = "gf-editorial"
+version = 1
+summary = "Restrained, natural-light editorial photographs of invented adults in ordinary European interiors and streets, at eye level and at a conversational distance; the human situation, never the mechanism."
+budget_reason = "A photograph is decoration beside the page's facts, so it may not dominate the first load: the hero is the page's largest contentful paint and stays under 200 KB at 1280 px (about 0.16 byte per pixel, what the current personas reach at 768x480); a card, seen three to a row, under 60 KB; the social frame under 90 KB because scripts/cards.mjs recompresses the whole 1200x630 card under its own 300 KB MAX_BYTES. The figures are per file, measured as bytes on disk."
+
+# What no photograph of the set may show (the owner's brief of 2026-12-19).
+forbidden = [
+  "masked or hooded figures, the 'hacker in a hoodie' and any villain shown as a person",
+  "injuries, blood, restraints, weapons, staged violence or a threatening gesture",
+  "intimate, nude or sexualised material, also implied on a screen or a printed photo",
+  "smiling advertising faces in a serious situation, thumbs up, stock-photo cheer",
+  "stereotyped casting: a role assigned by gender or origin, or a victim always female",
+  "readable text, logos, brand marks, licence plates, addresses, maps or routes",
+  "screens with readable content or an invented application interface",
+  "identifiable private information or a real person's likeness",
+  "disaster, war or police imagery; uniforms, handcuffs, interrogation rooms",
+  "a picture presented as evidence or as a customer's testimonial",
+]
+
+# The current photographs the new ones must match. sha256 pins the exact file looked at.
+[[references]]
+path = "site/static/img/persona-whistleblowers.webp"
+sha256 = "fa7de378c7a59b25b62e7dcd74c4e7638f27545d915f57a9c52221554e8d2739"
+width = 768
+height = 480
+observed = "A woman in her forties in a navy blazer seated at a round wooden table in a Parisian flat; window daylight from the left, a warm brass lamp behind; closed laptop and a sealed envelope as props; calm, faint closed-mouth smile, looks at the camera; subject centred, face in the upper third."
+
+[[references]]
+path = "site/static/img/persona-journalists.webp"
+sha256 = "8a7f810c4d84c054c452b8a452d0050f4f7e3d798af13c3ac03bd52f4ecb0c35"
+width = 768
+height = 480
+observed = "A man in his thirties in a navy coat on a railway platform under an iron hall; overcast cool grey-blue daylight, two warm lamps; phone with a dark screen and a blank spiral notebook; serious, attentive, looks off-camera; subject centred, background soft but legible."
+
+[[references]]
+path = "site/static/img/persona-human-rights-defenders.webp"
+sha256 = "ee3e5d490a82a6a335d7bdca89ad9019122ad07b43995bfeeaca5ebbd5780256"
+width = 768
+height = 480
+observed = "A woman in her forties holding a dark folder to her chest in a law office with binders and scales; soft window light from the left; composed, determined, looks off-camera; navy suit, wood shelves, one plant; standing three-quarter shot."
+
+[[references]]
+path = "site/static/img/persona-living-alone.webp"
+sha256 = "f506745d1aecdf175784157fab426e4153e2c11ca498bcca660a7c3d0a16b645"
+width = 768
+height = 480
+observed = "An older man in a navy cardigan at a kitchen table by a bright window; very soft high-key daylight; a mug and a phone face down; gentle, content expression; cream kitchen, plants on the sill; seated medium shot."
+
+[[references]]
+path = "site/static/img/persona-self-hosters.webp"
+sha256 = "71bdc688a29c3efb5760a6685d02a64da5a0265180107d705108c368dcde84ab"
+width = 768
+height = 480
+observed = "A man in his fifties with glasses and a navy sweater at a desk behind an open laptop (screen turned away); window daylight from the left, a mushroom lamp and warm shelf light behind; thoughtful hand at the chin; navy wall, rack equipment softly out of focus."
+
+[[references]]
+path = "site/static/img/persona-digital-legacy.webp"
+sha256 = "5621eb42e0fd60517dacea41e3bcc9e1c713fe237f3cf74ee8327c5804c1f94e"
+width = 960
+height = 720
+observed = "A woman in her fifties in a navy cardigan sorting printed family photographs at a table; diffuse window light through a sheer curtain; worried, pensive, looks down; muted grey-beige room with dried flowers and a mug. Note: 960x720 (4:3), unlike the other personas at 768x480 (16:10); recorded, not changed."
+
+[[references]]
+path = "site/static/img/continuity-hero.webp"
+sha256 = "758c83277e72c128e94856af44e6e05a33fc9af846106baad60e75e9486f3057"
+width = 1672
+height = 941
+observed = "Two women on a sofa by a tall window at golden hour, a hilly landscape outside; warm low sun from the right against a deep navy wall that takes the left half for text; tender, quiet expressions; the only scene in the set with direct warm sunlight."
+
+[look]
+light = "Soft natural daylight from one side (a window or an overcast sky), shadows open and never hard; indoors at most one or two warm practical lamps as accents; no flash, no coloured gels, no neon; golden-hour sun only where the moment is calm."
+colour = "Muted and slightly warm: deep navy or charcoal clothing as the dominant mass, warm wood, cream or grey-beige walls, sage-green plants; exteriors cool grey-blue; low saturation, no teal-orange grade."
+contrast = "Moderate, with lifted shadows and no crushed blacks or clipped highlights; the face is the brightest skin area of the frame."
+camera = "Eye level, a 35-50 mm full-frame feel, medium or medium-close shot (waist or chest up), the person at a conversational distance of about one to two metres."
+depth_of_field = "Shallow: the face and hands sharp, the background recognisable (a flat, an office, a station, a café) but soft."
+environment = "Ordinary, credible European places: flats, kitchens, studies, offices, cafés, stations, waiting rooms; tidy, lived-in, never luxurious or staged; props carry the story (a phone face down or with a dark screen, a closed laptop, a blank notebook, an envelope, a folder, a mug)."
+expression = "Calm, concentrated, self-possessed; serious where the situation is; a faint closed-mouth smile only where the moment allows it; never fear, tears, panic or an advertising smile; looks off-camera or quietly at the camera."
+composition = "One adult (two for a handover or a consultation), the face in the upper half and inside the central 60 % of the width, hands and one prop in the lower half; nothing important within 4 % of an edge, so that every slot below can crop around the focal point."
+casting = "Invented adults of varied age (late twenties to seventies), gender and origin across the set; no role (victim, helper, professional, pressure) tied to a gender or an origin; no recognisable real person. The references lean to conventionally attractive models in their forties: the new set widens the age range on purpose."
+
+# Masters (the PNG originals as generated) stay outside the served site; variants are served.
+[paths]
+masters = "assets/photos/masters/"
+served = "site/static/img/"
+
+# The media query a slot's phone variants are offered under, as a <source> of a <picture>.
+[phone]
+media = "(max-width: 639px)"
+reason = "Tailwind's sm breakpoint (640 px), the one site/templates/gf/home.html already uses for continuity-hero-mobile.webp; below it every slot is one column, so a phone of up to 3x density never needs more than 768 px and never downloads a desktop file."
+
+# Which files may use a photograph, and how a use is written: a key photo = "<asset_id>" (TOML)
+# or photo_id = "<asset_id>" (a Tera set before including gf/parts/photo.html). An asset used
+# anywhere under these roots must be in the manifest with status = "ready".
+[uses]
+roots = ["registry", "site/templates", "site/content"]
+keys = ["photo", "photo_id"]
+
+# The design tokens and shared parts a photograph is shown with.
+[tokens]
+classes = ["rounded-base", "border", "border-default", "object-cover", "aspect-[4/3]", "aspect-[16/10]", "gf-story-photo"]
+components = [
+  "site/templates/gf/parts/photo.html",
+  "site/templates/gf/audience.html",
+  "site/templates/gf/entry.html",
+  "site/templates/gf/parts/cards.html",
+  "xtask/src/svg.rs",
+  "scripts/cards.mjs",
+]
+stylesheet = "site/styles/app.css"
+
+[text]
+alt = "Says what is visible, in one sentence of at most about 160 characters: who (an approximate age and role, never a name), what they do and where. No 'photo of', no claim that the person is real, a victim or a customer. The cs and en alt say the same thing. Empty (alt=\"\") only where the same picture is decoration beside a text that already says it."
+caption = "Names the scenario's situation and says plainly that the scene is invented and illustrative (cs 'Smyšlená ilustrační scéna', en 'An invented, illustrative scene'); never a promise of what the product does, never a status."
+role = "Informative: the picture carries the scenario's human situation, so it has an alt. It never changes or implies a capability status (ADR 0019, section 10); the status comes from the registry. A second rendering of the same picture on one page is decorative and hidden from assistive technology."
+
+# The slots: where a photograph is shown, at which ratio and widths, and why. Every figure is
+# read from the template and stylesheet named in derived_from, not chosen.
+[slots.hero]
+ratio = "4:3"
+widths = [960, 1280]
+phone_widths = [480, 768]
+phone_zoom = 1.12
+sizes = "(min-width: 1280px) 612px, (min-width: 1024px) calc((100vw - 3.5rem) / 2), calc(100vw - 2rem)"
+derived_from = "site/templates/gf/audience.html: the header picture, class aspect-[4/3] w-full, fetchpriority=high, in a lg:grid-cols-2 gap-6 header inside .gf-container, width min(100% - 2rem, 78rem) (site/styles/app.css): (1248 - 24) / 2 = 612 px from 1280 px up, one column below lg. 1280 covers 612 px at 2x; the phone crop is a little tighter (phone_zoom) because the picture is small there."
+max_bytes = 200000
+anchor = { x = 0.5, y = 0.45 }
+safe = { x = 0.04, y = 0.04, w = 0.92, h = 0.92 }
+zoom = 1.0
+first_screen = true
+quality = 76
+
+[slots.card]
+ratio = "16:10"
+widths = [480, 640]
+sizes = "(min-width: 1280px) 405px, (min-width: 1024px) calc((100vw - 4rem) / 3), (min-width: 640px) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+derived_from = "site/templates/gf/parts/cards.html: <img width=640 height=400 class=aspect-[16/10] w-full object-cover> in a grid sm:grid-cols-2 lg:grid-cols-3 gap-4 inside .gf-container: (1248 - 2 x 16) / 3 = 405 px at most; the home page's .gf-story-photo is 16/10 too and scales the picture 1.025 on hover, hence the safe area."
+max_bytes = 60000
+anchor = { x = 0.5, y = 0.45 }
+safe = { x = 0.02, y = 0.02, w = 0.96, h = 0.96 }
+zoom = 1.0
+first_screen = false
+quality = 76
+
+[slots.detail]
+ratio = "16:10"
+widths = [480, 768]
+sizes = "(min-width: 768px) 20rem, calc(100vw - 2rem)"
+derived_from = "site/templates/gf/entry.html: the header portrait <img width=768 height=480 class=aspect-[16/10] w-full md:w-80 object-cover>: 320 px beside the title from md up, the full column below. Small beside a title, so the crop is tighter (zoom) and the person reads at 320 px."
+max_bytes = 80000
+anchor = { x = 0.5, y = 0.42 }
+safe = { x = 0.03, y = 0.03, w = 0.94, h = 0.94 }
+zoom = 1.25
+first_screen = false
+quality = 76
+
+[slots.social]
+ratio = "20:21"
+widths = [600]
+sizes = "600px"
+derived_from = "xtask/src/svg.rs card_with and scripts/cards.mjs: a 1200x630 card lays the photograph at data-left=600 and resizes it to (1200 - 600) x 630 with fit cover; the card's shade is solid to 51 % and clears at 70 % of its width, so the frame's left 40 % lies under text and the person belongs in its right 60 % (anchor, safe)."
+max_bytes = 90000
+anchor = { x = 0.62, y = 0.42 }
+safe = { x = 0.4, y = 0.0, w = 0.6, h = 1.0 }
+zoom = 1.0
+first_screen = false
+quality = 82

@@ -73,7 +73,7 @@ path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.article.questions]]
-a = "As long as the [hold](/grand-finale/en/glossary/#hold) is running, you win: a signed [stand-down](/grand-finale/en/glossary/#stand-down) or a valid late answer is enough. Once the thing has been handed over, a note of your return changes nothing. That is why steps that cannot be taken back deserve a longer hold and more conditions."
+a = "As long as the [hold](/en/glossary/#hold) is running, you win: a signed [stand-down](/en/glossary/#stand-down) or a valid late answer is enough. Once the thing has been handed over, a note of your return changes nothing. That is why steps that cannot be taken back deserve a longer hold and more conditions."
 q = "What if I get in touch after somebody has already presented the record?"
 
 [[extra.article.questions]]
@@ -86,21 +86,21 @@ q = "Will it not be hard for my children to talk about this condition?"
 
 [[extra.article.sections]]
 body = """
-For you this condition would mean a single evening's work. You sit down, go through what is in your [plan](/grand-finale/en/glossary/#plan), and of one thing or another you say: here I want more than silence and [friends](/grand-finale/en/glossary/#friend)' signatures. You name two people, write them a few lines and close it. In none of the weeks that follow will anybody ask you about it.
+For you this condition would mean a single evening's work. You sit down, go through what is in your [plan](/en/glossary/#plan), and of one thing or another you say: here I want more than silence and [friends](/en/glossary/#friend)' signatures. You name two people, write them a few lines and close it. In none of the weeks that follow will anybody ask you about it.
 
 It looks different from the other side. After a loss a family deals with a great many papers, and the same one is wanted by the authorities, the bank and the insurer. Each further "please also send us" hurts. The plan should not be one more counter in that row.
 
-So it makes sense to ask for next to nothing. One named person would show the register's record to another, once, and that would be the end of it. Nobody uploads anything. Write it to your family just as simply: "Eva will show it to Lea. Nobody will want anything more from you." But do not promise them that there is no hurry until you know how long the plan would wait for the paper. What else can go wrong in a handover, and what the plan looks after, is summed up under [safe handover](/grand-finale/en/topics/safe-handover/)."""
+So it makes sense to ask for next to nothing. One named person would show the register's record to another, once, and that would be the end of it. Nobody uploads anything. Write it to your family just as simply: "Eva will show it to Lea. Nobody will want anything more from you." But do not promise them that there is no hurry until you know how long the plan would wait for the paper. What else can go wrong in a handover, and what the plan looks after, is summed up under [safe handover](/en/topics/safe-handover/)."""
 id = "article-day"
 title = "One decision on one quiet evening"
 
 [[extra.article.sections]]
 body = """
-The answer differs from one thing to another, and that is why they do not all belong under the same condition. Family photographs a few weeks early seldom hurt anyone, while waiting would be hard on the brother. For them the route of [Jana's archive](/grand-finale/en/use-cases/digital-archive-handover/) is enough. The insurance number or the cellar keys should be with the family today, with no plan at all.
+The answer differs from one thing to another, and that is why they do not all belong under the same condition. Family photographs a few weeks early seldom hurt anyone, while waiting would be hard on the brother. For them the route of [Jana's archive](/en/use-cases/digital-archive-handover/) is enough. The insurance number or the cellar keys should be with the family today, with no plan at all.
 
-At the other end lie things where a mistake is worse. Nobody can delete a published diary any more, and the people it describes will go on living with it. If its author comes home, they will be among them. Here the condition makes sense: better an archive that stays closed too long than one opened too early. A plan should be just as strict with anything that becomes a [public document](/grand-finale/en/connectors/release/public-document-release/).
+At the other end lie things where a mistake is worse. Nobody can delete a published diary any more, and the people it describes will go on living with it. If its author comes home, they will be among them. Here the condition makes sense: better an archive that stays closed too long than one opened too early. A plan should be just as strict with anything that becomes a [public document](/en/connectors/release/public-document-release/).
 
-The related connectors answer other questions. A [legal document](/grand-finale/en/connectors/detection/legal-document-verification/) says who may act. [What friends attest](/grand-finale/en/rules/friend-attestation/) says whether anybody reached you. Neither of them, nor silence by itself, says anything about your life. The price of the condition is honest and hard: if the paper never comes to exist, what is closed stays closed, perhaps for good."""
+The related connectors answer other questions. A [legal document](/en/connectors/detection/legal-document-verification/) says who may act. [What friends attest](/en/rules/friend-attestation/) says whether anybody reached you. Neither of them, nor silence by itself, says anything about your life. The price of the condition is honest and hard: if the paper never comes to exist, what is closed stays closed, perhaps for good."""
 id = "article-choose"
 title = "What would do more harm: waiting or a mistake?"
 
@@ -110,7 +110,7 @@ People think about fraud and about a mistake at the register. Something quieter 
 
 Two sentences written now take care of that. One: who stands in for her if she does not want to, or cannot. The other: nothing bad happens if nobody does it. The second matters more. It takes a duty off her shoulders and it is true, because without the paper the thing is simply not handed over.
 
-The other surprise is technical. The plan cannot wait for ever. It is not only about this record: in today's version every wait has an end. If something it needs is still missing by then, [the plan stops and only its author's signature starts it again](/grand-finale/en/feedback/plan-paused/). How a plan should wait for a paper that comes after a long time or never is something the design has yet to solve. It is easy to check: for each of your own "when"s, ask what happens if it does not come. If you do not know the answer, trust that thing to a person rather than to the plan."""
+The other surprise is technical. The plan cannot wait for ever. It is not only about this record: in today's version every wait has an end. If something it needs is still missing by then, [the plan stops and only its author's signature starts it again](/en/feedback/plan-paused/). How a plan should wait for a paper that comes after a long time or never is something the design has yet to solve. It is easy to check: for each of your own "when"s, ask what happens if it does not come. If you do not know the answer, trust that thing to a person rather than to the plan."""
 id = "article-trouble"
 title = "The one who should bring it cannot"
 
@@ -120,7 +120,7 @@ No part of this connector works today, it is a proposal and not even the simulat
 
 For accounts, the big services have a way of their own. Google offers an [Inactive Account Manager](https://support.google.com/accounts/answer/3036546), where you decide yourself who gets access to what, and after how long. Apple has a [Legacy Contact](https://support.apple.com/en-us/102631). With that you choose a person in advance, and they later need an access key and an official paper. Property is settled by a will or, where there is none, by the law. Talk to a notary or a solicitor about it.
 
-How a plan behaves when one condition is missing is shown by [the run with the cautious rule](/grand-finale/en/simulate/cautious-policy/). Two signatures are not enough, the third does not come, and nothing is handed over. Once you have seen it, go back to your list and ask for which things such an ending would suit you. The whole of that thinking has a page of its own, about [a digital legacy](/grand-finale/en/for/digital-legacy/)."""
+How a plan behaves when one condition is missing is shown by [the run with the cautious rule](/en/simulate/cautious-policy/). Two signatures are not enough, the third does not come, and nothing is handed over. Once you have seen it, go back to your list and ask for which things such an ending would suit you. The whole of that thinking has a page of its own, about [a digital legacy](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "What your family should find on one sheet"
 
@@ -137,6 +137,15 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[extra.contract]
+issue = "I0326"
+state = "declined"
+text = "Not built: the owner decided so, see the issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "the owner's decision (ADR 0024): an outside document is never evidence, so it is not built"
 
 [[extra.crumbs]]
 label = "Home"

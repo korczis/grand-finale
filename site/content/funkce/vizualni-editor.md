@@ -108,6 +108,7 @@ path = "funkce/vizualni-editor/"
 readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
+tables = true
 title_tag = "Editor plánu · Grand Finale"
 view = "reference"
 
@@ -384,6 +385,188 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
 surface = "docs"
 
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/"
+key = "feature"
+kind = "link"
+sort = "editor plánu"
+text = "Editor plánu"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#tests"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/visual-editor.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/vizualni-editor/"
+
 [[extra.questions]]
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
@@ -445,4 +628,4 @@ step = "simulace/opatrna-politika/?step=4#s4"
 title = "Stejné mlčení, opatrnější pravidlo"
 watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
-Editor ti ukáže, co z [plánu](/grand-finale/slovnik/#plan) plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.
+Editor ti ukáže, co z [plánu](/slovnik/#plan) plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.

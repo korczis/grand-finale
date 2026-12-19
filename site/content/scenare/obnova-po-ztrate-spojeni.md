@@ -17,13 +17,13 @@ kind = "use_case"
 lang = "cs"
 og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo…"
 og_image = "social/cs/use-case-recovery-after-outage.png"
-outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po [ochranné lhůtě](/grand-finale/slovnik/#hold) proběhne [simulovaný účinek](/grand-finale/slovnik/#simulated-effect) se stejným identifikátorem."
+outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po [ochranné lhůtě](/slovnik/#hold) proběhne [simulovaný účinek](/slovnik/#simulated-effect) se stejným identifikátorem."
 path = "scenare/obnova-po-ztrate-spojeni/"
 readers = ["conflict-zones"]
 recipients = "Příjemci dostanou syntetický dokument až po shodě a ochranné lhůtě."
 sim_path = "simulace/obnova-po-ztrate-spojeni/"
 situation = "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená."
-table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená.", "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem.", ["Dojde k předání (simulace)"]], ["Výjimka", "Neshoda i v posledním kole", "Pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odvolání během kol, i po neshodě serverů", "Akce zrušena", ["Zastaveno včas, nic neodejde"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 view = "story"
@@ -87,15 +87,15 @@ path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.article.questions]]
-a = "Mohl. Kdo ovládne jeden server, může odlišným podpisem kolo shodit, pokud to stihne před shodou dvou ostatních. Dosáhne tím zdržení a nakonec [pauzy](/grand-finale/slovnik/#pause), předání tak ale nevynutí. S čím vším se počítá a s čím ne, rozebírá [model hrozeb](/grand-finale/architektura/model-hrozeb/)."
+a = "Mohl. Kdo ovládne jeden server, může odlišným podpisem kolo shodit, pokud to stihne před shodou dvou ostatních. Dosáhne tím zdržení a nakonec [pauzy](/slovnik/#pause), předání tak ale nevynutí. S čím vším se počítá a s čím ne, rozebírá [model hrozeb](/architektura/model-hrozeb/)."
 q = "Mohl by někdo posílat starší stav schválně?"
 
 [[extra.article.questions]]
-a = "Protože delší neznamená správný. Kdyby stačilo mít zápis navíc, rozhodoval by ten, kdo si ho přidá. Shoda dvou říká něco lepšího: dva stroje došly nezávisle ke stejnému stavu. Proto [nikdo nerozhoduje sám](/grand-finale/temata/shoda-serveru/), ani ten, kdo má zrovna pravdu."
+a = "Protože delší neznamená správný. Kdyby stačilo mít zápis navíc, rozhodoval by ten, kdo si ho přidá. Shoda dvou říká něco lepšího: dva stroje došly nezávisle ke stejnému stavu. Proto [nikdo nerozhoduje sám](/temata/shoda-serveru/), ani ten, kdo má zrovna pravdu."
 q = "Proč se prostě nevezme ten nejnovější záznam?"
 
 [[extra.article.questions]]
-a = "Cyklus by skončil a servery by se už neměly na čem shodovat. Stačí její podpis nebo platná odpověď na původní [výzvu](/grand-finale/slovnik/#challenge). Podobně zasáhla [Petra během ochranné lhůty](/grand-finale/scenare/predani-duverneho-balicku/). Další výzvu by pak plán vydal podle rozvrhu a žádná nová verze by nebyla potřeba."
+a = "Cyklus by skončil a servery by se už neměly na čem shodovat. Stačí její podpis nebo platná odpověď na původní [výzvu](/slovnik/#challenge). Podobně zasáhla [Petra během ochranné lhůty](/scenare/predani-duverneho-balicku/). Další výzvu by pak plán vydal podle rozvrhu a žádná nová verze by nebyla potřeba."
 q = "Co kdyby se Amira ozvala uprostřed druhého kola?"
 
 [[extra.article.questions]]
@@ -106,31 +106,31 @@ q = "Znamená shoda ve druhém kole, že je server C zase v pořádku?"
 body = """
 V prvním kole selhaly dva servery a každý jinak. Server C neřekl nic. Server B odpověděl včas, vlastním klíčem a na správnou otázku. Jen popsal záznam, kterému chyběl poslední zápis. Zdálo by se, že B pomohl aspoň trochu. Ve skutečnosti právě on kolo ukončil.
 
-Mlčící server totiž připraví kolo o jeden hlas. Odlišný podpis mu vezme smysl. [Plán](/grand-finale/slovnik/#plan) se ptá, jestli [všichni vidí totéž](/grand-finale/pravidla/shoda-uzlu/), a dostal doklad, že nevidí. Z místa, kde stojí, nepozná, jestli B něco nestihl přečíst, nebo jestli má A zápis navíc. Nehádá tedy a nesčítá.
+Mlčící server totiž připraví kolo o jeden hlas. Odlišný podpis mu vezme smysl. [Plán](/slovnik/#plan) se ptá, jestli [všichni vidí totéž](/pravidla/shoda-uzlu/), a dostal doklad, že nevidí. Z místa, kde stojí, nepozná, jestli B něco nestihl přečíst, nebo jestli má A zápis navíc. Nehádá tedy a nesčítá.
 
-Pro Amiru je to dobrá zpráva. Totéž pravidlo totiž platí i obráceně. Kdyby B viděl o zápis víc než ostatní, mohlo by to být právě její [odvolání](/grand-finale/slovnik/#stand-down), které jim uniklo. Plán nezkoumá, kdo má víc a kdo míň. Jakmile se pohledy rozejdou, kolo neplatí."""
+Pro Amiru je to dobrá zpráva. Totéž pravidlo totiž platí i obráceně. Kdyby B viděl o zápis víc než ostatní, mohlo by to být právě její [odvolání](/slovnik/#stand-down), které jim uniklo. Plán nezkoumá, kdo má víc a kdo míň. Jakmile se pohledy rozejdou, kolo neplatí."""
 id = "article-point"
 title = "Horší než mlčení je včerejší pravda"
 
 [[extra.article.sections]]
 body = """
-K serverům se plán dostal až po dvou jiných podmínkách: 7 dní doloženého ticha a podpisy Any a Bena. Bez nich by se žádné kolo neotevřelo. [Cesta k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) se v tu chvíli kontroluje znovu, i když prošla už při podpisu plánu.
+K serverům se plán dostal až po dvou jiných podmínkách: 7 dní doloženého ticha a podpisy Any a Bena. Bez nich by se žádné kolo neotevřelo. [Cesta k účinku](/pravidla/bezpecna-cesta-k-ucinku/) se v tu chvíli kontroluje znovu, i když prošla už při podpisu plánu.
 
 První kolo bylo ztracené po 1 hodině, jakmile přišel podpis od B. Přesto běželo až do konce, celý 1 den. Termín kola je totiž pevný. Nikdo ho nezkrátí tím, že pošle špatný podpis, a Amira mohla po celou dobu všechno zastavit, protože odvolání se čte i v kole, které už nemá naději.
 
 Druhé kolo pak nebylo opakováním prvního. Záznam mezitím narostl o podpisy z prvního kola, včetně toho odmítnutého, a servery potvrzovaly tenhle delší stav. Starý podpis by do něj nešel vložit. Do 1 hodiny se shodly A a B. Shodu nakonec dotvořil právě server, který ji předtím pokazil. Na C už plán nečekal.
 
-Dvě kola přitom neznamenala dvě předání. [Účinek](/grand-finale/slovnik/#action) má označení odvozené od plánu a [cyklu](/grand-finale/slovnik/#cycle), ne od kola, takže se i po opakování stane jen jednou."""
+Dvě kola přitom neznamenala dvě předání. [Účinek](/slovnik/#action) má označení odvozené od plánu a [cyklu](/slovnik/#cycle), ne od kola, takže se i po opakování stane jen jednou."""
 id = "article-reasons"
 title = "Proč plán čekal na konec ztraceného kola"
 
 [[extra.article.sections]]
 body = """
-Nejzajímavější je pohled serveru B. Běžel, podepisoval a nic mu nehlásilo chybu. Že je pozadu, se zevnitř nepozná. Stroje, který spadl, si všimne každý dohled. Stroj, který žije ve včerejšku, vypadá zdravě, dokud se někdo nezeptá na poslední zápis. Přesně to dělá [kolo shody](/grand-finale/udalosti/kolo-shody-uzlu/).
+Nejzajímavější je pohled serveru B. Běžel, podepisoval a nic mu nehlásilo chybu. Že je pozadu, se zevnitř nepozná. Stroje, který spadl, si všimne každý dohled. Stroj, který žije ve včerejšku, vypadá zdravě, dokud se někdo nezeptá na poslední zápis. Přesně to dělá [kolo shody](/udalosti/kolo-shody-uzlu/).
 
 Ana a Ben svou část dokončili dávno předtím. Mohli čekat, že se teď něco stane, a ono nic. Že se servery neshodly a že se čeká na další kolo, jim nikdo neřekl. Pro ně to bylo stejné ticho, jako když je vše v pořádku.
 
-Z toho plyne věc, kterou by měli vědět předem. Když Ana zastihne Amiru až během kol, její nový podpis už plán nepřečte, protože [okno](/grand-finale/slovnik/#window) [přátel](/grand-finale/slovnik/#friend) skončilo. Pomoct ale může: říct Amiře, ať se ozve sama. Ta má možnost všechno zastavit až do konce lhůty, Ana už ne.
+Z toho plyne věc, kterou by měli vědět předem. Když Ana zastihne Amiru až během kol, její nový podpis už plán nepřečte, protože [okno](/slovnik/#window) [přátel](/slovnik/#friend) skončilo. Pomoct ale může: říct Amiře, ať se ozve sama. Ta má možnost všechno zastavit až do konce lhůty, Ana už ne.
 
 Amiře v tomto běhu také nepřišlo nic, z čeho by poznala, že se rozhoduje. A redaktor s právníkem dostali až vymyšlený dokument na samém konci. Zdržení z něj nevyčetli a nikde se jich nikdo neptal. Celý příběh je jen v záznamu: kdo podepsal, který podpis neprošel a proč."""
 id = "article-seen"
@@ -138,11 +138,11 @@ title = "Nikdo z nich neviděl celý obraz"
 
 [[extra.article.sections]]
 body = """
-Stačí jediná změna: spojení se před druhým kolem neobnoví. B znovu podepíše starší stav, C dál mlčí a kola dojdou. Amiřin plán se zastaví a nikdo nic nedostane. Jak takový konec vypadá, uvidíš u Víta, který [vypnul dva servery na celou dobu](/grand-finale/scenare/nedosazena-shoda-uzlu/). Jen důvod je jiný: u něj hlasy chyběly, tady by si odporovaly.
+Stačí jediná změna: spojení se před druhým kolem neobnoví. B znovu podepíše starší stav, C dál mlčí a kola dojdou. Amiřin plán se zastaví a nikdo nic nedostane. Jak takový konec vypadá, uvidíš u Víta, který [vypnul dva servery na celou dobu](/scenare/nedosazena-shoda-uzlu/). Jen důvod je jiný: u něj hlasy chyběly, tady by si odporovaly.
 
 Opačná změna je nenápadnější. Kdyby C v prvním kole fungoval a podepsal dřív než B, plán by měl dva shodné hlasy a starší podpis by už nic nezměnil. Záleží tedy i na pořadí. Může to znít jako náhoda, ale obě cesty jsou v pořádku: v první dva servery doložily stejný stav, ve druhé se objevil rozpor dřív než shoda.
 
-Běh, ve kterém se servery shodly hned napoprvé, najdeš u [Janina archivu](/grand-finale/scenare/predani-digitalniho-archivu/). Porovnej oba záznamy. Až k otevření prvního kola jdou stejnou cestou. [Amiřin běh v simulaci](/grand-finale/simulace/obnova-po-ztrate-spojeni/) se pak zdrží o jedno kolo a na konci je zase stejný: ochranná lhůta, žádné odvolání a simulovaný účinek, právě jednou."""
+Běh, ve kterém se servery shodly hned napoprvé, najdeš u [Janina archivu](/scenare/predani-digitalniho-archivu/). Porovnej oba záznamy. Až k otevření prvního kola jdou stejnou cestou. [Amiřin běh v simulaci](/simulace/obnova-po-ztrate-spojeni/) se pak zdrží o jedno kolo a na konci je zase stejný: ochranná lhůta, žádné odvolání a simulovaný účinek, právě jednou."""
 id = "article-otherwise"
 title = "Co kdyby B zůstal pozadu"
 
@@ -150,9 +150,9 @@ title = "Co kdyby B zůstal pozadu"
 body = """
 Druhé kolo pomohlo jen proto, že porucha skončila dřív než kola. To je celé tajemství obnovy. Když jsou výpadky u vás delší než obě kola dohromady, plán se zastaví pokaždé. Pak je na místě delší kolo, ne další server ve stejné síti. Cena je vidět předem: každé neúspěšné kolo odsouvá předání, a tím prodlužuje i dobu, kdy je můžeš zastavit.
 
-Nespoléhej ale na to, že se servery srovnají samy. V simulaci se pohled B opraví, protože to tak říká [scénář](/grand-finale/slovnik/#scenario). Skutečné [servery, které si provozuješ sám](/grand-finale/funkce/samohostovani/), jsou zatím návrh a síťový provoz mezi nimi v této verzi není. Zeptej se už teď na dvě věci: odkud si server po výpadku doplní chybějící zápisy a kdo si všimne, že se to nestalo.
+Nespoléhej ale na to, že se servery srovnají samy. V simulaci se pohled B opraví, protože to tak říká [scénář](/slovnik/#scenario). Skutečné [servery, které si provozuješ sám](/funkce/samohostovani/), jsou zatím návrh a síťový provoz mezi nimi v této verzi není. Zeptej se už teď na dvě věci: odkud si server po výpadku doplní chybějící zápisy a kdo si všimne, že se to nestalo.
 
-Nanečisto si můžeš zvyknout aspoň na ten záznam. [Simulátor](/grand-finale/funkce/simulator/) přehraje Amiřin i Vítův běh ve stejné podobě, takže je položíš vedle sebe. Všímej si rozdílu mezi „chybí“ a „nesouhlasí“. V provozu každé z těch slov povede k jiné opravě: jednou se hledá vypnutý stroj, podruhé stroj, který běží a mýlí se.
+Nanečisto si můžeš zvyknout aspoň na ten záznam. [Simulátor](/funkce/simulator/) přehraje Amiřin i Vítův běh ve stejné podobě, takže je položíš vedle sebe. Všímej si rozdílu mezi „chybí“ a „nesouhlasí“. V provozu každé z těch slov povede k jiné opravě: jednou se hledá vypnutý stroj, podruhé stroj, který běží a mýlí se.
 
 Amira by si měla ujasnit ještě jedno. Každé kolo navíc stojí čas a podpisy přátel mezitím stárnou. Plán se jich znovu neptá. Dlouhá kola proto dávají smysl jen s lidmi, kteří po podpisu nepřestanou hledat."""
 id = "article-yours"
@@ -358,6 +358,151 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "v prvním kole server c neodpovídá a server b potvrdí starší pozici důkazů. ve druhém kole je síť obnovená."
+text = "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."
+text = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "neshoda i v posledním kole"
+text = "Neshoda i v posledním kole"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "pauza"
+text = "Pauza"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání během kol, i po neshodě serverů"
+text = "Odvolání během kol, i po neshodě serverů"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "akce zrušena"
+text = "Akce zrušena"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."

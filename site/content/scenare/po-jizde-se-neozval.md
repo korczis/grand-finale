@@ -14,18 +14,18 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "ride-without-a-return"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) v sobotu v deset dopoledne, na odpověď 3 hodiny", "Důkaz, že cesta k Jonasovi celou dobu fungovala", "Podpisy aspoň dvou ze tří serverů do 1 hodiny"]
+inputs = ["[Výzva](/slovnik/#challenge) v sobotu v deset dopoledne, na odpověď 3 hodiny", "Důkaz, že cesta k Jonasovi celou dobu fungovala", "Podpisy aspoň dvou ze tří serverů do 1 hodiny"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Po jízdě na motorce se neozval – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci…"
 og_image = "social/cs/use-case-ride-without-a-return.png"
-outcome = "Dva ze tří serverů podepíšou, že viděly totéž. [Plán](/grand-finale/slovnik/#plan) pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
+outcome = "Dva ze tří serverů podepíšou, že viděly totéž. [Plán](/slovnik/#plan) pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
 path = "scenare/po-jizde-se-neozval/"
 readers = ["motorcycle-riders"]
 recipients = "Partnerka a kamarád by se dozvěděli jediné: kontakt se ztratil a příčina není známá. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/po-jizde-se-neozval/"
 situation = "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
-table = [["Běžný průběh", "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala.", "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Jonas odpoví do 3 hodin", "Cyklus se uzavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Jonas se ozve, když už se servery domlouvají", "Chystané upozornění se zruší", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Jonas cestou pošle podepsané SOS", "Upozornění se chystá hned a nečeká na konec okna", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "SOS podepíše cizí klíč", "Podpis se odmítne a upozornění nevznikne", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že cesta k Jonasovi fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Shodu potvrdí jen jeden server", "Plán se zastaví a upozornění nevznikne", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Po jízdě na motorce se neozval"
 title_tag = "Po jízdě na motorce se neozval · Grand Finale"
 view = "story"
@@ -95,7 +95,7 @@ a = "Protože v poledne nebylo co říct. Okno běželo a Jonas měl pořád ča
 q = "Proč se plán neozval už v poledne?"
 
 [[extra.article.questions]]
-a = "Vyvolat těžko: SOS podepsané cizím klíčem plán odmítne a zapíše. Umlčet snáz. Kdo drží Jonasův telefon a přečte si SMS, může kód opsat za něj a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Proto má partnerka věřit hlasu v telefonu, ne tomu, že žádná zpráva nepřišla."
+a = "Vyvolat těžko: SOS podepsané cizím klíčem plán odmítne a zapíše. Umlčet snáz. Kdo drží Jonasův telefon a přečte si SMS, může kód opsat za něj a [cyklus](/slovnik/#cycle) se zavře. Proto má partnerka věřit hlasu v telefonu, ne tomu, že žádná zpráva nepřišla."
 q = "Může upozornění vyvolat nebo umlčet někdo cizí?"
 
 [[extra.article.questions]]
@@ -112,19 +112,19 @@ Ve 13:05 podepsal první server, že vidí stejný záznam. A nestalo se nic. Jo
 
 Až do druhého podpisu měl totiž poslední slovo Jonas. Stačilo opsat kód a všechno by se zrušilo, ačkoli jeho 3 hodiny už uběhly. O chvíli později by stejná odpověď nezměnila nic.
 
-Kdo si plán představuje jako budík nastavený na jednu, tohle přehlédne. [Konec okna](/grand-finale/udalosti/okno-skoncilo/) sám nikomu nic neohlašuje. Jen dovolí plánu, aby se začal ptát serverů. Rozhodnutí padá až tam, kde se sejde dost podpisů."""
+Kdo si plán představuje jako budík nastavený na jednu, tohle přehlédne. [Konec okna](/udalosti/okno-skoncilo/) sám nikomu nic neohlašuje. Jen dovolí plánu, aby se začal ptát serverů. Rozhodnutí padá až tam, kde se sejde dost podpisů."""
 id = "article-point"
 title = "Sedm minut mezi dvěma podpisy"
 
 [[extra.article.sections]]
 body = """
-Od deseti do jedné plán nepodnikl nic a bylo to správně. Věděl, že odešla [výzva s jednorázovým kódem](/grand-finale/funkce/pravidelne-vyzvy/), že na ni nikdo neodpověděl a že čas ještě běží. Nevěděl, jestli Jonas jede, obědvá, nebo vůbec nevyjel. Z toho se nedá nikomu nic říct, ani opatrně.
+Od deseti do jedné plán nepodnikl nic a bylo to správně. Věděl, že odešla [výzva s jednorázovým kódem](/funkce/pravidelne-vyzvy/), že na ni nikdo neodpověděl a že čas ještě běží. Nevěděl, jestli Jonas jede, obědvá, nebo vůbec nevyjel. Z toho se nedá nikomu nic říct, ani opatrně.
 
-V jednu přišla první otázka: mohl Jonas odpovědět? Hlášení o SMS pokrylo celé [okno](/grand-finale/slovnik/#window) bez mezery, a tak šlo napsat „mlčí“ místo „nevíme“. Tenhle rozdíl hlídá pravidlo, podle kterého [neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/). Jonasův plán má jedinou cestu, takže tu nebyla žádná rezerva. Kdyby hlášení chybělo, neměl by se plán čeho chytit.
+V jednu přišla první otázka: mohl Jonas odpovědět? Hlášení o SMS pokrylo celé [okno](/slovnik/#window) bez mezery, a tak šlo napsat „mlčí“ místo „nevíme“. Tenhle rozdíl hlídá pravidlo, podle kterého [neznámý stav není mlčení](/pravidla/neznamy-stav/). Jonasův plán má jedinou cestu, takže tu nebyla žádná rezerva. Kdyby hlášení chybělo, neměl by se plán čeho chytit.
 
-Druhá otázka patřila serverům: vidíte všichni totéž? Na [shodu](/grand-finale/pravidla/shoda-uzlu/) stačí dva ze tří serverů. Třetí se neozval vůbec a nevadilo to. Kdyby plán trval na všech, jediný vypnutý počítač by Jonasovu sobotu zastavil a nikdo by se nic nedozvěděl. Kdyby mu stačil jeden, mohl by rozhodnout zrovna ten, ke kterému Jonasova odpověď ještě nepronikla.
+Druhá otázka patřila serverům: vidíte všichni totéž? Na [shodu](/pravidla/shoda-uzlu/) stačí dva ze tří serverů. Třetí se neozval vůbec a nevadilo to. Kdyby plán trval na všech, jediný vypnutý počítač by Jonasovu sobotu zastavil a nikdo by se nic nedozvěděl. Kdyby mu stačil jeden, mohl by rozhodnout zrovna ten, ke kterému Jonasova odpověď ještě nepronikla.
 
-Třetí otázka chybí. Plán nepožádal žádného [přítele](/grand-finale/slovnik/#friend) o podpis, protože na konci nestojí dokument, jen věta pro dva lidi. Takové rozdíly popisují [podmínky, které má mít každý účinek své](/grand-finale/funkce/samostatne-podminky-ucinku/)."""
+Třetí otázka chybí. Plán nepožádal žádného [přítele](/slovnik/#friend) o podpis, protože na konci nestojí dokument, jen věta pro dva lidi. Takové rozdíly popisují [podmínky, které má mít každý účinek své](/funkce/samostatne-podminky-ucinku/)."""
 id = "article-reasons"
 title = "Tři hodiny nicnedělání a dvě otázky potom"
 
@@ -132,7 +132,7 @@ title = "Tři hodiny nicnedělání a dvě otázky potom"
 body = """
 V simulaci by partnerka i kamarád četli totéž: kontakt se nepodařilo navázat a příčina není známá. Ani jeden by se z toho nedozvěděl, že Jonas jel na motorce, kudy jel a kdy měl být zpátky. Není to opomenutí: trasu plán nezná a věta má říct jen to, co je jisté. Nepíše ani, že stejnou větu dostal ještě někdo. Pokud se ti dva neznají, bude každý z nich chvíli přesvědčený, že je na to sám.
 
-Jonas vidí ještě méně. Plán mu neohlásí, že čas uplynul, ani že se dva lidé začínají strachovat. Představ si, že přijede ve dvě, opíše kód a jde si dát sprchu v dobrém pocitu, že je to vyřízené. Jeho [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) je pravá, plán ji zapíše, ale upozornění už zpátky nevezme. Partnerka mezitím možná mluví s tísňovou linkou. Pomůže jedině telefon.
+Jonas vidí ještě méně. Plán mu neohlásí, že čas uplynul, ani že se dva lidé začínají strachovat. Představ si, že přijede ve dvě, opíše kód a jde si dát sprchu v dobrém pocitu, že je to vyřízené. Jeho [vědomá odpověď](/pravidla/vedome-potvrzeni/) je pravá, plán ji zapíše, ale upozornění už zpátky nevezme. Partnerka mezitím možná mluví s tísňovou linkou. Pomůže jedině telefon.
 
 Nejvíc prozradí záznam. Jsou v něm oba podpisy i jejich časy a také to, že třetí chybí. Proč server mlčel, se v něm nedočteš. A proč mlčel Jonas, už vůbec ne.
 
@@ -144,11 +144,11 @@ title = "Věta, ve které není ani slovo o motorce"
 body = """
 Nech všechno, jak bylo, a přidej jedinou věc. Jonas se ve 13:06 vrátí do garáže a opíše kód. První podpis už existuje, druhý ještě ne. Plán chystané upozornění zruší a nikdo se nic nedozví. Tenhle konec najdeš mezi výjimkami na téhle stránce, v řádku, kde se Jonas ozve během domluvy serverů.
 
-Zároveň je vidět, jak úzká ta škvíra je. Když Klára sešla z hor a odpověděla pozdě, plán se teprve ptal jejích přátel a času zbývalo dost. [Její pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/) zastavila všechno v klidu. Jonas takový polštář nemá, protože upozornění má být rychlé.
+Zároveň je vidět, jak úzká ta škvíra je. Když Klára sešla z hor a odpověděla pozdě, plán se teprve ptal jejích přátel a času zbývalo dost. [Její pozdní odpověď](/scenare/pozdni-odpoved/) zastavila všechno v klidu. Jonas takový polštář nemá, protože upozornění má být rychlé.
 
 Jinak by to dopadlo i s podepsaným SOS. To by Jonas poslal sám, cestou, a plán by nečekal na konec okna ani na hlášení o SMS, jen na servery. Dva lidé by četli, že si o pomoc řekl. Zní to lákavě, jenže podpis potřebuje klíč, signál a ruku, která ho zvládne. A dostali by ho jen ti dva. V nouzi se proto volá nejdřív [112](https://digital-strategy.ec.europa.eu/en/policies/112), SOS v plánu tísňovou linku nenahrazuje.
 
-A kdyby se k prvnímu serveru nepřidal žádný další, zkusil by to plán ve druhém kole a pak by zůstal stát. Tak to dopadlo, když [Vít dva servery vypnul](/grand-finale/scenare/nedosazena-shoda-uzlu/)."""
+A kdyby se k prvnímu serveru nepřidal žádný další, zkusil by to plán ve druhém kole a pak by zůstal stát. Tak to dopadlo, když [Vít dva servery vypnul](/scenare/nedosazena-shoda-uzlu/)."""
 id = "article-otherwise"
 title = "Stejná sobota, jen s kódem ve 13:06"
 
@@ -156,11 +156,11 @@ title = "Stejná sobota, jen s kódem ve 13:06"
 body = """
 Konec okna není čas, kdy se to někdo dozví. Jonasovy servery se dohodly rychle. Mají na to ale 1 hodinu v každém ze dvou kol, takže by se upozornění mohlo protáhnout skoro do tří odpoledne. Vadilo by ti to? Pak zkrať okno, nebo se s lidmi domluv na čase, který na plánu vůbec nezávisí. Druhá možnost je lepší: funguje i ve dnech, kdy se plán zastaví a mlčí.
 
-Opačná chyba je okno tak těsné, že každé delší kafe skončí upozorněním. Jestli ti právě tohle vadí, přidej čas rovnou. Nespoléhej, že se vejdeš mezi dva podpisy. Ta mezera byla v simulaci náhoda, žádný slib. Do kdy jde co zrušit, shrnuje téma [kdy jde vše zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/).
+Opačná chyba je okno tak těsné, že každé delší kafe skončí upozorněním. Jestli ti právě tohle vadí, přidej čas rovnou. Nespoléhej, že se vejdeš mezi dva podpisy. Ta mezera byla v simulaci náhoda, žádný slib. Do kdy jde co zrušit, shrnuje téma [kdy jde vše zastavit](/temata/kdy-jde-vse-zastavit/).
 
-Zjisti také, [kdo bude hlídat, že SMS fungují](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/). U jediné cesty na tom stojí celý výsledek. Zatím je to jen simulované hlášení a ve skutečnosti se nic neposílá.
+Zjisti také, [kdo bude hlídat, že SMS fungují](/konektory/detekce/pozorovatel-zdravi-poskytovatele/). U jediné cesty na tom stojí celý výsledek. Zatím je to jen simulované hlášení a ve skutečnosti se nic neposílá.
 
-Pak si obě soboty [přehraj v simulaci](/grand-finale/simulace/po-jizde-se-neozval/), s odpovědí ve 13:06 i bez ní. [Simulátor](/grand-finale/funkce/simulator/) ukáže každý podpis zvlášť. Co si máš domluvit mimo plán, s trasou a s lidmi doma, je na stránce [pro jezdce, kteří jezdí sami](/grand-finale/pro-koho/motorkari/)."""
+Pak si obě soboty [přehraj v simulaci](/simulace/po-jizde-se-neozval/), s odpovědí ve 13:06 i bez ní. [Simulátor](/funkce/simulator/) ukáže každý podpis zvlášť. Co si máš domluvit mimo plán, s trasou a s lidmi doma, je na stránce [pro jezdce, kteří jezdí sami](/pro-koho/motorkari/)."""
 id = "article-yours"
 title = "Počítej pozpátku od chvíle, kdy to mají vědět"
 
@@ -178,6 +178,295 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas vyjel v sobotu na motorce. na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
+text = "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "dva ze tří serverů podepíšou, že viděly totéž. plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
+text = "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas odpoví do 3 hodin"
+text = "Jonas odpoví do 3 hodin"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře a nikdo se nic nedozví"
+text = "Cyklus se uzavře a nikdo se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas se ozve, když už se servery domlouvají"
+text = "Jonas se ozve, když už se servery domlouvají"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "chystané upozornění se zruší"
+text = "Chystané upozornění se zruší"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas cestou pošle podepsané sos"
+text = "Jonas cestou pošle podepsané SOS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "upozornění se chystá hned a nečeká na konec okna"
+text = "Upozornění se chystá hned a nečeká na konec okna"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "sos podepíše cizí klíč"
+text = "SOS podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpis se odmítne a upozornění nevznikne"
+text = "Podpis se odmítne a upozornění nevznikne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nejde ověřit, že cesta k jonasovi fungovala"
+text = "Nejde ověřit, že cesta k Jonasovi fungovala"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a nikoho neosloví"
+text = "Neznámý stav: plán se zastaví a nikoho neosloví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "shodu potvrdí jen jeden server"
+text = "Shodu potvrdí jen jeden server"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se zastaví a upozornění nevznikne"
+text = "Plán se zastaví a upozornění nevznikne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

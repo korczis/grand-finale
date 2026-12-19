@@ -81,11 +81,11 @@ q = "Should I tell the witness who the others are?"
 
 [[extra.article.sections]]
 body = """
-Ondra and Lea went to school together. Today each lives in a different city, and they share no [friends](/grand-finale/en/glossary/#friend), no money and no job. That is why Lea makes a good witness. It is also why she knows next to nothing about Ondra. She cannot tell that he is on holiday, that he has a new number or that he has moved.
+Ondra and Lea went to school together. Today each lives in a different city, and they share no [friends](/en/glossary/#friend), no money and no job. That is why Lea makes a good witness. It is also why she knows next to nothing about Ondra. She cannot tell that he is on holiday, that he has a new number or that he has moved.
 
-If the [plan's](/grand-finale/en/glossary/#plan) request came, she would start from zero. She would dial his number, nobody would pick up, and there her options would end. The signature "I could not reach him" would be true and would still say hardly anything. Independence without contact is only a rubber stamp.
+If the [plan's](/en/glossary/#plan) request came, she would start from zero. She would dial his number, nobody would pick up, and there her options would end. The signature "I could not reach him" would be true and would still say hardly anything. Independence without contact is only a rubber stamp.
 
-An ordinary habit helps. The two can ring each other, say, every first Sunday of the month, and talk about anything but the plan. Then Lea knows when silence is normal for Ondra, knows his voice and has more than one number to try. In an ordinary week it costs her nothing. The plan does not ask her as long as Ondra answers, and what exactly it may want one day is described in the [role of an independent witness](/grand-finale/en/people/independent-witness/)."""
+An ordinary habit helps. The two can ring each other, say, every first Sunday of the month, and talk about anything but the plan. Then Lea knows when silence is normal for Ondra, knows his voice and has more than one number to try. In an ordinary week it costs her nothing. The plan does not ask her as long as Ondra answers, and what exactly it may want one day is described in the [role of an independent witness](/en/people/independent-witness/)."""
 id = "article-day"
 title = "Whoever stands apart sees less"
 
@@ -93,9 +93,9 @@ title = "Whoever stands apart sees less"
 body = """
 People avoid this question because it sounds ugly. But the point is not that your brother would lie. The point is that one day somebody may not believe him. He signs that he could not reach you, he receives the archive, and the rest of the family puts two and two together. A witness protects him too, because then it does not all rest on the word of someone who benefits.
 
-Ask about both sides. Some gain when things are handed over. Others gain when they are not: a former boss, a rival, a relative your letters do not speak of kindly. A good witness has no reason to hurry or to delay. A [close friend](/grand-finale/en/connectors/detection/trusted-friend-attestation/) knows you better, while [a paper from an authority](/grand-finale/en/connectors/detection/legal-document-verification/) depends on nobody's mood but says nothing about today. The witness stands between them.
+Ask about both sides. Some gain when things are handed over. Others gain when they are not: a former boss, a rival, a relative your letters do not speak of kindly. A good witness has no reason to hurry or to delay. A [close friend](/en/connectors/detection/trusted-friend-attestation/) knows you better, while [a paper from an authority](/en/connectors/detection/legal-document-verification/) depends on nobody's mood but says nothing about today. The witness stands between them.
 
-Now for an important catch. In today's simulation the witness is one of the friends. Where two signatures of three will do, the other two can decide without them, and nobody misses their vote. They are needed only if [the plan's rule wants everyone to sign](/grand-finale/en/use-cases/cautious-policy/). You pay for that: a single oversight by any one of them stops everything."""
+Now for an important catch. In today's simulation the witness is one of the friends. Where two signatures of three will do, the other two can decide without them, and nobody misses their vote. They are needed only if [the plan's rule wants everyone to sign](/en/use-cases/cautious-policy/). You pay for that: a single oversight by any one of them stops everything."""
 id = "article-choose"
 title = "Who would gain from your silence?"
 
@@ -103,9 +103,9 @@ title = "Who would gain from your silence?"
 body = """
 In one sample plan on this site, an editor and a lawyer receive the material. When putting such a plan together, whom would you ask to be a witness? Probably that lawyer. He is careful, he keeps quiet and you trust him. But then his signature helps to hand over something he receives himself. Nobody need blame him for anything, and still he is not independent any more.
 
-The plan does not warn you. It keeps friends and [recipients](/grand-finale/en/people/recipient/) apart and cannot tell that they are the same person. Nor does it ask a year later, when things change by themselves. A former colleague takes a job in the newsroom that is to get the bundle. The witness starts going out with your brother. On the day you signed all was well, today it is not, and not a letter in the plan has changed.
+The plan does not warn you. It keeps friends and [recipients](/en/people/recipient/) apart and cannot tell that they are the same person. Nor does it ask a year later, when things change by themselves. A former colleague takes a job in the newsroom that is to get the bundle. The witness starts going out with your brother. On the day you signed all was well, today it is not, and not a letter in the plan has changed.
 
-Only comparing the names will show you. Do it whenever you open the plan anyway, and [sign the new version](/grand-finale/en/rules/authorized-revision/) only afterwards. Ask the witness to report such a change themselves. If they do, that is the best proof that you chose well. And should it come up in the middle of a run, do not patch anything on the quiet: answer the check-in yourself and change the names calmly afterwards."""
+Only comparing the names will show you. Do it whenever you open the plan anyway, and [sign the new version](/en/rules/authorized-revision/) only afterwards. Ask the witness to report such a change themselves. If they do, that is the best proof that you chose well. And should it come up in the middle of a run, do not patch anything on the quiet: answer the check-in yourself and change the names calmly afterwards."""
 id = "article-trouble"
 title = "One lawyer on two lists"
 
@@ -115,7 +115,7 @@ Today a real witness signs nothing, the whole plan is a simulation. But paper an
 
 Then invite them to lunch. Do not tell them what is in the plan, but do tell them that it is sensitive and that one day somebody may ask them questions. They have a right to know what they are getting into, and a right to decline.
 
-Finally play [the handover of Jana's archive](/grand-finale/en/simulate/digital-archive-handover/) and look only at the names. Ana, Ben and Cyril sign, the brother receives. Nobody stands on both sides. Try putting your own people into that story. At which scene would the others start to look askance? That is where a witness is missing. Things that call for care afterwards as well are the subject of the page for [people with confidential material](/grand-finale/en/for/whistleblowers/)."""
+Finally play [the handover of Jana's archive](/en/simulate/digital-archive-handover/) and look only at the names. Ana, Ben and Cyril sign, the brother receives. Nobody stands on both sides. Try putting your own people into that story. At which scene would the others start to look askance? That is where a witness is missing. Things that call for care afterwards as well are the subject of the page for [people with confidential material](/en/for/whistleblowers/)."""
 id = "article-today"
 title = "Two columns on one sheet of paper"
 
@@ -139,6 +139,10 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

@@ -4,7 +4,7 @@ Every decision of Grand Finale, product and engine alike, is one record under
 `.ai/repo/adrs/`, numbered once and allocated by `majordomus adr next`. This page links each one
 by its repository path and does not copy it: the record is the source. Engine decisions 0005 to
 0010 were numbered 0001 to 0006 under `docs/adr/` until 2026-12-18.
-The reader's version: [Architecture overview](https://korczis.github.io/grand-finale/en/architecture/) in Mechanisms and principles.
+The reader's version: [Architecture overview](https://ifever.dev/en/architecture/) in Mechanisms and principles.
 
 ## Decisions
 
@@ -33,7 +33,7 @@ The project rules under
 bind every change: `silence-is-not-death`, `honest-status`, `publication-safety`,
 `one-engine-for-simulation`, `bilingual-parity`, `content-is-a-typed-graph`,
 `stories-are-fictional-and-dignified`, `every-folder-has-a-readme`, `visual-stack`. The site
-explains the engine's own rules at <https://korczis.github.io/grand-finale/en/rules/>.
+explains the engine's own rules at <https://ifever.dev/en/rules/>.
 
 ## Which page covers which decision
 

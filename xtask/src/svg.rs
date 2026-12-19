@@ -679,7 +679,23 @@ pub struct Photo {
 /// A 1200x630 social card: kicker, a title of up to four lines and a summary of up to three in
 /// the left column, and on the right the people the page is for: their photograph, or the drawn
 /// ones (`crate::portrait::group`) when there is none.
+/// The address a card prints: the site's address without its scheme or closing slash, with `/en`
+/// on an English card.
+pub fn site_label(base_url: &str, lang: &str) -> String {
+    let bare = base_url
+        .split_once("://")
+        .map_or(base_url, |(_, rest)| rest);
+    let bare = bare.trim_end_matches('/');
+    if lang == "cs" {
+        bare.to_string()
+    } else {
+        format!("{bare}/{lang}")
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
 pub fn card_with(
+    base_url: &str,
     kicker: &str,
     title: &str,
     sub: &str,
@@ -737,11 +753,7 @@ pub fn card_with(
     }
     // The motif: a pulse that breaks, then a pre-agreed dashed path.
     let _ = writeln!(s, "<path d=\"M72 570 h40 l8 -22 l10 40 l8 -18 h40\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 570 h120\" stroke=\"#60a5fa\" stroke-width=\"4\" stroke-dasharray=\"10 8\" stroke-linecap=\"round\"/>");
-    let site = if lang == "cs" {
-        "korczis.github.io/grand-finale"
-    } else {
-        "korczis.github.io/grand-finale/en"
-    };
+    let site = site_label(base_url, lang);
     let (url_x, url_anchor) = if person.is_some() {
         (340, "start")
     } else {
@@ -763,11 +775,39 @@ mod tests {
             file: "img/a.webp".into(),
             left: 600,
         };
-        let card = card_with("K", "T", "S", "cs", &[&drawn], Some(&photo));
+        let card = card_with(
+            "https://example.test/",
+            "K",
+            "T",
+            "S",
+            "cs",
+            &[&drawn],
+            Some(&photo),
+        );
         assert!(card.contains("data-photo=\"img/a.webp\" data-left=\"600\""));
         assert!(card.contains("stop-opacity=\"0\""));
-        let plain = card_with("K", "T", "S", "cs", &[&drawn], None);
+        let plain = card_with(
+            "https://example.test/",
+            "K",
+            "T",
+            "S",
+            "cs",
+            &[&drawn],
+            None,
+        );
         assert!(!plain.contains("data-photo") && plain.len() > 2 * card.len());
+        assert!(card.contains(">example.test</text>"));
+    }
+
+    #[test]
+    fn a_card_prints_the_site_address_it_is_given() {
+        assert_eq!(site_label("https://ifever.dev/", "cs"), "ifever.dev");
+        assert_eq!(site_label("https://ifever.dev/", "en"), "ifever.dev/en");
+        assert_eq!(
+            site_label("https://example.test/sub/", "en"),
+            "example.test/sub/en"
+        );
+        assert_eq!(site_label("example.test", "cs"), "example.test");
     }
 
     #[test]

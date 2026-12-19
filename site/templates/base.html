@@ -93,6 +93,9 @@
 {%- if ex.kind is defined and ex.kind == "api" %}
 <script type="module" src="{{ get_url(path='js/gf-console.js', cachebust=true) }}"></script>
 {%- endif %}
+{%- if ex.tables is defined %}
+<script defer src="{{ get_url(path='js/gf-table.js', cachebust=true) }}"></script>
+{%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
 {%- if ex.views is defined %}
 {#- The same layer as the rule it undoes: an important rule in a layer wins over one outside. -#}

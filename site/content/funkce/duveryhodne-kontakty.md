@@ -43,13 +43,14 @@ graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
-limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cycle) je návrh."
+limits = "Rotace klíčů přátel uprostřed [cyklu](/slovnik/#cycle) je návrh."
 og_alt = "Důvěryhodné kontakty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
 og_image = "social/cs/feature-trusted-contacts.png"
 path = "funkce/duveryhodne-kontakty/"
 readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
+tables = true
 title_tag = "Důvěryhodné kontakty · Grand Finale"
 view = "reference"
 
@@ -289,14 +290,14 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
 [[extra.guide.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
@@ -376,6 +377,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/"
+key = "feature"
+kind = "link"
+sort = "důvěryhodné kontakty"
+text = "Důvěryhodné kontakty"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#moments"
+key = "moments"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#use-cases"
+key = "situations"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#tests"
+key = "tests"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#audiences"
+key = "audiences"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/trusted-contacts.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/duveryhodne-kontakty/"
 
 [[extra.questions]]
 path = "otazky/#friends"
@@ -503,4 +686,4 @@ step = "simulace/predani-projektu-nastupci/?step=7#s7"
 title = "Předání projektu jmenovanému nástupci"
 watch = "Přítel potvrzuje: nezastihl/a (Eva)"
 +++
-Každý [přítel](/grand-finale/slovnik/#friend) je [ověřovatel](/grand-finale/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/grand-finale/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/grand-finale/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/grand-finale/slovnik/#attestation) lidí je oddělené od [shody serverů](/grand-finale/slovnik/#node-agreement).
+Každý [přítel](/slovnik/#friend) je [ověřovatel](/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/slovnik/#attestation) lidí je oddělené od [shody serverů](/slovnik/#node-agreement).

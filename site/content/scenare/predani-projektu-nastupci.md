@@ -13,18 +13,18 @@ cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.jso
 connectors_detection = []
 editor = "simulace/"
 id = "maintainer-handover"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin [ochranné lhůty](/grand-finale/slovnik/#hold)"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/slovnik/#confirmation) „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin [ochranné lhůty](/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze…"
 og_image = "social/cs/use-case-maintainer-handover.png"
-outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento [plán](/grand-finale/slovnik/#plan) nepředává."
+outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento [plán](/slovnik/#plan) nepředává."
 path = "scenare/predani-projektu-nastupci/"
 readers = ["maintainers-founders", "family-business"]
 recipients = "Předávací postup dostane jen jmenovaný nástupce (v simulaci). Repozitář, registr balíčků ani nasazení se nemění: převod podle pravidel forge je samostatný krok, který dnes nic neprovede."
 sim_path = "simulace/predani-projektu-nastupci/"
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
-table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento plán nepředává.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
 view = "story"
@@ -110,26 +110,26 @@ path = "funkce/pravidelne-vyzvy/"
 title = "Pravidelné výzvy"
 
 [[extra.article.questions]]
-a = "Projekt mu patří dál, žádná práva se nezměnila. Nástupce ale postup má a plán už neběží. Marek by si měl s nástupcem promluvit, vyměnit v postupu to, co nemá zůstat známé, a [podepsat novou verzi plánu](/grand-finale/akce/upravit-plan/), pokud ho chce mít i dál."
+a = "Projekt mu patří dál, žádná práva se nezměnila. Nástupce ale postup má a plán už neběží. Marek by si měl s nástupcem promluvit, vyměnit v postupu to, co nemá zůstat známé, a [podepsat novou verzi plánu](/akce/upravit-plan/), pokud ho chce mít i dál."
 q = "Co když se Marek vrátí druhý den po předání?"
 
 [[extra.article.questions]]
-a = "Ne. V plánu nemá žádný klíč, takže nemůže nic podepsat ani potvrdit. Kdyby přemluvil jednoho strážce, chyběl by druhý podpis. Kdyby přemluvil oba, pořád zbývá lhůta pro Marka. Proto má jako strážce smysl vybrat [lidi, kteří na předání nic nezískají](/grand-finale/temata/lide-kterym-veris/)."
+a = "Ne. V plánu nemá žádný klíč, takže nemůže nic podepsat ani potvrdit. Kdyby přemluvil jednoho strážce, chyběl by druhý podpis. Kdyby přemluvil oba, pořád zbývá lhůta pro Marka. Proto má jako strážce smysl vybrat [lidi, kteří na předání nic nezískají](/temata/lide-kterym-veris/)."
 q = "Mohl by nástupce předání uspíšit?"
 
 [[extra.article.questions]]
-a = "Protože dva podpisy „nezastihl jsem ho“ může do konce okna vyvrátit třetí člověk. [Důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) mají každý svůj čas a Gita ho měla také. Ušetřené hodiny by plán zaplatil tím, že by nevyslechl toho, kdo možná ví nejvíc."
+a = "Protože dva podpisy „nezastihl jsem ho“ může do konce okna vyvrátit třetí člověk. [Důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) mají každý svůj čas a Gita ho měla také. Ušetřené hodiny by plán zaplatil tím, že by nevyslechl toho, kdo možná ví nejvíc."
 q = "Proč plán po dvou podpisech nepřeskočil zbytek okna?"
 
 [[extra.article.questions]]
-a = "Nanečisto ano. [Simulátor](/grand-finale/funkce/simulator/) přehraje vzorový běh a ty k němu posaď nástupce i strážce. U každé [výzvy v rozvrhu](/grand-finale/funkce/pravidelne-vyzvy/) a každého podpisu ať řeknou, co by v tu chvíli udělali. Nejvíc se dozvíš z míst, kde každý čekal něco jiného."
+a = "Nanečisto ano. [Simulátor](/funkce/simulator/) přehraje vzorový běh a ty k němu posaď nástupce i strážce. U každé [výzvy v rozvrhu](/funkce/pravidelne-vyzvy/) a každého podpisu ať řeknou, co by v tu chvíli udělali. Nejvíc se dozvíš z míst, kde každý čekal něco jiného."
 q = "Dá se takové předání vyzkoušet s vlastními lidmi?"
 
 [[extra.article.sections]]
 body = """
 Zkus v tomhle běhu najít člověka, který předání spustil. Eva a Filip jen podepsali, že Marka nezastihli. Servery potvrdily, že vidí stejný záznam. Nástupce o nic nežádal. A poslední krok neudělal vůbec nikdo: 72 hodin se nestalo nic, a právě proto se postup předal.
 
-Rozhodující okamžik je tedy konec [ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Do té chvíle včetně měl Marek poslední slovo a jeho podpis by přebil všechno, co se do té doby nasbíralo. O vteřinu později už by se jen zapsal.
+Rozhodující okamžik je tedy konec [ochranné lhůty](/pravidla/ochranna-lhuta-a-odvolani/). Do té chvíle včetně měl Marek poslední slovo a jeho podpis by přebil všechno, co se do té doby nasbíralo. O vteřinu později už by se jen zapsal.
 
 Stojí za to si to uvědomit, protože u plánu pro případ ticha si lidé představují spínač: nikdo se neozve, cvak, a je to venku. Tady bylo ticho jen první z podmínek. O dalších rozhodovali strážci a servery a nakonec dostal slovo ještě jednou sám Marek. K předání tedy vedlo několik souhlasů a jedno nevyužité právo říct ne. Jiné běhy narazí na poruchu nebo na nedostatek podpisů. Tenhle se liší tím, že nikde důvod k zastavení nenašel."""
 id = "article-point"
@@ -139,35 +139,35 @@ title = "Předání, které nikdo nespustil"
 body = """
 Plán si postupně musel odpovědět na pět věcí a ke každé potřeboval někoho jiného:
 
-- **Měl Marek jak odpovědět?** Ano, všechny tři cesty celých 7 dní prokazatelně fungovaly. Bez toho by [neznámý stav](/grand-finale/pravidla/neznamy-stav/) běh ukončil.
-- **Neví o něm někdo víc?** Nevěděl. Dva ze tří strážců podepsali, že ho nezastihli, a Gita nic nenamítla. [Dost podpisů](/grand-finale/pravidla/shoda-pratel/) ale neznamená, že ho mají přestat hledat.
-- **Vidí to stroje stejně?** Ano, [dva servery potvrdily stejný stav](/grand-finale/pravidla/shoda-uzlu/) do 1 hodiny.
-- **Nevrátil se Marek mezitím?** Nevrátil, lhůta uplynula bez [odvolání](/grand-finale/slovnik/#stand-down).
-- **Nevynechal plán něco?** Ne. [Bezpečná cesta](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) se kontroluje při podpisu i za běhu.
+- **Měl Marek jak odpovědět?** Ano, všechny tři cesty celých 7 dní prokazatelně fungovaly. Bez toho by [neznámý stav](/pravidla/neznamy-stav/) běh ukončil.
+- **Neví o něm někdo víc?** Nevěděl. Dva ze tří strážců podepsali, že ho nezastihli, a Gita nic nenamítla. [Dost podpisů](/pravidla/shoda-pratel/) ale neznamená, že ho mají přestat hledat.
+- **Vidí to stroje stejně?** Ano, [dva servery potvrdily stejný stav](/pravidla/shoda-uzlu/) do 1 hodiny.
+- **Nevrátil se Marek mezitím?** Nevrátil, lhůta uplynula bez [odvolání](/slovnik/#stand-down).
+- **Nevynechal plán něco?** Ne. [Bezpečná cesta](/pravidla/bezpecna-cesta-k-ucinku/) se kontroluje při podpisu i za běhu.
 
 Nejdřív se tedy ptá na to, co se dá změřit, potom lidí, pak strojů a nakonec znovu Marka. Dokud nejsou cesty k Markovi ověřené, strážci žádnou žádost nedostanou, a lhůta nezačne dřív, než má smysl.
 
-Proč 72 hodin, když [Janin rodinný archiv](/grand-finale/scenare/predani-digitalniho-archivu/) měl 24? Delší lhůta nic navíc neověří. Je to jen víc místa pro návrat, protože na Markově knihovně závisejí cizí lidé, kteří si o změně správce nic předem nedomluvili."""
+Proč 72 hodin, když [Janin rodinný archiv](/scenare/predani-digitalniho-archivu/) měl 24? Delší lhůta nic navíc neověří. Je to jen víc místa pro návrat, protože na Markově knihovně závisejí cizí lidé, kteří si o změně správce nic předem nedomluvili."""
 id = "article-reasons"
 title = "Každý krok odpověděl na jinou otázku"
 
 [[extra.article.sections]]
 body = """
-Nástupce dostal vymyšlený postup a nic jiného. Text napsal Marek předem, takže z něj nejde poznat, kdo se podepsal, jak dlouho se čekalo, ani že Gita neodpověděla. [Příjemce](/grand-finale/lide/prijemce/) tedy drží návod, ne vysvětlení. Na otázku „co se stalo Markovi“ mu plán neodpoví a nikdo by to neměl chtít ani po nástupci.
+Nástupce dostal vymyšlený postup a nic jiného. Text napsal Marek předem, takže z něj nejde poznat, kdo se podepsal, jak dlouho se čekalo, ani že Gita neodpověděla. [Příjemce](/lide/prijemce/) tedy drží návod, ne vysvětlení. Na otázku „co se stalo Markovi“ mu plán neodpoví a nikdo by to neměl chtít ani po nástupci.
 
-Eva a Filip vědí, co podepsali. Jestli podepsal i ten druhý, jestli se shodly servery a jestli došlo k předání, jim plán neoznámil. Gita možná žádost přehlédla, možná Marka ještě sháněla. Plán zná jen výsledek: do konce [okna](/grand-finale/slovnik/#window) nepřišlo nic. Kdyby ho našla až během lhůty, její podpis už by nepomohl, ale mohla by mu připomenout, ať předání zastaví sám.
+Eva a Filip vědí, co podepsali. Jestli podepsal i ten druhý, jestli se shodly servery a jestli došlo k předání, jim plán neoznámil. Gita možná žádost přehlédla, možná Marka ještě sháněla. Plán zná jen výsledek: do konce [okna](/slovnik/#window) nepřišlo nic. Kdyby ho našla až během lhůty, její podpis už by nepomohl, ale mohla by mu připomenout, ať předání zastaví sám.
 
-Lidé, kteří knihovnu používají, nepoznali vůbec žádnou změnu. Repozitář, registr i nasazení zůstaly, jak byly. Tohle je totiž jen simulace. I při skutečném předání by ale první viditelný krok, třeba zprávu uživatelům, musel udělat člověk. Zbytek příběhu si kdokoli oprávněný přečte v [záznamu o simulovaném účinku](/grand-finale/zpetna-vazba/simulovany-ucinek/)."""
+Lidé, kteří knihovnu používají, nepoznali vůbec žádnou změnu. Repozitář, registr i nasazení zůstaly, jak byly. Tohle je totiž jen simulace. I při skutečném předání by ale první viditelný krok, třeba zprávu uživatelům, musel udělat člověk. Zbytek příběhu si kdokoli oprávněný přečte v [záznamu o simulovaném účinku](/zpetna-vazba/simulovany-ucinek/)."""
 id = "article-seen"
 title = "Nástupce zná výsledek, strážci jen svou část"
 
 [[extra.article.sections]]
 body = """
-Změň jednu věc: Marek se poslední večer lhůty dostane ke své poště a opíše kód z původní výzvy. Přišel pozdě, ale platí, a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Nástupce nedostane nic a nikdo se nedozví, jak málo scházelo. Totéž dokáže podepsané odvolání. Zblízka to uvidíš u Petry, která svůj [balík zastavila během lhůty](/grand-finale/scenare/predani-duverneho-balicku/).
+Změň jednu věc: Marek se poslední večer lhůty dostane ke své poště a opíše kód z původní výzvy. Přišel pozdě, ale platí, a [cyklus](/slovnik/#cycle) se zavře. Nástupce nedostane nic a nikdo se nedozví, jak málo scházelo. Totéž dokáže podepsané odvolání. Zblízka to uvidíš u Petry, která svůj [balík zastavila během lhůty](/scenare/predani-duverneho-balicku/).
 
 Stejný kód ale poslouží i cizímu. Kdo se dostane do Markovy pošty, může předání zastavit také, a to pokaždé znovu. Způsobit ho tím nemůže. Je to nepříjemnost, se kterou se počítá raději než s opakem.
 
-Ostatní odbočky leží dřív. Kdyby nepodepsal Filip, zůstal by jeden podpis a plán by se zastavil. Co udělá chybějící podpis, ukazuje [Tomášův plán s přísnějším pravidlem](/grand-finale/scenare/opatrna-politika/). Kdyby Gita Marka zastihla, skončilo by všechno jejím podpisem. Všimni si, jak je to nevyvážené: zastavit běh mohl Marek i kterýkoli strážce, který by ho zastihl. Rozběhnout ho sám nemohl nikdo. Projdi si [celé předání v simulaci](/grand-finale/simulace/predani-projektu-nastupci/) a u každého kroku si řekni, kdo tam tu možnost měl."""
+Ostatní odbočky leží dřív. Kdyby nepodepsal Filip, zůstal by jeden podpis a plán by se zastavil. Co udělá chybějící podpis, ukazuje [Tomášův plán s přísnějším pravidlem](/scenare/opatrna-politika/). Kdyby Gita Marka zastihla, skončilo by všechno jejím podpisem. Všimni si, jak je to nevyvážené: zastavit běh mohl Marek i kterýkoli strážce, který by ho zastihl. Rozběhnout ho sám nemohl nikdo. Projdi si [celé předání v simulaci](/simulace/predani-projektu-nastupci/) a u každého kroku si řekni, kdo tam tu možnost měl."""
 id = "article-otherwise"
 title = "Jediný kód z e-mailu by to zastavil"
 
@@ -175,9 +175,9 @@ title = "Jediný kód z e-mailu by to zastavil"
 body = """
 Délku lhůty urči podle jediné otázky: jak dlouho ti trvá dostat se ke svému klíči nebo k poště, když jsi daleko. Marek má 3 dny. Pro někoho, kdo bývá na delší dobu úplně mimo dosah, je to málo a sebelepší postup na tom nic nezmění. A nespoléhej na to, že tě někdo na začátek lhůty upozorní. Tato verze nic neposílá a v simulaci takové upozornění není.
 
-Pak se vrať k tomu, co předáváš. Po předání plán skončí. Další výzvu už nevydá, pozdní odvolání jen zapíše a nástupci postup nevezme. Zeptej se proto, jestli bys unesl, kdyby to přišlo o týden dřív, než mělo. Postup ano, přístupová práva asi ne. Jejich [převod na nástupce](/grand-finale/konektory/predani/predani-repozitare-nastupci/) je samostatný krok, který tu nikdo neprovádí.
+Pak se vrať k tomu, co předáváš. Po předání plán skončí. Další výzvu už nevydá, pozdní odvolání jen zapíše a nástupci postup nevezme. Zeptej se proto, jestli bys unesl, kdyby to přišlo o týden dřív, než mělo. Postup ano, přístupová práva asi ne. Jejich [převod na nástupce](/konektory/predani/predani-repozitare-nastupci/) je samostatný krok, který tu nikdo neprovádí.
 
-A nakonec zkontroluj, že předáváš, co si myslíš. V Markově plánu leží i archiv zdrojového kódu, ale žádný krok ho nikomu nedává. Není to chyba, jen to musí vědět on i nástupce. Dva dokumenty s různými podmínkami v jednom cyklu dnes nejdou, [samostatné podmínky účinků](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou teprve návrh."""
+A nakonec zkontroluj, že předáváš, co si myslíš. V Markově plánu leží i archiv zdrojového kódu, ale žádný krok ho nikomu nedává. Není to chyba, jen to musí vědět on i nástupce. Dva dokumenty s různými podmínkami v jednom cyklu dnes nejdou, [samostatné podmínky účinků](/funkce/samostatne-podminky-ucinku/) jsou teprve návrh."""
 id = "article-yours"
 title = "Nastav si lhůtu podle návratu, ne podle strachu"
 
@@ -290,6 +290,187 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "marek neodpoví na výzvu. všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. eva a filip potvrdí, že se jim neozval."
+text = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. archiv zdrojového kódu tento plán nepředává."
+text = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento plán nepředává."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "marek se ozve kdykoli před koncem ochranné lhůty"
+text = "Marek se ozve kdykoli před koncem ochranné lhůty"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře, nic se nepředá"
+text = "Cyklus se uzavře, nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře / zastaveno včas, nic neodejde"
+text = "Cyklus se v klidu uzavře / Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "někdo pošle podvrženou odpověď nebo potvrzení"
+text = "Někdo pošle podvrženou odpověď nebo potvrzení"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítnuto, nic se nezapočítá"
+text = "Odmítnuto, nic se nezapočítá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace) / systém se zastaví a čeká na člověka"
+text = "Dojde k předání (simulace) / Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "potvrdí jen jeden strážce"
+text = "Potvrdí jen jeden strážce"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "kvórum nevzniklo, plán počká"
+text = "Kvórum nevzniklo, plán počká"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

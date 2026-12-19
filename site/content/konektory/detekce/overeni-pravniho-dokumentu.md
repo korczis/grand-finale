@@ -88,17 +88,17 @@ q = "Kdo se hodí jako posuzovatel?"
 body = """
 Jdeš vyzvednout zásilku za sousedku a máš od ní plnou moc. Úřednice si papír přečte, porovná jméno a podívá se, na co přesně platí. Nikam nevolá. Nezkoumá, proč sousedka nepřišla sama ani jestli to myslela dobře. Posoudí jednu listinu pro jeden účel a buď kývne, nebo ne.
 
-Přesně takovou práci by v [plánu](/grand-finale/slovnik/#plan) dělal posuzovatel. Není to soudce, vyšetřovatel ani poslední instance. Dívá se na papír, který mu přinesl někdo jiný, a odpoví na otázku, kterou jsi mu předem napsal ty.
+Přesně takovou práci by v [plánu](/slovnik/#plan) dělal posuzovatel. Není to soudce, vyšetřovatel ani poslední instance. Dívá se na papír, který mu přinesl někdo jiný, a odpoví na otázku, kterou jsi mu předem napsal ty.
 
-Rozdíl je v tom, co přijde po kývnutí. Na poště dostaneš balík. V plánu by se odškrtla jediná podmínka a všechny ostatní by musely platit také. V běžném týdnu se proto neděje nic a nikdo žádné papíry nenosí. Dělat je potřeba jen jedno: udržovat je platné. Jméno se změní svatbou, firma přejde pod jiné číslo a listina, která seděla, najednou mluví o někom jiném. Stejně zestárne i [plán, na kterém visí starý podpis](/grand-finale/akce/upravit-plan/)."""
+Rozdíl je v tom, co přijde po kývnutí. Na poště dostaneš balík. V plánu by se odškrtla jediná podmínka a všechny ostatní by musely platit také. V běžném týdnu se proto neděje nic a nikdo žádné papíry nenosí. Dělat je potřeba jen jedno: udržovat je platné. Jméno se změní svatbou, firma přejde pod jiné číslo a listina, která seděla, najednou mluví o někom jiném. Stejně zestárne i [plán, na kterém visí starý podpis](/akce/upravit-plan/)."""
 id = "article-day"
 title = "Cizí balík na poště"
 
 [[extra.article.sections]]
 body = """
-Na tuhle otázku odpověz jednou větou, než podmínku přidáš. „Že Eva smí za firmu jednat“ je dobrá odpověď, protože to žádný [přítel](/grand-finale/slovnik/#friend) podepsat nemůže. „Že se bratr neozývá“ je špatná. O tom papír neví nic, zato [přátelé s vlastním klíčem](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) ano. A jestli ti jde hlavně o to, aby nerozhodovali jen lidé se zájmem, levnější je [nezávislý svědek](/grand-finale/konektory/detekce/nezavisly-svedek/).
+Na tuhle otázku odpověz jednou větou, než podmínku přidáš. „Že Eva smí za firmu jednat“ je dobrá odpověď, protože to žádný [přítel](/slovnik/#friend) podepsat nemůže. „Že se bratr neozývá“ je špatná. O tom papír neví nic, zato [přátelé s vlastním klíčem](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) ano. A jestli ti jde hlavně o to, aby nerozhodovali jen lidé se zájmem, levnější je [nezávislý svědek](/konektory/detekce/nezavisly-svedek/).
 
-Pak se zeptej podruhé: komu se bude ten papír ukazovat? Banka nebo úřad mají svoje pravidla a tvůj plán je nezajímá. Kdyby Eva přišla k přepážce se slovy „plán mi to povolil“, nepochodí. Když uspěje s listinou, uspěla by i bez plánu. Podmínka má tedy cenu jen u věcí, které drží plán sám, třeba u [dokumentů pro rodinu nebo firmu](/grand-finale/konektory/predani/predani-soukromych-dokumentu/).
+Pak se zeptej podruhé: komu se bude ten papír ukazovat? Banka nebo úřad mají svoje pravidla a tvůj plán je nezajímá. Kdyby Eva přišla k přepážce se slovy „plán mi to povolil“, nepochodí. Když uspěje s listinou, uspěla by i bez plánu. Podmínka má tedy cenu jen u věcí, které drží plán sám, třeba u [dokumentů pro rodinu nebo firmu](/konektory/predani/predani-soukromych-dokumentu/).
 
 Cena je čas. Soud ani úřad nepospíchá a každý den čekání zaplatí někdo, kdo za nic nemůže: zaměstnanci bez výplaty, dodavatel bez peněz. Opačný omyl je ještě horší. Bratr se vrátí a zjistí, že o jeho firmě mezitím rozhodl někdo jiný."""
 id = "article-choose"
@@ -108,9 +108,9 @@ title = "Co by ten papír dokázal, a lidé ne?"
 body = """
 Všichni se bojí padělku, a přitom častější bude něco mnohem obyčejnějšího. Eva najde v šanonu plnou moc, kterou jí bratr kdysi podepsal kvůli finančnímu úřadu. Má razítko, ověřený podpis, sedí jméno i datum narození. Lea má papír posoudit. Je unavená, Evě fandí a vidí, že listina je pravá. Podepíše ji.
 
-Jenže otázka nezněla „je to pravé?“. Zněla „je to listina, kterou bratr pro tenhle krok chtěl?“. Papír na daně nedává nikomu právo k firemním účtům. Nikdo nelhal a nikdo nic nezfalšoval, a přesto by se podmínka splnila neprávem. Zachránit by to mohla ještě [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), ale jen kdyby se bratr ozval včas.
+Jenže otázka nezněla „je to pravé?“. Zněla „je to listina, kterou bratr pro tenhle krok chtěl?“. Papír na daně nedává nikomu právo k firemním účtům. Nikdo nelhal a nikdo nic nezfalšoval, a přesto by se podmínka splnila neprávem. Zachránit by to mohla ještě [ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/), ale jen kdyby se bratr ozval včas.
 
-Poznáš to předem podle jediné věci: má Lea napsáno, co má hledat? Bez toho bude posuzovat to, co dostane do ruky. Dej jí krátké zadání a přidej větu, že smí papír vrátit bez vysvětlování. Pomůže i lekce, ve které si ujasníš, [komu co předat a jak si nechat poslední slovo](/grand-finale/akademie/prijemce-a-kontrola/). Eva je tady totiž zároveň tou, kdo listinu nese, i tou, kdo něco dostane."""
+Poznáš to předem podle jediné věci: má Lea napsáno, co má hledat? Bez toho bude posuzovat to, co dostane do ruky. Dej jí krátké zadání a přidej větu, že smí papír vrátit bez vysvětlování. Pomůže i lekce, ve které si ujasníš, [komu co předat a jak si nechat poslední slovo](/akademie/prijemce-a-kontrola/). Eva je tady totiž zároveň tou, kdo listinu nese, i tou, kdo něco dostane."""
 id = "article-trouble"
 title = "Pravá listina k jiné otázce"
 
@@ -120,7 +120,7 @@ Tenhle konektor je jen návrh, ani simulace dokumenty nezná. Posuzování si al
 
 Potom zajdi na skutečná místa. V bance zjisti, jak přidat k firemnímu účtu dalšího člověka. O plné moci a o tom, kdy přestane platit, si promluv s odborníkem. V Česku můžeš začít [seznamem notářů](https://www.nkcr.cz/), jinde se zeptej tamního notáře nebo právníka. Tohle pomůže hned a žádný plán k tomu není třeba.
 
-Nakonec se podívej, co chybějící podmínka udělá. V simulaci ji předvede [Tomášův opatrný plán](/grand-finale/simulace/opatrna-politika/): chybí jediný podpis ze tří a nestane se nic. Chybějící listina by zapůsobila stejně. Zeptej se sám sebe, kdo by v tu chvíli stál venku a čekal, a jestli mu nemůžeš pomoct jinak. Pro rodinné podniky to rozebírá [stránka o firmě v rodině](/grand-finale/pro-koho/rodinna-firma/)."""
+Nakonec se podívej, co chybějící podmínka udělá. V simulaci ji předvede [Tomášův opatrný plán](/simulace/opatrna-politika/): chybí jediný podpis ze tří a nestane se nic. Chybějící listina by zapůsobila stejně. Zeptej se sám sebe, kdo by v tu chvíli stál venku a čekal, a jestli mu nemůžeš pomoct jinak. Pro rodinné podniky to rozebírá [stránka o firmě v rodině](/pro-koho/rodinna-firma/)."""
 id = "article-today"
 title = "Zkouška na starém papíru"
 
@@ -137,6 +137,15 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0325"
+state = "declined"
+text = "Nestaví se: vlastník rozhodl, viz issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "rozhodnutí vlastníka (ADR 0024): dokument zvenčí nikdy není důkaz, proto se nestaví"
 
 [[extra.crumbs]]
 label = "Domů"

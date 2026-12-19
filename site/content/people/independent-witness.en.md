@@ -23,7 +23,8 @@ motives = ["They want to help without anyone suspecting they profit from the out
 og_alt = "Independent witness: attests, but receives nothing – A Grand Finale card picturing the made-up people the page is for: An independent witness is a friend who confirms whether they reached you but is…"
 og_image = "social/en/people-independent-witness.png"
 path = "en/people/independent-witness/"
-portrait = "gen/person-independent-witness.svg"
+photo_caption = "A witness confirms what she knows and receives nothing. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-independent-witness-detail-768.webp"
 position = [5, 7]
 readers = ["everyone"]
 steps = []
@@ -280,17 +281,24 @@ path = "en/people/"
 a = "No, the plan does not require one. It is a recommendation: the more friends who gain nothing from the outcome, the more credible their quorum."
 q = "Does a plan have to include an independent witness?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/role-independent-witness-detail-768.webp"
+width = 768
+
 [extra.next]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [extra.prev]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
@@ -321,14 +329,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

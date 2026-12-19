@@ -91,15 +91,15 @@ Every morning a message comes: the backup went fine. In time you send it to a fo
 
 Access is a similar story. Last week you signed in from your tablet, before that from your parents' computer, and last year from a laptop you have since sold. Some of those sign-ins may still be valid. All is well as long as all is well. Nobody will show you unasked the list of doors you opened and never closed.
 
-A recovery procedure rests on these two things. It would close the doors and switch operations to the standby. If you do not know which doors those are, or whether the standby will [hold](/grand-finale/en/glossary/#hold), the automation only finds out faster that it does not work. So in an ordinary week you look after no [plan](/grand-finale/en/glossary/#plan) but two lists: what should be closed, and what to restore from. Anyone who has them in order is well off, even if they never [set up a plan](/grand-finale/en/actions/set-up-a-plan/)."""
+A recovery procedure rests on these two things. It would close the doors and switch operations to the standby. If you do not know which doors those are, or whether the standby will [hold](/en/glossary/#hold), the automation only finds out faster that it does not work. So in an ordinary week you look after no [plan](/en/glossary/#plan) but two lists: what should be closed, and what to restore from. Anyone who has them in order is well off, even if they never [set up a plan](/en/actions/set-up-a-plan/)."""
 id = "article-day"
 title = "The green e-mail that nobody reads"
 
 [[extra.article.sections]]
 body = """
-Do the sum on the sample plan. The [window](/grand-finale/en/glossary/#window) for an answer is 7 days, then the [friends](/grand-finale/en/glossary/#friend) have 3 days. After that the servers come to an agreement, and finally the hold runs. Only after it would anything start. If your server goes down on a Tuesday morning, most customers will have left by then. An outage calls for monitoring and a colleague with a phone, not for a plan about your silence.
+Do the sum on the sample plan. The [window](/en/glossary/#window) for an answer is 7 days, then the [friends](/en/glossary/#friend) have 3 days. After that the servers come to an agreement, and finally the hold runs. Only after it would anything start. If your server goes down on a Tuesday morning, most customers will have left by then. An outage calls for monitoring and a colleague with a phone, not for a plan about your silence.
 
-So what is left for the plan? Things that a few weeks will not hurt: closing access nobody looks after any more, and passing the administration to whoever has stayed. Often [a single step](/grand-finale/en/connectors/release/authorized-workflow-execution/) is enough, and easier to try out. And if you have a colleague you trust, the best recovery is that person, together with [a map of what runs](/grand-finale/en/connectors/release/operational-handover/).
+So what is left for the plan? Things that a few weeks will not hurt: closing access nobody looks after any more, and passing the administration to whoever has stayed. Often [a single step](/en/connectors/release/authorized-workflow-execution/) is enough, and easier to try out. And if you have a colleague you trust, the best recovery is that person, together with [a map of what runs](/en/connectors/release/operational-handover/).
 
 Mind whom a mistake would hurt. Switching to the standby can wipe out everything added since the backup: an order, a medical record, a message from somebody in need. Those people find out only when they need it. It cannot be pieced together again, because nobody knows what is missing."""
 id = "article-choose"
@@ -111,7 +111,7 @@ The procedure revokes your access, just as you wanted. The next day there is no 
 
 You will not see this on paper, because an administrator does not notice such ties. A trial helps. First let a colleague show you that they can let you back in. Then block your own account for one afternoon and watch together what stops working. Whatever complains, move to an account that belongs to no person. Only then does it make sense to plan any revoking.
 
-The other surprise comes in a large outage. That is just when you would expect the recovery, but if it cannot be shown that the ways to you worked, the plan starts nothing. It follows the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). This protects you from locked doors. But it saves no servers, and so in regions [where connections break down](/grand-finale/en/for/conflict-zones/) you need a person on the spot. Give them only the smallest access they need, and first ask whether they want it: whoever holds the key to the servers there may become a target."""
+The other surprise comes in a large outage. That is just when you would expect the recovery, but if it cannot be shown that the ways to you worked, the plan starts nothing. It follows the rule that [unknown is not silence](/en/rules/unknown-is-not-silence/). This protects you from locked doors. But it saves no servers, and so in regions [where connections break down](/en/for/conflict-zones/) you need a person on the spot. Give them only the smallest access they need, and first ask whether they want it: whoever holds the key to the servers there may become a target."""
 id = "article-trouble"
 title = "It locked your doors and switched off the backups"
 
@@ -121,7 +121,7 @@ Today the plan starts no recovery. It is a proposal, and the simulation does not
 
 Then go through the settings of your main services and find the list of signed-in devices. Sign out whatever you do not recognise. It takes a moment, and with it you do today exactly what the plan would one day do for you.
 
-In the simulation, play [recovery after a network outage](/grand-finale/en/simulate/recovery-after-lost-connection/), but do not let the name mislead you. No server is restored in it. You see a plan that, once the connection is back, first has to find out whether its servers speak of the same thing. One [had an older view after the network split](/grand-finale/en/use-cases/recovery-after-lost-connection/), and so the whole first round failed. Take a question away from it: how will you know that your backup is not just an older view of what people wrote down this morning? What is real about such agreement and what is only a proposal is explained on the page about [several servers working together](/grand-finale/en/architecture/distributed-coordination/)."""
+In the simulation, play [recovery after a network outage](/en/simulate/recovery-after-lost-connection/), but do not let the name mislead you. No server is restored in it. You see a plan that, once the connection is back, first has to find out whether its servers speak of the same thing. One [had an older view after the network split](/en/use-cases/recovery-after-lost-connection/), and so the whole first round failed. Take a question away from it: how will you know that your backup is not just an older view of what people wrote down this morning? What is real about such agreement and what is only a proposal is explained on the page about [several servers working together](/en/architecture/distributed-coordination/)."""
 id = "article-today"
 title = "Restore something before you have to"
 
@@ -138,6 +138,15 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
+
+[extra.contract]
+issue = "I0338"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

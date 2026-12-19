@@ -78,11 +78,11 @@ path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
 [[extra.article.questions]]
-a = "Odeber ho nejdřív ve správci hesel, protože tam může požádat hned. Úprava plánu trezor nezavře. Potom podepiš [novou verzi plánu](/grand-finale/akce/upravit-plan/) s někým jiným. A pokud už v trezoru jednou byl, změň hesla, na kterých ti záleží."
+a = "Odeber ho nejdřív ve správci hesel, protože tam může požádat hned. Úprava plánu trezor nezavře. Potom podepiš [novou verzi plánu](/akce/upravit-plan/) s někým jiným. A pokud už v trezoru jednou byl, změň hesla, na kterých ti záleží."
 q = "Co když se s nouzovým kontaktem rozejdu nebo pohádám?"
 
 [[extra.article.questions]]
-a = "Může a plán ji na to neupozorní. Lepší ale je, když o otevření trezoru nerozhoduje ten, kdo se do něj dostane. Mezi přátele si vyber aspoň jednoho [nezávislého svědka](/grand-finale/lide/nezavisly-svedek/), který z toho nic nemá."
+a = "Může a plán ji na to neupozorní. Lepší ale je, když o otevření trezoru nerozhoduje ten, kdo se do něj dostane. Mezi přátele si vyber aspoň jednoho [nezávislého svědka](/lide/nezavisly-svedek/), který z toho nic nemá."
 q = "Může Eva zároveň podepisovat, že mě nezastihla?"
 
 [[extra.article.sections]]
@@ -91,7 +91,7 @@ Eva si v aplikaci prohlíží nastavení, klepne vedle a požádá o přístup d
 
 Teď tutéž chybu posuň do týdne, kdy je Tomáš v horách bez signálu. Správce hesel pošle stejný e-mail a začne počítat. Jestli si ho někdo přečetl, neví a neptá se. Když nastavená doba uplyne a nikdo neřekne ne, trezor se otevře.
 
-V tom je rozdíl, který se snadno přehlédne. Správce hesel bere tvoje ticho jako souhlas. [Plán](/grand-finale/slovnik/#plan) ho bere jako otázku: počítá ho, jen když [cesty k tobě prokazatelně fungovaly](/grand-finale/pravidla/neznamy-stav/), a pak se ještě ptá [přátel, které sis vybral](/grand-finale/funkce/duveryhodne-kontakty/). Obojí se dá spojit. Jen si nemysli, že opatrnost plánu hlídá i trezor. Evě nic nebrání požádat i bez něj."""
+V tom je rozdíl, který se snadno přehlédne. Správce hesel bere tvoje ticho jako souhlas. [Plán](/slovnik/#plan) ho bere jako otázku: počítá ho, jen když [cesty k tobě prokazatelně fungovaly](/pravidla/neznamy-stav/), a pak se ještě ptá [přátel, které sis vybral](/funkce/duveryhodne-kontakty/). Obojí se dá spojit. Jen si nemysli, že opatrnost plánu hlídá i trezor. Evě nic nebrání požádat i bez něj."""
 id = "article-day"
 title = "Sestra požádá omylem"
 
@@ -101,7 +101,7 @@ Vezmi nejdelší dobu, kdy ses v posledních letech nedostal k poště: nemocnic
 
 Pak zjisti, co kontakt vlastně dostane. Někde si může hesla jen prohlížet, jinde trezor převezme a nastaví si vlastní hlavní heslo. Pro rodinu často stačí ta první, mírnější možnost.
 
-A potřebuješ k tomu vůbec plán? Pokud Evě umíš jednou větou říct, kdy má požádat, a ona se toho bude držet, nepotřebuješ. Plán má smysl, když to nechceš nechat na jejím odhadu. Tím spíš, když by ji trápilo, jestli už je ten čas. Co by jí měl vzkázat kromě samotné [výzvy](/grand-finale/slovnik/#challenge), se hodí napsat do [osobního dopisu](/grand-finale/konektory/predani/osobni-dopisy/)."""
+A potřebuješ k tomu vůbec plán? Pokud Evě umíš jednou větou říct, kdy má požádat, a ona se toho bude držet, nepotřebuješ. Plán má smysl, když to nechceš nechat na jejím odhadu. Tím spíš, když by ji trápilo, jestli už je ten čas. Co by jí měl vzkázat kromě samotné [výzvy](/slovnik/#challenge), se hodí napsat do [osobního dopisu](/konektory/predani/osobni-dopisy/)."""
 id = "article-choose"
 title = "Jak dlouho bys nemohl říct ne?"
 
@@ -111,7 +111,7 @@ Tomáš sestru pozval, ona přijala a oba to pustili z hlavy. Jenže u některý
 
 Jediná spolehlivá kontrola je cvičná žádost. Eva požádá, Tomáš počká na upozornění a odmítne. Všímej si, kam zpráva přišla. Jestli do schránky, kterou neotvíráš, poběží čekání bez tebe. A počítej s tím, že odmítnutí se týká jen té jedné žádosti. Komu už nevěříš, toho musíš z kontaktů odebrat.
 
-V trezoru navíc nejsou jen tvoje věci. Bývá tam heslo do práce, přístup ke klientovi, možná i maminčina pošta. Ti lidé si Evu nevybrali. Nová hesla zavřou účty, ale ne to, co už viděla. Firemní přístupy proto patří do firemního trezoru, jak radí i stránka pro [rodinnou firmu](/grand-finale/pro-koho/rodinna-firma/). A vidět heslo do banky neznamená smět se tam přihlásit. O tom rozhoduje smlouva s bankou, plná moc nebo [notář](https://www.nkcr.cz/)."""
+V trezoru navíc nejsou jen tvoje věci. Bývá tam heslo do práce, přístup ke klientovi, možná i maminčina pošta. Ti lidé si Evu nevybrali. Nová hesla zavřou účty, ale ne to, co už viděla. Firemní přístupy proto patří do firemního trezoru, jak radí i stránka pro [rodinnou firmu](/pro-koho/rodinna-firma/). A vidět heslo do banky neznamená smět se tam přihlásit. O tom rozhoduje smlouva s bankou, plná moc nebo [notář](https://www.nkcr.cz/)."""
 id = "article-trouble"
 title = "Pozvánka, kterou nikdo nedokončil"
 
@@ -119,9 +119,9 @@ title = "Pozvánka, kterou nikdo nedokončil"
 body = """
 Na nás čekat nemusíš. Nouzový přístup mají hotový sami správci hesel, například [Bitwarden](https://bitwarden.com/help/emergency-access/). Ověř si, jestli ho máš ve svém tarifu a jaký účet potřebuje druhý člověk. Chybí jen to, co má jednou dělat plán, tedy výzva pro Evu. Zatím ji zastoupí lístek: po jak dlouhém tichu má začít, komu má napřed zavolat a kde v trezoru najde tvoji poznámku. Heslo na něm nestojí žádné.
 
-Tahle verze plánu jen simuluje a nikomu nenapíše. Ukáže ti ale, jak se chová opatrnost. [Tomášovo přísnější pravidlo](/grand-finale/simulace/opatrna-politika/) nechá první zmeškaný [cyklus](/grand-finale/slovnik/#cycle) být. Po druhém dá [přátelům](/grand-finale/slovnik/#friend) 5 dní a chce podpis od všech tří. Cyril nepodepsal, a plán se zastavil. Eva by tedy výzvu nedostala, i kdyby měla.
+Tahle verze plánu jen simuluje a nikomu nenapíše. Ukáže ti ale, jak se chová opatrnost. [Tomášovo přísnější pravidlo](/simulace/opatrna-politika/) nechá první zmeškaný [cyklus](/slovnik/#cycle) být. Po druhém dá [přátelům](/slovnik/#friend) 5 dní a chce podpis od všech tří. Cyril nepodepsal, a plán se zastavil. Eva by tedy výzvu nedostala, i kdyby měla.
 
-Rozhodni se, jestli ti to vyhovuje. Přísnější [vlastní pravidla](/grand-finale/funkce/rhai-politiky/) znamenají míň planých poplachů a víc chvil, kdy se nestane nic. S lístkem v ruce by Eva aspoň věděla, co dál."""
+Rozhodni se, jestli ti to vyhovuje. Přísnější [vlastní pravidla](/funkce/rhai-politiky/) znamenají míň planých poplachů a víc chvil, kdy se nestane nic. S lístkem v ruce by Eva aspoň věděla, co dál."""
 id = "article-today"
 title = "Tohle zvládneš ještě dnes večer"
 
@@ -152,6 +152,15 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[extra.contract]
+issue = "I0364"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

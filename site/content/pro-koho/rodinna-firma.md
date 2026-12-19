@@ -96,11 +96,11 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.article.questions]]
-a = "Ne. [Cyklus](/grand-finale/slovnik/#cycle) se zavře jako odvolaný a další výzva odejde podle rozvrhu, jako by se nic nestalo. Žádná pokuta ani přísnější režim tě nečeká. Jediné, co stojí za námahu, je zavolat přátelům, kterých se plán mezitím zeptal."
+a = "Ne. [Cyklus](/slovnik/#cycle) se zavře jako odvolaný a další výzva odejde podle rozvrhu, jako by se nic nestalo. Žádná pokuta ani přísnější režim tě nečeká. Jediné, co stojí za námahu, je zavolat přátelům, kterých se plán mezitím zeptal."
 q = "Musím po pozdní odpovědi něco napravovat?"
 
 [[extra.article.questions]]
-a = "[Odvolání](/grand-finale/slovnik/#stand-down) poslané dopředu nepomůže, protože platí jen pro cyklus, který už běží. Přesně na tom se spálila [Klára, když jela do hor](/grand-finale/pro-koho/na-cestach-bez-doprovodu/). Před sezonou si radši nastav delší čas na odpověď. Po ní ho zase můžeš zkrátit. Obojí je nová verze plánu, kterou musíš podepsat."
+a = "[Odvolání](/slovnik/#stand-down) poslané dopředu nepomůže, protože platí jen pro cyklus, který už běží. Přesně na tom se spálila [Klára, když jela do hor](/pro-koho/na-cestach-bez-doprovodu/). Před sezonou si radši nastav delší čas na odpověď. Po ní ho zase můžeš zkrátit. Obojí je nová verze plánu, kterou musíš podepsat."
 q = "Můžu plán před trhy na chvíli vypnout?"
 
 [[extra.article.questions]]
@@ -108,24 +108,24 @@ a = "Většinou ne, a je to tak správně. Dokud můžeš odpovídat ty nebo tě
 q = "Pomůže plán, když onemocním a nebudu moct pracovat?"
 
 [[extra.article.questions]]
-a = "Když patří mezi přátele v plánu a podepíše, že tě zastihla, cyklus se zavře i bez tebe. Platí to ale jen jednou. Na příští výzvu odpovídáš zase ty. Kolik času dostanou přátelé, si nastavíš v části o [dotazu na přátele a čekání](/grand-finale/funkce/eskalace-a-ochranna-lhuta/)."
+a = "Když patří mezi přátele v plánu a podepíše, že tě zastihla, cyklus se zavře i bez tebe. Platí to ale jen jednou. Na příští výzvu odpovídáš zase ty. Kolik času dostanou přátelé, si nastavíš v části o [dotazu na přátele a čekání](/funkce/eskalace-a-ochranna-lhuta/)."
 q = "Co když mě v dílně najde sousedka a já pořád neodpovím?"
 
 [[extra.article.sections]]
 body = """
-Když se Ester před trhy neozývá, kdo ji zná, ten ví proč. Lepí hřbety, suší desky a ruce má od škrobu. V lednu by stejné ticho znamenalo něco jiného. Žádný [plán](/grand-finale/slovnik/#plan) ten rozdíl sám nepozná. Vidí jen, že cesty k ní fungovaly a odpověď nikde.
+Když se Ester před trhy neozývá, kdo ji zná, ten ví proč. Lepí hřbety, suší desky a ruce má od škrobu. V lednu by stejné ticho znamenalo něco jiného. Žádný [plán](/slovnik/#plan) ten rozdíl sám nepozná. Vidí jen, že cesty k ní fungovaly a odpověď nikde.
 
 U malé firmy je přitom planý poplach drahý. Stačí, aby se po trhu rozneslo, že to Ester balí. Zákazník si vezme zálohu zpátky, dodavatel papíru chce najednou platbu předem. Pověst dílny, kterou převzala od rodičů, se buduje roky a pokazí ji jedno odpoledne.
 
-Jenže nedělat nic je také riziko. Komu slíbila vazbu do konce měsíce? Kolik stojí ručně dělaný papír od té paní z hor? To všechno nosí v hlavě. Kdyby delší dobu nemohla pracovat, nikdo by nevěděl ani to, komu zavolat. Plán má proto splnit dvě přání, která jdou proti sobě: nechat ji v klidu dělat a nenechat dílnu bez slova stát. Proto rozlišuje mezi zmeškaným termínem a poslední šancí. O té druhé je celé téma [kdy jde vše zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/)."""
+Jenže nedělat nic je také riziko. Komu slíbila vazbu do konce měsíce? Kolik stojí ručně dělaný papír od té paní z hor? To všechno nosí v hlavě. Kdyby delší dobu nemohla pracovat, nikdo by nevěděl ani to, komu zavolat. Plán má proto splnit dvě přání, která jdou proti sobě: nechat ji v klidu dělat a nenechat dílnu bez slova stát. Proto rozlišuje mezi zmeškaným termínem a poslední šancí. O té druhé je celé téma [kdy jde vše zastavit](/temata/kdy-jde-vse-zastavit/)."""
 id = "article-why"
 title = "V dílně je ticho znamení práce"
 
 [[extra.article.sections]]
 body = """
-Vzorový plán dává na odpověď 7 dní. Pro klidný měsíc dost, před trhy málo. Vezmi si loňský kalendář a najdi, kdy jsi na zprávy odpovídal nejhůř. U někoho je to prosinec, u jiného žně nebo daňové přiznání. Podle téhle doby nastav [okno](/grand-finale/slovnik/#window). Krátké okno tě bude v sezoně honit. Dlouhé má zase svou cenu: o to později se po tobě někdo začne shánět.
+Vzorový plán dává na odpověď 7 dní. Pro klidný měsíc dost, před trhy málo. Vezmi si loňský kalendář a najdi, kdy jsi na zprávy odpovídal nejhůř. U někoho je to prosinec, u jiného žně nebo daňové přiznání. Podle téhle doby nastav [okno](/slovnik/#window). Krátké okno tě bude v sezoně honit. Dlouhé má zase svou cenu: o to později se po tobě někdo začne shánět.
 
-Pak vyber cestu, která tě najde i při práci. Telefon pod hromadou papíru není dobrý začátek. Když v dílně svítí počítač s objednávkami, může být lepší [výzva e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/), kterou uvidíš mezi ostatní poštou. A klidně přidej druhou cestu domů. Vzorový plán počítá i s podepsanou odpovědí v Git repozitáři. To je zvyk programátorů a knihařka by si místo ní vybrala něco, co otevírá každý den.
+Pak vyber cestu, která tě najde i při práci. Telefon pod hromadou papíru není dobrý začátek. Když v dílně svítí počítač s objednávkami, může být lepší [výzva e-mailem](/konektory/detekce/potvrzeni-e-mailem/), kterou uvidíš mezi ostatní poštou. A klidně přidej druhou cestu domů. Vzorový plán počítá i s podepsanou odpovědí v Git repozitáři. To je zvyk programátorů a knihařka by si místo ní vybrala něco, co otevírá každý den.
 
 Největší práci udělá obyčejný list papíru. Patří na něj:
 
@@ -134,27 +134,27 @@ Největší práci udělá obyčejný list papíru. Patří na něj:
 - dodavatelé, ceny a komu se volá, když dojde materiál,
 - kdo smí vyzvednout hotové věci a kde leží.
 
-Hesla a přístupy na něj nepatří, ty mají vlastní cestu. Jak takový přehled pojmout, poradí stránka o [předání provozu](/grand-finale/konektory/predani/provozni-predani/). List se ti hodí, i kdybys žádný plán nikdy nespustil: třeba až budeš mít chřipku."""
+Hesla a přístupy na něj nepatří, ty mají vlastní cestu. Jak takový přehled pojmout, poradí stránka o [předání provozu](/konektory/predani/provozni-predani/). List se ti hodí, i kdybys žádný plán nikdy nespustil: třeba až budeš mít chřipku."""
 id = "article-setup"
 title = "Nastav plán podle nejhoršího měsíce"
 
 [[extra.article.sections]]
 body = """
-Ve vzorovém běhu se okno zavře a nikdo se neozval. Plán se zeptá [přátel](/grand-finale/slovnik/#friend). Ana je rychlá: už po 2 hodinách podepíše, že s Ester nemluvila. Teď by stačil ještě jeden takový podpis a [shoda přátel](/grand-finale/slovnik/#quorum) by byla na světě. Ve stejnou chvíli stojí Ester u lisu a o ničem neví.
+Ve vzorovém běhu se okno zavře a nikdo se neozval. Plán se zeptá [přátel](/slovnik/#friend). Ana je rychlá: už po 2 hodinách podepíše, že s Ester nemluvila. Teď by stačil ještě jeden takový podpis a [shoda přátel](/slovnik/#quorum) by byla na světě. Ve stejnou chvíli stojí Ester u lisu a o ničem neví.
 
-Pak si sedne ke kávě, otevře počítač a odpoví. Je to 1 den po termínu. Plán si ověří dvě věci: že podpis patří jí a že odpovídá právě na tuhle [výzvu](/grand-finale/slovnik/#challenge), ne na nějakou z jara. Obojí sedí. V tu chvíli je konec. Na Bena ani Cyrila se nečeká, servery nikdo nevolá a čekání před předáním vůbec nezačne.
+Pak si sedne ke kávě, otevře počítač a odpoví. Je to 1 den po termínu. Plán si ověří dvě věci: že podpis patří jí a že odpovídá právě na tuhle [výzvu](/slovnik/#challenge), ne na nějakou z jara. Obojí sedí. V tu chvíli je konec. Na Bena ani Cyrila se nečeká, servery nikdo nevolá a čekání před předáním vůbec nezačne.
 
-Pusť si to a [sleduj pozdní odpověď krok za krokem](/grand-finale/simulace/pozdni-odpoved/). Všímej si hlavně toho, co se nestalo. Anin podpis nebyl chyba, řekla pravdu o tom, co věděla. Jen ji Esteřin podpis přebil, jak to popisuje pravidlo o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Kdyby se Ester neozvala ani potom, čekalo by se dál na přátele. Bez druhého podpisu by se plán zastavil. S ním by přišly na řadu servery a nakonec 24 hodin čekání na ni samotnou."""
+Pusť si to a [sleduj pozdní odpověď krok za krokem](/simulace/pozdni-odpoved/). Všímej si hlavně toho, co se nestalo. Anin podpis nebyl chyba, řekla pravdu o tom, co věděla. Jen ji Esteřin podpis přebil, jak to popisuje pravidlo o [ochranné lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/). Kdyby se Ester neozvala ani potom, čekalo by se dál na přátele. Bez druhého podpisu by se plán zastavil. S ním by přišly na řadu servery a nakonec 24 hodin čekání na ni samotnou."""
 id = "article-course"
 title = "Jeden podpis uprostřed dotazování"
 
 [[extra.article.sections]]
 body = """
-Nejhorší zvyk vzniká z ochoty. Ester má plné ruce, a tak řekne synovci: „Odepiš jim tam, že jo.“ Od té chvíle plán neměří nic. Synovec bude odpovídat i tehdy, až Ester v dílně nebude. Plán chce [vědomé potvrzení](/grand-finale/pravidla/vedome-potvrzeni/), jenže komu patří ruka na klávesnici, to nepozná. Klíč ani kód proto nikomu nepůjčuj, ani účetní, ani nejlepšímu pomocníkovi.
+Nejhorší zvyk vzniká z ochoty. Ester má plné ruce, a tak řekne synovci: „Odepiš jim tam, že jo.“ Od té chvíle plán neměří nic. Synovec bude odpovídat i tehdy, až Ester v dílně nebude. Plán chce [vědomé potvrzení](/pravidla/vedome-potvrzeni/), jenže komu patří ruka na klávesnici, to nepozná. Klíč ani kód proto nikomu nepůjčuj, ani účetní, ani nejlepšímu pomocníkovi.
 
-Druhá chyba je spoléhat na to, že je dílna vidět. Odeslaná faktura, nová fotka na profilu nebo otevřený obchod nejsou odpověď. Z provozu nejde poznat, jestli za ním stojíš ty. Podrobněji to rozebírá příběh, ve kterém [aktivita nic nepotvrdí](/grand-finale/scenare/aktivita-neni-potvrzeni/).
+Druhá chyba je spoléhat na to, že je dílna vidět. Odeslaná faktura, nová fotka na profilu nebo otevřený obchod nejsou odpověď. Z provozu nejde poznat, jestli za ním stojíš ty. Podrobněji to rozebírá příběh, ve kterém [aktivita nic nepotvrdí](/scenare/aktivita-neni-potvrzeni/).
 
-Třetí je zvyk odpovídat pozdě pokaždé. Jednou to nevadí. Když se ale plán ptá přátel před každými trhy, přestanou ho brát vážně a podepíšou, aniž by zvedli telefon. Pozdní odpověď ber jako znamení, že máš moc krátký čas. Prodluž ho a [plán znovu podepiš](/grand-finale/akce/upravit-plan/). A pamatuj, že opravdu pozdě je až po předání. Pak už se tvůj podpis jen zapíše.
+Třetí je zvyk odpovídat pozdě pokaždé. Jednou to nevadí. Když se ale plán ptá přátel před každými trhy, přestanou ho brát vážně a podepíšou, aniž by zvedli telefon. Pozdní odpověď ber jako znamení, že máš moc krátký čas. Prodluž ho a [plán znovu podepiš](/akce/upravit-plan/). A pamatuj, že opravdu pozdě je až po předání. Pak už se tvůj podpis jen zapíše.
 
 A ještě jedna tichá chyba: starý list. Papír zdraží, jeden dodavatel skončí, z pěti zakázek jsou tři hotové. Kdo by podle takového přehledu jednal, zavolá zákazníkovi, který si knihu dávno odnesl. Přepiš ho po každém trhu, když stejně počítáš tržbu. Nahoru napiš datum, ať je jasné, čemu se dá věřit."""
 id = "article-trouble"
@@ -162,7 +162,7 @@ title = "Když za tebe odpoví hodný synovec"
 
 [[extra.article.sections]]
 body = """
-Do plánu si nepiš jen rodinu. Ta se o tebe bojí, a navíc s tebou často sedí u stejného stolu. Hodí se někdo, kdo jde kolem dílny: sousedka z pekárny, dodavatel, kolegyně z trhů. Řekni jim jednu konkrétní věc: „Když se tě plán zeptá, nevolej mi. Zaklepej na dílnu.“ U člověka s rukama od lepidla je to ta nejspolehlivější cesta. Co všechno můžou tvoje [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) potvrdit a co ne, si přečtěte dohromady.
+Do plánu si nepiš jen rodinu. Ta se o tebe bojí, a navíc s tebou často sedí u stejného stolu. Hodí se někdo, kdo jde kolem dílny: sousedka z pekárny, dodavatel, kolegyně z trhů. Řekni jim jednu konkrétní věc: „Když se tě plán zeptá, nevolej mi. Zaklepej na dílnu.“ U člověka s rukama od lepidla je to ta nejspolehlivější cesta. Co všechno můžou tvoje [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) potvrdit a co ne, si přečtěte dohromady.
 
 Ester by taky měla Aně po všem zavolat. Plán se zavřel, ale Ana si možná ještě dělá starosti. Stačí krátce: „Díky, že ses ptala. Měla jsem trhy, příště odpovím dřív.“ Ana tak pozná, že její podpis nebyl zbytečný, a příště bude hledat stejně poctivě.
 
@@ -176,7 +176,7 @@ Plán dílnu nikomu nepředá. Nedá nikomu podpisové právo, nezaplatí nájem
 
 Hesla k e-shopu a k poště svěř správci hesel. Některé umí [nouzový přístup pro vybraného člověka](https://bitwarden.com/help/emergency-access/): ten si o něj řekne a ty máš čas žádost odmítnout. Je to lepší než sešit v šuplíku, protože se heslo nikde nepovaluje.
 
-Co zbývá na plán? Jediná věc: aby ten správný list papíru dostal správný člověk, a ne dřív, než je potřeba. Dnes to ale umí jen nanečisto. Všechno je simulace s vymyšleným dokumentem, takže svoji dílnu na ni zatím nespoléhej. Jestli máš firmu na internetu, bude ti bližší příběh Marka, který řeší [projekt s jediným správcem](/grand-finale/pro-koho/spravci-a-zakladatele/). A pokud si chceš celý postup osahat, pomůže lekce o tom, jak si [plán procvičit, než mu uvěříš](/grand-finale/akademie/zkouska-a-revize/)."""
+Co zbývá na plán? Jediná věc: aby ten správný list papíru dostal správný člověk, a ne dřív, než je potřeba. Dnes to ale umí jen nanečisto. Všechno je simulace s vymyšleným dokumentem, takže svoji dílnu na ni zatím nespoléhej. Jestli máš firmu na internetu, bude ti bližší příběh Marka, který řeší [projekt s jediným správcem](/pro-koho/spravci-a-zakladatele/). A pokud si chceš celý postup osahat, pomůže lekce o tom, jak si [plán procvičit, než mu uvěříš](/akademie/zkouska-a-revize/)."""
 id = "article-elsewhere"
 title = "Banka, plná moc a trezor na hesla"
 
@@ -320,7 +320,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
@@ -333,6 +333,13 @@ title = "Eskalace a ochranná lhůta"
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-family-business.webp"
+width = 768
 
 [extra.opens]
 label = "Příběh"

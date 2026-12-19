@@ -89,9 +89,9 @@ q = "Poznám, že odkaz použil někdo jiný než Eva?"
 body = """
 Eva dostane odkaz po práci. Klikne a prohlížeč začne stahovat. Pak zaklapne notebook, spojení se přeruší a ráno má na disku kus souboru. Odkaz ještě platí, tak to zkusí znovu, tentokrát z počítače, který neusíná. Teprve potom přijde na řadu klíč k záloze, místo na disku a samotná obnova. Stahování je z celé práce ta nejkratší část.
 
-Ondra tomu může předem dost pomoci. Zálohy se mu ukládají každou noc pod jménem s datem. Kdyby [plán](/grand-finale/slovnik/#plan) jmenoval jeden konkrétní soubor, dostane Eva poštu z toho dne, ne tu včerejší. Lepší je stálé jméno, pod kterým vždy leží poslední dobrá záloha, a vedle ní krátký soubor s návodem.
+Ondra tomu může předem dost pomoci. Zálohy se mu ukládají každou noc pod jménem s datem. Kdyby [plán](/slovnik/#plan) jmenoval jeden konkrétní soubor, dostane Eva poštu z toho dne, ne tu včerejší. Lepší je stálé jméno, pod kterým vždy leží poslední dobrá záloha, a vedle ní krátký soubor s návodem.
 
-Odkaz sám totiž neřekne nic. Je to dlouhá adresa plná znaků. K čemu je, v jakém pořadí postupovat a koho se ptát, to musí stát [v příručce k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/), kterou Eva četla dřív, než ji potřebovala."""
+Odkaz sám totiž neřekne nic. Je to dlouhá adresa plná znaků. K čemu je, v jakém pořadí postupovat a koho se ptát, to musí stát [v příručce k provozu](/konektory/predani/provozni-prirucka-infrastruktury/), kterou Eva četla dřív, než ji potřebovala."""
 id = "article-day"
 title = "Evin večer s cizí zálohou"
 
@@ -99,11 +99,11 @@ title = "Evin večer s cizí zálohou"
 body = """
 Podepsaný odkaz je jako lístek do šatny. Vydají na něj komukoli, kdo ho přinese. Zeptej se tedy, co by se stalo, kdyby ho našel cizí člověk.
 
-„Nic, stáhl by změť znaků.“ Pak je soubor zamčený sám o sobě, odkaz je jen doprava a tenhle způsob se hodí výborně. Klíč ať jde jinudy, nejlíp tak, jak počítá návrh [šifrovaného archivu](/grand-finale/konektory/predani/sifrovany-archiv/). Platíš prací navíc: zamknout, vyzkoušet odemčení, hlídat klíč.
+„Nic, stáhl by změť znaků.“ Pak je soubor zamčený sám o sobě, odkaz je jen doprava a tenhle způsob se hodí výborně. Klíč ať jde jinudy, nejlíp tak, jak počítá návrh [šifrovaného archivu](/konektory/predani/sifrovany-archiv/). Platíš prací navíc: zamknout, vyzkoušet odemčení, hlídat klíč.
 
-„Přečetl by si cizí poštu.“ Pak odkaz neposílej, ani s krátkou platností. Krátká platnost jen zmenší dobu, po kterou se může něco stát. Lidem s účtem u stejné služby dej raději [přístup ke složce](/grand-finale/konektory/predani/delegace-cloudoveho-disku/), tam aspoň někdo kontroluje, kdo přišel.
+„Přečetl by si cizí poštu.“ Pak odkaz neposílej, ani s krátkou platností. Krátká platnost jen zmenší dobu, po kterou se může něco stát. Lidem s účtem u stejné služby dej raději [přístup ke složce](/konektory/predani/delegace-cloudoveho-disku/), tam aspoň někdo kontroluje, kdo přišel.
 
-„Ať si to klidně stáhne každý.“ Pak nepotřebuješ podpis ani plán. Data, která mají být veřejná, zveřejni teď, dokud u toho můžeš odpovídat na dotazy. U výzkumných souborů o tom víc řekne stránka [pro vědce](/grand-finale/pro-koho/vyzkumnici-v-terenu/)."""
+„Ať si to klidně stáhne každý.“ Pak nepotřebuješ podpis ani plán. Data, která mají být veřejná, zveřejni teď, dokud u toho můžeš odpovídat na dotazy. U výzkumných souborů o tom víc řekne stránka [pro vědce](/pro-koho/vyzkumnici-v-terenu/)."""
 id = "article-choose"
 title = "Vyvěsil bys ten odkaz na nástěnku?"
 
@@ -113,17 +113,17 @@ Na odkazu stojí, že platí 7 dní. Eva ho otevře druhý den a úložiště od
 
 Druhá past je, že podpis vzniká výpočtem u tebe a úložiště se při něm nikdo na nic neptá. Běžné nástroje tak klidně podepíšou odkaz na soubor, který už smazalo pravidlo pro úklid starých záloh. Podle návrhu má proto hostitel nejdřív ověřit, že tam soubor je. Když to děláš ručně, ověř to ty.
 
-Pozor i na chat. Řada aplikací si poslaný odkaz sama otevře, aby ukázala náhled, a adresa tak projde rukama někoho dalšího. Nakonec mysli na lidi, o které jde. V záloze je pošta Ondrových [přátel](/grand-finale/slovnik/#friend). Eva by po obnově mohla číst všechno a oni o ní možná ani nevědí. Jednou stažená kopie se přitom nedá přivolat zpět. Má to být [vědomá volba příjemce](/grand-finale/lide/prijemce/), ne vedlejší [účinek](/grand-finale/slovnik/#action) zálohování."""
+Pozor i na chat. Řada aplikací si poslaný odkaz sama otevře, aby ukázala náhled, a adresa tak projde rukama někoho dalšího. Nakonec mysli na lidi, o které jde. V záloze je pošta Ondrových [přátel](/slovnik/#friend). Eva by po obnově mohla číst všechno a oni o ní možná ani nevědí. Jednou stažená kopie se přitom nedá přivolat zpět. Má to být [vědomá volba příjemce](/lide/prijemce/), ne vedlejší [účinek](/slovnik/#action) zálohování."""
 id = "article-trouble"
 title = "Odkaz, který přestal platit předčasně"
 
 [[extra.article.sections]]
 body = """
-Žádný odkaz ti tenhle projekt nevydá, ani nanečisto. Konektor je návrh. V simulaci si můžeš pustit [předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a po něm třeba [servery, které se rozešly](/grand-finale/simulace/obnova-po-ztrate-spojeni/), abys viděl, co všechno by vydání odkazu předcházelo.
+Žádný odkaz ti tenhle projekt nevydá, ani nanečisto. Konektor je návrh. V simulaci si můžeš pustit [předání archivu](/simulace/predani-digitalniho-archivu/) a po něm třeba [servery, které se rozešly](/simulace/obnova-po-ztrate-spojeni/), abys viděl, co všechno by vydání odkazu předcházelo.
 
 Celou technickou část ale vyzkoušíš sám, protože podepsané odkazy patří k běžné výbavě úložišť kompatibilních s S3. Založ klíč, který má jen právo číst vybrané objekty. Vezmi starou zálohu bez cizích dat, zašifruj ji a podepiš k ní odkaz s krátkou platností. Pak ho pošli svému nástupci a jdi uvařit čaj. Neraď mu. Když zálohu obnoví, máš vyzkoušenou zálohu i člověka. Když ne, víš přesně, kterou větu v návodu doplnit.
 
-Nakonec klíč zneplatni a zkus odkaz ještě jednou. Uvidíš, že přestaly fungovat všechny odkazy, které jím byly podepsané, ne jen ten jeden. Proto měj pro každého příjemce vlastní klíč. A jestli servery provozuješ sám, patří k tomu i stránka [pro lidi s vlastním hostingem](/grand-finale/pro-koho/integratori/)."""
+Nakonec klíč zneplatni a zkus odkaz ještě jednou. Uvidíš, že přestaly fungovat všechny odkazy, které jím byly podepsané, ne jen ten jeden. Proto měj pro každého příjemce vlastní klíč. A jestli servery provozuješ sám, patří k tomu i stránka [pro lidi s vlastním hostingem](/pro-koho/integratori/)."""
 id = "article-today"
 title = "Generálka bez plánu"
 
@@ -147,6 +147,15 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[extra.contract]
+issue = "I0345"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

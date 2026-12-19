@@ -14,18 +14,18 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "trusted-person-reaches"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že cesta ke Kláře po celou dobu fungovala", "Podepsané [potvrzení](/grand-finale/slovnik/#confirmation) „zastihla jsem ji“ do 3 dnů"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že cesta ke Kláře po celou dobu fungovala", "Podepsané [potvrzení](/slovnik/#confirmation) „zastihla jsem ji“ do 3 dnů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se…"
 og_image = "social/cs/use-case-trusted-person-reaches.png"
-outcome = "[Plán](/grand-finale/slovnik/#plan) požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a [cyklus](/grand-finale/slovnik/#cycle) se zavře."
+outcome = "[Plán](/slovnik/#plan) požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a [cyklus](/slovnik/#cycle) se zavře."
 path = "scenare/ozve-se-ti-blizky-clovek/"
 readers = ["away-for-a-while"]
 recipients = "Nikdo nic nedostane: plán nemá dokument, příjemce ani žádný účinek."
 sim_path = "simulace/ozve-se-ti-blizky-clovek/"
 situation = "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly."
-table = [["Běžný průběh", "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly.", "Plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a cyklus se zavře.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Klára odpoví v okně 7 dnů", "Cyklus se uzavře, nikdo další se nedozví nic", ["Cyklus se v klidu uzavře"]], ["Výjimka", "U žádné z cest nejde ověřit, že fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Za 3 dny ji nezastihne nikdo", "Plán se zastaví a další krok je na lidech", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepíše se klíčem, který v plánu není jejich", "Podpis se odmítne a cyklus nezavře", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Ozve se ti člověk, kterému věříš"
 title_tag = "Ozve se ti člověk, kterému věříš · Grand Finale"
 view = "story"
@@ -91,7 +91,7 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.article.questions]]
-a = "Ne. [Pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/) drží svůj rozvrh, ať cyklus skončí kdykoli. Další tedy odejde 14 dní po té předchozí, ne po telefonátu. Klára ji má čekat za necelý týden a na tu už musí odpovědět sama, Lenčin podpis na ni neplatí."
+a = "Ne. [Pravidelné výzvy](/funkce/pravidelne-vyzvy/) drží svůj rozvrh, ať cyklus skončí kdykoli. Další tedy odejde 14 dní po té předchozí, ne po telefonátu. Klára ji má čekat za necelý týden a na tu už musí odpovědět sama, Lenčin podpis na ni neplatí."
 q = "Posune se po Lenčině podpisu další výzva?"
 
 [[extra.article.questions]]
@@ -99,7 +99,7 @@ a = "Tenhle ukázkový plán oslovuje všechny tři ve stejnou chvíli. Kdyby m�
 q = "Proč se plán neptá nejdřív sestry a teprve potom ostatních?"
 
 [[extra.article.questions]]
-a = "Plán to nepozná. Ověří, že podpis patří jejímu klíči a této žádosti, pravdu za ním ne. Cyklus se zavře a další příležitost přijde až s příští výzvou. Co takový podpis znamená a co ne, rozebírá lekce [co mohou potvrdit lidé, kterým věříš](/grand-finale/akademie/duveryhodni-lide/)."
+a = "Plán to nepozná. Ověří, že podpis patří jejímu klíči a této žádosti, pravdu za ním ne. Cyklus se zavře a další příležitost přijde až s příští výzvou. Co takový podpis znamená a co ne, rozebírá lekce [co mohou potvrdit lidé, kterým věříš](/akademie/duveryhodni-lide/)."
 q = "A co když Lenka podepíše, že ji zastihla, jen aby měla klid?"
 
 [[extra.article.sections]]
@@ -108,7 +108,7 @@ Nakresli si na papír všechny cesty, kterými může Klářin plán dojít ke k
 
 Tím se převrátí, čeho se má člověk bát. U plánu s dopisem nebo archivem je nejhorší falešné „nezastihla jsem ji“. Tady by takový podpis nic neotevřel, ani kdyby ho dali všichni tři. Zato nepravdivé „zastihla“ cyklus zavře a tím skončí i prosba o pomoc.
 
-Proto v tomhle běhu nerozhoduje konec [okna](/grand-finale/slovnik/#window) ani samotný telefonát. Rozhoduje Lenčin podpis pod větou, že sestru zastihla. Pravidlo, že [přítel podepisuje jen to, co sám ví](/grand-finale/pravidla/atestace-pritele/), tu nese skoro celou váhu. Za ním už totiž nestojí žádná další kontrola.
+Proto v tomhle běhu nerozhoduje konec [okna](/slovnik/#window) ani samotný telefonát. Rozhoduje Lenčin podpis pod větou, že sestru zastihla. Pravidlo, že [přítel podepisuje jen to, co sám ví](/pravidla/atestace-pritele/), tu nese skoro celou váhu. Za ním už totiž nestojí žádná další kontrola.
 
 Je to neobvyklé rozdělení sil. Klára svůj plán nastavila tak, že ji blízcí nemohou poškodit, jen se mohou splést a přestat hledat. Kdo má na konci plánu dopis nebo heslo, musí se naopak jistit proti tomu, že lidé přestanou hledat příliš brzy a něco odejde. Než začneš opisovat cizí nastavení, zjisti, do které z těch dvou skupin patříš."""
 id = "article-point"
@@ -118,11 +118,11 @@ title = "Plán, který nemá co vydat"
 body = """
 Když skončilo okno, měl plán v ruce dvě věci: žádnou odpověď a doklad, že e-mail i SMS fungovaly. Stačila by mu i jediná ověřená cesta. Plány, které na konci něco předávají, chtějí víc. Rozdíl dává smysl, když se podíváš, co z ticha plyne. Tady jen to, že tři lidé zvednou telefon. Splete-li se plán, Klára dostane pár hovorů navíc.
 
-Úplně bez dokladu by se ale nepohnul ani tenhle plán. [Neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/), i kdyby šlo jen o zavolání. Jinak by každá porucha brány poslala Lenku shánět sestru, která odpověděla a jen to neprošlo.
+Úplně bez dokladu by se ale nepohnul ani tenhle plán. [Neznámý stav není mlčení](/pravidla/neznamy-stav/), i kdyby šlo jen o zavolání. Jinak by každá porucha brány poslala Lenku shánět sestru, která odpověděla a jen to neprošlo.
 
 Všimni si také, co se okolo toho nezměnilo. I když už plán oslovil blízké, Klára mohla celou tu dobu odpovědět sama a skončit to za ně. Prosba o pomoc jí slovo nevzala. Jen k ní přidala tři další lidi, kteří ho mohou dát místo ní.
 
-Po podpisu se plán už nikoho neptal. Servery, které se jinde musí shodnout, v něm vůbec nejsou. Chybí i [ochranná lhůta](/grand-finale/funkce/eskalace-a-ochranna-lhuta/), protože ta dává člověku čas zastavit předání, a tady se nic nepředává. Plán jen čekal na první „zastihla“. Přišlo druhý den a zbytek z 3 dnů pro blízké už nikdo nepotřeboval."""
+Po podpisu se plán už nikoho neptal. Servery, které se jinde musí shodnout, v něm vůbec nejsou. Chybí i [ochranná lhůta](/funkce/eskalace-a-ochranna-lhuta/), protože ta dává člověku čas zastavit předání, a tady se nic nepředává. Plán jen čekal na první „zastihla“. Přišlo druhý den a zbytek z 3 dnů pro blízké už nikdo nepotřeboval."""
 id = "article-reasons"
 title = "Proč se plán spokojil s málem"
 
@@ -130,7 +130,7 @@ title = "Proč se plán spokojil s málem"
 body = """
 Žádost dostali v simulaci všichni tři naráz. Stálo v ní, že Klára neodpověděla, koho dalšího se plán ptá a do kdy mají čas. Kde Klára je, v ní nebylo, protože to plán neví. Každý z nich tedy začínal s tím, co o ní věděl sám.
 
-Pak Lenka podepsala a pro plán to skončilo. Pro Ondru a Hanu ne. V tomhle běhu jim totiž nikdo nenapíše, že je cyklus zavřený. Se [zprávou, jak cyklus skončil](/grand-finale/zpetna-vazba/cyklus-uzavren/), návrh počítá, dnešní verze ji však neposílá. Hana tak může večer zvonit u prázdného bytu a Ondra obvolávat chaty, zatímco Lenka už dávno ví, že Klára telefon zvedla.
+Pak Lenka podepsala a pro plán to skončilo. Pro Ondru a Hanu ne. V tomhle běhu jim totiž nikdo nenapíše, že je cyklus zavřený. Se [zprávou, jak cyklus skončil](/zpetna-vazba/cyklus-uzavren/), návrh počítá, dnešní verze ji však neposílá. Hana tak může večer zvonit u prázdného bytu a Ondra obvolávat chaty, zatímco Lenka už dávno ví, že Klára telefon zvedla.
 
 Ani Klára se ze záznamu nedozví všechno. Uvidí, že cyklus zavřela Lenka. Neuvidí, kdo další ji sháněl a kolikrát, protože nepodepsaný pokus plán nezná. Na to, komu poděkovat, se musí zeptat Lenky.
 
@@ -146,21 +146,21 @@ To by samo o sobě nevadilo. Horší je, co o tom kdo ví. Klára jde dál a spo
 
 Porovnej si to s příběhy, které začínají podobně:
 
-- Kdyby nešlo ověřit ani jednu cestu, plán by se zastavil dřív a blízkých se neptal. Podobně to dopadlo při [výpadku brány u reportéra Tomáše](/grand-finale/scenare/vypadek-kontaktu/), jen jeho plán chtěl ověřených cest víc.
-- Kdyby Klára sešla do vsi a odpověděla sama, třeba den po termínu, stačilo by to také. Ukazuje to [pozdní odpověď, která cyklus zavřela](/grand-finale/scenare/pozdni-odpoved/).
-- Kdyby plán něco předával a nikdo by ji nezastihl, šlo by už o [ochrannou lhůtu](/grand-finale/slovnik/#hold). To je běh, ve kterém má jiná Klára [odvolání podepsané předem](/grand-finale/scenare/planovana-nepritomnost/)."""
+- Kdyby nešlo ověřit ani jednu cestu, plán by se zastavil dřív a blízkých se neptal. Podobně to dopadlo při [výpadku brány u reportéra Tomáše](/scenare/vypadek-kontaktu/), jen jeho plán chtěl ověřených cest víc.
+- Kdyby Klára sešla do vsi a odpověděla sama, třeba den po termínu, stačilo by to také. Ukazuje to [pozdní odpověď, která cyklus zavřela](/scenare/pozdni-odpoved/).
+- Kdyby plán něco předával a nikdo by ji nezastihl, šlo by už o [ochrannou lhůtu](/slovnik/#hold). To je běh, ve kterém má jiná Klára [odvolání podepsané předem](/scenare/planovana-nepritomnost/)."""
 id = "article-otherwise"
 title = "Kdyby Lenka zavolala a zapomněla podepsat"
 
 [[extra.article.sections]]
 body = """
-Tuhle otázku si polož dřív než jakoukoli jinou. Odpověď „jen ať se mi někdo ozve“ ti ušetří většinu nastavení i starostí. [Takový plán sestavíš](/grand-finale/akce/sestavit-plan/) z výzvy, okna a několika lidí. Cena je jasná: když tě nezastihne nikdo, plán se zastaví a nic dalšího neudělá. Co pak, musí být domluvené mimo něj.
+Tuhle otázku si polož dřív než jakoukoli jinou. Odpověď „jen ať se mi někdo ozve“ ti ušetří většinu nastavení i starostí. [Takový plán sestavíš](/akce/sestavit-plan/) z výzvy, okna a několika lidí. Cena je jasná: když tě nezastihne nikdo, plán se zastaví a nic dalšího neudělá. Co pak, musí být domluvené mimo něj.
 
 Jestli chceš obojí, nespojuj to. Dopis pro rodinu a prosba, ať ti někdo na horách zavolá, mají jiná pravidla, jiné lidi a jiný spěch. Ve společném plánu by přísnější polovina zdržovala tu mírnější. Dva malé plány se navíc snáz vysvětlují: Haně stačí znát ten, ve kterém sama je.
 
-Potom mysli na podpis. Tvé [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) budou mít v hlavě telefonát, ne formulář. Dej jim proto jednu větu k zapamatování: nejdřív podepsat, potom napsat ostatním. Vyřeší to obě slabá místa, zapomenutý podpis i Hanu před prázdným bytem.
+Potom mysli na podpis. Tvé [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) budou mít v hlavě telefonát, ne formulář. Dej jim proto jednu větu k zapamatování: nejdřív podepsat, potom napsat ostatním. Vyřeší to obě slabá místa, zapomenutý podpis i Hanu před prázdným bytem.
 
-Nakonec si ujasni, co od toho nečekáš. Dnes běží všechno jen jako simulace, Lenka je vymyšlená a žádná SMS neodešla. [Klářin týden si ale můžeš projít krok za krokem](/grand-finale/simulace/ozve-se-ti-blizky-clovek/). [Simulátor](/grand-finale/funkce/simulator/) dojde pokaždé ke stejnému konci, a tak se k němu můžeš vrátit i s Lenkou, kterou máš doma ty."""
+Nakonec si ujasni, co od toho nečekáš. Dnes běží všechno jen jako simulace, Lenka je vymyšlená a žádná SMS neodešla. [Klářin týden si ale můžeš projít krok za krokem](/simulace/ozve-se-ti-blizky-clovek/). [Simulátor](/funkce/simulator/) dojde pokaždé ke stejnému konci, a tak se k němu můžeš vrátit i s Lenkou, kterou máš doma ty."""
 id = "article-yours"
 title = "Chceš jen zavolat, nebo i něco předat?"
 
@@ -178,6 +178,223 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára je měsíc v horách a na výzvu do 7 dní neodpoví. cesty k ní přitom po celou dobu prokazatelně fungovaly."
+text = "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. sestra ji zastihne, podepíše to a cyklus se zavře."
+text = "Plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a cyklus se zavře."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára odpoví v okně 7 dnů"
+text = "Klára odpoví v okně 7 dnů"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře, nikdo další se nedozví nic"
+text = "Cyklus se uzavře, nikdo další se nedozví nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "u žádné z cest nejde ověřit, že fungovala"
+text = "U žádné z cest nejde ověřit, že fungovala"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a nikoho neosloví"
+text = "Neznámý stav: plán se zastaví a nikoho neosloví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "za 3 dny ji nezastihne nikdo"
+text = "Za 3 dny ji nezastihne nikdo"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se zastaví a další krok je na lidech"
+text = "Plán se zastaví a další krok je na lidech"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "podepíše se klíčem, který v plánu není jejich"
+text = "Podepíše se klíčem, který v plánu není jejich"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpis se odmítne a cyklus nezavře"
+text = "Podpis se odmítne a cyklus nezavře"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

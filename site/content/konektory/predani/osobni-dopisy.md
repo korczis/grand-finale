@@ -96,17 +96,17 @@ Představ si, že Eva při výročním čtení otevře dopis pro Leu a hned ve d
 
 Takhle dopisy stárnou. Ne celé, jen po jednotlivých větách, a nejrychleji ty, které radí, co má druhý dělat. Věty o tom, co jste spolu zažili, vydrží. „Pamatuju si, jak jsme v dešti stavěli stan“ bude platit i za dvacet let.
 
-Eva tedy nehledá překlepy. Škrtá rady a nechává vzpomínky. Potom je tu drobnost, na kterou se zapomíná: opravený text je nová verze [plánu](/grand-finale/slovnik/#plan) a dokud ji Eva [znovu nepodepíše](/grand-finale/pravidla/autorizovana-revize/), plán podle ní nepojede. Až tohle půjde naostro, vyplatí se mít dopisy a podpis ve stejném odpoledni."""
+Eva tedy nehledá překlepy. Škrtá rady a nechává vzpomínky. Potom je tu drobnost, na kterou se zapomíná: opravený text je nová verze [plánu](/slovnik/#plan) a dokud ji Eva [znovu nepodepíše](/pravidla/autorizovana-revize/), plán podle ní nepojede. Až tohle půjde naostro, vyplatí se mít dopisy a podpis ve stejném odpoledni."""
 id = "article-day"
 title = "Věta, která přestala platit o prázdninách"
 
 [[extra.article.sections]]
 body = """
-Plán neví, proč mlčíš. Ví, že jsi neodpověděl, že tě [přátelé](/grand-finale/slovnik/#friend) nezastihli a že nikdo nic neodvolal. To všechno se může stát i člověku, který ležel v cizí nemocnici bez telefonu a za týden zazvoní u dveří. Představ si to: sedíš s dcerou v kuchyni a ona tvůj dopis četla. Je vám oběma trochu trapně, nebo se něco nenapravitelně změnilo?
+Plán neví, proč mlčíš. Ví, že jsi neodpověděl, že tě [přátelé](/slovnik/#friend) nezastihli a že nikdo nic neodvolal. To všechno se může stát i člověku, který ležel v cizí nemocnici bez telefonu a za týden zazvoní u dveří. Představ si to: sedíš s dcerou v kuchyni a ona tvůj dopis četla. Je vám oběma trochu trapně, nebo se něco nenapravitelně změnilo?
 
 Dopis, který říká „mám tě rád a tady je, na co jsem pyšný“, tu zkoušku vydrží. Přiznání, rodinné tajemství nebo poslední slovo ve starém sporu ne. Taková věta do plánu postaveného na mlčení nepatří. Patří do rozhovoru, nebo do obálky u někoho, kdo pozná rozdíl. Cena je zřejmá: člověk může obálku ztratit nebo otevřít.
 
-Když chceš, aby druhý slyšel tvůj hlas, je na to [osobní nahrávka](/grand-finale/konektory/predani/osobni-nahravka/). Opravuje se ale hůř než papír: kvůli jedné větě musíš mluvit celé znovu. A praktické věci, třeba kde je pojistka, dej do [obyčejného e-mailu](/grand-finale/konektory/predani/e-mailova-zprava/). Vedle „mám tě rád“ působí číslo smlouvy studeně a příjemce se k němu bude muset vracet."""
+Když chceš, aby druhý slyšel tvůj hlas, je na to [osobní nahrávka](/konektory/predani/osobni-nahravka/). Opravuje se ale hůř než papír: kvůli jedné větě musíš mluvit celé znovu. A praktické věci, třeba kde je pojistka, dej do [obyčejného e-mailu](/konektory/predani/e-mailova-zprava/). Vedle „mám tě rád“ působí číslo smlouvy studeně a příjemce se k němu bude muset vracet."""
 id = "article-choose"
 title = "Obstojí ten dopis, když se vrátíš?"
 
@@ -116,7 +116,7 @@ Lea a Marek si dopisy ukážou. Sourozenci to dělají, i kdyby sis přál opak.
 
 Plán na to nemá žádnou pojistku. Ohlídá, komu dopis patří, ne co udělá s druhým čtenářem. Podobně nevidí, kdy dítě zprávu otevře: o přestávce, v autobuse, samo doma. Kdo píše nedospělému, ať raději určí jako příjemce dospělého, kterému oba věří, a ten dopis předá ve vhodnou chvíli. Je to článek navíc, ale je to člověk.
 
-Jak to poznat včas? Dej oba texty přečíst někomu, kdo děti zná, a zeptej se na jediné: „Který z nich bys chtěl dostat?“ Když odpoví bez váhání, máš co přepisovat. Doručený dopis totiž nevezme zpět ani [podepsané odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), to platí jen do konce [ochranné lhůty](/grand-finale/slovnik/#hold)."""
+Jak to poznat včas? Dej oba texty přečíst někomu, kdo děti zná, a zeptej se na jediné: „Který z nich bys chtěl dostat?“ Když odpoví bez váhání, máš co přepisovat. Doručený dopis totiž nevezme zpět ani [podepsané odvolání](/pravidla/ochranna-lhuta-a-odvolani/), to platí jen do konce [ochranné lhůty](/slovnik/#hold)."""
 id = "article-trouble"
 title = "Dva dopisy vedle sebe na jedné posteli"
 
@@ -124,9 +124,9 @@ title = "Dva dopisy vedle sebe na jedné posteli"
 body = """
 Skutečný dopis do téhle verze nedávej. Všechno v ní je simulace s vymyšlenými dokumenty a uložení, do kterého by neviděl nikdo cizí, hotové není. Vezmi si papír. Rukopis má navíc něco, co žádný soubor nemá, a obálka se jménem a datem funguje bez elektřiny. Dej ji člověku, kterému věříš, a řekni mu, kdy ji má předat.
 
-Na příběhu Jany je vidět ještě jedna mez. V jejím plánu je dopis pro dceru, ale [žádný krok ho nepředává](/grand-finale/scenare/predani-digitalniho-archivu/). Dnešní [cyklus](/grand-finale/slovnik/#cycle) zvládne jeden [účinek](/grand-finale/slovnik/#action) a Janin patří bratrovi a archivu. Dva dopisy dvěma lidem by tak znamenaly dva plány. Až si pustíš [její běh](/grand-finale/simulace/predani-digitalniho-archivu/), všimni si, že po předání plán skončil a na dopis už nikdy nedojde.
+Na příběhu Jany je vidět ještě jedna mez. V jejím plánu je dopis pro dceru, ale [žádný krok ho nepředává](/scenare/predani-digitalniho-archivu/). Dnešní [cyklus](/slovnik/#cycle) zvládne jeden [účinek](/slovnik/#action) a Janin patří bratrovi a archivu. Dva dopisy dvěma lidem by tak znamenaly dva plány. Až si pustíš [její běh](/simulace/predani-digitalniho-archivu/), všimni si, že po předání plán skončil a na dopis už nikdy nedojde.
 
-Druhá zkouška uklidní ty, kdo se bojí, že by dopis přišel dvakrát. Když se servery rozpojí a zase najdou, [předání proběhne jen jednou](/grand-finale/scenare/obnova-po-ztrate-spojeni/). Nakonec si z hotového dopisu vyber jednu větu a řekni ji tomu člověku ještě dnes. Na tu nejlepší nemusí nikdo čekat. Co dál si s rodinou ujasnit, je na stránce o [digitální pozůstalosti](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Druhá zkouška uklidní ty, kdo se bojí, že by dopis přišel dvakrát. Když se servery rozpojí a zase najdou, [předání proběhne jen jednou](/scenare/obnova-po-ztrate-spojeni/). Nakonec si z hotového dopisu vyber jednu větu a řekni ji tomu člověku ještě dnes. Na tu nejlepší nemusí nikdo čekat. Co dál si s rodinou ujasnit, je na stránce o [digitální pozůstalosti](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Papír, obálka a jedna věta nahlas"
 
@@ -143,6 +143,19 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0351"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

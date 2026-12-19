@@ -16,8 +16,9 @@
 
 <p class="mb-4"><span class="inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1 text-sm font-medium text-heading" data-ribbon><span aria-hidden="true">◇</span>{{ trans(key="story_ribbon", lang=lang) }}</span></p>
 
-<header class="gf-panel grid gap-6 bg-neutral-primary-soft{% if ex.story.audience %} md:grid-cols-[minmax(0,1fr)_14rem]{% endif %}" data-hero>
-  <div class="min-w-0">
+<header class="gf-panel bg-neutral-primary-soft{% if ex.masthead is defined %} gf-masthead{% endif %}" data-hero>
+  {%- if ex.masthead is defined %}{% include "gf/parts/masthead.html" %}{% endif %}
+  <div class="gf-masthead-text">
     {%- if ex.story.audience %}
     <p class="mb-2 text-sm font-medium text-body-subtle"><a href="{{ base }}{{ ex.story.audience.path }}" class="text-fg-brand hover:underline">{{ ex.story.audience.title }}</a> · {{ trans(key="story_fictional", lang=lang) }}</p>
     {%- endif %}
@@ -33,10 +34,6 @@
       <a href="{{ base }}{{ ex.editor }}?template={{ ex.sim.scenario }}#editor" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-editor>{{ trans(key="story_open_editor", lang=lang) }} →</a>
     </div>
   </div>
-  {%- if ex.story.audience %}
-  <img src="{{ base }}{{ ex.story.audience.image }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base md:block dark:md:hidden" loading="lazy">
-  <img src="{{ base }}{{ ex.story.audience.image | replace(from=".svg", to="-dark.svg") }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base dark:md:block" data-dark-twin loading="lazy">
-  {%- endif %}
 </header>
 
 <p hidden class="gf-card mt-4 border-warning-subtle bg-warning-soft text-base text-fg-warning" role="status" data-step-missing>{{ trans(key="step_missing", lang=lang) }}</p>

@@ -135,11 +135,11 @@ q = "Můžu si to později rozmyslet a skončit?"
 
 [[extra.article.sections]]
 body = """
-Představ si, že ti přijde zpráva: Jana neodpověděla na svou pravidelnou [výzvu](/grand-finale/slovnik/#challenge), zkus se jí prosím ozvat. První, co tě napadne, nejspíš nebude „asi má moc práce“. Hlava si ráda vybere to horší. Jenže žádost nic takového neříká. Říká, že Jana neodpověděla [plánu](/grand-finale/slovnik/#plan) a že cesty k ní fungovaly. Nic víc se neví, a proto se plán ptá tebe.
+Představ si, že ti přijde zpráva: Jana neodpověděla na svou pravidelnou [výzvu](/slovnik/#challenge), zkus se jí prosím ozvat. První, co tě napadne, nejspíš nebude „asi má moc práce“. Hlava si ráda vybere to horší. Jenže žádost nic takového neříká. Říká, že Jana neodpověděla [plánu](/slovnik/#plan) a že cesty k ní fungovaly. Nic víc se neví, a proto se plán ptá tebe.
 
 Proč zrovna člověka? Protože ty víš věci, které žádný program nezná. Že Jana o víkendu vypíná telefon. Že se s novým mobilem trápí už od podzimu. Že když má moc práce, odpovídá až v noci. Stačí jeden telefonát a z velké záhady je vybitá baterka.
 
-Tvoje role je tím pádem malá a přesná. Nejsi soudce ani záchranář. Neříkáš, co se stalo, ani co se má stát. Odpovídáš na jedinou otázku: podařilo se ti s ní spojit? Celé je to popsané v pravidle, že [přítel potvrzuje pod vlastním jménem](/grand-finale/pravidla/atestace-pritele/). Kdo tohle pochopí předem, ten v tu chvíli nepanikaří a nehádá."""
+Tvoje role je tím pádem malá a přesná. Nejsi soudce ani záchranář. Neříkáš, co se stalo, ani co se má stát. Odpovídáš na jedinou otázku: podařilo se ti s ní spojit? Celé je to popsané v pravidle, že [přítel potvrzuje pod vlastním jménem](/pravidla/atestace-pritele/). Kdo tohle pochopí předem, ten v tu chvíli nepanikaří a nehádá."""
 id = "article-why"
 title = "Co ta žádost říká a co si jen domýšlíš"
 
@@ -152,9 +152,9 @@ Když tě někdo poprosí, jestli smí tvoje jméno zapsat do svého plánu, neb
 - Kdo další se bude podepisovat a smím s ním mluvit?
 - Kde najdu klíče od bytu, pokud chceš, abych se šel podívat?
 
-Pak přijde technická část a ta je krátká. Dostaneš vlastní podpisový klíč. Tajná půlka zůstává u tebe, Jana si do plánu zapíše jen tu veřejnou. Jak to proběhne, ukazuje návod [jak si zaregistrovat klíč](/grand-finale/akce/zaregistrovat-klic/). Nikdo, ani Jana, od tebe tajnou půlku nikdy nepotřebuje. Když si o ni nějaká zpráva řekne, je falešná. Totéž platí pro hesla, peníze a odkazy, na které máš honem kliknout. Pravá žádost chce jen dvě věci: zkusit se ozvat a podepsat výsledek. Když si nejsi jistý, zavolej Benovi a zeptej se, jestli ji má taky.
+Pak přijde technická část a ta je krátká. Dostaneš vlastní podpisový klíč. Tajná půlka zůstává u tebe, Jana si do plánu zapíše jen tu veřejnou. Jak to proběhne, ukazuje návod [jak si zaregistrovat klíč](/akce/zaregistrovat-klic/). Nikdo, ani Jana, od tebe tajnou půlku nikdy nepotřebuje. Když si o ni nějaká zpráva řekne, je falešná. Totéž platí pro hesla, peníze a odkazy, na které máš honem kliknout. Pravá žádost chce jen dvě věci: zkusit se ozvat a podepsat výsledek. Když si nejsi jistý, zavolej Benovi a zeptej se, jestli ji má taky.
 
-Nezapomeň říct i svoje „ale“. Jedeš na léto k moři? Měníš číslo? Nechceš o tom mluvit s její rodinou? Jana to má vědět teď. Své [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) může vyměnit, jen k tomu musí plán znovu podepsat."""
+Nezapomeň říct i svoje „ale“. Jedeš na léto k moři? Měníš číslo? Nechceš o tom mluvit s její rodinou? Jana to má vědět teď. Své [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) může vyměnit, jen k tomu musí plán znovu podepsat."""
 id = "article-setup"
 title = "Na co se zeptat, než kývneš"
 
@@ -162,9 +162,9 @@ title = "Na co se zeptat, než kývneš"
 body = """
 Ve vzorovém běhu dostane žádost Ana, Ben i Cyril. Na odpověď mají 3 dny. Ana nečeká, až se ozve někdo jiný. Vytočí Janino číslo, Jana to zvedne a druhý den je podepsáno. Pro Bena a Cyrila tím práce končí dřív, než začala. Nikdo z nich nemusel nic řešit a žádný server se neozval.
 
-Všimni si, jak jsou oba podpisy nestejně těžké. „Zastihla jsem ji“ stačí jednou a je hotovo. „Nezastihla jsem ji“ naopak samo nic nezmůže. Plán potřebuje takové podpisy aspoň dva od různých lidí, jak říká pravidlo o [shodě přátel](/grand-finale/pravidla/shoda-pratel/). Je to tak schválně. Zastavit má být snadné, pokračovat těžké.
+Všimni si, jak jsou oba podpisy nestejně těžké. „Zastihla jsem ji“ stačí jednou a je hotovo. „Nezastihla jsem ji“ naopak samo nic nezmůže. Plán potřebuje takové podpisy aspoň dva od různých lidí, jak říká pravidlo o [shodě přátel](/pravidla/shoda-pratel/). Je to tak schválně. Zastavit má být snadné, pokračovat těžké.
 
-Zkus si to na vlastní kůži a [projdi si Anin den v simulaci](/grand-finale/simulace/potvrzeni-pritelem/). Potom si pusť druhý příběh, ve kterém se [ozve sestra ženy na horách](/grand-finale/scenare/ozve-se-ti-blizky-clovek/), a porovnej, co [přátelé](/grand-finale/slovnik/#friend) viděli a co ne. Odkud to víš, plán nezajímá. Nepíšeš mu, že měla Jana rýmu nebo že se zrovna hádala s bratrem. Uloží se jen otisk tvé poznámky, ne její text. Krátkou větu by ale někdo mohl z otisku uhodnout zkoušením, tak do ní nic soukromého nepiš."""
+Zkus si to na vlastní kůži a [projdi si Anin den v simulaci](/simulace/potvrzeni-pritelem/). Potom si pusť druhý příběh, ve kterém se [ozve sestra ženy na horách](/scenare/ozve-se-ti-blizky-clovek/), a porovnej, co [přátelé](/slovnik/#friend) viděli a co ne. Odkud to víš, plán nezajímá. Nepíšeš mu, že měla Jana rýmu nebo že se zrovna hádala s bratrem. Uloží se jen otisk tvé poznámky, ne její text. Krátkou větu by ale někdo mohl z otisku uhodnout zkoušením, tak do ní nic soukromého nepiš."""
 id = "article-course"
 title = "Dva podpisy, které neváží stejně"
 
@@ -172,17 +172,17 @@ title = "Dva podpisy, které neváží stejně"
 body = """
 Zavoláš, nikdo to nezvedne, podepíšeš „nezastihla“ a máš klid. Jenže večer Jana zavolá zpátky. Když teď podepíšeš i „zastihla“, tvoje dva hlasy si odporují a plán nepočítá ani jeden. Nic se kvůli tomu nepředá, ale plán se může zastavit, dokud ho Jana znovu nepodepíše. Ty už tím svým podpisem nepomůžeš. Správně je využít čas, který máš: zavolat ráno i večer, napsat, zajít za ní. Podepsat až nakonec. Ana měla štěstí, Jana to zvedla hned. Kdyby ne, měla ještě celý zbytek lhůty pro přátele, aby zkusila sousedku nebo práci.
 
-Když už se to stane, je tu jednoduchá náprava. Řekni Janě, ať odpoví sama. I [odpověď po termínu](/grand-finale/scenare/pozdni-odpoved/) všechno zastaví. Případně se může podepsat jiný přítel, se kterým mluvila.
+Když už se to stane, je tu jednoduchá náprava. Řekni Janě, ať odpoví sama. I [odpověď po termínu](/scenare/pozdni-odpoved/) všechno zastaví. Případně se může podepsat jiný přítel, se kterým mluvila.
 
-Další past je cizí [svědectví](/grand-finale/slovnik/#attestation). „Viděl ji kolega“ nebo „včera lajkovala fotku“ zní dobře, ale není to tvoje zkušenost. Účet může používat kdokoli. Z účtu ti může někdo i napsat, že je všechno v pořádku. Na tom stojí příběh právničky, za kterou [odpovídal někdo jiný](/grand-finale/pro-koho/obhajci-lidskych-prav/). Nejlíp je slyšet hlas nebo vidět tvář. A kdyby na tebe někdo tlačil, ať se podepíšeš tak či onak, přečti si, co plán čeká od [protivníka](/grand-finale/lide/protivnik/). Janě to řekni hned, jak to půjde."""
+Další past je cizí [svědectví](/slovnik/#attestation). „Viděl ji kolega“ nebo „včera lajkovala fotku“ zní dobře, ale není to tvoje zkušenost. Účet může používat kdokoli. Z účtu ti může někdo i napsat, že je všechno v pořádku. Na tom stojí příběh právničky, za kterou [odpovídal někdo jiný](/pro-koho/obhajci-lidskych-prav/). Nejlíp je slyšet hlas nebo vidět tvář. A kdyby na tebe někdo tlačil, ať se podepíšeš tak či onak, přečti si, co plán čeká od [protivníka](/lide/protivnik/). Janě to řekni hned, jak to půjde."""
 id = "article-trouble"
 title = "Nejčastější chyba: podepsat moc brzy"
 
 [[extra.article.sections]]
 body = """
-Až se jí dovoláš, nezačínej výčitkou. Stačí: „Tvůj plán se mě ptal, jestli jsem tě sehnala. Podepíšu, že jsme mluvily. Příště mu zkus odpovědět sama.“ Tak by to nejspíš řekla Ana. Tvůj podpis totiž platí jen pro tenhle jeden [cyklus](/grand-finale/slovnik/#cycle). Příští výzvu za Janu nevyřídíš. A jestli se to opakuje, řekni jí na rovinu, že má plán nastavený moc přísně. Čas na odpověď i [čekání na přátele](/grand-finale/funkce/eskalace-a-ochranna-lhuta/) může prodloužit.
+Až se jí dovoláš, nezačínej výčitkou. Stačí: „Tvůj plán se mě ptal, jestli jsem tě sehnala. Podepíšu, že jsme mluvily. Příště mu zkus odpovědět sama.“ Tak by to nejspíš řekla Ana. Tvůj podpis totiž platí jen pro tenhle jeden [cyklus](/slovnik/#cycle). Příští výzvu za Janu nevyřídíš. A jestli se to opakuje, řekni jí na rovinu, že má plán nastavený moc přísně. Čas na odpověď i [čekání na přátele](/funkce/eskalace-a-ochranna-lhuta/) může prodloužit.
 
-S Benem a Cyrilem se klidně domluvte, kdo zavolá komu. Jeden zkusí práci, druhý sousedku. Každý ale podepisuje za sebe. Věta „Ben říkal, že ji nenašel“ patří Benovi, ne tobě. Proč na tom tolik záleží, vysvětluje lekce [co mohou potvrdit lidé, kterým věříš](/grand-finale/akademie/duveryhodni-lide/).
+S Benem a Cyrilem se klidně domluvte, kdo zavolá komu. Jeden zkusí práci, druhý sousedku. Každý ale podepisuje za sebe. Věta „Ben říkal, že ji nenašel“ patří Benovi, ne tobě. Proč na tom tolik záleží, vysvětluje lekce [co mohou potvrdit lidé, kterým věříš](/akademie/duveryhodni-lide/).
 
 A hlavně: hledej potichu. Nepiš na zeď „nevíte někdo o Janě?“. Za chvíli by to četla její matka, šéf i úplně cizí lidé, a Jana by se přitom mohla jen koupat v rybníce. Obvolej těch pár lidí, na kterých jste se dohodli. Když tě některý z nich odbude, nevadí. Zapiš si, kdy jsi volal, a zkus to znovu."""
 id = "article-people"
@@ -194,7 +194,7 @@ Plán není tísňová linka. Když máš vážný důvod bát se o něčí bezp
 
 Platí to i obráceně. Podepsané „zastihla jsem ji“ neznamená, že je Jana v pořádku. Když mluvila divně, zajdi za ní. Řekni to i někomu, komu obě věříte, jestli s tím Jana souhlasí. Na to plán okénko nemá a ani ho mít nebude. Stará se jen o to, aby se nic nepředalo omylem.
 
-A poslední věc: dnes ti žádná taková žádost nepřijde. Tohle vydání všechno jen simuluje a podpisy v něm jsou cvičné. Můžeš si tak roli vyzkoušet dřív, než ji přijmeš. Jestli chceš vědět víc o lidech v plánu, začni tématem [lidé, kterým věříš](/grand-finale/temata/lide-kterym-veris/). Na co se tě bude ptát skutečná verze, naznačuje návrh [potvrzení od důvěryhodných přátel](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). Jak vypadá celý plán z Janiny strany, vypráví stránka o [rodinném archivu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+A poslední věc: dnes ti žádná taková žádost nepřijde. Tohle vydání všechno jen simuluje a podpisy v něm jsou cvičné. Můžeš si tak roli vyzkoušet dřív, než ji přijmeš. Jestli chceš vědět víc o lidech v plánu, začni tématem [lidé, kterým věříš](/temata/lide-kterym-veris/). Na co se tě bude ptát skutečná verze, naznačuje návrh [potvrzení od důvěryhodných přátel](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). Jak vypadá celý plán z Janiny strany, vypráví stránka o [rodinném archivu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-elsewhere"
 title = "Kdy plán odložit a zvednout telefon"
 
@@ -630,7 +630,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
@@ -643,6 +643,13 @@ title = "Důvěryhodné kontakty"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-family-friends.webp"
+width = 768
 
 [extra.opens]
 label = "Příběh"

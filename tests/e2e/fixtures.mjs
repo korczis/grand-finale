@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const PUBLIC = path.join(ROOT, 'site/public');
 export const LIVE = process.env.GF_LIVE === '1';
-export const BASE = (process.env.GF_BASE || 'https://korczis.github.io/grand-finale/').replace(/\/?$/, '/');
+export const BASE = (process.env.GF_BASE || 'https://ifever.dev/').replace(/\/?$/, '/');
 export const COVERAGE_DIR = path.join(ROOT, 'test-results/coverage');
 
 const TYPES = {

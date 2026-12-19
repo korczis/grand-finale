@@ -91,7 +91,7 @@ The family address looks like a surname with an at sign. Invoices come to it, me
 
 Handing over the domain is therefore not only about Jana and Tomáš. Whoever can change where the mail goes can have it sent to themselves. They would get at the letters of people who had no say in it, and who may not be on speaking terms with Tomáš just now. Messages that once went elsewhere cannot be brought back by anyone.
 
-Jana should tell the family. She need not explain DNS. One sentence is enough: the address is mine, if nobody can get [hold](/grand-finale/en/glossary/#hold) of me for a long time my brother takes it over, and whoever minds should move their important accounts elsewhere. What else is worth talking about in good time is on the page about [digital legacy](/grand-finale/en/for/digital-legacy/)."""
+Jana should tell the family. She need not explain DNS. One sentence is enough: the address is mine, if nobody can get [hold](/en/glossary/#hold) of me for a long time my brother takes it over, and whoever minds should move their important accounts elsewhere. What else is worth talking about in good time is on the page about [digital legacy](/en/for/digital-legacy/)."""
 id = "article-day"
 title = "Nobody at home knows their mail goes through Jana"
 
@@ -99,13 +99,13 @@ title = "Nobody at home knows their mail goes through Jana"
 body = """
 Behind the words "hand over" hide three different things, and each opens a door of a different size:
 
-- **Pay.** Tomáš watches the renewal. If the registrar allows it, he pays without signing in to Jana's account. He can spoil nothing, and no [plan](/grand-finale/en/glossary/#plan) is needed.
+- **Pay.** Tomáš watches the renewal. If the registrar allows it, he pays without signing in to Jana's account. He can spoil nothing, and no [plan](/en/glossary/#plan) is needed.
 - **Repair.** He may change the records, for instance when the website moves. But with that he can also redirect the whole family's mail.
-- **Decide.** He becomes the registrant. He can transfer the domain, cancel it or leave it be. As with a [repository transfer](/grand-finale/en/connectors/release/repository-transfer-to-successor/), Jana then gets it back on her return only if he wants her to.
+- **Decide.** He becomes the registrant. He can transfer the domain, cancel it or leave it be. As with a [repository transfer](/en/connectors/release/repository-transfer-to-successor/), Jana then gets it back on her return only if he wants her to.
 
 Choose the lowest step on which the family can manage for a longer time without Jana. Usually it is the first, to be safe the second. Leave the third for when it is clear that the family is changing its administrator for good.
 
-If the registrar knows only a single login, [emergency access to a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/) tends to be wiser than a password written in a letter. And what runs on the domain belongs in a [guide for whoever takes it over](/grand-finale/en/connectors/release/infrastructure-runbook-handover/), or Tomáš will be deleting records by feel."""
+If the registrar knows only a single login, [emergency access to a password manager](/en/connectors/release/password-manager-emergency-access/) tends to be wiser than a password written in a letter. And what runs on the domain belongs in a [guide for whoever takes it over](/en/connectors/release/infrastructure-runbook-handover/), or Tomáš will be deleting records by feel."""
 id = "article-choose"
 title = "Should your brother pay, repair or decide?"
 
@@ -115,13 +115,13 @@ Jana has given the registrar her family e-mail address. It looks natural, and ye
 
 It takes a moment to find out: open your account with the registrar and read the contact address. If it is on the domain you manage there, change it today. Check the account with your DNS provider in the same way.
 
-The second surprise is time. When the plan's servers do not agree, the plan stops and [stays stopped until you sign a new version](/grand-finale/en/feedback/plan-paused/). For the handover that is safe. But a domain waits for nobody and expires on its day. In time a stranger may buy the lapsed address and read the mail people go on sending there out of habit. So a renewal must never depend on the plan."""
+The second surprise is time. When the plan's servers do not agree, the plan stops and [stays stopped until you sign a new version](/en/feedback/plan-paused/). For the handover that is safe. But a domain waits for nobody and expires on its day. In time a stranger may buy the lapsed address and read the mail people go on sending there out of habit. So a renewal must never depend on the plan."""
 id = "article-trouble"
 title = "The key locked inside the house"
 
 [[extra.article.sections]]
 body = """
-The plan hands over no domain today and does not even simulate a step with a registrar. But it shows you how strict the [agreement of the servers](/grand-finale/en/rules/node-agreement/) is before a step that cannot be undone. In the run where [two servers do not answer](/grand-finale/en/simulate/no-node-agreement/), the [friends](/grand-finale/en/glossary/#friend) had signed, and still nothing was handed over. The servers themselves are only simulated too, and [running them on your own machines](/grand-finale/en/features/self-hosting/) is still a proposal.
+The plan hands over no domain today and does not even simulate a step with a registrar. But it shows you how strict the [agreement of the servers](/en/rules/node-agreement/) is before a step that cannot be undone. In the run where [two servers do not answer](/en/simulate/no-node-agreement/), the [friends](/en/glossary/#friend) had signed, and still nothing was handed over. The servers themselves are only simulated too, and [running them on your own machines](/en/features/self-hosting/) is still a proposal.
 
 With the domain, start with a listing. The commands `dig NS`, `dig MX` and `dig TXT` with your domain show who manages the records, where the mail goes and which services have verified the domain. Those are not all the records, so download the full list from your DNS management. Beside each write one sentence on what it is for. The line you cannot remember is the one Tomáš would delete first.
 
@@ -135,6 +135,15 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[extra.contract]
+issue = "I0333"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

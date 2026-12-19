@@ -138,28 +138,28 @@ path = "funkce/simulator/"
 title = "Simulátor s virtuálním časem"
 
 [[extra.article.questions]]
-a = "Nejspíš jsi někde mezi dvěma. Přečti je obě a všímej si, v čem se jejich plány liší: koho se ptají, jak dlouho čekají a co se má nakonec stát. Pokud ani to nesedí, pomohou [otázky a odpovědi](/grand-finale/otazky/), nebo plán prostě nepotřebuješ."
+a = "Nejspíš jsi někde mezi dvěma. Přečti je obě a všímej si, v čem se jejich plány liší: koho se ptají, jak dlouho čekají a co se má nakonec stát. Pokud ani to nesedí, pomohou [otázky a odpovědi](/otazky/), nebo plán prostě nepotřebuješ."
 q = "Co když se nepoznám v žádné z těch stránek?"
 
 [[extra.article.questions]]
-a = "Pomoct s přípravou ano, rozhodnout za ně ne. Platí jen [verze, kterou autor sám podepsal](/grand-finale/pravidla/autorizovana-revize/), a autor je ten, o koho jde. Začni tím, že si spolu přečtete stránku o Karlovi, a pak se hlavně ptej a poslouchej."
+a = "Pomoct s přípravou ano, rozhodnout za ně ne. Platí jen [verze, kterou autor sám podepsal](/pravidla/autorizovana-revize/), a autor je ten, o koho jde. Začni tím, že si spolu přečtete stránku o Karlovi, a pak se hlavně ptej a poslouchej."
 q = "Můžu plán založit mámě nebo tátovi?"
 
 [[extra.article.questions]]
-a = "Spíš ne. Plán jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes vede k jedinému [účinku](/grand-finale/slovnik/#action) s jednou sadou podmínek. Dopis pro dceru a hesla k firmě si ale zaslouží jiné lidi i jinou dobu na rozmyšlenou. Rozděl je a u každého si zvlášť řekni, kdy se má zastavit."
+a = "Spíš ne. Plán jednoho [cyklu](/slovnik/#cycle) dnes vede k jedinému [účinku](/slovnik/#action) s jednou sadou podmínek. Dopis pro dceru a hesla k firmě si ale zaslouží jiné lidi i jinou dobu na rozmyšlenou. Rozděl je a u každého si zvlášť řekni, kdy se má zastavit."
 q = "Stačí mi jeden plán na všechno?"
 
 [[extra.article.questions]]
-a = "Ne, všichni jsou vymyšlení a jejich dokumenty také. Skutečná jsou jen pravidla: to, co čteš v příběhu, [simulátor opravdu přehraje](/grand-finale/funkce/simulator/) krok za krokem a pokaždé dojde ke stejnému konci. Můžeš si to kdykoli sám zkontrolovat."
+a = "Ne, všichni jsou vymyšlení a jejich dokumenty také. Skutečná jsou jen pravidla: to, co čteš v příběhu, [simulátor opravdu přehraje](/funkce/simulator/) krok za krokem a pokaždé dojde ke stejnému konci. Můžeš si to kdykoli sám zkontrolovat."
 q = "Jsou ti lidé skuteční?"
 
 [[extra.article.sections]]
 body = """
 Na téhle stránce je čtrnáct lidí a skoro jistě mezi nimi nenajdeš nikoho, kdo žije přesně jako ty. Nevadí. Knihařka Ester a programátor Marek by si na první pohled neměli co říct. Přitom je trápí totéž: něco důležitého ví nebo smí jen jeden člověk. Vědec Arjun zase řeší skoro stejnou věc jako novinář Tomáš. Oba se bojí, že někdo zvenku špatně přečte, co dělá technika kolem nich.
 
-Platí to i obráceně. Jsou tu dvě turistky jménem Klára a každá má jinou starost. Jedna chce, aby se jí někdo ozval. Druhou zajímá, proč nestačilo [plán](/grand-finale/slovnik/#plan) odvolat předem. Jméno i hory jsou stejné, a přece jde o dvě různé ženy a dvě různé odpovědi.
+Platí to i obráceně. Jsou tu dvě turistky jménem Klára a každá má jinou starost. Jedna chce, aby se jí někdo ozval. Druhou zajímá, proč nestačilo [plán](/slovnik/#plan) odvolat předem. Jméno i hory jsou stejné, a přece jde o dvě různé ženy a dvě různé odpovědi.
 
-Proto se neptej, kdo jsi. Zeptej se, co by tě na vlastním tichu mrzelo nejvíc. Že si ho nikdo nevšimne? Že si ho někdo vyloží po svém? Že se za tebe ozve cizí člověk? Nebo že zůstane ležet práce, o které víš jen ty? Každá z těch vět vede jinam. Když ti sedí dvě, začni tou, u které by omyl bolel víc. Čemu se tu vlastně říká ticho, shrnuje téma [ticho a nejistota](/grand-finale/temata/ticho-a-nejistota/)."""
+Proto se neptej, kdo jsi. Zeptej se, co by tě na vlastním tichu mrzelo nejvíc. Že si ho nikdo nevšimne? Že si ho někdo vyloží po svém? Že se za tebe ozve cizí člověk? Nebo že zůstane ležet práce, o které víš jen ty? Každá z těch vět vede jinam. Když ti sedí dvě, začni tou, u které by omyl bolel víc. Čemu se tu vlastně říká ticho, shrnuje téma [ticho a nejistota](/temata/ticho-a-nejistota/)."""
 id = "article-why"
 title = "Nehledej svoje povolání, hledej svou otázku"
 
@@ -167,33 +167,33 @@ title = "Nehledej svoje povolání, hledej svou otázku"
 body = """
 **Všimne si vůbec někdo, že se neozývám?** Tady nejde o dokumenty, ale o lidi. Stránky se liší hlavně tím, jak dlouhé ticho je ještě normální:
 
-- [Karel, který žije sám](/grand-finale/pro-koho/ziju-sam/), nechce denní kontrolu, jen občasnou otázku.
-- [Klára na měsíc mimo kontakt](/grand-finale/pro-koho/na-cas-mimo-kontakt/) si přeje, aby ji po zmeškané [výzvě](/grand-finale/slovnik/#challenge) sháněl někdo blízký.
-- [Klára na túře bez doprovodu](/grand-finale/pro-koho/na-cestach-bez-doprovodu/) zjišťuje, co zmůže [odvolání](/grand-finale/slovnik/#stand-down) podepsané předem.
-- [Mai na večerní cestě domů](/grand-finale/pro-koho/cesta-domu-v-noci/) počítá na minuty a dva blízcí mají dostat jen krátké upozornění.
-- [Jonas na motorce](/grand-finale/pro-koho/motorkari/) telefon za jízdy nebere, a tak slibuje jediný čas návratu.
+- [Karel, který žije sám](/pro-koho/ziju-sam/), nechce denní kontrolu, jen občasnou otázku.
+- [Klára na měsíc mimo kontakt](/pro-koho/na-cas-mimo-kontakt/) si přeje, aby ji po zmeškané [výzvě](/slovnik/#challenge) sháněl někdo blízký.
+- [Klára na túře bez doprovodu](/pro-koho/na-cestach-bez-doprovodu/) zjišťuje, co zmůže [odvolání](/slovnik/#stand-down) podepsané předem.
+- [Mai na večerní cestě domů](/pro-koho/cesta-domu-v-noci/) počítá na minuty a dva blízcí mají dostat jen krátké upozornění.
+- [Jonas na motorce](/pro-koho/motorkari/) telefon za jízdy nebere, a tak slibuje jediný čas návratu.
 
 **Co když si moje ticho někdo špatně vyloží?** Vyber podle toho, co tě může zradit:
 
-- [Tomášovi v terénu](/grand-finale/pro-koho/novinari/) vypadne brána na zprávy.
-- [Arjunovi u jezera](/grand-finale/pro-koho/vyzkumnici-v-terenu/) běží přístroje dál i bez něj.
-- [Amiře s konvojem](/grand-finale/pro-koho/konfliktni-oblasti/) se ztratí spojení mezi servery plánu.
+- [Tomášovi v terénu](/pro-koho/novinari/) vypadne brána na zprávy.
+- [Arjunovi u jezera](/pro-koho/vyzkumnici-v-terenu/) běží přístroje dál i bez něj.
+- [Amiře s konvojem](/pro-koho/konfliktni-oblasti/) se ztratí spojení mezi servery plánu.
 
 **Co když má moje slovo nahradit někdo jiný?** První stránka je o podvrhu, druhá o právu všechno ještě zastavit:
 
-- [Za právničku Lucíi](/grand-finale/pro-koho/obhajci-lidskych-prav/) odpovídá na výzvy někdo cizí.
-- [Petra s důvěrným balíkem](/grand-finale/pro-koho/whistlebloweri/) se vrací ve chvíli, kdy už je skoro rozhodnuto.
+- [Za právničku Lucíi](/pro-koho/obhajci-lidskych-prav/) odpovídá na výzvy někdo cizí.
+- [Petra s důvěrným balíkem](/pro-koho/whistlebloweri/) se vrací ve chvíli, kdy už je skoro rozhodnuto.
 
 **Kdo převezme, co držím jen já?** Rozhodni se, jestli předáváš vzpomínky, provoz, nebo práva:
 
-- [Jana a rodinný archiv](/grand-finale/pro-koho/digitalni-pozustalost/): kdo dostane fotky a proč dopis zatím nikam nejde.
-- [Ester a její dílna](/grand-finale/pro-koho/rodinna-firma/): firma v jedné hlavě a termín, který se nestihl.
-- [Marek a jeho knihovna](/grand-finale/pro-koho/spravci-a-zakladatele/): projekt, který potřebuje jmenovaného nástupce.
+- [Jana a rodinný archiv](/pro-koho/digitalni-pozustalost/): kdo dostane fotky a proč dopis zatím nikam nejde.
+- [Ester a její dílna](/pro-koho/rodinna-firma/): firma v jedné hlavě a termín, který se nestihl.
+- [Marek a jeho knihovna](/pro-koho/spravci-a-zakladatele/): projekt, který potřebuje jmenovaného nástupce.
 
 **Nejde o mě, ale mám v tom roli.** Tebe se plán týká z druhé strany:
 
-- [Ana, které přišla žádost o podpis](/grand-finale/pro-koho/rodina-a-pratele/), potřebuje vědět, co tím říká.
-- [Vít, který chce vidět pod kapotu](/grand-finale/pro-koho/integratori/), schválně vypíná servery.
+- [Ana, které přišla žádost o podpis](/pro-koho/rodina-a-pratele/), potřebuje vědět, co tím říká.
+- [Vít, který chce vidět pod kapotu](/pro-koho/integratori/), schválně vypíná servery.
 
 Připadají ti dvě stránky stejné? Podívej se, co by na každé bylo nejhorší. Jana i Petra chtějí něco předat vybraným lidem. Janě by ale vadilo, kdyby archiv někdo dostal omylem, jen proto, že měla plné ruce práce. Petra o předání stojí, jen si ho chce do poslední chvíle řídit sama. Podobně Lucía a Ana: obě řeší podpis, jenže Lucía hlídá ten svůj a Ana svým mluví o někom jiném."""
 id = "article-choose"
@@ -201,11 +201,11 @@ title = "Která z těch otázek je tvoje"
 
 [[extra.article.sections]]
 body = """
-Lidé i lhůty se mění, kostra zůstává. Plán položí otázku a čeká na [vědomou odpověď](/grand-finale/temata/potvrzeni/). Nezajímá ho, že jsi byl online. Když odpověď nepřijde, nejdřív si ověří, jestli k tobě vůbec vedla cesta, která fungovala. Pokud to doložit nejde, nehádá a [zastaví se s uvedeným důvodem](/grand-finale/zpetna-vazba/plan-pozastaven/). Nevědět je pro něj poctivý výsledek, ne chyba, kterou by měl něčím zalepit.
+Lidé i lhůty se mění, kostra zůstává. Plán položí otázku a čeká na [vědomou odpověď](/temata/potvrzeni/). Nezajímá ho, že jsi byl online. Když odpověď nepřijde, nejdřív si ověří, jestli k tobě vůbec vedla cesta, která fungovala. Pokud to doložit nejde, nehádá a [zastaví se s uvedeným důvodem](/zpetna-vazba/plan-pozastaven/). Nevědět je pro něj poctivý výsledek, ne chyba, kterou by měl něčím zalepit.
 
-Druhá společná věc je, že nic důležitého nevisí na jediném hlasu. Než by plán cokoli předal, musí se podepsat dost [lidí, kterým věříš](/grand-finale/funkce/duveryhodne-kontakty/), a stejný stav musí nezávisle potvrdit i jeho servery. Výjimkou je Mai. Její plán nic nepředává, jen upozorní, a proto se [přátel](/grand-finale/slovnik/#friend) na podpis neptá.
+Druhá společná věc je, že nic důležitého nevisí na jediném hlasu. Než by plán cokoli předal, musí se podepsat dost [lidí, kterým věříš](/funkce/duveryhodne-kontakty/), a stejný stav musí nezávisle potvrdit i jeho servery. Výjimkou je Mai. Její plán nic nepředává, jen upozorní, a proto se [přátel](/slovnik/#friend) na podpis neptá.
 
-Třetí věc oceníš, až něco přehlédneš. Před každým předáním běží čas, ve kterém [tvůj podpis všechno zruší](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Pozdě odpovědět je tu tedy trapas, ne pohroma. Maino upozornění takový čas nemá a odejde hned, jak se servery shodnou. Jakmile ale ta lhůta skončí, zpátky už to nejde, a je dobré to vědět dřív než ve chvíli, kdy o to jde.
+Třetí věc oceníš, až něco přehlédneš. Před každým předáním běží čas, ve kterém [tvůj podpis všechno zruší](/pravidla/ochranna-lhuta-a-odvolani/). Pozdě odpovědět je tu tedy trapas, ne pohroma. Maino upozornění takový čas nemá a odejde hned, jak se servery shodnou. Jakmile ale ta lhůta skončí, zpátky už to nejde, a je dobré to vědět dřív než ve chvíli, kdy o to jde.
 
 Společná je i jedna nenápadná povinnost. Lidé se stěhují, mění čísla a rozcházejí se. Plán, který se ptá bývalého partnera, je pořád podepsaný a platný, jen už nedává smysl. Projdi proto jména pokaždé, když si v telefonu přepisuješ něčí číslo nebo když se s někým rozejdeš.
 
@@ -215,7 +215,7 @@ title = "Co mají všechny ty plány společné"
 
 [[extra.article.sections]]
 body = """
-Když jde o minuty. Plán čeká, ověřuje a ptá se, takže je ze své podstaty pomalý, a to i v Maině případě. V nebezpečí volej [tísňovou linku 112](https://digital-strategy.ec.europa.eu/en/policies/112). Nepomůže ani tam, kde tě někdo ohrožuje a má v ruce tvůj odemčený telefon. Co plán ustojí a co už ne, popisuje otevřeně [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Když jde o minuty. Plán čeká, ověřuje a ptá se, takže je ze své podstaty pomalý, a to i v Maině případě. V nebezpečí volej [tísňovou linku 112](https://digital-strategy.ec.europa.eu/en/policies/112). Nepomůže ani tam, kde tě někdo ohrožuje a má v ruce tvůj odemčený telefon. Co plán ustojí a co už ne, popisuje otevřeně [model hrozeb](/architektura/model-hrozeb/).
 
 Když potřebuješ, aby to platilo před úřady. Podpis v plánu není závěť ani plná moc. O majetku, dědictví a o tom, kdo za tebe smí jednat, si promluv s notářem. Seznam má [Notářská komora](https://www.nkcr.cz/).
 
@@ -229,11 +229,11 @@ title = "Kdy ti nepomůže žádný z nich"
 
 [[extra.article.sections]]
 body = """
-Nezačínej nastavením. Začni [rozhodnutím, které předchází plánu](/grand-finale/akademie/plan-predem/): kdo, co, komu a kdy ne. Poslední bod toho seznamu se snadno přeskočí, a přitom právě on rozliší plán od planého poplachu.
+Nezačínej nastavením. Začni [rozhodnutím, které předchází plánu](/akademie/plan-predem/): kdo, co, komu a kdy ne. Poslední bod toho seznamu se snadno přeskočí, a přitom právě on rozliší plán od planého poplachu.
 
-Potom si přečti jednu stránku z nabídky výš. Jednu, ne patnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](/grand-finale/simulace/bezne-potvrzeni/). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](/grand-finale/scenare/vypadek-kontaktu/).
+Potom si přečti jednu stránku z nabídky výš. Jednu, ne patnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](/simulace/bezne-potvrzeni/). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](/scenare/vypadek-kontaktu/).
 
-Teprve teď si sedni k [editoru plánu](/grand-finale/funkce/vizualni-editor/). Používej vymyšlená jména a nic skutečného do něj nepiš: ani hesla, ani adresy, ani popis dokumentu, o kterém nikdo nemá vědět. Uvidíš, kde se plán sám zastaví a co mu chybí.
+Teprve teď si sedni k [editoru plánu](/funkce/vizualni-editor/). Používej vymyšlená jména a nic skutečného do něj nepiš: ani hesla, ani adresy, ani popis dokumentu, o kterém nikdo nemá vědět. Uvidíš, kde se plán sám zastaví a co mu chybí.
 
 Nejtěžší krok je až ten poslední a nepotřebuješ k němu žádný web. Zavolej člověku, kterého bys do plánu napsal, a zeptej se ho, jestli by to vzal. Z toho hovoru se často dozvíš víc než z celé simulace. Třeba že by nevěděl, kde tě hledat."""
 id = "article-start"

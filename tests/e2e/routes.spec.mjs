@@ -1,5 +1,6 @@
-// Every page the sitemap lists answers, renders one H1, logs no error, names itself canonical and
-// carries its Open Graph card; every hreflang pair is reciprocal; the 404 speaks both languages.
+// Every page the sitemap lists answers, renders one H1, logs no error, names itself canonical,
+// carries its Open Graph card and draws a picture beside its heading only through the masthead;
+// every hreflang pair is reciprocal; the 404 speaks both languages.
 import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
@@ -21,6 +22,14 @@ for (const url of urls) {
     expect(og).toMatch(/^https?:\/\/.+\.png$/);
     expect(await page.locator('meta[property="og:image:alt"]').getAttribute('content')).toBeTruthy();
     expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThan(0);
+    // A picture beside the heading comes from gf/parts/masthead.html (rule
+    // project.masthead-picture-fills-its-edge); the landing's full-width hero is its own version.
+    const byHand = await page.evaluate(() => {
+      const head = document.querySelector('h1')?.closest('header, [data-hero]');
+      return head ? [...head.querySelectorAll('img, picture')]
+        .filter((e) => !e.closest('[data-hero-picture], .gf-hero')).map((e) => e.getAttribute('src') || e.tagName) : [];
+    });
+    expect(byHand, 'a picture beside the heading that the masthead did not draw').toEqual([]);
     expect(page.consoleErrors).toEqual([]);
   });
 }

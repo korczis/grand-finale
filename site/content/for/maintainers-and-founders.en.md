@@ -119,7 +119,7 @@ a = "No. In the sample they get only the runbook, and only in a simulation. Righ
 q = "Will the successor get rights to the project from the plan?"
 
 [[extra.article.questions]]
-a = "Standing the plan down ahead of time is not enough, as Klára found out in the [scenario](/grand-finale/en/glossary/#scenario) of a [planned absence](/grand-finale/en/use-cases/planned-absence/). Before you go, sign a version with a longer window and tell your contacts when you will be back. If they know about the trip, they will not chase you in vain."
+a = "Standing the plan down ahead of time is not enough, as Klára found out in the [scenario](/en/glossary/#scenario) of a [planned absence](/en/use-cases/planned-absence/). Before you go, sign a version with a longer window and tell your contacts when you will be back. If they know about the trip, they will not chase you in vain."
 q = "What if I am leaving for a longer trip without a connection?"
 
 [[extra.article.questions]]
@@ -136,7 +136,7 @@ When Marek goes quiet, his library does not stop working at once. People go on d
 
 That is when somebody helpful turns up. They have a few good fixes behind them, write politely and offer to take the project over. Maybe they mean it honestly. Maybe they want their code inside dozens of other projects. From outside it looks the same, and haste plays into the hands of the worse of the two.
 
-So Marek does not want his successor to be picked under pressure and without him. He decided himself, in peace. The [plan](/grand-finale/en/glossary/#plan) does not look for a suitable person, it only watches for the moment when what Marek signed in advance applies. Neither silence nor one voice is enough for that. It takes the [agreement of his trusted contacts](/grand-finale/en/rules/friends-quorum/). Anyone who comes with "this is abandoned, give me the rights" gets a simple answer: that has been settled, and this is not the way."""
+So Marek does not want his successor to be picked under pressure and without him. He decided himself, in peace. The [plan](/en/glossary/#plan) does not look for a suitable person, it only watches for the moment when what Marek signed in advance applies. Neither silence nor one voice is enough for that. It takes the [agreement of his trusted contacts](/en/rules/friends-quorum/). Anyone who comes with "this is abandoned, give me the rights" gets a simple answer: that has been settled, and this is not the way."""
 id = "article-why"
 title = "The hard part is not finding a successor but telling who it is"
 
@@ -144,7 +144,7 @@ title = "The hard part is not finding a successor but telling who it is"
 body = """
 Start with the successor. They must know about it, they must agree, and you should know what they will do with the project. Carrying on is only one option. Closing it decently and telling people where to go next is a good service too. Check the account the handover should point to when you meet in person. Anyone can open one with a similar name.
 
-Marek picked his trusted contacts from different worlds. Eva looks after the project with him, although she cannot publish releases herself. Filip sends fixes. Gita is a [friend](/grand-finale/en/glossary/#friend) and knows nothing about libraries. That is why she is there. Eva and Filip would notice a quiet repository, but Gita knows that Marek is just moving house. If all three knew him only from threads, they would sign the same for the same reason, and their voices would weigh as much as one. The feature [trusted contacts](/grand-finale/en/features/trusted-contacts/) describes how the plan works with such people. The successor is not one of them, because they would be signing in their own favour. That is why an [independent witness](/grand-finale/en/people/independent-witness/) pays off.
+Marek picked his trusted contacts from different worlds. Eva looks after the project with him, although she cannot publish releases herself. Filip sends fixes. Gita is a [friend](/en/glossary/#friend) and knows nothing about libraries. That is why she is there. Eva and Filip would notice a quiet repository, but Gita knows that Marek is just moving house. If all three knew him only from threads, they would sign the same for the same reason, and their voices would weigh as much as one. The feature [trusted contacts](/en/features/trusted-contacts/) describes how the plan works with such people. The successor is not one of them, because they would be signing in their own favour. That is why an [independent witness](/en/people/independent-witness/) pays off.
 
 Finally, write a runbook that can be used without you:
 
@@ -160,31 +160,31 @@ title = "A successor, trusted contacts and a runbook that works"
 body = """
 The plan asked Marek, and for 7 days he did not answer. All three ways to him worked the whole time, so the silence counts. Then it was his contacts' turn. Eva signed that she had not reached him, and another 6 hours later Filip signed the same. Two of three contacts are enough, and still the plan did not move.
 
-It was waiting for their [window](/grand-finale/en/glossary/#window) to end, the full 3 days. Gita could still have written that she had spoken to Marek that morning. That would have closed the whole [cycle](/grand-finale/en/glossary/#cycle), even with two signatures already on the table. So the plan does not rush off at the first count that is high enough. It leaves room for the person who knows more than the others.
+It was waiting for their [window](/en/glossary/#window) to end, the full 3 days. Gita could still have written that she had spoken to Marek that morning. That would have closed the whole [cycle](/en/glossary/#cycle), even with two signatures already on the table. So the plan does not rush off at the first count that is high enough. It leaves room for the person who knows more than the others.
 
-Then the nodes agreed within 1 hour and the last wait before the handover began. The [hold](/grand-finale/en/rules/hold-and-stand-down/) takes 72 hours. It is time for Marek: he gets back to a computer, sees what is coming and calls it off with one signature. If he has lost the laptop with his key, the code from the check-in is enough, sent by e-mail or SMS, because a late but valid answer stops everything too.
+Then the nodes agreed within 1 hour and the last wait before the handover began. The [hold](/en/rules/hold-and-stand-down/) takes 72 hours. It is time for Marek: he gets back to a computer, sees what is coming and calls it off with one signature. If he has lost the laptop with his key, the code from the check-in is enough, sent by e-mail or SMS, because a late but valid answer stops everything too.
 
-In the [simulated handover](/grand-finale/en/simulate/project-handover-to-successor/) he did not write. The successor received the runbook, once and alone. The archive of the source code, which is also in the plan, went to nobody."""
+In the [simulated handover](/en/simulate/project-handover-to-successor/) he did not write. The successor received the runbook, once and alone. The archive of the source code, which is also in the plan, went to nobody."""
 id = "article-course"
 title = "Why the handover takes longer than it would have to"
 
 [[extra.article.sections]]
 body = """
-Two contacts can agree to sign something untrue. That alone does not help them as long as Marek answers. But if he happened not to, they would bring the plan as far as the [hold](/grand-finale/en/glossary/#hold), and if he stayed silent through that too, the runbook would go out. So the runbook must hold nothing that opens a door by itself. If the wrong person gets it, it should be of no use to them.
+Two contacts can agree to sign something untrue. That alone does not help them as long as Marek answers. But if he happened not to, they would bring the plan as far as the [hold](/en/glossary/#hold), and if he stayed silent through that too, the runbook would go out. So the runbook must hold nothing that opens a door by itself. If the wrong person gets it, it should be of no use to them.
 
 The other way round is easier. Any contact can close the cycle by signing that they have spoken to Marek, even out of kindness. The plan would sooner hand over nothing than hand over by mistake. But if this keeps happening, the successor will wait in vain and nobody will know why.
 
-A stranger posing as Marek gets stuck elsewhere. The plan rejects [forged answers](/grand-finale/en/use-cases/forged-replies/) and notes the reason for each in its record. And when the servers find no common ground, say because [two of them do not respond](/grand-finale/en/use-cases/no-node-agreement/), nothing is handed over.
+A stranger posing as Marek gets stuck elsewhere. The plan rejects [forged answers](/en/use-cases/forged-replies/) and notes the reason for each in its record. And when the servers find no common ground, say because [two of them do not respond](/en/use-cases/no-node-agreement/), nothing is handed over.
 
-The most common fault will be an ordinary one, though: the plan grows old. The successor changes jobs, Filip stops contributing, the runbook describes the old way of releasing. Writing in a new name is not enough, because [only the version you signed](/grand-finale/en/rules/authorized-revision/) runs. Go through it after every big release. The release itself will remind you."""
+The most common fault will be an ordinary one, though: the plan grows old. The successor changes jobs, Filip stops contributing, the runbook describes the old way of releasing. Writing in a new name is not enough, because [only the version you signed](/en/rules/authorized-revision/) runs. Go through it after every big release. The release itself will remind you."""
 id = "article-trouble"
 title = "What happens when someone is wrong or lies"
 
 [[extra.article.sections]]
 body = """
-What the successor needs to hear most is what they do not have. They have no rights today, and Marek's silence gives them none. If somebody asks them in a thread, they should point to the agreed procedure and promise nothing. Tell them also that they may refuse, even later. And agree on how they would begin: announce the change, then go through who has access to what, and only after that release a first fix. The [recipient's role](/grand-finale/en/people/recipient/) in the plan is a quiet one: they have no vote and sign nothing.
+What the successor needs to hear most is what they do not have. They have no rights today, and Marek's silence gives them none. If somebody asks them in a thread, they should point to the agreed procedure and promise nothing. Tell them also that they may refuse, even later. And agree on how they would begin: announce the change, then go through who has access to what, and only after that release a first fix. The [recipient's role](/en/people/recipient/) in the plan is a quiet one: they have no vote and sign nothing.
 
-Explain one trap of the project to your trusted contacts. Marek's account can look busy without Marek. A bot merges an update, a scheduled job publishes a nightly build. So before Eva signs "I reached him", she should really have spoken to him. The lesson on why [an answer is more than activity](/grand-finale/en/academy/deliberate-check-ins/) shows why [traces](/grand-finale/en/glossary/#trace) online are not enough.
+Explain one trap of the project to your trusted contacts. Marek's account can look busy without Marek. A bot merges an update, a scheduled job publishes a nightly build. So before Eva signs "I reached him", she should really have spoken to him. The lesson on why [an answer is more than activity](/en/academy/deliberate-check-ins/) shows why [traces](/en/glossary/#trace) online are not enough.
 
 For the users a short note in the project's description will do: a handover has rules set in advance, and rights are not given out in a thread. You need not name the successor there. Anyone who wanted the project would know at once whom to lean on.
 
@@ -202,7 +202,7 @@ This version only simulates. It sends the runbook to nobody and transfers no rig
 
 If several people stand behind the project, move it from a personal account to an organisation. The rights then belong to its members and do not hang on a single login.
 
-A second owner is a risk from today, not one day. A plan could keep gentler and harder steps apart: first [invite a collaborator](/grand-finale/en/connectors/release/collaborator-access-grant/), and only later [transfer the repository](/grand-finale/en/connectors/release/repository-transfer-to-successor/). But [separate conditions for each step](/grand-finale/en/features/separate-effect-conditions/) are still a proposal, and a cycle has a single [effect](/grand-finale/en/glossary/#action) today. [Running it on your own servers](/grand-finale/en/features/self-hosting/) is a proposal too. If you have that in mind, there is more on the page of [Vít the administrator](/grand-finale/en/for/self-hosters/)."""
+A second owner is a risk from today, not one day. A plan could keep gentler and harder steps apart: first [invite a collaborator](/en/connectors/release/collaborator-access-grant/), and only later [transfer the repository](/en/connectors/release/repository-transfer-to-successor/). But [separate conditions for each step](/en/features/separate-effect-conditions/) are still a proposal, and a cycle has a single [effect](/en/glossary/#action) today. [Running it on your own servers](/en/features/self-hosting/) is a proposal too. If you have that in mind, there is more on the page of [Vít the administrator](/en/for/self-hosters/)."""
 id = "article-elsewhere"
 title = "Pass on the rights where the project lives"
 
@@ -400,6 +400,13 @@ title = "Separate conditions per effect"
 path = "en/features/self-hosting/"
 text = "No network traffic between nodes."
 title = "Self-hosted independent nodes"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-maintainers-founders.webp"
+width = 768
 
 [extra.opens]
 label = "For developers"

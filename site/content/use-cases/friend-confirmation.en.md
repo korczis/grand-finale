@@ -12,18 +12,18 @@ alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
 editor = "en/simulate/"
 id = "friend-confirmation"
-inputs = ["[Channel health](/grand-finale/en/glossary/#channel-health) reports", "A signed contact [attestation](/grand-finale/en/glossary/#attestation) bound to the [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle) and the [friends](/grand-finale/en/glossary/#friend)' [challenge](/grand-finale/en/glossary/#challenge)"]
+inputs = ["[Channel health](/en/glossary/#channel-health) reports", "A signed contact [attestation](/en/glossary/#attestation) bound to the [plan](/en/glossary/#plan), [cycle](/en/glossary/#cycle) and the [friends](/en/glossary/#friend)' [challenge](/en/glossary/#challenge)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A friend's confirmation closes the cycle – A Grand Finale card picturing the made-up people the page is for: How a trusted contact check-in works: after the window elapses, a friend attests she…"
 og_image = "social/en/use-case-friend-confirmation.png"
-outcome = "The [cycle closes](/grand-finale/en/glossary/#complete) as confirmed; no [effect](/grand-finale/en/glossary/#action); the next challenge on [schedule](/grand-finale/en/glossary/#schedule)."
+outcome = "The [cycle closes](/en/glossary/#complete) as confirmed; no [effect](/en/glossary/#action); the next challenge on [schedule](/en/glossary/#schedule)."
 path = "en/use-cases/friend-confirmation/"
 readers = ["family-friends", "living-alone"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/friend-confirmation/"
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
-table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "not reached" and then "reached"', "Abstention and a flag, pause", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "reached" and then "not reached"', "The cycle is confirmed at once, the second signature changes nothing", ["The cycle closes calmly"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
 view = "story"
@@ -91,7 +91,7 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.article.questions]]
-a = "A second, opposite signature will not help Ana: the plan takes the two as a conflict and stops when the window ends. Ben or Cyril can still close the cycle if they have talked to Jana. The simplest thing is for [Jana to answer herself, even past the deadline](/grand-finale/en/use-cases/late-reply/)."
+a = "A second, opposite signature will not help Ana: the plan takes the two as a conflict and stops when the window ends. Ben or Cyril can still close the cycle if they have talked to Jana. The simplest thing is for [Jana to answer herself, even past the deadline](/en/use-cases/late-reply/)."
 q = "What if Ana wrote that she could not reach her and Jana rings an hour later?"
 
 [[extra.article.questions]]
@@ -99,7 +99,7 @@ a = "No. A signature answers a request, and the request only comes into being on
 q = "Can Ana sign in advance that she will be with Jana all week?"
 
 [[extra.article.questions]]
-a = "It does not. It checks the key, not the hand that holds it. It refuses a signature made with another key, but an unlocked phone with her key on it would fool it. What can be read from a signature and what cannot is summed up in the topic of [evidence and signatures](/grand-finale/en/topics/evidence-and-signatures/)."
+a = "It does not. It checks the key, not the hand that holds it. It refuses a signature made with another key, but an unlocked phone with her key on it would fool it. What can be read from a signature and what cannot is summed up in the topic of [evidence and signatures](/en/topics/evidence-and-signatures/)."
 q = "How does the plan know that it was Ana who signed, and not someone with her phone?"
 
 [[extra.article.questions]]
@@ -110,9 +110,9 @@ q = 'May Ana sign "I reached her" if they talked before the request came?'
 body = """
 Try playing the same day with a worse beginning. Ben cannot get through to Jana and signs that. So does Cyril. Two signatures saying "I could not reach her" are exactly what the plan needs to be allowed to go on. And only then does Ana speak up: I have talked to her.
 
-Who wins? Ana, and at once. The rule is that a single valid "I reached her" [closes the cycle even if the others wrote the opposite](/grand-finale/en/actions/attest-contact/). This is not a vote. Neither Ben nor Cyril lied, they really did not find Jana. But a failed attempt tells you about the attempt, while a conversation tells you about Jana.
+Who wins? Ana, and at once. The rule is that a single valid "I reached her" [closes the cycle even if the others wrote the opposite](/en/actions/attest-contact/). This is not a vote. Neither Ben nor Cyril lied, they really did not find Jana. But a failed attempt tells you about the attempt, while a conversation tells you about Jana.
 
-In the sample run Ana came first, so nobody had to overtake anyone. It is still good to know that the order between people does not matter as long as their [window](/grand-finale/en/glossary/#window) is running. For one and the same person, though, the order decides everything. Whoever signed "I reached her" has closed the cycle, and nothing later changes that. Whoever began the other way round has thrown away both of their votes.
+In the sample run Ana came first, so nobody had to overtake anyone. It is still good to know that the order between people does not matter as long as their [window](/en/glossary/#window) is running. For one and the same person, though, the order decides everything. Whoever signed "I reached her" has closed the cycle, and nothing later changes that. Whoever began the other way round has thrown away both of their votes.
 
 There is some courtesy in that too. If Ana's signature merely took a point away from Ben and Cyril, the three would have to argue about whom to believe. As it is, there is nothing to argue about. It is enough that one person among them really heard Jana, and the others need not withdraw or correct anything. Their signatures stay in the record as they were, true and no longer needed."""
 id = "article-point"
@@ -122,15 +122,15 @@ title = "One yes outweighs two noes"
 body = """
 Set the two mistakes side by side. Ana signs "I reached her" and it is not true. The plan loses one cycle, and the next check-in asks Jana again. Now turn it round: somebody signs "I could not reach her" because they did not feel like calling. If once were enough, a single lazy friend would push the plan towards a handover. A cheap mistake may pass on one signature, a costly one may not.
 
-Before the plan asked anybody, it had to have proof that at least two of the three ways to Jana had worked. [Without it the state is unknown](/grand-finale/en/rules/unknown-is-not-silence/), and the friends would have got no request. After the window they were given 3 days, because [waiting for them is part of the plan](/grand-finale/en/features/escalation-and-grace/), not a delay in it.
+Before the plan asked anybody, it had to have proof that at least two of the three ways to Jana had worked. [Without it the state is unknown](/en/rules/unknown-is-not-silence/), and the friends would have got no request. After the window they were given 3 days, because [waiting for them is part of the plan](/en/features/escalation-and-grace/), not a delay in it.
 
-Then the plan checked four things about Ana's signature: whether Jana had entered her, and whether it fitted this version of the plan, this cycle and this request. It did not ask how long they had talked. Had Jana changed the plan meanwhile and Ana signed the old version, it would have refused her even though she was right. That is the rule by which [a friend answers under their own key](/grand-finale/en/rules/friend-attestation/), and to one particular question."""
+Then the plan checked four things about Ana's signature: whether Jana had entered her, and whether it fitted this version of the plan, this cycle and this request. It did not ask how long they had talked. Had Jana changed the plan meanwhile and Ana signed the old version, it would have refused her even though she was right. That is the rule by which [a friend answers under their own key](/en/rules/friend-attestation/), and to one particular question."""
 id = "article-reasons"
 title = 'Why one "I reached her" is enough and one "I could not" is not'
 
 [[extra.article.sections]]
 body = """
-The [request the friends get](/grand-finale/en/feedback/friends-asked/) told Ana little: Jana has not answered, the ways to her worked, here is the deadline. It left out one important thing, namely what comes if nobody responds. The sample plan goes on from the friends towards handing over a document. Other plans simply stop at that point. You cannot tell from the request.
+The [request the friends get](/en/feedback/friends-asked/) told Ana little: Jana has not answered, the ways to her worked, here is the deadline. It left out one important thing, namely what comes if nobody responds. The sample plan goes on from the friends towards handing over a document. Other plans simply stop at that point. You cannot tell from the request.
 
 For Ana this means simple advice: act as if it mattered. She need not question Jana about what is in the plan, nor guess who would get what. It is enough that she does not put off the signature until the weekend.
 
@@ -142,23 +142,23 @@ title = "Ana did not know what she was holding"
 
 [[extra.article.sections]]
 body = """
-The worst version of that day starts just as well. Ana reaches Jana, they laugh about it, and Ana feels the matter is settled. She signs nothing. Meanwhile Ben and Cyril honestly write that they did not find Jana. The plan sees two signatures pointing one way and none the other. After the friends' window it goes on, and nothing in it hints that one of the friends has known the answer all along. Where that road leads you can see in [the handover of a family archive](/grand-finale/en/use-cases/digital-archive-handover/).
+The worst version of that day starts just as well. Ana reaches Jana, they laugh about it, and Ana feels the matter is settled. She signs nothing. Meanwhile Ben and Cyril honestly write that they did not find Jana. The plan sees two signatures pointing one way and none the other. After the friends' window it goes on, and nothing in it hints that one of the friends has known the answer all along. Where that road leads you can see in [the handover of a family archive](/en/use-cases/digital-archive-handover/).
 
-Now for something few people expect. If Ana remembers after the window has ended, it no longer helps. Her "I reached her" would be late and the plan would not count it. From then on, of these four people only Jana can stop the handover: with a [stand-down](/grand-finale/en/glossary/#stand-down), or with a late answer, such as the code from an SMS. So Ana should not look for a button but dial Jana's number again and tell her plainly: now you have to stop it yourself.
+Now for something few people expect. If Ana remembers after the window has ended, it no longer helps. Her "I reached her" would be late and the plan would not count it. From then on, of these four people only Jana can stop the handover: with a [stand-down](/en/glossary/#stand-down), or with a late answer, such as the code from an SMS. So Ana should not look for a button but dial Jana's number again and tell her plainly: now you have to stop it yourself.
 
-The opposite case, with nothing to fear, is [Klára in the mountains](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/). Her plan hands nothing over, so a forgotten signature merely stops it."""
+The opposite case, with nothing to fear, is [Klára in the mountains](/en/use-cases/a-trusted-person-gets-in-touch/). Her plan hands nothing over, so a forgotten signature merely stops it."""
 id = "article-otherwise"
 title = "The same phone call, only without a signature"
 
 [[extra.article.sections]]
 body = """
-Ana has an unusual position in Jana's plan. Alone she can set nothing off, yet once the plan asks the friends, she alone can end the cycle. Among people you trust that is a good arrangement. But if you fear that somebody might lean on one of them, a plan can ask for two [confirmations](/grand-finale/en/glossary/#confirmation) of contact. You pay for it: the honest signature of one friend who really did talk to you will no longer be enough. If the two others sign that they could not reach you, the plan goes on towards a handover in spite of hers.
+Ana has an unusual position in Jana's plan. Alone she can set nothing off, yet once the plan asks the friends, she alone can end the cycle. Among people you trust that is a good arrangement. But if you fear that somebody might lean on one of them, a plan can ask for two [confirmations](/en/glossary/#confirmation) of contact. You pay for it: the honest signature of one friend who really did talk to you will no longer be enough. If the two others sign that they could not reach you, the plan goes on towards a handover in spite of hers.
 
 Asking for two has another catch. Two people would have to find you within the same three days, and when you really are out of range, talking to even one is hard. It pays only where pressure is more likely than plain bad luck. For family and friends that is seldom so.
 
-So when you choose your [trusted contacts](/grand-finale/en/features/trusted-contacts/), do not ask only "who knows me". Ask who finishes things. Somebody who rings you and waves the signature off with "I'll do that later" is weaker here than somebody who rings later but sees it through.
+So when you choose your [trusted contacts](/en/features/trusted-contacts/), do not ask only "who knows me". Ask who finishes things. Somebody who rings you and waves the signature off with "I'll do that later" is weaker here than somebody who rings later but sees it through.
 
-For now all of this exists only as a simulation: Ana is made up and the signatures are for practice. [Walk through her day with your friends](/grand-finale/en/simulate/friend-confirmation/) and [pause](/grand-finale/en/glossary/#pause) where the plan reads the signature. What such a signature might look like for real one day is described in the proposal for [confirmation by friends](/grand-finale/en/connectors/detection/trusted-friend-attestation/)."""
+For now all of this exists only as a simulation: Ana is made up and the signatures are for practice. [Walk through her day with your friends](/en/simulate/friend-confirmation/) and [pause](/en/glossary/#pause) where the plan reads the signature. What such a signature might look like for real one day is described in the proposal for [confirmation by friends](/en/connectors/detection/trusted-friend-attestation/)."""
 id = "article-yours"
 title = "How much power to give one friend"
 
@@ -308,6 +308,223 @@ path = "en/"
 label = "Use cases"
 path = "en/use-cases/"
 
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the window elapses with no reply; the channels were healthy. during the friends' window ana signs that she reached the principal."
+text = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes as confirmed; no effect; the next challenge on schedule."
+text = "The cycle closes as confirmed; no effect; the next challenge on schedule."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "attestation for another plan revision"
+text = "Attestation for another plan revision"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "rejected"
+text = "Rejected"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "attestation after the friends' window"
+text = "Attestation after the friends' window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not counted"
+text = "Not counted"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = 'the same friend signs "not reached" and then "reached"'
+text = 'The same friend signs "not reached" and then "reached"'
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "abstention and a flag, pause"
+text = "Abstention and a flag, pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = 'the same friend signs "reached" and then "not reached"'
+text = 'The same friend signs "reached" and then "not reached"'
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle is confirmed at once, the second signature changes nothing"
+text = "The cycle is confirmed at once, the second signature changes nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
 [[extra.features]]
 description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
 id = "trusted-contacts"
@@ -329,7 +546,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

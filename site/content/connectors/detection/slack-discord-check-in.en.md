@@ -77,7 +77,7 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.article.questions]]
-a = "Yes, and the plan cannot tell, because both the code and the account fit. Mostly it will be a silly joke, but the result is the same: the [cycle closes](/grand-finale/en/glossary/#complete) and says nothing about you. Lock your screen, and if you want more certainty, have a way with a signature in your plan."
+a = "Yes, and the plan cannot tell, because both the code and the account fit. Mostly it will be a silly joke, but the result is the same: the [cycle closes](/en/glossary/#complete) and says nothing about you. Lock your screen, and if you want more certainty, have a way with a signature in your plan."
 q = "Could a colleague answer from my unlocked computer?"
 
 [[extra.article.questions]]
@@ -86,9 +86,9 @@ q = "Is Slack or Discord better?"
 
 [[extra.article.sections]]
 body = """
-The sample [plan](/grand-finale/en/glossary/#plan) asks on a Monday morning, and for a work chat that is a good hour. Marek opens Slack anyway, to find out what broke over the weekend. He finds the check-in between a question about an invoice and an invitation to a meeting, sends the bot the code, and soon forgets about it. One can answer like this for years.
+The sample [plan](/en/glossary/#plan) asks on a Monday morning, and for a work chat that is a good hour. Marek opens Slack anyway, to find out what broke over the weekend. He finds the check-in between a question about an invoice and an invitation to a meeting, sends the bot the code, and soon forgets about it. One can answer like this for years.
 
-Now imagine a different week. Marek is on holiday, he turns notifications off, and Slack on his phone is obediently quiet. He is right to do it, that is what holidays are for. But he has put the check-in aside as well. The [window](/grand-finale/en/glossary/#window) is 7 days long, and while he misses it, the green dot on his work computer stays lit. The plan does not care: a computer that [reports in by itself](/grand-finale/en/connectors/detection/scheduled-heartbeat/) is not Marek.
+Now imagine a different week. Marek is on holiday, he turns notifications off, and Slack on his phone is obediently quiet. He is right to do it, that is what holidays are for. But he has put the check-in aside as well. The [window](/en/glossary/#window) is 7 days long, and while he misses it, the green dot on his work computer stays lit. The plan does not care: a computer that [reports in by itself](/en/connectors/detection/scheduled-heartbeat/) is not Marek.
 
 On Discord it tends to be the other way round. People go there in the evening and at weekends, and during exams perhaps not at all. So before you send a check-in to a chat, look at your year and not at your day. A way that you switch off with relief each time you want to rest cannot be the main one."""
 id = "article-day"
@@ -98,9 +98,9 @@ title = "A check-in between a meeting and lunch"
 body = """
 With most ways you ask how reliable they are. Here, ask whose it is. Slack belongs to the company, a Discord server to whoever founded it. Both can take your access away without warning, and both have to allow the bot first. With a community it is also enough for the founder to tire of it, and the server is gone, bot and all. Asking for the bot has a social price too: the admin learns that some plan regularly asks whether you are around. In one place that stirs interest, in another gossip.
 
-With a private [e-mail](/grand-finale/en/connectors/detection/email-check-in/) there is none of this. You ask nobody's leave, and it stays with you after you resign. [Matrix](/grand-finale/en/connectors/detection/matrix-check-in/) feels much like Slack to use, except that the server can be yours. Either is a better foundation.
+With a private [e-mail](/en/connectors/detection/email-check-in/) there is none of this. You ask nobody's leave, and it stays with you after you resign. [Matrix](/en/connectors/detection/matrix-check-in/) feels much like Slack to use, except that the server can be yours. Either is a better foundation.
 
-So when does a work chat make sense? As a third way, once you have two of your own. It raises the chance that you notice the check-in. But the plan counts how many ways work, not whose they are: a running Slack can make up for one of your own that is down, and then the silence counts. And adding it means changing the plan and [signing it again](/grand-finale/en/rules/authorized-revision/). And if what you mainly want is for the team to learn that something was left undone, you are probably after the opposite direction: an [alert to the team](/grand-finale/en/connectors/release/team-escalation/)."""
+So when does a work chat make sense? As a third way, once you have two of your own. It raises the chance that you notice the check-in. But the plan counts how many ways work, not whose they are: a running Slack can make up for one of your own that is down, and then the silence counts. And adding it means changing the plan and [signing it again](/en/rules/authorized-revision/). And if what you mainly want is for the team to learn that something was left undone, you are probably after the opposite direction: an [alert to the team](/en/connectors/release/team-escalation/)."""
 id = "article-choose"
 title = "Whose channel it is"
 
@@ -108,7 +108,7 @@ title = "Whose channel it is"
 body = """
 Say that Marek hands in his notice. On his last afternoon he returns the laptop and the phone, signs a form and goes home. By evening they have closed his Slack, his company mail and his number. He had three ways in his plan, and all of them belonged to one employer. On paper they looked independent.
 
-What does the plan make of it? That depends on what is being watched. If the test is whether a message can get to Marek himself, it shows a way that is out of reach. If it only looks at whether Slack is running, it shows a healthy service, because Slack runs on, just without Marek. Then the silence starts to count and the plan [asks his friends](/grand-finale/en/feedback/friends-asked/). Nothing terrible, one of them will probably ring him. It is only a pity to alarm people over a returned laptop.
+What does the plan make of it? That depends on what is being watched. If the test is whether a message can get to Marek himself, it shows a way that is out of reach. If it only looks at whether Slack is running, it shows a healthy service, because Slack runs on, just without Marek. Then the silence starts to count and the plan [asks his friends](/en/feedback/friends-asked/). Nothing terrible, one of them will probably ring him. It is only a pity to alarm people over a returned laptop.
 
 A forgotten key is worse. If it was on the computer you have just handed in, you have nothing with which to change the plan or stand it down, and whoever took the computer can sign as you. So before you hand anything in, register a new key, adjust the ways and sign the new version. The warning is clear and comes in good time. It is the day you start thinking about leaving."""
 id = "article-trouble"
@@ -116,11 +116,11 @@ title = "Your last day at work closes everything at once"
 
 [[extra.article.sections]]
 body = """
-There is no bot for Slack or Discord, and today's version does not even simulate this way. But it does show you how little a lively account means. In the [simulation of automatic activity](/grand-finale/en/simulate/activity-is-not-proof/) Tomáš gains commits and a scheduled post, and still the window ends without an answer. A green dot would fare no better. What the plan does with such [traces](/grand-finale/en/glossary/#trace) is described on the page about [recorded activity](/grand-finale/en/activity/activity-ignored/).
+There is no bot for Slack or Discord, and today's version does not even simulate this way. But it does show you how little a lively account means. In the [simulation of automatic activity](/en/simulate/activity-is-not-proof/) Tomáš gains commits and a scheduled post, and still the window ends without an answer. A green dot would fare no better. What the plan does with such [traces](/en/glossary/#trace) is described on the page about [recorded activity](/en/activity/activity-ignored/).
 
 Draw three columns on paper: the way, whose it is, what ends it. Fill in your e-mail, phone, chat and the place where you keep your key. If a name that is not yours repeats in the middle column, count all those rows as one way. They will disappear together.
 
-Within a team a plain agreement will do for now. If somebody who is not on holiday is not heard from by the next day, someone rings them, and everybody knows beforehand who that is. It needs neither a bot nor an admin. And if a whole project hangs on you, not just your presence at a meeting, go on to the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+Within a team a plain agreement will do for now. If somebody who is not on holiday is not heard from by the next day, someone rings them, and everybody knows beforehand who that is. It needs neither a bot nor an admin. And if a whole project hangs on you, not just your presence at a meeting, go on to the page for [maintainers and founders](/en/for/maintainers-and-founders/)."""
 id = "article-today"
 title = "A table with three columns"
 
@@ -137,6 +137,10 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

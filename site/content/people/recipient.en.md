@@ -23,7 +23,8 @@ motives = ["You want what you have for them to reach exactly them, and nobody el
 og_alt = "Recipient: the person an effect is meant for – A Grand Finale card picturing the made-up people the page is for: A recipient receives only what the rule of that effect assigns: a letter, an archive…"
 og_image = "social/en/people-recipient.png"
 path = "en/people/recipient/"
-portrait = "gen/person-recipient.svg"
+photo_caption = "A recipient receives only what an effect's rule assigns. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-recipient-detail-768.webp"
 position = [4, 7]
 readers = ["everyone"]
 steps = []
@@ -109,17 +110,24 @@ q = "Will a recipient know in advance that they are in the plan?"
 a = "Not in this release: the simulation hands over synthetic documents only. Encryption to a particular recipient, with the key released only after agreement, is a written design, not a finished feature."
 q = "Is the content for a recipient encrypted?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/role-recipient-detail-768.webp"
+width = 768
+
 [extra.next]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
 [extra.prev]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
@@ -226,7 +234,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

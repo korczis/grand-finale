@@ -82,7 +82,7 @@ a = "Radši ne. Od té chvíle mají účet dva lidé a ani jeden neví, co v n�
 q = "Můžu Markovi heslo prostě říct už dnes?"
 
 [[extra.article.questions]]
-a = "Pak tahle cesta zatím není pro vás. Zaheslovaný soubor a heslo k němu v další zprávě je jen složitější podoba téže chyby. Začněte tím, co klíč nechce: exportem, druhým správcem nebo nástrojem samotné služby. O tom, co všechno má [příjemce](/grand-finale/lide/prijemce/) zvládnout, si promluvte předem."
+a = "Pak tahle cesta zatím není pro vás. Zaheslovaný soubor a heslo k němu v další zprávě je jen složitější podoba téže chyby. Začněte tím, co klíč nechce: exportem, druhým správcem nebo nástrojem samotné služby. O tom, co všechno má [příjemce](/lide/prijemce/) zvládnout, si promluvte předem."
 q = "Co když ten druhý nemá žádný klíč, pro který bych šifroval?"
 
 [[extra.article.sections]]
@@ -91,7 +91,7 @@ Do rodinného alba se Jana hlásí párkrát za rok. Nahraje Vánoce, smaže roz
 
 O řádek níž má v seznamu něco jiného. Na její jméno je vedený účet u firmy, kde rodina platí za doménu a poštu. Tam není co stáhnout. Někdo se tam musí jednou za čas přihlásit, zaplatit a opravit kontakt, jinak přestane pošta chodit všem. Tohle už je opravdový kandidát. I u něj ale má Jana nejdřív zjistit, jestli nejde Marka přidat jako druhého správce.
 
-Projdi takhle vlastní seznam. U mnoha řádků ti vyjde, že ten druhý nepotřebuje tvoje heslo, ale věc, která za ním leží. Tu mu můžeš dát hned, nebo ji zařadit mezi [soukromé dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/)."""
+Projdi takhle vlastní seznam. U mnoha řádků ti vyjde, že ten druhý nepotřebuje tvoje heslo, ale věc, která za ním leží. Tu mu můžeš dát hned, nebo ji zařadit mezi [soukromé dokumenty](/konektory/predani/predani-soukromych-dokumentu/)."""
 id = "article-day"
 title = "Kdo potřebuje heslo a kdo jen fotky"
 
@@ -99,29 +99,29 @@ title = "Kdo potřebuje heslo a kdo jen fotky"
 body = """
 Na téhle otázce stojí celá volba. Když jde jen o obsah, heslo vůbec nepředávej. Export je menší, nedá se v něm nic pokazit a nikdo se nemusí vydávat za tebe. Cenou je, že kopie stárne a musíš ji občas udělat znovu.
 
-Když má účet běžet dál, hledej v něm místo pro druhého člověka. Vlastní přihlášení je vždycky lepší než půjčené. A pokud máš účtů desítky, nepředávej je po jednom: otevře je [nouzový přístup ve správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/). Pro tenhle konektor zbude jen pár tvrdohlavých výjimek.
+Když má účet běžet dál, hledej v něm místo pro druhého člověka. Vlastní přihlášení je vždycky lepší než půjčené. A pokud máš účtů desítky, nepředávej je po jednom: otevře je [nouzový přístup ve správci hesel](/konektory/predani/nouzovy-pristup-spravce-hesel/). Pro tenhle konektor zbude jen pár tvrdohlavých výjimek.
 
-U nich počítej s nejvyšší cenou. Kdo přijde s tvým heslem, je pro službu tebou. Může tvým jménem psát, objednávat i mazat a nikdo zpětně nerozliší, kdo z vás to byl. Některé služby to navíc svými podmínkami zakazují. Pak platí podmínky, ne tvůj [plán](/grand-finale/slovnik/#plan). Heslo do banky sem nepatří vůbec: o penězích rozhoduje smlouva s bankou, plná moc a v dědictví [notář](https://www.nkcr.cz/)."""
+U nich počítej s nejvyšší cenou. Kdo přijde s tvým heslem, je pro službu tebou. Může tvým jménem psát, objednávat i mazat a nikdo zpětně nerozliší, kdo z vás to byl. Některé služby to navíc svými podmínkami zakazují. Pak platí podmínky, ne tvůj [plán](/slovnik/#plan). Heslo do banky sem nepatří vůbec: o penězích rozhoduje smlouva s bankou, plná moc a v dědictví [notář](https://www.nkcr.cz/)."""
 id = "article-choose"
 title = "Má účet běžet dál, nebo z něj jen někdo něco chce?"
 
 [[extra.article.sections]]
 body = """
-Marek sedí doma u svého počítače a heslo opíše bez chyby. Služba odpoví, že poslala kód na známé zařízení. Tím je Janin telefon. Nové místo a [neznámý](/grand-finale/slovnik/#unknown) prohlížeč vypadají z její strany přesně jako krádež. Po pár dalších pokusech účet zamkne a Marek je na tom hůř, než kdyby nezkoušel nic.
+Marek sedí doma u svého počítače a heslo opíše bez chyby. Služba odpoví, že poslala kód na známé zařízení. Tím je Janin telefon. Nové místo a [neznámý](/slovnik/#unknown) prohlížeč vypadají z její strany přesně jako krádež. Po pár dalších pokusech účet zamkne a Marek je na tom hůř, než kdyby nezkoušel nic.
 
-Dá se to zjistit předem. Přihlas se sám z přístroje, který služba ještě neviděla, třeba ze starého tabletu po vymazání. Co chtěla po tobě, bude chtít i po něm. Pokud žádá druhý krok, samotné heslo nestačí a musíš vyřešit i [kódy pro obnovu](/grand-finale/konektory/predani/kody-pro-obnovu/). Starý tablet pak zase odhlas.
+Dá se to zjistit předem. Přihlas se sám z přístroje, který služba ještě neviděla, třeba ze starého tabletu po vymazání. Co chtěla po tobě, bude chtít i po něm. Pokud žádá druhý krok, samotné heslo nestačí a musíš vyřešit i [kódy pro obnovu](/konektory/predani/kody-pro-obnovu/). Starý tablet pak zase odhlas.
 
-Mysli i na lidi, kteří o ničem nevědí. Ve společném albu jsou fotky sestřenic a jejich dětí, ve schránce zprávy od lidí, kteří psali Janě, ne Markovi. Nové heslo účet znovu zavře. Přečtenou zprávu ale nikdo nezapomene a odeslanou nestáhne. Proto patří poslední slovo Janě, dokud neskončí [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), a potom už nikomu."""
+Mysli i na lidi, kteří o ničem nevědí. Ve společném albu jsou fotky sestřenic a jejich dětí, ve schránce zprávy od lidí, kteří psali Janě, ne Markovi. Nové heslo účet znovu zavře. Přečtenou zprávu ale nikdo nezapomene a odeslanou nestáhne. Proto patří poslední slovo Janě, dokud neskončí [ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/), a potom už nikomu."""
 id = "article-trouble"
 title = "Správné heslo, a přesto zavřeno"
 
 [[extra.article.sections]]
 body = """
-Tahle verze jen simuluje a žádné heslo nepřijme. Pusť si v ní [Petřino odvolání na poslední chvíli](/grand-finale/simulace/predani-duverneho-balicku/). [Ochranná lhůta](/grand-finale/slovnik/#hold) tam trvá 24 hodin a Petra se ozve po 11 hodinách. Zkus si upřímně odpovědět, jestli by ses za tu dobu dostal ke svému klíči i ty, třeba z nemocnice nebo z cizího bytu.
+Tahle verze jen simuluje a žádné heslo nepřijme. Pusť si v ní [Petřino odvolání na poslední chvíli](/simulace/predani-duverneho-balicku/). [Ochranná lhůta](/slovnik/#hold) tam trvá 24 hodin a Petra se ozve po 11 hodinách. Zkus si upřímně odpovědět, jestli by ses za tu dobu dostal ke svému klíči i ty, třeba z nemocnice nebo z cizího bytu.
 
-S papírem a tužkou zmůžeš ještě víc. Vypiš účty a ke každému jedno slovo, co se s ním má stát. Hesla tam nepiš. Takový seznam můžeš Markovi ukázat v neděli u oběda a několik řádků vyřídíte rovnou. Ke zbytku pomůže lekce o tom, [komu co patří a kdo to smí zastavit](/grand-finale/akademie/prijemce-a-kontrola/).
+S papírem a tužkou zmůžeš ještě víc. Vypiš účty a ke každému jedno slovo, co se s ním má stát. Hesla tam nepiš. Takový seznam můžeš Markovi ukázat v neděli u oběda a několik řádků vyřídíte rovnou. Ke zbytku pomůže lekce o tom, [komu co patří a kdo to smí zastavit](/akademie/prijemce-a-kontrola/).
 
-Heslo mezitím neposílej e-mailem ani v chatu. Zůstalo by ležet ve dvou schránkách dávno potom, co na něj oba zapomenete. U velkých služeb ho často ani nepotřebuješ: [Google ti dovolí předem určit](https://support.google.com/accounts/answer/3036546), komu půjdou vybraná data, když účet dlouho nepoužíváš. Jak to celé složit dohromady, popisuje stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Heslo mezitím neposílej e-mailem ani v chatu. Zůstalo by ležet ve dvou schránkách dávno potom, co na něj oba zapomenete. U velkých služeb ho často ani nepotřebuješ: [Google ti dovolí předem určit](https://support.google.com/accounts/answer/3036546), komu půjdou vybraná data, když účet dlouho nepoužíváš. Jak to celé složit dohromady, popisuje stránka o [digitálním odkazu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Udělej seznam, ve kterém není jediné heslo"
 
@@ -145,6 +145,19 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[extra.contract]
+issue = "I0359"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"
