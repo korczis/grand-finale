@@ -138,6 +138,233 @@ pub fn valid_id(s: &str) -> bool {
         })
 }
 
+/// The algorithms a verifier may name, as `bad_algorithm` lists them.
+const ALGORITHM_NAMES: &str = "ed25519, webauthn-es256, webauthn-ed25519, eip191 or ssh-ed25519";
+
+/// A verifier's key is encoded as its algorithm says (ADR 0020), and only a passkey names a
+/// credential. A key other than Ed25519 answers challenges only, so its role is `principal`.
+fn check_verifier(i: usize, v: &Verifier, errors: &mut Vec<Issue>) {
+    use crate::canonical::unhex;
+    use crate::proofs::{eip191, git, webauthn};
+    // A new algorithm takes one spelling per key (lowercase hex digits, no comment), so that
+    // `shared_key` compares keys, not spellings. Ed25519 keeps the rule it always had.
+    let hex_of = |n: usize| {
+        v.public_key.len() == 2 * n
+            && v.public_key
+                .bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    };
+    let (fits, wanted) = match v.algorithm.as_str() {
+        "ed25519" => (
+            unhex(&v.public_key).map(|b| b.len()) == Some(32),
+            "32 bytes, lowercase hex",
+        ),
+        webauthn::ED25519 => (hex_of(32), "32 bytes, lowercase hex"),
+        webauthn::ES256 => (
+            hex_of(65)
+                && unhex(&v.public_key)
+                    .is_some_and(|b| p256::ecdsa::VerifyingKey::from_sec1_bytes(&b).is_ok()),
+            "the SEC1 uncompressed P-256 point: 65 bytes, lowercase hex, starting 04",
+        ),
+        eip191::ALGORITHM => (hex_of(20), "the 20-byte address, lowercase hex, without 0x"),
+        git::SSH_ED25519 => (
+            ssh_key::PublicKey::from_openssh(&v.public_key).is_ok_and(|k| {
+                k.algorithm() == ssh_key::Algorithm::Ed25519
+                    && k.comment().is_empty()
+                    && k.to_openssh().is_ok_and(|line| line == v.public_key)
+            }),
+            "the OpenSSH line 'ssh-ed25519 <base64>' as ssh-keygen writes it, without a comment",
+        ),
+        _ => {
+            errors.push(issue(
+                "bad_algorithm",
+                format!("verifiers[{i}].algorithm"),
+                format!("one of {ALGORITHM_NAMES}"),
+            ));
+            (
+                unhex(&v.public_key).map(|b| b.len()) == Some(32),
+                "32 bytes, lowercase hex",
+            )
+        }
+    };
+    if !fits {
+        errors.push(issue(
+            "bad_public_key",
+            format!("verifiers[{i}].public_key"),
+            wanted,
+        ));
+    }
+    let passkey = v.algorithm.starts_with("webauthn-");
+    let path = format!("verifiers[{i}].credential_id");
+    match (&v.credential_id, passkey) {
+        (None, true) => errors.push(issue(
+            "no_credential_id",
+            path,
+            "a passkey names the credential a page asks the authenticator for",
+        )),
+        (Some(_), false) => errors.push(issue(
+            "credential_id_not_passkey",
+            path,
+            "only a webauthn-* verifier has a credential id",
+        )),
+        (Some(id), true) => {
+            use base64ct::{Base64UrlUnpadded, Encoding};
+            let n = Base64UrlUnpadded::decode_vec(id).map_or(0, |b| b.len());
+            if !(16..=1023).contains(&n) {
+                errors.push(issue(
+                    "bad_credential_id",
+                    path,
+                    "base64url without padding, 16 to 1023 bytes",
+                ));
+            }
+        }
+        (None, false) => {}
+    }
+    let response_key = v.algorithm != "ed25519"
+        && crate::proofs::ALGORITHMS
+            .iter()
+            .any(|(a, _)| *a == v.algorithm);
+    if response_key && v.role != Role::Principal {
+        errors.push(issue(
+            "response_key_role",
+            format!("verifiers[{i}].role"),
+            "a passkey, an address or an SSH key answers challenges only: its role is principal",
+        ));
+    }
+}
+
+/// A channel's proof fits its kind and the key that answers on it; a passkey channel names its
+/// relying party, and no other channel does.
+fn check_channel(i: usize, c: &Channel, plan: &Plan, errors: &mut Vec<Issue>) {
+    let path = |f: &str| format!("channels[{i}].{f}");
+    let answering = plan.verifier(c.answering(&plan.principal));
+    if let Some(id) = &c.verifier {
+        if answering.map(|v| v.role) != Some(Role::Principal) {
+            errors.push(issue(
+                "bad_channel_verifier",
+                path("verifier"),
+                format!("'{id}' must name a verifier with role principal"),
+            ));
+        }
+        // A code proves no key: a reply on the channel would name a key that proved nothing,
+        // and revoking that key would stop nothing.
+        if c.proof == ResponseProof::Code {
+            errors.push(issue(
+                "code_channel_names_verifier",
+                path("verifier"),
+                format!("a code needs no key: leave '{id}' out of a code channel"),
+            ));
+        }
+    }
+    let proof = serde_json::to_value(c.proof).unwrap();
+    let proof = proof.as_str().unwrap();
+    let kind = match c.proof {
+        ResponseProof::Code | ResponseProof::Signature => None,
+        ResponseProof::Webauthn => Some(ChannelKind::Page),
+        ResponseProof::Eip191 => Some(ChannelKind::Chain),
+        ResponseProof::GitCommit => Some(ChannelKind::Git),
+    };
+    if let Some(k) = kind.filter(|k| *k != c.kind) {
+        let k = serde_json::to_value(k).unwrap();
+        errors.push(issue(
+            "proof_kind_mismatch",
+            path("kind"),
+            format!(
+                "a {proof} proof is answered on a {} channel",
+                k.as_str().unwrap()
+            ),
+        ));
+    }
+    if let Some(v) = answering.filter(|v| !crate::proofs::answers_with(&v.algorithm, c.proof)) {
+        errors.push(issue(
+            "proof_key_mismatch",
+            path("proof"),
+            format!("'{}' ({}) makes no {proof} proof", v.id, v.algorithm),
+        ));
+    }
+    match (&c.relying_party, c.proof == ResponseProof::Webauthn) {
+        (None, true) => errors.push(issue(
+            "no_relying_party",
+            path("relying_party"),
+            "a passkey channel names its RP ID and the origins its page may have",
+        )),
+        (Some(_), false) => errors.push(issue(
+            "relying_party_not_passkey",
+            path("relying_party"),
+            "only a webauthn channel has a relying party",
+        )),
+        (Some(rp), true) => check_relying_party(rp, &path("relying_party"), errors),
+        (None, false) => {}
+    }
+}
+
+/// The most origins a passkey channel lists.
+const MAX_ORIGINS: usize = 8;
+
+/// An RP ID is a domain name; each origin is `https://<host>[:<port>]` (plain `http` only for
+/// `localhost`) whose host is the RP ID or a name under it, as WebAuthn scopes a credential.
+fn check_relying_party(rp: &RelyingParty, path: &str, errors: &mut Vec<Issue>) {
+    if !valid_host(&rp.id) {
+        errors.push(issue(
+            "bad_rp_id",
+            format!("{path}.id"),
+            "a domain name in lowercase, such as example.org",
+        ));
+    }
+    if rp.origins.is_empty() || rp.origins.len() > MAX_ORIGINS {
+        errors.push(issue(
+            "bad_origins",
+            format!("{path}.origins"),
+            format!("1 to {MAX_ORIGINS} origins"),
+        ));
+    }
+    let under = format!(".{}", rp.id);
+    for (j, o) in rp.origins.iter().enumerate() {
+        if !origin_host(o).is_some_and(|h| h == rp.id || h.ends_with(&under)) {
+            errors.push(issue(
+                "bad_origin",
+                format!("{path}.origins[{j}]"),
+                format!(
+                    "'{o}' is no https://<host>[:port] (http only for localhost) whose host is {} \
+                     or under it",
+                    rp.id
+                ),
+            ));
+        }
+    }
+}
+
+/// The host of an origin, or `None` when it is not `https://<host>[:<port>]` or
+/// `http://localhost[:<port>]`.
+fn origin_host(origin: &str) -> Option<&str> {
+    let (secure, rest) = match origin.strip_prefix("https://") {
+        Some(rest) => (true, rest),
+        None => (false, origin.strip_prefix("http://")?),
+    };
+    let host = match rest.split_once(':') {
+        Some((h, port))
+            if (1..=5).contains(&port.len()) && port.bytes().all(|b| b.is_ascii_digit()) =>
+        {
+            h
+        }
+        Some(_) => return None,
+        None => rest,
+    };
+    (valid_host(host) && (secure || host == "localhost")).then_some(host)
+}
+
+/// A host name in lowercase: dot-separated labels of letters, digits and inner hyphens.
+fn valid_host(host: &str) -> bool {
+    host.len() <= 253
+        && host.split('.').all(|l| {
+            (1..=63).contains(&l.len())
+                && !l.starts_with('-')
+                && !l.ends_with('-')
+                && l.bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        })
+}
+
 /// Parse a plan from JSON text, refusing unknown fields, then validate it.
 pub fn parse_and_validate(text: &str) -> (Option<Plan>, Report) {
     let empty = |e: Issue| Report {
@@ -322,20 +549,18 @@ pub fn validate(plan: &Plan) -> Report {
         )),
     }
     for (i, v) in plan.verifiers.iter().enumerate() {
-        if v.algorithm != "ed25519" {
-            errors.push(issue(
-                "bad_algorithm",
-                format!("verifiers[{i}].algorithm"),
-                "only ed25519 is supported",
-            ));
-        }
-        if crate::canonical::unhex(&v.public_key).map(|b| b.len()) != Some(32) {
-            errors.push(issue(
-                "bad_public_key",
-                format!("verifiers[{i}].public_key"),
-                "32 bytes, lowercase hex",
-            ));
-        }
+        check_verifier(i, v, &mut errors);
+    }
+    if plan
+        .verifier(&plan.principal.verifier)
+        .is_some_and(|v| v.algorithm != "ed25519")
+    {
+        errors.push(issue(
+            "principal_key_not_ed25519",
+            "principal.verifier",
+            "the principal's own key signs cancellations and revisions with Ed25519; a passkey, \
+             an address or an SSH key answers challenges on a channel that names it",
+        ));
     }
     let mut keys: BTreeMap<&str, &str> = BTreeMap::new();
     for v in &plan.verifiers {
@@ -359,9 +584,15 @@ pub fn validate(plan: &Plan) -> Report {
             "channel.{}.simulated",
             serde_json::to_value(c.kind).unwrap().as_str().unwrap()
         ));
-        if c.proof == ResponseProof::Signature {
-            caps.insert("crypto.ed25519.verify".into());
-        }
+        let verify = match c.proof {
+            ResponseProof::Code => None,
+            ResponseProof::Signature => Some("crypto.ed25519.verify"),
+            ResponseProof::Webauthn => Some("crypto.webauthn.verify"),
+            ResponseProof::Eip191 => Some("crypto.eip191.verify"),
+            ResponseProof::GitCommit => Some("crypto.sshsig.verify"),
+        };
+        caps.extend(verify.map(String::from));
+        check_channel(i, c, plan, &mut errors);
     }
     for (i, d) in plan.documents.iter().enumerate() {
         if !d.synthetic {

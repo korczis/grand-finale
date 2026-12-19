@@ -14,6 +14,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | File | What it is |
 |---|---|
 | [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
+| [author-project.html](author-project.html) | One project of the author (`p`): its name, what it does, its keywords, and for a project this one is built on, the file of this repository that shows it. |
 | [box_adr.html](box_adr.html) | A rule's ADR opens to its title, status and decisions, `ex.detail.evidence.adr` (I0451). |
 | [box_applied.html](box_applied.html) | A use case a rule decided in (`u`) opens to every step with the engine's words, `ex.detail.applied[u.id]` (I0451). |
 | [box_engine.html](box_engine.html) | A rule's engine rule ids, each a box that opens to where it decided, where the code names it and which fixtures expect it, `ex.detail.engine` (I0451). |

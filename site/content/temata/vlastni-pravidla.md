@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 117
+count = 118
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -790,6 +790,11 @@ title = "O projektu"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.groups.items]]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.groups]]
 at = "lide/"

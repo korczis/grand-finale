@@ -28,6 +28,7 @@ const REFERENCE: &str = "silent-release";
 #[serde(deny_unknown_fields)]
 pub struct AboutFile {
     pub about: Lang<AboutText>,
+    pub author: Author,
     pub paper: Lang<PaperText>,
     section: Vec<Section>,
     reference: Vec<Reference>,
@@ -42,6 +43,164 @@ pub struct AboutText {
     perex: String,
     paragraph: String,
     page: String,
+}
+
+/// The author's page (I0472): the handle and public links only, as the owner decided on 2026-12-19.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Author {
+    pub handle: String,
+    profile: String,
+    site: String,
+    built_with: Vec<BuiltWith>,
+    cs: AuthorText,
+    en: AuthorText,
+}
+
+impl Author {
+    pub fn get(&self, lang: &str) -> &AuthorText {
+        if lang == "cs" {
+            &self.cs
+        } else {
+            &self.en
+        }
+    }
+}
+
+/// A project this repository is built on: `evidence`, a file of this repository, carries `mark`.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BuiltWith {
+    url: String,
+    evidence: String,
+    mark: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AuthorText {
+    pub title: String,
+    pub description: String,
+    lead: String,
+    built_with: String,
+    projects: String,
+    this_project: String,
+    as_of: String,
+    links: String,
+    cta: String,
+    cta_text: String,
+}
+
+/// registry/author-projects.json, written by scripts/author-projects.mjs from the author's CV data.
+const PROJECTS: &str = "registry/author-projects.json";
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProjectsFile {
+    schema: String,
+    sources: BTreeMap<String, String>,
+    modified: Option<String>,
+    projects: Vec<Project>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Project {
+    url: String,
+    keywords: Vec<String>,
+    cs: ProjectText,
+    en: ProjectText,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProjectText {
+    name: String,
+    description: String,
+}
+
+/// The address of this site a project URL names, when it names one: `sites` is the site's address
+/// first, then the addresses it was served at before (registry/site.toml `former`), and a URL at a
+/// former address is moved to the same path at the current one (I0473).
+fn this_site(url: &str, sites: &[String]) -> Option<String> {
+    let now = sites.first()?;
+    sites
+        .iter()
+        .find_map(|a| url.strip_prefix(a.as_str()))
+        .map(|rest| format!("{now}{rest}"))
+}
+
+/// The author's projects, each with what it is to this one: this project, built on, or another.
+/// Refused: a snapshot of another schema, a project listed twice, no entry for this project, and a
+/// `built_with` whose project is not listed or whose evidence does not carry its mark. `sites` is
+/// this site's address, then its former ones.
+fn author_projects(
+    root: &Path,
+    author: &Author,
+    sites: &[String],
+) -> Result<(Vec<Value>, Value), String> {
+    let base_url = sites.first().map_or("", String::as_str);
+    let text =
+        std::fs::read_to_string(root.join(PROJECTS)).map_err(|e| format!("{PROJECTS}: {e}"))?;
+    let file: ProjectsFile = serde_json::from_str(&text).map_err(|e| format!("{PROJECTS}: {e}"))?;
+    if file.schema != "grand-finale.author-projects/v1" {
+        return Err(format!(
+            "{PROJECTS}: schema {} is not grand-finale.author-projects/v1",
+            file.schema
+        ));
+    }
+    let mut seen = BTreeSet::new();
+    for p in &file.projects {
+        if !seen.insert(&p.url) {
+            return Err(format!("{PROJECTS}: {} is listed twice", p.url));
+        }
+    }
+    let mut built = BTreeMap::new();
+    for b in &author.built_with {
+        if !seen.contains(&b.url) {
+            return Err(format!(
+                "{FILE}: built_with {} is no project of {PROJECTS}",
+                b.url
+            ));
+        }
+        let evidence = std::fs::read_to_string(root.join(&b.evidence)).unwrap_or_default();
+        if !evidence.contains(&b.mark) {
+            return Err(format!(
+                "{FILE}: built_with {}: {} does not carry '{}'",
+                b.url, b.evidence, b.mark
+            ));
+        }
+        built.insert(b.url.as_str(), b.evidence.as_str());
+    }
+    if !file
+        .projects
+        .iter()
+        .any(|p| this_site(&p.url, sites).is_some())
+    {
+        return Err(format!("{PROJECTS}: no project is this site ({base_url})"));
+    }
+    let list = file
+        .projects
+        .iter()
+        .map(|p| {
+            let here = this_site(&p.url, sites);
+            let role = if here.is_some() {
+                "this"
+            } else if built.contains_key(p.url.as_str()) {
+                "built_with"
+            } else {
+                "other"
+            };
+            json!({"url": here.unwrap_or_else(|| p.url.clone()), "keywords": p.keywords, "role": role,
+                   "evidence": built.get(p.url.as_str()),
+                   "cs": {"name": p.cs.name, "description": p.cs.description},
+                   "en": {"name": p.en.name, "description": p.en.description}})
+        })
+        .collect();
+    Ok((
+        list,
+        json!({"sources": file.sources, "modified": file.modified}),
+    ))
 }
 
 #[derive(Deserialize)]
@@ -470,11 +629,20 @@ pub fn load(root: &Path) -> Result<AboutFile, String> {
     Ok(about)
 }
 
+/// This site's address, then the addresses it was served at before, each with one closing slash.
+fn sites(reg: &super::Registry) -> Vec<String> {
+    std::iter::once(&reg.site.base_url)
+        .chain(&reg.site.former)
+        .map(|a| format!("{}/", a.trim_end_matches('/')))
+        .collect()
+}
+
 /// Both pages in both languages.
 pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
     let reg = ctx.reg;
     let about = &reg.about;
     let facts = Facts::load(ctx)?;
+    let (projects, source) = author_projects(ctx.root, &about.author, &sites(reg))?;
     for lang in super::LANGS {
         let home = crumb_home(reg, lang);
         let (a, p) = (about.about.get(lang), about.paper.get(lang));
@@ -578,6 +746,14 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
             json!({"title": p.title, "description": p.description, "path": paper_path}),
         );
         extra.insert("facts".into(), json!(facts_shown));
+        let au = about.author.get(lang);
+        let lead = au.lead.replace("{count}", &projects.len().to_string());
+        let author_path = route(Kind::Author, lang, None);
+        extra.insert(
+            "author_link".into(),
+            json!({"title": au.title, "description": au.description, "path": author_path,
+                   "handle": about.author.handle, "lead": lead}),
+        );
         let body = one_level_down(&w.expand(&a.page, As::Markdown)?);
         out.push(Page {
             kind: Kind::About,
@@ -595,6 +771,83 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
             body,
         });
         out.push(paper_page);
+
+        // The author's page: the handle, public links and the projects, below About.
+        let mine: Vec<Value> = projects
+            .iter()
+            .map(|p| {
+                json!({"url": p["url"], "keywords": p["keywords"], "role": p["role"],
+                       "evidence": p["evidence"], "name": p[lang]["name"],
+                       "description": p[lang]["description"]})
+            })
+            .collect();
+        let mut extra = Map::new();
+        extra.insert("kind".into(), json!("author"));
+        extra.insert("handle".into(), json!(about.author.handle));
+        extra.insert("profile".into(), json!(about.author.profile));
+        extra.insert("site".into(), json!(about.author.site));
+        let site_label = about
+            .author
+            .site
+            .trim_start_matches("https://")
+            .trim_end_matches('/');
+        extra.insert("site_label".into(), json!(site_label));
+        extra.insert("repo".into(), json!(reg.site.repo));
+        extra.insert("lead".into(), json!(lead));
+        extra.insert(
+            "words".into(),
+            json!({"built_with": au.built_with, "projects": au.projects,
+                   "this_project": au.this_project, "as_of": au.as_of, "links": au.links,
+                   "cta": au.cta, "cta_text": au.cta_text}),
+        );
+        // The projects in three groups, in the order a reader meets them: this one, what it is
+        // built on, the others (the last one filterable on the page).
+        let groups: Vec<Value> = [
+            ("this", &au.this_project),
+            ("built_with", &au.built_with),
+            ("other", &au.projects),
+        ]
+        .into_iter()
+        .map(|(role, title)| {
+            let items: Vec<&Value> = mine.iter().filter(|p| p["role"] == role).collect();
+            json!({"role": role, "title": title, "count": items.len(), "items": items})
+        })
+        .collect();
+        extra.insert("projects".into(), json!(mine));
+        extra.insert("groups".into(), json!(groups));
+        // The source in the page's own language: the snapshot was read from both.
+        extra.insert(
+            "source".into(),
+            json!({"url": source["sources"][lang], "modified": source["modified"]}),
+        );
+        extra.insert(
+            "next".into(),
+            json!([
+                {"title": reg.site.sections.get(lang).get("simulate").cloned().unwrap_or_default(),
+                 "path": route(Kind::Simulate, lang, None)},
+                {"title": reg.site.sections.get(lang).get("rules").cloned().unwrap_or_default(),
+                 "path": route(Kind::Rules, lang, None)},
+                {"title": a.title, "path": route(Kind::About, lang, None)},
+            ]),
+        );
+        out.push(Page {
+            kind: Kind::Author,
+            lang: lang.into(),
+            path: author_path.clone(),
+            alt: route(Kind::Author, other(lang), None),
+            title: au.title.clone(),
+            description: au.description.clone(),
+            template: "gf/author.html",
+            weight: Some(2),
+            crumbs: vec![
+                crumb_home(reg, lang),
+                (a.title.clone(), route(Kind::About, lang, None)),
+            ],
+            social: social("page", "author", lang, au.title.clone()),
+            extra,
+            masthead: None,
+            body: String::new(),
+        });
     }
     Ok(())
 }
@@ -640,7 +893,8 @@ mod tests {
     #[test]
     fn five_lengths_grow_in_both_languages_and_no_token_is_left() {
         let pages = built(|_| ()).unwrap();
-        assert_eq!(pages.len(), 4);
+        // About, its paper and the author's page, in both languages.
+        assert_eq!(pages.len(), 6);
         for lang in super::super::LANGS {
             let find = |k: &str| {
                 let of = |p: &&Page| p.lang == lang && p.extra["kind"] == k;
@@ -719,5 +973,127 @@ mod tests {
         assert!(check(&a).unwrap_err().contains("https"));
         let cell = table(&["a".into()], vec![vec!["x|y".into()]]);
         assert_eq!(cell, "| a |\n|---|\n| x\\|y |");
+    }
+
+    /// The author's page (I0472): its projects come from the snapshot, each marked by what it is to
+    /// this project, and the page names only the handle.
+    #[test]
+    fn the_author_page_names_the_handle_and_marks_each_project() {
+        let pages = built(|_| {}).unwrap();
+        for lang in ["cs", "en"] {
+            let p = pages
+                .iter()
+                .find(|p| p.kind == Kind::Author && p.lang == lang)
+                .unwrap();
+            assert_eq!(p.path, route(Kind::Author, lang, None));
+            assert_eq!(p.extra["handle"], "korczis");
+            let n = p.extra["projects"].as_array().unwrap().len();
+            let lead = p.extra["lead"].as_str().unwrap();
+            assert!(
+                lead.contains(&n.to_string()) && !lead.contains('{'),
+                "{lead}"
+            );
+            let roles: Vec<&str> = p.extra["projects"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|x| x["role"].as_str().unwrap())
+                .collect();
+            assert_eq!(roles.iter().filter(|r| **r == "this").count(), 1);
+            assert_eq!(roles.iter().filter(|r| **r == "built_with").count(), 2);
+            let counts: Vec<u64> = p.extra["groups"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|g| g["count"].as_u64().unwrap())
+                .collect();
+            assert_eq!(counts, vec![1, 2, roles.len() as u64 - 3]);
+            assert_eq!(p.extra["site_label"], "korczis.github.io");
+            let about = pages
+                .iter()
+                .find(|p| p.kind == Kind::About && p.lang == lang)
+                .unwrap();
+            assert_eq!(about.extra["author_link"]["path"], json!(p.path));
+        }
+    }
+
+    #[test]
+    fn a_relation_without_its_evidence_and_a_snapshot_without_this_site_are_refused() {
+        let root = Path::new(ROOT);
+        let reg = Registry::load(root).unwrap();
+        let base = &sites(&reg);
+        assert!(author_projects(root, &reg.about.author, base).is_ok());
+        // A mark the evidence file does not carry.
+        let mut a: AboutFile = super::super::load(root, FILE).unwrap();
+        a.author.built_with[0].mark = "no such line".into();
+        let e = author_projects(root, &a.author, base).unwrap_err();
+        assert!(e.contains("does not carry 'no such line'"), "{e}");
+        // A project the snapshot does not list.
+        a.author.built_with[0].url = "https://example.org/".into();
+        let e = author_projects(root, &a.author, base).unwrap_err();
+        assert!(e.contains("is no project of"), "{e}");
+        // A site the snapshot does not list.
+        let e = author_projects(root, &reg.about.author, &["https://example.org/x/".into()])
+            .unwrap_err();
+        assert!(e.contains("no project is this site"), "{e}");
+    }
+
+    #[test]
+    fn a_project_at_a_former_address_of_this_site_is_this_one_at_its_current_address() {
+        let addrs = [
+            "https://now.test/".to_string(),
+            "https://old.test/gf/".to_string(),
+        ];
+        assert_eq!(
+            this_site("https://old.test/gf/en/", &addrs).as_deref(),
+            Some("https://now.test/en/")
+        );
+        assert_eq!(
+            this_site("https://now.test/", &addrs).as_deref(),
+            Some("https://now.test/")
+        );
+        assert_eq!(this_site("https://old.test/other/", &addrs), None);
+        assert_eq!(this_site("https://now.test/", &[]), None);
+        // The registry's own snapshot lists this site at its former address; it is linked here.
+        let root = Path::new(ROOT);
+        let reg = Registry::load(root).unwrap();
+        let (list, _) = author_projects(root, &reg.about.author, &sites(&reg)).unwrap();
+        let this: Vec<_> = list.iter().filter(|p| p["role"] == "this").collect();
+        assert_eq!(this.len(), 1);
+        assert!(this[0]["url"]
+            .as_str()
+            .unwrap()
+            .starts_with(&sites(&reg)[0]));
+    }
+
+    #[test]
+    fn a_snapshot_of_another_schema_or_with_a_repeated_project_is_refused() {
+        let dir = std::env::temp_dir().join(format!("gf-author-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("registry")).unwrap();
+        let reg = Registry::load(Path::new(ROOT)).unwrap();
+        let write = |doc: Value| {
+            std::fs::write(dir.join(PROJECTS), serde_json::to_string(&doc).unwrap()).unwrap()
+        };
+        let p = json!({"url": "https://x.example/", "keywords": [],
+                       "cs": {"name": "x", "description": "x"}, "en": {"name": "x", "description": "x"}});
+        write(json!({"schema": "other/v1", "sources": {}, "modified": null, "projects": [p]}));
+        let e =
+            author_projects(&dir, &reg.about.author, &["https://x.example/".into()]).unwrap_err();
+        assert!(e.contains("is not grand-finale.author-projects/v1"), "{e}");
+        write(
+            json!({"schema": "grand-finale.author-projects/v1", "sources": {}, "modified": null,
+                     "projects": [p, p]}),
+        );
+        let e =
+            author_projects(&dir, &reg.about.author, &["https://x.example/".into()]).unwrap_err();
+        assert!(e.contains("is listed twice"), "{e}");
+        std::fs::write(dir.join(PROJECTS), "{").unwrap();
+        assert!(author_projects(&dir, &reg.about.author, &["https://x.example/".into()]).is_err());
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(
+            author_projects(&dir, &reg.about.author, &["https://x.example/".into()])
+                .unwrap_err()
+                .contains(PROJECTS)
+        );
     }
 }

@@ -1,0 +1,25 @@
+id: "I0491"
+milestone: "M008"
+title: "The pre-commit front-matter check copies the staged pages alone and removes its copy"
+slug: "front-matter-copy-is-removed"
+priority: "p1"
+profile: "implementation"
+parallel_safe: true
+objective: "scripts/front-matter.mjs --index writes only the staged site/content to its temp folder and removes that folder with its verdict, whichever it is; the test file keeps its own folders in one it removes."
+why: "Measured on 2026-12-19: the pre-commit hook runs front-matter.mjs --index on every commit that touches site/content, and staged() wrote the whole index (about 90 MB) to a fresh $TMPDIR/gf-front-matter-* folder with git checkout-index -a and never removed it. 976 such folders had built up since 2026-12-18, the workstation fell to 7.8 GiB free, and the disk guards stopped builds. The owner answered 'Smazat a opravit (Recommended)': the 957 folders older than an hour were removed (df +10.7 GiB), and this fixes the cause."
+scope:
+  - "scripts/front-matter.mjs"
+  - "scripts/front-matter.test.mjs"
+  - ".ai/repo/project/issues/I0491.yaml"
+depends_on: []
+acceptance_criteria:
+  - "--index writes only site/content of the index and nothing else of it"
+  - "--index removes its copy whatever the verdict: a run leaves the temp folder as it found it"
+  - "The test file's own folders live in one folder that is removed when its tests end"
+  - "Each new test fails on the old script"
+validation:
+  - "npm run test:front-matter (100 % of lines)"
+evidence_required:
+  - "the merged commit and its CI run passing the front-matter tests"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

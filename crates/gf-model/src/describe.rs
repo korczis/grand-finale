@@ -105,6 +105,9 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 for (proof, key) in [
                     (ResponseProof::Code, "say_proof_code"),
                     (ResponseProof::Signature, "say_proof_signature"),
+                    (ResponseProof::Webauthn, "say_proof_webauthn"),
+                    (ResponseProof::Eip191, "say_proof_eip191"),
+                    (ResponseProof::GitCommit, "say_proof_git_commit"),
                 ] {
                     let ways = self.ways(channels, Some(proof));
                     if !ways.is_empty() {

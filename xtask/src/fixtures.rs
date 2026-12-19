@@ -142,6 +142,7 @@ fn maintainer(base: &Plan) -> Plan {
                 role: Role::Friend,
                 algorithm: "ed25519".into(),
                 public_key: String::new(),
+                credential_id: None,
             },
         );
     }

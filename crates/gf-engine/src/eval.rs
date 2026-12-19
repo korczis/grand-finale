@@ -41,7 +41,8 @@
 
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
-use gf_model::crypto::{response_code, verify_statement};
+use gf_model::crypto::verify_statement;
+use gf_model::proofs;
 use gf_model::time::{
     format_instant, format_span, parse_instant, parse_span, Instant, HEALTH_SETTLE, HOUR,
 };
@@ -53,6 +54,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const TRACE_SCHEMA: &str = "grand-finale.trace/v1";
 pub const MAX_CYCLES: u32 = 520;
+/// The rejection code of a late response made with a response key (ADR 0020): a passkey, a wallet
+/// or an SSH key answers inside the window, and its answer after the window stands no cycle down.
+pub const RESPONSE_KEY_LATE: &str = "response_key_cannot_stand_down";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Event {
@@ -617,7 +621,9 @@ impl<'p> Ev<'p> {
 
     /// A stand-down by the principal after the answer window: a valid signed cancel, or a valid
     /// response to this cycle's challenge that arrived late. `Err` carries a rejection code for a
-    /// cancel that does not verify.
+    /// cancel that does not verify, and for a late response made with a response key: such a key
+    /// answers inside the window and signs no cancellation (ADR 0020), so its late answer stops
+    /// nothing, and the trace says so.
     fn stand_down(
         &self,
         cycle: u32,
@@ -631,7 +637,9 @@ impl<'p> Ev<'p> {
                     "the principal's signed stand-down for this cycle".to_string(),
                 )
             })),
-            Evidence::Response { channel, .. } => {
+            Evidence::Response {
+                channel, verifier, ..
+            } => {
                 let ok = self.challenges.values().any(|ch| {
                     matches!(
                         self.check_response(cycle, ch, ch.expires, ev, false),
@@ -641,13 +649,17 @@ impl<'p> Ev<'p> {
                 if !ok {
                     return None;
                 }
+                // A response key answers inside the window only (ADR 0020).
+                if *verifier != self.plan.principal.verifier {
+                    return Some(Err(RESPONSE_KEY_LATE.into()));
+                }
                 if !self.sem2 {
                     return Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down".to_string())));
                 }
                 // Semantics 2: whoever holds the plan computes a code, so a late reply stands a
                 // cycle down only as a signature (review M2).
-                let signed = (self.plan.channel(channel))
-                    .is_some_and(|c| c.proof == ResponseProof::Signature);
+                let signed =
+                    (self.plan.channel(channel)).is_some_and(|c| c.proof != ResponseProof::Code);
                 if !signed {
                     return Some(Err("code_is_not_a_stand_down".into()));
                 }
@@ -820,6 +832,9 @@ impl<'p> Ev<'p> {
             "code_is_not_a_stand_down" => {
                 "a late reply by code stands nothing down under semantics 2: whoever holds the plan can compute the code"
             }
+            RESPONSE_KEY_LATE => {
+                "a response key answers inside the window only: its late answer stands no cycle down"
+            }
             _ => "cancellation does not verify for this cycle",
         };
         self.ev(
@@ -859,7 +874,8 @@ impl<'p> Ev<'p> {
         if !ch.channels.contains(channel) {
             return Err("channel_not_challenged".into());
         }
-        if verifier != &self.plan.principal.verifier {
+        // The principal answers, or the response key the channel names (ADR 0020).
+        if verifier != self.plan.answering(channel) {
             return Err("not_principal".into());
         }
         if *c != cycle {
@@ -886,22 +902,8 @@ impl<'p> Ev<'p> {
         );
         let chan = self.plan.channel(channel).ok_or("unknown_channel")?;
         let proves = |st: &serde_json::Value| -> Result<(), String> {
-            match chan.proof {
-                ResponseProof::Code => {
-                    if proof != &response_code(st) {
-                        return Err("bad_code".into());
-                    }
-                }
-                ResponseProof::Signature => {
-                    let pk = &self
-                        .plan
-                        .verifier(verifier)
-                        .ok_or("unknown_verifier")?
-                        .public_key;
-                    verify_statement(pk, st, proof).map_err(|e| e.code().to_string())?;
-                }
-            }
-            Ok(())
+            proofs::verify(self.plan.verifier(verifier), chan, st, proof)
+                .map_err(|e| e.code().to_string())
         };
         match proves(&st) {
             Ok(()) => Ok((channel.clone(), false)),
@@ -918,7 +920,7 @@ impl<'p> Ev<'p> {
                 );
                 // A code is derived from the statement, so whoever holds the plan computes the
                 // duress code as well: a duress reply counts only as a signature (review B1).
-                let signed = chan.proof == ResponseProof::Signature;
+                let signed = chan.proof != ResponseProof::Code;
                 if duress && signed && proves(&agreed).is_ok() {
                     return Ok((channel.clone(), true));
                 }

@@ -16,4 +16,6 @@ serde_json.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
+# The tests sign with a response key's own Ed25519 key, as an ssh-agent would (ADR 0020).
+ed25519-dalek.workspace = true
 proptest.workspace = true

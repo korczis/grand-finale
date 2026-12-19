@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 95
+count = 96
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -640,6 +640,11 @@ title = "About"
 description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
 path = "en/about/paper/"
 title = "Silence Is Not Evidence: The Design of Grand Finale"
+
+[[extra.groups.items]]
+description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+path = "en/about/author/"
+title = "The author"
 
 [[extra.groups]]
 at = "en/people/"
