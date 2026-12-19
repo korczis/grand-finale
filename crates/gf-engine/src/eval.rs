@@ -407,7 +407,9 @@ impl<'p> Ev<'p> {
     }
 
     /// Whether an earlier copy of these words was accepted: they counted once, and the copy stands
-    /// nothing down. The earlier copy is the original, as in the model's `hasHeard`.
+    /// nothing down. The earlier copy is the original. The model's `hasHeard` (`Eval.lean`) says
+    /// the same only of the responses to one challenge inside a stand-down; for attestations,
+    /// acknowledgments and copies across steps, `tests/early_entries.rs` is the evidence.
     fn counted_before(&self, i: usize) -> bool {
         let e = &self.log[i];
         counted_by_a_step(e.ev).is_some() && self.accepted.get(&e.first).is_some_and(|&j| j < i)
