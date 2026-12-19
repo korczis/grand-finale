@@ -138,6 +138,15 @@ image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[extra.contract]
+issue = "I0326"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "the owner's decision on outside documents"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

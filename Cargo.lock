@@ -1130,6 +1130,7 @@ dependencies = [
 name = "xtask"
 version = "0.1.0"
 dependencies = [
+ "gf-connect",
  "gf-engine",
  "gf-model",
  "schemars",

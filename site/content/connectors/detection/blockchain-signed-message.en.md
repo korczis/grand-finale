@@ -132,6 +132,15 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[extra.contract]
+issue = "I0315"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0301"
+text = "response proofs beyond Ed25519 (passkey, PGP, blockchain)"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
