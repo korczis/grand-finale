@@ -76,6 +76,7 @@ Every effect is simulated. Product story:
   - [e2e](tests-e2e)
 - [xtask](xtask)
   - [src](xtask-src)
+  - [tests](xtask-tests)
 <!-- readme-index:wiki-tree:end -->
 
 **Elsewhere**

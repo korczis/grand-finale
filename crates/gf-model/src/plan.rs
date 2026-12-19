@@ -585,3 +585,75 @@ impl Plan {
             .find(|n| matches!(n.spec, NodeSpec::Schedule { .. }))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// What every effect says of itself, run in this crate: callers in other crates may inline
+    /// these small functions, so only a test here shows that their own lines run.
+    #[test]
+    fn every_effect_says_its_class_reversibility_recipients_and_kind() {
+        let to = || vec!["r".to_string()];
+        let (resource, purpose) = ("res".to_string(), "p".to_string());
+        let all = [
+            Effect::SimulatedRelease {
+                document: "d".into(),
+                recipients: to(),
+            },
+            Effect::SimulatedNotify {
+                recipients: to(),
+                message: "m".into(),
+            },
+            Effect::SimulatedPublish {
+                document: "d".into(),
+            },
+            Effect::SafetyNotice {
+                recipients: to(),
+                reason: NoticeReason::ContactLost,
+            },
+            Effect::GrantAccess {
+                resource: resource.clone(),
+                recipients: to(),
+                access: Access::Read,
+                purpose: purpose.clone(),
+            },
+            Effect::TransferOwnership {
+                resource: resource.clone(),
+                recipients: to(),
+                purpose: purpose.clone(),
+            },
+            Effect::ChangeState {
+                resource,
+                change: StateChange::MakePublic,
+                purpose,
+            },
+        ];
+        let said: Vec<_> = all
+            .iter()
+            .map(|e| {
+                (
+                    e.class().letter(),
+                    e.reversibility(),
+                    e.recipients().len(),
+                    e.resource().is_some(),
+                    e.purpose().is_some(),
+                    e.intent_kind(),
+                )
+            })
+            .collect();
+        use Reversibility::{Irreversible as I, Revocable as R};
+        assert_eq!(
+            said,
+            [
+                ('c', I, 1, false, false, "simulated_release"),
+                ('c', I, 1, false, false, "simulated_notify"),
+                ('d', I, 0, false, false, "simulated_publish"),
+                ('a', I, 1, false, false, "simulated_safety_notice"),
+                ('c', R, 1, true, true, "simulated_grant_access"),
+                ('c', I, 1, true, true, "simulated_transfer_ownership"),
+                ('d', I, 0, true, true, "simulated_state_change"),
+            ]
+        );
+    }
+}

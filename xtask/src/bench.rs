@@ -357,10 +357,9 @@ pub fn command(root: &Path, all: &'static [Connector], args: &[String]) -> Resul
         }
     }
     let (report, refused) = run_all(root, all, iterations);
-    if let Some(dir) = out.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    }
-    std::fs::write(&out, crate::util::json_pretty(&report))
+    out.parent()
+        .map_or(Ok(()), std::fs::create_dir_all)
+        .and_then(|()| std::fs::write(&out, crate::util::json_pretty(&report)))
         .map_err(|e| format!("{}: {e}", out.display()))?;
     if !refused.is_empty() {
         return Err(format!(
