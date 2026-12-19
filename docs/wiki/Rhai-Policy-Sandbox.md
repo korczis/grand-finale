@@ -10,7 +10,7 @@ cannot weaken an invariant or reach outside the evaluator.
 > **Source.** The policy host is `crates/gf-engine/src/policy.rs` and the fixture policies are
 > `fixtures/policies/*.rhai`. The decision is
 > [ADR 0005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md).
-> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
+> The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -195,4 +195,4 @@ tests in `policy.rs` cover top-level statements, imports and `eval`, and the ope
 ## Related
 
 [[Plan Schema]] · [[Cycle Evaluation]] · [[Threat Model]] ·
-[The policy proposes, the host enforces](https://korczis.github.io/grand-finale/en/rules/policy-proposes-host-enforces/)
+[The policy proposes, the host enforces](https://ifever.dev/en/rules/policy-proposes-host-enforces/)

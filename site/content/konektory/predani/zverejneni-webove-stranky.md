@@ -93,17 +93,17 @@ q = "Kdo stránku opraví, když zrovna nejsem k zastižení?"
 body = """
 Eva, která roky píše o horských túrách, má stránku na rozloučenou skoro hotovou. Představ si ji při poslední kontrole. Vedle fotek tam nejspíš bude i něco docela praktického: kdo smí převzít její popisy tras a komu napsat, když některá cesta už neexistuje.
 
-Právě tady stojí za to zpozornět. Proč by to mělo čekat, až se Eva přestane ozývat? Kdo se o web stará, když ona nemůže, to se čtenářům hodí vědět i dnes. Může to vystavit hned a kdykoli opravit. [Plán](/grand-finale/slovnik/#plan) k tomu nepotřebuje a co je venku předem, nemůže vyjít omylem.
+Právě tady stojí za to zpozornět. Proč by to mělo čekat, až se Eva přestane ozývat? Kdo se o web stará, když ona nemůže, to se čtenářům hodí vědět i dnes. Může to vystavit hned a kdykoli opravit. [Plán](/slovnik/#plan) k tomu nepotřebuje a co je venku předem, nemůže vyjít omylem.
 
-Zbude krátký osobní text. U něj patří na stůl tvrdší otázka: komu bude chybět, když nevyjde vůbec? Jestli Evu napadnou tři jména, není to stránka, ale tři dopisy. A [osobní dopis](/grand-finale/konektory/predani/osobni-dopisy/) jde napsat tak, jak se na veřejný web psát nedá."""
+Zbude krátký osobní text. U něj patří na stůl tvrdší otázka: komu bude chybět, když nevyjde vůbec? Jestli Evu napadnou tři jména, není to stránka, ale tři dopisy. A [osobní dopis](/konektory/predani/osobni-dopisy/) jde napsat tak, jak se na veřejný web psát nedá."""
 id = "article-day"
 title = "Půlka té stránky čekat nemusí"
 
 [[extra.article.sections]]
 body = """
-Stránka nikoho neosloví. Leží na své adrese a čeká, až ji někdo otevře. Hodí se proto pro lidi, které neznáš a kteří budou hledat sami: čtenáře starého webu, uživatele programu, kolegy z oboru. Těm poslouží líp než [příspěvek na síti](/grand-finale/konektory/predani/prispevek-na-socialni-siti/), který brzy zapadne pod ostatními.
+Stránka nikoho neosloví. Leží na své adrese a čeká, až ji někdo otevře. Hodí se proto pro lidi, které neznáš a kteří budou hledat sami: čtenáře starého webu, uživatele programu, kolegy z oboru. Těm poslouží líp než [příspěvek na síti](/konektory/predani/prispevek-na-socialni-siti/), který brzy zapadne pod ostatními.
 
-Kdo se o tebe bude bát, ten nemá hledat adresu. Rodina a kolegové potřebují zprávu od člověka. A pokud máš web na GitHubu, přečti si i o [zveřejnění na GitHub Pages](/grand-finale/konektory/predani/zverejneni-github-pages/). Ve veřejném repozitáři je totiž vidět nejen stránka, ale i to, co jsi z ní dřív vyškrtl.
+Kdo se o tebe bude bát, ten nemá hledat adresu. Rodina a kolegové potřebují zprávu od člověka. A pokud máš web na GitHubu, přečti si i o [zveřejnění na GitHub Pages](/konektory/predani/zverejneni-github-pages/). Ve veřejném repozitáři je totiž vidět nejen stránka, ale i to, co jsi z ní dřív vyškrtl.
 
 Cena se platí až později. Někdo musí hlídat hosting, doménu a také to, co mezitím přestalo platit. Když takového člověka nemáš, dej text spolku nebo komunitě, která svůj web udrží i bez tebe. A když nemáš ani čtenáře, kteří by přišli, nezveřejňuj nic. Nevydaná stránka nikomu neublíží."""
 id = "article-choose"
@@ -115,17 +115,17 @@ Vezmi si nevinnou fotku z chaty: tři lidé u ohně, pod ní jména a název úd
 
 Tohle plán nepozná. Má pohlídat, že vyjde přesně ta verze, kterou jsi podepsal, ne že je pořád slušné ji vydat. Čím déle stránka čeká, tím spíš někomu ublíží. A zrovna v den vydání nejsi po ruce, abys obrázek stáhl a omluvil se.
 
-Obrana je prostá. Na veřejnou stránku patří jen lidé, kteří o ní vědí. Ptej se jich znovu pokaždé, když plán [měníš a podepisuješ](/grand-finale/akce/upravit-plan/), a kdo váhá, toho vynech. Počítej i s tím, že stránka míří ven a ty jsi v pořádku. Dokud běží [ochranná lhůta](/grand-finale/slovnik/#hold), [stačí odvolání nebo pozdní odpověď](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Potom vypneš adresu, ale ne paměť těch, kdo četli."""
+Obrana je prostá. Na veřejnou stránku patří jen lidé, kteří o ní vědí. Ptej se jich znovu pokaždé, když plán [měníš a podepisuješ](/akce/upravit-plan/), a kdo váhá, toho vynech. Počítej i s tím, že stránka míří ven a ty jsi v pořádku. Dokud běží [ochranná lhůta](/slovnik/#hold), [stačí odvolání nebo pozdní odpověď](/pravidla/ochranna-lhuta-a-odvolani/). Potom vypneš adresu, ale ne paměť těch, kdo četli."""
 id = "article-trouble"
 title = "Souhlas, který mezitím vypršel"
 
 [[extra.article.sections]]
 body = """
-Nasazení stránky dnes neexistuje, ani jako simulace. Přehrát si můžeš jen to, co by mu předcházelo. V [Petřině běhu](/grand-finale/simulace/predani-duverneho-balicku/) jsou splněné všechny podmínky, trvá ochranná lhůta 24 hodin a jediné [odvolání](/grand-finale/slovnik/#stand-down) všechno zruší. Zeptej se při tom sám sebe, jestli by ti u veřejné stránky takový čas stačil na cestu domů ke klíči.
+Nasazení stránky dnes neexistuje, ani jako simulace. Přehrát si můžeš jen to, co by mu předcházelo. V [Petřině běhu](/simulace/predani-duverneho-balicku/) jsou splněné všechny podmínky, trvá ochranná lhůta 24 hodin a jediné [odvolání](/slovnik/#stand-down) všechno zruší. Zeptej se při tom sám sebe, jestli by ti u veřejné stránky takový čas stačil na cestu domů ke klíči.
 
 Pak otevři svůj koncept. Co obstojí i dnes, zveřejni vlastní rukou. Co se týká druhého člověka, přečti mu nahlas a sleduj, jak se u toho tváří. Co patří jen blízkým, přesuň do dopisů. Možná ti na konci nezůstane nic, co by mělo čekat na plán. To je dobrý výsledek.
 
-Nakonec napiš, kdo smí web změnit nebo vypnout, a domluv se s ním. U vlastní adresy sem patří i [předání domény](/grand-finale/konektory/predani/predani-domeny-a-dns/), protože o propadlé jméno si může říct kdokoli. Jak [oddělit soukromé od veřejného](/grand-finale/akademie/prijemce-a-kontrola/), si vyzkoušíš v krátké lekci. Kdo skládá celek z více kousků, najde oporu na stránce o [odkazu, nad kterým máš kontrolu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Nakonec napiš, kdo smí web změnit nebo vypnout, a domluv se s ním. U vlastní adresy sem patří i [předání domény](/konektory/predani/predani-domeny-a-dns/), protože o propadlé jméno si může říct kdokoli. Jak [oddělit soukromé od veřejného](/akademie/prijemce-a-kontrola/), si vyzkoušíš v krátké lekci. Kdo skládá celek z více kousků, najde oporu na stránce o [odkazu, nad kterým máš kontrolu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Vystav, co můžeš, a zbytek škrtni"
 

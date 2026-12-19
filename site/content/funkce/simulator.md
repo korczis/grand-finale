@@ -721,4 +721,4 @@ step = "simulace/vecerni-cesta-domu/?step=7#s7"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
-Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/grand-finale/slovnik/#challenge), [eskalace](/grand-finale/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/grand-finale/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.
+Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/slovnik/#challenge), [eskalace](/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.

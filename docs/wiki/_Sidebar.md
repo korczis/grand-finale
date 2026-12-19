@@ -1,7 +1,7 @@
 **[[Grand Finale|Home]]** · technical wiki
 
 Every effect is simulated. Product story:
-[korczis.github.io/grand-finale/en](https://korczis.github.io/grand-finale/en/)
+[ifever.dev/en](https://ifever.dev/en/)
 
 **Product**
 - [[Features]]
@@ -79,6 +79,6 @@ Every effect is simulated. Product story:
 <!-- readme-index:wiki-tree:end -->
 
 **Elsewhere**
-- [Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/)
-- [Simulations](https://korczis.github.io/grand-finale/en/simulate/)
+- [Mechanisms and principles](https://ifever.dev/en/architecture/)
+- [Simulations](https://ifever.dev/en/simulate/)
 - [Source](https://github.com/korczis/grand-finale)

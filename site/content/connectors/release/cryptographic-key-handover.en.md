@@ -82,12 +82,12 @@ a = "No. Put neither a seed phrase nor a wallet key into a bundle, and send nobo
 q = "Does this go for cryptocurrency keys too?"
 
 [[extra.article.questions]]
-a = "Yes, and she should be able to refuse. Together with the content she takes on the care for the people in it. She also has to look after [her own key](/grand-finale/en/actions/register-a-key/), or she will open nothing. Read together what the role involves on the page about [the recipient](/grand-finale/en/people/recipient/)."
+a = "Yes, and she should be able to refuse. Together with the content she takes on the care for the people in it. She also has to look after [her own key](/en/actions/register-a-key/), or she will open nothing. Read together what the role involves on the page about [the recipient](/en/people/recipient/)."
 q = "Should Jana know that she may receive the archive one day?"
 
 [[extra.article.sections]]
 body = """
-Marek is saving a message from a source, and the program asks whom to encrypt it for. Until now he chose only himself. If he adds the key of his editor Jana, nothing in his day changes. Jana sees nothing, because the file lies on his disk. Mind one thing, though: OpenPGP normally writes into the file which keys it is locked for, so whoever gets Marek's disk may recognise Jana too. But if she received it one day, she would open it with her own key and would not need Marek's at all. An [encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/) is meant to work the same way.
+Marek is saving a message from a source, and the program asks whom to encrypt it for. Until now he chose only himself. If he adds the key of his editor Jana, nothing in his day changes. Jana sees nothing, because the file lies on his disk. Mind one thing, though: OpenPGP normally writes into the file which keys it is locked for, so whoever gets Marek's disk may recognise Jana too. But if she received it one day, she would open it with her own key and would not need Marek's at all. An [encrypted archive](/en/connectors/release/encrypted-archive/) is meant to work the same way.
 
 That leaves what came before. Marek locked his old mail for himself alone. He can open it bit by bit and lock it again for both. Along the way he finds that there is no reason to keep many of the messages. What he deletes today nobody has to guard or hand over.
 
@@ -101,7 +101,7 @@ Ask what the other person is to do with the key. If they are to read what alread
 
 Handing over the key makes sense only where neither is possible. Even then, give as little as you can. OpenPGP can keep the subkey for encryption apart from the one for signatures. With the first, Jana reads the archive but cannot sign as Marek.
 
-The price is different in each case. Two locks cost a little work with every file, and Jana really has to take care of her key. A key handed over costs almost nothing today and everything later, because it also opens what you have forgotten about. If other things go with it, such as access to the archive and instructions, a [recovery package](/grand-finale/en/connectors/release/recovery-package/) suits better."""
+The price is different in each case. Two locks cost a little work with every file, and Jana really has to take care of her key. A key handed over costs almost nothing today and everything later, because it also opens what you have forgotten about. If other things go with it, such as access to the archive and instructions, a [recovery package](/en/connectors/release/recovery-package/) suits better."""
 id = "article-choose"
 title = "Reading the past or signing the future?"
 
@@ -111,7 +111,7 @@ Jana opens the bundle, loads Marek's key, and the program asks for a passphrase.
 
 Only a trial shows this. Make a practice key that protects nothing, lock it for Jana and let her open one file with it. With the real one, try the same by yourself on your own computer.
 
-People are also mistaken about what a revocation does. It tells others not to use the key any more. But it does not lock old messages: whoever has a copy can go on reading them. Nobody can erase the name of a source once it has been read. Those who risk most are the people who wrote to Marek and never heard of Jana. While he can, he is the one who should ask them. What the newsroom owes its sources is for its lawyer to judge, not for the [plan](/grand-finale/en/glossary/#plan). The page for [journalists](/grand-finale/en/for/journalists/) says more."""
+People are also mistaken about what a revocation does. It tells others not to use the key any more. But it does not lock old messages: whoever has a copy can go on reading them. Nobody can erase the name of a source once it has been read. Those who risk most are the people who wrote to Marek and never heard of Jana. While he can, he is the one who should ask them. What the newsroom owes its sources is for its lawyer to judge, not for the [plan](/en/glossary/#plan). The page for [journalists](/en/for/journalists/) says more."""
 id = "article-trouble"
 title = "The key is there and wants a passphrase"
 
@@ -121,7 +121,7 @@ Take a photo that does not matter and encrypt it for yourself and for a person y
 
 Then make a revocation certificate and store it separately. Nothing can be read with it, but whoever finds it can declare your key invalid. So do not leave it in your mailbox.
 
-Put no key into the plan. This version only simulates with a made-up document, and [encryption for the recipient](/grand-finale/en/features/encrypted-bundle/) is still a proposal. Play [Petra's return](/grand-finale/en/simulate/confidential-bundle-release/) all the same. Her [friends](/grand-finale/en/glossary/#friend) had signed, the nodes had agreed and a [hold](/grand-finale/en/glossary/#hold) of 24 hours was running. Petra spoke up after 11 hours, and her signature stopped everything. With a key this really is the last moment when your word changes anything. Decide how long a wait would be enough for you when you set [the hold](/grand-finale/en/features/escalation-and-grace/)."""
+Put no key into the plan. This version only simulates with a made-up document, and [encryption for the recipient](/en/features/encrypted-bundle/) is still a proposal. Play [Petra's return](/en/simulate/confidential-bundle-release/) all the same. Her [friends](/en/glossary/#friend) had signed, the nodes had agreed and a [hold](/en/glossary/#hold) of 24 hours was running. Petra spoke up after 11 hours, and her signature stopped everything. With a key this really is the last moment when your word changes anything. Decide how long a wait would be enough for you when you set [the hold](/en/features/escalation-and-grace/)."""
 id = "article-today"
 title = "One file, two keys"
 

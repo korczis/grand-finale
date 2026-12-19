@@ -12,7 +12,7 @@ description: "Your decisions, even when you can't make them: a programmable, ver
 </p>
 
 <p align="center">
-  <a href="https://korczis.github.io/grand-finale/"><img src="https://img.shields.io/badge/site-korczis.github.io%2Fgrand--finale-1d4ed8" alt="Site"></a>
+  <a href="https://ifever.dev/"><img src="https://img.shields.io/badge/site-ifever.dev-1d4ed8" alt="Site"></a>
   <a href="https://github.com/korczis/grand-finale/actions/workflows/pages.yml"><img src="https://github.com/korczis/grand-finale/actions/workflows/pages.yml/badge.svg" alt="Pages workflow"></a>
   <a href="https://github.com/korczis/grand-finale/wiki"><img src="https://img.shields.io/badge/wiki-generated%20from%20the%20README%20tree-0b1020" alt="Wiki"></a>
   <img src="https://img.shields.io/badge/licence-MIT-047857" alt="MIT licence">
@@ -50,15 +50,15 @@ produces a trace of what it *would* do, and it executes nothing.
 > `simulated`, every document is synthetic, and every real adapter is registered as inert:
 > it declares what it would need and refuses to be constructed.
 
-Site: <https://korczis.github.io/grand-finale/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
+Site: <https://ifever.dev/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
 
-New here? [About](https://korczis.github.io/grand-finale/en/about/) tells the project at five lengths, from one
-sentence to [a detailed paper](https://korczis.github.io/grand-finale/en/about/paper/)
-([česky](https://korczis.github.io/grand-finale/o-projektu/)).
-The guide gives every [role](https://korczis.github.io/grand-finale/en/people/),
-[action](https://korczis.github.io/grand-finale/en/actions/),
-[message](https://korczis.github.io/grand-finale/en/feedback/) and
-[event](https://korczis.github.io/grand-finale/en/activity/) of a plan a page of its own that plays
+New here? [About](https://ifever.dev/en/about/) tells the project at five lengths, from one
+sentence to [a detailed paper](https://ifever.dev/en/about/paper/)
+([česky](https://ifever.dev/o-projektu/)).
+The guide gives every [role](https://ifever.dev/en/people/),
+[action](https://ifever.dev/en/actions/),
+[message](https://ifever.dev/en/feedback/) and
+[event](https://ifever.dev/en/activity/) of a plan a page of its own that plays
 the moment it happens, from [`registry/catalog/`](registry/catalog/README.md).
 
 ## Who it is for
@@ -197,10 +197,10 @@ Rules every change keeps:
 ## The same data for programs
 
 Every entry the site publishes is also a JSON document under
-[`/api/v1/`](https://korczis.github.io/grand-finale/api/v1/index.json), in both languages, with JSON
+[`/api/v1/`](https://ifever.dev/api/v1/index.json), in both languages, with JSON
 Schemas and an OpenAPI 3.1 file. The tools list, read, search, check a plan, simulate a scenario and
 explain a run. [`registry/tools.toml`](registry/tools.toml) declares them once, and they are offered
-three ways: as forms on the [API page](https://korczis.github.io/grand-finale/en/api/), to browsers
+three ways: as forms on the [API page](https://ifever.dev/en/api/), to browsers
 with WebMCP, and by a local MCP server over stdio. No tool releases, signs, sends or reads a key.
 
 ## Commands

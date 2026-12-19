@@ -82,7 +82,7 @@ a = "Yes, but not on the desktop of your computer at home. The fingerprint of th
 q = "Should I keep the originals once the names are blacked out?"
 
 [[extra.article.questions]]
-a = "Do not settle it with a plan. Tell your lawyer at once, consider the police too, and confirm to nobody how many copies you have or where. A plan can be blocked, and it does not shield you from threats. The page on [the adversary's part](/grand-finale/en/people/adversary/) admits it openly."
+a = "Do not settle it with a plan. Tell your lawyer at once, consider the police too, and confirm to nobody how many copies you have or where. A plan can be blocked, and it does not shield you from threats. The page on [the adversary's part](/en/people/adversary/) admits it openly."
 q = "What if someone threatens me so that the archive never comes out?"
 
 [[extra.article.sections]]
@@ -91,13 +91,13 @@ Ondra has a folder with copies of invoices, and it is tempting to put up the who
 
 Try it the other way round. Put a single sheet on the table and say aloud what it proves. Add another only if the sentence does not stand without it. You usually end up with a thin bundle in which you can answer for every name. The rest need not disappear. It just has no business on the internet.
 
-A thin bundle changes the talk with Lea, the lawyer, too. She can say: the authority wants this sheet, a court that one, and this one tells the public nothing. Perhaps it will turn out that putting things right takes no publication at all. For the people whose names are in the invoices that is the gentlest way, so it should come first. How such a [private handover of documents](/grand-finale/en/connectors/release/private-document-handover/) is meant to work is described separately."""
+A thin bundle changes the talk with Lea, the lawyer, too. She can say: the authority wants this sheet, a court that one, and this one tells the public nothing. Perhaps it will turn out that putting things right takes no publication at all. For the people whose names are in the invoices that is the gentlest way, so it should come first. How such a [private handover of documents](/en/connectors/release/private-document-handover/) is meant to work is described separately."""
 id = "article-day"
 title = "One sheet first, then perhaps a second"
 
 [[extra.article.sections]]
 body = """
-That is a question for Lea, and nearly everything depends on it. If it does, [a short statement](/grand-finale/en/connectors/release/public-document-release/) is enough, with a sentence saying that the papers are with a lawyer. The public knows enough, an investigator knows where to ask, and no colleague has to look for their own name in a search engine.
+That is a question for Lea, and nearly everything depends on it. If it does, [a short statement](/en/connectors/release/public-document-release/) is enough, with a sentence saying that the papers are with a lawyer. The public knows enough, an investigator knows where to ask, and no colleague has to look for their own name in a search engine.
 
 Besides, with subsidy money it is somebody's official duty to decide, and the papers belong to them first. In Czechia reports are taken by [the Ministry of Justice on its site for whistleblowers](https://oznamovatel.justice.cz/). If you are weighing where to turn, you can also start with [Transparency International](https://www.transparency.cz/). It will take time and nobody can promise you a result, but you expose no one to a crowd.
 
@@ -111,17 +111,17 @@ Two names are blacked out and the archive looks clean. What remains is something
 
 So judge the whole, not just the single sheets: who could have had this very collection? Sometimes leaving out one file is enough. If even that does not help, the archive should not come out.
 
-The blacking out is treacherous as well. In many files a rectangle drawn over a name merely covers it, and the text underneath can still be copied. The fingerprints confirm such a mistake faithfully: everyone is certain to have the version in which the name remained. And [a stand-down that comes after the effect](/grand-finale/en/rules/hold-and-stand-down/) no longer helps anybody."""
+The blacking out is treacherous as well. In many files a rectangle drawn over a name merely covers it, and the text underneath can still be copied. The fingerprints confirm such a mistake faithfully: everyone is certain to have the version in which the name remained. And [a stand-down that comes after the effect](/en/rules/hold-and-stand-down/) no longer helps anybody."""
 id = "article-trouble"
 title = "A list of files is a list of suspects"
 
 [[extra.article.sections]]
 body = """
-The public archive is only a proposal. The simulation does not know it, a lawyer's signature as the last condition does not exist, and [handing over an encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is still waiting to be built. So put no real evidence here. What you can play is what follows when [the nodes do not agree](/grand-finale/en/simulate/no-node-agreement/): the silence holds, the [friends](/grand-finale/en/glossary/#friend) have signed, and still nothing leaves. Notice the other side of it too. If somebody's fate hung on those papers, a stopped [plan](/grand-finale/en/glossary/#plan) would not save them. So you also need a way to them that leads through a person.
+The public archive is only a proposal. The simulation does not know it, a lawyer's signature as the last condition does not exist, and [handing over an encrypted bundle](/en/features/encrypted-bundle/) is still waiting to be built. So put no real evidence here. What you can play is what follows when [the nodes do not agree](/en/simulate/no-node-agreement/): the silence holds, the [friends](/en/glossary/#friend) have signed, and still nothing leaves. Notice the other side of it too. If somebody's fate hung on those papers, a stopped [plan](/en/glossary/#plan) would not save them. So you also need a way to them that leads through a person.
 
 Cleaning files can be practised without risk. Take an old electricity bill, black out the address and send it to a friend with the task of finding it. Let them try copying, the file's properties and older versions. You will both know more than any manual would tell you.
 
-Then take the real folder to a lawyer in person. Be clear as well about [who could read the content along the way](/grand-finale/en/people/operator/), and compare your situation with [Petra's confidential bundle](/grand-finale/en/for/whistleblowers/). Hers had named recipients, and the public was not among them."""
+Then take the real folder to a lawyer in person. Be clear as well about [who could read the content along the way](/en/people/operator/), and compare your situation with [Petra's confidential bundle](/en/for/whistleblowers/). Hers had named recipients, and the public was not among them."""
 id = "article-today"
 title = "Practise on an old electricity bill"
 

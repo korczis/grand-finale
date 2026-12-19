@@ -97,11 +97,11 @@ q = "Can I read the code out to someone who sends it for me?"
 
 [[extra.article.sections]]
 body = """
-On Fridays Mai walks home from work. The check-in goes out at 22:30 and she has 90 minutes to answer, which takes her exactly to midnight. She can copy the code at a street corner, on the tram or once she is in her own hall. If she manages it, neither her sister nor her flatmate learns that anyone asked. In the story on this site she does not, and both of them get [one simulated notice](/grand-finale/en/use-cases/evening-walk-home/).
+On Fridays Mai walks home from work. The check-in goes out at 22:30 and she has 90 minutes to answer, which takes her exactly to midnight. She can copy the code at a street corner, on the tram or once she is in her own hall. If she manages it, neither her sister nor her flatmate learns that anyone asked. In the story on this site she does not, and both of them get [one simulated notice](/en/use-cases/evening-walk-home/).
 
 Klára uses the same way quite differently. She is asked once every 14 days and has 7 days for it. Her text message can lie there over a weekend, between a note from the dentist and the code for a parcel. It does no harm.
 
-The difference is not in the technology but in what you can afford. With a [window](/grand-finale/en/glossary/#window) for one evening you cannot have your phone off at the cinema. With a window for a whole week you can, though the message is easier to forget. So first settle what the [plan](/grand-finale/en/glossary/#plan) should ask you: whether you got home, or whether you have been in touch at all lately. Mixing the two in one plan does not pay."""
+The difference is not in the technology but in what you can afford. With a [window](/en/glossary/#window) for one evening you cannot have your phone off at the cinema. With a window for a whole week you can, though the message is easier to forget. So first settle what the [plan](/en/glossary/#plan) should ask you: whether you got home, or whether you have been in touch at all lately. Mixing the two in one plan does not pay."""
 id = "article-day"
 title = "The same text message, two different lives"
 
@@ -109,7 +109,7 @@ title = "The same text message, two different lives"
 body = """
 SMS wins where cleverer things fail: at a cottage without data, or on an old phone with buttons. You pay for it in that the number belongs to the operator, and sometimes to your employer. Once you hand it back with the work phone, you lose the way, and the codes may be read by its next owner.
 
-An [e-mail check-in](/grand-finale/en/connectors/detection/email-check-in/) works from any computer, but you may not notice it. A [notification in an app](/grand-finale/en/connectors/detection/mobile-push-check-in/) would sign with a key, so reading the screen over your shoulder would not be enough to answer. But that is still a proposal, while SMS can at least be tried in the simulation.
+An [e-mail check-in](/en/connectors/detection/email-check-in/) works from any computer, but you may not notice it. A [notification in an app](/en/connectors/detection/mobile-push-check-in/) would sign with a key, so reading the screen over your shoulder would not be enough to answer. But that is still a proposal, while SMS can at least be tried in the simulation.
 
 It is easy to have SMS and e-mail on one phone and take them for two ways. The plan really does count them as two, because it looks at the gateway and at the mail server. But if you leave the phone on a train, you have neither. The plan meanwhile sees two healthy ways and the silence starts to count. A second way makes sense only if you can get to it from somewhere else."""
 id = "article-choose"
@@ -119,19 +119,19 @@ title = "A number that is not quite yours"
 body = """
 You might expect that when you have no signal, the plan takes it for an outage. It does not. It sees that the gateway is passing messages on, and knows nothing of your phone under a rock face. To the plan this is the same as if you held the phone in your hand and kept quiet. Such silence counts.
 
-Tomáš shows the opposite case. For him the gateway itself went down after 2 days, and no report came about the way through Git. Only e-mail stayed verified, the plan wanted two ways of the three, and so it [ended in the unknown state](/grand-finale/en/feedback/unknown-state/). It wrote to nobody, and it does not start again by itself. Mai has a single way in her plan. If SMS could not be verified, her sister and her flatmate would learn nothing at all, not even that the plan has stopped.
+Tomáš shows the opposite case. For him the gateway itself went down after 2 days, and no report came about the way through Git. Only e-mail stayed verified, the plan wanted two ways of the three, and so it [ended in the unknown state](/en/feedback/unknown-state/). It wrote to nobody, and it does not start again by itself. Mai has a single way in her plan. If SMS could not be verified, her sister and her flatmate would learn nothing at all, not even that the plan has stopped.
 
-The only time to notice is beforehand, over a map. If you know of a place without signal, lengthen the window and sign the new version while you are still at home. A [stand-down sent before the cycle begins](/grand-finale/en/use-cases/planned-absence/) is not counted. And if you come back late, send the code all the same. In a plan that hands something over it [counts right up to the end of the hold](/grand-finale/en/rules/hold-and-stand-down/). The notice to Mai's sister has no such [hold](/grand-finale/en/glossary/#hold), and cannot be taken back."""
+The only time to notice is beforehand, over a map. If you know of a place without signal, lengthen the window and sign the new version while you are still at home. A [stand-down sent before the cycle begins](/en/use-cases/planned-absence/) is not counted. And if you come back late, send the code all the same. In a plan that hands something over it [counts right up to the end of the hold](/en/rules/hold-and-stand-down/). The notice to Mai's sister has no such [hold](/en/glossary/#hold), and cannot be taken back."""
 id = "article-trouble"
 title = "The gateway runs, the signal is missing"
 
 [[extra.article.sections]]
 body = """
-This version neither sends nor receives a text message, all of it is only a simulation. Play the [SMS gateway outage](/grand-finale/en/simulate/contact-outage/) in it, and after that a short [lesson on silence and outages](/grand-finale/en/academy/silence-and-uncertainty/). Together they show why the plan would rather stop than guess.
+This version neither sends nor receives a text message, all of it is only a simulation. Play the [SMS gateway outage](/en/simulate/contact-outage/) in it, and after that a short [lesson on silence and outages](/en/academy/silence-and-uncertainty/). Together they show why the plan would rather stop than guess.
 
 On your phone, though, you can do part of the work now. Look at your locked screen when the next message comes. If the whole text is visible, the colleague at the next desk can see it too, and one day the code would be there as well. Then ring your operator and find out what someone would have to say to move your number to themselves.
 
-For a walk home, an agreement with your sister or flatmate is enough today. Settle by when you will write, and above all what the other person does if nothing comes: first they ring you, then they ring whoever you were with. Without that second half it is only a promise. And in danger you ring the emergency services, [112 across the European Union](https://digital-strategy.ec.europa.eu/en/policies/112), not the plan. What a whole evening like that looks like is described on the page about [walking home at night](/grand-finale/en/for/walking-home-at-night/)."""
+For a walk home, an agreement with your sister or flatmate is enough today. Settle by when you will write, and above all what the other person does if nothing comes: first they ring you, then they ring whoever you were with. Without that second half it is only a promise. And in danger you ring the emergency services, [112 across the European Union](https://digital-strategy.ec.europa.eu/en/policies/112), not the plan. What a whole evening like that looks like is described on the page about [walking home at night](/en/for/walking-home-at-night/)."""
 id = "article-today"
 title = "Until there is a gateway"
 

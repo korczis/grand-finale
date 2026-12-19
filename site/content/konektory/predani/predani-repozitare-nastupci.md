@@ -82,14 +82,14 @@ a = "Počítej s tím, že mohou. Na GitHubu zůstávají u převedeného repozi
 q = "Přejdou s repozitářem i klíče k nasazení?"
 
 [[extra.article.questions]]
-a = "Plán zastavíš do konce [ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), [odvoláním](/grand-finale/slovnik/#stand-down) nebo platnou pozdní odpovědí. Markova lhůta má 72 hodin. Stejný kód z tvé pošty ale může poslat i ten, kdo ji čte. Po lhůtě už rozhoduje jen to, jestli nástupce žádost přijal."
+a = "Plán zastavíš do konce [ochranné lhůty](/pravidla/ochranna-lhuta-a-odvolani/), [odvoláním](/slovnik/#stand-down) nebo platnou pozdní odpovědí. Markova lhůta má 72 hodin. Stejný kód z tvé pošty ale může poslat i ten, kdo ji čte. Po lhůtě už rozhoduje jen to, jestli nástupce žádost přijal."
 q = "Dokdy můžu převod zastavit?"
 
 [[extra.article.sections]]
 body = """
 Někdo ze spolku napíše, že nástroj hlásí chybu. Tomáš ji večer opraví a nikdo další se o ní nedozví. Takhle to chodí, dokud je na to sám. Po převodu by stejné hlášení přišlo Janě. K němu žádost o přístup od člověka, kterého nezná, a upozornění, že jedna z použitých knihoven má díru.
 
-Vlastnit repozitář tedy hlavně znamená odpovídat. Tomáš by se měl Jany zeptat, jestli na to má čas, a co udělá, až ho mít nebude. Slušně projekt zavřít je také přijatelná odpověď, jen ji musí znát předem. V [plánu](/grand-finale/slovnik/#plan) má roli [příjemce](/grand-finale/lide/prijemce/), takže v něm nic nepodepisuje a o chvíli převodu nerozhoduje.
+Vlastnit repozitář tedy hlavně znamená odpovídat. Tomáš by se měl Jany zeptat, jestli na to má čas, a co udělá, až ho mít nebude. Slušně projekt zavřít je také přijatelná odpověď, jen ji musí znát předem. V [plánu](/slovnik/#plan) má roli [příjemce](/lide/prijemce/), takže v něm nic nepodepisuje a o chvíli převodu nerozhoduje.
 
 A ještě někoho se to týká. Členové spolku psali do hlášení Tomášovi. Převodem se jejich zprávy ocitnou u Jany, aniž by se jich kdo ptal. Jestli v nich jsou jména nebo adresy, ukliď je dřív."""
 id = "article-day"
@@ -97,11 +97,11 @@ title = "Jana nezdědí kód, ale frontu otázek"
 
 [[extra.article.sections]]
 body = """
-Kdyby Jana dostala jen kopii a založila si vlastní repozitář, co by se rozbilo? Jestli nic, stačí jí [archiv zdrojového kódu](/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/). Převod se vyplatí tehdy, když na starou adresu míří instalační návody, odkazy a programy cizích lidí. Kód se dá zkopírovat. Adresa ne, a právě kvůli ní se převádí.
+Kdyby Jana dostala jen kopii a založila si vlastní repozitář, co by se rozbilo? Jestli nic, stačí jí [archiv zdrojového kódu](/konektory/predani/archiv-zdrojoveho-kodu/). Převod se vyplatí tehdy, když na starou adresu míří instalační návody, odkazy a programy cizích lidí. Kód se dá zkopírovat. Adresa ne, a právě kvůli ní se převádí.
 
-Cena je vysoká. Po přijetí patří projekt Janě a Tomáš by ji o něj po návratu musel prosit. Zbude mu jen takový přístup, jaký mu Jana sama nechá, a to i k chybám, které by opravil nejrychleji. [Pozvaný spolupracovník](/grand-finale/konektory/predani/pristup-spolupracovnika/) opraví chybu stejně dobře a přístup mu jde zase vzít. Na převod sáhni až tam, kde oprava nestačí: někdo musí měnit nastavení, přibírat lidi a rozhodovat, co bude dál.
+Cena je vysoká. Po přijetí patří projekt Janě a Tomáš by ji o něj po návratu musel prosit. Zbude mu jen takový přístup, jaký mu Jana sama nechá, a to i k chybám, které by opravil nejrychleji. [Pozvaný spolupracovník](/konektory/predani/pristup-spolupracovnika/) opraví chybu stejně dobře a přístup mu jde zase vzít. Na převod sáhni až tam, kde oprava nestačí: někdo musí měnit nastavení, přibírat lidi a rozhodovat, co bude dál.
 
-Nástroje navíc patří spíš spolku než Tomášovi. Může je přesunout pod organizaci hned a přidat do ní druhého správce. Pak není co převádět ani na co čekat. Jak o podobné volbě uvažuje člověk, na kterém stojí cizí projekty, popisuje stránka pro [správce a zakladatele](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+Nástroje navíc patří spíš spolku než Tomášovi. Může je přesunout pod organizaci hned a přidat do ní druhého správce. Pak není co převádět ani na co čekat. Jak o podobné volbě uvažuje člověk, na kterém stojí cizí projekty, popisuje stránka pro [správce a zakladatele](/pro-koho/spravci-a-zakladatele/)."""
 id = "article-choose"
 title = "Záleží na adrese, nebo na kódu?"
 
@@ -109,7 +109,7 @@ title = "Záleží na adrese, nebo na kódu?"
 body = """
 Tomáš si Janin účet poctivě ověřil a jeho jméno zapsal do plánu. Jana si ho později změnila. Na řadě služeb se staré jméno uvolní a může si ho vzít kdokoli. Plán o tom neví. Požádal by o převod na jméno, které zná, a cizímu člověku by stačilo žádost přijmout. Nikdo by přitom nic neprolomil.
 
-Pomůže obyčejná domluva: Jana ví, že je v plánu zapsaná, a změnu ohlásí. Tomáš se na její profil podívá před každým podpisem a zavolá jí, jestli je pořád její. Opravené jméno platí, až když [podepíše novou verzi plánu](/grand-finale/pravidla/autorizovana-revize/).
+Pomůže obyčejná domluva: Jana ví, že je v plánu zapsaná, a změnu ohlásí. Tomáš se na její profil podívá před každým podpisem a zavolá jí, jestli je pořád její. Opravené jméno platí, až když [podepíše novou verzi plánu](/pravidla/autorizovana-revize/).
 
 Druhá past čeká na toho, kdo se vrátí. Stará adresa po převodu obvykle přesměruje na novou. Jakmile si ale Tomáš ze zvyku založí repozitář stejného jména, přesměrování může skončit a všechny odkazy povedou do jeho prázdné složky. Dřív než cokoli založí, ať zavolá Janě."""
 id = "article-trouble"
@@ -117,7 +117,7 @@ title = "Jana si přejmenovala účet"
 
 [[extra.article.sections]]
 body = """
-Žádný repozitář dnes plán nepřevede. Jen simuluje, a to předání dokumentu. Celou cestu uvidíš u [vymyšleného rodinného archivu](/grand-finale/simulace/predani-digitalniho-archivu/). Nejblíž tvé situaci je [Markova knihovna](/grand-finale/scenare/predani-projektu-nastupci/), kde nástupce dostane sepsaný postup a práva zůstanou, kde byla.
+Žádný repozitář dnes plán nepřevede. Jen simuluje, a to předání dokumentu. Celou cestu uvidíš u [vymyšleného rodinného archivu](/simulace/predani-digitalniho-archivu/). Nejblíž tvé situaci je [Markova knihovna](/scenare/predani-projektu-nastupci/), kde nástupce dostane sepsaný postup a práva zůstanou, kde byla.
 
 Skutečný převod si ale můžeš s nástupcem vyzkoušet ručně. Založ repozitář, na kterém nezáleží, dej do něj jedno hlášení a převeď ho. Uvidíte, kam mu přijde žádost, jak dlouho platí, co se stane se starou adresou a co mu najednou chybí. Potom ať ti ho převede zpátky. I to je dobré vědět: vrátit projekt umí jen on.
 

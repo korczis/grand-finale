@@ -42,7 +42,7 @@ graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-wi
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
-limits = "Watching the health of real [channels](/grand-finale/en/glossary/#channel) is still only proposed."
+limits = "Watching the health of real [channels](/en/glossary/#channel) is still only proposed."
 og_alt = "Evidence verification – A Grand Finale card picturing the made-up people the page is for: Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right…"
 og_image = "social/en/feature-evidence-verification.jpg"
 path = "en/features/evidence-verification/"
@@ -693,4 +693,4 @@ step = "en/simulate/regular-check-in/?step=3#s3"
 title = "A regular check-in: you answer and nothing happens"
 watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++
-Every reply belongs to one specific [challenge](/grand-finale/en/glossary/#challenge), so nobody can copy it into another [cycle](/grand-finale/en/glossary/#cycle) or someone else's [plan](/grand-finale/en/glossary/#plan). Through Git you sign it with your key. By email or SMS you answer with a code derived from the challenge, and anyone who reads the message can copy that code. A reply's time is the moment the plan received it; a date the sender writes is never used.
+Every reply belongs to one specific [challenge](/en/glossary/#challenge), so nobody can copy it into another [cycle](/en/glossary/#cycle) or someone else's [plan](/en/glossary/#plan). Through Git you sign it with your key. By email or SMS you answer with a code derived from the challenge, and anyone who reads the message can copy that code. A reply's time is the moment the plan received it; a date the sender writes is never used.
