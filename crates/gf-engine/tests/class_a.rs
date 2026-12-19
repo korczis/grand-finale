@@ -37,6 +37,9 @@ fn notice(p: &Plan, id: &str, reason: NoticeReason) -> Node {
             },
             coordination,
             hold: "0m".into(),
+            stand_down: None,
+            publication: None,
+            fallback: None,
         },
         ui: None,
     }

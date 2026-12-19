@@ -1,0 +1,32 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-account-takeover-refused",
+  "title": "One taken-over account is not enough",
+  "summary": "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses.",
+  "plan": "defense-account-takeover",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.accepted.deliberate_confirmation",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

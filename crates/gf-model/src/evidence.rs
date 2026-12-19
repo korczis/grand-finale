@@ -51,6 +51,18 @@ pub enum Vote {
     Hold,
 }
 
+/// What a simulated delivery reported about one effect (ADR 0019 decision 8). `prepared` and
+/// `started` are the runtime's own states; these three come from the carrier.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum DeliveryState {
+    Acknowledged,
+    Failed,
+    /// The carrier cannot say whether it arrived: never retried blindly.
+    Unclear,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
@@ -106,6 +118,21 @@ pub enum Evidence {
     /// The principal's signed SOS for a cycle: a deliberate call for help, never inferred from
     /// silence or activity. It can only raise a class A safety notice (ADR 0015 decision 4).
     Sos { cycle: u32, signature: String },
+    /// A verifier's key revoked for the rest of the plan (semantics 2), signed over
+    /// `gf.revoke/v1` by that key, or by the principal for a friend or a coordinator.
+    Revocation { verifier: String, signature: String },
+    /// Simulator input: whether the revocation data received covers [from, to) completely
+    /// (semantics 2, a plan with `revocation: required`).
+    RevocationStatus {
+        from: String,
+        to: String,
+        complete: bool,
+    },
+    /// Simulator input: what the carrier reported about one effect it was given (semantics 2).
+    Delivery {
+        effect: String,
+        state: DeliveryState,
+    },
     /// Input that could not be parsed as evidence; recorded, never interpreted.
     Malformed { reason: String },
 }
@@ -121,6 +148,9 @@ impl Evidence {
             Evidence::Ack { .. } => "ack",
             Evidence::Cancel { .. } => "cancel",
             Evidence::Sos { .. } => "sos",
+            Evidence::Revocation { .. } => "revocation",
+            Evidence::RevocationStatus { .. } => "revocation_status",
+            Evidence::Delivery { .. } => "delivery",
             Evidence::Malformed { .. } => "malformed",
         }
     }
@@ -199,6 +229,12 @@ impl Evidence {
             }
             Evidence::Cancel { cycle, .. } => (principal(), cancel_statement(plan_digest, *cycle)),
             Evidence::Sos { cycle, .. } => (principal(), sos_statement(plan_digest, *cycle)),
+            // Signed by the revoked key itself; a principal revoking a friend's or a coordinator's
+            // key signs the same statement.
+            Evidence::Revocation { verifier, .. } => (
+                verifier.clone(),
+                revoke_statement(&plan.id, plan_digest, verifier),
+            ),
             _ => return None,
         })
     }
@@ -221,6 +257,38 @@ pub fn response_statement(
         "purpose": purpose, "nonce": nonce, "channel": channel, "verifier": verifier,
         "expires_at": expires_at,
     })
+}
+
+/// The statement a duress reply answers (ADR 0019 decision 3): the same bindings as
+/// [`response_statement`] under its own type, so neither proves the other.
+#[allow(clippy::too_many_arguments)]
+pub fn duress_statement(
+    plan_id: &str,
+    plan_digest: &str,
+    cycle: u32,
+    purpose: &str,
+    nonce: &str,
+    channel: &str,
+    verifier: &str,
+    expires_at: &str,
+) -> Value {
+    let mut st = response_statement(
+        plan_id,
+        plan_digest,
+        cycle,
+        purpose,
+        nonce,
+        channel,
+        verifier,
+        expires_at,
+    );
+    st["type"] = json!("gf.duress/v1");
+    st
+}
+
+/// The statement that revokes a verifier's key for the rest of one plan revision.
+pub fn revoke_statement(plan_id: &str, plan_digest: &str, verifier: &str) -> Value {
+    json!({"type": "gf.revoke/v1", "plan": plan_id, "plan_digest": plan_digest, "verifier": verifier})
 }
 
 pub fn attestation_statement(

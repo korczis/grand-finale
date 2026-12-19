@@ -1,0 +1,32 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-stalking-refused",
+  "title": "An escalation for another cycle is refused",
+  "summary": "A request for help bound to the next cycle is refused in this one. Without verified channel health the window ends unknown and the plan pauses.",
+  "plan": "defense-stalking",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "sos",
+      "tamper": "wrong_cycle"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.sos"
+    ]
+  }
+}

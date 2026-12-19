@@ -4,7 +4,7 @@
 1. No `sorry`, `admit`, `native_decide` or `axiom` declaration in any Lean source.
 2. The axiom audit (`lake env lean Audit.lean`): every theorem depends only on `propext`,
    `Classical.choice` and `Quot.sound` (skip with --no-audit when lake is not installed).
-3. formal/invariants.toml: parses, has INV-001..INV-015 once each, every theorem is declared in
+3. formal/invariants.toml: parses, has INV-001..INV-N once each in order (N at least 15), every theorem is declared in
    the Lean sources, every Rust test is a `fn` in crates/, every scenario exists, every status is
    one of the seven labels of project.honest-status v2, a proved row never claims `operationally
    verified`, a row with a gap never claims more than `documented`, and every row has its
@@ -82,7 +82,7 @@ def check_table(root: Path, code: str, errors: list[str]) -> int:
         for p in (root / "crates").rglob("*.rs")
         if "target" not in p.parts
     )
-    want = [f"INV-{n:03d}" for n in range(1, 16)]
+    want = [f"INV-{n:03d}" for n in range(1, max(16, len(rows) + 1))]
     ids = [r.get("id") for r in rows]
     if ids != want:
         errors.append(f"invariants.toml ids {ids} != {want}")

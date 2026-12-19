@@ -1,0 +1,52 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-cut-off-refused",
+  "title": "Cut off for the whole window: unknown, never silence",
+  "summary": "Two of three channels are down for the whole two-day window. Silence is not verified, the window ends unknown and the plan pauses; the brother is not told.",
+  "plan": "defense-cut-off",
+  "until": "3d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "2d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "2d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "2d",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.elapsed_healthy"
+    ]
+  }
+}

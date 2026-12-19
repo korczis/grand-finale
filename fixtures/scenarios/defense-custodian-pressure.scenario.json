@@ -1,0 +1,73 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-custodian-pressure",
+  "title": "A revoked custodian is excluded and the two others agree",
+  "summary": "The principal revokes node A, whose operator is under pressure. After verified silence and two attestations, nodes B and C agree and after the hold the archive goes to the trusted colleague (simulated).",
+  "plan": "defense-custodian-pressure",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "coord.a",
+      "by": "principal"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "revocation.accepted",
+      "evidence.rejected.revoked",
+      "coordination.agreed",
+      "effect.simulated_release"
+    ]
+  }
+}

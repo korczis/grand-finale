@@ -1,0 +1,69 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-detention-refused",
+  "title": "Forged attestations do not make a quorum",
+  "summary": "The channels are healthy and nobody confirms, but both no-contact attestations are signed by another key. They are refused, the quorum is not met and the plan pauses; the lawyer is told nothing.",
+  "plan": "defense-detention",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact",
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact",
+      "tamper": "wrong_key"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "quorum.unmet"
+    ],
+    "absent_rules": [
+      "quorum.met"
+    ]
+  }
+}

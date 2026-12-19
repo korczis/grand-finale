@@ -1,0 +1,35 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-account-takeover",
+  "title": "Two channels confirm: the cycle closes",
+  "summary": "The plan needs replies on two channels. The principal confirms by e-mail and by signature, and the cycle closes as confirmed.",
+  "plan": "defense-account-takeover",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email"
+    },
+    {
+      "cycle": 0,
+      "after": "1d1h",
+      "do": "confirm",
+      "channel": "ch.git"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.accepted.deliberate_confirmation",
+      "window.confirmed"
+    ]
+  }
+}

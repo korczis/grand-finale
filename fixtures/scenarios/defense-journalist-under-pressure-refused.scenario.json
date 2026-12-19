@@ -1,0 +1,52 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-journalist-under-pressure-refused",
+  "title": "Two channels down: no verified silence",
+  "summary": "The e-mail and text-message channels report an outage, so only one channel is healthy where two are required. The window ends unknown and the plan pauses; nothing is released.",
+  "plan": "defense-journalist-under-pressure",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.elapsed_healthy"
+    ]
+  }
+}

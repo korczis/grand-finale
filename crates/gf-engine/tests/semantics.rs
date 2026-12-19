@@ -635,7 +635,9 @@ fn a_host_that_wakes_at_the_named_deadline_reaches_the_effect() {
         }
         let p = plan(&s.plan);
         let r = run(&p, &s);
-        let effect = r.trace.intents.last().unwrap();
+        // a fallback (semantics 2) follows a failed delivery, not a hold
+        let mut given = r.trace.intents.iter().rev();
+        let effect = given.find(|i| i.kind != "simulated_fallback").unwrap();
         let end = parse_instant(&effect.at).unwrap();
         let hold = p.nodes.iter().find_map(|n| match &n.spec {
             NodeSpec::Action { hold, .. } if n.id == effect.node => Some(hold.clone()),
@@ -1173,9 +1175,32 @@ fn a_statement_to_sign_is_the_statement_that_is_verified() {
             let v = serde_json::to_value(&e.evidence).unwrap();
             let sig = v.get("signature").or(v.get("proof")).unwrap();
             // A signer the plan does not register has no key here, so it must have been refused.
-            let good = p.verifier(&signer).is_some_and(|v| {
-                verify_statement(&v.public_key, &st, sig.as_str().unwrap()).is_ok()
-            });
+            let verifies = |st: &serde_json::Value| {
+                p.verifier(&signer).is_some_and(|v| {
+                    verify_statement(&v.public_key, st, sig.as_str().unwrap()).is_ok()
+                })
+            };
+            // Under semantics 2 a reply may prove the statement agreed for duress instead.
+            let duress = match &e.evidence {
+                Evidence::Response {
+                    channel,
+                    cycle,
+                    nonce,
+                    purpose,
+                    verifier,
+                    expires_at,
+                    ..
+                } if p.semantics() == 2 => Some(gf_model::evidence::duress_statement(
+                    &p.id, &digest, *cycle, purpose, nonce, channel, verifier, expires_at,
+                )),
+                _ => None,
+            };
+            // A revocation may be signed by the key itself or by the principal for it.
+            let by_principal = matches!(e.evidence, Evidence::Revocation { .. })
+                && p.verifier(&p.principal.verifier).is_some_and(|v| {
+                    verify_statement(&v.public_key, &st, sig.as_str().unwrap()).is_ok()
+                });
+            let good = verifies(&st) || duress.is_some_and(|d| verifies(&d)) || by_principal;
             let refused = r
                 .trace
                 .events
@@ -1523,7 +1548,11 @@ fn a_weaker_quorum_behind_a_failed_one_is_reported() {
 /// once went unread. The step is an hour, and shorter in a plan that takes only hours.
 #[test]
 fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
-    const EFFECTS: [&str; 2] = ["simulated_release", "simulated_safety_notice"];
+    const EFFECTS: [&str; 3] = [
+        "simulated_release",
+        "simulated_notify",
+        "simulated_safety_notice",
+    ];
     let releases = |t: &Trace| {
         let is_effect = |i: &&Intent| EFFECTS.contains(&i.kind.as_str());
         t.intents.iter().filter(is_effect).count()
@@ -1548,7 +1577,30 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
             .intents
             .iter()
             .find(|i| EFFECTS.contains(&i.kind.as_str()));
-        let at = parse_instant(&effect.expect("ends in an effect").at).unwrap();
+        let effect = effect.expect("ends in an effect");
+        // A principal who revoked their own key signs nothing after it (ADR 0019): defense.rs
+        // holds that, and the seized-phone run shows it.
+        let principal = &p.principal.verifier;
+        let revoked_own = base.events.iter().any(|e| {
+            matches!(&e.act, Act::Revoke { verifier, tamper: None, .. } if verifier == principal)
+        });
+        if revoked_own {
+            continue;
+        }
+        // A corroborated stand-down needs its friends (ADR 0019): defense.rs holds it.
+        let corroborated = p.node(&effect.node).is_some_and(|n| {
+            matches!(
+                n.spec,
+                NodeSpec::Action {
+                    stand_down: Some(StandDown::Corroborated { .. }),
+                    ..
+                }
+            )
+        });
+        if corroborated {
+            continue;
+        }
+        let at = parse_instant(&effect.at).unwrap();
         let channel = &p.channels.last().expect("a channel to answer on").id;
         let lasts = at - first(&p);
         let step = HOUR.min(lasts / 24 / 60 * 60) as usize;

@@ -1,12 +1,16 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 10 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
+description: "A Lean 4 model of the engine: 23 of the 23 safety invariants INV-001 to INV-023 carry a theorem the CI builds; 18 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal
 
 A Lean 4 model of the engine with machine-checked proofs of the safety invariants INV-001 to
-INV-015, mapped to the Rust tests and scenarios that exercise them.
+INV-023, mapped to the Rust tests and scenarios that exercise them. INV-016 to INV-023 cover plan
+semantics 2 ([ADR 0019](../.ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md)) in
+`Defense.lean`, a self-contained model of the duress reply, the gates of a defensive action, the
+plain and corroborated stand-down, revocation and delivery states; its module comment lists the
+assumptions and what it leaves out (Rhai, channel health, coordination rounds, real carriers).
 
 The model restates the pure engine (`crates/gf-model`, `crates/gf-engine`) as total Lean
 functions: host ingest of the evidence log, the per-cycle walk over the plan graph, channel
