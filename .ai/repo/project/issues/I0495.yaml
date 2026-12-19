@@ -1,0 +1,35 @@
+id: "I0495"
+milestone: "M016"
+title: "The site names the analytics its host adds, and the production checks allow exactly those"
+slug: "cloudflare-analytics-named"
+priority: "p1"
+profile: "implementation"
+parallel_safe: true
+objective: "ifever.dev keeps Cloudflare Web Analytics, as the owner chose. The threat-model page in both languages and the wiki say what it reports, the production checks of the editor and of the browser's own keys allow exactly Cloudflare's beacon script and its report to /cdn-cgi/rum, refuse every other request that leaves the site and every report that names a digest or key the reader made, and allow nothing on a local build."
+why: "The production check of fae0009a (Pages run 50504318065, job verify, 2026-12-19) failed in golden-path.spec.mjs and own-keys.spec.mjs: for visitors outside the EU Cloudflare adds its analytics beacon to ifever.dev. The owner answered \"Nechat analytiku\" (quoted in .ai/repo/knowledge/curated/cloudflare-analytics-decision-2026-12-19.md), so the site's promise that nothing leaves it must say what does."
+scope:
+  - "tests/e2e/fixtures.mjs"
+  - "tests/e2e/golden-path.spec.mjs"
+  - "tests/e2e/own-keys.spec.mjs"
+  - "tests/e2e/host-analytics.spec.mjs"
+  - "tests/e2e/README.md"
+  - "registry/architecture.toml"
+  - "docs/wiki/Threat-Model.md"
+  - "site/content/"
+  - ".ai/repo/knowledge/curated/cloudflare-analytics-decision-2026-12-19.md"
+  - ".ai/repo/project/issues/I0495.yaml"
+depends_on: []
+acceptance_criteria:
+  - "The owner's answer is quoted verbatim in the repository"
+  - "On production, golden-path.spec.mjs and own-keys.spec.mjs allow exactly Cloudflare's beacon script and its POST to the site's own /cdn-cgi/rum, and refuse any other request that leaves the site"
+  - "A report to /cdn-cgi/rum that names a digest or key the reader made fails both tests"
+  - "On a local build nothing beyond the site is allowed"
+  - "host-analytics.spec.mjs refuses look-alike hosts, paths, methods and origins"
+  - "The threat-model page in Czech and English and the wiki's privacy section say what the host's analytics report"
+validation:
+  - "npx playwright test -c tests/e2e/playwright.config.mjs host-analytics golden-path own-keys routes"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the production check (job verify) of the deploy that serves it, passing golden-path.spec.mjs and own-keys.spec.mjs from a runner outside the EU"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
