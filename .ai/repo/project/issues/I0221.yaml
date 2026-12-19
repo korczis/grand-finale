@@ -6,18 +6,20 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "A valid response that arrives before its cycle opens, where nothing reads it, does not make the identical response inside the window a duplicate."
-why: "Found while the scenario texts were checked against the engine (2026-12-18, I0220) and confirmed in crates/gf-engine/src/eval.rs: every identical entry after the first is dropped as evidence.duplicate, except a stand-down, an SOS and a channel health report. A response is not excepted. So a principal who signed an answer too early and sends it again in time is read as silent, and friends are asked."
+why: "Found while the scenario texts were checked against the engine (2026-12-18, I0220) and confirmed in crates/gf-engine/src/eval.rs: every identical entry after the first is dropped as evidence.duplicate, except a stand-down, an SOS and a channel health report. A response is not excepted. So a principal who signed an answer too early and sends it again in time is read as silent, and friends are asked. The criterion of a scenario in fixtures/ became a test on 2026-12-19: in the simulator a challenge has its nonce only once it is issued, so no simulated person can answer before it; a log from a host whose clock was behind can."
 scope:
   - "crates/gf-engine/"
   - "fixtures/"
 acceptance_criteria:
   - "A response received before its cycle opens and again inside the window confirms the cycle"
   - "A response repeated inside one window is still counted once"
-  - "A scenario in fixtures/ shows it, and its trace names both entries"
+  - "An answer refused in the window of another cycle, and an attestation that came before its step, silence no copy that comes in time either"
+  - "The trace names both entries of an answer that came before its cycle opened and again in time"
+  - "No trace digest of a shared example changes"
 validation:
   - "cargo test -p gf-engine"
   - "cargo xtask gen --check"
 evidence_required:
-  - "the trace of the new scenario"
+  - "the merged commit with crates/gf-engine/tests/early_entries.rs run in CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19
