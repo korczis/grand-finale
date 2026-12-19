@@ -829,6 +829,13 @@ path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-self-hosters.webp"
+width = 768
+
 [extra.opens]
 label = "Rozhodnutí"
 path = "scenare/nedosazena-shoda-uzlu/?view=decisions"

@@ -1,0 +1,30 @@
+{#- The controls of a player, once, for a run (run_player.html) and for situations (player.html):
+    Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the
+    speed) in semantic tokens. They stand above the drawing on a phone and beside it from lg, and
+    never move: nothing is fixed or sticky, so nothing is ever covered. Two rows on a phone and in
+    the narrow column from lg (what happens now with the step and the speed, then the buttons and
+    the slider), one row between. Inside a gfSim or gfCases component. Icons: Flowbite Icons. -#}
+{%- set c_ghost = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-body hover:bg-neutral-secondary-medium hover:text-heading focus:outline-none focus-visible:ring-4 focus-visible:ring-neutral-tertiary disabled:pointer-events-none disabled:opacity-40" %}
+<div class="flex flex-col gap-1 p-3 sm:max-lg:flex-row sm:max-lg:items-center sm:max-lg:gap-3" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
+  <div class="flex min-w-0 items-center gap-2 sm:max-lg:contents">
+    <p class="min-w-0 flex-1 truncate text-base font-semibold text-heading sm:max-lg:hidden" aria-hidden="true" x-text="labels[step - 1]" data-bar-now></p>
+    <div class="flex shrink-0 items-center gap-1 sm:max-lg:order-last">
+      <span class="rounded-base bg-neutral-secondary-medium px-2 py-1 text-sm font-medium whitespace-nowrap text-heading" aria-hidden="true" data-count><span x-text="step">1</span>/<span x-text="total"></span></span>
+      <button type="button" @click="faster()" class="{{ c_ghost }} text-sm font-medium" :aria-label="`{{ trans(key='story_speed', lang=lang) }} ${speed}×`" aria-label="{{ trans(key='story_speed', lang=lang) }} 1×" title="{{ trans(key='story_speed', lang=lang) }}" data-speed><span x-text="`${speed}×`">1×</span></button>
+    </div>
+  </div>
+  <div class="flex min-w-0 items-center gap-1 sm:max-lg:contents">
+    <div class="flex shrink-0 items-center gap-1">
+      <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="{{ c_ghost }}" aria-label="{{ trans(key='sim_prev', lang=lang) }}" title="{{ trans(key='sim_prev', lang=lang) }}"><svg class="size-6" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 6a1 1 0 0 1 2 0v4l6.4-4.8A1 1 0 0 1 17 6v12a1 1 0 0 1-1.6.8L9 14v4a1 1 0 1 1-2 0V6Z"/></svg></button>
+      <button type="button" @click="play()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-strong focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium" :aria-label="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'" aria-label="{{ trans(key='story_play', lang=lang) }}" data-play-small>
+      <svg class="size-6" :class="playing && 'hidden'" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8.6 5.2A1 1 0 0 0 7 6v12a1 1 0 0 0 1.6.8l8-6a1 1 0 0 0 0-1.6l-8-6Z" clip-rule="evenodd"/></svg>
+      <svg class="hidden size-6" :class="playing && 'block!'" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H8Zm7 0a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1Z" clip-rule="evenodd"/></svg>
+    </button>
+      <button type="button" @click="go(step + 1)" :disabled="step >= total" class="{{ c_ghost }}" aria-label="{{ trans(key='sim_next', lang=lang) }}" title="{{ trans(key='sim_next', lang=lang) }}"><svg class="size-6" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17 6a1 1 0 1 0-2 0v4L8.6 5.2A1 1 0 0 0 7 6v12a1 1 0 0 0 1.6.8L15 14v4a1 1 0 1 0 2 0V6Z"/></svg></button>
+    </div>
+    <div class="flex min-w-0 flex-1 items-center gap-2 ps-1">
+      <span class="shrink-0 font-mono text-sm text-heading" aria-hidden="true" x-text="offsets[step - 1]" data-at></span>
+      <input type="range" min="1" :max="total" step="1" :value="step" @input="go(Number($event.target.value))" :style="`--fill:${total > 1 ? (step - 1) / (total - 1) * 100 : 0}%`" class="gf-range h-11 w-full min-w-0 cursor-pointer" aria-label="{{ trans(key='story_scrub', lang=lang) }}" :aria-valuetext="`{{ trans(key='sim_step', lang=lang) }} ${step}, ${offsets[step - 1]}`" data-scrub>
+    </div>
+  </div>
+</div>

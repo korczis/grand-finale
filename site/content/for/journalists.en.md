@@ -673,6 +673,13 @@ path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-journalists.webp"
+width = 768
+
 [extra.opens]
 label = "Flow"
 path = "en/use-cases/contact-outage/?view=flow"

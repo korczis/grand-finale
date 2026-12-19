@@ -18,6 +18,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [collection.html](collection.html) | The one list of the site (rule project.lists-are-one-component, js/gf-list.js). |
 | [composition.html](composition.html) | What a thing consists of and how its parts connect (rule project.composition-is-one-component, I0237; component gfParts in js/gf-views.js): one compact figure with three views of one grand-finale.graph/v1 projection, and the only template that includes gf/parts/graph.html or lists a projection's parts and connections. |
 | [composition_head.html](composition_head.html) | The head of a figure of parts (gf/parts/composition.html, rule project.composition-is-one-component): its counts, the status its parts share, the one file they come from, its data and its view switch. |
+| [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
@@ -25,13 +26,14 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [guide.html](guide.html) | The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per kind, read from `ex.guide`; nothing when no entry links here. |
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
 | [list_item.html](list_item.html) | One item of a list (rule project.lists-are-one-component): a dense card, the link to the item's page, with its status, state, role, persona, length, its description in two lines at most and its facts. |
+| [masthead.html](masthead.html) | The picture of a page's head (rule project.masthead-picture-fills-its-edge). |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [partner.html](partner.html) | The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
 | [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [record_table.html](record_table.html) | The engine's own record of a run, for engineers: each step with its exact time, kind, rule id and detail, as one table that never scrolls sideways. |
-| [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the run's own flowchart (never the plan's, which many runs share), the controls and the timeline of the run, all on one step. |
+| [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the run's own flowchart (never the plan's, which many runs share), the controls above it on a phone and beside it from lg, and the timeline of the run, all on one step. |
 | [session.html](session.html) | A safety session minute by minute (registry/sessions.toml, xtask/src/sessions.rs, component gfSession in js/gf-session.js): what can happen on the way, the position on the agreed route, the state and who is told what. |
 | [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |

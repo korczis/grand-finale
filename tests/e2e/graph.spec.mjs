@@ -425,10 +425,12 @@ test.describe('one finger', () => {
     await page.goto(`${BASE}jak-to-funguje/`);
     await ready(page);
     await page.locator('[data-graph-canvas]').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    // A card in the part of the drawing that is on screen, clear of the navbar; the drawing is
+    // half a phone's height high, with the controls above it.
     const card = () => page.evaluate(() => {
       const el = document.querySelector('[data-graph-canvas]');
       const r = el.getBoundingClientRect();
-      const n = el.__gf.cy.nodes('.node').filter((x) => { const y = r.top + x.renderedPosition().y; return y > Math.max(r.top, 200) && y < Math.min(r.bottom, 600); })[0];
+      const n = el.__gf.cy.nodes('.node').filter((x) => { const y = r.top + x.renderedPosition().y; return y > Math.max(r.top, 120) && y < Math.min(r.bottom, innerHeight - 40); })[0];
       const p = n.renderedPosition();
       return { x: r.left + p.x, y: r.top + p.y, id: n.id() };
     });

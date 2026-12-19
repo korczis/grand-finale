@@ -25,7 +25,7 @@ test('the scenario pages are all here', () => { expect(ALL.length).toBeGreaterTh
 for (const url of ALL) {
   test(`a scenario page offers the same views of one run: ${url}`, async ({ page }) => {
     await open(page, url);
-    expect(await shown(page), url).toEqual(['story']);
+    await expect.poll(() => shown(page), { message: url }).toEqual(['story']);
     await expect(page.getByRole('tab'), url).toHaveCount(VIEWS.length);
     const steps = await page.locator('#view-audit [data-record-step]').count();
     expect(steps, url).toBeGreaterThan(0);
@@ -107,11 +107,11 @@ test('back and forward walk the views, and an address opens its view, step or re
   await page.locator('[data-tab="flow"]').click();
   expect(await page.evaluate(() => history.length)).toBe(entries);
   await open(page, `${ARCHIVE.en}?view=no-such-view`);
-  expect(await shown(page)).toEqual(['story']);
+  await expect.poll(() => shown(page)).toEqual(['story']);
   expect(query(page, 'view'), 'a view nobody knows leaves the address').toBeNull();
   await page.goto('about:blank');
   await open(page, `${ARCHIVE.en}#s3`);
-  expect(await shown(page), 'a link to a step of the record opens the record').toEqual(['audit']);
+  await expect.poll(() => shown(page), { message: 'a link to a step of the record opens the record' }).toEqual(['audit']);
   await expect(page.locator('#s3')).toBeInViewport();
   await page.goto('about:blank');
   await open(page, `${ARCHIVE.en}?view=flow&step=99`);
@@ -121,11 +121,11 @@ test('back and forward walk the views, and an address opens its view, step or re
 
 test('a step without a view opens where steps are played, also when the run has no such step', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?step=5`);
-  expect(await shown(page)).toEqual(['flow']);
+  await expect.poll(() => shown(page)).toEqual(['flow']);
   await expect(page.locator('#view-flow [data-step="5"]')).toBeVisible();
   await page.goto('about:blank');
   await open(page, `${ARCHIVE.en}?step=99`);
-  expect(await shown(page)).toEqual(['flow']);
+  await expect.poll(() => shown(page)).toEqual(['flow']);
   await expect(page.locator('[data-adjusted]')).toBeVisible();
 });
 
@@ -157,7 +157,7 @@ test('a tab leaves the keys of the browser alone', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?view=flow`);
   const left = await page.locator('[data-tab="flow"]').evaluate((el) => ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'].map((k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', [k]: true, bubbles: true, cancelable: true }))));
   expect(left, 'none of them is taken').toEqual([true, true, true, true]);
-  expect(await shown(page)).toEqual(['flow']);
+  await expect.poll(() => shown(page)).toEqual(['flow']);
 });
 
 test('an engine that cannot start is said in every view', async ({ page }) => {

@@ -100,6 +100,13 @@ q = "Proč nestačí přátelé?"
 a = "Víc než polovinu koordinátorů. Na práh rovný polovině nebo nižší tě kontrola plánu upozorní, protože by pak dvě oddělené skupiny koordinátorů mohly pokračovat každá zvlášť."
 q = "Kolik souhlasů mám chtít?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-coordinator.svg"
+width = 768
+
 [extra.next]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"

@@ -350,6 +350,13 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-solo-travellers.webp"
+width = 768
+
 [extra.opens]
 label = "Časová osa"
 path = "scenare/planovana-nepritomnost/?view=timeline"

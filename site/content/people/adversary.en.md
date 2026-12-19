@@ -154,6 +154,13 @@ q = "Can an attacker resend my old reply?"
 a = "Yes. Without verifiably healthy channels silence does not count, and the plan pauses until you sign a new version. If you cannot sign one, the effect never happens. This is a deliberate choice: a pause rather than a mistake."
 q = "Can an attacker stop the plan by knocking out the channels?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-adversary.svg"
+width = 768
+
 [extra.next]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"

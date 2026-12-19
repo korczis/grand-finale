@@ -426,7 +426,7 @@
           this.cy.on('tap', chosen((ev) => ev.target === ev.cy && this.pick('', false)));
           this.$refs.canvas.__gf = this;
           await this.draw();
-          // The player shows its bar only once its situation is loaded, which can be later.
+          // The player shows its controls only once its situation is loaded, which can be later.
           const bar = this.bar();
           if (bar) this.ro.observe(bar);
           if (this.located || focus) this.select(this.located || focus, Boolean(this.located));
@@ -498,9 +498,9 @@
         this.whole = !max || screen || !this.bar();
         if (max && screen) scale = Math.min(scale, Math.max(LEAST, this.screen() / laid.height));
         let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
-        // On a phone or tablet the drawing takes about half the screen, so the narration beside
-        // it stays in view, and never reaches under the bar of the player it stands in.
-        if (!this.whole && !this.full) h = Math.min(h, Math.max(220, Math.min(Math.round(innerHeight / 2), this.room())));
+        // On a phone or tablet the drawing takes about half the screen, so it fits one screen
+        // together with the controls above it.
+        if (!this.whole && !this.full) h = Math.min(h, Math.max(220, Math.min(Math.round(innerHeight / 2), Math.floor(this.screen()))));
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
         const els = elements(this.graph, laid, dir, size);
@@ -529,16 +529,6 @@
       /** The controls of the player this drawing stands in; null outside of one. */
       bar() {
         return this.fig.closest('#player')?.querySelector('[data-scrubber]') ?? null;
-      },
-      /** The height left for the canvas between the top of its player, where a deep link and every
-       * step bring the page, and the player's bar at the bottom of the screen. */
-      room() {
-        const player = this.fig.closest('#player');
-        const bar = this.bar();
-        // On a short screen the bar follows the drawing instead of staying on the screen.
-        if (!bar || getComputedStyle(bar).position !== 'sticky') return Infinity;
-        const above = this.$refs.canvas.getBoundingClientRect().top - player.getBoundingClientRect().top;
-        return Math.floor(innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - above - bar.offsetHeight - 8);
       },
       /** The whole drawing; one taller than the canvas (a height limit) fits the width and
        * starts at the top, the current step then keeps itself in view. */
@@ -809,15 +799,13 @@
         this.cy.animate({ pan: { x: at.x + dx, y: at.y + dy } }, { duration: reduce ? 0 : 300 });
       },
       /** Bring the step the reader asked for on the screen: a whole drawing can be taller than the
-       * window, so the page moves between its header and the player's bar. */
+       * window, so the page moves below its header. */
       reveal() {
         const n = this.wanted && this.state === 'ready' && !this.full && this.cy.$id(this.now);
         if (!n || n.empty() || !this.$refs.canvas.clientWidth) return;
         this.wanted = false;
-        const bar = this.bar();
-        const held = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 8 : 0;
         const first = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const last = innerHeight - held;
+        const last = innerHeight;
         const at = this.$refs.canvas.getBoundingClientRect().top;
         const box = n.renderedBoundingBox();
         // A step outside a canvas with a height limit is on its way to the middle of it.

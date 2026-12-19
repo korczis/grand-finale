@@ -644,6 +644,13 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-family-friends.webp"
+width = 768
+
 [extra.opens]
 label = "Příběh"
 path = "scenare/potvrzeni-pritelem/?view=story"
