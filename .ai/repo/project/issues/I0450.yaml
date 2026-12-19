@@ -1,4 +1,4 @@
-id: I0432
+id: I0450
 milestone: M009
 title: "Verification is reported from real test runs: one contract, honest verdicts, routable pages, pull request feedback"
 slug: verification-reporting
@@ -22,7 +22,7 @@ scope:
   - "docs/"
   - ".ai/repo/adrs/"
   - ".ai/repo/rules/project/"
-  - ".ai/repo/project/issues/I0432.yaml"
+  - ".ai/repo/project/issues/I0450.yaml"
 depends_on: []
 acceptance_criteria:
   - "crates/gf-verify reads nextest JUnit and list output, cargo-llvm-cov JSON and LCOV, the Playwright JSON reporter and formal/check.py's JSON through bounded adapters that refuse a DTD, an unknown entity, an oversize input, an invalid path and an unknown format, checked against fixtures the real producers wrote"

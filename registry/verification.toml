@@ -1,4 +1,4 @@
-# The verification matrix (ADR 0023, issue I0432): every producer a verification report is
+# The verification matrix (ADR 0023, issue I0450): every producer a verification report is
 # expected to hold, declared before any result arrives, and the tool versions its output is read
 # with. `cargo xtask verify` reads this file; the CI workflow reads the pins from it too.
 #

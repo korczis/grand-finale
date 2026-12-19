@@ -1,4 +1,4 @@
-//! `grand-finale check --json` and `safety check --json` (I0432): the result as
+//! `grand-finale check --json` and `safety check --json` (I0450): the result as
 //! grand-finale.scenario-check/v1, one row per case, for the verification report.
 
 use serde_json::Value;

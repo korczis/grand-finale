@@ -241,7 +241,7 @@ pub fn read(json: &[u8], lcov_bytes: &[u8], scope: &Scope) -> Result<Read, Refus
     // region, and LLVM's own line algorithm over the file's merged segments. The summary counts a
     // line once per function record that spans it (a closure inside a function, a file built as a
     // binary and as its test harness), so it is larger (29 343 against 27 255 lines, measured
-    // 2026-12-19, I0432). The report counts each line once and names the difference once.
+    // 2026-12-19, I0450). The report counts each line once and names the difference once.
     let mut differ: Vec<String> = Vec::new();
     let mut outside_root = 0;
     let mut files = Vec::new();

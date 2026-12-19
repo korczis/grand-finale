@@ -2,7 +2,7 @@
 # fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
 # build and local checks use one pin. The Pages workflow calls it for every pull request and every
 # push to main, so a deploy waits for it (I0059), it runs once per change, and its producers' output
-# joins one verification report (I0432, ADR 0023).
+# joins one verification report (I0450, ADR 0023).
 name: ci
 
 on:

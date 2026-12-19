@@ -1,6 +1,6 @@
 // Production gets nothing a gate refused (I0059): the deploy of pages.yml needs the job that built
 // the site and every other workflow, each called from pages.yml on every event, so a change runs
-// each gate once, in one run whose verification report holds them all (I0432). A publisher (a
+// each gate once, in one run whose verification report holds them all (I0450). A publisher (a
 // workflow_run workflow that deploys nothing) is no gate: it may only run from the default branch,
 // check out nothing else, keep no credentials and grant no write permission to the whole workflow.
 // Before, a deploy waited for the site alone, and a commit whose Rust tests or proofs failed could

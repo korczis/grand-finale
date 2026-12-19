@@ -1,5 +1,5 @@
 # Publishes the verification report of a pull request's pages run: one comment on the pull request,
-# kept current, and a check run on its head commit (ADR 0023, I0432).
+# kept current, and a check run on its head commit (ADR 0023, I0450).
 #
 # Trust boundary. The pages run that wrote the report ran the pull request's code, so the report is
 # untrusted data. This workflow runs from the default branch (workflow_run). It checks out only that

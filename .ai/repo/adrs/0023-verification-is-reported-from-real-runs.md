@@ -14,7 +14,7 @@ provenance:
 
 # 23. Verification is reported from real runs, judged against a declared matrix
 
-- **Status:** accepted. Decided while implementing I0432 under the owner's mandate of 2026-12-19,
+- **Status:** accepted. Decided while implementing I0450 under the owner's mandate of 2026-12-19,
   "Grand Finale — Complete Verification Reporting Implementation". The owner was not asked
   separately.
 - **Date:** 2026-12-19

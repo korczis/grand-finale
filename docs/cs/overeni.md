@@ -8,7 +8,7 @@ description: "Jak se ověřuje Grand Finale: jeden příkaz spustí testy, pokry
 Jeden příkaz spustí každého producenta důkazů, uloží jeho vlastní výstup a výsledek posoudí podle
 matice, která je deklarovaná dřív, než existuje jakýkoli výsledek. CI spouští stejný příkaz a stejný
 kód. Všechny scénáře produktu jsou syntetické a každý účinek je simulovaný. Rozhodnutí:
-[ADR 0023](../../.ai/repo/adrs/0023-verification-is-reported-from-real-runs.md); úkol I0432.
+[ADR 0023](../../.ai/repo/adrs/0023-verification-is-reported-from-real-runs.md); úkol I0450.
 Technické podrobnosti v angličtině:
 [Verification Reports](../wiki/Verification-Reports.md).
 

@@ -2,7 +2,7 @@
 # formal/invariants.toml. The Lean toolchain comes from formal/GrandFinale/lean-toolchain (elan
 # reads it), so CI and local builds use one pin. The Pages workflow calls it for every pull request
 # and every push to main, before every deploy (I0059), so every verification report holds the
-# proofs of the commit it describes (I0432).
+# proofs of the commit it describes (I0450).
 name: lean
 
 on:

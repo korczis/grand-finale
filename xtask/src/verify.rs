@@ -1,5 +1,5 @@
 //! `cargo xtask verify`: the one entry point from real producer runs to a verification report
-//! (ADR 0023, I0432). The same code runs on a laptop and in CI.
+//! (ADR 0023, I0450). The same code runs on a laptop and in CI.
 //!
 //! - `verify run [--step <id>[,<id>...]] [--out <dir>]` runs the steps of registry/verification.toml
 //!   (all of them by default), keeps each producer's own output under `<dir>/raw/<step>/`, then
