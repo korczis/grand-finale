@@ -120,6 +120,18 @@
     <h2 id="status" class="gf-h2-box mb-2">{{ trans(key="c_status", lang=lang) }}</h2>
     <p class="mb-2">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}</p>
     <p class="text-base text-body">{{ t.not_built }}</p>
+    {%- if ex.contract is defined %}
+    <h3 class="mt-3 mb-1 font-semibold text-heading">{{ trans(key="c_contract", lang=lang) }}</h3>
+    {%- if ex.contract.state == "built" %}
+    <p class="text-base text-body" data-contract="built">{{ ex.contract.text }}</p>
+    {%- else %}
+    <p class="text-base text-body" data-contract="{{ ex.contract.state }}">{{ ex.contract.text }} <code>{{ ex.contract.issue }}</code>.</p>
+    {%- if ex.contract.waits_for | length > 0 %}
+    <p class="mt-1 text-base text-body">{%- if ex.contract.state == "declined" %}{{ trans(key="c_contract_declined_why", lang=lang) }}{% else %}{{ trans(key="c_contract_waits", lang=lang) }}{% endif %}:</p>
+    <ul class="list-disc space-y-1 ps-5 text-base text-body">{% for w in ex.contract.waits_for %}<li>{{ w.text }} (<code>{{ w.issue }}</code>)</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- endif %}
+    {%- endif %}
   </section>
   <section aria-labelledby="io" class="gf-panel">
     <h2 id="io" class="gf-h2-box mb-2">{{ trans(key="c_inputs", lang=lang) }}</h2>

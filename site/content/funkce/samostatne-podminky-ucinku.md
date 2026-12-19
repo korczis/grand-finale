@@ -56,6 +56,7 @@ path = "funkce/samostatne-podminky-ucinku/"
 readers = ["motorcycle-riders", "digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "navrženo"
+tables = true
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"
 view = "reference"
 
@@ -302,7 +303,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
@@ -366,6 +367,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/"
+key = "feature"
+kind = "link"
+sort = "samostatné podmínky každého účinku"
+text = "Samostatné podmínky každého účinku"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#moments"
+key = "moments"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#use-cases"
+key = "situations"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#audiences"
+key = "audiences"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/separate-effect-conditions.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "navrženo"
+text = "navrženo"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/samostatne-podminky-ucinku/"
 
 [[extra.questions]]
 path = "otazky/#will"

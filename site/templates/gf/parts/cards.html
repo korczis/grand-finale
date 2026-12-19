@@ -1,9 +1,11 @@
 {#- A grid of link cards from `items` (title, description, path, optional image, status, state,
-    and for an audience its persona label, fiction mark and "this is you if" line). -#}
+    and for an audience its persona label, fiction mark and "this is you if" line). An item with a
+    `detail` (a rule, I0451) is a card whose box opens below its link, through gf/parts/detail.html. -#}
 <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {%- for it in items %}
-  <li class="flex">
-    <a href="{{ base }}{{ it.path }}" class="group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
+  {%- set boxed = it.detail is defined and it.detail %}
+  <li class="flex{% if boxed %} flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs{% endif %}">
+    <a href="{{ base }}{{ it.path }}" class="group flex w-full flex-col overflow-hidden {% if boxed %}flex-1 hover:bg-neutral-secondary-soft{% else %}rounded-base border border-default bg-neutral-primary shadow-xs hover:border-brand{% endif %} focus:outline-none focus:ring-4 focus:ring-brand-medium">
       {%- if it.image %}<img src="{{ base }}{{ it.image }}" alt="" width="640" height="400" loading="lazy" class="aspect-[16/10] w-full object-cover{% if it.image is starting_with(pat="gen/audience-") %} dark:hidden{% endif %}">
       {%- if it.image is starting_with(pat="gen/audience-") %}<img src="{{ base }}{{ it.image | replace(from=".svg", to="-dark.svg") }}" alt="" width="640" height="400" loading="lazy" class="hidden aspect-[16/10] w-full object-cover dark:block" data-dark-twin>{% endif %}{% endif %}
       <span class="flex flex-1 flex-col gap-2 p-5">
@@ -15,6 +17,7 @@
         {%- if it.you_if %}<span class="mt-auto border-s-2 border-brand ps-3 pt-1 text-base sm:text-sm text-heading" data-you-if>{{ it.you_if }}</span>{% endif %}
       </span>
     </a>
+    {%- if boxed %}<div class="px-5 pb-4">{% set d = it.detail %}{% set dsum = "" %}{% include "gf/parts/detail.html" %}</div>{% endif %}
   </li>
   {%- endfor %}
 </ul>

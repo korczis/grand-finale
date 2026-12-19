@@ -1,0 +1,30 @@
+id: "I0300"
+milestone: "M020"
+title: "One versioned connector contract in Rust, its registry and its guard"
+slug: "connector-contract"
+priority: "p1"
+profile: "implementation"
+parallel_safe: false
+objective: "A crate with the connector descriptor (id, contract and config versions, role, capabilities, runtimes, aliases, limits), typed config validation, the ingest and execute operations with one context, one error taxonomy (validation, denied, transient, permanent, unavailable, rate limited, timed out, unknown outcome), one application command with a runtime guard for every entry point, a durable effect journal that holds an unknown outcome, the shared contract suite derived from the registry, and a check that refuses a missing descriptor, a duplicate id or drift against registry/connectors/."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Merge authorized by the owner on 2026-12-19 through AskUserQuestion: question 'Grand Finale PR #144 ... merging it deploys GitHub Pages. May I merge it once its CI is green and then verify production in the browser?', answer 'Yes, after green CI (Recommended)'."
+scope:
+  - "crates/"
+  - "registry/"
+  - "xtask/"
+  - "formal/"
+  - "tests/"
+depends_on: []
+acceptance_criteria:
+  - "Every connector of registry/connectors/ has exactly one descriptor, and an unknown, duplicate or drifted one fails cargo test"
+  - "The contract suite runs every declared capability of every registered adapter and refuses an undeclared one"
+  - "The same guard refuses the same forbidden call from the CLI, the API, MCP, WebMCP and the library"
+  - "A crash before sending, after sending and before the answer, and after the answer before it is stored each end in the state the journal says, never in a second send"
+  - "100 % of the reachable lines and branches of the crate are run by a test, with the measured denominator recorded"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: 2026-12-19T01:06:30Z
+started_at: 2026-12-19T01:06:30Z
+started_event: sha256:a2536bc2cf6337dc2bb90bacaff85feae2a6488a60086d567a0f71b5f0b3a1a6

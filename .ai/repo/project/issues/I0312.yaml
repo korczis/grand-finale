@@ -1,0 +1,33 @@
+id: "I0312"
+milestone: "M020"
+title: "Connector git-signed-commit: Signed Git commit through the contract"
+slug: "connector-git-signed-commit"
+priority: "p1"
+profile: "implementation"
+parallel_safe: true
+objective: "Signed Git commit (detection, crypto, authenticator, sensitivity medium) runs through the connector contract as a reply signed by the registered Ed25519 key (Evidence::Response, proof signature) in a commit trailer; a routine commit is Evidence::Activity, carried by commits read from a local Git repository, with every interface derived from the registry."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Source: registry/connectors/detection-crypto.toml:5; engine adapter channel.git.signed (registered); simulated_by channel.git.simulated, evidence.response."
+scope:
+  - "crates/"
+  - "registry/connectors/"
+  - "fixtures/"
+  - "tests/"
+  - "site/"
+depends_on: ["I0300"]
+acceptance_criteria:
+  - "Descriptor: id git-signed-commit, role authenticator (inbound), aliases podepsany-git-commit, signed-git-commit, contract version, config schema and limits, registered once and loaded under every alias"
+  - "Meaning: a reply signed by the registered Ed25519 key (Evidence::Response, proof signature) in a commit trailer; a routine commit is Evidence::Activity"
+  - "Transport: commits read from a local Git repository; the test configuration is proven to reach the emulator, never a provider"
+  - "Failure: validation, denied, transient, permanent, unavailable, rate limited, timed out and unknown outcome each have a test, and an unknown outcome is held, never retried blindly"
+  - "Inbound: replay, duplicate, other cycle, other purpose, late, expired, revoked and an unreliable sender clock are refused or held, and routine activity never counts as a confirmation"
+  - "Contract suite, unit, property and integration tests run every line and branch it adds, with the denominator recorded"
+  - "Lean: the obligations it instantiates are named and bound to the Rust transition by a shared trace"
+  - "Surfaces: CLI, API, MCP, WebMCP, editor palette and its documentation page show it from the registry, and a scenario uses it"
+  - "Verification: simulated, emulated, sandbox and live are recorded separately; live stays open without the owner's authorization"
+validation:
+  - "cargo test --workspace"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

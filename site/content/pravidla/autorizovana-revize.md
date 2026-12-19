@@ -60,6 +60,355 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.detail.applied]
+
+[[extra.detail.engine]]
+id = "plan.unauthorized"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Neautorizovaná revize: pauza"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&r.trace).contains(&"plan.unauthorized"));'
+text = "crates/gf-engine/tests/semantics.rs:985"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L985"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "One versioned document"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Declared, inferred, derived, enforced"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "GF-CJ1"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Authorization"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "S1 (static)"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "pub fn validate(plan: &Plan) -> Report"
+text = "crates/gf-model/src/validate.rs:164"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "Validate a parsed plan."
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 1027 · funkcí: 9"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn unauthorized_or_stale_revisions_pause()"
+text = "crates/gf-engine/tests/semantics.rs:979"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "plan.unauthorized"
+text = "crates/gf-engine/tests/semantics.rs:985"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L985"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "request · challenge.issued · fresh nonce bound to plan, cycle 0 and purpose liveness"
+note = "cyklus 0 · +0m"
+text = "Výzva odeslána (simulovaně)"
+
+[[extra.detail.examples.facts.items]]
+code = "request · challenge.issued · fresh nonce bound to plan, cycle 1 and purpose liveness"
+note = "cyklus 1 · +0m"
+text = "Výzva odeslána (simulovaně)"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/bezne-potvrzeni/?step=2#s2"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "status · plan.unauthorized · revision 1 is not authorized by the principal (missing): paused"
+text = "Neautorizovaná revize: pauza"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "scenare/bezne-potvrzeni/"
+text = "plán bez podpisu autora"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a514bfcd8448b3e91367fe252bb8638b05216c0e4d24f5c4857c3430ebbe366f"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+text = "principál"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "authorized-revision · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+text = "principál"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "SHA-256 kanonické podoby plánu bez autorizace a bez rozložení v editoru, tedy přesně to, co principál podepsal."
+text = "otisk plánu"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "authorized-revision · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu."
+text = "cyklus"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "authorized-revision · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Změny scénáře, které příklady zkoušejí"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "plán bez podpisu autora"
+path = "scenare/bezne-potvrzeni/"
+text = "Odmítne: Neautorizovaná revize: pauza"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "authorized-revision · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Podpis principála nad otiskem plánu; jakákoli změna obsahu ho zneplatní a plán se pozastaví."
+text = "autorizace"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
+text = "pauza"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Účinek, který by vyhodnocení spustilo; jádro záměry jen vytváří a samo nic neodesílá."
+text = "záměr"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "authorized-revision · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "authorized-revision · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 164
 name = "validate"
@@ -158,7 +507,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 

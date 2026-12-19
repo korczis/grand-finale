@@ -12,6 +12,11 @@
         "family-business",
         "researchers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "channels",
       "id": "email-check-in",
@@ -64,6 +69,11 @@
         "solo-travellers",
         "walking-home"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "channels",
       "id": "sms-check-in",
@@ -112,6 +122,11 @@
         "walking-home",
         "solo-travellers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "channels",
       "id": "mobile-push",
@@ -152,6 +167,11 @@
         "conflict-zones",
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "channels",
       "id": "telegram-bot",
@@ -191,6 +211,11 @@
         "self-hosters",
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "channels",
       "id": "matrix-check-in",
@@ -232,6 +257,11 @@
         "self-hosters",
         "family-friends"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "channels",
       "id": "team-chat-check-in",
@@ -276,6 +306,11 @@
         "journalists",
         "maintainers-founders"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "crypto",
       "id": "git-signed-commit",
@@ -319,6 +354,13 @@
         "journalists",
         "human-rights-defenders"
       ],
+      "contract": {
+        "issue": "I0313",
+        "state": "pending",
+        "waits_for": [
+          "I0301"
+        ]
+      },
       "family": "detection",
       "group": "crypto",
       "id": "passkey-webauthn",
@@ -361,6 +403,13 @@
         "self-hosters",
         "human-rights-defenders"
       ],
+      "contract": {
+        "issue": "I0314",
+        "state": "pending",
+        "waits_for": [
+          "I0301"
+        ]
+      },
       "family": "detection",
       "group": "crypto",
       "id": "pgp-signed-challenge",
@@ -403,6 +452,13 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0315",
+        "state": "pending",
+        "waits_for": [
+          "I0301"
+        ]
+      },
       "family": "detection",
       "group": "crypto",
       "id": "blockchain-signed-message",
@@ -443,6 +499,11 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "crypto",
       "id": "signed-webhook",
@@ -483,6 +544,11 @@
         "self-hosters",
         "researchers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "observation",
       "id": "event-webhook",
@@ -521,6 +587,11 @@
         "self-hosters",
         "researchers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "observation",
       "id": "scheduled-heartbeat",
@@ -562,6 +633,11 @@
         "journalists",
         "conflict-zones"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "observation",
       "id": "monitoring-window-observer",
@@ -605,6 +681,11 @@
         "conflict-zones",
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "observation",
       "id": "provider-health-observer",
@@ -646,6 +727,11 @@
         "conflict-zones",
         "whistleblowers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "observation",
       "id": "distributed-node-observation",
@@ -695,6 +781,11 @@
         "solo-travellers",
         "human-rights-defenders"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "people",
       "id": "trusted-friend-attestation",
@@ -742,6 +833,11 @@
         "walking-home",
         "solo-travellers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "people",
       "id": "emergency-contact",
@@ -784,6 +880,11 @@
         "journalists",
         "digital-legacy"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "detection",
       "group": "people",
       "id": "independent-witness",
@@ -824,6 +925,13 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0325",
+        "state": "declined",
+        "waits_for": [
+          "I0304"
+        ]
+      },
       "family": "detection",
       "group": "people",
       "id": "legal-document-verification",
@@ -862,6 +970,13 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0326",
+        "state": "declined",
+        "waits_for": [
+          "I0304"
+        ]
+      },
       "family": "detection",
       "group": "people",
       "id": "death-record-evidence",
@@ -899,6 +1014,13 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0327",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "code",
       "id": "repository-visibility",
@@ -939,6 +1061,13 @@
         "self-hosters",
         "maintainers-founders"
       ],
+      "contract": {
+        "issue": "I0328",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "code",
       "id": "repository-succession",
@@ -980,6 +1109,13 @@
         "self-hosters",
         "maintainers-founders"
       ],
+      "contract": {
+        "issue": "I0329",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "code",
       "id": "collaborator-access",
@@ -1019,6 +1155,11 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "idempotency_window": 9223372036854775807,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "code",
       "id": "github-release",
@@ -1063,6 +1204,14 @@
         "maintainers-founders",
         "researchers"
       ],
+      "contract": {
+        "issue": "I0331",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "code",
       "id": "source-archive",
@@ -1105,6 +1254,11 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "idempotency_window": 9223372036854775807,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "code",
       "id": "pages-publication",
@@ -1144,6 +1298,13 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0333",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "code",
       "id": "domain-dns-handover",
@@ -1187,6 +1348,14 @@
         "self-hosters",
         "maintainers-founders"
       ],
+      "contract": {
+        "issue": "I0334",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "code",
       "id": "infrastructure-runbook",
@@ -1231,6 +1400,13 @@
         "maintainers-founders",
         "family-business"
       ],
+      "contract": {
+        "issue": "I0335",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "continuity",
       "id": "operational-handover",
@@ -1272,6 +1448,11 @@
         "conflict-zones",
         "self-hosters"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "continuity",
       "id": "team-escalation",
@@ -1313,6 +1494,13 @@
         "self-hosters",
         "whistleblowers"
       ],
+      "contract": {
+        "issue": "I0337",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "continuity",
       "id": "authorized-workflow",
@@ -1352,6 +1540,13 @@
         "self-hosters",
         "conflict-zones"
       ],
+      "contract": {
+        "issue": "I0338",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "continuity",
       "id": "recovery-procedure",
@@ -1393,6 +1588,14 @@
       "audiences": [
         "whistleblowers"
       ],
+      "contract": {
+        "issue": "I0339",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "continuity",
       "id": "multi-recipient-package",
@@ -1436,6 +1639,14 @@
         "journalists",
         "family-business"
       ],
+      "contract": {
+        "issue": "I0340",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "documents",
       "id": "private-document-handover",
@@ -1482,6 +1693,14 @@
         "conflict-zones",
         "human-rights-defenders"
       ],
+      "contract": {
+        "issue": "I0341",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "documents",
       "id": "encrypted-archive",
@@ -1523,6 +1742,14 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0342",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "documents",
       "id": "photo-video-delivery",
@@ -1564,6 +1791,14 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0343",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "documents",
       "id": "personal-recording",
@@ -1605,6 +1840,13 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0344",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "documents",
       "id": "cloud-drive-delegation",
@@ -1645,6 +1887,13 @@
         "digital-legacy",
         "researchers"
       ],
+      "contract": {
+        "issue": "I0345",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "documents",
       "id": "object-storage-delivery",
@@ -1688,10 +1937,15 @@
         "family-friends",
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "messages",
       "id": "email-message",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "E-mailová zpráva",
         "en": "Email message"
@@ -1734,10 +1988,15 @@
         "digital-legacy",
         "walking-home"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "messages",
       "id": "sms-retrieval-notice",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "SMS s oznámením o vyzvednutí",
         "en": "SMS retrieval notice"
@@ -1777,10 +2036,15 @@
         "whistleblowers",
         "human-rights-defenders"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "messages",
       "id": "secure-messenger-notice",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "Oznámení v messengeru",
         "en": "Messenger notice"
@@ -1817,10 +2081,15 @@
       "audiences": [
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "messages",
       "id": "team-notification",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "Oznámení týmu",
         "en": "Team notification"
@@ -1862,10 +2131,15 @@
         "walking-home",
         "solo-travellers"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "messages",
       "id": "emergency-escalation",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "Nouzová eskalace",
         "en": "Emergency escalation"
@@ -1904,6 +2178,14 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0351",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "messages",
       "id": "personal-letters",
@@ -1944,6 +2226,11 @@
       "audiences": [
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": 9223372036854775807,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "static-website",
@@ -1983,6 +2270,11 @@
       "audiences": [
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "blog-post",
@@ -2021,6 +2313,11 @@
       "audiences": [
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": 3600,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "social-post",
@@ -2060,6 +2357,11 @@
         "journalists",
         "whistleblowers"
       ],
+      "contract": {
+        "idempotency_window": 9223372036854775807,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "public-document",
@@ -2100,10 +2402,15 @@
         "whistleblowers",
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "public-evidence-archive",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "Veřejný archiv důkazů",
         "en": "Public evidence archive"
@@ -2139,6 +2446,11 @@
         "whistleblowers",
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": 9223372036854775807,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "content-addressed-storage",
@@ -2177,10 +2489,15 @@
       "audiences": [
         "journalists"
       ],
+      "contract": {
+        "idempotency_window": null,
+        "state": "built",
+        "verified": "emulator"
+      },
       "family": "release",
       "group": "publication",
       "id": "external-workflow-webhook",
-      "idempotent": true,
+      "idempotent": false,
       "name": {
         "cs": "Webhook pro externí workflow",
         "en": "External workflow webhook"
@@ -2216,6 +2533,14 @@
         "family-friends",
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0359",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "credential-handover",
@@ -2254,6 +2579,13 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0360",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "api-token-handover",
@@ -2292,6 +2624,13 @@
       "audiences": [
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0361",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "ssh-key-handover",
@@ -2330,6 +2669,14 @@
       "audiences": [
         "digital-legacy"
       ],
+      "contract": {
+        "issue": "I0362",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "crypto-key-handover",
@@ -2369,6 +2716,14 @@
         "digital-legacy",
         "family-friends"
       ],
+      "contract": {
+        "issue": "I0363",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "recovery-codes",
@@ -2410,6 +2765,13 @@
         "self-hosters",
         "family-business"
       ],
+      "contract": {
+        "issue": "I0364",
+        "state": "pending",
+        "waits_for": [
+          "I0302"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "password-manager-emergency-access",
@@ -2453,6 +2815,14 @@
         "family-friends",
         "self-hosters"
       ],
+      "contract": {
+        "issue": "I0365",
+        "state": "pending",
+        "waits_for": [
+          "I0098",
+          "I0303"
+        ]
+      },
       "family": "release",
       "group": "secrets",
       "id": "recovery-package",
