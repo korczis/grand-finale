@@ -1,0 +1,2 @@
+{#- A rule's ADR opens to its title, status and decisions, `ex.detail.evidence.adr` (I0451). -#}
+{%- if ex.detail.evidence.adr is defined %}{% set d = ex.detail.evidence.adr %}{% set dsum = "" %}{% include "gf/parts/detail.html" %}{% endif %}

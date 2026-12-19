@@ -178,14 +178,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

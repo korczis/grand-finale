@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-emergency-escalation.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "emergency-escalation"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
@@ -94,17 +94,17 @@ The message is only the beginning. For Marek the evening looks like this: he rea
 
 He must have the answers before his phone ever beeps. Lea can give them to him in a few minutes over coffee. "The caretaker has the key. If I do not open, unlock the door and call out to me from there. If I am in and not well, ring 112 at once." With that she has given him the most precious thing: leave not to hesitate.
 
-The wrong person for this role finds out only while reading the message. A daughter at the other end of the country would be just as afraid, only with nothing she could do. She can be in the [plan](/grand-finale/en/glossary/#plan) too, since the message goes to everyone at once, but at least one of the people you choose should be close to the door. How to arrange this if you also like to be left in peace is described on the page for those who [live alone](/grand-finale/en/for/living-alone/)."""
+The wrong person for this role finds out only while reading the message. A daughter at the other end of the country would be just as afraid, only with nothing she could do. She can be in the [plan](/en/glossary/#plan) too, since the message goes to everyone at once, but at least one of the people you choose should be close to the door. How to arrange this if you also like to be left in peace is described on the page for those who [live alone](/en/for/living-alone/)."""
 id = "article-day"
 title = "Marek is at the door, ringing for the second time"
 
 [[extra.article.sections]]
 body = """
-The simulation knows two forms of this request, and they are easy to mix up. In the first the plan asks the [friends](/grand-finale/en/glossary/#friend). Ana has 3 days to find Jana, and her [signature saying that she did](/grand-finale/en/actions/attest-contact/) [closes the cycle](/grand-finale/en/glossary/#complete). The plan waits for her and does something with her answer. The price is preparation: Ana needs a key of her own and must know what she is signing.
+The simulation knows two forms of this request, and they are easy to mix up. In the first the plan asks the [friends](/en/glossary/#friend). Ana has 3 days to find Jana, and her [signature saying that she did](/en/actions/attest-contact/) [closes the cycle](/en/glossary/#complete). The plan waits for her and does something with her answer. The price is preparation: Ana needs a key of her own and must know what she is signing.
 
-The second form is only a notice. Mai does not answer within 90 minutes on her way home, and [her sister and her flatmate get a message](/grand-finale/en/use-cases/evening-walk-home/). They sign nothing, and the plan wants nothing of them. It is quick, but one-way. Nor does it have a [hold](/grand-finale/en/glossary/#hold), because that belongs to a handover. Here Mai can still answer at the last moment only until the servers agree, and in her run that took 2 minutes.
+The second form is only a notice. Mai does not answer within 90 minutes on her way home, and [her sister and her flatmate get a message](/en/use-cases/evening-walk-home/). They sign nothing, and the plan wants nothing of them. It is quick, but one-way. Nor does it have a [hold](/en/glossary/#hold), because that belongs to a handover. Here Mai can still answer at the last moment only until the servers agree, and in her run that took 2 minutes.
 
-So ask what should come afterwards. If the next step depends on the answer, say the handover of an archive, the person belongs among the [friends who sign](/grand-finale/en/connectors/detection/trusted-friend-attestation/). If they should simply pick up the phone and go, a notice is enough. You cannot write its text yourself yet: the simulated notice says only that contact could not be made and that the reason is not known."""
+So ask what should come afterwards. If the next step depends on the answer, say the handover of an archive, the person belongs among the [friends who sign](/en/connectors/detection/trusted-friend-attestation/). If they should simply pick up the phone and go, a notice is enough. You cannot write its text yourself yet: the simulated notice says only that contact could not be made and that the reason is not known."""
 id = "article-choose"
 title = "Should they answer, or just run?"
 
@@ -112,7 +112,7 @@ title = "Should they answer, or just run?"
 body = """
 Two years ago your partner was the emergency contact, and it made sense. Today he is a former partner who will not take no for an answer. But the plan still has his name in it. One evening your phone runs flat and he gets a message that contact with you could not be made. Somebody you have been avoiding suddenly has a reason to stand at your door, and a feeling that it is his duty. The risk here is not a false alarm. It is a real meeting, and the message that set it off cannot be taken back.
 
-The plan cannot tell. It knows nothing of break-ups, quarrels or court orders. You can, on the day the relationship changes. The name in the plan belongs on the same list as changing the lock. [Sign the new version](/grand-finale/en/actions/revise-a-plan/) that very day. And if you are afraid of somebody, turn to the [White Circle of Safety](https://www.bkb.cz/pomoc-obetem/), which helps victims of crime in Czechia, not to the plan.
+The plan cannot tell. It knows nothing of break-ups, quarrels or court orders. You can, on the day the relationship changes. The name in the plan belongs on the same list as changing the lock. [Sign the new version](/en/actions/revise-a-plan/) that very day. And if you are afraid of somebody, turn to the [White Circle of Safety](https://www.bkb.cz/pomoc-obetem/), which helps victims of crime in Czechia, not to the plan.
 
 A milder form of the same happens every summer: Marek is at the seaside. He reads the message on the beach, and all he can do is ring. With a notice, the plan does not wait for his answer, looks for no substitute, and ends once it has been sent. So have two people in the plan who do not go on holiday together."""
 id = "article-trouble"
@@ -124,7 +124,7 @@ This version rings nobody and writes to nobody, it only simulates the notice. Th
 
 Then go and see your own Marek with the spare key and try it for real: ring him and ask him to come and look. You will find that the key is stiff, that he does not know the code of the front door, or that the bell has not worked for a year. The best plan in the world would solve none of that.
 
-After that, play two runs side by side. In the first [Ana gets hold of Jana](/grand-finale/en/simulate/friend-confirmation/) and one signature is enough. In the second the SMS gateway goes down, the plan has too few verified ways and [turns to nobody](/grand-finale/en/use-cases/contact-outage/). Show the second one to your contact. They should know that when nothing has come from the plan, [it does not mean that all is well](/grand-finale/en/rules/unknown-is-not-silence/)."""
+After that, play two runs side by side. In the first [Ana gets hold of Jana](/en/simulate/friend-confirmation/) and one signature is enough. In the second the SMS gateway goes down, the plan has too few verified ways and [turns to nobody](/en/use-cases/contact-outage/). Show the second one to your contact. They should know that when nothing has come from the plan, [it does not mean that all is well](/en/rules/unknown-is-not-silence/)."""
 id = "article-today"
 title = "What works this very evening"
 
@@ -169,6 +169,10 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

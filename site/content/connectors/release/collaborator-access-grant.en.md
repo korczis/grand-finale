@@ -78,7 +78,7 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.article.questions]]
-a = "They can, but they would be signing something that gives them access. Better are [people who gain nothing from the handover](/grand-finale/en/topics/people-you-trust/). Ondra can help in another way: if he gets [hold](/grand-finale/en/glossary/#hold) of Lea, he can remind her that a check-in is waiting. She has to answer it herself."
+a = "They can, but they would be signing something that gives them access. Better are [people who gain nothing from the handover](/en/topics/people-you-trust/). Ondra can help in another way: if he gets [hold](/en/glossary/#hold) of Lea, he can remind her that a check-in is waiting. She has to answer it herself."
 q = "Can the collaborator also be a friend who signs?"
 
 [[extra.article.questions]]
@@ -91,17 +91,17 @@ Lea is away, and the tool her newsroom reads documents with refuses a new type o
 
 An invitation solves exactly this. Ondra gets neither the project nor the right to decide about it. He can only finish the work in a place where Lea will see it on her return and can undo it.
 
-The catch is not in the code. A repository for handling leaked documents often holds the samples the tool was tried on. One piece of a real contract is enough, and with access to the code Ondra also gets a [trace](/grand-finale/en/glossary/#trace) of the source. What he has downloaded you cannot take back by removing his rights. Why a newsroom is sensitive about this is shown on the page for [journalists](/grand-finale/en/for/journalists/)."""
+The catch is not in the code. A repository for handling leaked documents often holds the samples the tool was tried on. One piece of a real contract is enough, and with access to the code Ondra also gets a [trace](/en/glossary/#trace) of the source. What he has downloaded you cannot take back by removing his rights. Why a newsroom is sensitive about this is shown on the page for [journalists](/en/for/journalists/)."""
 id = "article-day"
 title = "A three-line fix and nobody to save it"
 
 [[extra.article.sections]]
 body = """
-With a transfer or a publication, too early is worse. Here it tends to be the other way round. Lea cancels an invitation sent by mistake, while an invitation that comes after her return has helped nobody. Caution that protects other steps can do harm here. In the sample with a stricter rule the [plan](/grand-finale/en/glossary/#plan) asks the [friends](/grand-finale/en/glossary/#friend) only after the second missed [cycle](/grand-finale/en/glossary/#cycle), and leaves them 5 days. Anyone away for a shorter time is home by then.
+With a transfer or a publication, too early is worse. Here it tends to be the other way round. Lea cancels an invitation sent by mistake, while an invitation that comes after her return has helped nobody. Caution that protects other steps can do harm here. In the sample with a stricter rule the [plan](/en/glossary/#plan) asks the [friends](/en/glossary/#friend) only after the second missed [cycle](/en/glossary/#cycle), and leaves them 5 days. Anyone away for a shorter time is home by then.
 
-If you know about a trip in advance, you do not need a plan for it. Give Ondra write access before you leave and take it back when you return. An invitation from the plan makes sense for an absence nobody expected. Klára's story shows why even [an absence announced in advance](/grand-finale/en/use-cases/planned-absence/) does not stop a plan by itself.
+If you know about a trip in advance, you do not need a plan for it. Give Ondra write access before you leave and take it back when you return. An invitation from the plan makes sense for an absence nobody expected. Klára's story shows why even [an absence announced in advance](/en/use-cases/planned-absence/) does not stop a plan by itself.
 
-Sometimes he needs no access at all. If he only has to start the tool again, a [guide to running it](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) is enough. And if Lea does not want to come back to it? Then a [transfer to a successor](/grand-finale/en/connectors/release/repository-transfer-to-successor/) is more honest, because a project cannot be run on an invitation."""
+Sometimes he needs no access at all. If he only has to start the tool again, a [guide to running it](/en/connectors/release/infrastructure-runbook-handover/) is enough. And if Lea does not want to come back to it? Then a [transfer to a successor](/en/connectors/release/repository-transfer-to-successor/) is more honest, because a project cannot be run on an invitation."""
 id = "article-choose"
 title = "Which is worse: inviting him too early or too late?"
 
@@ -109,7 +109,7 @@ title = "Which is worse: inviting him too early or too late?"
 body = """
 Lea chose a small role and feels at ease: Ondra can neither delete nor publish anything. But the repository also holds the recipe by which the tool is built and uploaded to the server. On many services anyone who may write may change it, and the recipe works with stored keys. Whoever edits it can have the keys printed out, or send anything at all to the server. It need not be Ondra. A stolen laptop of his is enough. Hurt most would be the people the documents are about, because all of those documents pass through the server.
 
-You can tell beforehand if you go through the automation settings and ask of every secret who can use it. Then make deployment depend on a second person's consent. Who else to think of is set out in the [threat model](/grand-finale/en/architecture/threat-model/).
+You can tell beforehand if you go through the automation settings and ask of every secret who can use it. Then make deployment depend on a second person's consent. Who else to think of is set out in the [threat model](/en/architecture/threat-model/).
 
 Check the same place when you return. Removing the access takes Ondra off the list, but a job he added in the meantime may keep running. There need be no ill will in it. Perhaps he only had error reports sent to himself, and now they go to someone who should no longer read them."""
 id = "article-trouble"
@@ -117,7 +117,7 @@ title = "Write access that reaches as far as the server"
 
 [[extra.article.sections]]
 body = """
-The plan invites nobody today and does not even simulate an invitation. But you can play [the more cautious rule in the simulation](/grand-finale/en/simulate/cautious-policy/). Two friends sign in it, the third does not, and the plan stops. Had an invitation been waiting at the end, Ondra would not have got it and the newsroom would still have two versions. Consider whether a milder [rule of the plan](/grand-finale/en/features/rhai-policies/) would do for such a step.
+The plan invites nobody today and does not even simulate an invitation. But you can play [the more cautious rule in the simulation](/en/simulate/cautious-policy/). Two friends sign in it, the third does not, and the plan stops. Had an invitation been waiting at the end, Ondra would not have got it and the newsroom would still have two versions. Consider whether a milder [rule of the plan](/en/features/rhai-policies/) would do for such a step.
 
 Without a plan, do this. Pick a small bug and let Ondra fix it from start to finish, with exactly the role he would one day receive. Do not help him. Write down where he got stuck: is a password missing, or test data, or does he just not know whom to tell?
 
@@ -138,6 +138,15 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[extra.contract]
+issue = "I0329"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

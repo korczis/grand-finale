@@ -7,7 +7,7 @@ defences below are proven in simulation and tests only.
 
 > **Source.** `crates/gf-model`, `crates/gf-engine`, the fixtures, and ADRs 0007 to 0009 under
 > `.ai/repo/adrs/`.
-> The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
+> The reader's version: [Threat model and privacy](https://ifever.dev/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -98,4 +98,4 @@ not on `main` yet; this page links it once it lands.
 ## Related
 
 [[Evidence and Trust]] · [[Actions and Recovery]] · [[Coordination and Distribution]] ·
-[Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/)
+[Threat model and privacy](https://ifever.dev/en/architecture/threat-model/)

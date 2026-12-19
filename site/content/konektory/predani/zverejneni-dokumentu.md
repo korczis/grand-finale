@@ -97,7 +97,7 @@ Jana má sepsáno, co viděla v táboře na hranici. Klidný tón, žádná jmé
 
 Jana může odjet domů, lidé z tábora ne. První čtenář by proto neměl hledat překlepy, ale místa, kde se někdo pozná. Hodí se k tomu ten, kdo tábor zná, i Ondra, který ho nezná a uvidí jen to, co je opravdu napsané.
 
-Z takového čtení často vzejdou verze dvě: přesná pro toho, kdo má věc vyšetřit, a obecnější pro veřejnost. A mnohdy se ukáže, že práci odvede ta první. Co všechno by muselo platit, než [plán](/grand-finale/slovnik/#plan) cokoli pustí z ruky, shrnuje téma [bezpečné předání](/grand-finale/temata/bezpecne-predani/)."""
+Z takového čtení často vzejdou verze dvě: přesná pro toho, kdo má věc vyšetřit, a obecnější pro veřejnost. A mnohdy se ukáže, že práci odvede ta první. Co všechno by muselo platit, než [plán](/slovnik/#plan) cokoli pustí z ruky, shrnuje téma [bezpečné předání](/temata/bezpecne-predani/)."""
 id = "article-day"
 title = "Jedna strana beze jmen, a přesto seznam"
 
@@ -105,9 +105,9 @@ title = "Jedna strana beze jmen, a přesto seznam"
 body = """
 Podepsané prohlášení něco váží. Stojí za ním určitý člověk a novinář ví, koho se ptát. Zároveň je odtud blízko k tvé práci, k vízu i k příbuzným. Nepodepsané chrání víc, jenže se mu bude méně věřit. Otisk souboru tenhle rozpor nevyřeší. Dokáže, že všichni četli stejný text, ne kdo ho napsal ani že je pravdivý.
 
-Jestli jméno k věci patří a unese ho každý, koho se dotkne, je veřejné prohlášení poctivá cesta. Když ho tam dát nemůžeš, předej text raději [soukromě vybraným lidem](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Editor se může zaručit, že autora zná, aniž by ho jmenoval. Platíš tím, že o dalším osudu textu rozhoduje [příjemce](/grand-finale/lide/prijemce/), ne ty.
+Jestli jméno k věci patří a unese ho každý, koho se dotkne, je veřejné prohlášení poctivá cesta. Když ho tam dát nemůžeš, předej text raději [soukromě vybraným lidem](/konektory/predani/predani-soukromych-dokumentu/). Editor se může zaručit, že autora zná, aniž by ho jmenoval. Platíš tím, že o dalším osudu textu rozhoduje [příjemce](/lide/prijemce/), ne ty.
 
-A pokud chceš doložit víc než svoje slovo, nelep k prohlášení přílohy. Právě v nich bývá cizích lidí nejvíc. Na ty pamatuje [veřejný archiv důkazů](/grand-finale/konektory/predani/verejny-archiv-dukazu/) s vlastními, tvrdšími podmínkami."""
+A pokud chceš doložit víc než svoje slovo, nelep k prohlášení přílohy. Právě v nich bývá cizích lidí nejvíc. Na ty pamatuje [veřejný archiv důkazů](/konektory/predani/verejny-archiv-dukazu/) s vlastními, tvrdšími podmínkami."""
 id = "article-choose"
 title = "Má pod textem být tvoje jméno?"
 
@@ -117,7 +117,7 @@ Představ si, že Jana zvolí cestu beze jména. Soubor je čistý, styl uhlazen
 
 Lepší čištění souboru to nespraví. Plyne to z celé myšlenky plánu: spouští ho ticho jednoho člověka. Anonymní text k takovému spouštěči nepatří. Buď ho podepiš, nebo ho dej někomu, kdo si den vydání zvolí sám a nezávisle na tobě.
 
-Ještě těžší je chvíle, kdy mlčíš, protože tě někdo drží. Hlasitý text ti tehdy může uškodit víc než ticho. Ty ho nezastavíš a [přátelé, kteří tě nezastihli](/grand-finale/pravidla/atestace-pritele/), podepíšou pravdu, jenže tím plán posunou dál. Důvod tvého mlčení plán nerozliší, přiznává to i [model hrozeb](/grand-finale/architektura/model-hrozeb/). Posoudit ho může jen člověk, který se v takových věcech vyzná. Pomáhají s tím třeba [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), a nejlepší je promluvit si s nimi ještě před cestou."""
+Ještě těžší je chvíle, kdy mlčíš, protože tě někdo drží. Hlasitý text ti tehdy může uškodit víc než ticho. Ty ho nezastavíš a [přátelé, kteří tě nezastihli](/pravidla/atestace-pritele/), podepíšou pravdu, jenže tím plán posunou dál. Důvod tvého mlčení plán nerozliší, přiznává to i [model hrozeb](/architektura/model-hrozeb/). Posoudit ho může jen člověk, který se v takových věcech vyzná. Pomáhají s tím třeba [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), a nejlepší je promluvit si s nimi ještě před cestou."""
 id = "article-trouble"
 title = "Den vydání prozradí autora"
 
@@ -125,9 +125,9 @@ title = "Den vydání prozradí autora"
 body = """
 Plán dnes žádný dokument nezveřejní a simulace tenhle krok nemá. Nehotový je i podpis editora, bez kterého by Jana nic pustit nechtěla, a soubor za tebe nikdo nevyčistí. S ničím z toho tedy nepočítej, ani v duchu.
 
-Vyzkoušet můžeš zásadu, že bez jistoty se nic nestane. V [Tomášově opatrném běhu](/grand-finale/simulace/opatrna-politika/) chybí jediný podpis a plán stojí. Udělej totéž s papírem v ruce. Dej text třem lidem, kterým věříš: tomu, kdo byl u toho, tomu, kdo rozumí právu, a někomu, kdo o věci nic neví. Čtěte ho spolu a kopii nikomu nenechávej. Od každého chceš jedinou věc, a to větu, kvůli které by text nevydal. Kdo žádnou nenajde, četl moc rychle.
+Vyzkoušet můžeš zásadu, že bez jistoty se nic nestane. V [Tomášově opatrném běhu](/simulace/opatrna-politika/) chybí jediný podpis a plán stojí. Udělej totéž s papírem v ruce. Dej text třem lidem, kterým věříš: tomu, kdo byl u toho, tomu, kdo rozumí právu, a někomu, kdo o věci nic neví. Čtěte ho spolu a kopii nikomu nenechávej. Od každého chceš jedinou věc, a to větu, kvůli které by text nevydal. Kdo žádnou nenajde, četl moc rychle.
 
-Škrtnuté věty nezahazuj. Ulož je zvlášť pro editora, protože v nich často leží to, co jde ověřit. A počítej s tím, že lidi z textu plán neochrání. Nechrání ani klienty a spisy [právničky z jiného příběhu](/grand-finale/pro-koho/obhajci-lidskych-prav/), jen u ní pozná podvrženou odpověď. Když dva čtenáři nezávisle ukážou na stejnou větu, vyškrtni ji bez debaty."""
+Škrtnuté věty nezahazuj. Ulož je zvlášť pro editora, protože v nich často leží to, co jde ověřit. A počítej s tím, že lidi z textu plán neochrání. Nechrání ani klienty a spisy [právničky z jiného příběhu](/pro-koho/obhajci-lidskych-prav/), jen u ní pozná podvrženou odpověď. Když dva čtenáři nezávisle ukážou na stejnou větu, vyškrtni ji bez debaty."""
 id = "article-today"
 title = "Tři čtenáři a jedna zakázaná věta"
 
@@ -144,6 +144,10 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

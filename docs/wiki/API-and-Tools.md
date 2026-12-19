@@ -3,7 +3,7 @@
 Everything the site publishes is also data, and the simulator behind it can be called. One registry,
 [`registry/tools.toml`](https://github.com/korczis/grand-finale/blob/main/registry/tools.toml),
 declares the tools; three surfaces offer them. The reader's page, with a form for every tool:
-<https://korczis.github.io/grand-finale/en/api/>.
+<https://ifever.dev/en/api/>.
 
 | Surface | What it is | Code |
 |---|---|---|
@@ -13,7 +13,7 @@ declares the tools; three surfaces offer them. The reader's page, with a form fo
 
 ## The API
 
-Start at [`/api/v1/index.json`](https://korczis.github.io/grand-finale/api/v1/index.json): the kinds,
+Start at [`/api/v1/index.json`](https://ifever.dev/api/v1/index.json): the kinds,
 their counts and where everything is. A document carries `kind`, `id`, `lang`, `title`,
 `description`, the `url` of its page, its own address in `api`, its twin in `alternate`, `links` to
 related documents and the facts of the entry in `data`. The documents are written from the same
@@ -27,6 +27,15 @@ Each declares its input schema, its output schema and the engine operations it m
 read published files and run the simulation; none of them releases anything, signs, sends, writes
 or reads a key, and the generator refuses a tool that would. The effects in the answer of
 `simulate_scenario` are simulated.
+
+Every call crosses one boundary, `toolbox.call` in `site/static/js/gf-tools.js`, whichever surface
+makes it. The arguments are checked against the input schema before the tool runs, and the result
+is checked against the output schema before anybody gets it. A result outside its schema is a
+`ContractError`, a defect of the tool and never a result. MCP answers it as an internal error
+(`-32603`), and the console and WebMCP show it. The output checks are compiled by Ajv from the
+schemas in `registry/tools.toml` into `site/static/js/gen/tool-outputs.js` (`node
+scripts/tool-outputs.mjs`), a module that imports nothing and is loaded with the first call. A
+registry whose schema is not the one the checks were compiled from is refused the same way.
 
 **WebMCP** follows the draft of 16 December 2026 (`window.toolManager`). It is a draft and browsers
 may not have it; a page checks for it, and loads nothing when it is missing.
@@ -49,7 +58,9 @@ node scripts/mcp-server.mjs --lang en        # newline-delimited JSON-RPC on std
    schema, an example, and `engine` with nothing but `validate` or `simulate`.
 2. Write its function in `site/static/js/gf-tools.js`. A tool without a function, and a function
    without a tool, are refused when the toolbox opens.
-3. Build the site: `scripts/api-gate.mjs`, `scripts/tools.test.mjs` and `scripts/mcp-server.test.mjs`
+3. Compile the output checks: `node scripts/tool-outputs.mjs`. The pre-commit hook and the site build
+   refuse a stale `site/static/js/gen/tool-outputs.js`.
+4. Build the site: `scripts/api-gate.mjs`, `scripts/tools.test.mjs` and `scripts/mcp-server.test.mjs`
    run in it.
 
 The rule is

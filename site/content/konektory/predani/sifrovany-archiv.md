@@ -99,7 +99,7 @@ a = "Znal by ho hned, a tak by na žádné podmínky čekat nemusel. Heslo si na
 q = "Nestačilo by heslo, které si příjemce pamatuje?"
 
 [[extra.article.questions]]
-a = "Ne. Vidí platný podpis a [cyklus](/grand-finale/slovnik/#cycle) zavře. Stejně poslouží i kód z [výzvy](/grand-finale/slovnik/#challenge), takže [dokud jde předání zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/), může to udělat také ten, kdo čte tvoji poštu. Kdo s nátlakem opravdu počítá, ať to probere s [lidmi, kteří se tím zabývají](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), dřív než sestaví plán."
+a = "Ne. Vidí platný podpis a [cyklus](/slovnik/#cycle) zavře. Stejně poslouží i kód z [výzvy](/slovnik/#challenge), takže [dokud jde předání zastavit](/temata/kdy-jde-vse-zastavit/), může to udělat také ten, kdo čte tvoji poštu. Kdo s nátlakem opravdu počítá, ať to probere s [lidmi, kteří se tím zabývají](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), dřív než sestaví plán."
 q = "Pozná plán, že mě někdo k odvolání donutil?"
 
 [[extra.article.questions]]
@@ -112,19 +112,19 @@ Redaktor, kterému Lea svěřila archiv, má na disku soubor, který neumí otev
 
 Od té chvíle zůstane archiv pro redaktora zavřený napořád a nikdo to neví. Redaktor má pocit, že je připravený. Lea taky.
 
-Na její straně mezitím přibývá materiál. Každá nová verze znamená nový soubor a redaktor jich má brzy několik, skoro se stejným názvem. Starý z jeho disku Lea nesmaže. Musí mu říct, který platí, a doufat, že si to zapíše. U zámku, který drží několik lidí, je nejvíc práce s obyčejným pořádkem. Proto se vyplatí, aby si příjemci [svůj klíč](/grand-finale/akce/zaregistrovat-klic/) čas od času vyzkoušeli, i když zrovna není co otevírat."""
+Na její straně mezitím přibývá materiál. Každá nová verze znamená nový soubor a redaktor jich má brzy několik, skoro se stejným názvem. Starý z jeho disku Lea nesmaže. Musí mu říct, který platí, a doufat, že si to zapíše. U zámku, který drží několik lidí, je nejvíc práce s obyčejným pořádkem. Proto se vyplatí, aby si příjemci [svůj klíč](/akce/zaregistrovat-klic/) čas od času vyzkoušeli, i když zrovna není co otevírat."""
 id = "article-day"
 title = "Soubor, na který redaktor zapomněl"
 
 [[extra.article.sections]]
 body = """
-Odpověď na tuhle otázku rozhodne skoro všechno. „Před nikým určitým“ znamená, že ti stačí [předat soukromé dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Zámek na návodu ke kotli jen přidá další věc, která se může ztratit, a rodina bude stát před zavřeným souborem.
+Odpověď na tuhle otázku rozhodne skoro všechno. „Před nikým určitým“ znamená, že ti stačí [předat soukromé dokumenty](/konektory/predani/predani-soukromych-dokumentu/). Zámek na návodu ke kotli jen přidá další věc, která se může ztratit, a rodina bude stát před zavřeným souborem.
 
-„Před tím, kdo [plán](/grand-finale/slovnik/#plan) provozuje, nebo před tím, kdo najde disk“ je dobrý důvod. Dokud je obsah čitelný, může ho správce počítače otevřít a žádná [shoda přátel](/grand-finale/slovnik/#quorum) mu v tom nezabrání. Na to míří návrh [šifrovaného balíku](/grand-finale/funkce/sifrovany-balik/). Zaplatíš tím, že ti nikdo nepomůže ze ztráty klíče.
+„Před tím, kdo [plán](/slovnik/#plan) provozuje, nebo před tím, kdo najde disk“ je dobrý důvod. Dokud je obsah čitelný, může ho správce počítače otevřít a žádná [shoda přátel](/slovnik/#quorum) mu v tom nezabrání. Na to míří návrh [šifrovaného balíku](/funkce/sifrovany-balik/). Zaplatíš tím, že ti nikdo nepomůže ze ztráty klíče.
 
 „Před samotným redaktorem, dokud nenastane čas“ je nejpřísnější odpověď. Hlavně kvůli ní se má klíč zadržovat a dělit mezi servery. Zvaž, jestli ji opravdu myslíš vážně. Komu nevěříš, že počká, tomu nejspíš nevěříš ani v tom, co s materiálem udělá potom.
 
-A je tu odpověď, na kterou zámek nestačí: „Nikdo nesmí vědět, že to existuje.“ Šifra skryje obsah, ne soubor. Velký archiv navíc nemusí ležet u příjemců, může být [na tvém úložišti](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/), kde je zase vidět provozovateli."""
+A je tu odpověď, na kterou zámek nestačí: „Nikdo nesmí vědět, že to existuje.“ Šifra skryje obsah, ne soubor. Velký archiv navíc nemusí ležet u příjemců, může být [na tvém úložišti](/konektory/predani/pristup-k-objektovemu-ulozisti/), kde je zase vidět provozovateli."""
 id = "article-choose"
 title = "Před kým to vlastně zamykáš?"
 
@@ -134,7 +134,7 @@ Právník jede na konferenci a na hranici po něm někdo chce, ať otevře zaši
 
 U přepážky už s tím nic neuděláš. Předem ano. Zeptej se příjemců, kam cestují a jestli smí soubor ležet v jejich počítači, nebo má zůstat doma. A nech jim možnost odmítnout. Kdo drží cizí tajemství a neví o tom, ten se nemohl rozhodnout.
 
-Druhá potíž přijde až po otevření. Uvnitř jsou jména lidí, kteří Lee něco svěřili. O archivu nevědí a uvolněný klíč se jich na nic nezeptá. Právě jim může předání ublížit nejvíc a vzít ho zpět nepůjde. Zámek redaktorovi neřekne, co smí otisknout, a po otevření už jména neskrývá. Nahraď je proto značkami dřív, než materiál zamkneš. Na první stránku napiš jen pravidla, nikdy seznam lidí. Jak o zdrojích uvažuje člověk, který s nimi pracuje denně, ukazuje stránka pro [obránce lidských práv](/grand-finale/pro-koho/obhajci-lidskych-prav/). Co plán sám neochrání, sepisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/)."""
+Druhá potíž přijde až po otevření. Uvnitř jsou jména lidí, kteří Lee něco svěřili. O archivu nevědí a uvolněný klíč se jich na nic nezeptá. Právě jim může předání ublížit nejvíc a vzít ho zpět nepůjde. Zámek redaktorovi neřekne, co smí otisknout, a po otevření už jména neskrývá. Nahraď je proto značkami dřív, než materiál zamkneš. Na první stránku napiš jen pravidla, nikdy seznam lidí. Jak o zdrojích uvažuje člověk, který s nimi pracuje denně, ukazuje stránka pro [obránce lidských práv](/pro-koho/obhajci-lidskych-prav/). Co plán sám neochrání, sepisuje [model hrozeb](/architektura/model-hrozeb/)."""
 id = "article-trouble"
 title = "Heslo, které opravdu nemáš"
 
@@ -144,7 +144,7 @@ Zamknout soubor pro jednoho člověka jde už dnes. Nástroje jako GnuPG nebo ag
 
 Vyzkoušej tedy tu polovinu, která funguje. Až si redaktor vytvoří klíč, pošli mu zamčený recept na polévku. Po čase mu pošli další. Když druhý neotevře, klíč někde zmizel a tys na to přišel u polévky, ne u důkazů. Otisk klíče si přečtěte nahlas, jinak nevíš, komu vlastně zamykáš.
 
-Skutečný materiál patří redakci jen cestou, kterou sama nabízí, některé přijímají podklady přes [SecureDrop](https://securedrop.org/). Tady si můžeš nacvičit něco jiného: jak předání zastavit. [Petra to v simulaci stihne](/grand-finale/simulace/predani-duverneho-balicku/) uprostřed [ochranné lhůty](/grand-finale/slovnik/#hold) 24 hodin, i když už byly všechny podmínky splněné. Zkus při tom říct, kde máš svůj klíč ty."""
+Skutečný materiál patří redakci jen cestou, kterou sama nabízí, některé přijímají podklady přes [SecureDrop](https://securedrop.org/). Tady si můžeš nacvičit něco jiného: jak předání zastavit. [Petra to v simulaci stihne](/simulace/predani-duverneho-balicku/) uprostřed [ochranné lhůty](/slovnik/#hold) 24 hodin, i když už byly všechny podmínky splněné. Zkus při tom říct, kde máš svůj klíč ty."""
 id = "article-today"
 title = "Zámek zná člověka, nezná čas"
 
@@ -175,6 +175,19 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.contract]
+issue = "I0341"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -17,7 +17,10 @@ function page(lang, p, alt, over = {}) {
     og_alt: `The card of ${p || 'home'} in ${lang}`, tags: [{ id: 'topic', title: 'Topic', path: 'topics/topic/' }], readers: ['everyone'], view: 'reference', ...over.extra,
   };
   const top = { title: `Title ${p}`, description: `${DESC} ${lang} ${p}`, template: 'page.html', ...over.top };
-  const toml = (v) => JSON.stringify(v);
+  // A table is written inline (the masthead), anything else as JSON, which TOML reads the same.
+  const toml = (v) => (v && typeof v === 'object' && !Array.isArray(v)
+    ? `{ ${Object.entries(v).map(([k, w]) => `${k} = ${toml(w)}`).join(', ')} }`
+    : JSON.stringify(v));
   const lines = Object.entries(top).filter(([, v]) => v !== undefined).map(([k, v]) => `${k} = ${toml(v)}`);
   lines.push('[extra]');
   for (const [k, v] of Object.entries(x)) {
@@ -40,11 +43,18 @@ function tree(files) {
 }
 
 const SOUND = { '_index.md': page('cs', '', 'en/'), 'en/_index.md': page('en', 'en/', '') };
+// A sound masthead, as the Masthead trait writes it (xtask/src/masthead.rs).
+const HEAD = { src: 'img/a.webp', width: 768, height: 480, focus: 'center', first: true };
 
 test('a sound pair of pages passes', () => {
   const { files, findings } = check(tree(SOUND));
   assert.equal(files, 2);
   assert.deepEqual(findings, []);
+});
+
+test('a simulation with its masthead passes', () => {
+  const sim = page('cs', 'b/', 'en/b/', { extra: { kind: 'simulation', masthead: { ...HEAD, dark: 'gen/a-dark.svg', src: 'gen/a.svg', focus: 'right', first: false } } });
+  assert.deepEqual(check(tree({ ...SOUND, 'b.md': sim, 'en/b.md': page('en', 'en/b/', 'b/') })).findings, []);
 });
 
 test('each kind of bad page is refused with its reason', () => {
@@ -60,6 +70,13 @@ test('each kind of bad page is refused with its reason', () => {
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: [{ id: 'x', title: 'Topic', path: 'Bad Path' }] } }) }, /tags\/0\/path must match pattern/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'audience' } }) }, /must have required property 'article'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'list-audiences' } }) }, /must have required property 'article'/],
+    // The picture of a page's head (rule project.masthead-picture-fills-its-edge): required where a
+    // page shows one, and only of the shape gf/parts/masthead.html draws.
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'simulation' } }) }, /must have required property 'masthead'/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'entry', catalog_key: 'people' } }) }, /must have required property 'masthead'/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, src: 'img/a.jpg' } } }) }, /masthead\/src must match pattern/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, focus: 'left' } } }) }, /masthead\/focus must be equal to one of the allowed values/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, dark: 'img/a.webp' } } }) }, /masthead\/dark must match pattern/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { alt_lang: 'cs' } }), 'en/_index.md': page('en', 'en/', '') }, /alt_lang equals lang/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { og_image: 'social/en/x.jpg' } }), 'en/_index.md': page('en', 'en/', '') }, /not in the page's language/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/', { top: { description: `${DESC} cs ` } }) }, /the same description as _index.md/],

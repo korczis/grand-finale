@@ -14,18 +14,18 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "trusted-person-reaches"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that a way to Klára worked the whole time", 'A signed "I reached her" within 3 days']
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that a way to Klára worked the whole time", 'A signed "I reached her" within 3 days']
 kind = "use_case"
 lang = "en"
 og_alt = "Someone you trust gets in touch – A Grand Finale card picturing the made-up people the page is for: Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get…"
 og_image = "social/en/use-case-trusted-person-reaches.jpg"
-outcome = "The [plan](/grand-finale/en/glossary/#plan) asks her sister, a [friend](/grand-finale/en/glossary/#friend) and a neighbour to get in touch. Her sister reaches her, signs it, and the [cycle closes](/grand-finale/en/glossary/#complete)."
+outcome = "The [plan](/en/glossary/#plan) asks her sister, a [friend](/en/glossary/#friend) and a neighbour to get in touch. Her sister reaches her, signs it, and the [cycle closes](/en/glossary/#complete)."
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 readers = ["away-for-a-while"]
 recipients = "Nobody receives anything: the plan has no document, no recipient and no effect."
 sim_path = "en/simulate/a-trusted-person-gets-in-touch/"
 situation = "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time."
-table = [["Normal course", "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time.", "The plan asks her sister, a friend and a neighbour to get in touch. Her sister reaches her, signs it, and the cycle closes.", ["The cycle closes calmly"]], ["Exception", "Klára answers within the 7-day window", "The cycle closes and nobody else is asked", ["The cycle closes calmly"]], ["Exception", "Neither of the ways can be shown to have worked", "Unknown: the plan stops and asks nobody", ["The system stops and waits for a person"]], ["Exception", "Nobody reaches her in 3 days", "The plan stops and the next step is up to people", ["The system stops and waits for a person"]], ["Exception", "Someone signs with a key that is not theirs", "The signature is rejected and closes nothing", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Someone you trust gets in touch"
 title_tag = "Someone you trust gets in touch · Grand Finale"
 view = "story"
@@ -91,7 +91,7 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.article.questions]]
-a = "No. The [regular check-ins](/grand-finale/en/features/regular-check-ins/) keep to their [schedule](/grand-finale/en/glossary/#schedule), whenever a cycle ends. So the next one goes out 14 days after the last one, not after the phone call. Klára should expect it in less than a week, and she has to answer that one herself. Lenka's signature does not cover it."
+a = "No. The [regular check-ins](/en/features/regular-check-ins/) keep to their [schedule](/en/glossary/#schedule), whenever a cycle ends. So the next one goes out 14 days after the last one, not after the phone call. Klára should expect it in less than a week, and she has to answer that one herself. Lenka's signature does not cover it."
 q = "Does Lenka's signature move the next check-in?"
 
 [[extra.article.questions]]
@@ -99,7 +99,7 @@ a = "This sample plan turns to all three at the same moment. If Lenka had her ph
 q = "Why does the plan not ask the sister first and the others only later?"
 
 [[extra.article.questions]]
-a = "The plan cannot tell. It checks that the signature belongs to her key and to this request, not that it is true. The cycle closes, and the next chance comes only with the next check-in. What such a signature means and what it does not is the subject of a [lesson about the people you trust](/grand-finale/en/academy/trusted-people/)."
+a = "The plan cannot tell. It checks that the signature belongs to her key and to this request, not that it is true. The cycle closes, and the next chance comes only with the next check-in. What such a signature means and what it does not is the subject of a [lesson about the people you trust](/en/academy/trusted-people/)."
 q = "And what if Lenka signs that she reached her just to be done with it?"
 
 [[extra.article.sections]]
@@ -108,7 +108,7 @@ Take a sheet of paper and draw every way Klára's plan can come to an end. You w
 
 That turns the usual worry upside down. In a plan with a letter or an archive, the worst thing is a false "I could not reach her". Here such a signature would open nothing, even if all three gave it. An untrue "I reached her", on the other hand, closes the cycle, and with it the request for help.
 
-So it is neither the end of the [window](/grand-finale/en/glossary/#window) nor the phone call itself that decides this run. It is Lenka's signature under the sentence that she reached her sister. The rule that [a friend signs only what they know themselves](/grand-finale/en/rules/friend-attestation/) carries almost all the weight here. No further check stands behind it.
+So it is neither the end of the [window](/en/glossary/#window) nor the phone call itself that decides this run. It is Lenka's signature under the sentence that she reached her sister. The rule that [a friend signs only what they know themselves](/en/rules/friend-attestation/) carries almost all the weight here. No further check stands behind it.
 
 It is an unusual balance of power. Klára set up her plan so that her people cannot harm her; they can only make a mistake and stop looking. Anyone with a letter or a password at the end of their plan has to guard against something else: people who give up too early, so that something leaves. Before you copy somebody's settings, find out which of the two groups you belong to."""
 id = "article-point"
@@ -118,11 +118,11 @@ title = "A plan with nothing to give away"
 body = """
 When the window ended, the plan held two things: no answer, and proof that both e-mail and SMS had worked. A single verified way would have been enough. Plans that hand something over at the end ask for more. The difference makes sense once you look at what follows from the silence. Here it is only that three people pick up a phone. If the plan is wrong, Klára gets a few calls she did not need.
 
-Without any proof, though, even this plan would not have moved. [Unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/), even when all that follows is a call. Otherwise every fault at the gateway would send Lenka looking for a sister who had answered, only the answer never got through.
+Without any proof, though, even this plan would not have moved. [Unknown is not silence](/en/rules/unknown-is-not-silence/), even when all that follows is a call. Otherwise every fault at the gateway would send Lenka looking for a sister who had answered, only the answer never got through.
 
 Notice too what did not change. Even after the plan had turned to her people, Klára could still have answered while they were looking, and ended it for them. The request for help did not take the word away from her. It only added three more people who could give it in her place.
 
-After the signature the plan asked nobody else. The nodes that must agree elsewhere are not in it at all. Nor is there a [hold before an effect](/grand-finale/en/features/escalation-and-grace/), because a [hold](/grand-finale/en/glossary/#hold) gives a person time to stop a handover, and nothing is handed over here. The plan was only waiting for the first "I reached her". It came the next day, and nobody needed the rest of the 3 days set aside for her people."""
+After the signature the plan asked nobody else. The nodes that must agree elsewhere are not in it at all. Nor is there a [hold before an effect](/en/features/escalation-and-grace/), because a [hold](/en/glossary/#hold) gives a person time to stop a handover, and nothing is handed over here. The plan was only waiting for the first "I reached her". It came the next day, and nobody needed the rest of the 3 days set aside for her people."""
 id = "article-reasons"
 title = "Why the plan was content with so little"
 
@@ -130,7 +130,7 @@ title = "Why the plan was content with so little"
 body = """
 In the simulation all three got the request at the same moment. It said that Klára had not answered, who else the plan was asking and by when. It did not say where Klára was, because the plan does not know. So each of them started from what they knew about her themselves.
 
-Then Lenka signed, and for the plan that was the end. For Ondra and Hana it was not. In this run nobody writes to tell them that the [cycle](/grand-finale/en/glossary/#cycle) is closed. The design does foresee a [note on how the cycle ended](/grand-finale/en/feedback/cycle-closed/), but today's version does not send it. So Hana may be ringing the bell of an empty flat that evening, and Ondra calling mountain huts, while Lenka has long known that Klára picked up the phone.
+Then Lenka signed, and for the plan that was the end. For Ondra and Hana it was not. In this run nobody writes to tell them that the [cycle](/en/glossary/#cycle) is closed. The design does foresee a [note on how the cycle ended](/en/feedback/cycle-closed/), but today's version does not send it. So Hana may be ringing the bell of an empty flat that evening, and Ondra calling mountain huts, while Lenka has long known that Klára picked up the phone.
 
 Klára does not learn everything from the record either. She will see that Lenka closed the cycle. She will not see who else was looking for her, or how often, because the plan knows nothing of an attempt that nobody signed. To find out whom to thank, she has to ask Lenka.
 
@@ -146,21 +146,21 @@ That alone would do no harm. What matters is who knows about it. Klára walks on
 
 Compare it with the stories that begin in much the same way:
 
-- If no way to her could be verified, the plan would stop sooner and would not ask her people. It went much like that in [the gateway outage of Tomáš the reporter](/grand-finale/en/use-cases/contact-outage/), only his plan wanted more verified ways.
-- If Klára came down to a village and answered herself, say a day late, that would do as well. You can see it in [the late reply that closed a cycle](/grand-finale/en/use-cases/late-reply/).
-- If the plan handed something over and nobody reached her, it would come down to the hold. That is the run in which another Klára has [a stand-down signed in advance](/grand-finale/en/use-cases/planned-absence/)."""
+- If no way to her could be verified, the plan would stop sooner and would not ask her people. It went much like that in [the gateway outage of Tomáš the reporter](/en/use-cases/contact-outage/), only his plan wanted more verified ways.
+- If Klára came down to a village and answered herself, say a day late, that would do as well. You can see it in [the late reply that closed a cycle](/en/use-cases/late-reply/).
+- If the plan handed something over and nobody reached her, it would come down to the hold. That is the run in which another Klára has [a stand-down signed in advance](/en/use-cases/planned-absence/)."""
 id = "article-otherwise"
 title = "If Lenka had called and forgotten to sign"
 
 [[extra.article.sections]]
 body = """
-Ask yourself this before anything else. The answer "I just want somebody to get in touch" saves you most of the setting up and most of the worry. [Such a plan is put together](/grand-finale/en/actions/set-up-a-plan/) from a check-in, a window and a few people. The price is clear: if nobody reaches you, the plan stops and does nothing more. What happens then has to be agreed outside it.
+Ask yourself this before anything else. The answer "I just want somebody to get in touch" saves you most of the setting up and most of the worry. [Such a plan is put together](/en/actions/set-up-a-plan/) from a check-in, a window and a few people. The price is clear: if nobody reaches you, the plan stops and does nothing more. What happens then has to be agreed outside it.
 
 If you want both, do not join them. A letter for the family and a request that somebody ring you in the mountains have different rules, different people and a different hurry. In one plan the stricter half would hold up the milder one. Two small plans are easier to explain as well: Hana only needs to know the one she is in.
 
-Then think about the signature. Your [trusted contacts](/grand-finale/en/features/trusted-contacts/) will have a phone call in mind, not a form. So give them one sentence to remember: sign first, then write to the others. It takes care of both weak spots, the forgotten signature and Hana at the door of an empty flat.
+Then think about the signature. Your [trusted contacts](/en/features/trusted-contacts/) will have a phone call in mind, not a form. So give them one sentence to remember: sign first, then write to the others. It takes care of both weak spots, the forgotten signature and Hana at the door of an empty flat.
 
-Finally, be clear about what not to expect. Today all of it runs only as a simulation, Lenka is made up and no SMS went out. But you can [go through Klára's week step by step](/grand-finale/en/simulate/a-trusted-person-gets-in-touch/). The [simulator](/grand-finale/en/features/simulator/) comes to the same end every time, so you can go back to it with the Lenka in your own family."""
+Finally, be clear about what not to expect. Today all of it runs only as a simulation, Lenka is made up and no SMS went out. But you can [go through Klára's week step by step](/en/simulate/a-trusted-person-gets-in-touch/). The [simulator](/en/features/simulator/) comes to the same end every time, so you can go back to it with the Lenka in your own family."""
 id = "article-yours"
 title = "Do you want a call, or a handover as well?"
 
@@ -178,6 +178,223 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára is in the mountains for a month and does not answer the challenge within 7 days. the ways to reach her verifiably worked the whole time."
+text = "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan asks her sister, a friend and a neighbour to get in touch. her sister reaches her, signs it, and the cycle closes."
+text = "The plan asks her sister, a friend and a neighbour to get in touch. Her sister reaches her, signs it, and the cycle closes."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára answers within the 7-day window"
+text = "Klára answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody else is asked"
+text = "The cycle closes and nobody else is asked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "neither of the ways can be shown to have worked"
+text = "Neither of the ways can be shown to have worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and asks nobody"
+text = "Unknown: the plan stops and asks nobody"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nobody reaches her in 3 days"
+text = "Nobody reaches her in 3 days"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan stops and the next step is up to people"
+text = "The plan stops and the next step is up to people"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "someone signs with a key that is not theirs"
+text = "Someone signs with a key that is not theirs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the signature is rejected and closes nothing"
+text = "The signature is rejected and closes nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."

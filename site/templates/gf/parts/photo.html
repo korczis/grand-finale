@@ -1,0 +1,28 @@
+{#- One editorial photograph from the image manifest (registry/images/manifest.toml, I0401), in one
+    slot of the style contract (registry/images/style.toml: hero, card, detail, social). The data is
+    the projection `node scripts/images.mjs --project site/static/data/images.json` writes: only
+    ready assets are in it, so a page cannot show a photograph that is not ready, and a missing id
+    or slot fails the build instead of rendering an empty frame.
+
+    Set before including:
+      photo_id          the asset id, e.g. "defense-blackmail" (required)
+      photo_slot        "hero" | "card" | "detail" (required)
+      photo_first       true only for the picture of the first screen: fetchpriority=high;
+                        otherwise loading=lazy (default false)
+      photo_class       classes of the <img> (default: the slot's shape from the style contract)
+      photo_decorative  true where the same picture is a second rendering: alt="" (default false)
+
+    A phone (the contract's phone media query) gets the slot's phone crop as its own <source>, so it
+    never downloads a desktop file; every other screen picks from the slot's widths by `sizes`.
+    width, height and object-position come from the manifest. -#}
+{%- set photos = load_data(path="static/data/images.json") -%}
+{%- set pa = photos.assets[photo_id] -%}
+{%- set ps = pa.slots[photo_slot] -%}
+{%- set pfirst = photo_first | default(value=false) -%}
+{%- set pdeco = photo_decorative | default(value=false) -%}
+<picture data-photo="{{ photo_id }}" data-slot="{{ photo_slot }}">
+  {%- if ps.phone %}
+  <source media="{{ ps.phone.media }}" srcset="{% for c in ps.phone.set %}{{ base }}{{ c.src }} {{ c.w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ ps.sizes }}" type="image/webp">
+  {%- endif %}
+  <img src="{{ base }}{{ ps.src }}" srcset="{% for c in ps.set %}{{ base }}{{ c.src }} {{ c.w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ ps.sizes }}" width="{{ ps.width }}" height="{{ ps.height }}" alt="{% if not pdeco %}{{ pa.alt[lang] }}{% endif %}"{% if pdeco %} aria-hidden="true"{% endif %} class="{{ photo_class | default(value='w-full rounded-base object-cover') }}" style="object-position: {{ ps.position }}" {% if pfirst %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+</picture>

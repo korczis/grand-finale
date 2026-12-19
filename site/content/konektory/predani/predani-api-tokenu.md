@@ -87,11 +87,11 @@ q = "Má mít token konec platnosti, když tu jednou nemusím být?"
 
 [[extra.article.sections]]
 body = """
-Zákazník zaplatí, obchod mu pošle [potvrzení](/grand-finale/slovnik/#confirmation) a v noci se uloží záloha. Lea u toho nesedí. Pracují za ni tokeny: jeden zakládá platby, druhý ukládá zálohy, třetí pouští na web novou verzi. Vyrobila je kdysi během odpoledne a od té doby na ně nepomyslela.
+Zákazník zaplatí, obchod mu pošle [potvrzení](/slovnik/#confirmation) a v noci se uloží záloha. Lea u toho nesedí. Pracují za ni tokeny: jeden zakládá platby, druhý ukládá zálohy, třetí pouští na web novou verzi. Vyrobila je kdysi během odpoledne a od té doby na ně nepomyslela.
 
 Tím se token liší od klíče od dílny. Ten aspoň visí na háčku. Token leží v nastavení serveru, v noční úloze a možná taky v notebooku, který už půl roku nikdo neotevřel. Tomáš, který má jednou převzít provoz, o něm neví. Poznal by ho až podle toho, co přestalo chodit.
 
-První otázka tedy nezní, jak token předat, ale co všechno se bez něj zastaví. Odpověď patří do [příručky k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). Jméno tokenu, jeho účel a místo použití tam stát můžou, žádné dveře neotevřou. Tajná je jen jeho hodnota a ta do příručky nesmí."""
+První otázka tedy nezní, jak token předat, ale co všechno se bez něj zastaví. Odpověď patří do [příručky k provozu](/konektory/predani/provozni-prirucka-infrastruktury/). Jméno tokenu, jeho účel a místo použití tam stát můžou, žádné dveře neotevřou. Tajná je jen jeho hodnota a ta do příručky nesmí."""
 id = "article-day"
 title = "Pracovník, kterého nikdo nevidí"
 
@@ -99,9 +99,9 @@ title = "Pracovník, kterého nikdo nevidí"
 body = """
 Polož si to u každého zvlášť. Osobní token jsi vydal pod svým jménem a žije s tebou. U řady služeb přestane platit ve chvíli, kdy tě někdo odebere z týmu. Token vydaný pro stroj nebo pro projekt tvůj odchod přežije a předávat ho nemusíš nikomu.
 
-Nejlevnější předání je proto přestavba. Nahraď osobní tokeny provozními, dokud jsi u toho. Stojí to odpoledne a pár krátkých výpadků, které si sám načasuješ. Když to neuděláš, zaplatí stejnou cenu Tomáš, jen v nejhorší den a bez tebe. Na [plán](/grand-finale/slovnik/#plan) pak zbude malý úkol: dát nástupci roli, ve které si poradí.
+Nejlevnější předání je proto přestavba. Nahraď osobní tokeny provozními, dokud jsi u toho. Stojí to odpoledne a pár krátkých výpadků, které si sám načasuješ. Když to neuděláš, zaplatí stejnou cenu Tomáš, jen v nejhorší den a bez tebe. Na [plán](/slovnik/#plan) pak zbude malý úkol: dát nástupci roli, ve které si poradí.
 
-Token se ale nehodí všude. Na vlastní stroj se chodí [klíčem, který patří nástupci](/grand-finale/konektory/predani/predani-ssh-pristupu/). A když jde hlavně o zdrojový kód, začni [pozvánkou do repozitáře](/grand-finale/konektory/predani/pristup-spolupracovnika/). Ta je levnější, protože nikomu nedává právo sahat na peníze."""
+Token se ale nehodí všude. Na vlastní stroj se chodí [klíčem, který patří nástupci](/konektory/predani/predani-ssh-pristupu/). A když jde hlavně o zdrojový kód, začni [pozvánkou do repozitáře](/konektory/predani/pristup-spolupracovnika/). Ta je levnější, protože nikomu nedává právo sahat na peníze."""
 id = "article-choose"
 title = "Patří ten token tobě, nebo provozu?"
 
@@ -111,17 +111,17 @@ Tomáš převezme provoz a udělá to, co by udělal každý opatrný člověk. 
 
 Bezpečné pořadí je jiné. Vydat nový token, všude ho vyměnit, ověřit, že starý už nikdo nepoužívá, a až potom ho zrušit. Řada služeb ukazuje, kdy se token naposledy použil, a lepší kontrolu nenajdeš. Výjimkou je podezření, že unikl. Pak ho zruš okamžitě a výpadek přetrp.
 
-Na druhém konci jsou lidé, kteří o žádném plánu neslyšeli. Podle svých práv může platební token vracet peníze nebo číst jména a adresy zákazníků. Zrušením zastavíš další požadavky, ale stažený seznam ani odeslané peníze nevrátíš. Čitelnou hodnotu proto nemá vidět ani [ten, kdo plán provozuje](/grand-finale/lide/provozovatel/). A jestli k datům zákazníků smí nástupce, neurčí plán, nýbrž smlouvy a právo. S tím jdi za právníkem."""
+Na druhém konci jsou lidé, kteří o žádném plánu neslyšeli. Podle svých práv může platební token vracet peníze nebo číst jména a adresy zákazníků. Zrušením zastavíš další požadavky, ale stažený seznam ani odeslané peníze nevrátíš. Čitelnou hodnotu proto nemá vidět ani [ten, kdo plán provozuje](/lide/provozovatel/). A jestli k datům zákazníků smí nástupce, neurčí plán, nýbrž smlouvy a právo. S tím jdi za právníkem."""
 id = "article-trouble"
 title = "Úklid, po kterém se zastavily platby"
 
 [[extra.article.sections]]
 body = """
-Plán dnes žádný token nevydá ani neuloží, všechno je jen simulace. Nejblíž tomuhle konektoru je [Vítův pokus se dvěma vypnutými servery](/grand-finale/simulace/nedosazena-shoda-uzlu/). [Přátelé](/grand-finale/slovnik/#friend) podepsali, jeden server taky, jenže sám nestačí. Každé kolo trvá 1 den, po druhém se plán zastaví a [čeká na člověka](/grand-finale/zpetna-vazba/plan-pozastaven/).
+Plán dnes žádný token nevydá ani neuloží, všechno je jen simulace. Nejblíž tomuhle konektoru je [Vítův pokus se dvěma vypnutými servery](/simulace/nedosazena-shoda-uzlu/). [Přátelé](/slovnik/#friend) podepsali, jeden server taky, jenže sám nestačí. Každé kolo trvá 1 den, po druhém se plán zastaví a [čeká na člověka](/zpetna-vazba/plan-pozastaven/).
 
 Pro obchod z toho plyne nepříjemná věc. Přístup, bez kterého neprojde platba, nesmí viset jen na plánu. Když se servery neshodnou, nedostane ho nikdo. Pozvi proto Tomáše do týmu platební služby už teď. Ať má roli, ve které všechno vidí a s penězi nehne. Rozšířit práva je pak práce na chvilku, ale musí ji smět udělat ještě někdo kromě tebe. Když druhého správce nemáš, jmenuj ho teď, jinak Tomáš zůstane jen divákem.
 
-Potom si vyberte nejméně důležitý token a vyměňte ho. Zjistíte, kde všude ležel, jak dlouho to trvá a co v seznamu chybí. Jak z takového pokusu udělat zvyk, ukazuje lekce o [zkoušce plánu](/grand-finale/akademie/zkouska-a-revize/). A kdo si provozuje celou techniku sám, najde víc na stránce pro [vlastní servery](/grand-finale/pro-koho/integratori/)."""
+Potom si vyberte nejméně důležitý token a vyměňte ho. Zjistíte, kde všude ležel, jak dlouho to trvá a co v seznamu chybí. Jak z takového pokusu udělat zvyk, ukazuje lekce o [zkoušce plánu](/akademie/zkouska-a-revize/). A kdo si provozuje celou techniku sám, najde víc na stránce pro [vlastní servery](/pro-koho/integratori/)."""
 id = "article-today"
 title = "Vyměňte spolu jeden token"
 
@@ -131,6 +131,15 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[extra.contract]
+issue = "I0360"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

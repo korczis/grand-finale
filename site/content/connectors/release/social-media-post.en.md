@@ -91,7 +91,7 @@ q = "The post went out for nothing. Should I delete it or correct it?"
 
 [[extra.article.sections]]
 body = """
-The comments are the best part of Marek's account. Somebody asks about an old motherboard, another gives advice, and soon there is a debate. Now imagine the few lines he prepared and the link to [the page about his collection](/grand-finale/en/connectors/release/static-website-publication/). They appear with Marek's picture and name. Right below them will be the first question: what happened? And whom should we write to? Nobody answers.
+The comments are the best part of Marek's account. Somebody asks about an old motherboard, another gives advice, and soon there is a debate. Now imagine the few lines he prepared and the link to [the page about his collection](/en/connectors/release/static-website-publication/). They appear with Marek's picture and name. Right below them will be the first question: what happened? And whom should we write to? Nobody answers.
 
 People fill the empty space under a post by themselves. One has heard something, another draws conclusions from the last photo, a third tags Marek's sister Eva. Strangers may start writing to her before she has had time to ring her relatives. Marek wanted none of that. He wanted to say thank you.
 
@@ -103,29 +103,29 @@ title = "The account that always answered is quiet"
 body = """
 When your account writes, the reader cannot tell whether it is you, a program or somebody who stole the password. When a person writes "I am Eva, Marek's sister, and I look after the collection", it is clear. You can reply to her. She can change the text to fit what really happened. And she can also decide that nothing should be written, which no prepared post can do.
 
-In your own name it makes sense to publish only what stays true whatever happens. Thanks, a request for peace, a link to [a finished article](/grand-finale/en/connectors/release/blog-post-publication/). Never an explanation of why you are silent. You do not know it when you write, and nor does the [plan](/grand-finale/en/glossary/#plan): [verified silence](/grand-finale/en/rules/unknown-is-not-silence/) says only that you did not answer.
+In your own name it makes sense to publish only what stays true whatever happens. Thanks, a request for peace, a link to [a finished article](/en/connectors/release/blog-post-publication/). Never an explanation of why you are silent. You do not know it when you write, and nor does the [plan](/en/glossary/#plan): [verified silence](/en/rules/unknown-is-not-silence/) says only that you did not answer.
 
-Going through Eva has its cost. She has to find the strength for it on the very days when she has the least. So ask her beforehand, and offer that a [friend](/grand-finale/en/glossary/#friend) from the community could do it for her. But never tell those close to you through a network in any form. For that there is the phone, or at least [an e-mail meant only for them](/grand-finale/en/connectors/release/email-message/)."""
+Going through Eva has its cost. She has to find the strength for it on the very days when she has the least. So ask her beforehand, and offer that a [friend](/en/glossary/#friend) from the community could do it for her. But never tell those close to you through a network in any form. For that there is the phone, or at least [an e-mail meant only for them](/en/connectors/release/email-message/)."""
 id = "article-choose"
 title = "In whose name should the news come?"
 
 [[extra.article.sections]]
 body = """
-Petra, from another story, [ended up in hospital without her phone](/grand-finale/en/use-cases/confidential-bundle-release/). Her plan was to hand a bundle to two people. What if it had written to everyone instead? Whoever saw the post would also know that her flat is probably empty, that nobody is minding Petra's accounts, and that those close to her are afraid. To a decent reader these are details. Somebody who wants to trick a frightened family out of money has all they need.
+Petra, from another story, [ended up in hospital without her phone](/en/use-cases/confidential-bundle-release/). Her plan was to hand a bundle to two people. What if it had written to everyone instead? Whoever saw the post would also know that her flat is probably empty, that nobody is minding Petra's accounts, and that those close to her are afraid. To a decent reader these are details. Somebody who wants to trick a frightened family out of money has all they need.
 
 Petra came back in time, and one signature was enough. A little later she could only have deleted the post. Colleagues and her employer would still remember what they had read, and a message saying "I am fine" never spreads as fast as the first one.
 
-Read your text through the eyes of someone who wishes you ill. What can they tell about your home, and about who is alone now? If that cannot be crossed out without the post falling apart, you have your answer: not in public. Remember too that until the [hold](/grand-finale/en/glossary/#hold) ends, [a late answer with the code](/grand-finale/en/use-cases/late-reply/) stops the publication. So anyone who reads your mail can do it as well."""
+Read your text through the eyes of someone who wishes you ill. What can they tell about your home, and about who is alone now? If that cannot be crossed out without the post falling apart, you have your answer: not in public. Remember too that until the [hold](/en/glossary/#hold) ends, [a late answer with the code](/en/use-cases/late-reply/) stops the publication. So anyone who reads your mail can do it as well."""
 id = "article-trouble"
 title = "A notice that nobody is at home"
 
 [[extra.article.sections]]
 body = """
-Today the plan writes nothing to any network, and the simulation does not have this step either. In it you can at least look at [the moment when a stand-down wins](/grand-finale/en/simulate/confidential-bundle-release/) and put your text in place of the bundle. Would you be at ease if everything hung on that step?
+Today the plan writes nothing to any network, and the simulation does not have this step either. In it you can at least look at [the moment when a stand-down wins](/en/simulate/confidential-bundle-release/) and put your text in place of the bundle. Would you be at ease if everything hung on that step?
 
 Then try something that is worth doing without a plan. The next time you are offline, agree with one person that they will answer questions, under their own name. When you are back, go through what people asked and what that person did not know. It will give you a better text than a draft written in the dark.
 
-One more bit of tidying. Posts that a network puts out by itself on a set day are no safeguard against silence. They appear even when you are sitting right there and everything has changed, and the plan [does not take them as proof that you are here](/grand-finale/en/rules/activity-is-not-confirmation/). If what you want is peace of mind on a longer trip, you need not write to the world. [A few people who will get in touch](/grand-finale/en/for/away-for-a-while/) are enough."""
+One more bit of tidying. Posts that a network puts out by itself on a set day are no safeguard against silence. They appear even when you are sitting right there and everything has changed, and the plan [does not take them as proof that you are here](/en/rules/activity-is-not-confirmation/). If what you want is peace of mind on a longer trip, you need not write to the world. [A few people who will get in touch](/en/for/away-for-a-while/) are enough."""
 id = "article-today"
 title = "A dress rehearsal on your next holiday"
 
@@ -135,6 +135,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"
