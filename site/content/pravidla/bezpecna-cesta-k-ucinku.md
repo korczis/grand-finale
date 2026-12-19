@@ -414,8 +414,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:628"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L628"
+text = "crates/gf-model/src/validate.rs:672"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L672"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -483,8 +483,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:982"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L982"
+text = "crates/gf-model/src/validate.rs:1026"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1026"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -506,8 +506,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:628"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L628"
+text = "crates/gf-model/src/validate.rs:672"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L672"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -515,7 +515,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1027 · funkcí: 9"
+text = "řádků: 1071 · funkcí: 13"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]

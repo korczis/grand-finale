@@ -1143,8 +1143,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "path_refusal"
-text = "crates/gf-model/src/validate.rs:982"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L982"
+text = "crates/gf-model/src/validate.rs:1026"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1026"
 
 [[extra.items.detail.facts.items]]
 code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
@@ -1407,8 +1407,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "validate"
-text = "crates/gf-model/src/validate.rs:164"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+text = "crates/gf-model/src/validate.rs:208"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L208"
 
 [[extra.items.detail.facts.items]]
 code = "unauthorized_or_stale_revisions_pause"

@@ -14,7 +14,7 @@ scope:
 depends_on: [I0229]
 acceptance_criteria:
   - "The finding schema_version names a page and a section that exist, held by a test"
-  - "Every published plan, without any one step or edge, with an unreadable time, with revision 0 or of another version, plans nothing on a direct call, signed again or not"
+  - "Every published plan, without any one step or required edge, with an unreadable time, with revision 0 or of another version, plans nothing on a direct call of evaluate, signed again or not; a plan without an edge for the unknown or sos outcome stays valid, and the test names each such edge"
   - "A plan changed after it was signed plans nothing on a direct call"
   - "No plan digest and no trace digest changes"
 validation:

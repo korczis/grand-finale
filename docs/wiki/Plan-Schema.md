@@ -146,8 +146,9 @@ other with `schema_version`. It never guesses.
   again.
 
 Two tests in `crates/gf-engine/tests/` hold this: `every_fixture_plan_keeps_its_digest` pins the
-digest of every published plan, and `a_refused_plan_plans_nothing_whoever_calls` breaks those plans
-and calls the runtime with them directly.
+digest of every published plan, and `a_refused_plan_plans_nothing_when_evaluate_is_called_directly`
+breaks those plans and calls `evaluate` with them directly. A plan without an edge for the `unknown`
+or `sos` outcome stays valid, and the test says so for each such edge; every other break is refused.
 
 ## Example
 
