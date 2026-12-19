@@ -406,10 +406,7 @@ fn finish(open: Open, problems: &mut Vec<String>) -> TestCase {
 /// `panicked at <path>:<line>:<column>` in a Rust panic message, when the path is relative.
 pub fn panic_location(text: &str) -> Option<Location> {
     let rest = &text[text.find("panicked at ")? + "panicked at ".len()..];
-    let spot = rest
-        .split(['\n', ' '])
-        .next()?
-        .trim_end_matches(':');
+    let spot = rest.split(['\n', ' ']).next()?.trim_end_matches(':');
     let mut parts = spot.rsplitn(3, ':');
     let _column = parts.next()?.parse::<u32>().ok()?;
     let line = parts.next()?.parse::<u32>().ok()?;

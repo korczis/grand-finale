@@ -21,5 +21,6 @@ Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1`
 | [limits.rs](limits.rs) | Bounds on untrusted producer output (ADR 0018). A file past a bound is refused with a problem, never read in part and presented as whole. |
 | [model.rs](model.rs) | The `grand-finale.verification/v1` contract: what was tested, where, by which producer, with which result, and how complete that evidence is. |
 | [paths.rs](paths.rs) | Source paths from producer output, made repository-relative or refused. |
+| [validate.rs](validate.rs) | Whole-report validation and the report's canonical digest. |
 
 <!-- readme-index:end -->

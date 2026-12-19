@@ -8,6 +8,7 @@
 //! - [`inventory`]: the nextest list, so a test that never ran is `not_run`.
 //! - [`judge`]: the verdict from the expected matrix.
 //! - [`paths`]: repository-relative paths, or refusal.
+//! - [`validate`]: whole-report checks and the canonical digest.
 //! - [`limits`]: bounds on every input.
 
 pub mod coverage;
@@ -17,3 +18,4 @@ pub mod junit;
 pub mod limits;
 pub mod model;
 pub mod paths;
+pub mod validate;
