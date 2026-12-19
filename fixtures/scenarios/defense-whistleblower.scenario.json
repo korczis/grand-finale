@@ -72,7 +72,9 @@
       "quorum.met",
       "evidence.revocation_unverified",
       "coordination.agreed",
-      "effect.simulated_release"
+      "effect.simulated_release",
+      "effect.acknowledged"
     ]
-  }
+  },
+  "delivery": "acknowledged"
 }

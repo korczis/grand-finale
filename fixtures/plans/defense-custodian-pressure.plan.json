@@ -355,9 +355,10 @@
       "on": "met"
     }
   ],
+  "revocation": "required",
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:5e392c53123d10fc84c91811084bef96bed9e7f1ab6c9b4c27f59110dae45172",
-    "signature": "9469d6bad16c8cad702baab2f19cb746cb207f1e6ad5a7b137b7e8d5c7fb5063b466235331060c0aff4615f70bb84740297a3e807442d4091f275fa3578e7e0c"
+    "digest": "sha256:7a90a9e7546efaea9545ed2a3e9a273519350d9b4e6634b7a3b102b6a4770552",
+    "signature": "61a6cd1c211d6ceffc54c1c04da8204f25ddb323e7b6f25a2fdc77be7a56a2524255ec2c2c2e7235de571cf6650151d8a0aead0cff242476179b57347978c10e"
   }
 }

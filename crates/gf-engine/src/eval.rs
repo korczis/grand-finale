@@ -69,6 +69,10 @@ pub struct Event {
     pub detail: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub evidence: Option<u64>,
+    /// Known to the evaluator alone (semantics 2): what a duress reply set in motion. The
+    /// principal's own device never shows it ([`principal_view`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub sealed: bool,
 }
 
 /// What the runtime would do. Inert: the evaluator never executes it.
@@ -85,6 +89,17 @@ pub struct Intent {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub document: Option<String>,
     pub reason: String,
+    /// Given on a duress reply's track, known to the evaluator alone (semantics 2).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub sealed: bool,
+}
+
+/// What a duress reply set in motion (semantics 2): its own path, deadlines and state, kept apart
+/// from the cycle the principal sees, which closes as after a confirmation.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct DuressTrack {
+    pub status: Status,
+    pub cycle: CycleSummary,
 }
 
 /// Public facts the runtime published that simulated parties respond to.
@@ -173,6 +188,9 @@ pub struct Trace {
     pub events: Vec<Event>,
     pub intents: Vec<Intent>,
     pub requests: Vec<Request>,
+    /// The duress reply's track, when one opened (semantics 2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duress: Option<DuressTrack>,
     /// SHA-256 over GF-CJ1 of everything above: equal digests mean identical decisions.
     pub trace_digest: String,
 }
@@ -205,6 +223,20 @@ struct Entry<'a> {
     ev: &'a Evidence,
     /// The entry as a channel report, read once: every window and every missed one asks for it.
     report: Option<ChannelReport<'a>>,
+    /// Signed by a key revoked before it came (semantics 2): when that revocation was received and
+    /// whether the principal's key signed it. Refused everywhere except on a duress reply's track,
+    /// which a revocation the principal signs after the reply does not bind (review B3).
+    revoked: Option<(Instant, bool)>,
+    /// Signed by the principal's key (semantics 2): a stand-down signal on a duress reply's track.
+    by_principal: bool,
+}
+
+/// A duress reply's track in evaluation: when the reply came, and the first stand-down the
+/// principal's key gave on it, which waits for the friends' corroboration (review B3).
+#[derive(Clone, Copy)]
+struct Track {
+    since: Instant,
+    stand_down: Option<Instant>,
 }
 
 /// A channel report as the engine reads it: the span it speaks of, and whether the channel was healthy
@@ -355,17 +387,53 @@ struct Corroboration {
     /// The stand-down received, waiting for the friends.
     pending: bool,
     contacts: BTreeSet<String>,
+    /// Contacts that wait for revocation data to cover them, and when they came.
+    uncovered: BTreeMap<String, Instant>,
 }
 
-/// Who signs a piece of evidence, so a revoked key is refused whatever it signs.
+/// Who signs a piece of evidence, so a revoked key is refused whatever it signs. A revocation's
+/// signer is known only once it verifies: the ingest asks [`Ev::revocation_valid`].
 fn signer<'a>(plan: &'a Plan, ev: &'a Evidence) -> Option<&'a str> {
     match ev {
         Evidence::Response { verifier, .. } => Some(verifier),
-        Evidence::Attestation { friend, .. } => Some(friend),
+        Evidence::Attestation { friend, .. } | Evidence::Corroboration { friend, .. } => {
+            Some(friend)
+        }
         Evidence::Ack { coordinator, .. } => Some(coordinator),
+        Evidence::RevocationStatus { issuer, .. } => Some(issuer),
         Evidence::Cancel { .. } | Evidence::Sos { .. } => Some(&plan.principal.verifier),
         _ => None,
     }
+}
+
+fn effect_kind(effect: &Effect) -> &'static str {
+    match effect {
+        Effect::SimulatedRelease { .. } => "simulated_release",
+        Effect::SimulatedNotify { .. } => "simulated_notify",
+        Effect::SimulatedPublish { .. } => "simulated_publish",
+        Effect::SafetyNotice { .. } => "simulated_safety_notice",
+    }
+}
+
+/// Why a guarded effect was given, read from the path it took (flags as in
+/// [`gf_model::validate::path_refusal`], which lets a guarded effect follow only verified silence
+/// or a duress reply, each with the friends' quorum). The path of verified silence keeps the words
+/// semantics 1 pinned.
+fn guarded_reason(flags: u8) -> &'static str {
+    if flags & 16 != 0 {
+        "a signed duress reply in the window, friends' quorum met, coordinators agreed, hold passed without a corroborated stand-down"
+    } else {
+        "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+    }
+}
+
+/// `fx-` and 16 lowercase hex digits: what [`effect_id`] makes.
+fn is_effect_id(s: &str) -> bool {
+    s.strip_prefix("fx-").is_some_and(|h| {
+        h.len() == 16
+            && h.bytes()
+                .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+    })
 }
 
 pub fn derive_nonce(digest: &str, cycle: u32, node: &str, purpose: &str) -> String {
@@ -406,8 +474,16 @@ struct Ev<'p> {
     vouched: Vec<Vouched>,
     /// The plan runs under semantics 2 (ADR 0019).
     sem2: bool,
-    /// Every key a valid revocation took away, and when that revocation was received.
-    revoked: BTreeMap<String, Instant>,
+    /// Every key a valid revocation took away: when that revocation was received, and whether
+    /// the principal's key signed it.
+    revoked: BTreeMap<String, (Instant, bool)>,
+    /// The duress reply's track being evaluated, if any.
+    track: Option<Track>,
+    /// The duress reply's track, once evaluated.
+    duress: Option<DuressTrack>,
+    /// When the window of the cycle being evaluated closed (semantics 2, for the words of a late
+    /// reply).
+    window_closed: Option<Instant>,
 }
 
 impl<'p> Ev<'p> {
@@ -431,12 +507,34 @@ impl<'p> Ev<'p> {
             rule: rule.into(),
             detail: detail.into(),
             evidence,
+            sealed: self.track.is_some(),
         });
     }
 
     fn entries_in(&self, from: Instant, to: Instant) -> Vec<usize> {
         (0..self.log.len())
-            .filter(|&i| self.log[i].at >= from && self.log[i].at < to)
+            .filter(|&i| self.log[i].at >= from && self.log[i].at < to && self.live(i))
+            .collect()
+    }
+
+    /// Whether this entry is read: not signed by a revoked key, unless the principal's key
+    /// revoked it after the duress reply whose track is being evaluated (review B3).
+    fn live(&self, i: usize) -> bool {
+        match self.log[i].revoked {
+            None => true,
+            Some((at, by_principal)) => self.track.is_some_and(|t| by_principal && at >= t.since),
+        }
+    }
+
+    /// The nonces of the challenges a cycle issues: what a semantics 2 cancel binds.
+    fn cycle_nonces(&self, cycle: u32) -> Vec<String> {
+        (self.plan.nodes.iter())
+            .filter_map(|n| match &n.spec {
+                NodeSpec::Challenge { purpose, .. } => {
+                    Some(derive_nonce(&self.digest, cycle, &n.id, purpose))
+                }
+                _ => None,
+            })
             .collect()
     }
 
@@ -455,10 +553,12 @@ impl<'p> Ev<'p> {
         }
     }
 
-    fn cancel_valid(&self, cycle: u32, ev: &Evidence) -> Option<Result<(), String>> {
+    fn cancel_valid(&self, cycle: u32, ev: &Evidence, at: Instant) -> Option<Result<(), String>> {
         let Evidence::Cancel {
             cycle: c,
             signature,
+            nonce,
+            expires_at,
         } = ev
         else {
             return None;
@@ -471,10 +571,26 @@ impl<'p> Ev<'p> {
             .verifier(&self.plan.principal.verifier)
             .expect("validated")
             .public_key;
-        Some(
-            verify_statement(pk, &cancel_statement(&self.digest, cycle), signature)
-                .map_err(|e| e.code().into()),
-        )
+        if !self.sem2 {
+            return Some(
+                verify_statement(pk, &cancel_statement(&self.digest, cycle), signature)
+                    .map_err(|e| e.code().into()),
+            );
+        }
+        // Semantics 2: one of this cycle's challenge nonces and an expiry (review M2).
+        let (Some(nonce), Some(expires_at)) = (nonce, expires_at) else {
+            return Some(Err("needs_nonce_and_expiry".into()));
+        };
+        if !self.cycle_nonces(cycle).contains(nonce) {
+            return Some(Err("wrong_nonce".into()));
+        }
+        match parse_instant(expires_at) {
+            Ok(e) if e >= at => {}
+            Ok(_) => return Some(Err("expired".into())),
+            Err(_) => return Some(Err("bad_time".into())),
+        }
+        let st = cancel_statement_v2(&self.plan.id, &self.digest, cycle, nonce, expires_at);
+        Some(verify_statement(pk, &st, signature).map_err(|e| e.code().into()))
     }
 
     fn sos_valid(&self, cycle: u32, ev: &Evidence) -> Option<Result<(), String>> {
@@ -506,22 +622,46 @@ impl<'p> Ev<'p> {
         &self,
         cycle: u32,
         ev: &Evidence,
-    ) -> Option<Result<(&'static str, &'static str), String>> {
+        at: Instant,
+    ) -> Option<Result<(&'static str, String), String>> {
         match ev {
-            Evidence::Cancel { .. } => Some(self.cancel_valid(cycle, ev)?.map(|_| {
+            Evidence::Cancel { .. } => Some(self.cancel_valid(cycle, ev, at)?.map(|_| {
                 (
                     "cancel.stand_down",
-                    "the principal's signed stand-down for this cycle",
+                    "the principal's signed stand-down for this cycle".to_string(),
                 )
             })),
-            Evidence::Response { .. } => {
+            Evidence::Response { channel, .. } => {
                 let ok = self.challenges.values().any(|ch| {
                     matches!(
                         self.check_response(cycle, ch, ch.expires, ev, false),
                         Ok((_, false))
                     )
                 });
-                ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))
+                if !ok {
+                    return None;
+                }
+                if !self.sem2 {
+                    return Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down".to_string())));
+                }
+                // Semantics 2: whoever holds the plan computes a code, so a late reply stands a
+                // cycle down only as a signature (review M2).
+                let signed = (self.plan.channel(channel))
+                    .is_some_and(|c| c.proof == ResponseProof::Signature);
+                if !signed {
+                    return Some(Err("code_is_not_a_stand_down".into()));
+                }
+                // Told by its own timing: the window may have closed early, at a reply.
+                let detail = match self.window_closed {
+                    Some(w) => format!(
+                        "a signed reply to this cycle's challenge, received {} after the cycle's window closed at {}: it stands the cycle down",
+                        format_span(at - w),
+                        format_instant(w)
+                    ),
+                    None => "a signed reply to this cycle's challenge: it stands the cycle down"
+                        .to_string(),
+                };
+                Some(Ok(("evidence.accepted.late_confirmation", detail)))
             }
             _ => None,
         }
@@ -617,6 +757,9 @@ impl<'p> Ev<'p> {
         summary: &mut CycleSummary,
     ) -> Option<End> {
         for i in positions {
+            if !self.live(i) {
+                continue;
+            }
             if let Some(at) = self.cancel_among(cycle, node, i..i + 1) {
                 return Some(End::Cancelled { at });
             }
@@ -635,8 +778,11 @@ impl<'p> Ev<'p> {
         positions: std::ops::Range<usize>,
     ) -> Option<Instant> {
         for i in positions {
+            if !self.live(i) {
+                continue;
+            }
             let (seq, at) = (self.log[i].seq, self.log[i].at);
-            match self.stand_down(cycle, self.log[i].ev) {
+            match self.stand_down(cycle, self.log[i].ev, at) {
                 Some(Ok((rule, detail))) => {
                     self.ev(
                         at,
@@ -662,20 +808,27 @@ impl<'p> Ev<'p> {
     fn refuse_stand_down(&mut self, cycle: u32, node: &str, position: usize, code: &str) {
         let (seq, at) = (self.log[position].seq, self.log[position].at);
         let second = format_instant(at);
+        let sealed = self.track.is_some();
         let told = (self.events.iter().rev())
             .take_while(|e| e.at == second)
-            .any(|e| e.evidence == Some(seq));
+            .any(|e| e.evidence == Some(seq) && e.sealed == sealed);
         if told {
             return;
         }
         let rule = format!("evidence.rejected.{code}");
+        let detail = match code {
+            "code_is_not_a_stand_down" => {
+                "a late reply by code stands nothing down under semantics 2: whoever holds the plan can compute the code"
+            }
+            _ => "cancellation does not verify for this cycle",
+        };
         self.ev(
             at,
             Some(cycle),
             Some(node),
             "rejected",
             &rule,
-            "cancellation does not verify for this cycle",
+            detail,
             Some(seq),
         );
     }
@@ -763,7 +916,10 @@ impl<'p> Ev<'p> {
                     verifier,
                     expires_at,
                 );
-                if duress && proves(&agreed).is_ok() {
+                // A code is derived from the statement, so whoever holds the plan computes the
+                // duress code as well: a duress reply counts only as a signature (review B1).
+                let signed = chan.proof == ResponseProof::Signature;
+                if duress && signed && proves(&agreed).is_ok() {
                     return Ok((channel.clone(), true));
                 }
                 Err(code)
@@ -776,7 +932,7 @@ impl<'p> Ev<'p> {
         self.log.iter().any(|e| {
             e.at >= a
                 && e.at <= by
-                && matches!(e.ev, Evidence::RevocationStatus { from, to, complete: true }
+                && matches!(e.ev, Evidence::RevocationStatus { from, to, complete: true, .. }
                     if parse_instant(from).is_ok_and(|f| f <= a)
                         && parse_instant(to).is_ok_and(|t| a < t))
         })
@@ -786,25 +942,66 @@ impl<'p> Ev<'p> {
         self.sem2 && self.plan.revocation == Some(RevocationPolicy::Required)
     }
 
-    /// Whether `who`'s key was revoked by `t`.
+    /// Whether `who`'s key was revoked by `t`. On a duress reply's track, a revocation the
+    /// principal's key signed after the reply binds nothing (review B3).
     fn revoked_by(&self, who: &str, t: Instant) -> bool {
-        self.revoked.get(who).is_some_and(|r| *r <= t)
+        self.revoked.get(who).is_some_and(|(r, by_principal)| {
+            *r <= t && !self.track.is_some_and(|tr| *by_principal && *r >= tr.since)
+        })
     }
 
     /// A revocation verifies when the revoked key signed it, or the principal for a friend's or a
-    /// coordinator's key.
-    fn revocation_valid(&self, verifier: &str, signature: &str) -> Result<(), String> {
+    /// coordinator's key, within [`REVOCATION_FRESH`] of the time it names. `Ok(true)` when the
+    /// principal's key signed it (its own revocation included).
+    fn revocation_valid(
+        &self,
+        verifier: &str,
+        issued_at: &str,
+        signature: &str,
+        at: Instant,
+    ) -> Result<bool, String> {
         let v = self.plan.verifier(verifier).ok_or("unknown_verifier")?;
-        let st = revoke_statement(&self.plan.id, &self.digest, verifier);
+        let issued = parse_instant(issued_at).map_err(|_| "bad_time")?;
+        if at < issued {
+            return Err("not_yet_valid".into());
+        }
+        if at > issued + REVOCATION_FRESH {
+            return Err("expired".into());
+        }
+        let st = revoke_statement(&self.plan.id, verifier, issued_at);
         let own = verify_statement(&v.public_key, &st, signature);
         if own.is_ok() || v.role == Role::Principal {
-            return own.map_err(|e| e.code().to_string());
+            return own
+                .map(|_| v.role == Role::Principal)
+                .map_err(|e| e.code().to_string());
         }
         let principal = self
             .plan
             .verifier(&self.plan.principal.verifier)
             .ok_or("unknown_verifier")?;
-        verify_statement(&principal.public_key, &st, signature).map_err(|e| e.code().to_string())
+        verify_statement(&principal.public_key, &st, signature)
+            .map(|_| true)
+            .map_err(|e| e.code().to_string())
+    }
+
+    /// A revocation status counts only when a coordinator of the plan signed it (review WIP).
+    fn status_valid(&self, ev: &Evidence) -> Result<(), String> {
+        let Evidence::RevocationStatus {
+            issuer,
+            from,
+            to,
+            complete,
+            signature,
+        } = ev
+        else {
+            return Ok(());
+        };
+        let v = self.plan.verifier(issuer).ok_or("unknown_verifier")?;
+        if v.role != Role::Coordinator {
+            return Err("not_registered_coordinator".into());
+        }
+        let st = revocation_status_statement(&self.plan.id, issuer, from, to, *complete);
+        verify_statement(&v.public_key, &st, signature).map_err(|e| e.code().to_string())
     }
 
     /// The decision of a window over [from, to) that ended without a confirmation: as soon as every
@@ -848,12 +1045,9 @@ impl<'p> Ev<'p> {
     }
 
     fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End {
-        let plan = self.plan;
-        let mut t = open;
-        let mut node = plan.schedule().expect("validated").id.clone();
+        let node = self.plan.schedule().expect("validated").id.clone();
         self.challenges.clear();
-        let mut attests: BTreeMap<String, AttestResult> = BTreeMap::new();
-        let mut path: Vec<(String, String, String)> = Vec::new();
+        self.window_closed = None;
         self.ev(
             open,
             Some(k),
@@ -863,6 +1057,22 @@ impl<'p> Ev<'p> {
             format!("cycle {k} opened"),
             None,
         );
+        self.walk(k, missed, node, open, Vec::new(), summary)
+    }
+
+    /// Walk the plan from `node` at `t` along the path taken so far: a cycle from its schedule,
+    /// or a duress reply's track from the window's `duress` edge.
+    fn walk(
+        &mut self,
+        k: u32,
+        missed: u32,
+        mut node: String,
+        mut t: Instant,
+        mut path: Vec<(String, String, String)>,
+        summary: &mut CycleSummary,
+    ) -> End {
+        let plan = self.plan;
+        let mut attests: BTreeMap<String, AttestResult> = BTreeMap::new();
         for _ in 0..plan.nodes.len() + 1 {
             let n = plan.node(&node).expect("edges are validated");
             let kind = n.spec.kind();
@@ -931,6 +1141,7 @@ impl<'p> Ev<'p> {
                                 "fresh challenge for cycle {k} on {}",
                                 channels.join(", ")
                             ),
+                            sealed: false,
                         });
                         self.ev(
                             t,
@@ -954,6 +1165,7 @@ impl<'p> Ev<'p> {
                     let takes_duress = self.sem2 && *duress;
                     let dur = parse_span(duration).expect("validated");
                     let (ws, we) = (t, t + dur);
+                    self.window_closed = Some(we);
                     summary
                         .deadlines
                         .insert(format!("{node}.window_end"), format_instant(we));
@@ -975,10 +1187,24 @@ impl<'p> Ev<'p> {
                         return self.route(k, &node, "unknown", t, &mut path, summary);
                     };
                     let ch = &ch;
+                    // A valid duress reply anywhere in the window opens its track, whatever came
+                    // first: a confirmation (perhaps a code whoever holds the plan computed) never
+                    // discards it. The principal's own view then goes on as for a confirmation.
+                    if takes_duress && self.track.is_none() && self.duress.is_none() {
+                        let first = self.entries_in(ws, we).into_iter().find(|&i| {
+                            matches!(self.log[i].ev, Evidence::Response { .. })
+                                && matches!(
+                                    self.check_response(k, ch, we, self.log[i].ev, true),
+                                    Ok((_, true))
+                                )
+                        });
+                        if let Some(i) = first {
+                            self.open_track(k, missed, &node, i, &path);
+                        }
+                    }
                     let mut confirmed_on: BTreeSet<String> = BTreeSet::new();
                     let mut confirmed_at = None;
                     let mut sos_at = None;
-                    let mut duress_at = None;
                     let (mut activity, mut rejected) = (0i64, 0i64);
                     // Ingest keeps every copy of an SOS, so a refused one delivered again is told
                     // apart here: a policy reads how many refusals a window saw.
@@ -988,7 +1214,7 @@ impl<'p> Ev<'p> {
                         // so an outage in an earlier one is noted here and acts at the end.
                         self.note_outage(k, Some(&node), i);
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
-                        match self.cancel_valid(k, ev) {
+                        match self.cancel_valid(k, ev, at) {
                             Some(Ok(())) => {
                                 self.ev(
                                     at,
@@ -1060,21 +1286,10 @@ impl<'p> Ev<'p> {
                         }
                         match ev {
                             Evidence::Response { channel, .. } => {
+                                // A duress reply reads here exactly as a confirmation: its track
+                                // was opened above, apart from what the principal sees.
                                 match self.check_response(k, ch, we, ev, takes_duress) {
-                                    Ok((c, true)) => {
-                                        self.ev(
-                                            at,
-                                            Some(k),
-                                            Some(&node),
-                                            "accepted",
-                                            "evidence.accepted.duress_reply",
-                                            format!("the reply agreed beforehand for duress, on {c}: it proves only that this signal came for this challenge"),
-                                            Some(seq),
-                                        );
-                                        duress_at = Some(at);
-                                        break;
-                                    }
-                                    Ok((c, false)) => {
+                                    Ok((c, _)) => {
                                         if confirmed_on.insert(c.clone()) {
                                             self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));
                                         } else {
@@ -1151,6 +1366,14 @@ impl<'p> Ev<'p> {
                             _ => {}
                         }
                     }
+                    // A reply signed by a revoked key was refused on receipt; the window counts it
+                    // among its refusals too (D13).
+                    rejected += (0..self.log.len())
+                        .filter(|&i| {
+                            let e = &self.log[i];
+                            e.at >= ws && e.at < we && e.by_principal && !self.live(i)
+                        })
+                        .count() as i64;
                     if let Some(at) = sos_at {
                         t = at;
                         self.ev(
@@ -1165,21 +1388,9 @@ impl<'p> Ev<'p> {
                         // A call for help stands on no silence: no report about a channel stops it.
                         self.vouched.clear();
                         "sos".into()
-                    } else if let Some(at) = duress_at {
-                        t = at;
-                        self.ev(
-                            at,
-                            Some(k),
-                            Some(&node),
-                            "outcome",
-                            "window.duress",
-                            "the reply agreed for duress: only a class A notice or a class C effect to recipients the action names may follow, never a publication",
-                            None,
-                        );
-                        self.vouched.clear();
-                        "duress".into()
                     } else if let Some(at) = confirmed_at {
                         t = at;
+                        self.window_closed = Some(at);
                         self.ev(
                             at,
                             Some(k),
@@ -1381,6 +1592,12 @@ impl<'p> Ev<'p> {
                         .deadlines
                         .insert(format!("{node}.escalation_end"), format_instant(ee));
                     let nonce = derive_nonce(&self.digest, k, &node, "escalation");
+                    // A friend whose key is revoked is asked nothing more (D15); the threshold
+                    // stays what the plan says.
+                    let friends: Vec<String> = (friends.iter())
+                        .filter(|f| !self.revoked_by(f, es))
+                        .cloned()
+                        .collect();
                     if !self.requests.iter().any(|r| matches!(r, Request::Escalation { cycle, node: n2, .. } if *cycle == k && n2 == &node)) {
                         self.requests.push(Request::Escalation { cycle: k, node: node.clone(), nonce: nonce.clone(), friends: friends.clone(), opened_at: format_instant(es), expires_at: format_instant(ee) });
                         self.intents.push(Intent {
@@ -1392,6 +1609,7 @@ impl<'p> Ev<'p> {
                             recipients: friends.clone(),
                             document: None,
                             reason: format!("escalation to {} registered friend(s) until {}", friends.len(), format_instant(ee)),
+                            sealed: false,
                         });
                         self.ev(es, Some(k), Some(&node), "request", "attestation.escalated", format!("registered friends asked to attest until {}", format_instant(ee)), None);
                     }
@@ -1400,7 +1618,10 @@ impl<'p> Ev<'p> {
                     let mut contact_at = None;
                     for i in self.entries_in(es, ee) {
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
-                        match self.stand_down(k, ev) {
+                        if self.track_stand_down(k, &node, i) {
+                            continue;
+                        }
+                        match self.stand_down(k, ev, at) {
                             Some(Ok((rule, detail))) => {
                                 self.ev(
                                     at,
@@ -1990,13 +2211,18 @@ impl<'p> Ev<'p> {
                     threshold: *threshold as usize,
                     nonce,
                     expires_at: expires,
-                    pending: false,
+                    // A stand-down the principal's key gave earlier on a duress reply's track
+                    // waits here for the friends.
+                    pending: self.track.is_some_and(|tr| tr.stand_down.is_some()),
                     contacts: BTreeSet::new(),
+                    uncovered: BTreeMap::new(),
                 })
             }
             _ => None,
         };
         let mut agreed_at = None;
+        // The log positions the rounds read: a corroboration is read once (semantics 2).
+        let mut read_to = 0;
         let mut why_failed = String::new();
         let mut ended = t;
         for r in 0..coord.rounds {
@@ -2038,7 +2264,7 @@ impl<'p> Ev<'p> {
                         return end;
                     }
                 } else {
-                    match self.stand_down(k, ev) {
+                    match self.stand_down(k, ev, at) {
                         Some(Ok((rule, detail))) => {
                             self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
                             return End::Cancelled { at };
@@ -2189,6 +2415,7 @@ impl<'p> Ev<'p> {
                 }
                 if proceed.len() as u32 >= coord.threshold {
                     agreed_at = Some(at);
+                    read_to = i + 1;
                     break;
                 }
             }
@@ -2261,10 +2488,25 @@ impl<'p> Ev<'p> {
             format!("coordinators agree; hold until {}", format_instant(he)),
             None,
         );
+        if self.sem2 {
+            self.ev(
+                agreed,
+                Some(k),
+                Some(node),
+                "status",
+                "effect.prepared",
+                format!(
+                    "{}: prepared for the simulated carrier, given at the end of the hold",
+                    effect_id(&self.digest, k, node, effect_kind(effect))
+                ),
+                None,
+            );
+        }
         // The end of the hold is inside: a tie goes to the stop.
         let held =
             self.log.partition_point(|e| e.at < agreed)..self.log.partition_point(|e| e.at <= he);
         if let Some(c) = corr.as_mut() {
+            let held = held.start.max(if self.sem2 { read_to } else { 0 })..held.end;
             for i in held {
                 if let Some(end) = self.corroborated(k, node, i, c) {
                     return end;
@@ -2300,12 +2542,42 @@ impl<'p> Ev<'p> {
                 );
             }
         }
-        // A publication follows only a cycle with no refused evidence and no late outage.
+        // Silence proves nothing once the principal's own key is revoked: the principal could no
+        // longer answer. A guarded effect on a path that is not a duress reply's pauses as
+        // unknown (review M1); a class A notice may still go.
+        let principal = plan.principal.verifier.as_str();
+        if self.sem2
+            && self.track.is_none()
+            && effect.class().guarded()
+            && self.revoked_by(principal, he)
+        {
+            return self.refuse_effect(
+                k,
+                node,
+                he,
+                summary,
+                "principal.revoked",
+                "the principal's own key is revoked, so silence proves nothing: unknown, safe pause until a new signed revision".into(),
+                "the principal's key is revoked",
+            );
+        }
+        // A publication follows only a cycle with no refused evidence, no late outage and every
+        // escalation notice delivered.
         if self.sem2 && class_d {
-            let tainted = self.events.iter().any(|e| {
-                e.cycle == Some(k)
-                    && (e.kind == "rejected" || e.rule == "evidence.accepted.late_outage")
+            let notices: BTreeSet<String> = (self.intents.iter())
+                .filter(|i| i.cycle == k && i.kind == "simulated_escalation_notice")
+                .map(|i| i.effect_id.clone())
+                .collect();
+            let undelivered = self.log.iter().any(|e| {
+                e.at <= he
+                    && matches!(e.ev, Evidence::Delivery { effect, state }
+                        if notices.contains(effect) && *state != DeliveryState::Acknowledged)
             });
+            let tainted = undelivered
+                || self.events.iter().any(|e| {
+                    e.cycle == Some(k)
+                        && (e.kind == "rejected" || e.rule == "evidence.accepted.late_outage")
+                });
             if tainted {
                 return self.refuse_effect(
                     k,
@@ -2318,45 +2590,20 @@ impl<'p> Ev<'p> {
                 );
             }
         }
-        const GUARDED: &str = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down";
-        let (kind, recipients, document, reason) = match effect {
+        let guarded = guarded_reason(flags);
+        let kind = effect_kind(effect);
+        let (recipients, document, reason) = match effect {
             Effect::SimulatedRelease {
                 document,
                 recipients,
-            } => (
-                "simulated_release",
-                recipients.clone(),
-                Some(document.clone()),
-                GUARDED,
-            ),
-            Effect::SimulatedNotify { recipients, .. } => {
-                ("simulated_notify", recipients.clone(), None, GUARDED)
+            } => (recipients.clone(), Some(document.clone()), guarded),
+            Effect::SimulatedNotify { recipients, .. } => (recipients.clone(), None, guarded),
+            Effect::SimulatedPublish { document } => (Vec::new(), Some(document.clone()), guarded),
+            Effect::SafetyNotice { recipients, reason } => {
+                (recipients.clone(), None, reason.message())
             }
-            Effect::SimulatedPublish { document } => (
-                "simulated_publish",
-                Vec::new(),
-                Some(document.clone()),
-                GUARDED,
-            ),
-            Effect::SafetyNotice { recipients, reason } => (
-                "simulated_safety_notice",
-                recipients.clone(),
-                None,
-                reason.message(),
-            ),
         };
         let id = effect_id(&self.digest, k, node, kind);
-        if self.sem2 {
-            self.ev(
-                he,
-                Some(k),
-                Some(node),
-                "status",
-                "effect.prepared",
-                format!("{id}: prepared for the simulated carrier"),
-                None,
-            );
-        }
         self.intents.push(Intent {
             effect_id: id.clone(),
             kind: kind.into(),
@@ -2366,6 +2613,7 @@ impl<'p> Ev<'p> {
             recipients,
             document,
             reason: reason.into(),
+            sealed: false,
         });
         self.ev(
             he,
@@ -2392,13 +2640,14 @@ impl<'p> Ev<'p> {
                 format!("{id}: handed to the simulated carrier"),
                 None,
             );
-            self.deliver(k, node, &id, he, fallback);
+            let plain = corr.is_none();
+            self.deliver(k, node, &id, he, fallback, plain);
         }
         // A stand-down received after the effect is recorded, never rewrites history.
         let late: Vec<(u64, Instant)> = self
             .log
             .iter()
-            .filter(|e| e.at > he && matches!(self.stand_down(k, e.ev), Some(Ok(_))))
+            .filter(|e| e.at > he && matches!(self.stand_down(k, e.ev, e.at), Some(Ok(_))))
             .map(|e| (e.seq, e.at))
             .collect();
         for (seq, at) in late {
@@ -2432,6 +2681,188 @@ impl<'p> Ev<'p> {
 }
 
 impl<'p> Ev<'p> {
+    /// Open the track of a duress reply (log position `i`) received in `window`: the path from the
+    /// window's `duress` edge, evaluated apart from the cycle the principal sees (review B1). Its
+    /// events and intents are sealed: the evaluator knows them, the principal's own view does
+    /// not show them. One track per run.
+    fn open_track(
+        &mut self,
+        k: u32,
+        missed: u32,
+        window: &str,
+        i: usize,
+        path: &[(String, String, String)],
+    ) {
+        let (seq, at) = (self.log[i].seq, self.log[i].at);
+        let (e0, i0) = (self.events.len(), self.intents.len());
+        let channel = match self.log[i].ev {
+            Evidence::Response { channel, .. } => channel.clone(),
+            _ => String::new(),
+        };
+        let saved = (
+            std::mem::take(&mut self.vouched),
+            self.last_window,
+            self.window_closed,
+        );
+        self.track = Some(Track {
+            since: at,
+            stand_down: None,
+        });
+        self.ev(
+            at,
+            Some(k),
+            Some(window),
+            "accepted",
+            "evidence.accepted.duress_reply",
+            format!("the reply agreed beforehand for duress, signed on {channel}: it proves only that this signal came for this challenge"),
+            Some(seq),
+        );
+        self.ev(
+            at,
+            Some(k),
+            Some(window),
+            "outcome",
+            "window.duress",
+            "the reply agreed for duress: a class A notice, or a class C effect to recipients the action names after the friends' quorum, may follow, never a publication",
+            None,
+        );
+        self.window_closed = Some(at);
+        let mut summary = CycleSummary {
+            cycle: k,
+            opened_at: format_instant(at),
+            path: vec![],
+            result: "pending".into(),
+            closed_at: None,
+            deadlines: BTreeMap::new(),
+        };
+        let mut tpath = path.to_vec();
+        let end = match self.next(k, window, "duress", at, &mut tpath, &mut summary) {
+            Ok(to) => self.walk(k, missed, to, at, tpath, &mut summary),
+            Err(end) => end,
+        };
+        (self.vouched, self.last_window, self.window_closed) = saved;
+        self.track = None;
+        let (state, reason, node, deadline, closed) = match end {
+            End::Pending {
+                node,
+                deadline,
+                why,
+            } => ("awaiting", why, Some(node), Some(deadline), None),
+            End::Paused { node, reason } => ("paused", reason, Some(node), None, None),
+            End::Effected { at } => (
+                "effected",
+                "the simulated effect of the duress reply was produced".into(),
+                None,
+                None,
+                Some(at),
+            ),
+            End::Cancelled { at } => (
+                "cancelled",
+                "stood down with the listed friends' corroboration".into(),
+                None,
+                None,
+                Some(at),
+            ),
+            End::Completed { result, at } => (
+                match result {
+                    CycleResult::Confirmed => "confirmed",
+                    CycleResult::Missed => "missed",
+                },
+                "the duress reply's track closed without an effect".into(),
+                None,
+                None,
+                Some(at),
+            ),
+        };
+        summary.result = state.into();
+        summary.closed_at = closed.map(format_instant);
+        // A track that ended says so at its end; one still waiting is told by `Trace::duress`
+        // alone, so the trace only grows as the clock moves.
+        if let Some(end) = closed {
+            self.track = Some(Track {
+                since: at,
+                stand_down: None,
+            });
+            self.ev(
+                end,
+                Some(k),
+                node.as_deref(),
+                "status",
+                &format!("duress.track_{state}"),
+                reason.clone(),
+                None,
+            );
+            self.track = None;
+        }
+        debug_assert!(self.events[e0..].iter().all(|e| e.sealed));
+        for x in &mut self.intents[i0..] {
+            x.sealed = true;
+        }
+        self.duress = Some(DuressTrack {
+            status: Status {
+                state: state.into(),
+                reason,
+                cycle: Some(k),
+                node,
+                next_deadline: deadline.map(format_instant),
+            },
+            cycle: summary,
+        });
+    }
+
+    /// On a duress reply's track, entry `i` as a stand-down the principal's key gave: a valid
+    /// cancel or signed late reply, or a revocation the principal's key signed after the reply.
+    /// Neither stops the track alone; the first is recorded as waiting for corroboration
+    /// (review B3). True when the entry was one.
+    fn track_stand_down(&mut self, k: u32, node: &str, i: usize) -> bool {
+        let Some(track) = self.track else {
+            return false;
+        };
+        let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
+        let said = match ev {
+            Evidence::Revocation { verifier, .. } if self.log[i].by_principal && at >= track.since => {
+                Some(format!("a revocation of {verifier} signed by the principal's key while a duress action is open: read as a stand-down"))
+            }
+            _ => match self.stand_down(k, ev, at) {
+                Some(Ok((_, detail))) => Some(detail),
+                Some(Err(code)) if code != "wrong_cycle" => {
+                    self.refuse_stand_down(k, node, i, &code);
+                    None
+                }
+                _ => None,
+            },
+        };
+        let Some(detail) = said else {
+            return false;
+        };
+        if track.stand_down.is_none() {
+            self.track = Some(Track {
+                stand_down: Some(at),
+                ..track
+            });
+            self.ev(
+                at,
+                Some(k),
+                Some(node),
+                "accepted",
+                "cancel.awaiting_corroboration",
+                format!("{detail}: on a duress reply's track it stops the action only with the listed friends' corroboration"),
+                Some(seq),
+            );
+        } else {
+            self.ev(
+                at,
+                Some(k),
+                Some(node),
+                "ignored",
+                "evidence.counted_once",
+                "another stand-down while one waits for corroboration",
+                Some(seq),
+            );
+        }
+        true
+    }
+
     /// An action that may not give its effect: the reason in the trace, a safe pause.
     #[allow(clippy::too_many_arguments)]
     fn refuse_effect(
@@ -2461,8 +2892,28 @@ impl<'p> Ev<'p> {
     /// listed friends' contact attestations for this cycle, and stops the action with the last
     /// one it needs.
     fn corroborated(&mut self, k: u32, node: &str, i: usize, c: &mut Corroboration) -> Option<End> {
+        // An entry signed by a revoked key was refused when it came, and counts for nothing here.
+        if !self.live(i) {
+            return None;
+        }
         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
-        match self.stand_down(k, ev) {
+        // On a duress reply's track a revocation the principal's key signed after the reply is
+        // a stand-down too (review B3).
+        let coerced = matches!(ev, Evidence::Revocation { .. })
+            && self.log[i].by_principal
+            && self.track.is_some_and(|t| at >= t.since);
+        let said = if coerced {
+            let Evidence::Revocation { verifier, .. } = ev else {
+                unreachable!()
+            };
+            Some(Ok((
+                "",
+                format!("a revocation of {verifier} signed by the principal's key while a duress action is open: read as a stand-down"),
+            )))
+        } else {
+            self.stand_down(k, ev, at)
+        };
+        match said {
             Some(Ok((_, detail))) if !c.pending => {
                 c.pending = true;
                 self.ev(
@@ -2491,12 +2942,35 @@ impl<'p> Ev<'p> {
             Some(Err(code)) if code != "wrong_cycle" => self.refuse_stand_down(k, node, i, &code),
             _ => {}
         }
-        if let Evidence::Attestation {
+        // Revocation data that comes later covers a contact it waited for.
+        if matches!(ev, Evidence::RevocationStatus { .. }) {
+            let waiting: Vec<(String, Instant)> =
+                c.uncovered.iter().map(|(f, a)| (f.clone(), *a)).collect();
+            for (friend, a) in waiting {
+                if self.revocation_covered(a, at) {
+                    c.uncovered.remove(&friend);
+                    c.contacts.insert(friend.clone());
+                    self.ev(
+                        at,
+                        Some(k),
+                        Some(node),
+                        "accepted",
+                        "attestation.corroborates",
+                        format!(
+                            "{friend} attests contact, now covered by revocation data ({}/{})",
+                            c.contacts.len(),
+                            c.threshold
+                        ),
+                        Some(seq),
+                    );
+                }
+            }
+        }
+        if let Evidence::Corroboration {
             friend,
             cycle,
+            action,
             nonce,
-            observation,
-            basis_digest,
             expires_at,
             signature,
         } = ev
@@ -2509,6 +2983,9 @@ impl<'p> Ev<'p> {
                     if *cycle != k {
                         return Err("wrong_cycle".into());
                     }
+                    if action != node {
+                        return Err("wrong_action".into());
+                    }
                     if nonce != &c.nonce {
                         return Err("wrong_nonce".into());
                     }
@@ -2520,13 +2997,13 @@ impl<'p> Ev<'p> {
                         .verifier(friend)
                         .ok_or("unknown_verifier")?
                         .public_key;
-                    let st = attestation_statement(
+                    let st = corroborate_statement(
+                        &self.plan.id,
                         &self.digest,
                         k,
+                        action,
                         nonce,
                         friend,
-                        *observation,
-                        basis_digest,
                         expires_at,
                     );
                     verify_statement(pk, &st, signature).map_err(|e| e.code().to_string())
@@ -2538,40 +3015,50 @@ impl<'p> Ev<'p> {
                         Some(node),
                         "rejected",
                         &format!("evidence.rejected.{code}"),
-                        format!("attestation by {friend} rejected: {code}"),
+                        format!("corroboration by {friend} rejected: {code}"),
                         Some(seq),
                     ),
-                    Ok(()) if *observation != Observation::Contact => self.ev(
-                        at,
-                        Some(k),
-                        Some(node),
-                        "ignored",
-                        "evidence.ignored.not_contact",
-                        format!("{friend} attests no contact: it corroborates no stand-down"),
-                        Some(seq),
-                    ),
-                    Ok(()) if c.contacts.insert(friend.clone()) => self.ev(
-                        at,
-                        Some(k),
-                        Some(node),
-                        "accepted",
-                        "attestation.corroborates",
-                        format!(
-                            "{friend} attests contact ({}/{})",
-                            c.contacts.len(),
-                            c.threshold
-                        ),
-                        Some(seq),
-                    ),
-                    Ok(()) => self.ev(
-                        at,
-                        Some(k),
-                        Some(node),
-                        "ignored",
-                        "evidence.counted_once",
-                        format!("{friend} already attested; counted once"),
-                        Some(seq),
-                    ),
+                    Ok(()) if c.contacts.contains(friend) || c.uncovered.contains_key(friend) => {
+                        self.ev(
+                            at,
+                            Some(k),
+                            Some(node),
+                            "ignored",
+                            "evidence.counted_once",
+                            format!("{friend} already corroborated; counted once"),
+                            Some(seq),
+                        )
+                    }
+                    // Under `revocation: required` a contact counts once complete revocation data
+                    // covers it, like any other signed statement (review M3).
+                    Ok(()) if self.revocation_required() && !self.revocation_covered(at, at) => {
+                        c.uncovered.insert(friend.clone(), at);
+                        self.ev(
+                            at,
+                            Some(k),
+                            Some(node),
+                            "ignored",
+                            "evidence.revocation_unverified",
+                            format!("{friend}'s corroboration waits for complete revocation data that covers it"),
+                            Some(seq),
+                        );
+                    }
+                    Ok(()) => {
+                        c.contacts.insert(friend.clone());
+                        self.ev(
+                            at,
+                            Some(k),
+                            Some(node),
+                            "accepted",
+                            "attestation.corroborates",
+                            format!(
+                                "{friend} attests contact ({}/{})",
+                                c.contacts.len(),
+                                c.threshold
+                            ),
+                            Some(seq),
+                        )
+                    }
                 }
             }
         }
@@ -2596,15 +3083,31 @@ impl<'p> Ev<'p> {
     /// What the simulated carrier reported about an effect given at `he` (ADR 0019 decision 8).
     /// The first report decides; after `unclear` nothing is retried, after `failed` a declared
     /// fallback runs once, and a later acknowledgment of the first delivery is recorded.
-    fn deliver(&mut self, k: u32, node: &str, id: &str, he: Instant, fallback: Option<&Fallback>) {
+    fn deliver(
+        &mut self,
+        k: u32,
+        node: &str,
+        id: &str,
+        he: Instant,
+        fallback: Option<&Fallback>,
+        plain: bool,
+    ) {
         let fb_id = effect_id(&self.digest, k, node, "simulated_fallback");
         let mut first: Option<DeliveryState> = None;
         let mut fell_back = false;
+        // Reports on this run's other effects (a friend's escalation notice) are theirs.
+        let others: BTreeSet<String> = (self.intents.iter())
+            .filter(|i| i.effect_id != id)
+            .map(|i| i.effect_id.clone())
+            .collect();
         for i in self.log.partition_point(|e| e.at < he)..self.log.len() {
             let (seq, at) = (self.log[i].seq, self.log[i].at);
             let Evidence::Delivery { effect, state } = self.log[i].ev else {
                 continue;
             };
+            if others.contains(effect) && effect != &fb_id {
+                continue;
+            }
             let (rule, detail): (String, String) = if effect == id {
                 let said = match (first, state) {
                     (None, DeliveryState::Acknowledged) => {
@@ -2628,11 +3131,22 @@ impl<'p> Ev<'p> {
                         "effect.reconciled",
                         "a later acknowledgment reconciles the delivery",
                     ),
+                    // Semantics 2: a failure reconciles an unclear delivery, and may start the
+                    // fallback (review M5).
+                    (Some(DeliveryState::Unclear), DeliveryState::Failed) if self.sem2 => (
+                        "effect.delivery_failed",
+                        "a later report reconciles the unclear delivery as failed",
+                    ),
                     (Some(_), _) => (
                         "evidence.ignored.delivery_repeated",
                         "a later report changes nothing already decided",
                     ),
                 };
+                let reconciled_failed =
+                    first == Some(DeliveryState::Unclear) && said.0 == "effect.delivery_failed";
+                if reconciled_failed {
+                    first = None;
+                }
                 let first_report = first.is_none();
                 if said.0 == "effect.reconciled" {
                     first = Some(DeliveryState::Acknowledged);
@@ -2655,6 +3169,44 @@ impl<'p> Ev<'p> {
                 );
                 if first_report && *state == DeliveryState::Failed {
                     if let Some(fb) = fallback {
+                        // A new effect with its own deadline, that re-reads the stand-downs
+                        // received since the primary one started (review M5).
+                        let within = (fb.within.as_deref())
+                            .or(self.sem2.then_some(FALLBACK_WITHIN))
+                            .and_then(|w| parse_span(w).ok());
+                        if let Some(w) = within.filter(|w| at > he + w) {
+                            self.ev(
+                                at,
+                                Some(k),
+                                Some(node),
+                                "ignored",
+                                "effect.fallback_expired",
+                                format!("{fb_id}: the failure came more than {} after the delivery started: no fallback", format_span(w)),
+                                Some(seq),
+                            );
+                            continue;
+                        }
+                        let stood_down = self.sem2
+                            && plain
+                            && (self.log.partition_point(|e| e.at <= he)..i).any(|j| {
+                                self.live(j)
+                                    && matches!(
+                                        self.stand_down(k, self.log[j].ev, self.log[j].at),
+                                        Some(Ok(_))
+                                    )
+                            });
+                        if stood_down {
+                            self.ev(
+                                at,
+                                Some(k),
+                                Some(node),
+                                "ignored",
+                                "effect.fallback_withheld",
+                                format!("{fb_id}: a stand-down came after the effect and before its failure: no fallback"),
+                                Some(seq),
+                            );
+                            continue;
+                        }
                         fell_back = true;
                         self.intents.push(Intent {
                             effect_id: fb_id.clone(),
@@ -2665,6 +3217,7 @@ impl<'p> Ev<'p> {
                             recipients: fb.recipients.clone(),
                             document: fb.document.clone(),
                             reason: "fallback after a failed delivery: the same document to a subset of the recipients".into(),
+                            sealed: false,
                         });
                         self.ev(
                             at,
@@ -2704,6 +3257,38 @@ impl<'p> Ev<'p> {
     }
 }
 
+/// What the principal's own device shows of a run (review B1): the plan's state and cycles, the
+/// challenges it receives, the intents addressed to it, and what the trace says of the entries it
+/// signed itself, never anything sealed. A duress reply leaves this view exactly as a
+/// confirmation does; the tests hold it equal, stand-downs included.
+pub fn principal_view(plan: &Plan, log: &[LogEntry], trace: &Trace) -> serde_json::Value {
+    let principal = plan.principal.verifier.as_str();
+    let own: BTreeSet<u64> = (log.iter())
+        .filter(|e| match &e.evidence {
+            Evidence::Response { verifier, .. } => verifier == principal,
+            Evidence::Cancel { .. } | Evidence::Sos { .. } => true,
+            _ => false,
+        })
+        .map(|e| e.seq)
+        .collect();
+    let events: Vec<&Event> = (trace.events.iter())
+        .filter(|e| !e.sealed && e.evidence.is_none_or(|s| own.contains(&s)))
+        .collect();
+    let intents: Vec<&Intent> = (trace.intents.iter())
+        .filter(|i| !i.sealed && i.recipients.iter().any(|r| r == principal))
+        .collect();
+    let challenges: Vec<&Request> = (trace.requests.iter())
+        .filter(|r| matches!(r, Request::Challenge { .. }))
+        .collect();
+    serde_json::json!({
+        "status": trace.status,
+        "cycles": trace.cycles,
+        "challenges": challenges,
+        "intents": intents,
+        "events": events,
+    })
+}
+
 /// Evaluate a plan against an evidence log at virtual time `now`.
 pub fn evaluate(plan: &Plan, log: &[LogEntry], now: Instant) -> Trace {
     let report = validate(plan);
@@ -2729,6 +3314,9 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
         challenges: BTreeMap::new(),
         sem2: plan.semantics() == 2,
         revoked: BTreeMap::new(),
+        track: None,
+        duress: None,
+        window_closed: None,
     };
     let mut cycles: Vec<CycleSummary> = Vec::new();
     let status = (|| {
@@ -2864,6 +3452,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                 Evidence::Revocation { .. }
                     | Evidence::RevocationStatus { .. }
                     | Evidence::Delivery { .. }
+                    | Evidence::Corroboration { .. }
             );
             if defensive && !ev.sem2 {
                 ev.ev(
@@ -2877,9 +3466,67 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                 );
                 continue;
             }
+            let principal = plan.principal.verifier.as_str();
+            let mut by_principal = match &e.evidence {
+                Evidence::Cancel { .. } | Evidence::Sos { .. } => true,
+                Evidence::Response { verifier, .. } => verifier == principal,
+                _ => false,
+            };
+            let mut revoked = None;
             if ev.sem2 {
-                // A revoked key is refused for the rest of the plan, whatever it signs.
-                if let Some(who) = signer(plan, &e.evidence).filter(|w| ev.revoked.contains_key(*w))
+                let refuse = |ev: &mut Ev, rule: &str, detail: String| {
+                    ev.ev(at, None, None, "rejected", rule, detail, Some(e.seq));
+                };
+                // Text from the log reaches the trace only once the plan names it.
+                if let Evidence::Delivery { effect, .. } = &e.evidence {
+                    if !is_effect_id(effect) {
+                        refuse(
+                            &mut ev,
+                            "evidence.rejected.malformed",
+                            "a delivery report that names no effect id".into(),
+                        );
+                        continue;
+                    }
+                }
+                if let Err(code) = ev.status_valid(&e.evidence) {
+                    refuse(
+                        &mut ev,
+                        &format!("evidence.rejected.{code}"),
+                        format!("revocation data rejected: {code}"),
+                    );
+                    continue;
+                }
+                let signed_by = match &e.evidence {
+                    Evidence::Revocation {
+                        verifier,
+                        issued_at,
+                        signature,
+                    } => match ev.revocation_valid(verifier, issued_at, signature, at) {
+                        Ok(true) => {
+                            by_principal = true;
+                            Some(principal)
+                        }
+                        Ok(false) => Some(verifier.as_str()),
+                        Err(code) => {
+                            let whom = match plan.verifier(verifier) {
+                                Some(v) => v.id.clone(),
+                                None => "a verifier the plan does not name".into(),
+                            };
+                            refuse(
+                                &mut ev,
+                                &format!("evidence.rejected.{code}"),
+                                format!("revocation of {whom} rejected: {code}"),
+                            );
+                            continue;
+                        }
+                    },
+                    other => signer(plan, other),
+                };
+                // A revoked key is refused for the rest of the plan, whatever it signs, except on
+                // a duress reply's track that a revocation by the principal's key after the reply
+                // does not bind (review B3).
+                if let Some((who, r)) =
+                    signed_by.and_then(|w| ev.revoked.get(w).map(|r| (w.to_string(), *r)))
                 {
                     ev.ev(
                         at,
@@ -2893,39 +3540,20 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                         ),
                         Some(e.seq),
                     );
-                    continue;
-                }
-                if let Evidence::Revocation {
-                    verifier,
-                    signature,
-                } = &e.evidence
-                {
-                    match ev.revocation_valid(verifier, signature) {
-                        Ok(()) => {
-                            ev.revoked.entry(verifier.clone()).or_insert(at);
-                            ev.ev(
-                                at,
-                                None,
-                                None,
-                                "accepted",
-                                "revocation.accepted",
-                                format!("{verifier}'s key is revoked for the rest of the plan"),
-                                Some(e.seq),
-                            );
-                        }
-                        Err(code) => {
-                            ev.ev(
-                                at,
-                                None,
-                                None,
-                                "rejected",
-                                &format!("evidence.rejected.{code}"),
-                                format!("revocation of {verifier} rejected: {code}"),
-                                Some(e.seq),
-                            );
-                            continue;
-                        }
-                    }
+                    revoked = Some(r);
+                } else if let Evidence::Revocation { verifier, .. } = &e.evidence {
+                    ev.revoked
+                        .entry(verifier.clone())
+                        .or_insert((at, by_principal));
+                    ev.ev(
+                        at,
+                        None,
+                        None,
+                        "accepted",
+                        "revocation.accepted",
+                        format!("{verifier}'s key is revoked for the rest of the plan"),
+                        Some(e.seq),
+                    );
                 }
             }
             ev.log.push(Entry {
@@ -2933,6 +3561,8 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                 at,
                 ev: &e.evidence,
                 report: ChannelReport::read(&e.evidence),
+                revoked,
+                by_principal,
             });
         }
         let mut k = 0u32;
@@ -3071,6 +3701,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
         events,
         intents: ev.intents,
         requests: ev.requests,
+        duress: ev.duress,
         trace_digest: String::new(),
     };
     let v = serde_json::to_value(&trace).expect("trace serializes");
@@ -3086,7 +3717,12 @@ impl<'p> Ev<'p> {
     /// person. Like everything said on receipt it stands before what was decided in the same
     /// second, so a trace read later only grows.
     fn note_unopened_stand_downs(&mut self, cycles: &[CycleSummary]) {
-        let named: BTreeSet<u64> = self.events.iter().filter_map(|e| e.evidence).collect();
+        // What a duress reply's sealed track said is not told to the principal: it is named
+        // here as for any other run.
+        let named: BTreeSet<u64> = (self.events.iter())
+            .filter(|e| !e.sealed)
+            .filter_map(|e| e.evidence)
+            .collect();
         let unread: Vec<(Instant, u64, String, String)> = self
             .log
             .iter()
@@ -3095,7 +3731,7 @@ impl<'p> Ev<'p> {
                 let Evidence::Cancel { cycle, .. } = e.ev else {
                     return None;
                 };
-                if let Err(code) = self.cancel_valid(*cycle, e.ev)? {
+                if let Err(code) = self.cancel_valid(*cycle, e.ev, e.at)? {
                     let said = format!("cancellation does not verify for cycle {cycle}");
                     return Some((e.at, e.seq, format!("evidence.rejected.{code}"), said));
                 }
@@ -3108,12 +3744,19 @@ impl<'p> Ev<'p> {
                     }
                     _ => "is not open yet",
                 };
+                // Under semantics 2 a closed cycle may have a duress reply's sealed track, which
+                // reads the stand-down itself; this note says only what the principal sees.
+                let then = if self.sem2 && why == "is closed already" {
+                    "the cycle stays as it closed"
+                } else {
+                    "it stops nothing"
+                };
                 Some((
                     e.at,
                     e.seq,
                     "cancel.cycle_not_open".into(),
                     format!(
-                        "the principal's signed stand-down for cycle {cycle}, which {why}: it stops nothing"
+                        "the principal's signed stand-down for cycle {cycle}, which {why}: {then}"
                     ),
                 ))
             })

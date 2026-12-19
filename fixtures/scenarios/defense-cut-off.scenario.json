@@ -1,8 +1,8 @@
 {
   "schema": "grand-finale.scenario/v1",
   "id": "defense-cut-off",
-  "title": "An outage, then a reply: the cycle closes",
-  "summary": "E-mail and text messages are down for the first day. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence.",
+  "title": "Cut off for the whole window: unknown, and a private notice that contact cannot be verified",
+  "summary": "Two of three channels are down for the whole two-day window. Silence is not verified: the window ends unknown, never as a missed check-in. This plan's own policy for an unverified state tells the brother privately that contact cannot be verified (simulated); nothing is released.",
   "plan": "defense-cut-off",
   "until": "3d",
   "events": [
@@ -11,7 +11,7 @@
       "after": "0h",
       "do": "health",
       "channel": "ch.email",
-      "span": "1d",
+      "span": "2d",
       "status": "down",
       "complete": true
     },
@@ -20,30 +20,34 @@
       "after": "0h",
       "do": "health",
       "channel": "ch.sms",
-      "span": "1d",
+      "span": "2d",
       "status": "down",
       "complete": true
     },
     {
       "cycle": 0,
-      "after": "1d2h",
-      "do": "confirm",
-      "channel": "ch.git"
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "2d",
+      "status": "healthy",
+      "complete": true
     }
   ],
   "expect": {
-    "state": "awaiting",
+    "state": "effected",
     "cycles": [
-      "confirmed"
+      "effected"
     ],
     "intents": {
-      "simulated_safety_notice": 0
+      "simulated_safety_notice": 1
     },
     "rules": [
-      "window.confirmed"
+      "window.unknown_observation",
+      "effect.simulated_safety_notice"
     ],
     "absent_rules": [
-      "window.unknown_observation"
+      "window.elapsed_healthy"
     ]
   }
 }

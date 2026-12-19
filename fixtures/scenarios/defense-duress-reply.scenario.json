@@ -2,7 +2,7 @@
   "schema": "grand-finale.scenario/v1",
   "id": "defense-duress-reply",
   "title": "An ordinary check-in after a duress reply does not erase the notice",
-  "summary": "The principal answers the challenge with the reply agreed for duress. An ordinary check-in half an hour later is a stand-down, but this plan's stand-down needs two friends' confirmed contact; without them it is recorded as awaiting corroboration and the private notice goes to the sister and the flatmate (simulated).",
+  "summary": "Two hours in, the principal signs the reply agreed for duress. Half an hour later a signed ordinary check-in arrives. On the duress reply's track it is a stand-down, and this plan's stand-down needs two friends' confirmed contact; without them it is recorded as awaiting corroboration and the private notice goes to the sister and the flatmate (simulated). The principal's own view closes the cycle confirmed, as after any check-in.",
   "plan": "defense-duress-reply",
   "until": "1d",
   "events": [
@@ -10,32 +10,32 @@
       "cycle": 0,
       "after": "2h",
       "do": "duress",
-      "channel": "ch.sms"
+      "channel": "ch.git"
     },
     {
       "cycle": 0,
       "after": "2h30m",
       "do": "confirm",
-      "channel": "ch.email"
+      "channel": "ch.git"
     }
   ],
   "expect": {
-    "state": "effected",
+    "state": "awaiting",
     "cycles": [
-      "effected"
+      "confirmed"
     ],
     "intents": {
       "simulated_safety_notice": 1
     },
     "rules": [
-      "window.duress",
       "cancel.awaiting_corroboration",
       "coordination.agreed",
-      "effect.simulated_safety_notice"
+      "effect.simulated_safety_notice",
+      "window.duress"
     ],
     "absent_rules": [
-      "cancel.corroborated",
-      "window.confirmed"
-    ]
+      "cancel.corroborated"
+    ],
+    "duress": "effected"
   }
 }

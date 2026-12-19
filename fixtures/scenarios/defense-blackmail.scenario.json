@@ -1,22 +1,36 @@
 {
   "schema": "grand-finale.scenario/v1",
   "id": "defense-blackmail",
-  "title": "A duress reply hands the limited bundle to the lawyer",
-  "summary": "A day into the window the principal signs the reply agreed for duress on the signature channel. It binds this cycle's nonce and the pinned plan like any reply, so it is accepted; the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published.",
+  "title": "A signed duress reply and the friends' quorum hand the limited bundle to the lawyer",
+  "summary": "A day into the window the principal signs the reply agreed for duress on the signature channel (a code could be computed by whoever holds the plan, so a duress reply counts only as a signature). The principal's own device then shows what a confirmation shows: the cycle closes confirmed and the next challenge will come. Apart from that view, the reply's track asks the friends; two attest that they cannot reach the principal, the quorum is met, the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published, and no other route of this plan hands anything over.",
   "plan": "defense-blackmail",
-  "until": "4d",
+  "until": "8d",
   "events": [
     {
       "cycle": 0,
       "after": "1d",
       "do": "duress",
       "channel": "ch.git"
+    },
+    {
+      "cycle": 0,
+      "after": "1d1h",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "1d2h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
     }
   ],
   "expect": {
-    "state": "effected",
+    "state": "awaiting",
     "cycles": [
-      "effected"
+      "confirmed"
     ],
     "intents": {
       "simulated_release": 1
@@ -24,13 +38,12 @@
     "rules": [
       "evidence.accepted.duress_reply",
       "window.duress",
+      "window.confirmed",
+      "quorum.met",
       "corroboration.requested",
       "coordination.agreed",
       "effect.simulated_release"
     ],
-    "absent_rules": [
-      "window.confirmed",
-      "quorum.met"
-    ]
+    "duress": "effected"
   }
 }

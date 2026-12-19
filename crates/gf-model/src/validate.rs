@@ -18,10 +18,10 @@
 
 use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
-use crate::evidence::plan_statement;
+use crate::evidence::{plan_statement, publish_statement};
 use crate::plan::*;
 use crate::soonest::{soonest, waits, Soonest, Wait};
-use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR};
+use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR, MINUTE};
 use algoglyph_kernels::workflow::planner::{topo_order, Binding, PortRef, INPUT_NODE};
 use serde::Serialize;
 use serde_json::Value;
@@ -208,14 +208,24 @@ pub fn validate(plan: &Plan) -> Report {
     if plan.revision == 0 {
         errors.push(issue("bad_revision", "revision", "revisions start at 1"));
     }
-    if plan.revision > 1 && plan.parent_digest.is_none() {
-        warnings.push(issue(
-            "no_parent",
-            "parent_digest",
-            "a revision after 1 should name the digest it replaces",
-        ));
-    }
     let v2 = plan.semantics() == 2;
+    if plan.revision > 1 && plan.parent_digest.is_none() {
+        // Under semantics 2 a revision names the one it replaces: without it the chain that
+        // `validate_revision` checks has no link (review B3).
+        if v2 {
+            errors.push(issue(
+                "needs_parent_digest",
+                "parent_digest",
+                "a semantics 2 revision after 1 names the digest it replaces",
+            ));
+        } else {
+            warnings.push(issue(
+                "no_parent",
+                "parent_digest",
+                "a revision after 1 should name the digest it replaces",
+            ));
+        }
+    }
     if let Some(v) = plan.semantics.filter(|v| !matches!(v, 1 | 2)) {
         errors.push(issue(
             "bad_semantics",
@@ -490,6 +500,23 @@ pub fn validate(plan: &Plan) -> Report {
             } => {
                 if *duress {
                     needs_semantics_2(v2, &mut errors, p("duress"), "a duress reply");
+                    // A code is derived from the statement, so whoever holds the plan computes
+                    // the duress code as well: a duress reply counts only as a signature
+                    // (review B1).
+                    let signed = match plan.node(challenge).map(|c| &c.spec) {
+                        Some(NodeSpec::Challenge { channels, .. }) => channels.iter().any(|c| {
+                            plan.channel(c)
+                                .is_some_and(|c| c.proof == ResponseProof::Signature)
+                        }),
+                        _ => true,
+                    };
+                    if !signed {
+                        errors.push(issue(
+                            "duress_needs_signature_channel",
+                            p("duress"),
+                            "a duress reply counts only as a signature: the challenge needs a signature channel",
+                        ));
+                    }
                 }
                 span(duration, p("duration"), HOUR, 90 * DAY, &mut errors);
                 // The runtime waits up to an hour after the window for the channels' reports. A
@@ -677,6 +704,7 @@ pub fn validate(plan: &Plan) -> Report {
                 if v2 {
                     defensive_action(
                         plan,
+                        &n.id,
                         effect,
                         held,
                         stand_down.as_ref(),
@@ -994,9 +1022,33 @@ pub fn validate(plan: &Plan) -> Report {
                             errors.push(issue(
                                 "needs_stand_down",
                                 format!("nodes.{}", n.id),
-                                "an action on a path through duress declares its stand-down rule, plain or corroborated (ADR 0019 decision 6)",
+                                "an action on a path through duress declares its stand-down rule, corroborated (ADR 0019 decision 6)",
                             ));
                         }
+                        // M2: a signature the principal can be made to give never stops a duress
+                        // action alone.
+                        if v2
+                            && f & 16 != 0
+                            && stand_down == &Some(StandDown::Plain)
+                            && refused.insert("needs_corroborated_stand_down")
+                        {
+                            errors.push(issue(
+                                "needs_corroborated_stand_down",
+                                format!("nodes.{}", n.id),
+                                "an action on a path through duress takes only a corroborated stand-down (ADR 0019 decision 6)",
+                            ));
+                        }
+                    }
+                    let on_duress = fs.keys().any(|f| f & 16 != 0);
+                    if v2
+                        && !on_duress
+                        && matches!(stand_down, Some(StandDown::Corroborated { .. }))
+                    {
+                        errors.push(issue(
+                            "corroborated_off_duress",
+                            format!("nodes.{}", n.id),
+                            "a corroborated stand-down belongs to an action on a path through duress (ADR 0019 decision 6)",
+                        ));
                     }
                 }
             }
@@ -1085,11 +1137,15 @@ fn after<'p>(plan: &'p Plan, node: &str, on: &str) -> BTreeSet<&'p str> {
     reached
 }
 
+const SEVEN_DAYS: i64 = 7 * DAY;
+const TEN_MINUTES: i64 = 10 * MINUTE;
+
 /// The checks semantics 2 adds to one action: pinned content, the publication policy of class
 /// D, the stand-down rule and the fallback delivery.
 #[allow(clippy::too_many_arguments)]
 fn defensive_action(
     plan: &Plan,
+    action: &str,
     effect: &Effect,
     hold: Option<i64>,
     stand_down: Option<&StandDown>,
@@ -1122,6 +1178,19 @@ fn defensive_action(
             ));
         }
     }
+    // M6: the words of a notice come from a declared purpose, never free text.
+    if let Effect::SimulatedNotify { message, .. } = effect {
+        if !NOTIFY_MESSAGES.iter().any(|(_, m)| m == message) {
+            errors.push(issue(
+                "undeclared_message",
+                p("effect.message"),
+                format!(
+                    "a notice says one of the declared messages ({})",
+                    NOTIFY_MESSAGES.map(|(id, _)| id).join(", ")
+                ),
+            ));
+        }
+    }
     let class_d = effect.class() == EffectClass::PublicDisclosure;
     match (class_d, publication) {
         (true, None) => errors.push(issue(
@@ -1143,12 +1212,41 @@ fn defensive_action(
                     "the approved text is the manifest digest of the published document",
                 ));
             }
-            if doc(&pb.preview).is_none() {
-                errors.push(issue(
+            let preview = doc(&pb.preview);
+            match preview.map(|d| d.manifest_digest.as_ref()) {
+                None => errors.push(issue(
                     "unknown_document",
                     p("publication.preview"),
                     format!("no document '{}'", pb.preview),
-                ));
+                )),
+                Some(None) => errors.push(issue(
+                    "preview_not_pinned",
+                    p("publication.preview"),
+                    "the preview the principal approved carries its manifest_digest",
+                )),
+                Some(Some(_)) => {}
+            }
+            // M4: the publication is approved by its own signature over the action, the text and
+            // the preview, never by the plan's signature alone.
+            let preview_digest = preview
+                .and_then(|d| d.manifest_digest.clone())
+                .unwrap_or_default();
+            let st = publish_statement(&plan.id, action, &pb.content_digest, &preview_digest);
+            let key = plan
+                .verifier(&plan.principal.verifier)
+                .map(|v| &v.public_key);
+            match (&pb.approval, key) {
+                (None, _) => errors.push(issue(
+                    "needs_publication_approval",
+                    p("publication.approval"),
+                    "a publication carries the principal's own approval over gf.publish/v1",
+                )),
+                (Some(sig), Some(pk)) if verify_statement(pk, &st, sig).is_ok() => {}
+                (Some(_), _) => errors.push(issue(
+                    "bad_publication_approval",
+                    p("publication.approval"),
+                    "the approval does not verify for this action, text and preview",
+                )),
             }
             match (parse_span(&pb.decisive_after), hold) {
                 (Ok(d), Some(h)) if d >= h && d <= 30 * DAY => {}
@@ -1195,6 +1293,15 @@ fn defensive_action(
                 "a fallback hands over the same document to a subset of the action's recipients, and a publication has none",
             ));
         }
+        match fb.within.as_deref().map(parse_span) {
+            None | Some(Ok(TEN_MINUTES..=SEVEN_DAYS)) => {}
+            Some(Ok(_)) => errors.push(issue(
+                "span_bounds",
+                p("fallback.within"),
+                "a fallback's deadline is 10m to 7d",
+            )),
+            Some(Err(e)) => errors.push(issue("bad_span", p("fallback.within"), e.0)),
+        }
     }
 }
 
@@ -1231,6 +1338,13 @@ pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'stati
             "unsafe_notice_path",
             "every path to a lost-contact notice must pass window→elapsed and take no sos or unknown edge (invariant S1a)",
         )),
+        Effect::SafetyNotice {
+            reason: NoticeReason::Unverified,
+            ..
+        } => (!unknown || sos || duress).then_some((
+            "unsafe_notice_path",
+            "every path to a notice of an unverified state must take an unknown edge and no sos or duress edge (I0419)",
+        )),
         _ if sos => Some((
             "class_boundary",
             "an SOS can raise only a class A notice, never a class C or D effect (ADR 0015 decision 4)",
@@ -1241,7 +1355,13 @@ pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'stati
             "class_boundary",
             "a duress reply never reaches a class D publication (invariant S1b, ADR 0019 decision 3)",
         )),
-        _ if duress && !unknown => None,
+        // B2: a duress reply alone reaches only a class A notice; a class C effect also needs
+        // the friends' quorum on its path, as silence does.
+        _ if duress && !unknown && (met || effect.class() == EffectClass::SafetyNotice) => None,
+        _ if duress && !unknown => Some((
+            "class_boundary",
+            "a duress reply reaches a class C effect only through window→duress and quorum→met (invariant S1b, ADR 0019 decision 3)",
+        )),
         _ => (!elapsed || !met || unknown).then_some((
             "unsafe_path",
             "every path to an action must pass window→elapsed and quorum→met and take no unknown edge (invariant S1)",
@@ -1261,4 +1381,66 @@ pub fn authorize(mut plan: Plan, key: &ed25519_dalek::SigningKey) -> Plan {
         signature,
     });
     plan
+}
+
+/// Whether `next` may replace `prev` (review B3). A plan's own authorization only proves that
+/// the key it names signed it, so a revision alone proves nothing about who may change the plan:
+/// the chain does. `next` names `prev`'s digest, comes right after it, never lowers the semantics,
+/// and is signed by `prev`'s principal key, so a key that takes over a plan must be handed over
+/// by the key it replaces. Revoking the principal's key, which would leave no key to sign the
+/// next revision, needs a recovery key that does not exist yet (I0424).
+pub fn validate_revision(prev: &Plan, next: &Plan) -> Vec<Issue> {
+    let mut out = Vec::new();
+    if next.id != prev.id {
+        out.push(issue(
+            "revision_other_plan",
+            "id",
+            "a revision keeps the plan id",
+        ));
+    }
+    if next.parent_digest.as_deref() != Some(plan_digest(prev).as_str()) {
+        out.push(issue(
+            "revision_parent_mismatch",
+            "parent_digest",
+            "a revision names the digest of the revision it replaces",
+        ));
+    }
+    if next.revision != prev.revision + 1 {
+        out.push(issue(
+            "revision_not_next",
+            "revision",
+            format!("the next revision is {}", prev.revision + 1),
+        ));
+    }
+    if next.semantics() < prev.semantics() {
+        out.push(issue(
+            "semantics_downgrade",
+            "semantics",
+            "a revision never lowers the semantics: it would drop the revocations and duress rules",
+        ));
+    }
+    let key = prev
+        .verifier(&prev.principal.verifier)
+        .map(|v| &v.public_key);
+    let digest = plan_digest(next);
+    let signed = match (&next.authorization, key) {
+        (Some(a), Some(pk)) => {
+            a.digest == digest
+                && verify_statement(
+                    pk,
+                    &plan_statement(&next.id, next.revision, &digest),
+                    &a.signature,
+                )
+                .is_ok()
+        }
+        _ => false,
+    };
+    if !signed {
+        out.push(issue(
+            "revision_not_signed_by_parent",
+            "authorization",
+            "a revision is signed by the principal key of the revision it replaces",
+        ));
+    }
+    out
 }

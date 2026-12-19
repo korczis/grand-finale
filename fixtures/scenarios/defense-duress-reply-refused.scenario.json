@@ -10,7 +10,7 @@
       "cycle": 0,
       "after": "2h",
       "do": "duress",
-      "channel": "ch.sms",
+      "channel": "ch.git",
       "tamper": "wrong_nonce"
     },
     {

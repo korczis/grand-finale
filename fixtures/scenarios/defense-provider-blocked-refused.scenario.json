@@ -1,8 +1,8 @@
 {
   "schema": "grand-finale.scenario/v1",
   "id": "defense-provider-blocked-refused",
-  "title": "An unclear delivery is never retried blindly",
-  "summary": "The same release, but the carrier cannot say whether it arrived. The engine records the delivery as unclear and sends nothing again; the fallback is not used.",
+  "title": "Forged attestations: nothing is released, so nothing can fall back",
+  "summary": "The channels are healthy and nobody confirms, but both attestations of no contact are signed with another key. They are refused, the friends' time ends without a verified quorum and the plan pauses: nothing is released, no delivery is attempted and the fallback is never used.",
   "plan": "defense-provider-blocked",
   "until": "13d",
   "events": [
@@ -38,32 +38,33 @@
       "after": "8d",
       "do": "attest",
       "friend": "friend.ana",
-      "observation": "no_contact"
+      "observation": "no_contact",
+      "tamper": "wrong_key"
     },
     {
       "cycle": 0,
       "after": "8d6h",
       "do": "attest",
       "friend": "friend.ben",
-      "observation": "no_contact"
+      "observation": "no_contact",
+      "tamper": "wrong_key"
     }
   ],
-  "delivery": "unclear",
   "expect": {
-    "state": "effected",
+    "state": "paused",
     "cycles": [
-      "effected"
+      "paused"
     ],
     "intents": {
-      "simulated_release": 1,
+      "simulated_release": 0,
       "simulated_fallback": 0
     },
     "rules": [
-      "effect.delivery_unclear"
+      "evidence.rejected.signature_mismatch"
     ],
     "absent_rules": [
-      "effect.fallback",
-      "effect.acknowledged"
+      "coordination.agreed",
+      "effect.fallback"
     ]
   }
 }

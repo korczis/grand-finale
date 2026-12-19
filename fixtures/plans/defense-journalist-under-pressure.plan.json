@@ -275,18 +275,53 @@
           "ack_window": "1d",
           "rounds": 2
         },
-        "hold": "24h",
-        "fallback": {
-          "document": "doc.story",
-          "recipients": [
-            "rcpt.editor"
-          ]
+        "hold": "24h"
+      }
+    },
+    {
+      "id": "friends-d",
+      "label": "Friends' attestation (after a duress reply)",
+      "spec": {
+        "type": "attestation",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "duration": "3d",
+        "grace": {
+          "policy": "policy.escalate",
+          "function": "grace_hours"
+        },
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum-d",
+      "label": "2 of 3 friends (after a duress reply)",
+      "spec": {
+        "type": "quorum",
+        "attestation": "friends-d",
+        "threshold": 2,
+        "raise": {
+          "policy": "policy.escalate",
+          "function": "threshold"
         }
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
       }
     },
     {
       "id": "help",
-      "label": "Hand the text to the editor after a duress reply",
+      "label": "Hand the text to the editor after a duress reply and the friends' quorum",
       "spec": {
         "type": "action",
         "effect": {
@@ -401,13 +436,43 @@
     },
     {
       "from": "window",
-      "to": "help",
+      "to": "friends-d",
       "on": "duress"
+    },
+    {
+      "from": "friends-d",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends-d",
+      "to": "quorum-d",
+      "on": "collected"
+    },
+    {
+      "from": "friends-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unmet"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "help",
+      "on": "met"
     }
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:c875c8ac200545cec31f50b1a61d73fb37701c080babd1a340a4dbf89643d365",
-    "signature": "5f6a8c65ba2d73272cf8f6dbff36c06cc966d6a3556ab3b9e9260e67c9dcd144d0465722644c63f2c59e8c32c7ef2aecaa83e0ff62f98449a4ef802ea6385803"
+    "digest": "sha256:c68c2aaaf7643e9a2254275bc343c0d5b3232a24bf3c968e61c9be6256956908",
+    "signature": "518d2615678efaf7a3fb0b00f9ded9f22b46e492c47e37e3b6b2a4b7a7f49eb642da28005e895ca1b003f8e7c47fc9938011dff7207b57bfe83d4fcdc1fffe0f"
   }
 }

@@ -89,7 +89,14 @@
     }
   ],
   "documents": [],
-  "policies": [],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "version": "1",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n"
+    }
+  ],
   "nodes": [
     {
       "id": "schedule",
@@ -162,6 +169,47 @@
       }
     },
     {
+      "id": "friends-d",
+      "label": "Friends' attestation (after a duress reply)",
+      "spec": {
+        "type": "attestation",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "duration": "3d",
+        "grace": {
+          "policy": "policy.escalate",
+          "function": "grace_hours"
+        },
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum-d",
+      "label": "2 of 3 friends (after a duress reply)",
+      "spec": {
+        "type": "quorum",
+        "attestation": "friends-d",
+        "threshold": 2,
+        "raise": {
+          "policy": "policy.escalate",
+          "function": "threshold"
+        }
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
       "id": "verify",
       "label": "Ask the colleague to verify the change independently",
       "spec": {
@@ -224,8 +272,38 @@
     },
     {
       "from": "window",
-      "to": "verify",
+      "to": "friends-d",
       "on": "duress"
+    },
+    {
+      "from": "friends-d",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends-d",
+      "to": "quorum-d",
+      "on": "collected"
+    },
+    {
+      "from": "friends-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unmet"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "verify",
+      "on": "met"
     },
     {
       "from": "window",
@@ -235,7 +313,7 @@
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:740180820769607a8d31a93c58dae557f604407ae538942bb3d30bdb87691986",
-    "signature": "337b24e26d5c6d6776e94dcaa11fec5f978d27bf6b966c028025be4dd643badc46f7b138084608f8d0c26b2e57f0023b057a88e88fd2760480eb33b1dd75920d"
+    "digest": "sha256:c920f48b9ea894c4a9d92be0ddb186ffbaa842553bb64c0642e18493cc6e4178",
+    "signature": "a09664daa1cafaa3cfdd10b676c80178db6e2c9a26fb95723dbff892e061a522a1ad748566811f44aa2e35e4632459008f7c1614cb0b19846b6ec5c879b8210c"
   }
 }

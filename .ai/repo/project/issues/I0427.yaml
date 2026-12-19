@@ -1,0 +1,24 @@
+id: I0427
+milestone: M017
+title: "Registry categories for recipients, documents and SOS threats"
+slug: defense-categories
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Replace free text that could carry retaliation or exposure with registry categories: recipient kinds, document categories, and a fixed list of threat categories an SOS may carry (D02), each validated by the engine."
+why: "Review M6 and D02 (I0404): notify messages are now a declared list (NOTIFY_MESSAGES); recipients, documents and an SOS still carry no category, and I0404 asks for a request naming one threat."
+scope:
+  - "crates/gf-model/src/plan.rs"
+  - "crates/gf-model/src/evidence.rs"
+  - "crates/gf-model/src/validate.rs"
+  - "registry/"
+depends_on: [I0400]
+acceptance_criteria:
+  - "An SOS may name one category from a fixed list and nothing else"
+  - "Recipient and document kinds are registry entries the validator checks"
+validation:
+  - "cargo test -p gf-engine -p gf-model"
+evidence_required:
+  - "the red test of the gap and its pinned run"
+created_at: 2026-12-19
+updated_at: 2026-12-19

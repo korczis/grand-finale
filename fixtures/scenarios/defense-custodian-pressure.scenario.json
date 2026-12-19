@@ -2,7 +2,7 @@
   "schema": "grand-finale.scenario/v1",
   "id": "defense-custodian-pressure",
   "title": "A revoked custodian is excluded and the two others agree",
-  "summary": "The principal revokes node A, whose operator is under pressure. After verified silence and two attestations, nodes B and C agree and after the hold the archive goes to the trusted colleague (simulated).",
+  "summary": "The principal revokes node A, whose operator is under pressure. After verified silence and two attestations, nodes B and C agree and after the hold the archive goes to the trusted colleague (simulated). Under this plan every signed statement counts only once complete revocation data covers it.",
   "plan": "defense-custodian-pressure",
   "until": "13d",
   "events": [
@@ -53,6 +53,20 @@
       "do": "attest",
       "friend": "friend.ben",
       "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "7d",
+      "do": "revocation_status",
+      "span": "3d",
+      "issuer": "coord.c"
+    },
+    {
+      "cycle": 0,
+      "after": "10d",
+      "do": "revocation_status",
+      "span": "2h",
+      "issuer": "coord.c"
     }
   ],
   "expect": {

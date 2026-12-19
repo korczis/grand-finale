@@ -2,26 +2,40 @@
   "schema": "grand-finale.scenario/v1",
   "id": "defense-forced-disable",
   "title": "A coerced stand-down does not stop the independent verification",
-  "summary": "After a duress reply the principal is made to send a signed stand-down. It is valid, but this plan needs two of three friends to confirm contact before a stand-down counts; none do, so it waits for corroboration and the colleague is asked to verify the change (simulated).",
+  "summary": "After a signed duress reply the principal is made to send a signed stand-down. On the duress reply's track it counts only with two of three friends' confirmed contact; none come, so it waits for corroboration. Two friends attest that they cannot reach the principal, the quorum is met, and after the agreement and the 6-hour hold the colleague is asked to verify the change (simulated). The principal's own view shows a confirmed cycle.",
   "plan": "defense-forced-disable",
-  "until": "3d",
+  "until": "5d",
   "events": [
     {
       "cycle": 0,
       "after": "3h",
       "do": "duress",
-      "channel": "ch.email"
+      "channel": "ch.git"
     },
     {
       "cycle": 0,
       "after": "5h",
       "do": "cancel"
+    },
+    {
+      "cycle": 0,
+      "after": "6h",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "7h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
     }
   ],
   "expect": {
-    "state": "effected",
+    "state": "awaiting",
     "cycles": [
-      "effected"
+      "confirmed"
     ],
     "intents": {
       "simulated_notify": 1
@@ -30,11 +44,13 @@
       "window.duress",
       "cancel.awaiting_corroboration",
       "coordination.agreed",
-      "effect.simulated_notify"
+      "effect.simulated_notify",
+      "quorum.met"
     ],
     "absent_rules": [
       "cancel.corroborated",
       "cancel.after_effect"
-    ]
+    ],
+    "duress": "effected"
   }
 }
