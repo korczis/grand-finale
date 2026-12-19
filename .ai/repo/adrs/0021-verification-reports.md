@@ -43,7 +43,8 @@ nothing, so a claim could be followed to a test but never to a result.
    with a stable id (`<nextest binary id>::<test path>`) and its file and line, coverage per file,
    the registry links and what was not measured.
 4. **Outcomes say what happened:** `passed`, `failed`, `passed_after_retry`, `skipped`, `not_run`
-   (declared, not in this run) and `missing` (no result, or an incomplete one). Combined outcomes
+   (listed by nextest, not run) and `missing` (no result: a test a registry declares that no
+   result of the run matches, or an incomplete report). Combined outcomes
    take the most serious present; a skip beside a pass reads passed.
 5. **Not measured is not 100 %.** A ratio with nothing measured is `null`. Stable Rust does not
    instrument branches, so branch coverage is `null` with that reason. Native coverage never

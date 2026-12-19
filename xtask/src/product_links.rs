@@ -1,7 +1,8 @@
 //! The product's declared links, read from the registries and joined to one run's results:
 //! a rule names its source, function, test and test files (`registry/rules.toml`), an invariant
 //! its Lean theorem and Rust tests (`formal/invariants.toml`), a feature its rules
-//! (`registry/features.toml`). A declared test this run did not run is `not_run`.
+//! (`registry/features.toml`). A declared test no result of this run matches is `missing`, never
+//! `not_run` or passed: the run cannot tell a test it skipped from one that no longer exists.
 
 use super::{Outcome, TestResult};
 use schemars::JsonSchema;
@@ -254,7 +255,7 @@ impl Links {
     pub fn derive(root: &Path, tests: &[TestResult], measured: bool) -> Result<Links, String> {
         let declare = |reference: &str, matches: &dyn Fn(&TestResult) -> bool| {
             let hit: Vec<&TestResult> = tests.iter().filter(|t| matches(t)).collect();
-            let outcome = if !measured {
+            let outcome = if !measured || hit.is_empty() {
                 Outcome::Missing
             } else {
                 Outcome::combine(hit.iter().map(|t| t.outcome))
@@ -351,8 +352,12 @@ impl Links {
         })
     }
 
-    /// Every declared reference no result matched, as `<kind>:<id>:<reference>`.
-    pub fn unmatched(&self) -> Vec<String> {
+    /// Every declared reference no result of a measured run matched, as `<kind>:<id>:<reference>`;
+    /// none when nothing was measured, since then no reference could match.
+    pub fn unmatched(&self, measured: bool) -> Vec<String> {
+        if !measured {
+            return vec![];
+        }
         let rules = self.rules.iter().map(|r| ("rule", &r.id, &r.declared));
         let invariants = self
             .invariants
@@ -363,7 +368,7 @@ impl Links {
             .flat_map(|(kind, id, declared)| {
                 declared
                     .iter()
-                    .filter(|d| d.outcome == Outcome::NotRun)
+                    .filter(|d| d.tests.is_empty())
                     .map(move |d| format!("{kind}:{id}:{}", d.reference))
             })
             .collect()
@@ -545,9 +550,10 @@ mod tests {
         let inv = links.invariants.iter().find(|i| i.id == "INV-002").unwrap();
         assert_eq!(inv.outcome, Outcome::Failed);
         assert!(!inv.theorem.is_empty());
-        let not_run = links.invariants.iter().find(|i| i.id == "INV-001").unwrap();
-        assert_eq!(not_run.declared[0].outcome, Outcome::NotRun);
-        assert!(links.unmatched().contains(
+        let unmatched = links.invariants.iter().find(|i| i.id == "INV-001").unwrap();
+        assert_eq!(unmatched.declared[0].outcome, Outcome::Missing);
+        assert!(unmatched.declared[0].tests.is_empty());
+        assert!(links.unmatched(true).contains(
             &"invariant:INV-001:runtime_invariant_r1_holds_even_if_validation_is_bypassed"
                 .to_string()
         ));
@@ -568,7 +574,11 @@ mod tests {
             .iter()
             .flat_map(|r| &r.declared)
             .all(|d| d.outcome == Outcome::Missing));
-        assert!(links.unmatched().is_empty());
+        assert!(links.unmatched(false).is_empty());
+        assert!(
+            !links.unmatched(true).is_empty(),
+            "every reference is unmatched by no result"
+        );
         let declared = links.rules.iter().filter(|r| !r.declared.is_empty());
         assert!(declared.clone().count() > 0);
         assert!(declared.into_iter().all(|r| r.outcome == Outcome::Missing));
