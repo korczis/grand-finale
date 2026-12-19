@@ -84,8 +84,8 @@ pub struct Descriptor {
     pub public: bool,
     /// What its safety still waits for before it may act on a real provider; empty when nothing.
     /// A connector that waits is built and verified against its provider's emulator, declares
-    /// only the simulator as its runtime, and is not operational: the gateway refuses it on a
-    /// host (ADR 0018 records signed bindings as open).
+    /// only the simulator as its runtime, and is not [operational](Descriptor::operational): the
+    /// gateway refuses it on a host (ADR 0018 records signed bindings as open).
     pub awaits: &'static [Await],
 }
 
@@ -100,6 +100,13 @@ pub enum Await {
 }
 
 impl Descriptor {
+    /// Whether it may act on a real provider, derived and never declared: it runs on a host and
+    /// its safety waits for nothing. A connector that runs only in the simulator, or whose safety
+    /// still waits for signed bindings, is not operational.
+    pub fn operational(&self) -> bool {
+        self.runs_on(Runtime::Host) && self.awaits.is_empty()
+    }
+
     pub fn answers_to(&self, name: &str) -> bool {
         self.id == name || self.aliases.contains(&name)
     }

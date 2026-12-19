@@ -102,3 +102,75 @@ fn a_binding_is_judged_as_the_gateway_would() {
         (Some(false), Some("the plan is not valid"))
     );
 }
+
+/// `operational` is derived from the descriptor, never typed per connector: a built connector
+/// without a host runtime, or one whose safety still waits for signed bindings, never reads as
+/// operational, on any surface.
+#[test]
+fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
+    use gf_connect::descriptor::{Await, Descriptor, Runtime};
+    use gf_connect::registry::{find, Connector, ALL};
+    let Some(Connector::Built {
+        descriptor: email,
+        adapter,
+    }) = find("email-message")
+    else {
+        panic!("email-message is built");
+    };
+    let probe = |runtimes: &'static [Runtime], awaits: &'static [Await]| Connector::Built {
+        descriptor: Descriptor {
+            runtimes,
+            awaits,
+            ..*email
+        },
+        adapter: *adapter,
+    };
+    // The same connector, moved to the simulator only or made to wait: no longer operational.
+    let said = |c: &Connector| {
+        (
+            c.descriptor().operational(),
+            c.status()["operational"].clone(),
+        )
+    };
+    assert_eq!(
+        said(&probe(&[Runtime::Host], &[])),
+        (true, serde_json::Value::Null)
+    );
+    for (runtimes, awaits) in [
+        (&[Runtime::Simulator][..], &[][..]),
+        (&[][..], &[][..]),
+        (&[Runtime::Host][..], &[Await::SignedBindings][..]),
+        (
+            &[Runtime::Simulator, Runtime::Host][..],
+            &[Await::SignedBindings][..],
+        ),
+    ] {
+        assert_eq!(
+            said(&probe(runtimes, awaits)),
+            (false, json!(false)),
+            "{runtimes:?} {awaits:?}"
+        );
+    }
+    // Every built connector of the registry: one that cannot run on a host says it is not
+    // operational in the list, in its description and in its status.
+    let l = list();
+    for c in ALL {
+        let Connector::Built { descriptor: d, .. } = c else {
+            continue;
+        };
+        let listed = l["connectors"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["id"] == d.id)
+            .unwrap();
+        let claims = |v: &serde_json::Value| v.get("operational") != Some(&json!(false));
+        let reads = (
+            claims(listed),
+            claims(&describe(d.id).unwrap()),
+            claims(&c.status()),
+        );
+        let host = d.runtimes.contains(&Runtime::Host) && d.awaits.is_empty();
+        assert_eq!(reads, (host, host, host), "{}", d.id);
+    }
+}

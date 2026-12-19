@@ -14,11 +14,11 @@ use serde_json::{json, Value};
 pub const LIST_SCHEMA: &str = "grand-finale.connector-contract/v1";
 
 /// Where one connector stands: built, or pending with its issue and what that issue waits for. A
-/// built one whose safety waits for something (signed bindings) says so, and that it is not
-/// operational.
+/// built one that is not [operational](crate::descriptor::Descriptor::operational) says so, and
+/// what its safety waits for.
 fn state(c: &Connector) -> Value {
     match c {
-        Connector::Built { descriptor, .. } if !descriptor.awaits.is_empty() => json!({
+        Connector::Built { descriptor, .. } if !descriptor.operational() => json!({
             "state": "built",
             "verified": "emulator",
             "operational": false,

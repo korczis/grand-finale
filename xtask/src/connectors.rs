@@ -755,9 +755,9 @@ pub fn derive(
 pub fn contract(c: &Connector) -> Option<Value> {
     use gf_connect::registry::{find, Connector as C};
     match find(&c.id)? {
-        // A connector whose safety waits for something (signed bindings) is built and verified
-        // against its emulator, runs only in the simulator and is not operational.
-        C::Built { descriptor, .. } if !descriptor.awaits.is_empty() => Some(json!({
+        // A built connector that is not operational (gf_connect derives it: no host runtime, or a
+        // safety that still waits for signed bindings) is verified against its emulator only.
+        C::Built { descriptor, .. } if !descriptor.operational() => Some(json!({
             "state": "built",
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
