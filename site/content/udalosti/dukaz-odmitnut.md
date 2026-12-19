@@ -236,11 +236,11 @@ label = "Duplicitní záznam započten jednou"
 
 [[extra.trace]]
 id = "evidence.ignored.cycle_not_open"
-label = "Přišlo dřív, než se cyklus otevřel: nic nezpůsobí"
+label = "Přišlo pro cyklus, který není otevřený: nic nezpůsobí"
 
 [[extra.trace]]
 id = "evidence.ignored.step_not_open"
-label = "Přišlo dřív, než se krok otevřel: nic nezpůsobí"
+label = "Přišlo, když jeho krok nebyl otevřený: nic nezpůsobí"
 
 [[extra.trace]]
 id = "evidence.rejected."

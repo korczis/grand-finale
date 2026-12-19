@@ -2386,20 +2386,29 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
 }
 
 impl<'p> Ev<'p> {
-    /// What no step read is named at the time it came, or its sender could believe that it worked.
-    /// A stand-down for a cycle that is not open stops nothing, whether it verifies or not (I0188);
-    /// an answer, an attestation or an acknowledgment that came before its cycle counts for
-    /// nothing, but silences no copy that comes in time (I0221); one that came in its cycle before
-    /// the step that reads it opened counts for nothing either (I0232). One that the trace already
-    /// names (accepted, refused, after the effect) is not named again, and a paused cycle is
-    /// neither open nor closed: it waits for a person. Like everything said on receipt it stands
-    /// before what was decided in the same second, so a trace read later only grows.
+    /// Names, at the time it came, a statement that no step read, so that its sender does not
+    /// believe that it worked. A stand-down for a cycle that is not open stops nothing, whether it
+    /// verifies or not (I0188), and one in a paused cycle is not named: that cycle is neither open
+    /// nor closed, it waits for a person. An answer, an attestation or an acknowledgment for a cycle
+    /// that is not open yet counts for nothing, and an early one silences no copy that comes in time
+    /// (I0221). An attestation or an acknowledgment that came when the step that reads it was not
+    /// open counts for nothing either, and if its cycle is closed already the name says so (I0232).
+    /// What the trace already names (accepted, refused, after the effect) is not named again. Not
+    /// named yet (I0492): an attestation or an acknowledgment that came after its step was over, an
+    /// answer that came after its cycle closed and that no window read, and an answer after its
+    /// window that does not verify. Like everything said on receipt a name stands before what was
+    /// decided in the same second, and it says only what was true when the statement came, so a
+    /// trace read later only grows.
     fn note_unread(&mut self, cycles: &[CycleSummary]) {
         let named: BTreeSet<u64> = self.events.iter().filter_map(|e| e.evidence).collect();
         let when = |t: &str| parse_instant(t).expect("the trace's own time");
         let opened = |e: &Entry, cycle: u32| {
             let of_it = cycles.iter().find(|c| c.cycle == cycle);
             of_it.filter(|c| e.at >= when(&c.opened_at))
+        };
+        let closed = |e: &Entry, cycle: u32| {
+            let at = opened(e, cycle).and_then(|c| c.closed_at.as_deref());
+            at.is_some_and(|t| e.at >= when(t))
         };
         let unread: Vec<(usize, &str, String, String)> = (self.log.iter().enumerate())
             .filter(|(_, e)| !named.contains(&e.seq))
@@ -2416,7 +2425,14 @@ impl<'p> Ev<'p> {
                         let said = format!("identical to an earlier entry ({what}): {but}");
                         ("evidence.duplicate", said)
                     } else {
-                        ("evidence.ignored.step_not_open", self.before_its_step(e)?)
+                        let said = self.before_its_step(e)?;
+                        if closed(e, cycle) {
+                            // Its step did not open in time for it, and its cycle is over.
+                            let said = format!("{what} for cycle {cycle}, which is closed already: nothing reads it");
+                            ("evidence.ignored.cycle_not_open", said)
+                        } else {
+                            ("evidence.ignored.step_not_open", said)
+                        }
                     };
                     return Some((i, "ignored", rule.to_string(), said));
                 }
@@ -2446,19 +2462,26 @@ impl<'p> Ev<'p> {
         self.events.extend(decided);
     }
 
-    /// What an attestation or an acknowledgment came before, when no step that reads it had opened
-    /// by the time it came (I0232). Such a statement answers a nonce the step had not asked for
-    /// yet, so only a host whose clock was behind logs one. A step reads what comes in the second
-    /// it opens; an answer is read by its window, which opens with its cycle.
+    /// Why an attestation or an acknowledgment was not read, when the step that reads it had not
+    /// opened by the time it came (I0232): the friends asked with its nonce, or its round. Such a
+    /// statement answers a request not made yet, so only a host whose clock was behind logs one;
+    /// whether the step opens later is not known when it comes, so the name does not say. A step
+    /// reads what comes in the second it opens; an answer is read by its window, which opens with
+    /// its cycle.
     fn before_its_step(&self, e: &Entry) -> Option<String> {
         let when = |t: &str| parse_instant(t).expect("the trace's own time");
         let opened = |r: &Request| match (r, e.ev) {
             (
                 Request::Escalation {
-                    cycle, opened_at, ..
+                    cycle,
+                    nonce,
+                    opened_at,
+                    ..
                 },
-                Evidence::Attestation { cycle: c, .. },
-            ) => cycle == c && when(opened_at) <= e.at,
+                Evidence::Attestation {
+                    cycle: c, nonce: n, ..
+                },
+            ) => cycle == c && nonce == n && when(opened_at) <= e.at,
             (
                 Request::Round {
                     cycle,
@@ -2482,10 +2505,10 @@ impl<'p> Ev<'p> {
         match e.ev {
             // Unread, it is not verified either, so the sender it claims is not repeated.
             Evidence::Attestation { cycle, .. } => Some(format!(
-                "attestation for cycle {cycle}, which came before the friends were asked: nothing reads it"
+                "attestation for cycle {cycle}, which came when no friend had been asked for it: nothing reads it"
             )),
             Evidence::Ack { cycle, action, round, .. } => Some(format!(
-                "acknowledgment for round {round} of {action} in cycle {cycle}, which came before that round opened: nothing reads it"
+                "acknowledgment for round {round} of {action} in cycle {cycle}, which came when that round was not open: nothing reads it"
             )),
             _ => None,
         }

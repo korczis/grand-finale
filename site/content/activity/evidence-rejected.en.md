@@ -236,11 +236,11 @@ label = "Duplicate entry counted once"
 
 [[extra.trace]]
 id = "evidence.ignored.cycle_not_open"
-label = "Came before its cycle opened: changes nothing"
+label = "Came for a cycle that is not open: changes nothing"
 
 [[extra.trace]]
 id = "evidence.ignored.step_not_open"
-label = "Came before its step opened: changes nothing"
+label = "Came when its step was not open: changes nothing"
 
 [[extra.trace]]
 id = "evidence.rejected."

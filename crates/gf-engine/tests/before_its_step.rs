@@ -1,6 +1,6 @@
-//! A signed statement that came while its cycle was open, but before the step that reads it opened,
-//! is named at the time it came and counts for nothing (I0232). A step reads what comes in the
-//! second it opens.
+//! A signed statement that came while its cycle was open, but when the step that reads it was not, is
+//! named at the time it came and counts for nothing (I0232), and so is one for a cycle that is closed
+//! already. A step reads what comes in the second it opens.
 
 use gf_engine::eval::{evaluate, Event, Trace};
 use gf_engine::sim::{parse_scenario, run, SimResult};
@@ -116,7 +116,9 @@ fn an_attestation_before_the_friends_are_asked_is_named_and_counts_for_nothing()
     );
     assert_eq!(named[0].evidence, Some(entry.seq));
     assert!(
-        named[0].detail.contains("before the friends were asked"),
+        named[0]
+            .detail
+            .contains("when no friend had been asked for it"),
         "{}",
         named[0].detail
     );
@@ -209,7 +211,88 @@ fn an_acknowledgment_before_its_round_opens_is_named_and_counts_for_nothing() {
     );
     let detail = &named[0].detail;
     assert!(detail.contains(&format!("round 1 of {action}")), "{detail}");
-    assert!(detail.contains("before that round opened"), "{detail}");
+    assert!(detail.contains("when that round was not open"), "{detail}");
+    assert_eq!(decisions(&t), decisions(&r.trace));
+    assert_eq!((&t.status, &t.cycles), (&r.trace.status, &r.trace.cycles));
+}
+
+#[test]
+fn an_attestation_for_a_cycle_closed_already_is_named_so() {
+    // Cycle 0 of `timely-confirmation` is confirmed in its window, so its friends are never asked.
+    // An attestation for cycle 0 that comes while cycle 1 runs came after cycle 0 closed, not before
+    // its friends were asked.
+    let (p, r) = ran("timely-confirmation");
+    let (template, _, _) = attestation(&ran("trusted-person-reaches").1);
+    assert_eq!(r.trace.cycles[0].result, "confirmed");
+    let closed = parse_instant(r.trace.cycles[0].closed_at.as_deref().unwrap()).unwrap();
+    let late = parse_instant(&r.trace.cycles[1].opened_at).unwrap() + 3600;
+    assert!(closed < late);
+    let mut said = template.clone();
+    said.at = format_instant(late);
+    if let Evidence::Attestation { cycle, .. } = &mut said.evidence {
+        *cycle = 0;
+    }
+    let (t, log) = traced(&p, &r, r.log.iter().cloned().chain([said]).collect());
+    let entry = log
+        .iter()
+        .find(|e| matches!(e.evidence, Evidence::Attestation { .. }));
+    let named = t
+        .events
+        .iter()
+        .find(|e| e.evidence == Some(entry.unwrap().seq));
+    let named = named.expect("named");
+    assert_eq!(
+        (named.at.as_str(), named.rule.as_str()),
+        (
+            format_instant(late).as_str(),
+            "evidence.ignored.cycle_not_open"
+        )
+    );
+    assert!(
+        named
+            .detail
+            .contains("for cycle 0, which is closed already"),
+        "{}",
+        named.detail
+    );
+    // It counts for nothing: without its name, the trace is the run's.
+    let decided = decisions(&t).into_iter().filter(|d| d.2 != named.rule);
+    assert_eq!(decided.collect::<Vec<_>>(), decisions(&r.trace));
+}
+
+#[test]
+fn an_attestation_that_answers_no_request_is_named_after_the_friends_were_asked() {
+    // The friends of `silent-release` are asked once, with one nonce. An attestation for the same
+    // cycle with another nonce, while the round runs, answers no request: matching the escalation by
+    // its cycle alone would take it for one the friends' step had read.
+    let (p, r) = ran("silent-release");
+    let (said, asked, _) = attestation(&r);
+    let round = r.trace.requests.iter().find_map(|q| match q {
+        gf_engine::eval::Request::Round { opened_at, .. } => {
+            Some(parse_instant(opened_at).unwrap())
+        }
+        _ => None,
+    });
+    let during = round.unwrap() + 1800;
+    assert!(asked < during);
+    let mut other = said.clone();
+    other.at = format_instant(during);
+    if let Evidence::Attestation { nonce, .. } = &mut other.evidence {
+        *nonce = "0".repeat(nonce.len());
+    }
+    let (t, log) = traced(&p, &r, r.log.iter().cloned().chain([other]).collect());
+    let entry = log
+        .iter()
+        .find(|e| parse_instant(&e.at).unwrap() == during)
+        .unwrap();
+    let named = before(&t);
+    assert_eq!(named.len(), 1, "named once");
+    assert_eq!(named[0].evidence, Some(entry.seq));
+    let detail = &named[0].detail;
+    assert!(
+        detail.contains("when no friend had been asked for it"),
+        "{detail}"
+    );
     assert_eq!(decisions(&t), decisions(&r.trace));
     assert_eq!((&t.status, &t.cycles), (&r.trace.status, &r.trace.cycles));
 }

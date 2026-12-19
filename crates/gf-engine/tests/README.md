@@ -13,7 +13,7 @@ description: "End-to-end semantics over the versioned fixtures: every scenario, 
 
 | File | What it is |
 |---|---|
-| [before_its_step.rs](before_its_step.rs) | A signed statement that came while its cycle was open, but before the step that reads it opened, is named at the time it came and counts for nothing (I0232). A step reads what comes in the second it opens. |
+| [before_its_step.rs](before_its_step.rs) | A signed statement that came while its cycle was open, but when the step that reads it was not, is named at the time it came and counts for nothing (I0232), and so is one for a cycle that is closed already. A step reads what comes in the second it opens. |
 | [class_a.rs](class_a.rs) | Class A safety notices (I0133): a verified SOS raises an authorized private notice without a friend quorum, a missed check-in raises only an unable-to-establish-contact notice, and nothing else happens in either case. The static rule S1a and its runtime twin hold the shape of both paths. |
 | [class_boundary.rs](class_boundary.rs) | The class boundary (I0134, ADR 0015 decision 4): no route leads from a safety trigger to a sensitive release (class C) or a public disclosure (class D), whatever Rhai proposes. A missed heartbeat, an SOS and a guardian grant each fail to release a bundle or publish, refused by the validator and again by the runtime when validation is bypassed. |
 | [early_entries.rs](early_entries.rs) | An entry that came too early does not silence the same words sent again in time (I0221), and the same words still count once where a step reads them twice. A copy of words that counted stands no later step down, and a refusal is counted by each window that reads it. |

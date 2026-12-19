@@ -1,0 +1,24 @@
+id: I0232
+milestone: M009
+title: "An attestation or an acknowledgment that came before its step is named in the trace"
+slug: unread-statement-is-named
+priority: p3
+profile: implementation
+parallel_safe: true
+objective: "A signed statement that no step read, because its cycle was open but its step was not, stands in the trace with the reason, so its sender does not believe that it worked."
+why: "Found by the review of #141 (session 72640, 2026-12-19) and read in crates/gf-engine/src/eval.rs, note_unread: an entry for a cycle that is not open yet is named, and a second copy is named, but the first attestation or acknowledgment that comes while its cycle is open and its step is not gets no event at all. It is older than #141 and changes no decision. It is rare: the nonce of such a statement exists only once the step asks for it, so only a host whose clock was behind can log one."
+scope:
+  - "crates/gf-engine/"
+  - "registry/trace.toml"
+acceptance_criteria:
+  - "An attestation received while its cycle is open and before the friends are asked is named in the trace at the time it came"
+  - "An acknowledgment received before its round opened is named in the same way"
+  - "Read at any earlier moment, the trace is still the beginning of the later one, also for an entry received in the same second in which the step begins"
+  - "No trace digest of a shared example changes, or each change is listed with its reason"
+validation:
+  - "cargo test -p gf-engine"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merged commit with the new tests run in CI"
+created_at: 2026-12-19
+updated_at: 2026-12-19
