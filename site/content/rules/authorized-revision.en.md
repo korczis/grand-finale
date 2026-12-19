@@ -61,10 +61,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 164
+line = 382
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L382"
 
 [extra.enforced.test]
 line = 979

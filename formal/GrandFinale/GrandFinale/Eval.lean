@@ -162,9 +162,10 @@ inductive RejectCode
   | unknownChannel | badCode | unknownVerifier | badSignature | notAResponse
   deriving DecidableEq, Repr
 
-/-- `Ev::check_response`, in the engine's order: `channel_not_challenged`, `not_principal`,
-`wrong_cycle`, `wrong_nonce`, `wrong_purpose`, `wrong_expiry`, then the proof (`unknown_channel`,
-`bad_code` on a code channel; `unknown_verifier` or a signature error on a signature channel).
+/-- `Ev::check_response`, in the engine's order: `channel_not_challenged`, `not_principal` (the
+verifier is not the key that answers on the channel), `wrong_cycle`, `wrong_nonce`,
+`wrong_purpose`, `wrong_expiry`, then the proof (`unknown_channel`, `bad_code` on a code channel;
+`unknown_verifier` or a proof error on any other channel, all modelled as `bad_signature`).
 The statement checked binds the plan id, the pinned digest, the cycle, purpose, nonce, channel,
 verifier and expiry. The caller passes the expiry (the window end, or the challenge's own expiry
 for a late stand-down). -/
@@ -172,7 +173,7 @@ def responseCheck (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
     Evidence → Except RejectCode Unit
   | .response channel c nonce purpose verifier exp proof =>
     if !ch.channels.contains channel then .error .channelNotChallenged
-    else if verifier != cfg.plan.principal then .error .notPrincipal
+    else if verifier != cfg.plan.answering channel then .error .notPrincipal
     else if c != k then .error .wrongCycle
     else if nonce != ch.nonce then .error .wrongNonce
     else if purpose != ch.purpose then .error .wrongPurpose
@@ -184,10 +185,10 @@ def responseCheck (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
       | some chan =>
         match chan.proof with
         | .code => if proof == cfg.crypto.code st then .ok () else .error .badCode
-        | .signature =>
+        | kind =>
           match cfg.plan.verifier? verifier with
           | none => .error .unknownVerifier
-          | some v => if cfg.crypto.verify v.pk st proof then .ok () else .error .badSignature
+          | some v => if cfg.crypto.proves kind v.pk st proof then .ok () else .error .badSignature
   | _ => .error .notAResponse
 
 /-- The response is accepted (`check_response(..).is_ok()`). -/

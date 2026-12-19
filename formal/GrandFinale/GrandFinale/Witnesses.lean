@@ -134,7 +134,7 @@ another digest and an acknowledgment for another digest verify; an injective non
 digest 7. -/
 def bcrypto : Crypto :=
   ⟨fun _ st sig => (sig == 1 && st == .cancel 7 0) || (sig == 2 && st == .ack 7 0 6 0 3 250 13 .proceed),
-   fun _ => 0⟩
+   fun _ => 0, fun _ _ _ _ => false⟩
 
 theorem bcrypto_binding : bcrypto.Binding := by
   intro pk s1 s2 sig h1 h2
@@ -203,11 +203,35 @@ example : checkResponse cfg 0 ⟨5, 40, [20], 100⟩ 100 (.response 20 0 5 40 10
 example : attestOk cfg 0 [11, 12] 5 200 (.attestation 11 0 5 .noContact 0 200 1) = true := by decide
 example : ackOk cfg coord (.ack 13 0 6 0 3 250 .proceed 1) = true := by decide
 
+/-- The fixture with a passkey channel 21 that names the principal's own response key 14
+(ADR 0020). -/
+def keyedPlan : Plan :=
+  { plan with
+    verifiers := plan.verifiers ++ [⟨14, .principal, 114⟩]
+    channels := plan.channels ++ [⟨21, .webauthn, some 14⟩] }
+
+/-- The silent-release context over `keyedPlan`. -/
+def keyedCfg : Cfg := { cfg with plan := keyedPlan }
+
+/-- The named key answers on its own channel... -/
+example : checkResponse keyedCfg 0 ⟨5, 40, [21], 100⟩ 100 (.response 21 0 5 40 14 100 1) = true := by
+  decide
+/-- ...the principal's Ed25519 key does not answer there... -/
+example : responseCheck keyedCfg 0 ⟨5, 40, [21], 100⟩ 100 (.response 21 0 5 40 10 100 1) =
+    .error .notPrincipal := by rfl
+/-- ...and the named key does not answer on the principal's own channel. -/
+example : responseCheck keyedCfg 0 ⟨5, 40, [20], 100⟩ 100 (.response 20 0 5 40 14 100 1) =
+    .error .notPrincipal := by rfl
+
 /-! ### INV-006: proofs that do not verify exist and are refused; a revoked key is refused. -/
 
 example : crypto.verify 100 (.cancel 99 0) 2 = false ∧ cancelValid cfg 0 (.cancel 0 2) = some false := by
   decide
 example : (crypto.revoking [113]).verify 113 (.ack 99 0 6 0 3 250 13 .proceed) 1 = false := by decide
+/-- A passkey proof that does not verify is refused, and a revoked passkey proves nothing. -/
+example : checkResponse keyedCfg 0 ⟨5, 40, [21], 100⟩ 100 (.response 21 0 5 40 14 100 2) = false := by
+  decide
+example : (crypto.revoking [114]).proves .webauthn 114 (.cancel 99 0) 1 = false := by decide
 
 /-! ### INV-007: a log mixing attestations and acknowledgments. -/
 

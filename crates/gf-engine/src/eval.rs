@@ -26,7 +26,8 @@
 
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
-use gf_model::crypto::{response_code, verify_statement};
+use gf_model::crypto::verify_statement;
+use gf_model::proofs;
 use gf_model::time::{
     format_instant, format_span, parse_instant, parse_span, Instant, HEALTH_SETTLE, HOUR,
 };
@@ -648,7 +649,8 @@ impl<'p> Ev<'p> {
         if !ch.channels.contains(channel) {
             return Err("channel_not_challenged".into());
         }
-        if verifier != &self.plan.principal.verifier {
+        // The principal answers, or the response key the channel names (ADR 0020).
+        if verifier != self.plan.answering(channel) {
             return Err("not_principal".into());
         }
         if *c != cycle {
@@ -674,21 +676,8 @@ impl<'p> Ev<'p> {
             expires_at,
         );
         let chan = self.plan.channel(channel).ok_or("unknown_channel")?;
-        match chan.proof {
-            ResponseProof::Code => {
-                if proof != &response_code(&st) {
-                    return Err("bad_code".into());
-                }
-            }
-            ResponseProof::Signature => {
-                let pk = &self
-                    .plan
-                    .verifier(verifier)
-                    .ok_or("unknown_verifier")?
-                    .public_key;
-                verify_statement(pk, &st, proof).map_err(|e| e.code().to_string())?;
-            }
-        }
+        let key = self.plan.verifier(verifier);
+        proofs::verify(key, chan, &st, proof).map_err(|e| e.code().to_string())?;
         Ok(channel.clone())
     }
 
