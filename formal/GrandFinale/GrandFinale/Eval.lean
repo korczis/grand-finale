@@ -199,13 +199,17 @@ def checkResponse (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
   | .error _ => false
 
 /-- `Ev::stand_down`: a valid signed cancel, or a valid (late) response to one of this cycle's
-challenges. `some true` is a stand-down. -/
+challenges. `some true` is a stand-down. A valid late response made with a response key (any key
+but the principal's) is refused, `some false` (`response_key_cannot_stand_down`): such a key answers
+inside the window and signs no cancellation (ADR 0020). -/
 def standDown (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) (ev : Evidence) :
     Option Bool :=
   match ev with
   | .cancel .. => cancelValid cfg k ev
-  | .response .. =>
-    if chs.any (fun p => checkResponse cfg k p.2 p.2.expires ev) then some true else none
+  | .response _ _ _ _ verifier _ _ =>
+    if chs.any (fun p => checkResponse cfg k p.2 p.2.expires ev) then
+      some (verifier == cfg.plan.principal)
+    else none
   | _ => none
 
 /-- `Ev::channel_up_at`: no `down` report covering `t` was received before `t`. One received in that

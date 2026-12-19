@@ -147,10 +147,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 724
+line = 740
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L724"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L740"
 
 [extra.enforced.test]
 line = 60

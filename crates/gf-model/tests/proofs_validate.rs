@@ -9,7 +9,7 @@ use serde_json::{json, Value};
 use std::path::PathBuf;
 
 /// Every code these rules write.
-const CODES: [&str; 15] = [
+const CODES: [&str; 16] = [
     "bad_algorithm",
     "bad_public_key",
     "principal_key_not_ed25519",
@@ -18,6 +18,7 @@ const CODES: [&str; 15] = [
     "bad_credential_id",
     "response_key_role",
     "bad_channel_verifier",
+    "code_channel_names_verifier",
     "proof_kind_mismatch",
     "proof_key_mismatch",
     "no_relying_party",
@@ -207,6 +208,13 @@ fn each_rule_refuses_its_mutation() {
         }),
         ("bad_channel_verifier", |p| {
             channel(p, "ch.page")["verifier"] = "key.nobody".into()
+        }),
+        ("code_channel_names_verifier", |p| {
+            // The principal's own key, named on a code channel: still no key a code proves.
+            channel(p, "ch.email")["verifier"] = "key.principal".into()
+        }),
+        ("code_channel_names_verifier", |p| {
+            channel(p, "ch.email")["verifier"] = "key.passkey".into()
         }),
         ("proof_kind_mismatch", |p| {
             channel(p, "ch.commit")["kind"] = "email".into()

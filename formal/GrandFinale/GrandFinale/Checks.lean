@@ -94,6 +94,28 @@ theorem cancelValid_true {cfg : Cfg} {k c : Nat} {sig : Sig}
       exact ⟨hc, v, rfl, h⟩
   · simp [hc] at h
 
+/-- A late answer stands a cycle down only when the principal's own key made it. A response key (a
+passkey, a wallet, an SSH key, ADR 0020) answers inside the window and signs no cancellation: its
+valid late answer is refused (`response_key_cannot_stand_down`), never a stand-down. -/
+theorem standDown_response_needs_principal {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)}
+    {channel : Ident} {c nonce : Nat} {purpose verifier : Ident} {exp : Instant} {proof : Nat}
+    (h : standDown cfg k chs (.response channel c nonce purpose verifier exp proof) = some true) :
+    verifier = cfg.plan.principal := by
+  simp only [standDown] at h
+  split at h
+  · simpa using h
+  · simp at h
+
+/-- The valid late answer of a response key is refused, not ignored, so the trace says it stopped
+nothing. -/
+theorem standDown_response_key_refused {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)}
+    {channel : Ident} {c nonce : Nat} {purpose verifier : Ident} {exp : Instant} {proof : Nat}
+    (hv : chs.any (fun p => checkResponse cfg k p.2 p.2.expires
+      (.response channel c nonce purpose verifier exp proof)) = true)
+    (hk : verifier ≠ cfg.plan.principal) :
+    standDown cfg k chs (.response channel c nonce purpose verifier exp proof) = some false := by
+  simp [standDown, hv, hk]
+
 /-- The search for a stand-down ignores friends' attestations entirely. -/
 theorem findCancel_ignores_attestations (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) :
     ∀ (l : List Entry),

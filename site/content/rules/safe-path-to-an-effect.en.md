@@ -293,10 +293,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 1204
+line = 1213
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1204"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1213"
 
 [extra.enforced.test]
 line = 1195

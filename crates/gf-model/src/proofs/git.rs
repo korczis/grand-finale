@@ -48,11 +48,18 @@ pub struct Signed {
 
 /// Split a commit object as git does for a SHA-1 repository (`parse_buffer_signed_by_header` in
 /// git's `commit.c`). The `gpgsig` header and its continuation lines (each starting with a space)
-/// are the signature. They and any other `gpgsig*` header (`gpgsig-sha256`) are left out of the
-/// payload. Everything from the blank line that ends the headers is payload. `None` for a commit
-/// that carries no signature.
+/// are the signature. They and the other signature header git knows, `gpgsig-sha256`, are left out
+/// of the payload, each matched by its whole name and the space after it, as git matches them: any
+/// other header, `gpgsigx` too, stays in the payload, so a header added after signing breaks the
+/// signature here as it does for `git verify-commit`. Everything from the blank line that ends the
+/// headers is payload. `None` for an object that is no commit (a commit starts with its `tree`
+/// header; a signed tag does not) or that carries no signature.
 pub fn split(commit: &[u8]) -> Option<Signed> {
     const HEADER: &[u8] = b"gpgsig";
+    const OTHER: &[u8] = b"gpgsig-sha256 ";
+    if !commit.starts_with(b"tree ") {
+        return None;
+    }
     let (mut payload, mut signature) = (Vec::new(), Vec::new());
     let (mut in_signature, mut other) = (false, false);
     let mut line = 0;
@@ -68,7 +75,7 @@ pub fn split(commit: &[u8]) -> Option<Signed> {
             other = false;
             Some(line + HEADER.len() + 1)
         } else {
-            if text.starts_with(HEADER) {
+            if text.starts_with(OTHER) {
                 other = true;
             } else if other && text.first() != Some(&b' ') {
                 other = false;
@@ -220,6 +227,26 @@ mod tests {
     }
 
     #[test]
+    fn a_header_added_after_signing_breaks_the_signature() {
+        // Only `gpgsig` and `gpgsig-sha256` are signature headers, each by its whole name and the
+        // space after it, as git reads them. Any other header, `gpgsigx` too, is payload, and git
+        // verify-commit refuses a commit that gained one after it was signed: so is it here.
+        let signed = Base64UrlUnpadded::decode_vec(&sign_test("key.git", STATEMENT)).unwrap();
+        let at = signed.iter().position(|&b| b == b'\n').unwrap() + 1;
+        let with = |header: &str| {
+            let mut changed = signed[..at].to_vec();
+            changed.extend_from_slice(header.as_bytes());
+            changed.extend_from_slice(&signed[at..]);
+            Base64UrlUnpadded::encode_string(&changed)
+        };
+        for header in ["gpgsigx extra\n more\n", "gpgsig-sha2560 x\n", "gpgsi x\n"] {
+            assert_eq!(check(&with(header)), Err(ProofError::Mismatch), "{header}");
+        }
+        // The other signature header git knows is left out, so it may stand beside the signature.
+        assert_eq!(check(&with("gpgsig-sha256 x\n y\n")), Ok(()));
+    }
+
+    #[test]
     fn a_commit_that_is_no_answer_is_refused_with_its_reason() {
         // Signed by another key: a forge's web-flow key, a bot, an attacker.
         assert_eq!(
@@ -314,8 +341,14 @@ mod tests {
         );
         // No newline at the end, and no signature at all.
         assert_eq!(split(b"tree t\n\nm"), None);
-        let s = split(b"gpgsig x\n y").unwrap();
-        assert_eq!((s.payload, s.signature), (vec![], b"x\ny".to_vec()));
+        let s = split(b"tree t\ngpgsig x\n y").unwrap();
+        assert_eq!(
+            (s.payload, s.signature),
+            (b"tree t\n".to_vec(), b"x\ny".to_vec())
+        );
+        // An object that is no commit, a signed tag among them, answers nothing.
+        assert_eq!(split(b"object o\ntype commit\ngpgsig x\n y\n\nm"), None);
+        assert_eq!(split(b""), None);
         // An empty message: no trailer can stand in it.
         assert_eq!(trailer(b"tree t\n", "x"), Err(ProofError::NoTrailer));
         assert_eq!(trailer(b"tree t\n\n\n\n", "x"), Err(ProofError::NoTrailer));

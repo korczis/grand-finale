@@ -5,10 +5,14 @@
 //! key of the same kind, a malformed proof, a stale nonce, a reply by a key the channel does not
 //! name and a replay are refused, each with its own rule. Plans without such a channel replay as
 //! before: semantics.rs pins every fixture's trace.
+//!
+//! A response key answers inside the window and nothing else (ADR 0020 §4): its late answer stands
+//! no cycle down, and a cancel, an SOS, an attestation, an acknowledgment or a plan revision signed
+//! with it is refused, each beside the same evidence made by its own signer, which is accepted.
 
 use gf_engine::eval::{evaluate, Trace};
 use gf_engine::sim::{run, Act, Scenario, SimEvent, SimResult, SCENARIO_SCHEMA};
-use gf_model::crypto::test_signing_key;
+use gf_model::crypto::{sign_statement, test_signing_key};
 use gf_model::proofs::{self, eip191, git, webauthn};
 use gf_model::time::{parse_instant, DAY};
 use gf_model::validate::{authorize, parse_and_validate, validate, AuthState};
@@ -293,4 +297,232 @@ fn an_answer_replayed_in_a_later_cycle_closes_nothing() {
         .iter()
         .filter(|e| e.rule == "window.confirmed");
     assert_eq!(confirmed.count(), 1);
+}
+
+/// The Ed25519 key behind the person's SSH key (`key.ssh`). An ssh-agent signs any bytes with it
+/// for any process that reaches its socket, without asking the person.
+fn ssh_key() -> ed25519_dalek::SigningKey {
+    ed25519_dalek::SigningKey::from_bytes(&proofs::test_seed(git::SSH_ED25519, "key.ssh"))
+}
+
+/// Every challenged channel reports itself healthy for the whole first window, so its silence is
+/// verified and the cycle goes on to the friends after it (as the silent-release scenario).
+fn verified_silence() -> Vec<SimEvent> {
+    [
+        "ch.email",
+        "ch.sms",
+        "ch.git",
+        "ch.page",
+        "ch.wallet",
+        "ch.commit",
+    ]
+    .into_iter()
+    .map(|channel| SimEvent {
+        cycle: 0,
+        after: "0h".into(),
+        act: Act::Health {
+            channel: channel.into(),
+            span: "7d".into(),
+            status: HealthStatus::Healthy,
+            complete: true,
+            received: None,
+        },
+        repeat: 1,
+    })
+    .collect()
+}
+
+/// The kind and rule of every trace event about the entry `seq`.
+fn about(t: &Trace, seq: u64) -> Vec<(String, String)> {
+    t.events
+        .iter()
+        .filter(|e| e.evidence == Some(seq))
+        .map(|e| (e.kind.clone(), e.rule.clone()))
+        .collect()
+}
+
+fn first_of(log: &[LogEntry], kind: &str) -> u64 {
+    let e = log.iter().find(|e| e.evidence.kind() == kind);
+    e.unwrap_or_else(|| panic!("no {kind} in {log:?}")).seq
+}
+
+fn result(t: &Trace, cycle: u32) -> &str {
+    &t.cycles.iter().find(|c| c.cycle == cycle).unwrap().result
+}
+
+/// The log with the entry `seq` signed again by the SSH key, as `who` when it names its signer,
+/// and the engine's trace of it.
+fn signed_by_ssh(plan: &Plan, log: &[LogEntry], seq: u64, who: Option<&str>) -> Trace {
+    let digest = validate(plan).digest.unwrap();
+    let mut log = log.to_vec();
+    let e = log.iter_mut().find(|e| e.seq == seq).unwrap();
+    match (&mut e.evidence, who) {
+        (Evidence::Attestation { friend: id, .. }, Some(w))
+        | (
+            Evidence::Ack {
+                coordinator: id, ..
+            },
+            Some(w),
+        ) => *id = w.into(),
+        (_, None) => {}
+        (ev, Some(_)) => panic!("{} names no signer", ev.kind()),
+    }
+    let (_, statement) = e.evidence.statement(plan, &digest).unwrap();
+    let forged = sign_statement(&ssh_key(), &statement);
+    match &mut e.evidence {
+        Evidence::Attestation { signature, .. }
+        | Evidence::Ack { signature, .. }
+        | Evidence::Cancel { signature, .. }
+        | Evidence::Sos { signature, .. } => *signature = forged,
+        ev => panic!("{} carries no signature", ev.kind()),
+    }
+    evaluate(plan, &log, end(plan))
+}
+
+/// A late answer stands the cycle down when the principal's own key or code made it. Made with a
+/// passkey, a wallet or an SSH key it is refused with its own rule, and the cycle goes on.
+#[test]
+fn a_response_key_answers_inside_the_window_only() {
+    let plan = plan();
+    let late = "evidence.accepted.late_confirmation";
+    let refused = "evidence.rejected.response_key_cannot_stand_down";
+    // The window is 7 days; 8d is in the friends' time after it, before any release.
+    for (channel, rule) in [
+        ("ch.email", late),
+        ("ch.git", late),
+        ("ch.page", refused),
+        ("ch.wallet", refused),
+        ("ch.commit", refused),
+    ] {
+        let mut events = verified_silence();
+        events.push(confirm(0, "8d", channel, None));
+        let r = simulate(&plan, events);
+        let opened = r
+            .trace
+            .events
+            .iter()
+            .any(|e| e.rule == "window.elapsed_healthy");
+        assert!(opened, "{channel}: the window's silence was not verified");
+        let seq = first_of(&r.log, "response");
+        let said = about(&r.trace, seq);
+        assert!(said.iter().any(|(_, r)| r == rule), "{channel}: {said:?}");
+        if rule == late {
+            assert_eq!(result(&r.trace, 0), "cancelled", "{channel}");
+        } else {
+            assert!(
+                !said.iter().any(|(kind, _)| kind == "accepted"),
+                "{channel}: {said:?}"
+            );
+            assert_ne!(result(&r.trace, 0), "cancelled", "{channel}");
+            let detail = &r
+                .trace
+                .events
+                .iter()
+                .find(|e| e.rule == refused)
+                .unwrap()
+                .detail;
+            assert!(detail.contains("inside the window only"), "{detail}");
+        }
+    }
+}
+
+/// A cancel and an SOS are the principal's: signed with the SSH key they are refused, while the
+/// same statements signed by the principal stand the cycle down and verify.
+#[test]
+fn a_response_key_signs_no_cancel_and_no_sos() {
+    let plan = plan();
+    for (act, kind, own) in [
+        (
+            Act::Cancel {
+                of_cycle: None,
+                tamper: None,
+            },
+            "cancel",
+            "cancel.stand_down",
+        ),
+        (
+            Act::Sos { tamper: None },
+            "sos",
+            "evidence.ignored.sos_not_routed",
+        ),
+    ] {
+        let event = SimEvent {
+            cycle: 0,
+            after: "1d".into(),
+            act,
+            repeat: 1,
+        };
+        let r = simulate(&plan, vec![event]);
+        let seq = first_of(&r.log, kind);
+        let said = about(&r.trace, seq);
+        assert!(said.iter().any(|(_, r)| r == own), "{kind}: {said:?}");
+        let t = signed_by_ssh(&plan, &r.log, seq, None);
+        let said = about(&t, seq);
+        assert!(
+            said.iter()
+                .any(|(k, r)| k == "rejected" && r == "evidence.rejected.signature_mismatch"),
+            "{kind}: {said:?}"
+        );
+        assert!(!said.iter().any(|(_, r)| r == own), "{kind}: {said:?}");
+        if kind == "cancel" {
+            assert_eq!(result(&r.trace, 0), "cancelled");
+            assert_ne!(result(&t, 0), "cancelled");
+        }
+    }
+}
+
+/// An attestation is a friend's and an acknowledgment a coordinator's: the SSH key is neither,
+/// under its own name or under theirs.
+#[test]
+fn a_response_key_attests_and_acknowledges_nothing() {
+    let plan = plan();
+    let attest = |friend: &str, after: &str| SimEvent {
+        cycle: 0,
+        after: after.into(),
+        act: Act::Attest {
+            friend: friend.into(),
+            observation: Observation::NoContact,
+            tamper: None,
+        },
+        repeat: 1,
+    };
+    let mut events = verified_silence();
+    events.extend([attest("friend.ana", "8d"), attest("friend.ben", "8d6h")]);
+    let r = simulate(&plan, events);
+    for kind in ["attestation", "ack"] {
+        let seq = first_of(&r.log, kind);
+        let said = about(&r.trace, seq);
+        assert!(
+            said.iter().any(|(k, _)| k == "accepted"),
+            "{kind}: {said:?}"
+        );
+        for who in [Some("key.ssh"), None] {
+            let t = signed_by_ssh(&plan, &r.log, seq, who);
+            let said = about(&t, seq);
+            assert!(
+                said.iter().any(|(k, _)| k == "rejected"),
+                "{kind} {who:?}: {said:?}"
+            );
+            assert!(
+                !said.iter().any(|(k, _)| k == "accepted"),
+                "{kind} {who:?}: {said:?}"
+            );
+        }
+    }
+}
+
+/// A plan revision is signed by the principal's Ed25519 key: the SSH key's signature over the same
+/// plan does not authorize it.
+#[test]
+fn a_response_key_signs_no_revision() {
+    let plan = plan();
+    let (_, own) = parse_and_validate(&serde_json::to_string(&plan).unwrap());
+    assert_eq!(own.authorization, AuthState::Valid);
+    let forged = authorize(plan, &ssh_key());
+    let (_, report) = parse_and_validate(&serde_json::to_string(&forged).unwrap());
+    assert!(
+        matches!(report.authorization, AuthState::Invalid { .. }),
+        "{:?}",
+        report.authorization
+    );
 }

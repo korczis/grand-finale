@@ -124,7 +124,8 @@ period.
   (`attestation.collected`) and the `quorum` node counts distinct friends attesting
   `no_contact` against its threshold, which a `raise` policy may only increase.
 - **A late reply from the principal** during escalation still stands the cycle down
-  (`evidence.accepted.late_confirmation`).
+  (`evidence.accepted.late_confirmation`), when the principal's own key or code made it. A late
+  reply made with a response key is refused (`evidence.rejected.response_key_cannot_stand_down`).
 
 | Quorum outcome | Rule id | Next in the reference plan |
 |---|---|---|

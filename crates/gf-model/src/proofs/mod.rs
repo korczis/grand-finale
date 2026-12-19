@@ -150,12 +150,14 @@ pub fn verify(
         };
     }
     let verifier = verifier.ok_or(ProofError::UnknownVerifier)?;
+    // The key must answer with the channel's kind before any proof is read: a passkey's Ed25519
+    // key on a signature channel would otherwise verify a raw signature it was never meant to make.
+    if !answers_with(&verifier.algorithm, kind) {
+        return Err(ProofError::WrongAlgorithm);
+    }
     if kind == ResponseProof::Signature {
         return verify_statement(&verifier.public_key, statement, proof)
             .map_err(ProofError::Signature);
-    }
-    if !answers_with(&verifier.algorithm, kind) {
-        return Err(ProofError::WrongAlgorithm);
     }
     let bytes = to_canonical(statement).map_err(|_| ProofError::NotCanonical)?;
     let bytes = bytes.as_bytes();
@@ -332,8 +334,9 @@ mod tests {
         // channel, and so on: the pair is refused before any byte of the proof is read.
         for (alg, _, own) in KINDS {
             for (_, kind, proof) in KINDS {
-                if proof == own || proof == ResponseProof::Code || proof == ResponseProof::Signature
-                {
+                // The principal's Ed25519 key answers on a signature channel, and a code needs no key.
+                let principal = alg == "ed25519" && proof == ResponseProof::Signature;
+                if proof == own || proof == ResponseProof::Code || principal {
                     continue;
                 }
                 let (v, c) = (verifier(alg), channel(kind, proof));
@@ -347,6 +350,26 @@ mod tests {
         }
         assert!(answers_with("anything", ResponseProof::Code));
         assert_eq!(test_public_key("rsa", "key.me"), None);
+    }
+
+    #[test]
+    fn a_passkeys_ed25519_key_makes_no_plain_signature() {
+        // A passkey's key may be an Ed25519 key, and a raw signature by it over the statement
+        // verifies as Ed25519. It is refused all the same, before the signature is read: a passkey
+        // answers with an assertion on its page, never with a plain signature.
+        let st = statement();
+        let v = verifier(webauthn::ED25519);
+        let key = ed25519_dalek::SigningKey::from_bytes(&test_seed(webauthn::ED25519, "key.me"));
+        let raw = crate::crypto::sign_statement(&key, &st);
+        assert_eq!(
+            crate::crypto::verify_statement(&v.public_key, &st, &raw),
+            Ok(())
+        );
+        let c = channel(ChannelKind::Email, ResponseProof::Signature);
+        assert_eq!(
+            verify(Some(&v), &c, &st, &raw),
+            Err(ProofError::WrongAlgorithm)
+        );
     }
 
     #[test]

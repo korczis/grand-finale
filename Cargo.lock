@@ -477,6 +477,7 @@ dependencies = [
 name = "gf-engine"
 version = "0.1.0"
 dependencies = [
+ "ed25519-dalek",
  "gf-model",
  "proptest",
  "rhai",

@@ -221,6 +221,15 @@ fn check_channel(i: usize, c: &Channel, plan: &Plan, errors: &mut Vec<Issue>) {
                 format!("'{id}' must name a verifier with role principal"),
             ));
         }
+        // A code proves no key: a reply on the channel would name a key that proved nothing,
+        // and revoking that key would stop nothing.
+        if c.proof == ResponseProof::Code {
+            errors.push(issue(
+                "code_channel_names_verifier",
+                path("verifier"),
+                format!("a code needs no key: leave '{id}' out of a code channel"),
+            ));
+        }
     }
     let proof = serde_json::to_value(c.proof).unwrap();
     let proof = proof.as_str().unwrap();

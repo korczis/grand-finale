@@ -104,6 +104,12 @@ signature in a commit trailer, which is not the signature git itself verifies.
      acknowledgment, because those checks use the principal's Ed25519 key or the keys of friends
      and coordinators.
    - A stolen passkey can postpone a release by answering. It cannot cancel or rewrite the plan.
+   - Its answer counts inside the window only. After the window a valid answer made with a
+     response key is refused as `response_key_cannot_stand_down`, while the principal's own
+     Ed25519 key or code still stands the cycle down there (`late_confirmation`), because a stand-down
+     of a running cycle is a cancellation. Lean: `standDown_response_needs_principal`.
+   - A code channel names no verifier (`code_channel_names_verifier`): a code proves no key, so a
+     reply would name a key that proved nothing, and revoking that key would stop nothing.
    - A reply that names any other key is refused as `not_principal`, before its proof is read.
 
 5. **Pairs the validator accepts.**
@@ -210,7 +216,8 @@ signature in a commit trailer, which is not the signature git itself verifies.
     - A passkey cannot recover itself, because it signs no revision.
     - The registration ceremony and the revision flow belong to the passkey connector (I0313),
       including keeping the last signature counter to notice a cloned authenticator. Synced
-      passkeys report 0, so the counter is judged there and not in the stateless engine.
+      passkeys report 0, so the counter is judged there and not in the stateless engine. I0313
+      carries it as an acceptance criterion; until it lands, the engine does not judge the counter.
 
 ## Alternatives rejected
 
