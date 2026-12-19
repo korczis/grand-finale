@@ -134,6 +134,10 @@ jobs:
   verify:
     needs: deploy
     runs-on: ubuntu-latest
+    # A normal check takes 16 to 22 minutes. Without a bound, a production that stopped answering
+    # (2026-12-19: assets blocked as mixed content) held the Pages group, and every deploy behind
+    # it, for GitHub's default of 360 minutes (I0473).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
