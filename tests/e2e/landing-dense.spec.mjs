@@ -23,6 +23,9 @@ const number = (value) => Number.parseInt(value ?? '', 10);
 
 for (const [locale, home] of HOMES) {
   test(`every story card on the ${locale} home page tells its run, as its scenario page has it`, async ({ page }) => {
+    // It opens the home page and then every story's scenario page, so its time grows with them:
+    // the 30 s of one page ran out at 38.8 s on a hosted runner (run 50454724415).
+    test.setTimeout(30_000 + AUDIENCES * 5_000);
     await page.goto(BASE + home);
     const cards = page.locator('[data-persona]');
     await expect(cards).toHaveCount(AUDIENCES);
