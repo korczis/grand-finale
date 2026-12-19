@@ -608,8 +608,14 @@ mod tests {
     fn a_case_link_is_written_from_the_sites_root_and_names_no_host() {
         let mut reg = Registry::load(Path::new(ROOT)).unwrap();
         for (base, want) in [
-            ("https://korczis.github.io/grand-finale/", "/grand-finale/jak-to-funguje/?case=x"),
-            ("https://korczis.github.io/grand-finale", "/grand-finale/jak-to-funguje/?case=x"),
+            (
+                "https://korczis.github.io/grand-finale/",
+                "/grand-finale/jak-to-funguje/?case=x",
+            ),
+            (
+                "https://korczis.github.io/grand-finale",
+                "/grand-finale/jak-to-funguje/?case=x",
+            ),
             ("https://ifever.dev/", "/jak-to-funguje/?case=x"),
             ("https://ifever.dev", "/jak-to-funguje/?case=x"),
         ] {
