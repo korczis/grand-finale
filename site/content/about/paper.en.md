@@ -452,7 +452,7 @@ The engine is checked against 22 scenarios. Each states in advance how its cycle
 | [A provider goes down](/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
 | [A friend contradicts themselves](/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
 | [You send the stand-down early, then again in time](/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
-| [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `9ba1823ef14c` |
+| [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `80f84e28fbea` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
 | [Someone forges your reply](/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
 | [Someone poses as your friends](/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
@@ -463,7 +463,7 @@ The engine is checked against 22 scenarios. Each states in advance how its cycle
 | [A damaged message and a duplicate arrive](/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
 | [Too few servers answer](/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `759fdcb65e46` |
 | [The network splits and heals](/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
-| [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h12m | `f5342bf10956` |
+| [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h12m | `8c5d8ba9c20a` |
 | [Two friends cannot reach you](/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
 | [You reply in time](/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
 | [A trusted person gets in touch](@/simulate/a-trusted-person-gets-in-touch.en.md) | The cycle closes calmly | A friend attests: contact (Lenka) | +8d | `f1d45f0ed935` |

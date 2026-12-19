@@ -452,7 +452,7 @@ Jádro se ověřuje na 22 scénářích. Každý má předem zapsané, jak mají
 | [Vypadne poskytovatel spojení](/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
 | [Přítel si protiřečí](/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
 | [Odvolání pošleš předem a pak znovu včas](/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `8376250d3b85` |
-| [Po cestě domů se neozveš a blízcí dostanou upozornění](@/simulace/vecerni-cesta-domu.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1h32m | `9ba1823ef14c` |
+| [Po cestě domů se neozveš a blízcí dostanou upozornění](@/simulace/vecerni-cesta-domu.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1h32m | `80f84e28fbea` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |
 | [Někdo podvrhne tvou odpověď](/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `9aad5c92b46f` |
 | [Někdo se vydává za přátele](/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |
@@ -463,7 +463,7 @@ Jádro se ověřuje na 22 scénářích. Každý má předem zapsané, jak mají
 | [Přijde poškozená a zdvojená zpráva](/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `0683f98e0f35` |
 | [Odpoví příliš málo serverů](/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `759fdcb65e46` |
 | [Síť se rozdělí a zase spojí](/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
-| [Po jízdě na motorce se neozval](@/simulace/po-jizde-se-neozval.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +3h12m | `f5342bf10956` |
+| [Po jízdě na motorce se neozval](@/simulace/po-jizde-se-neozval.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +3h12m | `8c5d8ba9c20a` |
 | [Dva přátelé tě nezastihnou](/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
 | [Ozveš se včas](/jak-to-funguje/?case=timely-confirmation) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +15d | `ea24defc3706` |
 | [Blízký člověk se ti ozve](@/simulace/ozve-se-ti-blizky-clovek.md) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Lenka) | +8d | `f1d45f0ed935` |

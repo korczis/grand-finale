@@ -131,6 +131,25 @@ The digest is `sha256:` over GF-CJ1 of the plan with `authorization` removed and
 authorization is invalid when its digest is stale, when a verifier other than the principal
 signed it, or when the signature does not verify.
 
+## Another version of the format
+
+The field `schema` names the version. The validator reads `grand-finale.plan/v1` and refuses any
+other with `schema_version`. It never guesses.
+
+- **Within v1 the format only grows.** A new field is optional and stays out of the JSON when it is
+  not set, so an earlier export keeps its digest and its signature. No field, node kind, outcome or
+  allowed value is removed or renamed.
+- **A new check that refuses a plan v1 accepted before needs a safety reason**, written in its
+  issue. The finding names the step it stands on.
+- **Any other change is a new version.** Its own ADR says why, and its migration is tested on every
+  plan in `fixtures/plans/`. A migrated plan has another digest, so its principal authorizes it
+  again.
+
+Two tests in `crates/gf-engine/tests/` hold this: `every_fixture_plan_keeps_its_digest` pins the
+digest of every published plan, and `a_refused_plan_plans_nothing_when_evaluate_is_called_directly`
+breaks those plans and calls `evaluate` with them directly. A plan without an edge for the `unknown`
+or `sos` outcome stays valid, and the test says so for each such edge; every other break is refused.
+
 ## Example
 
 The edges of the reference plan `fixtures/plans/journalist.plan.json`:
