@@ -1,0 +1,22 @@
+id: I0446
+title: "Rule and scenario pages show the verification of their behaviour"
+slug: rule-verification-block
+milestone: M021
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Every rule page and every scenario page carries one shared 'Ověření tohoto chování / Verification of this behaviour' part derived from the report model: the result of the related tests (rules.toml tests, invariants.toml Rust tests matched to the JUnit outcomes), the tested revision, environment and date, and links to the test page, the implementation pinned to the tested commit, the simulation and the known gaps."
+why: "The owner sent the design a second time on 2026-12-19 and widened the slice: a reader goes from the behaviour straight to its tested result."
+scope:
+  - "xtask/src/site.rs"
+  - "site/templates/"
+depends_on: [I0443]
+acceptance_criteria:
+  - "An unmatched or missing result reads missing, never passed"
+  - "Rule pages and scenario pages render the same part from the same model"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "a rule page on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

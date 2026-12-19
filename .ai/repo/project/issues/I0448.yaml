@@ -1,0 +1,22 @@
+id: I0448
+title: "Verification history from retained reports, comparing only like with like"
+slug: verification-history
+milestone: M021
+priority: p3
+profile: implementation
+parallel_safe: true
+objective: "A retention rule keeps every report by version first; /overeni/historie/ is drawn only from retained reports. Reports are retained by version with a retention rule, and a trend compares only runs of the same metrics, target, features and measuring configuration; a change of scope is shown on the chart."
+why: "The owner's design: a trend does not come from the last XML."
+scope:
+  - ".github/workflows/"
+  - "xtask/src/verification/"
+  - "site/"
+depends_on: [I0443]
+acceptance_criteria:
+  - "Two runs of different scope are never joined by one line"
+validation:
+  - "cargo test -p xtask"
+evidence_required:
+  - "the trend on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

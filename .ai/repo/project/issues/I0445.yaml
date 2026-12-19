@@ -1,0 +1,21 @@
+id: I0445
+title: "Passing, failing, skipped, missing and mismatched reports verified on the pages"
+slug: verification-paths-verified
+milestone: M021
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Browser tests build the pages from fixture reports with a passing test, a failure, a skip, a missing report and a revision mismatch, and check what each page says."
+why: "The negative paths are the ones that turn a missing result into a green one."
+scope:
+  - "tests/e2e/"
+  - "fixtures/"
+depends_on: [I0443]
+acceptance_criteria:
+  - "Each of the five states has a unit test and a browser test"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the e2e run on the pull request"
+created_at: 2026-12-19
+updated_at: 2026-12-19

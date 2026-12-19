@@ -1,0 +1,22 @@
+id: I0442
+title: "The report in the job summary and as a check run, published safely for forks"
+slug: verification-check-and-summary
+milestone: M021
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every CI run writes the report's summary to the job summary; a workflow_run publisher on the default branch reads the run's artifact as data, checks that it belongs to that run and commit, and publishes a check run linking to the run."
+why: "The owner's design: a failed pull request has its report in CI without any deployment, and a fork's code never runs with a token that can write to the repository."
+scope:
+  - ".github/workflows/"
+  - "xtask/src/verification/"
+depends_on: [I0441]
+acceptance_criteria:
+  - "The summary names every failed test and links to the run"
+  - "The publisher checks out the default branch only and refuses a report whose run id or commit differs from the triggering run"
+validation:
+  - "cargo test -p xtask"
+evidence_required:
+  - "the job summary of a CI run; the check run once the publisher is on main"
+created_at: 2026-12-19
+updated_at: 2026-12-19
