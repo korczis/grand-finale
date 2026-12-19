@@ -41,7 +41,7 @@ theorem inv001_no_effect_without_authorization {cfg : Cfg} {k m fuel : Nat} {sch
           (s'.t + coord.ackWindow * r + coord.ackWindow) c e) ∧
       he = agreed + hold ∧ he < cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
-        standDown cfg k s'.challenges e.ev ≠ some true := by
+        standDown cfg k s'.challenges e ≠ some true := by
   obtain ⟨-, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, -, hhe, hnow⟩ :=
     runCycle_effected (inv_init cfg k sched opn ints vs) h
   obtain ⟨hw, hq, hu⟩ := r1_spec hr1
@@ -419,13 +419,13 @@ theorem inv011_cancel_before_hold_end_wins (cfg : Cfg) (k : Nat) (s : St) (eff :
     (hr1 : r1 s.path = true)
     (hrr : runRounds cfg k s.node coord s.t s.challenges coord.rounds 0 = .agreed agreed r) :
     (∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ agreed + hold →
-      standDown cfg k s.challenges e.ev = some true →
+      standDown cfg k s.challenges e = some true →
       StandsDown cfg k s eff coord hold) ∧
     (0 ≤ hold → ∀ e ∈ cfg.log, e.recv = agreed + hold →
-      standDown cfg k s.challenges e.ev = some true →
+      standDown cfg k s.challenges e = some true →
       StandsDown cfg k s eff coord hold) := by
   have key : ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ agreed + hold →
-      standDown cfg k s.challenges e.ev = some true →
+      standDown cfg k s.challenges e = some true →
       StandsDown cfg k s eff coord hold := by
     intro e he h1 h2 hs
     obtain ⟨c, hc⟩ := findCancel_some _ e (entriesInIncl_mem.mpr ⟨he, h1, h2⟩) hs
@@ -498,17 +498,18 @@ receive times, duplicates, future entries).
 
 Each ingest step preserves well-formedness of the evidence state: every accepted entry was
 received at or before `now`; accepted entries are in non-decreasing receive time with strictly
-increasing positions and pairwise distinct evidence, repeated stand-downs and health reports aside; so
-the log every decision reads is well-formed. A stand-down or a health report received in order is
-always kept, even when the same one came earlier: before its cycle opened, or before the time it
-speaks about was over. -/
+increasing positions and pairwise distinct evidence, aside from what `Evidence.mayRepeat` keeps; so
+the log every decision reads is well-formed. A stand-down, a health report, an answer, an attestation
+and an acknowledgment received in order are always kept, even when the same one came earlier: before
+its cycle opened, or before the time it speaks about was over. Kept twice, they count once: see the
+`_copy` theorems of `Checks.lean`. -/
 theorem inv014_wellformed_state_preserved :
     (∀ (now : Instant) (st : IngestSt) (e : RawEntry), st.WF now → (ingestStep now st e).WF now) ∧
     (∀ (now : Instant) (raw : List RawEntry), (ingest now raw).WF now) ∧
     (∀ (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant), st.stopped = false →
       e.recv = some t → t ≤ now → e.seq = st.idx → before st.last t = false →
       e.ev.mayRepeat = true → (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log) :=
-  ⟨ingestStep_wf, ingest_wf, ingestStep_keeps_cancel⟩
+  ⟨ingestStep_wf, ingest_wf, ingestStep_keeps_repeat⟩
 
 /-- `validate.rs`, fn `validate` (`unknown_document`, `real_document`): a released document is
 declared by the plan and synthetic. -/

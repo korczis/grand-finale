@@ -136,11 +136,16 @@ def Evidence.isAck : Evidence → Bool
   | .ack .. => true
   | _ => false
 
-/-- Is this evidence never counted, so that a repeat of it is read and not dropped as a duplicate?
-A stand-down acts once, and a channel health report says more when it is received later. -/
+/-- Is a repeat of this evidence kept in the log, and not dropped as a duplicate? A stand-down acts
+once, and a channel health report says more when it is received later. What a person signs for one
+cycle (`eval.rs`, `counted_by_a_step`) is counted by the step that reads it: an earlier copy may
+have come where no step, or another one, read it. -/
 def Evidence.mayRepeat : Evidence → Bool
   | .cancel .. => true
   | .channelHealth .. => true
+  | .response .. => true
+  | .attestation .. => true
+  | .ack .. => true
   | _ => false
 
 /-- `evidence.rs`, `LogEntry` as received: the receive time may fail to parse (`none`). -/

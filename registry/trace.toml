@@ -50,6 +50,16 @@ cs = "Záznam započten jednou"
 en = "Entry counted once"
 
 [[label]]
+id = "evidence.ignored.cycle_not_open"
+cs = "Přišlo pro cyklus, který není otevřený: nic nezpůsobí"
+en = "Came for a cycle that is not open: changes nothing"
+
+[[label]]
+id = "evidence.ignored.step_not_open"
+cs = "Přišlo, když jeho krok nebyl otevřený: nic nezpůsobí"
+en = "Came when its step was not open: changes nothing"
+
+[[label]]
 id = "evidence.ignored.activity_is_not_confirmation"
 cs = "Aktivita zaznamenána, nepotvrzuje"
 en = "Activity recorded, confirms nothing"

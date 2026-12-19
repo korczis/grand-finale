@@ -8,8 +8,10 @@ monotonic receive times, duplicates, future entries"): an entry without a valid 
 refused; the first entry received after `now` stops ingestion (it does not exist yet); every
 entry up to there counts towards positions (`raw_times`); a misnumbered entry (`seq` differs from
 its index) is refused as `bad_position`; a receive time earlier than the previous accepted one is
-refused as `non_monotonic`; evidence identical to an earlier entry is a duplicate, counted once. A
-stand-down is never a duplicate: the earlier copy may have come before its cycle opened.
+refused as `non_monotonic`; evidence identical to an earlier entry is a duplicate and dropped, unless
+`Evidence.mayRepeat` keeps it: a stand-down, a health report, and what a person signs for one cycle,
+because the earlier copy may have come before its cycle opened. That such a copy still counts once is
+a matter of the step that reads it (`ChallengeInfo.hasHeard`, and the `_copy` theorems of `Checks`).
 -/
 
 namespace GrandFinale
@@ -55,8 +57,8 @@ def ingest (now : Instant) (raw : List RawEntry) : IngestSt :=
 
 /-- Well-formed ingest state (INV-014): every accepted entry was received at or before `now` and
 at or before the last accepted time; accepted entries are in non-decreasing receive time, with
-strictly increasing positions and pairwise distinct evidence except repeated stand-downs and health reports; every position is below the next
-index; and the last accepted time is not in the future. -/
+strictly increasing positions and pairwise distinct evidence, except where `Evidence.mayRepeat` keeps
+a repeat; every position is below the next index; and the last accepted time is not in the future. -/
 def IngestSt.WF (now : Instant) (st : IngestSt) : Prop :=
   (∀ e ∈ st.log, e.recv ≤ now) ∧
   (∀ e ∈ st.log, ∃ l, st.last = some l ∧ e.recv ≤ l) ∧
@@ -142,8 +144,8 @@ theorem ingestStep_wf (now : Instant) (st : IngestSt) (e : RawEntry) (h : st.WF 
                 · simp only [List.mem_singleton] at hx; subst hx; rw [hseq']; exact Nat.lt_succ_self _
               · intro l hl; simp only [Option.some.injEq] at hl; subst hl; exact htn
 
-/-- A stand-down received in order is always kept, whatever was received before it. -/
-theorem ingestStep_keeps_cancel (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant)
+/-- Evidence that may repeat and is received in order is always kept, whatever was received before. -/
+theorem ingestStep_keeps_repeat (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant)
     (hstop : st.stopped = false) (hrecv : e.recv = some t) (hnow : t ≤ now)
     (hseq : e.seq = st.idx) (hlast : before st.last t = false) (hc : e.ev.mayRepeat = true) :
     (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log := by
