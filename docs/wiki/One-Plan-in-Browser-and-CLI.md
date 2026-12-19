@@ -66,7 +66,7 @@ target/debug/grand-finale simulate fixtures/scenarios/ride-without-a-return.scen
 | | With 2 hours to answer |
 |---|---|
 | Plan digest | `sha256:fd251b608d37e1baf7652e46fbc96d4bbb21587c39339b3e8cf5f4fea985443e` |
-| Trace digest | `sha256:c47335f313b8a35574fd12167111a539491fd5681accf1c6741621b3b2c79b30` |
+| Trace digest | `sha256:2d94f46601404bc4d882f1179af4b0551892d54e5b8265e53c54c3958d4fbd81` |
 | State | `effected` |
 | First cycle | `effected`: the window ended at 12:00 UTC and two of three nodes agreed by 12:12 |
 | Planned effects | one simulated safety notice for his partner and a friend; it names no cause and is not sent |
