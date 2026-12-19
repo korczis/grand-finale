@@ -2065,7 +2065,7 @@ mod tests {
             ["I0301", "I0098"]
         );
         assert_eq!(
-            waits_for("declined: an outside document is never evidence (ADR 0020, I0304)"),
+            waits_for("declined: an outside document is never evidence (ADR 0024, I0304)"),
             ["I0304"]
         );
         let mut probe = reg.connectors[0].clone();

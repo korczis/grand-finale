@@ -176,7 +176,7 @@ pub static ALL: &[Connector] = &[
         Direction::Inbound,
         &["overeni-pravniho-dokumentu"],
         "I0325",
-        "declined: an outside document is never evidence (ADR 0020, I0304)",
+        "declined: an outside document is never evidence (ADR 0024, I0304)",
     ),
     pending(
         "death-record-evidence",
@@ -184,7 +184,7 @@ pub static ALL: &[Connector] = &[
         Direction::Inbound,
         &["doklad-o-umrti"],
         "I0326",
-        "declined: an outside document is never evidence (ADR 0020, I0304)",
+        "declined: an outside document is never evidence (ADR 0024, I0304)",
     ),
     pending(
         "repository-visibility",

@@ -145,7 +145,7 @@ text = "Nestaví se: vlastník rozhodl, viz issue"
 
 [[extra.contract.waits_for]]
 issue = "I0304"
-text = "rozhodnutí vlastníka (ADR 0020): dokument zvenčí nikdy není důkaz, proto se nestaví"
+text = "rozhodnutí vlastníka (ADR 0024): dokument zvenčí nikdy není důkaz, proto se nestaví"
 
 [[extra.crumbs]]
 label = "Domů"

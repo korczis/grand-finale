@@ -1,6 +1,6 @@
 ---
 schema: adr/v1
-id: adr-0020
+id: adr-0024
 kind: adr
 title: "An outside document is never evidence"
 status: accepted
@@ -12,7 +12,7 @@ provenance:
   origin: authored
 ---
 
-# 20. An outside document is never evidence
+# 24. An outside document is never evidence
 
 - **Status:** accepted. Decided by the owner (I0304).
 - **Date:** 2026-12-19
