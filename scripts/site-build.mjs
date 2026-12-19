@@ -54,6 +54,9 @@ if (zolaVersion !== pinned) {
 
 run('cargo', ['xtask', 'gen', '--check']);
 run('node', ['--test', 'scripts/front-matter.test.mjs']);
+// The author's projects (I0472): only projects leave the CV, every line of the snapshot script tested.
+run('node', ['--test', '--experimental-test-coverage', '--test-coverage-lines=100',
+  '--test-coverage-include=scripts/author-projects.mjs', 'scripts/author-projects.test.mjs']);
 // The site's one address (I0473), every line and branch of its check run by the test.
 run('node', ['--test', '--experimental-test-coverage', '--test-coverage-include=scripts/pages-address.mjs',
   '--test-coverage-lines=100', '--test-coverage-branches=100', 'scripts/pages-address.test.mjs']);
