@@ -2,6 +2,7 @@
 # default branch with a token that can write checks, and never checks out or runs the code of the
 # run it reports on, so a pull request from a fork cannot reach that token: the run's artifact is
 # read as data by this branch's xtask, which refuses a report of another run or another commit.
+# It judges nothing, so deploy does not wait for it (a reporter, scripts/deploy-gates.test.mjs).
 name: verification-publish
 
 on:
@@ -16,19 +17,34 @@ permissions:
 
 jobs:
   check:
-    if: github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     steps:
+      # A cancelled run reports nothing, and a pages run on a pull request has no report (its
+      # engine job runs on main only): then there is nothing to publish, which is no failure.
+      - name: Whether the run left a report
+        id: found
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          n=0
+          if [ "$CONCLUSION" != cancelled ]; then
+            n="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "verification-report" and (.expired | not))] | length')"
+          fi
+          echo "report=$n" >> "$GITHUB_OUTPUT"
+          echo "run $RUN_ID ($CONCLUSION): $n report(s)"
+
       - name: The default branch (trusted code only)
+        if: steps.found.outputs.report != '0'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
 
       - name: The run's report, as data
-        id: artifact
-        # A pages run on a pull request has no report (its engine job runs on main only).
-        continue-on-error: true
+        if: steps.found.outputs.report != '0'
         uses: actions/download-artifact@v4
         with:
           name: verification-report
@@ -37,11 +53,11 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Toolchain (rust-toolchain.toml)
-        if: steps.artifact.outcome == 'success'
+        if: steps.found.outputs.report != '0'
         run: rustup show active-toolchain || rustup toolchain install
 
       - uses: actions/cache@v4
-        if: steps.artifact.outcome == 'success'
+        if: steps.found.outputs.report != '0'
         with:
           path: |
             ~/.cargo/registry
@@ -50,7 +66,7 @@ jobs:
           key: publish-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
 
       - name: Check run on the commit the run tested
-        if: steps.artifact.outcome == 'success'
+        if: steps.found.outputs.report != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}

@@ -4,6 +4,9 @@
 // still be served. The workflows are held to one plain form, so a way around it has to change a
 // line this test reads. What it cannot see: a re-run of an old run uses that commit's workflows, and
 // a gate whose own step cannot fail, such as `true || cargo test`.
+// A reporter judges nothing: it starts only when another run has finished (workflow_run), may
+// write no contents and no Pages, and deploys nothing, so deploy does not wait for it
+// (verification-publish.yml, ADR 0021). Anything more makes it a workflow like any other.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -24,6 +27,16 @@ function jobs(yaml) {
     if (id) out[id[1]] = part;
   }
   return out;
+}
+
+/** Whether a workflow only reports on finished runs: see the header. */
+export function reporter(text) {
+  // The block under a bare `on:`, up to the next key of the top level.
+  const on = text.match(/^on:[ \t]*\n((?:[ \t].*\n|[ \t]*\n)*)/m)?.[1] ?? '';
+  const triggers = [...on.matchAll(/^ {2}([a-z_]+):/gm)].map((m) => m[1]);
+  return triggers.length === 1 && triggers[0] === 'workflow_run'
+    && !/\b(contents|pages|id-token|deployments|actions): *write\b|write-all/.test(text)
+    && !/actions\/deploy-pages|github-pages/.test(text);
 }
 
 const needs = (job) => (job.match(/^ {4}needs: *\[?([^\]\n]*)/m)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -50,7 +63,7 @@ export function holes(files) {
       if (deploys && !(file === DEPLOY && id === 'deploy')) out.push(`${file} deploys from ${id} too`);
       if (file !== DEPLOY && when(job) !== undefined) out.push(`${file} can skip ${id}`);
     }
-    if (file === DEPLOY) continue;
+    if (file === DEPLOY || reporter(text)) continue;
     if (!Object.values(pages).some((t) => t.match(CALL)?.[1] === file)) out.push(`${DEPLOY} does not call ${file}`);
     if (!/^ {2}workflow_call:$/m.test(text)) out.push(`${file} cannot be called`);
     if (/\b(push|workflow_run)\b/.test(text.split(/^jobs:/m)[0])) out.push(`${file} runs by itself on main`);
@@ -86,7 +99,7 @@ test('each way around a gate is named', () => {
   names(change(DEPLOY, ['  engine:\n    if: github.ref', '  engine:\n    if: false && github.ref']), 'engine calls ci.yml on another condition than deploy');
   names(change(DEPLOY, ['    uses: ./.github/workflows/ci.yml', '    # uses: ./.github/workflows/ci.yml\n    uses: ./.github/workflows/lean.yml']), 'pages.yml does not call ci.yml');
   names(change('ci.yml', ['  rust:\n', '  rust:\n    continue-on-error: true\n']), 'ci.yml lets a failure pass');
-  names(change('ci.yml', ['      - name: test\n', '      - name: test\n        continue-on-error: true\n']), 'ci.yml lets a failure pass');
+  names(change('ci.yml', ['      - name: clippy\n', '      - name: clippy\n        continue-on-error: true\n']), 'ci.yml lets a failure pass');
   names(change('ci.yml', ['  rust:\n', "  rust:\n    if: github.event_name == 'pull_request'\n"]), 'ci.yml can skip rust');
   names(change('ci.yml', ['  workflow_call:\n', '  push:\n    branches: [main]\n']), 'ci.yml cannot be called', 'ci.yml runs by itself on main');
   for (const on of ['on:\n  push:\n    branches: [main]\n', 'on:\n  workflow_run:\n    workflows: [pages]\n']) {
@@ -95,4 +108,23 @@ test('each way around a gate is named', () => {
   for (const on of ['on: [pull_request]\n', '"on":\n  pull_request:\n']) {
     names(added('new.yaml', `name: new\n${on}jobs:\n  a:\n    runs-on: x\n`), 'pages.yml does not call new.yaml', 'new.yaml cannot be called');
   }
+});
+
+test('a reporter judges nothing, and one that could is a workflow like any other', () => {
+  const files = read();
+  const publish = files['verification-publish.yml'];
+  assert.ok(reporter(publish));
+  const report = (on, rest = '') => `name: r\non:\n${on}permissions:\n  checks: write\n${rest}jobs:\n  a:\n    runs-on: x\n`;
+  const RUN = '  workflow_run:\n    workflows: [ci]\n    types: [completed]\n';
+  assert.deepEqual(holes({ ...files, 'r.yml': report(RUN) }), []);
+  const refused = ['pages.yml does not call r.yml', 'r.yml cannot be called', 'r.yml runs by itself on main'];
+  // Another trigger beside it, a write it could change the site or the repository with, or a
+  // deploy: each makes it a gate deploy has to wait for.
+  assert.deepEqual(holes({ ...files, 'r.yml': report(`${RUN}  push:\n    branches: [main]\n`) }), refused);
+  for (const write of ['contents: write', 'pages: write', 'id-token: write', 'actions: write']) {
+    assert.deepEqual(holes({ ...files, 'r.yml': report(RUN).replace('checks: write', `checks: write\n  ${write}`) }), refused);
+  }
+  assert.deepEqual(holes({ ...files, 'r.yml': report('  workflow_dispatch:\n') }), refused.slice(0, 2));
+  // A reporter still never lets a failure pass, nor skips a job.
+  assert.deepEqual(holes({ ...files, 'r.yml': `${report(RUN)}    continue-on-error: true\n` }), ['r.yml lets a failure pass']);
 });
