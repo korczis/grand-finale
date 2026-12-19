@@ -138,6 +138,12 @@ test.describe('on a phone, without JavaScript', () => {
           await expect(all.nth(i).locator('[data-box-fact]').first()).toBeVisible();
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+        // An opened box gets the width of the page's column, not of a table cell beside its
+        // label: at 390 px a row's detail squeezed into about 150 px broke words mid-syllable.
+        const narrow = await all.evaluateAll((boxes) => boxes
+          .map((b) => Math.round(b.getBoundingClientRect().width))
+          .filter((w) => w < 280));
+        expect(narrow, 'boxes narrower than 280 px on a 390 px phone').toEqual([]);
       });
     }
   }

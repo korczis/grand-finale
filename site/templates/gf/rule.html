@@ -16,9 +16,9 @@
 </section>
 <div class="overflow-x-auto rounded-base border border-default">
   <table class="w-full text-left text-base sm:text-sm text-body">
-    <tbody>
+    <tbody class="block sm:table-row-group">
       {%- for row in ex.table %}
-      <tr id="{{ row.key }}" class="border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="px-4 py-3">{{ row.text | markdown(inline=true) | safe }}{% include "gf/parts/box_row.html" %}</td></tr>
+      <tr id="{{ row.key }}" class="block sm:table-row border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="block sm:table-cell sm:w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="block sm:table-cell px-4 py-3">{{ row.text | markdown(inline=true) | safe }}{% include "gf/parts/box_row.html" %}</td></tr>
       {%- endfor %}
     </tbody>
   </table>
