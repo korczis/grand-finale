@@ -55,6 +55,9 @@ Examples of what we want to hear about:
 - **A privacy leak in a published surface.** A page of the site, the wiki, a README or a
   generated file that publishes a private name, address, host, key or any other data that should
   not be public, or a site script that sends a visitor's data to a third party.
+  Every page carries a Content-Security-Policy that names no origin but the site's own
+  (`scripts/csp.mjs`, rule `project.pages-refuse-injected-scripts`), so a page that runs a
+  script or sends a request it did not ship, even one a proxy added, is in scope.
 - **A supply-chain risk.** A dependency resolved from outside the public registries, or a
   workflow that could publish something other than what was built and tested.
 
