@@ -74,7 +74,7 @@ test('each kind of bad page is refused with its reason', () => {
     // page shows one, and only of the shape gf/parts/masthead.html draws.
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'simulation' } }) }, /must have required property 'masthead'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'entry', catalog_key: 'people' } }) }, /must have required property 'masthead'/],
-    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, src: 'img/a.jpg' } } }) }, /masthead\/src must match pattern/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, src: 'img/a.gif' } } }) }, /masthead\/src must match pattern/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, focus: 'left' } } }) }, /masthead\/focus must be equal to one of the allowed values/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, dark: 'img/a.webp' } } }) }, /masthead\/dark must match pattern/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { alt_lang: 'cs' } }), 'en/_index.md': page('en', 'en/', '') }, /alt_lang equals lang/],
