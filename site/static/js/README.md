@@ -11,6 +11,10 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 
 **Path:** [Grand Finale](../../../README.md) / [site](../../README.md) / [static](../README.md) / js
 
+| Folder | What it holds |
+|---|---|
+| [gen/](gen/README.md) | Modules generated from the registry for the browser and Node alike: the compiled output checks of the public tools. |
+
 | File | What it is |
 |---|---|
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
