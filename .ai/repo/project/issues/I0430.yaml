@@ -1,0 +1,35 @@
+id: I0430
+title: "Every grid of facts is the one table: a Flowbite Pro advanced table built from data"
+slug: tables-are-one-component
+milestone: M016
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The features matrix and every other grid of facts on the site are one data-driven table component (xtask/src/table.rs, parts/table.html, js/gf-table.js) adapted from Flowbite Pro's advanced tables: real tables that carry every fact without a script, and with one search, filter and sort in place with the state in the address."
+why: "The owner on 2026-12-19, verbatim, about /funkce/#vyzkouset-a-provozovat: 'tohle vypada hrozne - ... vzdyt flowbite pro ma advanced tables, proc je nepouzivame, komponentiovane ?'. The matrix 'Kde najdeš kterou funkci' was a grid of pill tiles 1,379 px high at 1440 px and 2,885 px at 390 px, and five other tables were written by hand, each with its own classes, none sortable or searchable."
+scope:
+  - "xtask/src/"
+  - "site/templates/"
+  - "site/static/js/"
+  - "registry/site.toml"
+  - "registry/containers.toml"
+  - "scripts/containers.mjs"
+  - "scripts/containers.test.mjs"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/tables-are-one-component.v1.md"
+depends_on: []
+acceptance_criteria:
+  - "The features matrix is one table: a row per feature, a column per place with its count leading where it led, the status last; at 1440 px it is about 10 rows of 48 px"
+  - "The comparison of situations and the node kinds of /jak-to-funguje/ and the decision table of every use case use the same component; the rule page's fields are a description list"
+  - "Without a script every fact is in a real table with a caption, column and row headers and aria-sort; with one the reader searches, filters, sorts and finds the state in the address, per table"
+  - "No page scrolls sideways at 320 and 390 px, the first column stays while the table scrolls, every target is 44 px tall, dark mode and the keyboard work"
+  - "scripts/containers.mjs refuses a hand-written table outside parts/table.html unless registry/containers.toml names it with its reason"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "node --test scripts/containers.test.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

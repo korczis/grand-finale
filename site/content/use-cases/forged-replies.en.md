@@ -23,7 +23,7 @@ readers = ["family-friends", "whistleblowers", "maintainers-founders", "human-ri
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/forged-replies/"
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
-table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The same reply delivered twice", "Counted once", ["The cycle closes calmly"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Forged and replayed replies · Grand Finale"
 view = "story"
@@ -401,6 +401,115 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "cycle 0 is properly confirmed. in cycle 1 only forgeries arrive."
+text = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."
+text = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the same reply delivered twice"
+text = "The same reply delivered twice"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "counted once"
+text = "Counted once"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
