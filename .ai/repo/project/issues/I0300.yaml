@@ -6,7 +6,7 @@ priority: "p1"
 profile: "implementation"
 parallel_safe: false
 objective: "A crate with the connector descriptor (id, contract and config versions, role, capabilities, runtimes, aliases, limits), typed config validation, the ingest and execute operations with one context, one error taxonomy (validation, denied, transient, permanent, unavailable, rate limited, timed out, unknown outcome), one application command with a runtime guard for every entry point, a durable effect journal that holds an unknown outcome, the shared contract suite derived from the registry, and a check that refuses a missing descriptor, a duplicate id or drift against registry/connectors/."
-why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd)."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Merge authorized by the owner on 2026-12-19 through AskUserQuestion: question 'Grand Finale PR #144 ... merging it deploys GitHub Pages. May I merge it once its CI is green and then verify production in the browser?', answer 'Yes, after green CI (Recommended)'."
 scope:
   - "crates/"
   - "registry/"

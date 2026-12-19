@@ -128,10 +128,10 @@ these questions again, differently.
   outbound: a team's notification and escalation, an e-mail, an SMS, a secure messenger, an
   outside workflow, the friends' emergency escalation, and eight publications (a release, Pages, a
   static website, a blog, a social post, a public document, an evidence archive and
-  content-addressed storage). The other 29 are pending. Each waits for an issue that adds what it
-  needs to the core: another response proof (I0301), effects for delegation and state changes
-  (I0302), the encrypted bundle and its delivery (I0098, I0303), or the owner's decision on outside
-  documents (I0304).
+  content-addressed storage). The other 29 are pending. Twenty-seven wait for an issue that adds
+  what they need to the core: another response proof (I0301), effects for delegation and state
+  changes (I0302), or the encrypted bundle and its delivery (I0098, I0303). Two are declined by the
+  owner: an outside document is never evidence (ADR 0020, I0304).
 - Tests run every line, region and function of `gf-connect` (`cargo llvm-cov -p gf-connect`). They
   include a property test over any order of provider faults, repeated calls and host restarts. It
   shows that a recipient is never told twice by a provider without idempotency keys, and it fails

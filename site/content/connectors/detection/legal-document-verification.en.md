@@ -140,12 +140,12 @@ title = "What a friend sees when asked to confirm"
 
 [extra.contract]
 issue = "I0325"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
+state = "declined"
+text = "Not built: the owner decided so, see the issue"
 
 [[extra.contract.waits_for]]
 issue = "I0304"
-text = "the owner's decision on outside documents"
+text = "the owner's decision (ADR 0020): an outside document is never evidence, so it is not built"
 
 [[extra.crumbs]]
 label = "Home"

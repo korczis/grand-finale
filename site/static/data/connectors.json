@@ -927,7 +927,7 @@
       ],
       "contract": {
         "issue": "I0325",
-        "state": "pending",
+        "state": "declined",
         "waits_for": [
           "I0304"
         ]
@@ -972,7 +972,7 @@
       ],
       "contract": {
         "issue": "I0326",
-        "state": "pending",
+        "state": "declined",
         "waits_for": [
           "I0304"
         ]

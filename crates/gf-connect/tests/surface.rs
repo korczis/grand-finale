@@ -25,6 +25,16 @@ fn the_list_holds_every_connector_with_its_state() {
     let pending = all.iter().find(|c| c["id"] == "passkey-webauthn").unwrap();
     assert_eq!(pending["issue"], "I0313");
     assert!(pending["blocker"].as_str().unwrap().contains("(I0301)"));
+    // The owner declined two (ADR 0020): they are not work in progress.
+    let declined: Vec<&str> = all
+        .iter()
+        .filter(|c| c["state"] == "declined")
+        .map(|c| c["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        declined,
+        ["legal-document-verification", "death-record-evidence"]
+    );
 }
 
 #[test]

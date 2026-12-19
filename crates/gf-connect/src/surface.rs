@@ -18,7 +18,8 @@ fn state(c: &Connector) -> Value {
     match c {
         Connector::Built { .. } => json!({"state": "built", "verified": "emulator"}),
         Connector::Pending { issue, blocker, .. } => {
-            json!({"state": "pending", "issue": issue, "blocker": blocker})
+            let state = if c.declined() { "declined" } else { "pending" };
+            json!({"state": state, "issue": issue, "blocker": blocker})
         }
     }
 }

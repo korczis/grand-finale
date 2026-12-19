@@ -760,20 +760,18 @@ pub fn contract(c: &Connector) -> Option<Value> {
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
         })),
-        C::Pending { issue, blocker, .. } => Some(json!({
-            "state": "pending",
+        k @ C::Pending { issue, blocker, .. } => Some(json!({
+            "state": if k.declined() { "declined" } else { "pending" },
             "issue": issue,
             "waits_for": waits_for(blocker),
         })),
     }
 }
 
-/// The issue ids a pending connector's blocker names, in order: `(I0301)` and the like.
+/// The issue ids a pending connector's blocker names, in order: every `I` and four digits.
 pub fn waits_for(blocker: &str) -> Vec<String> {
     blocker
-        .split('(')
-        .skip(1)
-        .filter_map(|s| s.split(')').next())
+        .split(|c: char| !c.is_ascii_alphanumeric())
         .filter(|s| {
             s.len() == 5 && s.starts_with('I') && s[1..].bytes().all(|b| b.is_ascii_digit())
         })
@@ -796,7 +794,8 @@ fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
                 json!({"issue": i, "text": reg.ui(lang, &format!("c_waits_{i}"))})
             })
             .collect();
-        json!({"state": "pending", "issue": k["issue"], "text": reg.ui(lang, "c_contract_pending"), "waits_for": waits})
+        let state = k["state"].as_str().unwrap_or_default();
+        json!({"state": state, "issue": k["issue"], "text": reg.ui(lang, &format!("c_contract_{state}")), "waits_for": waits})
     })
 }
 
@@ -2055,12 +2054,19 @@ mod tests {
                 assert_eq!(k["verified"], "emulator");
             } else {
                 assert!(!k["waits_for"].as_array().unwrap().is_empty(), "{}", c.id);
+                let declined = ["legal-document-verification", "death-record-evidence"]
+                    .contains(&c.id.as_str());
+                assert_eq!(k["state"] == "declined", declined, "{}", c.id);
             }
         }
         assert_eq!((built, reg.connectors.len()), (31, 60));
         assert_eq!(
-            waits_for("waits for a (I0301) and b (I0098), not (x) or (I12)"),
+            waits_for("waits for a (I0301) and b (I0098), not (x), (I12) or (Ix123)"),
             ["I0301", "I0098"]
+        );
+        assert_eq!(
+            waits_for("declined: an outside document is never evidence (ADR 0020, I0304)"),
+            ["I0304"]
         );
         let mut probe = reg.connectors[0].clone();
         probe.id = "zz-nowhere".into();

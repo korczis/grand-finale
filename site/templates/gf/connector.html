@@ -125,9 +125,9 @@
     {%- if ex.contract.state == "built" %}
     <p class="text-base text-body" data-contract="built">{{ ex.contract.text }}</p>
     {%- else %}
-    <p class="text-base text-body" data-contract="pending">{{ ex.contract.text }} <code>{{ ex.contract.issue }}</code>.</p>
+    <p class="text-base text-body" data-contract="{{ ex.contract.state }}">{{ ex.contract.text }} <code>{{ ex.contract.issue }}</code>.</p>
     {%- if ex.contract.waits_for | length > 0 %}
-    <p class="mt-1 text-base text-body">{{ trans(key="c_contract_waits", lang=lang) }}:</p>
+    <p class="mt-1 text-base text-body">{%- if ex.contract.state == "declined" %}{{ trans(key="c_contract_declined_why", lang=lang) }}{% else %}{{ trans(key="c_contract_waits", lang=lang) }}{% endif %}:</p>
     <ul class="list-disc space-y-1 ps-5 text-base text-body">{% for w in ex.contract.waits_for %}<li>{{ w.text }} (<code>{{ w.issue }}</code>)</li>{% endfor %}</ul>
     {%- endif %}
     {%- endif %}

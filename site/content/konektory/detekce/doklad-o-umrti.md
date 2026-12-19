@@ -140,12 +140,12 @@ title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [extra.contract]
 issue = "I0326"
-state = "pending"
-text = "Zatím nepostavený. Postaví ho issue"
+state = "declined"
+text = "Nestaví se: vlastník rozhodl, viz issue"
 
 [[extra.contract.waits_for]]
 issue = "I0304"
-text = "rozhodnutí vlastníka o dokumentech zvenčí"
+text = "rozhodnutí vlastníka (ADR 0020): dokument zvenčí nikdy není důkaz, proto se nestaví"
 
 [[extra.crumbs]]
 label = "Domů"

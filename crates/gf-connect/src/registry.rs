@@ -35,6 +35,11 @@ impl Connector {
         }
     }
 
+    /// Whether the owner decided it is never built: its blocker starts with `declined:`.
+    pub fn declined(&self) -> bool {
+        matches!(self, Connector::Pending { blocker, .. } if blocker.starts_with("declined:"))
+    }
+
     /// `built`, or `pending` with its issue and blocker.
     pub fn status(&self) -> serde_json::Value {
         match self {
@@ -171,7 +176,7 @@ pub static ALL: &[Connector] = &[
         Direction::Inbound,
         &["overeni-pravniho-dokumentu"],
         "I0325",
-        "waits for the owner's decision on outside documents (I0304)",
+        "declined: an outside document is never evidence (ADR 0020, I0304)",
     ),
     pending(
         "death-record-evidence",
@@ -179,7 +184,7 @@ pub static ALL: &[Connector] = &[
         Direction::Inbound,
         &["doklad-o-umrti"],
         "I0326",
-        "waits for the owner's decision on outside documents (I0304)",
+        "declined: an outside document is never evidence (ADR 0020, I0304)",
     ),
     pending(
         "repository-visibility",

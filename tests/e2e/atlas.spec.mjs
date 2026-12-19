@@ -92,15 +92,17 @@ test('every connector page answers the same questions and shows a run only where
 // issue it waits for, in both languages, in a real browser (ADR 0018).
 test('every connector page says where it stands in the connector contract', async ({ page }) => {
   const built = all.filter((c) => c.contract.state === 'built');
-  const pending = all.filter((c) => c.contract.state === 'pending');
-  expect(built.length + pending.length).toBe(all.length);
+  const pending = all.filter((c) => c.contract.state !== 'built');
+  expect(pending.filter((c) => c.contract.state === 'declined').map((c) => c.id).sort())
+    .toEqual(['death-record-evidence', 'legal-document-verification']);
+  expect(pending.every((c) => ['pending', 'declined'].includes(c.contract.state))).toBe(true);
   expect(built.every((c) => c.contract.verified === 'emulator')).toBe(true);
   for (const c of pending) expect(c.contract.waits_for.length, c.id).toBeGreaterThan(0);
   for (const c of all) {
     for (const lang of ['cs', 'en']) {
       const html = siteText(`${c.url[lang].slice(BASE.length)}index.html`);
       expect(html, `${c.id} ${lang}`).toContain(`data-contract="${c.contract.state}"`);
-      if (c.contract.state === 'pending') {
+      if (c.contract.state !== 'built') {
         expect(html).toContain(`<code>${c.contract.issue}</code>`);
         for (const i of c.contract.waits_for) expect(html, `${c.id} ${lang}`).toContain(`<code>${i}</code>`);
       }
