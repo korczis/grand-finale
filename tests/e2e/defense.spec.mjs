@@ -31,6 +31,11 @@ for (const url of pages) {
     const panel = page.locator('[data-defense]');
     await expect(panel).toHaveAttribute('data-defense-status', 'simulated');
     await expect(panel.locator('[data-defense-status-label]')).toContainText(en ? 'simulated' : 'simul');
+    // A plan with an effect on each of two paths says so: a run takes one path, never both.
+    const effects = await panel.locator('[data-defense-effect] dt').allTextContents();
+    expect(effects.length).toBeGreaterThan(0);
+    const path = en ? 'one of its paths' : 'jedné z cest';
+    for (const t of effects) expect(t.includes(path)).toBe(effects.length > 1);
     const duress = (await panel.locator('[data-defense-track]').count()) === 1;
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
@@ -50,6 +55,9 @@ for (const url of pages) {
           await expect(track.locator('[data-defense-track-end]'), at).toBeVisible();
           await expect(track.locator('[data-defense-track-limit]'), at).toContainText(en ? 'not undetectable' : 'není nezjistitelná');
         }
+        // A run's name reads as a line of words, never a column of one word each.
+        const narrow = await panel.locator('[data-defense-run-label]').evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().width).filter((w) => w < 150));
+        expect(narrow, `${at}: a run's name is squeezed`).toEqual([]);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `${at}: the page scrolls sideways`).toBeLessThanOrEqual(0);
         const wide = await panel.evaluate((p) => [...p.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > p.getBoundingClientRect().right + 1).map((e) => e.outerHTML.slice(0, 80)));
