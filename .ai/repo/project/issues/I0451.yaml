@@ -1,0 +1,30 @@
+id: I0451
+milestone: M008
+title: "Every box of the rules index and of each rule page opens to its derived detail, through one component"
+slug: rule-boxes-open-to-detail
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each card of the rules index (/pravidla/, /en/rules/) and, on every rule page, each row of its table (trigger, conditions, authority, deadline, result, exceptions), each example, each engine rule id, each piece of evidence (function, test, source, tests, ADR) and each use case it decided in opens on a click, a key or a tap to a much more detailed view. The detail is derived in xtask/src/rule_detail.rs from the registry, the fixtures, the engine's traces, the glossary, the invariants, the ADRs and the source and test files, each fact naming the file it was read from, and gf/parts/detail.html is the one native disclosure that shows any of them, also without JavaScript."
+why: "The owner, 2026-12-19, about https://korczis.github.io/grand-finale/pravidla/ and /pravidla/aktivita-neni-potvrzeni/: 'kazda jedna krabicka zde ... musi mit kazdou krabicku detailni - infered, derived, po kliku zobrzit mnohem vice infor- derived, infered, dynamic, genric, annotations, zadny DRY'. Measured on main the same day: the boxes showed one line each and opened nowhere, though the generator already held the traces, the code lines and the fixtures behind them."
+scope:
+  - "xtask/src/"
+  - "registry/site.toml"
+  - "site/templates/gf/"
+  - "site/content/"
+  - "site/config.toml"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every rule page's front matter carries extra.detail (rows, examples, engine, evidence, applied) and every rule card of the index a detail; the generator refuses a box that opens to nothing or shows a missing interface word"
+  - "Each fact of a detail names its source file; no count or list is typed: steps and their links come from the engine traces, code lines from the source and test files, events and expectations from the fixtures, terms from the glossary, invariants from formal/invariants.toml"
+  - "site/templates/gf/parts/detail.html is the one component every box uses: a native details with a summary at least 44 px tall, usable without JavaScript"
+  - "tests/e2e/rule-detail.spec.mjs opens every box of the index and of every rule page in both languages and compares what it shows with the front matter and with the files it was derived from, at 1280 px, and by a tap at 390 px without JavaScript without sideways scrolling"
+validation:
+  - "cargo test -p xtask"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e -- tests/e2e/rule-detail.spec.mjs tests/e2e/rule-examples.spec.mjs"
+evidence_required:
+  - "the served commit and GF_LIVE=1 rule-detail.spec.mjs on production, with screenshots at 390 and 1280 px"
+created_at: 2026-12-19
+updated_at: 2026-12-19
