@@ -172,8 +172,11 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
       await right.locator('summary').click();
       const offset = await right.locator('[data-academy-proof] figcaption span').innerText();
       const label = await right.locator('[data-academy-proof] figcaption strong').innerText();
-      await expect(right.locator('[data-academy-proof] img')).toHaveJSProperty('complete', true);
-      expect(await right.locator('[data-academy-proof] img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      // The proof is drawn on the run's timeline chart, and the decisive step is on it.
+      const chart = right.locator('[data-academy-proof] [data-timeline-chart]');
+      await chart.scrollIntoViewIfNeeded();
+      await expect(chart).toHaveAttribute('data-ready', '');
+      expect(await chart.evaluate((el) => el.__gfTimeline.events.map((e) => e.label))).toContain(label);
       await right.locator('[data-academy-proof-link]').click();
       await expect(page).toHaveURL(/[?&]step=\d+/);
       // Read in the page: page.url() may still name the page before, until Playwright hears of the move.

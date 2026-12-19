@@ -12,7 +12,8 @@ const chart = '[data-timeline-chart]';
 const tl = (page, fn, arg) => page.locator(chart).first().evaluate(fn, arg);
 const ready = (page) => expect(page.locator(chart).first()).toHaveAttribute('data-ready', '');
 const step = (page) => page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].step);
-const marks = (page) => tl(page, (el) => el.__gfTimeline.chart.getOption().series.reduce((n, x) => n + x.data.length, 0));
+// Every step is on the chart: a mark holds one step, or the steps of one lane at one instant.
+const marks = (page) => tl(page, (el) => el.__gfTimeline.chart.getOption().series.reduce((n, x) => n + x.data.reduce((k, d) => k + d.ids.length, 0), 0));
 // Where the mark of step n is: its series (one per kind) and its place in it.
 const where = (page, n) => tl(page, (el, id) => {
   const all = el.__gfTimeline.chart.getOption().series;
@@ -62,6 +63,7 @@ test('chained with the player both ways: a step marks the chart, a mark moves th
   await expect.poll(() => tl(page, (el) => el.__gfTimeline.now)).toBe(3);
   // A reader chooses step 7 on the chart: the player goes there, and anyone else is told.
   const told = page.evaluate(() => new Promise((ok) => window.addEventListener('gf:timeline', (e) => ok(e.detail.n), { once: true })));
+  await page.locator('[data-tl-canvas]').scrollIntoViewIfNeeded();
   // A step whose mark no other mark covers, so the click lands on it.
   const free = await tl(page, (el) => {
     const c = el.__gfTimeline.chart;
@@ -112,6 +114,8 @@ test('a drag on the slider moves the window, and the address follows', async ({ 
   await timeline(page, ARCHIVE.en, '&tl=0-40');
   await tl(page, (el) => el.__gfTimeline.chart.dispatchAction({ type: 'dataZoom', start: 30, end: 70 }));
   await expect.poll(() => new URL(page.url()).searchParams.get('tl')).toBe('30-70');
+  // Once the reader stops, the marks are grouped again for the new window.
+  await expect.poll(() => tl(page, (el) => el.__gfTimeline.window)).toEqual([30, 70]);
 });
 
 test('full screen fills the window and Escape leaves it', async ({ page }) => {
@@ -141,7 +145,7 @@ test('generic: any events with the same fields, drawn by a script, calls chained
   // One event alone sits in the middle of its window.
   expect(await tl(page, (el, one) => el.__gfTimeline.show(one).mark(1).current(), [events[0]])).toEqual([0, 100]);
   // The tooltip says the label as text, never as markup.
-  const tip = await tl(page, (el) => el.__gfTimeline.chart.getOption().tooltip[0].formatter({ data: { id: 1, label: 'x <b>', kindLabel: 'k', offset: '+1' } }));
+  const tip = await tl(page, (el) => el.__gfTimeline.chart.getOption().tooltip[0].formatter({ data: { id: 1, steps: [{ id: 1, label: 'x <b>' }], kindLabel: 'k', offset: '+1' } }));
   expect(tip).toContain('x &lt;b&gt;');
   expect(tip).not.toContain('<a');
   // A kind's legend shows its label.

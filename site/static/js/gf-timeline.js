@@ -45,7 +45,9 @@
       this.param = opts.param || 'tl';
       this.names = (lane) => lane;
       this.events = events;
-      this.$el.__gfTimeline = this;
+      // The figure itself: inside a method called from a button, Alpine's $el is that button.
+      this.root = this.$el;
+      this.root.__gfTimeline = this;
       const io = new IntersectionObserver((seen) => {
         if (!seen.some((s) => s.isIntersecting)) return;
         io.disconnect();
@@ -70,11 +72,19 @@
           this.hidden = Object.keys(p.selected).filter((k) => !p.selected[k]);
           this.remember();
         });
-        chart.on('datazoom', () => this.remember());
+        // A new window: kept in the URL, and the marks grouped again for it once the reader stops.
+        chart.on('datazoom', () => {
+          this.remember();
+          clearTimeout(this.regroup);
+          this.regroup = setTimeout(() => {
+            this.window = this.current();
+            this.paint();
+          }, 150);
+        });
         new ResizeObserver(() => chart.resize()).observe(this.$refs.canvas);
         this.paint();
         this.state = 'ready';
-        this.$el.dataset.ready = '';
+        this.root.dataset.ready = '';
       } catch (e) {
         this.state = 'error';
         this.error = String(e.message || e);
@@ -97,6 +107,23 @@
       const mark = (kind) => this.kinds[kind] ?? ['--color-heading', 'circle'];
       const kinds = [...new Set(this.events.map((e) => e[f.kind]))];
       const labels = Object.fromEntries(this.events.map((e) => [e[f.kind], e[f.kindLabel]]));
+      // Steps of one lane closer in time than a mark's width at the window shown are one mark, so
+      // no two marks overlap; zooming in parts them again. One pass, in the run's order.
+      const times = this.events.map((e) => Date.parse(e[f.at]));
+      const [lo, hi] = [Math.min(...times), Math.max(...times)];
+      const [ws, we] = this.window ?? this.asked();
+      const plot = Math.max(200, (this.chart?.getWidth() ?? 800) - 200);
+      const near = (((hi - lo) * (we - ws)) / 100 / plot) * 26;
+      const groups = [];
+      const open = new Map();
+      this.events.forEach((e, i) => {
+        const g = open.get(e[f.lane]);
+        if (g && times[i] - g.t <= near) g.list.push(e);
+        else {
+          open.set(e[f.lane], { t: times[i], list: [e] });
+          groups.push(open.get(e[f.lane]).list);
+        }
+      });
       const [start, end] = this.window ?? this.asked();
       return {
         animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -106,8 +133,8 @@
         tooltip: {
           trigger: 'item', enterable: true, confine: true, backgroundColor: card, borderColor: line, textStyle: { color: ink, fontSize: 14 },
           // The step's rule is a link in the tooltip, so a mark leads to the page that explains it.
-          formatter: ({ data }) => `<strong>${escape(data.id)}. ${escape(data.label)}</strong><br>${escape(data.kindLabel)} · ${escape(data.offset)}${
-            data.link ? `<br><a class="gf-tl-link" href="${escape(base() + data.link.path)}">${escape(data.link.title)} →</a>` : ''}`,
+          formatter: ({ data }) => `${data.steps.map((x) => `<strong>${escape(x.id)}. ${escape(x.label)}</strong>${
+            x.link ? `<br><a class="gf-tl-link" href="${escape(base() + x.link.path)}">${escape(x.link.title)} →</a>` : ''}`).join('<br>')}<br>${escape(data.kindLabel)} · ${escape(data.offset)}`,
         },
         xAxis: { type: 'time', axisLabel: { color: body, fontSize: 13, hideOverlap: true }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
         yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, width: 140, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
@@ -122,19 +149,24 @@
           data: kinds.map((k) => ({ name: k, icon: mark(k)[1], itemStyle: { color: card, borderColor: token(mark(k)[0]), borderWidth: 2 } })),
           formatter: (k) => labels[k] ?? k,
         },
+        // Steps of one lane at one instant are one mark (its label "12-15"), so no two marks
+        // are ever drawn over each other; its tooltip lists every step it holds.
         series: kinds.map((kind) => {
           const [color, symbol] = mark(kind);
           return {
             type: 'scatter', name: kind, symbol,
-            data: this.events.filter((e) => e[f.kind] === kind).map((e) => {
-              const now = e[f.id] === this.now;
+            data: groups.filter((g) => g.at(-1)[f.kind] === kind).map((g) => {
+              const [e, last] = [g[0], g.at(-1)];
+              const ids = g.map((x) => x[f.id]);
+              const now = ids.includes(this.now);
               return {
-                value: [e[f.at], lanes.indexOf(e[f.lane])], id: e[f.id], label: e[f.label], kindLabel: e[f.kindLabel], offset: e[f.offset], link: e[f.link],
+                value: [e[f.at], lanes.indexOf(e[f.lane])], id: e[f.id], ids, kindLabel: last[f.kindLabel], offset: e[f.offset],
+                steps: g.map((x) => ({ id: x[f.id], label: x[f.label], link: x[f.link] })),
                 symbolSize: now ? 30 : 22,
                 itemStyle: { color: card, borderColor: token(color), borderWidth: now ? 4 : 2, shadowBlur: now ? 12 : 0, shadowColor: token(color) },
               };
             }),
-            label: { show: true, formatter: ({ data }) => data.id, color: ink, fontSize: 12, fontWeight: 700 },
+            label: { show: true, formatter: ({ data }) => (data.ids.length > 1 ? `${data.ids[0]}–${data.ids.at(-1)}` : data.id), color: ink, fontSize: 12, fontWeight: 700 },
             emphasis: { scale: 1.2 },
           };
         }),
