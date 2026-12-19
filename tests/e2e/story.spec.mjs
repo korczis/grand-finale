@@ -57,10 +57,13 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
 // plan down. Until 2026-12-18 these pages said "Waiting. Nothing has happened yet."
 for (const lang of ['cs', 'en']) {
   test(`a run whose cycle closed says how it closed, in the words of the engine (${lang})`, async ({ page }) => {
-    test.slow(); // walks every simulation in one language
+    const urls = simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'));
+    // It walks every simulation in one language and replays each in the engine, so its time grows
+    // with them: the 90 s of test.slow() ran out on CI once the 20 defensive runs came (run 50472974628).
+    test.setTimeout(30_000 + urls.length * 4_000);
     const ends = new Set();
     const words = JSON.parse(siteText(`gen/words.${lang}.json`));
-    for (const url of simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'))) {
+    for (const url of urls) {
       await page.goto(url);
       const scenario = (await page.locator('[data-scenario]').textContent()).trim();
       const { ending, trace } = await page.evaluate(async (src) => {
