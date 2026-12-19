@@ -313,9 +313,8 @@ mod tests {
 
     fn judge(demo: &Demo, needs: &[Need], control: &[&str], trust: &[&str]) -> Vec<String> {
         let plan_of = |u: &str| Some(if u == "other-plan" { "b" } else { "a" }.to_string());
-        let answer = |q: &str, _: &str| {
-            Some(if q == "linked" { "[x](out:y)" } else { "plain" }.to_string())
-        };
+        let answer =
+            |q: &str, _: &str| Some(if q == "linked" { "[x](out:y)" } else { "plain" }.to_string());
         let known = Known {
             use_cases: &["a", "b", "c", "other-plan"],
             audiences: &["p", "q"],
@@ -409,8 +408,14 @@ mod tests {
             &["c"],
             &["ready"],
         );
-        assert!(p.iter().any(|x| x.contains("'q' belongs to one and two")), "{p:?}");
-        assert!(p.iter().any(|x| x.contains("unknown audience 'r'")), "{p:?}");
+        assert!(
+            p.iter().any(|x| x.contains("'q' belongs to one and two")),
+            "{p:?}"
+        );
+        assert!(
+            p.iter().any(|x| x.contains("unknown audience 'r'")),
+            "{p:?}"
+        );
     }
 
     #[test]
@@ -418,10 +423,22 @@ mod tests {
         let d = demo("a", &["a", "b"]);
         let mut half = need("two", &[]);
         half.cs.text = String::new();
-        let p = judge(&d, &[need("one", &["p", "q"]), need("one", &[]), half], &["c"], &["ready"]);
+        let p = judge(
+            &d,
+            &[need("one", &["p", "q"]), need("one", &[]), half],
+            &["c"],
+            &["ready"],
+        );
         assert!(p.iter().any(|x| x.contains("'one' twice")), "{p:?}");
-        assert!(p.iter().any(|x| x.contains("'two': names no audience")), "{p:?}");
-        assert!(p.iter().any(|x| x.contains("'two' (cs): incomplete translation")), "{p:?}");
+        assert!(
+            p.iter().any(|x| x.contains("'two': names no audience")),
+            "{p:?}"
+        );
+        assert!(
+            p.iter()
+                .any(|x| x.contains("'two' (cs): incomplete translation")),
+            "{p:?}"
+        );
     }
 
     #[test]
@@ -439,7 +456,10 @@ mod tests {
             ]
         );
         let p = judge(&d, &needs, &["zzz"], &["ready"]);
-        assert_eq!(p, vec!["registry/site.toml [control]: unknown use case 'zzz'".to_string()]);
+        assert_eq!(
+            p,
+            vec!["registry/site.toml [control]: unknown use case 'zzz'".to_string()]
+        );
     }
 
     #[test]
@@ -460,13 +480,22 @@ mod tests {
         };
         let y = issue_form(&p, &["Need one", "Need two"], "https://example.org/demo/");
         assert!(y.contains("name: \"I want a pilot\"\n"), "{y}");
-        assert!(y.contains("description: \"About: \\\"quoted\\\"\"\n"), "{y}");
+        assert!(
+            y.contains("description: \"About: \\\"quoted\\\"\"\n"),
+            "{y}"
+        );
         assert!(y.contains("value: \"**Public.**\\n\\nSecond\"\n"), "{y}");
         assert!(y.contains(
             "        - \"Need one\"\n        - \"Need two\"\n        - \"Something else\"\n"
         ));
-        assert!(y.contains("description: \"https://example.org/demo/\"\n"), "{y}");
-        assert!(y.contains("        - label: \"I know\"\n          required: true\n"), "{y}");
+        assert!(
+            y.contains("description: \"https://example.org/demo/\"\n"),
+            "{y}"
+        );
+        assert!(
+            y.contains("        - label: \"I know\"\n          required: true\n"),
+            "{y}"
+        );
         assert!(!y.contains("email"), "the form asks for no e-mail");
     }
 }

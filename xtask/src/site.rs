@@ -5021,6 +5021,7 @@ mod tests {
             weight: None,
             crumbs: Vec::new(),
             social: None,
+            masthead: None,
             extra,
             body: String::new(),
         }
