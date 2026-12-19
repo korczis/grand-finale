@@ -1541,7 +1541,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Konec [okna](/grand-finale/slovnik/#window) [přátel](/grand-finale/slovnik/#friend)."
+text = "Konec [okna](/slovnik/#window) [přátel](/slovnik/#friend)."
 
 [[extra.table]]
 key = "conditions"
@@ -1551,7 +1551,7 @@ text = "Počet různých klíčů s `no_contact` ≥ práh; žádný rozpor."
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Přátelé; práh určuje [plán](/grand-finale/slovnik/#plan), [politika](/grand-finale/slovnik/#policy) ho smí zvýšit."
+text = "Přátelé; práh určuje [plán](/slovnik/#plan), [politika](/slovnik/#policy) ho smí zvýšit."
 
 [[extra.table]]
 key = "deadline"
@@ -1561,12 +1561,12 @@ text = "Konec okna přátel."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`met`, `unmet` ([pauza](/grand-finale/slovnik/#pause)) nebo `unknown` (pauza)."
+text = "`met`, `unmet` ([pauza](/slovnik/#pause)) nebo `unknown` (pauza)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Chybějící shoda sama nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
+text = "Chybějící shoda sama nikdy neautorizuje [účinek](/slovnik/#action)."
 
 [[extra.tags]]
 id = "trusted-people"

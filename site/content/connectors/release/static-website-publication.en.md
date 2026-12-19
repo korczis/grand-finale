@@ -93,17 +93,17 @@ q = "Who corrects the page when I cannot be reached?"
 body = """
 Eva, who has written about mountain hikes for years, has her farewell page almost ready. Picture her at the last check. Next to the photos there will probably be something quite practical: who may take over her route descriptions, and whom to write to when a path no longer exists.
 
-This is the place to [pause](/grand-finale/en/glossary/#pause). Why should that wait until Eva stops answering? Who looks after the site when she cannot is useful for readers to know today. She can put it up now and correct it whenever she likes. She needs no [plan](/grand-finale/en/glossary/#plan) for it, and what is already out cannot go out by mistake.
+This is the place to [pause](/en/glossary/#pause). Why should that wait until Eva stops answering? Who looks after the site when she cannot is useful for readers to know today. She can put it up now and correct it whenever she likes. She needs no [plan](/en/glossary/#plan) for it, and what is already out cannot go out by mistake.
 
-What remains is a short personal text. That one deserves a harder question: who will miss it if it never appears at all? If Eva thinks of three names, it is not a page but three letters. And [a personal letter](/grand-finale/en/connectors/release/personal-letters/) can be written in a way that no public site allows."""
+What remains is a short personal text. That one deserves a harder question: who will miss it if it never appears at all? If Eva thinks of three names, it is not a page but three letters. And [a personal letter](/en/connectors/release/personal-letters/) can be written in a way that no public site allows."""
 id = "article-day"
 title = "Half of that page need not wait"
 
 [[extra.article.sections]]
 body = """
-A page speaks to nobody. It lies at its address and waits for someone to open it. So it suits people you do not know who will come looking by themselves: readers of an old site, users of a program, others in your field. It serves them better than [a post on a network](/grand-finale/en/connectors/release/social-media-post/), which soon sinks below the rest.
+A page speaks to nobody. It lies at its address and waits for someone to open it. So it suits people you do not know who will come looking by themselves: readers of an old site, users of a program, others in your field. It serves them better than [a post on a network](/en/connectors/release/social-media-post/), which soon sinks below the rest.
 
-Whoever will worry about you should not have to look for an address. Family and colleagues need word from a person. And if your site is on GitHub, read about [publishing on GitHub Pages](/grand-finale/en/connectors/release/github-pages-publication/) too. In a public repository people see not only the page but also what you once crossed out of it.
+Whoever will worry about you should not have to look for an address. Family and colleagues need word from a person. And if your site is on GitHub, read about [publishing on GitHub Pages](/en/connectors/release/github-pages-publication/) too. In a public repository people see not only the page but also what you once crossed out of it.
 
 The price comes later. Somebody has to mind the hosting, the domain, and whatever has stopped being true in the meantime. If you have no such person, give the text to a club or a community that keeps its site going without you. And if you have no readers who would come, publish nothing. A page that never went out hurts nobody."""
 id = "article-choose"
@@ -115,17 +115,17 @@ Take an innocent photo from a cottage: three people by a fire, with names and th
 
 The plan cannot tell. It is meant to make sure that the exact version you signed goes out, not that publishing it is still decent. The longer a page waits, the more likely it is to hurt someone. And on the very day it appears you are not there to take the picture down and say sorry.
 
-The defence is simple. Only people who know about a public page belong on it. Ask them again each time you [change and sign the plan](/grand-finale/en/actions/revise-a-plan/), and leave out anyone who hesitates. It may also happen that the page is about to go out while you are fine. As long as the [hold](/grand-finale/en/glossary/#hold) is running, [a stand-down or a late answer is enough](/grand-finale/en/rules/hold-and-stand-down/). After that you can switch off the address, but not the memory of those who read it."""
+The defence is simple. Only people who know about a public page belong on it. Ask them again each time you [change and sign the plan](/en/actions/revise-a-plan/), and leave out anyone who hesitates. It may also happen that the page is about to go out while you are fine. As long as the [hold](/en/glossary/#hold) is running, [a stand-down or a late answer is enough](/en/rules/hold-and-stand-down/). After that you can switch off the address, but not the memory of those who read it."""
 id = "article-trouble"
 title = "Consent that has run out"
 
 [[extra.article.sections]]
 body = """
-Putting a page online does not exist today, not even as a simulation. You can only play what would come before it. In [Petra's run](/grand-finale/en/simulate/confidential-bundle-release/) every condition is met, a hold of 24 hours is on, and a single [stand-down](/grand-finale/en/glossary/#stand-down) cancels it all. Ask yourself as you watch whether, for a public page, that would give you enough time to get home to your key.
+Putting a page online does not exist today, not even as a simulation. You can only play what would come before it. In [Petra's run](/en/simulate/confidential-bundle-release/) every condition is met, a hold of 24 hours is on, and a single [stand-down](/en/glossary/#stand-down) cancels it all. Ask yourself as you watch whether, for a public page, that would give you enough time to get home to your key.
 
 Then open your draft. What holds good today, publish with your own hand. What concerns another person, read aloud to them and watch their face. What belongs only to those close to you, move into letters. Perhaps nothing will be left that should wait for a plan. That is a good result.
 
-Last, write down who may change the site or switch it off, and agree it with them. With an address of your own this includes [handing over the domain](/grand-finale/en/connectors/release/domain-and-dns-handover/), because anyone can ask for a name that has lapsed. A short lesson lets you practise [telling private from public](/grand-finale/en/academy/recipient-and-control/). Those putting together a whole from several pieces will find support on the page about [a legacy you stay in control of](/grand-finale/en/for/digital-legacy/)."""
+Last, write down who may change the site or switch it off, and agree it with them. With an address of your own this includes [handing over the domain](/en/connectors/release/domain-and-dns-handover/), because anyone can ask for a name that has lapsed. A short lesson lets you practise [telling private from public](/en/academy/recipient-and-control/). Those putting together a whole from several pieces will find support on the page about [a legacy you stay in control of](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "Put up what you can and cross out the rest"
 

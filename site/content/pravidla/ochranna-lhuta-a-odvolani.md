@@ -1512,12 +1512,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "[Shoda serverů](/grand-finale/slovnik/#node-agreement)."
+text = "[Shoda serverů](/slovnik/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "[Odvolání](/grand-finale/slovnik/#stand-down) podepsané klíčem [autora plánu](/grand-finale/slovnik/#principal) pro tento [cyklus](/grand-finale/slovnik/#cycle), nebo platná odpověď na [výzvu](/grand-finale/slovnik/#challenge) tohoto cyklu."
+text = "[Odvolání](/slovnik/#stand-down) podepsané klíčem [autora plánu](/slovnik/#principal) pro tento [cyklus](/slovnik/#cycle), nebo platná odpověď na [výzvu](/slovnik/#challenge) tohoto cyklu."
 
 [[extra.table]]
 key = "authority"
@@ -1527,17 +1527,17 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec [ochranné lhůty](/grand-finale/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
+text = "Konec [ochranné lhůty](/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`cancelled` bez [účinku](/grand-finale/slovnik/#action), nebo účinek a pozdní odvolání `late`."
+text = "`cancelled` bez [účinku](/slovnik/#action), nebo účinek a pozdní odvolání `late`."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/grand-finale/slovnik/#trace) to řekne."
+text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/slovnik/#trace) to řekne."
 
 [[extra.tags]]
 id = "stopping"

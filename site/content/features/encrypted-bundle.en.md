@@ -562,4 +562,4 @@ step = "en/simulate/confidential-bundle-release/?step=16#s16"
 title = "A confidential bundle and a stand-down in the hold"
 watch = "The author stands the plan down during the hold and nothing is handed over."
 +++
-A k-of-n [quorum](/grand-finale/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/grand-finale/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).
+A k-of-n [quorum](/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).

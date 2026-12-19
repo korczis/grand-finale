@@ -2016,17 +2016,17 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Konec [okna](/grand-finale/slovnik/#window) bez [potvrzení](/grand-finale/slovnik/#confirmation)."
+text = "Konec [okna](/slovnik/#window) bez [potvrzení](/slovnik/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
+text = "Aspoň `min_healthy_channels` [kanálů](/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -2036,7 +2036,7 @@ text = "Konec okna."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence)) nebo `unknown` ([pauza](/grand-finale/slovnik/#pause))."
+text = "`elapsed` ([ověřené mlčení](/slovnik/#verified-silence)) nebo `unknown` ([pauza](/slovnik/#pause))."
 
 [[extra.table]]
 key = "exceptions"
