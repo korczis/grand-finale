@@ -93,8 +93,14 @@ export function check(dir) {
  * temp folder (976 of them, 16 GiB by du, on 2026-12-19). */
 export function staged(repo = ROOT) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-front-matter-'));
-  const pages = execFileSync('git', ['ls-files', '-z', '--', 'site/content'], { cwd: repo });
-  execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', `--prefix=${dir}/`], { cwd: repo, input: pages });
+  try {
+    const pages = execFileSync('git', ['ls-files', '-z', '--', 'site/content'], { cwd: repo, stdio: 'pipe' });
+    execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', `--prefix=${dir}/`], { cwd: repo, input: pages, stdio: 'pipe' });
+  } catch (e) {
+    // A copy that could not be made is not left behind either.
+    fs.rmSync(dir, { recursive: true, force: true });
+    throw e;
+  }
   return path.join(dir, 'site/content');
 }
 
