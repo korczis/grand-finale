@@ -253,7 +253,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 

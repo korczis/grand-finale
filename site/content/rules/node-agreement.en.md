@@ -504,7 +504,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 

@@ -37,5 +37,12 @@ and labelled as such (`fictional = true`); none is a real person, customer or ca
 | [defense-temporary-delegation.png](defense-temporary-delegation.png) | — |
 | [defense-threatened-witness.png](defense-threatened-witness.png) | — |
 | [defense-whistleblower.png](defense-whistleblower.png) | — |
+| [role-adversary.png](role-adversary.png) | — |
+| [role-coordinator.png](role-coordinator.png) | — |
+| [role-independent-witness.png](role-independent-witness.png) | — |
+| [role-operator.png](role-operator.png) | — |
+| [role-principal.png](role-principal.png) | — |
+| [role-recipient.png](role-recipient.png) | — |
+| [role-trusted-friend.png](role-trusted-friend.png) | — |
 
 <!-- readme-index:end -->
