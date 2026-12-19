@@ -57,7 +57,7 @@ test.describe('every state a build can be in', () => {
       const rules = page.locator('[data-rule]');
       expect(await rules.count()).toBeGreaterThan(10);
       await expect(page.locator('[data-rule-outcome]:not([data-rule-outcome="not_measured"])')).toHaveCount(0);
-      await expect(page.locator('[data-outcome="passed"]')).toHaveCount(0);
+      await expect(page.locator('[data-verification-outcome="passed"]')).toHaveCount(0);
       // No ratio is drawn as measured; the text that says nothing is 100 % is no figure.
       await expect(page.locator('[data-ratio]:not([data-not-measured])')).toHaveCount(0);
       const answer = await page.goto(`${BASE}${RUN[lang]}`);
@@ -81,7 +81,7 @@ test.describe('every state a build can be in', () => {
     await serve(page, 'measured');
     await page.goto(`${BASE}${OVERVIEW.en}`);
     const summary = page.locator('[data-verification-summary]');
-    await expect(summary.locator('h2 [data-outcome="failed"]')).toHaveText('failed');
+    await expect(summary.locator('h2 [data-verification-outcome="failed"]')).toHaveText('failed');
     await expect(summary.locator(`a[data-tested-sha="${TESTED}"]`)).toHaveAttribute('href', `https://github.com/korczis/grand-finale/commit/${TESTED}`);
     await expect(summary.locator('[data-run-url]')).toHaveAttribute('href', 'https://github.com/korczis/grand-finale/actions/runs/7');
     const counts = page.locator('[data-verification-counts]');
@@ -148,7 +148,7 @@ test.describe('every state a build can be in', () => {
     // A link with a filter opens filtered; an outcome the page does not offer is ignored.
     await page.goto(`${BASE}${RUN.cs}?outcome=skipped&q=report`);
     await expect(visible).toHaveCount(1);
-    await expect(visible.locator('[data-outcome="skipped"]')).toHaveCount(1);
+    await expect(visible.locator('[data-verification-outcome="skipped"]')).toHaveCount(1);
     await expect(page.locator('#test-filter')).toHaveValue('report');
     await page.goto(`${BASE}${RUN.cs}?outcome=bogus`);
     await expect(visible).toHaveCount(6);
@@ -200,4 +200,77 @@ test.describe('every state a build can be in', () => {
       await fits(page);
     });
   }
+
+  test.describe('the verification of this behaviour, on rule and scenario pages', () => {
+    const RULE = { cs: 'pravidla/aktivita-neni-potvrzeni/', en: 'en/rules/activity-is-not-confirmation/' };
+    const CASE = 'en/use-cases/activity-is-not-proof/';
+    const SIM = 'en/simulate/activity-is-not-proof/';
+
+    test('without a report of this commit no behaviour reads as tested', async ({ page }) => {
+      for (const [state, mark] of [['none', 'not-measured'], ['mismatch', 'mismatch']]) {
+        await serve(page, state);
+        for (const at of [RULE.cs, CASE, SIM]) {
+          await page.goto(`${BASE}${at}`);
+          const block = page.locator(`[data-behaviour-verification="${state}"]`);
+          await expect(block.locator(`[data-behaviour-${mark}]`)).toBeVisible();
+          await expect(block.locator('[data-verification-outcome="passed"], [data-behaviour-tests]')).toHaveCount(0);
+          await expect(block.locator('[data-behaviour-overview]')).toHaveAttribute('href', /\/(overeni|en\/verification)\/$/);
+        }
+      }
+    });
+
+    test('a measured rule: its tests, revision, pinned code, simulations; unmatched is missing', async ({ page }) => {
+      await serve(page, 'measured');
+      await page.goto(`${BASE}${RULE.en}`);
+      const block = page.locator('[data-behaviour-verification="measured"]');
+      await expect(block.locator('h2 [data-verification-outcome="failed"]')).toBeVisible();
+      await expect(block.locator(`[data-tested-sha="${TESTED}"]`)).toBeVisible();
+      await expect(block.locator('[data-behaviour-environment]')).toContainText('rustc (fixture)');
+      await expect(block.locator('[data-behaviour-source]')).toHaveAttribute('href', `https://github.com/korczis/grand-finale${PINNED}crates/gf-engine/src/eval.rs`);
+      await expect(block.locator('[data-behaviour-simulation]').first()).toBeVisible();
+      // A whole test file is counted by outcome and opens the run filtered to its binary.
+      const many = block.locator('[data-declared-many]');
+      if (await many.count()) await expect(many.first().locator('[data-declared-run]')).toHaveAttribute('href', /\?q=/);
+      await page.keepCoverage();
+      await block.locator('[data-behaviour-test="failed"]').first().click();
+      await expect(page).toHaveURL(`${BASE}${RUN.en}${FAILED}`);
+      // A rule whose declared test the run never held reads missing, never passed.
+      await page.goto(`${BASE}en/rules/`);
+      const rules = await page.locator('main a[href*="/en/rules/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
+      let unmatched = 0;
+      for (const href of rules.filter((h) => !h.endsWith('/en/rules/'))) {
+        await page.goto(href);
+        const found = page.locator('[data-declared-unmatched]');
+        if (await found.count()) {
+          unmatched += 1;
+          await expect(found.first().locator('xpath=ancestor::li[1]')).toHaveAttribute('data-declared-outcome', 'missing');
+        }
+      }
+      expect(unmatched).toBeGreaterThan(0);
+    });
+
+    test('a measured use case and its simulation show the same verification', async ({ page }) => {
+      await serve(page, 'measured');
+      const seen = [];
+      for (const at of [CASE, SIM]) {
+        await page.goto(`${BASE}${at}`);
+        const block = page.locator('[data-behaviour-verification="measured"]');
+        await expect(block.locator('[data-behaviour-tests] > li').first()).toBeVisible();
+        seen.push(await block.locator('[data-behaviour-tests] > li').evaluateAll((li) => li.map((l) => `${l.dataset.declared} ${l.dataset.declaredOutcome}`)));
+      }
+      expect(seen[1]).toEqual(seen[0]);
+      expect(seen[0].length).toBeGreaterThan(0);
+    });
+
+    for (const width of [320, 390]) {
+      test(`the block fits ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await serve(page, 'measured');
+        for (const at of [RULE.cs, RULE.en, CASE, SIM]) {
+          await page.goto(`${BASE}${at}`);
+          await fits(page);
+        }
+      });
+    }
+  });
 });

@@ -440,6 +440,168 @@ pub fn status(state: &SiteState, commit: &str, repo: &str) -> Value {
     v
 }
 
+/// The most results a declared reference names one by one on a behaviour's page.
+const NAMED_TESTS: usize = 6;
+
+/// A path in each language, as `{"cs": .., "en": ..}`: what a page of either language links.
+fn both(path: impl Fn(&str) -> String) -> Value {
+    json!(LANGS
+        .iter()
+        .map(|l| (l.to_string(), json!(path(l))))
+        .collect::<Map<_, _>>())
+}
+
+/// The verification of each behaviour the site explains (I0446): every rule, by its id, and every
+/// use case, by its id (its story and its simulation share it). Each holds what the run said of
+/// the tests the registries declare for it, the test pages to open, its implementation pinned to
+/// the tested commit, its simulations and the known gaps of the invariants it touches. A declared
+/// test that no result matched reads missing, never passed, and so does a use case no test is
+/// declared for; its page says so.
+pub fn behaviour(ctx: &Ctx, r: &Report) -> Result<Value, String> {
+    use crate::verification::product_links::{Declared, InvariantLink};
+    let names = Names::of(r);
+    let at: BTreeMap<&str, usize> = r
+        .tests
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.id.as_str(), i))
+        .collect();
+    let sha = &r.revision.tested_sha;
+    // A reference with a few results names each; one with many (a whole test file) counts them by
+    // outcome and opens the run filtered to its binary.
+    let declared = |d: &Declared| -> Value {
+        let hit: Vec<usize> = d
+            .tests
+            .iter()
+            .filter_map(|id| at.get(id.as_str()).copied())
+            .collect();
+        let named = if hit.len() > NAMED_TESTS {
+            0
+        } else {
+            hit.len()
+        };
+        let tests: Vec<Value> = hit[..named]
+            .iter()
+            .map(|&i| {
+                let t = &r.tests[i];
+                let slug = &names.tests[i].0;
+                json!({"id": t.id, "title": names.tests[i].1, "outcome": t.outcome,
+                       "path": both(|l| route(Kind::VerificationTest, l, Some(slug)))})
+            })
+            .collect();
+        let mut counts: BTreeMap<Outcome, usize> = BTreeMap::new();
+        for &i in &hit {
+            *counts.entry(r.tests[i].outcome).or_default() += 1;
+        }
+        let binaries: BTreeSet<&str> = hit.iter().map(|&i| r.tests[i].binary.as_str()).collect();
+        let q = if binaries.len() == 1 {
+            binaries.into_iter().next()
+        } else {
+            None
+        };
+        json!({"reference": d.reference, "outcome": d.outcome, "tests": tests,
+               "total": hit.len(), "q": q, "from": [],
+               "counts": counts.into_iter().map(|(o, n)| json!([o, n])).collect::<Vec<_>>()})
+    };
+    // The same reference declared by several rules or invariants is listed once, naming them all.
+    let add = |list: &mut Vec<Value>, d: &Declared, from: Value| match list
+        .iter_mut()
+        .find(|v| v["reference"] == d.reference)
+    {
+        Some(seen) => seen["from"].as_array_mut().expect("a list").push(from),
+        None => {
+            let mut v = declared(d);
+            v["from"] = json!([from]);
+            list.push(v);
+        }
+    };
+    let invariants = invariants(ctx.root)?;
+    let gap = |id: &str| -> Option<Value> {
+        let i = invariants.iter().find(|i| i.id == id)?;
+        Some(
+            json!({"id": i.id, "theorem": i.theorem, "cs": i.cs.gap, "en": i.gap,
+                    "url": ctx.gh_at(sha, "formal/invariants.toml", None)}),
+        )
+    };
+    let sim = |scenario: &str| -> Option<Value> {
+        let u = ctx.reg.use_cases.iter().find(|u| u.scenario == scenario)?;
+        let path = |l: &str| {
+            route(
+                Kind::Simulation,
+                l,
+                Some(super::slug(l, &u.slug_cs, &u.slug_en)),
+            )
+        };
+        Some(json!({"id": u.id, "title": {"cs": u.cs.title, "en": u.en.title}, "path": both(path)}))
+    };
+    let gaps_of = |touches: &dyn Fn(&InvariantLink) -> bool| -> Vec<Value> {
+        r.links
+            .invariants
+            .iter()
+            .filter(|i| i.known_gap && touches(i))
+            .filter_map(|i| gap(&i.id))
+            .collect()
+    };
+
+    let mut rules = Map::new();
+    for l in &r.links.rules {
+        let mut list = Vec::new();
+        for d in &l.declared {
+            add(&mut list, d, json!({"kind": "rule", "id": l.id}));
+        }
+        let shared = |i: &InvariantLink| i.scenarios.iter().any(|s| l.scenarios.contains(s));
+        rules.insert(
+            l.id.clone(),
+            json!({
+                "outcome": l.outcome,
+                "declared": list,
+                "source": {"path": l.source, "function": l.function,
+                           "url": ctx.gh_at(sha, &l.source, None)},
+                "simulations": l.scenarios.iter().filter_map(|s| sim(s)).collect::<Vec<_>>(),
+                "gaps": gaps_of(&shared),
+            }),
+        );
+    }
+    let mut cases = Map::new();
+    for u in &ctx.reg.use_cases {
+        let mut list = Vec::new();
+        let mut outcomes = Vec::new();
+        let named = |l: &&crate::verification::product_links::RuleLink| {
+            u.rules.contains(&l.id) || l.scenarios.contains(&u.scenario)
+        };
+        for l in r.links.rules.iter().filter(named) {
+            for d in &l.declared {
+                outcomes.push(d.outcome);
+                add(&mut list, d, json!({"kind": "rule", "id": l.id}));
+            }
+        }
+        let plays = |i: &InvariantLink| i.scenarios.contains(&u.scenario);
+        for i in r.links.invariants.iter().filter(|i| plays(i)) {
+            for d in &i.declared {
+                outcomes.push(d.outcome);
+                add(&mut list, d, json!({"kind": "invariant", "id": i.id}));
+            }
+        }
+        // A use case no rule or invariant declares a test for is missing, never passed.
+        let outcome = if list.is_empty() {
+            Outcome::Missing
+        } else {
+            Outcome::combine(outcomes)
+        };
+        cases.insert(
+            u.id.clone(),
+            json!({
+                "outcome": outcome,
+                "scenario": u.scenario,
+                "declared": list,
+                "simulations": sim(&u.scenario).into_iter().collect::<Vec<_>>(),
+                "gaps": gaps_of(&plays),
+            }),
+        );
+    }
+    Ok(json!({"rules": rules, "cases": cases}))
+}
+
 /// The package of a file: its first two folders (`crates/gf-engine`), else its first.
 fn package_of(path: &str) -> String {
     let parts: Vec<&str> = path.split('/').collect();
@@ -905,9 +1067,13 @@ pub fn write(root: &Path, site: &Path, state: &SiteState, commit: &str) -> Resul
     }
     let write =
         |rel: &str, text: &str| crate::verification::write(&site.join(rel).to_string_lossy(), text);
+    let mut st = status(state, commit, &reg.site.repo);
+    if let SiteState::Measured(report) = state {
+        st["behaviour"] = behaviour(&ctx, report)?;
+    }
     write(
         &format!("{STATIC}/status.json"),
-        &crate::util::json_pretty(&status(state, commit, &reg.site.repo)),
+        &crate::util::json_pretty(&st),
     )?;
     let SiteState::Measured(report) = state else {
         return Ok(0);
