@@ -23,7 +23,7 @@ readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/nedosazena-shoda-uzlu/"
 situation = "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole."
-table = [["Běžný průběh", "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole.", "Obě kola selžou po termínu; plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Jeden server se vrátí v kole 1", "Shoda 2 ze 3, pokračuje se", ["Dojde k předání (simulace)"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
 title_tag = "Nedosažená shoda serverů vede na pauzu · Grand Finale"
 view = "story"
@@ -648,6 +648,115 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "přátelé dosáhli shody, ale servery b a c neodpovídají v žádném kole."
+text = "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "obě kola selžou po termínu; plán se pozastaví."
+text = "Obě kola selžou po termínu; plán se pozastaví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jeden server se vrátí v kole 1"
+text = "Jeden server se vrátí v kole 1"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "shoda 2 ze 3, pokračuje se"
+text = "Shoda 2 ze 3, pokračuje se"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."

@@ -25,7 +25,7 @@ readers = ["away-for-a-while"]
 recipients = "Nikdo nic nedostane: plán nemá dokument, příjemce ani žádný účinek."
 sim_path = "simulace/ozve-se-ti-blizky-clovek/"
 situation = "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly."
-table = [["Běžný průběh", "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly.", "Plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a cyklus se zavře.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Klára odpoví v okně 7 dnů", "Cyklus se uzavře, nikdo další se nedozví nic", ["Cyklus se v klidu uzavře"]], ["Výjimka", "U žádné z cest nejde ověřit, že fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Za 3 dny ji nezastihne nikdo", "Plán se zastaví a další krok je na lidech", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepíše se klíčem, který v plánu není jejich", "Podpis se odmítne a cyklus nezavře", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Ozve se ti člověk, kterému věříš"
 title_tag = "Ozve se ti člověk, kterému věříš · Grand Finale"
 view = "story"
@@ -178,6 +178,223 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára je měsíc v horách a na výzvu do 7 dní neodpoví. cesty k ní přitom po celou dobu prokazatelně fungovaly."
+text = "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. sestra ji zastihne, podepíše to a cyklus se zavře."
+text = "Plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a cyklus se zavře."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára odpoví v okně 7 dnů"
+text = "Klára odpoví v okně 7 dnů"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře, nikdo další se nedozví nic"
+text = "Cyklus se uzavře, nikdo další se nedozví nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "u žádné z cest nejde ověřit, že fungovala"
+text = "U žádné z cest nejde ověřit, že fungovala"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a nikoho neosloví"
+text = "Neznámý stav: plán se zastaví a nikoho neosloví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "za 3 dny ji nezastihne nikdo"
+text = "Za 3 dny ji nezastihne nikdo"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se zastaví a další krok je na lidech"
+text = "Plán se zastaví a další krok je na lidech"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "podepíše se klíčem, který v plánu není jejich"
+text = "Podepíše se klíčem, který v plánu není jejich"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpis se odmítne a cyklus nezavře"
+text = "Podpis se odmítne a cyklus nezavře"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

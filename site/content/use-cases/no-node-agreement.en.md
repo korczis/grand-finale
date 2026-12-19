@@ -23,7 +23,7 @@ readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/no-node-agreement/"
 situation = "The friends reached a quorum, but nodes B and C answer in no round."
-table = [["Normal course", "The friends reached a quorum, but nodes B and C answer in no round.", "Both rounds fail at their deadlines; the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "One node returns in round 1", "Agreement 2 of 3, it continues", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
 title_tag = "Missing node agreement leads to a pause · Grand Finale"
 view = "story"
@@ -648,6 +648,115 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the friends reached a quorum, but nodes b and c answer in no round."
+text = "The friends reached a quorum, but nodes B and C answer in no round."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "both rounds fail at their deadlines; the plan pauses."
+text = "Both rounds fail at their deadlines; the plan pauses."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "one node returns in round 1"
+text = "One node returns in round 1"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "agreement 2 of 3, it continues"
+text = "Agreement 2 of 3, it continues"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."

@@ -36,6 +36,7 @@ path = "funkce/samohostovani/"
 readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 status = "proposed"
 status_label = "navrženo"
+tables = true
 title_tag = "Nezávislé servery, které si provozuješ sám · Grand Finale"
 view = "reference"
 
@@ -316,6 +317,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/"
+key = "feature"
+kind = "link"
+sort = "nezávislé servery, které si provozuješ sám"
+text = "Nezávislé servery, které si provozuješ sám"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#use-cases"
+key = "situations"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#audiences"
+key = "audiences"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/self-hosting.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "navrženo"
+text = "navrženo"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/samohostovani/"
 
 [[extra.questions]]
 path = "otazky/#ready"

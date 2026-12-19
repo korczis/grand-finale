@@ -24,7 +24,7 @@ readers = ["whistleblowers", "human-rights-defenders"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/predani-duverneho-balicku/"
 situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
-table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje", ["Dojde k předání (simulace)"]], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 view = "story"
@@ -760,6 +760,151 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. autorka plánu podepíše odvolání."
+text = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odvolání vyhraje; cyklus se uzavře bez předání. šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
+text = "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání podepsané cizím klíčem"
+text = "Odvolání podepsané cizím klíčem"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítnuto, předání pokračuje"
+text = "Odmítnuto, předání pokračuje"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání po předání"
+text = "Odvolání po předání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zaznamená se jako pozdní, historie se nepřepisuje"
+text = "Zaznamená se jako pozdní, historie se nepřepisuje"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."

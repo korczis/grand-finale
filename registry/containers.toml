@@ -76,3 +76,13 @@ why = "The footer's columns carry small headings; they belong to the shell, not 
 file = "site/templates/partials/sidebar.html"
 what = "title"
 why = "The drawer's heading is as small as its links; it belongs to the shell, not to a page."
+
+[[exception]]
+file = "site/templates/gf/parts/record_table.html"
+what = "table"
+why = "The engine's record of a run is the run's own timeline inside a gfSim player: each row follows the step being played and the order is time itself, so it is never sorted, searched or filtered (rule project.tables-are-one-component)."
+
+[[exception]]
+file = "site/templates/gf/connectors-family.html"
+what = "table"
+why = "The comparison is drawn in the browser from the connectors the reader picks, one column per pick (x-for), with no row in the HTML to sort; it moves to the one table when a comparison model exists (I0430)."
