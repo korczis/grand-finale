@@ -1568,7 +1568,7 @@ impl Page {
         // forgot, and tests/e2e/social.spec.mjs refuses two pages sharing one.
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
             (
-                format!("social/{}/page-home.jpg", self.lang),
+                format!("social/{}/page-home.png", self.lang),
                 self.title.clone(),
             )
         });
@@ -1882,7 +1882,7 @@ mod card_alt_tests {
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
-    Some((format!("social/{lang}/{kind}-{id}.jpg"), alt))
+    Some((format!("social/{lang}/{kind}-{id}.png"), alt))
 }
 
 fn link_lesson(lesson: &Lesson, lang: &str) -> Value {
