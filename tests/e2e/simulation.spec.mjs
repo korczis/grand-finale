@@ -3,10 +3,13 @@
 // the site was built, and (with GF_CLI naming the grand-finale binary) the one the CLI computes
 // now. The step lives in the URL, moves with the controls and survives the language switch.
 import { execFileSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ROOT, expect, simulationUrls, siteText, test } from './fixtures.mjs';
 
 const simPages = simulationUrls();
+/** The trace digest the command line computes now. */
+const cliDigest = (id) => JSON.parse(execFileSync(process.env.GF_CLI, ['simulate', path.join(ROOT, `fixtures/scenarios/${id}.scenario.json`), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 })).trace.trace_digest;
 
 test('every use case has a simulation page in both languages', () => {
   const cs = simPages.filter((u) => !u.includes('/en/'));
@@ -24,13 +27,54 @@ for (const url of simPages) {
     const scenario = await page.locator('[data-scenario]').textContent();
     const fixture = JSON.parse(siteText(`sim/${scenario}.json`));
     expect(fixture.expect.trace_digest).toBe(expected);
-    if (process.env.GF_CLI) {
-      const out = JSON.parse(execFileSync(process.env.GF_CLI, ['simulate', path.join(ROOT, `fixtures/scenarios/${scenario}.scenario.json`), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
-      expect(out.trace.trace_digest).toBe(expected);
-    }
+    if (process.env.GF_CLI) expect(cliDigest(scenario)).toBe(expected);
     expect(page.consoleErrors).toEqual([]);
   });
 }
+
+// Not every scenario has a page of its own (I0072): the browser's engine replays them all, and what
+// the pages say about each step is held against the trace it has just computed.
+const SCENARIOS = readdirSync(path.join(ROOT, 'fixtures/scenarios')).filter((f) => f.endsWith('.scenario.json')).map((f) => f.replace('.scenario.json', ''));
+
+test('every scenario ends in the browser as on the command line, and no refused word counts', async ({ page }) => {
+  await page.goto(`${BASE}en/how-it-works/`);
+  const fixtures = SCENARIOS.map((id) => [id, JSON.parse(siteText(`sim/${id}.json`))]);
+  const traces = await page.evaluate(async (all) => {
+    const call = await window.gfEngine();
+    return all.map(([, { plan, scenario }]) => call({ op: 'simulate', plan, scenario }).trace);
+  }, fixtures);
+  const ended = (cycle, outcome) => cycle.path.some((s) => s.outcome === outcome);
+  const met = { refused: 0, unknown: 0, released: 0 };
+  fixtures.forEach(([id, { expect: native }], i) => {
+    const t = traces[i];
+    expect(t.trace_digest, id).toBe(native.trace_digest);
+    if (process.env.GF_CLI) expect(cliDigest(id), id).toBe(native.trace_digest);
+    const entries = (kind) => t.events.filter((e) => e.kind === kind && e.evidence != null).map((e) => e.evidence);
+    const refused = entries('rejected');
+    met.refused += refused.length;
+    expect(entries('accepted').filter((seq) => refused.includes(seq)), `${id}: an entry both refused and accepted`).toEqual([]);
+    for (const cycle of t.cycles) {
+      const released = t.intents.filter((x) => x.kind === 'simulated_release' && x.cycle === cycle.cycle).length;
+      met.released += released;
+      if (!ended(cycle, 'unknown')) continue;
+      met.unknown += 1;
+      expect(released, `${id}: cycle ${cycle.cycle} is unknown and releases nothing`).toBe(0);
+    }
+    for (const lang of ['cs', 'en']) {
+      const { steps } = JSON.parse(siteText(`gen/cases/${id}.${lang}.json`));
+      const labels = (kind) => new Set(steps.filter((s) => s.kind === kind).map((s) => s.kind_label));
+      const said = steps.filter((s) => s.kind === 'rejected');
+      expect(said.map((s) => s.engine_rule), `${id} (${lang}) tells every refusal`).toEqual(t.events.filter((e) => e.kind === 'rejected').map((e) => e.rule));
+      for (const s of said) {
+        expect(labels('accepted').has(s.kind_label), `${id} (${lang}) step ${s.n}`).toBe(false);
+        expect(s.gate, `${id} (${lang}) step ${s.n}`).not.toBe('released');
+      }
+    }
+  });
+  // The scenarios hold each of the three, so none of the loops above passes by being empty.
+  for (const [what, n] of Object.entries(met)) expect(n, what).toBeGreaterThan(0);
+  expect(page.consoleErrors).toEqual([]);
+});
 
 test('the step follows the URL, the controls and the language switch', async ({ page }) => {
   await page.goto(`${BASE}simulace/potvrzeni-pritelem/?step=3#s3`);
