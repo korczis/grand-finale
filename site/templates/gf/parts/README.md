@@ -34,6 +34,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
 | [tags.html](tags.html) | The page's topics (`ex.tags`, derived by xtask/src/topics.rs), each a link to its own page. |
 | [timeline.html](timeline.html) | The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.moments`, its moments in order, each with the steps it holds. |
+| [timeline_chart.html](timeline_chart.html) | The timeline of one run as a chart (component gfTimeline in js/gf-timeline.js, rule project.timelines-are-one-component): every step of `tc_steps` on a time axis, one row per kind of step in the plan, the mark's colour and shape saying what happened. |
 | [view_a4.html](view_a4.html) | The view `?view=a4`: the story on one printable sheet, with the button that prints it. |
 | [views.html](views.html) | The switch between the views of a page (`ex.views`), inside a gfViews component: tabs, and one select on a phone. |
 | [walks.html](walks.html) | Where the simulation shows this feature or connector: every scenario that names it, opened on the step that shows it, with what that run really covers (xtask/src/nav.rs: direct, explains or intended). |

@@ -516,7 +516,6 @@ released = []
 scenario = "cautious-policy"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
-timeline = "gen/timeline-cautious-policy.svg"
 trace_digest = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
 worded = "paused"
 

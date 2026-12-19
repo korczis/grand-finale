@@ -597,7 +597,6 @@ released = []
 scenario = "no-agreement"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
-timeline = "gen/timeline-no-agreement.svg"
 trace_digest = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
 worded = "paused"
 

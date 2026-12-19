@@ -853,7 +853,6 @@ released = []
 scenario = "automated-activity"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
-timeline = "gen/timeline-automated-activity.svg"
 trace_digest = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
 worded = "paused"
 

@@ -1822,7 +1822,6 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "plan": sim.plan.id,
         "data": format!("sim/{}.json", sim.scenario),
         "graph": runs::src(&sim.scenario, lang),
-        "timeline": format!("gen/timeline-{}.svg", sim.scenario),
         "released": intents.iter().filter(|i| i["kind"].as_str().is_some_and(leaves)).cloned().collect::<Vec<_>>(),
         "intents": intents,
         "cycles": sim.trace.cycles.len(),
@@ -3061,7 +3060,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "proof".into(),
                 json!({"title": link["title"], "path": format!("{}?step={n}#s{n}", link["sim"].as_str().unwrap_or_default()),
                        "offset": step["offset"], "label": step["label"],
-                       "timeline": sim_summary(ctx, &proof.scenario, lang)["timeline"],
+                       "steps": steps(ctx, &proof.scenario, lang),
                        "alt": format!("{}: {}", reg.ui(lang, "timeline"), link["title"].as_str().unwrap_or_default())}),
             );
             // Each rehearsed situation is played on the page itself, from its own engine run.
@@ -4312,11 +4311,6 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             root,
             &format!("site/static/sim/{}.json", sim.scenario),
             &json_pretty(&data),
-        )?;
-        out.write(
-            root,
-            &format!("site/static/gen/timeline-{}.svg", sim.scenario),
-            &svg::timeline(sim),
         )?;
     }
     for r in &reg.rules {
