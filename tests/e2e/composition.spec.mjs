@@ -91,7 +91,7 @@ for (const [width, scheme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [
       const fig = page.locator('[data-composition]').first();
       const [first, key] = [await fig.getAttribute('data-first'), await fig.getAttribute('data-key')];
       await fig.scrollIntoViewIfNeeded();
-      expect(await shown(fig), `${url} opens on its own view`).toEqual([first]);
+      await expect.poll(() => shown(fig), { message: `${url} opens on its own view` }).toEqual([first]);
       const select = fig.locator('[data-view-select]');
       for (const v of ['tree', 'table', 'graph']) {
         if (width < 768) {
@@ -111,7 +111,7 @@ for (const [width, scheme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [
           await fig.locator(`[data-tab="${v}"]`).click();
           await expect(fig.locator(`[data-tab="${v}"]`)).toHaveAttribute('aria-selected', 'true');
         }
-        expect(await shown(fig), `${url} ${v}`).toEqual([v]);
+        await expect.poll(() => shown(fig), { message: `${url} ${v}` }).toEqual([v]);
         expect(asked(page, key), `${url}: the address keeps the view`).toBe(v);
         expect(await sideways(page), `${url} ${v}: nothing sideways`).toBeLessThanOrEqual(0);
         if (v === 'graph') continue;
@@ -129,9 +129,9 @@ test('the address keeps a figure\'s view, a view nobody knows leaves it, and Bac
   await page.setViewportSize({ width: 1280, height: 900 });
   const fig = page.locator('[data-composition="part"]');
   await page.goto(`${BASE}${PLAN}?part=tree`);
-  expect(await shown(fig)).toEqual(['tree']);
+  await expect.poll(() => shown(fig)).toEqual(['tree']);
   await page.goto(`${BASE}${PLAN}?part=sideways`);
-  expect(await shown(fig)).toEqual(['graph']);
+  await expect.poll(() => shown(fig)).toEqual(['graph']);
   await expect.poll(() => asked(page, 'part'), 'the unknown view leaves the address').toBeNull();
   await fig.locator('[data-tab="table"]').click();
   expect(asked(page, 'part')).toBe('table');
@@ -147,7 +147,7 @@ test('a link into a view opens that view, and a connection leads to its part', a
   await page.setViewportSize({ width: 1280, height: 900 });
   const fig = page.locator('[data-composition="part"]');
   await page.goto(`${BASE}${PLAN}#part-tree-validate`);
-  expect(await shown(fig)).toEqual(['tree']);
+  await expect.poll(() => shown(fig)).toEqual(['tree']);
   await page.goto(`${BASE}${PLAN}?part=table`);
   await fig.locator('[data-parts-table] tr[data-node="plan"] a[href="#part-validate"]').click();
   await expect(page.locator('#part-validate')).toBeInViewport();
@@ -166,7 +166,7 @@ test('the arrows, Home and End move between a figure\'s tabs, and with a modifie
   for (const [key, view] of [['ArrowRight', 'tree'], ['End', 'table'], ['ArrowRight', 'graph'], ['Home', 'graph'], ['ArrowLeft', 'table'], ['ArrowLeft', 'tree'], ['Shift+ArrowLeft', 'tree'], ['a', 'tree']]) {
     await page.keyboard.press(key);
     await expect(tab(view), key).toBeFocused();
-    expect(await shown(fig), key).toEqual([view]);
+    await expect.poll(() => shown(fig), { message: key }).toEqual([view]);
   }
 });
 
@@ -191,14 +191,14 @@ test('a part chosen in the table or the tree is shown chosen in the drawing', as
   const fig = page.locator('[data-composition="part"]');
   const chosen = () => page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf?.selected?.id);
   await fig.locator('[data-parts-table] tr[data-node="validate"] [data-locate]').click();
-  expect(await shown(fig)).toEqual(['graph']);
+  await expect.poll(() => shown(fig)).toEqual(['graph']);
   expect(asked(page, 'part')).toBe('graph');
   await expect.poll(chosen, { timeout: 15000 }).toBe('validate');
   await expect(fig.locator('[data-graph-inspector]')).toBeVisible();
   // Once it is drawn: the choice moves at once.
   await fig.locator('[data-tab="tree"]').click();
   await fig.locator('[data-parts-tree] li[data-node="digest"] [data-locate]').click();
-  expect(await shown(fig)).toEqual(['graph']);
+  await expect.poll(() => shown(fig)).toEqual(['graph']);
   await expect.poll(chosen).toBe('digest');
 });
 
@@ -210,7 +210,7 @@ test('a played figure marks in its tree and its table the part the current step 
   });
   await page.goto(`${BASE}${SIM}?run=tree`);
   const fig = page.locator('[data-composition="run"]');
-  expect(await shown(fig)).toEqual(['tree']);
+  await expect.poll(() => shown(fig)).toEqual(['tree']);
   const next = page.getByRole('group', { name: 'Simulation controls' }).getByRole('button', { name: 'Next step' });
   // The mark is the class Alpine adds; `target:bg-brand-softer` is the static mark of an anchor.
   const marked = (where) => fig.locator(`${where} [data-node]`).evaluateAll((all) => all.filter((e) => e.classList.contains('bg-brand-softer') || e.classList.contains('bg-brand-softer!')).map((e) => e.dataset.node));
