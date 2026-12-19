@@ -135,6 +135,7 @@ pub fn summary(
         let st = runs.first().map_or("missing", |r| state(r.state));
         let result = runs
             .first()
+            .filter(|r| r.state != RunState::Missing)
             .map(|r| match r.kind {
                 EvidenceKind::Coverage => r
                     .coverage

@@ -13,7 +13,11 @@ export default defineConfig({
   // again and listed as flaky. On the built site nothing is repeated.
   retries: process.env.GF_LIVE === '1' ? 2 : 0,
   workers: process.env.CI ? 4 : 6,
-  reporter: [['list']],
+  // GF_REPORT_JSON names a file for the JSON reporter that `cargo xtask verify run --step browser`
+  // reads into the verification report (crates/gf-verify/src/playwright.rs).
+  reporter: process.env.GF_REPORT_JSON
+    ? [['list'], ['json', { outputFile: process.env.GF_REPORT_JSON }]]
+    : [['list']],
   globalSetup: './coverage-setup.mjs',
   globalTeardown: './coverage.mjs',
   use: { ...devices['Desktop Chrome'], trace: 'retain-on-failure' },

@@ -1,4 +1,4 @@
-//! The verdict of one report, decided from its expected matrix (ADR 0018).
+//! The verdict of one report, decided from its expected matrix (ADR 0023).
 //!
 //! - `failed` when anything failed: a test or scenario failed or errored, a proof was refused, or
 //!   a producer broke before it could test (a compile error);

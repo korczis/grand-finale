@@ -1,0 +1,87 @@
+# The verification matrix (ADR 0023, issue I0432): every producer a verification report is
+# expected to hold, declared before any result arrives, and the tool versions its output is read
+# with. `cargo xtask verify` reads this file; the CI workflow reads the pins from it too.
+#
+# A report judges itself against this list: a mandatory expectation with no complete run makes
+# the report incomplete, never passed. An optional one is shown and never decides.
+#
+# [[expect]]: id (a slug), kind (test | coverage | proof | compile | scenario | benchmark: kinds
+#   are never added together), producer, mandatory, step (the `cargo xtask verify run` step
+#   that produces it), adapter (the gf-verify reader of its output), cs and en (what it proves,
+#   in one sentence, for the report pages).
+# [pins]: the exact version of each cargo tool; `verify run` refuses another one. Playwright's
+#   version is package.json's.
+# [coverage]: the scope of the Rust coverage run: what is kept, what is left out and why, and
+#   why branches are not measured.
+
+schema = "grand-finale.verification-matrix/v1"
+
+[pins]
+cargo-nextest = "0.9.154"
+cargo-llvm-cov = "0.9.1"
+
+[coverage]
+scope = "the Rust workspace except gf-wasm: unit, integration and property tests of one nextest run under cargo-llvm-cov, dev profile"
+included = ["crates/", "xtask/"]
+excluded = []
+branches_because = "stable rustc instruments no branches; cargo-llvm-cov reports 0 of 0, which is not a measurement"
+
+[[expect]]
+id = "rust-tests"
+kind = "test"
+producer = "nextest"
+mandatory = true
+step = "rust"
+adapter = "nextest-junit"
+en = "Every Rust unit, integration and property test of the workspace, run once by cargo-nextest, with retries kept as attempts."
+cs = "Všechny jednotkové, integrační a vlastnostní testy Rustu v pracovním prostoru, spuštěné jednou nástrojem cargo-nextest, s opakováními zachovanými jako pokusy."
+
+[[expect]]
+id = "rust-coverage"
+kind = "coverage"
+producer = "llvm-cov"
+mandatory = true
+step = "rust"
+adapter = "llvm-cov"
+en = "Which lines, functions and regions of the Rust code that same test run executed, counted by LLVM."
+cs = "Které řádky, funkce a oblasti kódu v Rustu tentýž běh testů vykonal, jak je spočítalo LLVM."
+
+[[expect]]
+id = "msrv"
+kind = "compile"
+producer = "cargo"
+mandatory = true
+step = "msrv"
+adapter = "exit-status"
+en = "The workspace compiles, tests included, with the oldest Rust it declares (rust-version); no test runs."
+cs = "Pracovní prostor se včetně testů přeloží nejstarším Rustem, který deklaruje (rust-version); žádný test se nespouští."
+
+[[expect]]
+id = "scenarios"
+kind = "scenario"
+producer = "gf-cli"
+mandatory = true
+step = "scenarios"
+adapter = "scenario-check"
+en = "Every scenario and safety case replayed through the engine against its recorded expectation, with synthetic events and simulated effects only."
+cs = "Každý scénář a bezpečnostní případ přehraný enginem proti zaznamenanému očekávání, jen se syntetickými událostmi a simulovanými účinky."
+
+[[expect]]
+id = "proofs"
+kind = "proof"
+producer = "lean"
+mandatory = true
+step = "lean"
+adapter = "formal-check"
+en = "Each invariant's theorem accepted by the Lean kernel and audited for axioms; a proof is about the formal model, not the running product."
+cs = "Věta každého invariantu přijatá jádrem Leanu a prověřená na axiomy; důkaz se týká formálního modelu, ne běžícího produktu."
+
+[[expect]]
+id = "browser"
+kind = "test"
+producer = "playwright"
+mandatory = true
+step = "browser"
+adapter = "playwright-json"
+en = "The built site in a real browser: every page, its links, its interactions and the coverage gate of its scripts."
+cs = "Sestavený web ve skutečném prohlížeči: každá stránka, její odkazy, interakce a brána pokrytí jejích skriptů."

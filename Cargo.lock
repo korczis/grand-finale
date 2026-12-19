@@ -1130,6 +1130,7 @@ version = "0.1.0"
 dependencies = [
  "gf-engine",
  "gf-model",
+ "gf-verify",
  "schemars",
  "serde",
  "serde_json",

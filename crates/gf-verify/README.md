@@ -16,7 +16,7 @@ Grand Finale verification reports: the grand-finale.verification/v1 contract, bo
 | [fixtures/](fixtures/README.md) | Producer output the adapters of gf-verify are checked against, written by the real producers and never edited by hand. |
 | [probe/](probe/README.md) | A tiny project outside the workspace with one test of each outcome (passed, failed with markup, flaky, ignored) and a branch no test reaches; the producers run on it to write the fixtures. |
 | [proptest-regressions/](proptest-regressions/README.md) | Seeds of the property-test cases that once failed in gf-verify, re-run first on every test run. |
-| [src/](src/README.md) | Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1` contract, adapters that read each producer's own output as untrusted data, and the decisions made from them: completeness, exact coverage, comparison, snapshots and selectors. |
+| [src/](src/README.md) | Grand Finale verification reports (ADR 0023): the `grand-finale.verification/v1` contract, adapters that read each producer's own output as untrusted data, and the decisions made from them: completeness, exact coverage, comparison, snapshots and selectors. |
 
 | File | What it is |
 |---|---|

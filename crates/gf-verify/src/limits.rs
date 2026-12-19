@@ -1,4 +1,4 @@
-//! Bounds on untrusted producer output (ADR 0018). A file past a bound is refused with a problem,
+//! Bounds on untrusted producer output (ADR 0023). A file past a bound is refused with a problem,
 //! never read in part and presented as whole.
 
 /// The largest JUnit, LCOV, coverage JSON or Playwright JSON file read (64 MiB).

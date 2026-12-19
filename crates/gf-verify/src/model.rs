@@ -1,7 +1,7 @@
 //! The `grand-finale.verification/v1` contract: what was tested, where, by which producer, with
 //! which result, and how complete that evidence is.
 //!
-//! Four identities stay apart (ADR 0018): the **source** (repository and full commit), the
+//! Four identities stay apart (ADR 0023): the **source** (repository and full commit), the
 //! **execution** (local or a CI run attempt), the **report** (the digest of this document) and the
 //! **deployment** (an artifact a later attestation names). Every count is an integer; no field holds
 //! a percentage, so a gate is decided on exact counts and display rounding cannot change it.

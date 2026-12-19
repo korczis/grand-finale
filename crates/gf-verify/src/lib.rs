@@ -1,4 +1,4 @@
-//! Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1` contract,
+//! Grand Finale verification reports (ADR 0023): the `grand-finale.verification/v1` contract,
 //! adapters that read each producer's own output as untrusted data, and the decisions made from
 //! them: completeness, exact coverage, comparison, snapshots and selectors.
 //!
