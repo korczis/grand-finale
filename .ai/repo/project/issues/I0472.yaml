@@ -1,0 +1,33 @@
+id: "I0472"
+milestone: "M016"
+title: "The author's page: the handle, public links and the author's projects"
+slug: "about-the-author"
+priority: "p2"
+profile: "implementation"
+parallel_safe: true
+objective: "A bilingual page below About (o-projektu/autor/, en/about/author/) names the author by handle only, links the public profile, site and repository, and lists the author's public projects from a snapshot of the author's public CV data, each marked by what it is to this project; About links to it."
+why: "The owner asked on 2026-12-19 to develop the 'about the author' and 'about the project' pages, interlinked, with promotion. Asked through AskUserQuestion at 2026-12-19T06:50:25Z (session 7760404f) \"The new public 'O autorovi / About the author' page of Grand Finale: what may it say about you? (Nothing about the author is on the site today; the page is public, indexed and bilingual.)\", the owner answered at 2026-12-19T06:52:18Z \"Handle + public links (Recommended)\", whose description read: \"Only 'korczis', links to github.com/korczis and korczis.github.io, the projects you publish there, and why you build Grand Finale in your words. No full name, employer, location or photo. Cost: less personal.\" The reason in the owner's words is not written yet; the page states no motive until the owner sends it. Merge authorized by the owner through AskUserQuestion on 2026-12-19 (answered at about 2026-12-19T11:56:35Z, session 7760404f): question \"Grand Finale: may I merge my own PRs #162 (tool results checked against their schema) and #165 (the About the author page) into main once their CI is green? Merging publishes them to the live site. Both have already passed the full site build and browser tests locally on top of today's main.\", answer \"Both, after green CI (Recommended)\"."
+scope:
+  - "registry/about.toml"
+  - "registry/author-projects.json"
+  - "registry/tools.toml"
+  - "scripts/author-projects.mjs"
+  - "scripts/author-projects.test.mjs"
+  - "xtask/src/about.rs"
+  - "xtask/src/site.rs"
+  - "site/templates/gf/author.html"
+  - "site/templates/gf/parts/author-project.html"
+  - "site/templates/gf/about.html"
+  - "tests/e2e/about.spec.mjs"
+depends_on: []
+acceptance_criteria:
+  - "The page and its JSON-LD name only the handle; the snapshot keeps project URLs, names, descriptions and keywords, and scripts/author-projects.mjs refuses a project text that contains a part of the CV's name"
+  - "Each project is marked this project, built on (its evidence file in this repository carries the declared mark, else the build is refused) or another; the lead's count is derived"
+  - "About links to the author's page; a browser test walks that link, the links, the groups, the filter and a 390 px width in both languages"
+  - "The owner's own words on why Grand Finale is built are added when the owner sends them"
+validation:
+  - "cargo test -p xtask about::, node --test scripts/author-projects.test.mjs, node scripts/site-build.mjs, npx playwright test about.spec.mjs"
+evidence_required:
+  - "the merged commit, production serving it, and the live author page in both languages"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
