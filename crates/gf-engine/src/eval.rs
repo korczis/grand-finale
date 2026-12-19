@@ -658,8 +658,8 @@ impl<'p> Ev<'p> {
                 }
                 // Semantics 2: whoever holds the plan computes a code, so a late reply stands a
                 // cycle down only as a signature (review M2).
-                let signed =
-                    (self.plan.channel(channel)).is_some_and(|c| c.proof != ResponseProof::Code);
+                let signed = (self.plan.channel(channel))
+                    .is_some_and(|c| c.proof == ResponseProof::Signature);
                 if !signed {
                     return Some(Err("code_is_not_a_stand_down".into()));
                 }
@@ -920,7 +920,7 @@ impl<'p> Ev<'p> {
                 );
                 // A code is derived from the statement, so whoever holds the plan computes the
                 // duress code as well: a duress reply counts only as a signature (review B1).
-                let signed = chan.proof != ResponseProof::Code;
+                let signed = chan.proof == ResponseProof::Signature;
                 if duress && signed && proves(&agreed).is_ok() {
                     return Ok((channel.clone(), true));
                 }
