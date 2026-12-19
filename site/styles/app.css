@@ -158,6 +158,39 @@ main code {
   .gf-h2-box { @apply text-xl font-bold text-heading; }
 }
 
+/* The head of a page with a picture (gf/parts/masthead.html, rule
+   project.masthead-picture-fills-its-edge): below lg the picture is a band across the top of the
+   panel that fades into the text; from lg up, where the panel is wide and low, it lies under the
+   text, flush with the panel's right edge and as tall as the panel, and fades out to the left, so
+   the text runs over it and stays solid. A picture is cropped around its middle, or around its
+   right side where `data-focus="right"` says its story ends there. In the components layer, so
+   `hidden` and `dark:block` still choose between the twins. */
+@layer components {
+  .gf-masthead { position: relative; isolation: isolate; overflow: hidden; }
+  .gf-masthead-picture {
+    position: relative; z-index: -1; height: clamp(10rem, 32vw, 15rem); margin: -1.25rem -1.25rem -1.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+  .gf-masthead-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; vertical-align: top; }
+  .gf-masthead-picture[data-focus="right"] img { object-position: right 35%; }
+  .gf-masthead > .gf-masthead-text { position: relative; min-width: 0; }
+  @media (min-width: 40rem) {
+    .gf-masthead-picture { margin: -1.5rem -1.5rem -1.5rem; }
+  }
+  @media (min-width: 64rem) {
+    .gf-masthead-picture {
+      position: absolute; top: 0; inset-inline-end: 0; height: 100%; margin: 0;
+      aspect-ratio: var(--gf-masthead-ratio, 16 / 10); max-width: 46%;
+      -webkit-mask-image: linear-gradient(to right, transparent, #0002 20%, #0006 40%, #000c 60%, #000 78%);
+      mask-image: linear-gradient(to right, transparent, #0002 20%, #0006 40%, #000c 60%, #000 78%);
+    }
+    .gf-masthead-picture img { object-position: center; }
+    .gf-masthead-picture[data-focus="right"] img { object-position: right center; }
+    .gf-masthead > .gf-masthead-text { padding-inline-end: 26%; }
+  }
+}
+
 /* Customer landing: original editorial photography, generous figures, native CSS layout.
    Existing Flowbite surfaces, typography roles and focus tokens remain the component layer. */
 /* The landing's bands stand close enough that the next one is in sight (I0432: the review measured

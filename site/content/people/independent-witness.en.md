@@ -280,6 +280,13 @@ path = "en/people/"
 a = "No, the plan does not require one. It is a recommendation: the more friends who gain nothing from the outcome, the more credible their quorum."
 q = "Does a plan have to include an independent witness?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-independent-witness.svg"
+width = 768
+
 [extra.next]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"

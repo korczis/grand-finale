@@ -462,6 +462,13 @@ path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-conflict-zones.webp"
+width = 768
+
 [extra.opens]
 label = "Story"
 path = "en/use-cases/recovery-after-lost-connection/?view=story"

@@ -49,6 +49,7 @@
           "type": "string", "pattern": "^social/(cs|en)/[a-z0-9_-]+\\.jpg$"
         },
         "og_alt": { "type": "string", "minLength": 10, "maxLength": 200 },
+        "masthead": {"description": "The picture of the page's head, drawn by gf/parts/masthead.html and written by the page model's Masthead trait (xtask/src/masthead.rs).", "type": "object", "additionalProperties": false, "required": ["src", "width", "height", "focus", "first"], "properties": {"src": {"type": "string", "pattern": "^(img|gen)/[a-z0-9-]+\\.(webp|svg|png)$"}, "dark": {"type": "string", "pattern": "^(img|gen)/[a-z0-9-]+-dark\\.(webp|svg|png)$"}, "width": {"type": "integer", "minimum": 320}, "height": {"type": "integer", "minimum": 200}, "focus": {"enum": ["center", "right"]}, "first": {"type": "boolean"}}},
         "readers": {
           "description": "Whom the page is for: ids of registry/audiences.toml, or everyone.",
           "type": "array", "minItems": 1, "uniqueItems": true,
@@ -74,6 +75,17 @@
         },
         "article": { "$ref": "#/$defs/article" }
       },
+      "allOf": [
+        {
+          "description": "An audience page shows its person, a simulation the scene of the audience whose story it plays, and a role of the guide its person (rule project.masthead-picture-fills-its-edge).",
+          "if": { "properties": { "kind": { "enum": ["audience", "simulation"] } } },
+          "then": { "properties": { "masthead": true }, "required": ["masthead"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "entry" }, "catalog_key": { "const": "people" } }, "required": ["catalog_key"] },
+          "then": { "properties": { "masthead": true }, "required": ["masthead"] }
+        }
+      ],
       "if": { "properties": { "kind": { "enum": ["audience", "list-audiences", "list-use_cases", "use_case", "connector", "connectors", "connectors-detection", "connectors-release", "glossary"] } } },
       "then": { "properties": { "article": true }, "required": ["article"] }
     },

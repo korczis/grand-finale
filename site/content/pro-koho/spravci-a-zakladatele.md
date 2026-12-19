@@ -401,6 +401,13 @@ path = "funkce/samohostovani/"
 text = "Žádný síťový provoz mezi servery."
 title = "Nezávislé servery, které si provozuješ sám"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-maintainers-founders.webp"
+width = 768
+
 [extra.opens]
 label = "Pro vývojáře"
 path = "scenare/predani-projektu-nastupci/?view=developer"

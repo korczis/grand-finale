@@ -673,6 +673,13 @@ path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-journalists.webp"
+width = 768
+
 [extra.opens]
 label = "Průběh"
 path = "scenare/vypadek-kontaktu/?view=flow"

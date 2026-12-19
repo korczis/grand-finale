@@ -30,6 +30,14 @@ path = "en/"
 label = "Simulation"
 path = "en/simulate/"
 
+[extra.masthead]
+dark = "gen/audience-away-dark.svg"
+first = false
+focus = "right"
+height = 400
+src = "gen/audience-away.svg"
+width = 640
+
 [[extra.moments]]
 at = "2027-06-07T09:00:00Z"
 date = "7 Jun 2027, 9:00"

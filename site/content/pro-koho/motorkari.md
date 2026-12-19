@@ -242,6 +242,13 @@ path = "funkce/samostatne-podminky-ucinku/"
 text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
 title = "Samostatné podmínky každého účinku"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-motorcycle-riders.webp"
+width = 768
+
 [extra.opens]
 label = "Časová osa"
 path = "scenare/po-jizde-se-neozval/?view=timeline"

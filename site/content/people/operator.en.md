@@ -232,6 +232,13 @@ q = "Can the operator read the letters?"
 a = "The host decides when an entry was received, so it can delay one. That is why independent coordinators must agree on the same number of evidence entries before an effect, and your stand-down has the whole hold. The protocol for truly independent coordinators is still a design."
 q = "What if the operator delays or drops an entry?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-operator.svg"
+width = 768
+
 [extra.next]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"

@@ -109,6 +109,13 @@ q = "Will a recipient know in advance that they are in the plan?"
 a = "Not in this release: the simulation hands over synthetic documents only. Encryption to a particular recipient, with the key released only after agreement, is a written design, not a finished feature."
 q = "Is the content for a recipient encrypted?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-recipient.svg"
+width = 768
+
 [extra.next]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"

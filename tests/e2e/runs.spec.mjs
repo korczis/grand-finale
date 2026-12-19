@@ -24,8 +24,9 @@ const drawn = (page) => page.evaluate(() => {
     now: now.map((n) => n.id()),
     zoom: g.cy.zoom(),
     inside: g.cy.nodes('.node').every((n) => { const b = box(n); return b.x1 >= -1 && b.y1 >= -1 && b.x2 <= at.width + 1 && b.y2 <= at.height + 1; }),
-    // Below the graph the controls cover the bottom of the screen; beside it they cover nothing.
-    seen: now.nonempty() && at.top + box(now).y1 >= 0 && at.top + box(now).y2 <= (bar.left >= at.right ? innerHeight : bar.top) + 1,
+    // The controls stand above the drawing or beside it, never over it (owner, 2026-12-19: "ten
+    // player je rozhaprovanej je fixed"), so the step only has to be on the screen.
+    seen: now.nonempty() && at.top + box(now).y1 >= 0 && at.top + box(now).y2 <= innerHeight + 1 && (bar.bottom <= at.top + box(now).y1 || bar.left >= at.right),
     line: (() => { const l = document.querySelector('[data-timeline=play] [aria-current=step]').getBoundingClientRect(); return l.bottom <= innerHeight + 1 && l.top >= (bar.left >= at.right ? bar.bottom : 0) - 1; })(),
     top: Object.fromEntries(g.cy.nodes('.node').map((n) => [n.id(), n.position('y')])),
     pan: g.cy.pan(),
