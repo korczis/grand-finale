@@ -154,7 +154,8 @@ def entriesInIncl (log : List Entry) (a b : Instant) : List Entry :=
   log.filter (fun e => decide (a ≤ e.recv) && decide (e.recv ≤ b))
 
 /-- `Ev::position_at`: log positions received before the second `t`, refused entries included, so
-an entry of that second never changes what a round opened in it announced (I0493). -/
+an entry of that second never changes what a round opened in it announced (I0493). An entry refused
+as out of order counts by the time it claims (I0494). -/
 def positionAt (raw : List Instant) (t : Instant) : Nat :=
   (raw.filter (fun x => decide (x < t))).length
 
@@ -629,8 +630,9 @@ inductive RoundsOut
   deriving DecidableEq, Repr
 
 /-- `Ev::action`, `for r in 0..coord.rounds`: round `r` opens at `t + ack * r`, must be
-acknowledged at evidence position `position_at(open)` by `open + ack`. A round without agreement ends
-at that deadline, a disputed one too. -/
+acknowledged at evidence position `position_at(open)` (the entries received before the second it
+opens in, I0493) by `open + ack`. A round without agreement ends at that deadline, a disputed one
+too. -/
 def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : Instant)
     (chs : List (Ident × ChallengeInfo)) : Nat → Nat → RoundsOut
   | 0, _ => .failed

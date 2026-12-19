@@ -91,6 +91,37 @@ fn a_round_announces_the_same_position_whatever_comes_later_in_its_second() {
     assert_eq!(at_open(&after), announced);
 }
 
+/// A coordinator with a divided view acknowledges another position than the one announced, also
+/// when the round announces 0 and there is no smaller one: its acknowledgment is a disagreement,
+/// never an agreement by accident (I0493).
+#[test]
+fn a_divided_view_disagrees_also_with_a_round_that_announces_position_0() {
+    let read = |path: String| std::fs::read_to_string(format!("{FIXTURES}/{path}")).unwrap();
+    let mut s =
+        parse_scenario(&read("scenarios/evening-walk-missed.scenario.json".into())).unwrap();
+    let b = s
+        .coordinators
+        .get_mut("coord.b")
+        .expect("coord.b serves the plan");
+    b.stale_rounds = vec![0];
+    let p = parse_and_validate(&read(format!("plans/{}.plan.json", s.plan)))
+        .0
+        .unwrap();
+    let r = run(&p, &s);
+    let first = rounds(&r.trace.requests)
+        .into_iter()
+        .find(|((_, _, round), _)| *round == 0)
+        .map(|(_, (position, _))| position);
+    assert_eq!(first, Some(0), "round 0 announces position 0");
+    let disagreements = r
+        .trace
+        .events
+        .iter()
+        .filter(|e| e.rule == "coordination.disagreement")
+        .count();
+    assert_eq!(disagreements, 1, "{:?}", r.trace.events);
+}
+
 #[test]
 fn every_fixture_round_keeps_what_it_announced_as_entries_arrive() {
     let dir = format!("{FIXTURES}/scenarios");

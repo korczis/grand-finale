@@ -62,6 +62,13 @@ sequenceDiagram
   evidence position is the number of log entries received before the second in which the round
   opened. An entry of that second may come after the round opened, an acknowledgment among them,
   so it never changes what the round announced (I0493).
+- The cost of that rule: an entry of the opening second is outside the position even when it came
+  before the round opened. In `evening-walk-missed` and `ride-without-a-return` the channel health
+  entry that closed the window falls in that second, so round 0 announces position 0 and its
+  acknowledgments bind no log entry; they still bind the plan digest, the cycle and the action. An
+  entry that arrives after the window closed is outside the position under any count.
+- One case still moves an announced position: an entry refused as out of order counts by the time
+  it claims, so one that comes later with a claim before the opening second changes it (I0494).
 - A coordinator that acknowledges a different position has a different view of the evidence:
   `coordination.disagreement`, and the round fails. A `hold` vote fails it too
   (`coordination.hold`). Nothing is recorded as failed yet: until the round's deadline the

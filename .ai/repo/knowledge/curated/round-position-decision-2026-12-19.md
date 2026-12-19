@@ -72,3 +72,21 @@ engine's semantics, so it is the owner's decision.
   before it said that the model does not model the position. It does (`positionAt` in
   `formal/GrandFinale/GrandFinale/Eval.lean`), so the model changes with the engine.
 - It lands as its own pull request, stacked on #143, reviewed by a session that did not write it.
+
+## The independent review (session 92693, about 19:05Z)
+
+- The change holds: the engine's `x < t` and the model's `decide (x < t)` agree, the proofs treat
+  the position as opaque, and the first test and the acknowledgment test fail on the old count.
+- A cost the question did not name: an entry of the opening second is outside the position even
+  when it came before the round opened. In `evening-walk-missed` and `ride-without-a-return` the
+  channel health entry that closed the window falls in that second, so round 0 announces position
+  0 and its acknowledgments bind no log entry; they still bind the plan digest, the cycle and the
+  action. An entry that arrives after the window closed is outside the position under either
+  count. The wiki and the glossary say so.
+- The simulator's divided view (`stale_rounds`) acknowledged one position fewer, stopping at 0, so
+  against a round that announces 0 it agreed by accident. It now acknowledges one more where there
+  is nothing fewer, and a test that fails on the old knob pins it.
+- Not fixed here: an entry refused as out of order counts by the time it claims, so one that comes
+  later with a claim before the opening second still changes an announced position. It did so
+  before this change too. Which entries the position counts then changes the semantics of refused
+  entries, so it waits for the owner's answer, as I0494.

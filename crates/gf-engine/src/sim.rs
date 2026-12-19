@@ -123,7 +123,9 @@ pub struct Behavior {
     /// Rounds it cannot be reached in (network partition).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub offline_rounds: Vec<u32>,
-    /// Rounds in which it acknowledges a stale evidence position (a divided view).
+    /// Rounds in which it acknowledges an evidence position other than the announced one (a
+    /// divided view): one fewer, or one more when the round announces 0, since no view holds fewer
+    /// entries than none (I0493).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub stale_rounds: Vec<u32>,
     /// Rounds in which it votes hold.
@@ -339,7 +341,11 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                         .and_then(|d| parse_span(d).ok())
                         .unwrap_or(3600);
                     let pos = if b.stale_rounds.contains(&round) {
-                        evidence_position.saturating_sub(1)
+                        // A divided view never agrees by accident: one fewer, or one more where
+                        // the round announces 0 and there is nothing fewer (I0493).
+                        evidence_position
+                            .checked_sub(1)
+                            .unwrap_or(evidence_position + 1)
                     } else {
                         evidence_position
                     };
