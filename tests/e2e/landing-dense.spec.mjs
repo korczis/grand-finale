@@ -39,16 +39,18 @@ for (const [locale, home] of HOMES) {
         if (key !== 'span') expect(number(facts[key]), `${persona} ${key}`).toBeGreaterThanOrEqual(key === 'cycles' ? 0 : 1);
       }
       await expect(run, `${persona} shows its span`).toContainText(facts.span);
-      const marks = card.locator('[data-run-strip] a[href*="view=flow"]');
-      await expect(marks, `${persona}: one mark per step`).toHaveCount(number(facts.steps));
-      runs.push({ persona, facts, flow: await marks.first().getAttribute('href') });
+      // The strip is one link to the run's flow, one mark in it per step.
+      const strip = card.locator('[data-run-strip]');
+      await expect(strip, persona).toHaveAttribute('href', /view=flow/);
+      await expect(strip.locator('[data-label]'), `${persona}: one mark per step`).toHaveCount(number(facts.steps));
+      runs.push({ persona, facts, flow: await strip.getAttribute('href') });
     }
     // Each card against the page its marks lead to: as many steps, as many distinct rules.
     for (const { persona, facts, flow } of runs) {
       const target = new URL(flow, BASE + home);
       expect(target.href.startsWith(BASE), `${persona} stays on the site`).toBe(true);
       await page.goto(target.href);
-      const steps = page.locator('[data-timeline] [data-step]');
+      const steps = page.locator('#view-flow [data-timeline] [data-step]');
       await expect(steps, `${persona}: the scenario has the steps its card counts`).toHaveCount(number(facts.steps));
       const rules = await steps.evaluateAll((all) => new Set(all.map((s) => s.dataset.rule).filter(Boolean)).size);
       expect(rules, `${persona}: the scenario has the rules its card counts`).toBe(number(facts.rules));
@@ -57,16 +59,19 @@ for (const [locale, home] of HOMES) {
     expect(page.consoleErrors).toEqual([]);
   });
 
-  test(`a mark of a story card on the ${locale} home page opens that step of the flow`, async ({ page }) => {
+  test(`the run of a story card on the ${locale} home page names a step on hover and opens the flow`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE + home);
-    const card = page.locator('[data-persona]').nth(1);
-    const marks = card.locator('[data-run-strip] a[href*="view=flow"]');
-    const last = (await marks.count()) - 1;
-    const href = await marks.nth(last).getAttribute('href');
-    await marks.nth(last).click();
+    const card = page.locator('[data-persona]').filter({ visible: true }).nth(1);
+    const strip = card.locator('[data-run-strip]');
+    const marks = strip.locator('[data-label]');
+    const href = await strip.getAttribute('href');
+    await marks.last().hover();
+    await expect(card.locator('[data-run]')).toContainText(await marks.last().getAttribute('data-label'));
+    const steps = await marks.count();
+    await strip.click();
     await expect(page).toHaveURL(new URL(href, BASE + home).href);
-    const step = new URL(href, BASE).searchParams.get('step');
-    if (step) await expect(page.locator(`[data-timeline] [data-step="${step}"]`)).toHaveAttribute('aria-current', 'step');
+    await expect(page.locator('#view-flow [data-timeline] [data-step]')).toHaveCount(steps);
     expect(page.consoleErrors).toEqual([]);
   });
 
@@ -75,7 +80,7 @@ for (const [locale, home] of HOMES) {
     const counted = page.locator('[data-card-count]');
     expect(await counted.count(), 'section cards that count').toBeGreaterThanOrEqual(3);
     const sections = await counted.evaluateAll((all) => all.map((c) => ({
-      count: c.dataset.cardCount,
+      count: c.dataset.cardCount || c.textContent.trim(),
       text: c.textContent,
       href: (c.closest('a') || c.querySelector('a') || c.parentElement.closest('li, article, div')?.querySelector('a'))?.href,
     })));
@@ -103,9 +108,9 @@ for (const [locale, home] of HOMES) {
 
   test(`a story card on the ${locale} home page opens more of its story in place`, async ({ page }) => {
     await page.goto(BASE + home);
-    const more = page.locator('[data-persona] [data-story-more]').first();
+    const card = page.locator('[data-persona]').filter({ visible: true }).filter({ has: page.locator('[data-story-more]') }).first();
+    const more = card.locator('[data-story-more]');
     await expect(more).toHaveCount(1);
-    const card = page.locator('[data-persona]').filter({ has: more });
     const before = (await card.boundingBox()).height;
     await more.click();
     await expect.poll(async () => (await card.boundingBox()).height, 'the card grows to show more').toBeGreaterThan(before);
