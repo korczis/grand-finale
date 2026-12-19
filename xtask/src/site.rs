@@ -25,6 +25,8 @@ mod connectors;
 mod exceptions;
 #[path = "glossary.rs"]
 mod glossary;
+#[path = "home.rs"]
+mod home;
 #[path = "lessons.rs"]
 mod lessons;
 #[path = "nav.rs"]
@@ -111,6 +113,13 @@ struct SiteFile {
     faq: Vec<Faq>,
     /// The promises every plan keeps, in the order the home page shows them.
     promise: Vec<Promise>,
+    /// The home page's first decision (I0432): the demonstration, the needs, the runs that show
+    /// control, the questions of trust and the pilot request (`home`).
+    demo: home::Demo,
+    need: Vec<home::Need>,
+    control: home::Control,
+    trust: home::Trust,
+    pilot: home::Pilot,
 }
 
 #[derive(Deserialize)]
@@ -132,6 +141,17 @@ struct HomeText {
     promises_title: String,
     connectors_title: String,
     connectors_lead: String,
+    demo_title: String,
+    demo_lead: String,
+    demo_note: String,
+    needs_title: String,
+    needs_lead: String,
+    control_title: String,
+    control_lead: String,
+    trust_title: String,
+    pilot_title: String,
+    pilot_text: String,
+    pilot_cta: String,
 }
 
 #[derive(Deserialize)]
@@ -2070,19 +2090,124 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             l["portrait"] = json!(portrait(ctx, a));
             l["opens"] = ctx.opens(a, lang);
             l["run"] = home_run(ctx, &a.use_case, lang);
+            // The need the audience answers, by which the stories are narrowed (`home::problems`
+            // gives every audience exactly one).
+            l["need"] = json!(reg
+                .site
+                .need
+                .iter()
+                .find(|n| n.audiences.contains(&a.id))
+                .map(|n| n.id.as_str())
+                .unwrap_or_default());
             audiences.push(l);
         }
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("home"));
         extra.insert("h1".into(), json!(h.h1));
         extra.insert("lead".into(), json!(h.lead));
+        // The first decision (I0432): the hero plays one prepared run of the demonstration, and
+        // its second button leads to the needs a visitor starts from.
+        let s = &reg.site;
+        let use_case = |u: &str| reg.use_cases.iter().find(|x| x.id == u).expect("checked");
+        let played = |u: &str| -> Value {
+            let uc = use_case(u);
+            let path = route(
+                Kind::Simulation,
+                lang,
+                Some(slug(lang, &uc.slug_cs, &uc.slug_en)),
+            );
+            json!(format!("{path}?play=1"))
+        };
+        let home_path = route(Kind::Home, lang, None);
         extra.insert(
             "cta_primary".into(),
-            json!({"label": h.cta_primary, "path": route(Kind::Audiences, lang, None)}),
+            json!({"label": h.cta_primary, "path": played(&s.demo.play)}),
         );
         extra.insert(
             "cta_secondary".into(),
-            json!({"label": h.cta_secondary, "path": route(Kind::Simulate, lang, None)}),
+            json!({"label": h.cta_secondary, "path": format!("{home_path}#needs")}),
+        );
+        let variants: Vec<Value> = s
+            .demo
+            .variant
+            .iter()
+            .map(|v| {
+                let uc = use_case(&v.use_case);
+                let mut l = ctx.link_use_case(&v.use_case, lang);
+                l["choice"] = json!(v.get(lang).choice);
+                l["outcome"] = json!(uc.get(lang).outcome);
+                l["play"] = played(&v.use_case);
+                l["run"] = home_run(ctx, &v.use_case, lang);
+                l
+            })
+            .collect();
+        extra.insert(
+            "demo".into(),
+            json!({"title": h.demo_title, "lead": h.demo_lead, "note": h.demo_note,
+                   "path": route(Kind::Simulate, lang, None), "play": s.demo.play,
+                   "variants": variants}),
+        );
+        let needs: Vec<Value> = s
+            .need
+            .iter()
+            .map(|n| {
+                let people: Vec<Value> = n
+                    .audiences
+                    .iter()
+                    .map(|id| {
+                        let a = reg.audiences.iter().find(|x| &x.id == id).expect("checked");
+                        let mut l = ctx.link_audience(id, lang);
+                        l["persona"] = json!(a.get(lang).persona);
+                        l["name"] = json!(a.name);
+                        l
+                    })
+                    .collect();
+                json!({"id": n.id, "title": n.get(lang).title, "text": n.get(lang).text,
+                       "path": format!("{home_path}?need={}#stories", n.id), "people": people})
+            })
+            .collect();
+        extra.insert("needs_title".into(), json!(h.needs_title));
+        extra.insert("needs_lead".into(), json!(h.needs_lead));
+        extra.insert("needs".into(), json!(needs));
+        let control: Vec<Value> = s
+            .control
+            .use_cases
+            .iter()
+            .map(|u| {
+                let uc = use_case(u);
+                let mut l = ctx.link_use_case(u, lang);
+                l["outcome"] = json!(uc.get(lang).outcome);
+                l["run"] = home_run(ctx, u, lang);
+                l
+            })
+            .collect();
+        extra.insert(
+            "control".into(),
+            json!({"title": h.control_title, "lead": h.control_lead, "runs": control}),
+        );
+        let faq_path = route(Kind::Faq, lang, None);
+        let questions: Vec<Value> = s
+            .trust
+            .faq
+            .iter()
+            .filter_map(|id| s.faq.iter().find(|q| &q.id == id))
+            .map(|q| {
+                let t = if lang == "cs" { &q.cs } else { &q.en };
+                json!({"id": q.id, "q": t.q, "a": t.a, "path": format!("{faq_path}#{}", q.id)})
+            })
+            .collect();
+        let about = reg.about.about.get(lang);
+        extra.insert(
+            "trust".into(),
+            json!({"title": h.trust_title, "questions": questions,
+                   "about": {"title": about.title,
+                             "text": if about.sentence.contains("{{") { &about.description } else { &about.sentence },
+                             "path": route(Kind::About, lang, None)}}),
+        );
+        extra.insert(
+            "pilot".into(),
+            json!({"title": h.pilot_title, "text": h.pilot_text, "cta": h.pilot_cta,
+                   "url": format!("{}/issues/new?template={}", reg.site.repo, s.pilot.get(lang).form)}),
         );
         extra.insert("timeline_title".into(), json!(h.timeline_title));
         extra.insert("timeline".into(), json!(timeline));
@@ -3608,6 +3733,39 @@ fn check_registry(ctx: &mut Ctx) {
     for p in &reg.site.promise {
         probs.extend(promise_problems(p, |kind, id| has(kind, id)));
     }
+    {
+        let use_cases: Vec<&str> = reg.use_cases.iter().map(|u| u.id.as_str()).collect();
+        let audiences: Vec<&str> = reg.audiences.iter().map(|a| a.id.as_str()).collect();
+        let faq: Vec<&str> = reg.site.faq.iter().map(|q| q.id.as_str()).collect();
+        let sims = &ctx.sims;
+        let plan_of = |u: &str| {
+            reg.use_cases
+                .iter()
+                .find(|x| x.id == u)
+                .and_then(|x| sims.get(&x.scenario))
+                .map(|s| s.plan.id.clone())
+        };
+        let answer = |q: &str, lang: &str| {
+            reg.site.faq.iter().find(|x| x.id == q).map(|x| {
+                if lang == "cs" {
+                    x.cs.a.clone()
+                } else {
+                    x.en.a.clone()
+                }
+            })
+        };
+        let known = home::Known {
+            use_cases: &use_cases,
+            audiences: &audiences,
+            faq: &faq,
+            plan_of: &plan_of,
+            answer: &answer,
+        };
+        let s = &reg.site;
+        probs.extend(home::problems(
+            &s.demo, &s.need, &s.control, &s.trust, &known,
+        ));
+    }
     for q in &reg.site.faq {
         if q.rules.is_empty() && q.features.is_empty() {
             probs.push(format!(
@@ -4376,6 +4534,35 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg, &pages))?;
+    // The pilot request's issue forms offer the needs the home page starts from (I0432).
+    for lang in LANGS {
+        let p = reg.site.pilot.get(lang);
+        let needs: Vec<&str> = reg
+            .site
+            .need
+            .iter()
+            .map(|n| n.get(lang).title.as_str())
+            .collect();
+        let uc = reg
+            .use_cases
+            .iter()
+            .find(|u| u.id == reg.site.demo.play)
+            .expect("checked");
+        let demo = format!(
+            "{}{}",
+            reg.site.base_url,
+            route(
+                Kind::Simulation,
+                lang,
+                Some(slug(lang, &uc.slug_cs, &uc.slug_en))
+            )
+        );
+        out.write(
+            root,
+            &format!(".github/ISSUE_TEMPLATE/{}", p.form),
+            &home::issue_form(p, &needs, &demo),
+        )?;
+    }
     nav::write(&mut ctx, root, &pages, out)?;
     let contract = articles::contract(&reg.articles, &pages);
     out.write(root, articles::CONTRACT, &json_pretty(&contract))?;

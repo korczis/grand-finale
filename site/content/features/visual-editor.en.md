@@ -388,6 +388,10 @@ surface = "docs"
 path = "en/faq/#same"
 title = "Does the browser give the same result as the command line?"
 
+[[extra.questions]]
+path = "en/faq/#data"
+title = "Does this site collect anything about me?"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"

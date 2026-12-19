@@ -233,6 +233,8 @@
           this.mark(Boolean(asked()));
           // A link to a step opens on the player, wherever the browser put the anchor.
           if (asked()) this.focus(false, true);
+          // A link that asks to play (the home page's prepared run, I0432) starts the run.
+          if (new URLSearchParams(location.search).has('play')) this.play();
         });
       },
     }));

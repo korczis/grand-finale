@@ -19,6 +19,8 @@ kind = "home"
 lang = "en"
 lead = "Prepare what family, friends or colleagues should receive if they cannot reach you. You choose who, when and under what conditions. Rehearse everything safely in the simulator first."
 live_counts = [16, 11, 10, 6]
+needs_lead = "Three starting points. Each leads to stories of people in a similar situation and to their simulation."
+needs_title = "What do you need?"
 not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
 og_alt = "If you stop checking in, what should happen? – A Grand Finale card picturing the made-up people the page is for: Actions you authorize in advance for when you can no longer be reached: check-ins…"
 og_image = "social/en/page-home.jpg"
@@ -59,6 +61,7 @@ description = "Klára is going to the mountains for a month and wants someone cl
 id = "away-for-a-while"
 image = "gen/audience-away.svg"
 image_alt = "Illustration: mountains, a phone with no signal and someone close who gets in touch after a while."
+need = "reach-me"
 path = "en/for/away-for-a-while/"
 portrait = "img/persona-away-for-a-while.webp"
 situation = "Klára, a made-up character, is crossing the mountains alone for a month. There is signal in the valleys but not on the ridges. She set up something simple: a challenge goes out every 14 days and she has 7 days to answer. Missing it should raise no alarm. Someone she trusts should just get in touch: her sister Lenka, her friend Ondra or her neighbour Hana."
@@ -127,6 +130,7 @@ description = "Jonas rides his motorcycle alone on Saturdays and wants two peopl
 id = "motorcycle-riders"
 image = "gen/audience-ride.svg"
 image_alt = "Illustration: a motorcycle on the road, the agreed time and two people close to the rider who learn that he did not check in."
+need = "reach-me"
 path = "en/for/motorcycle-riders/"
 portrait = "img/persona-motorcycle-riders.webp"
 situation = "Jonas, a made-up character, sets out alone on his motorcycle on Saturday morning. The challenge goes out at 10:00 and he has 3 hours to answer. Once he is back he copies the code from the message, and that is the end of it. If he is silent, that should not mean an accident at once. His battery may be empty, or he may have stayed to talk. But his partner and a friend should learn that it is time to call him."
@@ -201,6 +205,7 @@ description = "Jana has been sorting the family archive for years and fears that
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then one path: a sealed archive to one recipient. A letter for another waits aside for a plan of its own."
+need = "hand-over"
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
@@ -323,6 +328,7 @@ description = "Jana's plan asks Ana for a signature, because Jana has not answer
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
+need = "reach-me"
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
 situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."
@@ -403,6 +409,7 @@ description = "Tomáš is on assignment when the gateway that carries his SMS fa
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
+need = "hand-over"
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
 situation = "Tomáš, a made-up character, is on assignment far from the newsroom. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false alarm would mean his friends start looking for him and his editor and lawyer receive his dossier, and all that only because a gateway broke."
@@ -453,6 +460,7 @@ description = "Petra ends up in hospital without her phone while her confidentia
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
+need = "hand-over"
 path = "en/for/whistleblowers/"
 portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
@@ -581,6 +589,7 @@ description = "Amira travels with a convoy, and the network between her plan's n
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
+need = "hand-over"
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
@@ -727,6 +736,7 @@ description = "Vít switches off two of three nodes in the simulation to see wha
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
+need = "keep-going"
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
 situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
@@ -861,6 +871,7 @@ description = "Marek alone looks after a library that dozens of projects depend 
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
+need = "keep-going"
 path = "en/for/maintainers-and-founders/"
 portrait = "img/persona-maintainers-founders.webp"
 situation = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
@@ -983,6 +994,7 @@ description = "Karel likes his peace, so instead of a daily phone call he answer
 id = "living-alone"
 image = "gen/audience-steady.svg"
 image_alt = "Illustration: a phone with a confirmation, a calm row of check-ins with the first two in green, and a mug of tea."
+need = "reach-me"
 path = "en/for/living-alone/"
 portrait = "img/persona-living-alone.webp"
 situation = "Karel, a made-up character, lives alone, grows plants and makes his tea in his grandmother's pot. His children would like to call each morning, but to him that feels like being watched. He also knows that if he went quiet for long, nobody would notice at once. He wanted something in between: a short question he can answer when he has a moment."
@@ -1069,6 +1081,7 @@ description = "Ester has her hands full before the fair, answers the challenge l
 id = "family-business"
 image = "gen/audience-workshop.svg"
 image_alt = "Illustration: an open workshop ledger, an hourglass, the line of a deadline and, past it, a late signed reply that still counts."
+need = "keep-going"
 path = "en/for/family-business/"
 portrait = "img/persona-family-business.webp"
 situation = "Ester, a made-up character, runs a bookbinding workshop she took over from her parents. The open orders, the paper prices and the way into the accounts are in her head alone. If she were out of touch for long, someone should know what comes next. But before the fair she works from morning to night and her phone lies under a pile of paper. A missed deadline must not look as if she were closing the shop."
@@ -1149,6 +1162,7 @@ description = "Arjun's station by the lake sends its data by itself, so the plan
 id = "researchers"
 image = "gen/audience-station.svg"
 image_alt = "Illustration: a measuring station by the water sends three records by itself; they stop at a line and a question mark stays behind it."
+need = "hand-over"
 path = "en/for/field-researchers/"
 portrait = "img/persona-researchers.webp"
 situation = "Arjun, a made-up character, measures the water of a lake far from town. The station uploads its values by itself, his posts about the project are written in advance, and the storage is paid for automatically. So his colleagues at home see lively traffic even when Arjun himself has been out of contact for some time. He wants the plan to tell apart what a device did and what he did."
@@ -1259,6 +1273,7 @@ description = "A stranger tries to answer Lucía's challenge, and the plan refus
 id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 image_alt = "Illustration: three forged signatures refused with a cross, a shield with a key and a sealed file beside it."
+need = "hand-over"
 path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
 situation = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."
@@ -1411,6 +1426,7 @@ description = "Klára stands the plan down before her hike, but only the stand-d
 id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 image_alt = "Illustration: a path over a ridge; an envelope sent before the cycle opens leads nowhere, the second one sent in time is confirmed in green."
+need = "reach-me"
 path = "en/for/solo-travellers/"
 portrait = "img/persona-solo-travellers.webp"
 situation = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."
@@ -1575,6 +1591,7 @@ description = "Mai does not check in after her Friday shift, and two people clos
 id = "walking-home"
 image = "gen/audience-lamplight.svg"
 image_alt = "Illustration: an evening street with lamps, a phone and two paths to two people, each of whom gets one notice."
+need = "reach-me"
 path = "en/for/walking-home-at-night/"
 portrait = "img/persona-walking-home.webp"
 situation = "Mai, a made-up character, finishes late on Fridays and has a short walk home. She knows the way and enjoys it. Still, she agreed with the people close to her that they would want to know if she did not check in. She does not want to share her position or write to each of them. Tonight the confirmation is missing. The plan does not know why and claims nothing about it."
@@ -1658,13 +1675,849 @@ family = "release"
 path = "en/connectors/release/"
 title = "Release connectors"
 
+[extra.control]
+lead = "A late reply, an uncertain state, the hold, a stand-down. Each card is one replayed run: what happened and how the plan decided."
+title = "You stay in control of the plan"
+
+[[extra.control.runs]]
+description = "Klára answers a day after the deadline, and her signature still stops everything."
+id = "late-reply"
+outcome = "The cycle is stood down; no release starts."
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+title = "A late reply stops the cycle"
+
+[extra.control.runs.run]
+cycles = 1
+flow = "en/use-cases/late-reply/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "cancelled"
+state_label = "Stopped in time; the cycle has closed"
+steps = 9
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+7d2h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 9
+offset = "+8d"
+
+[[extra.control.runs]]
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
+id = "no-node-agreement"
+outcome = "Both rounds fail at their deadlines; the plan pauses."
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[extra.control.runs.run]
+cycles = 1
+flow = "en/use-cases/no-node-agreement/?view=flow"
+released = 0
+rules = 14
+span = "+12d"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+steps = 18
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The round fails"
+n = 14
+offset = "+11d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 15
+offset = "+11d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 16
+offset = "+11d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The round fails"
+n = 17
+offset = "+12d"
+
+[[extra.control.runs.run.marks]]
+kind = "status"
+label = "No node agreement: pause"
+n = 18
+offset = "+12d"
+
+[[extra.control.runs]]
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+id = "confidential-bundle"
+outcome = "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.control.runs.run]
+cycles = 1
+flow = "en/use-cases/confidential-bundle-release/?view=flow"
+released = 0
+rules = 15
+span = "+10d12h"
+state = "cancelled"
+state_label = "Stopped in time; the cycle has closed"
+steps = 17
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 17
+offset = "+10d12h"
+
+[[extra.control.runs]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+outcome = "The plan did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.control.runs.run]
+cycles = 2
+flow = "en/use-cases/planned-absence/?view=flow"
+released = 0
+rules = 19
+span = "+24d12h"
+state = "cancelled"
+state_label = "Stopped in time; the cycle has closed"
+steps = 23
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 5
+offset = "+1d"
+
+[[extra.control.runs.run.marks]]
+kind = "ignored"
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 7
+offset = "+14d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 8
+offset = "+14d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 9
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 10
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 11
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 12
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 13
+offset = "+22d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 14
+offset = "+22d6h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 15
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 16
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 17
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 18
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 19
+offset = "+24d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 20
+offset = "+24d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 21
+offset = "+24d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "You stand down: nothing happens"
+n = 22
+offset = "+24d12h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 23
+offset = "+24d12h"
+
 [extra.cta_primary]
-label = "Find your scenario"
-path = "en/for/"
+label = "Play the sample plan"
+path = "en/simulate/friend-confirmation/?play=1"
 
 [extra.cta_secondary]
-label = "Try the simulation"
+label = "Choose another situation"
+path = "en/#needs"
+
+[extra.demo]
+lead = "The same plan and the same rules as the full simulation. Choose what happens and see how the plan decides."
+note = "A public demo with made-up data: it sends no messages and hands nothing over."
 path = "en/simulate/"
+play = "friend-confirmation"
+title = "One plan, three runs"
+
+[[extra.demo.variants]]
+choice = "I answer the challenge"
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+id = "regular-check-in"
+outcome = "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."
+path = "en/use-cases/regular-check-in/"
+play = "en/simulate/regular-check-in/?play=1"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[extra.demo.variants.run]
+cycles = 2
+flow = "en/use-cases/regular-check-in/?view=flow"
+released = 0
+rules = 5
+span = "+15d"
+state = "confirmed"
+state_label = "Contact confirmed; the cycle has closed"
+steps = 10
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 4
+offset = "+2d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 5
+offset = "+2d"
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 6
+offset = "+14d"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 7
+offset = "+14d"
+
+[[extra.demo.variants.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+offset = "+15d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 9
+offset = "+15d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 10
+offset = "+15d"
+
+[[extra.demo.variants]]
+choice = "I do not answer, but someone close reaches me"
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+id = "friend-confirmation"
+outcome = "The cycle closes as confirmed; no effect; the next challenge on schedule."
+path = "en/use-cases/friend-confirmation/"
+play = "en/simulate/friend-confirmation/?play=1"
+sim = "en/simulate/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[extra.demo.variants.run]
+cycles = 1
+flow = "en/use-cases/friend-confirmation/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "confirmed"
+state_label = "Contact confirmed; the cycle has closed"
+steps = 9
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "accepted"
+label = "A friend attests: contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 9
+offset = "+8d"
+
+[[extra.demo.variants]]
+choice = "A channel goes down"
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
+id = "contact-outage"
+outcome = "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."
+path = "en/use-cases/contact-outage/"
+play = "en/simulate/contact-outage/?play=1"
+sim = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[extra.demo.variants.run]
+cycles = 1
+flow = "en/use-cases/contact-outage/?view=flow"
+released = 0
+rules = 4
+span = "+7d1h"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+steps = 4
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+
+[[extra.demo.variants.run.marks]]
+kind = "status"
+label = "The plan pauses"
+n = 4
+offset = "+7d1h"
+
+[[extra.needs]]
+id = "reach-me"
+path = "en/?need=reach-me#stories"
+text = "A challenge, your answer and the people you choose. If you do not answer and the ways to you worked, the plan asks them to get in touch."
+title = "I want someone to get in touch when I cannot be reached"
+
+[[extra.needs.people]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+name = "Klára"
+path = "en/for/away-for-a-while/"
+persona = "Traveller"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.needs.people]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+name = "Karel"
+path = "en/for/living-alone/"
+persona = "Older man living alone"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.needs.people]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+name = "Klára"
+path = "en/for/solo-travellers/"
+persona = "Solo hiker"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.needs.people]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+name = "Mai"
+path = "en/for/walking-home-at-night/"
+persona = "Woman on her way home"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.needs.people]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+name = "Jonas"
+path = "en/for/motorcycle-riders/"
+persona = "Rider"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.needs.people]]
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
+id = "family-friends"
+image = "gen/audience-friend.svg"
+name = "Ana"
+path = "en/for/family-and-friends/"
+persona = "Friend"
+title = "What a friend sees when asked to confirm"
+
+[[extra.needs]]
+id = "hand-over"
+path = "en/?need=hand-over#stories"
+text = "Who receives what, under which conditions and until when the handover can still be stopped. Silence alone is never enough."
+title = "I want to prepare a handover of what matters"
+
+[[extra.needs.people]]
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+name = "Jana"
+path = "en/for/digital-legacy/"
+persona = "Keeper of the family archive"
+title = "A digital legacy you stay in control of"
+
+[[extra.needs.people]]
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
+id = "journalists"
+image = "gen/audience-outage.svg"
+name = "Tomáš"
+path = "en/for/journalists/"
+persona = "Journalist"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.needs.people]]
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+name = "Petra"
+path = "en/for/whistleblowers/"
+persona = "Whistleblower"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.needs.people]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+name = "Arjun"
+path = "en/for/field-researchers/"
+persona = "Field scientist"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.needs.people]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+name = "Lucía"
+path = "en/for/human-rights-defenders/"
+persona = "Lawyer and human rights defender"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.needs.people]]
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+name = "Amira"
+path = "en/for/conflict-zones/"
+persona = "Aid worker"
+title = "When infrastructure fails and then comes back"
+
+[[extra.needs]]
+id = "keep-going"
+path = "en/?need=keep-going#stories"
+text = "A named successor, a handover runbook and nodes that must agree before anything happens."
+title = "I want a project or a company to carry on"
+
+[[extra.needs.people]]
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+name = "Marek"
+path = "en/for/maintainers-and-founders/"
+persona = "Project maintainer"
+title = "A project that is not left without a maintainer"
+
+[[extra.needs.people]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+name = "Ester"
+path = "en/for/family-business/"
+persona = "Owner of a small workshop"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.needs.people]]
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+name = "Vít"
+path = "en/for/self-hosters/"
+persona = "Server administrator"
+title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.outcomes]]
 count = 3
@@ -1690,6 +2543,12 @@ state = "paused"
 count = 3
 label = "Stopped in time; the cycle has closed"
 state = "cancelled"
+
+[extra.pilot]
+cta = "Ask for a pilot on GitHub"
+text = "Grand Finale is a simulation for now: it sends nothing and hands nothing real over. A pilot today means you describe your situation on GitHub in general words, the project's author walks it through the simulation with you in public and writes down what the plan lacks. You pay nothing and sign nothing. This site has no form and collects no e-mail: whatever you write on GitHub, everyone can read."
+title = "Want to check it against your own case?"
+url = "https://github.com/korczis/grand-finale/issues/new?template=pilot.yml"
 
 [[extra.promises]]
 id = "silence-is-not-death"
@@ -2092,7 +2951,7 @@ path = "en/architecture/"
 title = "Mechanisms and principles"
 
 [[extra.sections]]
-count = 12
+count = 13
 description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
 path = "en/faq/"
 title = "FAQ"
@@ -2260,4 +3119,36 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.timeline.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.trust]
+title = "Trust, status and questions"
+
+[extra.trust.about]
+path = "en/about/"
+text = "Grand Finale is a plan for the moment you cannot be reached: you decide in advance who receives what and what must be verified first, and silence alone is never enough."
+title = "About"
+
+[[extra.trust.questions]]
+a = "No. It is a simulation foundation: every channel and effect is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
+id = "ready"
+path = "en/faq/#ready"
+q = "Can I use it today to protect someone at risk?"
+
+[[extra.trust.questions]]
+a = "No. Loss of contact only means that no valid reply arrived. The system evaluates only evidence and the rules you set, and pauses when uncertain."
+id = "death"
+path = "en/faq/#death"
+q = "Does Grand Finale decide that someone died?"
+
+[[extra.trust.questions]]
+a = "No. The site has no form, collects no e-mail and runs no analytics. The simulation runs in your browser, which keeps only the theme, the state of the menu, the scenario you came from and a plan you are editing. Feedback and a pilot request go to GitHub, where everything you write is public."
+id = "data"
+path = "en/faq/#data"
+q = "Does this site collect anything about me?"
+
+[[extra.trust.questions]]
+a = "That is not decided yet. Today only the simulation runs, in your browser or on your computer, free and with open code under the MIT licence. There is no hosted service and we state no price. If a hosted node ever appears, it will be one of those that have to agree and will never decide alone."
+id = "hosting"
+path = "en/faq/#hosting"
+q = "Where will Grand Finale run and what will it cost?"
 +++

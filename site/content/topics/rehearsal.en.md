@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 9
+count = 10
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "rehearsal"
 kind = "topic"
@@ -256,6 +256,15 @@ title = "Simulator with virtual time"
 description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
 path = "en/features/visual-editor/"
 title = "Plan editor"
+
+[[extra.groups]]
+at = "en/faq/"
+title = "FAQ"
+
+[[extra.groups.items]]
+description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
+path = "en/faq/"
+title = "FAQ"
 
 [[extra.groups]]
 at = "en/actions/"

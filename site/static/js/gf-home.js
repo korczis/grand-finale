@@ -1,7 +1,8 @@
-// The landing's live parts (rule project.landing-is-dense-and-live): the stories filtered by how
-// their run ended, with the filter in the URL; the steps "from a check-in to a decision" chained
-// with the timeline chart beside them and played on request; and the build the reader sees, its
-// age counted live and a newer deploy announced without a reload.
+// The landing's live parts (rule project.landing-is-dense-and-live): the demonstration's runs of
+// one plan (I0432); the stories filtered by how their run ended and by need, with the filters in
+// the URL; the steps "from a check-in to a decision" chained with the timeline chart beside them
+// and played on request; and the build the reader sees, its age counted live and a newer deploy
+// announced without a reload.
 (() => {
   const base = () => document.body.dataset.base || '/';
   const param = (k) => new URLSearchParams(location.search).get(k) || '';
@@ -14,15 +15,42 @@
   document.addEventListener('alpine:init', () => {
     const { Alpine } = window;
 
-    /** Stories narrowed to the runs that ended one way; `outcome` in the URL keeps the choice. */
+    /** Stories narrowed to the runs that ended one way and to one need; `outcome` and `need` in
+     * the URL keep the choices. A need chosen above the catalogue (`gf:need`) also brings it on
+     * the screen. */
     Alpine.data('gfStories', () => ({
       outcome: param('outcome'),
+      need: param('need'),
       choose(o) {
         this.outcome = this.outcome === o ? '' : o;
         keep('outcome', this.outcome);
       },
-      shown(state) {
-        return !this.outcome || this.outcome === state;
+      pick(n, show = false) {
+        this.need = show || this.need !== n ? n : '';
+        keep('need', this.need);
+        if (show) this.$root.scrollIntoView({ block: 'start' });
+      },
+      shown(state, need) {
+        return (!this.outcome || this.outcome === state) && (!this.need || this.need === need);
+      },
+    }));
+
+    /** The demonstration: one run of the plan shown at a time, the one the hero plays first, the
+     * chosen one kept in the URL (`run`); the arrow keys move between the runs as in a tab list. */
+    Alpine.data('gfDemo', (ids, first) => ({
+      ids,
+      now: ids.includes(param('run')) ? param('run') : first,
+      choose(id) {
+        this.now = id;
+        keep('run', id === first ? '' : id);
+      },
+      keys(ev) {
+        const by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
+        if (!by) return;
+        ev.preventDefault();
+        const next = this.ids[(this.ids.indexOf(this.now) + by + this.ids.length) % this.ids.length];
+        this.choose(next);
+        this.$root.querySelector(`[data-demo-choice="${next}"]`).focus();
       },
     }));
 

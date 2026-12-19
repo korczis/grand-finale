@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 73
+count = 72
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -375,20 +375,6 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.groups]]
-at = "otazky/"
-title = "Otázky"
-
-[[extra.groups.items]]
-description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé, provozovatel a vztah k závěti."
-path = "otazky/"
-title = "Otázky"
-
-[[extra.groups.items]]
-description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
-path = "slovnik/"
-title = "Slovník pojmů"
-
-[[extra.groups]]
 at = "konektory/"
 title = "Konektory"
 
@@ -631,6 +617,15 @@ title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.groups]]
+at = "otazky/"
+title = "Otázky"
+
+[[extra.groups.items]]
+description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.groups]]
 at = "api/"
