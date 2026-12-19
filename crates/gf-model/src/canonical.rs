@@ -104,13 +104,25 @@ pub fn hex(bytes: &[u8]) -> String {
     s
 }
 
+/// The bytes of a hex string as [`hex`] spells them: lowercase digits, two per byte, nothing else.
+/// So one byte string has one spelling: upper case and the sign `u8::from_str_radix` would take
+/// (`+f`) are refused, and a proof or key cannot be sent again in another spelling that passes the
+/// exact-duplicate filter.
 pub fn unhex(s: &str) -> Option<Vec<u8>> {
-    if !s.len().is_multiple_of(2) {
+    fn digit(c: u8) -> Option<u8> {
+        match c {
+            b'0'..=b'9' => Some(c - b'0'),
+            b'a'..=b'f' => Some(c - b'a' + 10),
+            _ => None,
+        }
+    }
+    let (pairs, rest) = s.as_bytes().as_chunks::<2>();
+    if !rest.is_empty() {
         return None;
     }
-    (0..s.len())
-        .step_by(2)
-        .map(|i| u8::from_str_radix(s.get(i..i + 2)?, 16).ok())
+    pairs
+        .iter()
+        .map(|[hi, lo]| Some((digit(*hi)? << 4) | digit(*lo)?))
         .collect()
 }
 
@@ -173,5 +185,11 @@ mod tests {
         );
         assert!(unhex("zz").is_none());
         assert!(unhex("abc").is_none());
+        assert_eq!(unhex(""), Some(vec![]));
+        assert_eq!(unhex("09af"), Some(vec![0x09, 0xaf]));
+        // One spelling per byte string: no upper case, no sign, no space.
+        for other in ["0A", "AF", "+f", "-1", " f", "f ", "0x", "g0"] {
+            assert!(unhex(other).is_none(), "{other}");
+        }
     }
 }

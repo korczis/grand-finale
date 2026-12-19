@@ -66,10 +66,15 @@ id = "INV-004"
 title = "Replay isolation by nonce, cycle and plan digest"
 cs.title = "Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 theorem = "GrandFinale.inv004_replay_isolation"
-rust_tests = ["code_is_bound_to_the_statement", "every_fixture_scenario_meets_its_expectation"]
+rust_tests = [
+  "code_is_bound_to_the_statement",
+  "every_fixture_scenario_meets_its_expectation",
+  "an_answer_replayed_in_a_later_cycle_closes_nothing",
+]
 scenarios = ["forged-and-replayed", "cancel-after-effect"]
 # simulated: forged-and-replayed refuses wrong_cycle, wrong_nonce, bad_code and a forged
-# signature on test keys; the proof assumes signature binding and nonce injectivity.
+# signature on test keys, and a passkey, wallet or signed-commit answer replayed in a later cycle
+# closes nothing (ADR 0020); the proof assumes signature binding and nonce injectivity.
 status = "simulated"
 
 [[invariant]]
@@ -81,9 +86,13 @@ rust_tests = [
   "sign_and_verify_with_test_keys",
   "code_is_bound_to_the_statement",
   "every_fixture_scenario_meets_its_expectation",
+  "each_own_key_closes_its_cycle_on_its_own_channel",
+  "a_reply_by_a_key_the_channel_does_not_name_is_not_the_principals",
+  "each_rule_refuses_its_mutation",
 ]
 scenarios = ["forged-attestations", "forged-and-replayed"]
-# simulated: identity is checked against public test keys only; no real key is registered.
+# simulated: identity is checked against public test keys only, the person's own passkey, wallet
+# and SSH test keys of ADR 0020 included; no real key is registered.
 status = "simulated"
 
 [[invariant]]
@@ -91,7 +100,12 @@ id = "INV-006"
 title = "An invalid or revoked proof is never accepted"
 cs.title = "Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 theorem = "GrandFinale.inv006_invalid_or_revoked_proof_rejected"
-rust_tests = ["sign_and_verify_with_test_keys", "code_is_bound_to_the_statement"]
+rust_tests = [
+  "sign_and_verify_with_test_keys",
+  "code_is_bound_to_the_statement",
+  "a_forged_malformed_or_stale_answer_is_refused_with_its_rule",
+  "any_change_to_the_commit_its_statement_or_its_key_is_refused",
+]
 scenarios = ["forged-attestations", "forged-and-replayed"]
 gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
 cs.gap = "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované."
