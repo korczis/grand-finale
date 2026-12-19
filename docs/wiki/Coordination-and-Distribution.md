@@ -67,8 +67,11 @@ sequenceDiagram
   entry that closed the window falls in that second, so round 0 announces position 0 and its
   acknowledgments bind no log entry; they still bind the plan digest, the cycle and the action. An
   entry that arrives after the window closed is outside the position under any count.
-- One case still moves an announced position: an entry refused as out of order counts by the time
-  it claims, so one that comes later with a claim before the opening second changes it (I0494).
+- An entry refused as out of order (its receive time earlier than that of the entry accepted
+  before it) has no known receive time, as an entry without a valid time has none, so it never
+  counts and cannot change an announced position (I0494). An entry in order changes one only when
+  a host evaluates before writing every entry it received up to `now`, which `evaluate(log, now)`
+  assumes it does not.
 - A coordinator that acknowledges a different position has a different view of the evidence:
   `coordination.disagreement`, and the round fails. A `hold` vote fails it too
   (`coordination.hold`). Nothing is recorded as failed yet: until the round's deadline the
