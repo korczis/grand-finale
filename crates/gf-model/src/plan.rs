@@ -198,6 +198,63 @@ pub enum Effect {
         recipients: Vec<String>,
         reason: NoticeReason,
     },
+    /// Give recipients access to a resource the principal controls (simulated): a collaborator on
+    /// a repository, an emergency contact of a password manager, an SSH key or an API token.
+    /// Class C, and revocable: the access can be withdrawn later. The resource is the plan's own
+    /// id for it; which account or repository it is, is the host's binding.
+    GrantAccess {
+        resource: String,
+        recipients: Vec<String>,
+        access: Access,
+        purpose: String,
+    },
+    /// Hand a resource over to recipients for good (simulated): a repository to a successor, a
+    /// domain to its new holder. Class C, and irreversible.
+    TransferOwnership {
+        resource: String,
+        recipients: Vec<String>,
+        purpose: String,
+    },
+    /// Change the state of a resource (simulated). Its class follows the change: making a
+    /// private resource public is class D and names no recipients, because everyone is.
+    ChangeState {
+        resource: String,
+        change: StateChange,
+        purpose: String,
+    },
+}
+
+/// What a granted access allows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum Access {
+    /// Read only.
+    Read,
+    /// Read and change.
+    Write,
+    /// Everything the principal could do, short of owning it.
+    Admin,
+}
+
+/// A change of a resource's state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum StateChange {
+    /// A private resource becomes readable by everyone (a repository's visibility).
+    MakePublic,
+}
+
+/// Whether an effect can be taken back once given. Derived from its type, never declared.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum Reversibility {
+    /// It can be withdrawn later (an access is revoked).
+    Revocable,
+    /// What it gave cannot be taken back (a message read, a document copied, an owner changed).
+    Irreversible,
 }
 
 /// Why a class A notice is raised; each reason has exactly one trigger.
@@ -286,6 +343,73 @@ impl Effect {
             }
             Effect::SimulatedPublish { .. } => EffectClass::PublicDisclosure,
             Effect::SafetyNotice { .. } => EffectClass::SafetyNotice,
+            // Access and ownership go to named people: class C, guarded like a release.
+            Effect::GrantAccess { .. } | Effect::TransferOwnership { .. } => {
+                EffectClass::SensitiveRelease
+            }
+            Effect::ChangeState {
+                change: StateChange::MakePublic,
+                ..
+            } => EffectClass::PublicDisclosure,
+        }
+    }
+
+    /// Whether what it gives can be taken back, derived from its type.
+    pub fn reversibility(&self) -> Reversibility {
+        match self {
+            Effect::GrantAccess { .. } => Reversibility::Revocable,
+            Effect::SimulatedRelease { .. }
+            | Effect::SimulatedNotify { .. }
+            | Effect::SimulatedPublish { .. }
+            | Effect::SafetyNotice { .. }
+            | Effect::TransferOwnership { .. }
+            | Effect::ChangeState { .. } => Reversibility::Irreversible,
+        }
+    }
+
+    /// The recipients it names: none for a class D effect, which reaches everyone.
+    pub fn recipients(&self) -> &[String] {
+        match self {
+            Effect::SimulatedRelease { recipients, .. }
+            | Effect::SimulatedNotify { recipients, .. }
+            | Effect::SafetyNotice { recipients, .. }
+            | Effect::GrantAccess { recipients, .. }
+            | Effect::TransferOwnership { recipients, .. } => recipients,
+            Effect::SimulatedPublish { .. } | Effect::ChangeState { .. } => &[],
+        }
+    }
+
+    /// The resource a delegation or state change acts on.
+    pub fn resource(&self) -> Option<&str> {
+        match self {
+            Effect::GrantAccess { resource, .. }
+            | Effect::TransferOwnership { resource, .. }
+            | Effect::ChangeState { resource, .. } => Some(resource),
+            _ => None,
+        }
+    }
+
+    /// The purpose the plan states for a delegation or state change.
+    pub fn purpose(&self) -> Option<&str> {
+        match self {
+            Effect::GrantAccess { purpose, .. }
+            | Effect::TransferOwnership { purpose, .. }
+            | Effect::ChangeState { purpose, .. } => Some(purpose),
+            _ => None,
+        }
+    }
+
+    /// The kind of the intent it yields (`gf_engine::eval::Intent::kind`), and of the capability a
+    /// connector declares to execute it.
+    pub fn intent_kind(&self) -> &'static str {
+        match self {
+            Effect::SimulatedRelease { .. } => "simulated_release",
+            Effect::SimulatedNotify { .. } => "simulated_notify",
+            Effect::SimulatedPublish { .. } => "simulated_publish",
+            Effect::SafetyNotice { .. } => "simulated_safety_notice",
+            Effect::GrantAccess { .. } => "simulated_grant_access",
+            Effect::TransferOwnership { .. } => "simulated_transfer_ownership",
+            Effect::ChangeState { .. } => "simulated_state_change",
         }
     }
 }
