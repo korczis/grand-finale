@@ -236,96 +236,466 @@ pub struct Loaded {
     pub findings: Vec<Finding>,
 }
 
-/// The names a handler file exports: `export [async] function <name>`, `export const|let <name>`.
-///
-/// Every form of an export statement counts: a function (`async`, a generator), a `const`, `let`,
-/// `var` or `class`, each name of an export list (`export { a, b as c }`, its exported name, also
-/// over several lines), `default`, and `*` for a re-export of another file's names. A name nothing
-/// declares is refused (CAP020), so no form hides a handler.
-pub fn exports(js: &str) -> Vec<String> {
-    let ident = |s: &str| -> String {
-        s.chars()
-            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '$')
-            .collect()
-    };
-    let mut out = Vec::new();
-    let mut lines = js.lines();
-    while let Some(line) = lines.next() {
-        let Some(l) = line.trim_start().strip_prefix("export") else {
-            continue;
-        };
-        if !l.starts_with([' ', '{', '*']) {
-            continue;
+/// One token of a handler file, as a lexer reads it: comments are skipped, and a string, a
+/// template literal or a regular expression is one token, so nothing written inside one is read
+/// as code.
+#[derive(Debug, Clone, PartialEq)]
+enum Tok {
+    /// A name, a keyword or a number.
+    Word(String),
+    /// One punctuation character. A template literal's `${` is a `{` and the `}` that closes it a
+    /// `}`, so the expression inside keeps the depth of what surrounds it.
+    Punct(char),
+    /// A string literal's text, without its quotes.
+    Str(String),
+    /// A template literal or a regular expression.
+    Lit,
+}
+
+/// The keywords after which a `/` starts a regular expression, not a division.
+const BEFORE_OPERAND: [&str; 14] = [
+    "return",
+    "typeof",
+    "instanceof",
+    "in",
+    "of",
+    "new",
+    "delete",
+    "void",
+    "throw",
+    "case",
+    "do",
+    "else",
+    "yield",
+    "await",
+];
+
+/// Whether the token before a `/` ends an operand, so that the `/` divides.
+fn divides(before: Option<&(Tok, usize)>) -> bool {
+    match before {
+        None => false,
+        Some((Tok::Word(w), _)) => !BEFORE_OPERAND.contains(&w.as_str()),
+        Some((Tok::Punct(p), _)) => matches!(p, ')' | ']' | '}'),
+        Some((Tok::Str(_) | Tok::Lit, _)) => true,
+    }
+}
+
+/// Reads a template literal's text from `i` to its closing backtick (false) or to its next `${`
+/// (true), and leaves `i` after it.
+fn template_text(c: &[char], i: &mut usize, line: &mut usize) -> bool {
+    while let Some(&ch) = c.get(*i) {
+        *i += 1;
+        match ch {
+            '\\' => {
+                if c.get(*i) == Some(&'\n') {
+                    *line += 1;
+                }
+                *i += 1;
+            }
+            '`' => return false,
+            '$' if c.get(*i) == Some(&'{') => {
+                *i += 1;
+                return true;
+            }
+            '\n' => *line += 1,
+            _ => {}
         }
-        let l = l.trim_start();
-        if l.starts_with("default") {
-            out.push("default".into());
-        } else if l.starts_with('*') {
-            out.push("*".into());
-        } else if let Some(mut list) = l.strip_prefix('{') {
-            let mut names = String::new();
-            loop {
-                if let Some(end) = list.find('}') {
-                    names.push_str(&list[..end]);
-                    break;
-                }
-                names.push_str(list);
-                names.push(',');
-                match lines.next() {
-                    Some(next) => list = next,
-                    None => break,
+    }
+    false
+}
+
+/// The tokens of a handler file, each with the line it starts on.
+///
+/// A `/` starts a regular expression where an operand is expected, as a lexer without a parser
+/// tells: at the start, after punctuation other than `)`, `]` and `}`, or after a keyword such as
+/// `return`. A regular expression right after `if (...)` or a block's `}` is therefore read as a
+/// division. A string or a regular expression ends at the end of its line, as in the language, so
+/// such a misreading hides at most the rest of that line; the module's real exports meet the
+/// registry again at run time (gf-tools.js), where no way of writing a file escapes.
+fn tokens(js: &str) -> Vec<(Tok, usize)> {
+    let c: Vec<char> = js.chars().collect();
+    let name = |ch: char| ch.is_alphanumeric() || ch == '_' || ch == '$';
+    let mut out: Vec<(Tok, usize)> = Vec::new();
+    let (mut i, mut line, mut braces) = (0, 1, 0usize);
+    // The brace depth inside each `${` of a template literal that is still open.
+    let mut holes: Vec<usize> = Vec::new();
+    while let Some(&ch) = c.get(i) {
+        let next = c.get(i + 1).copied();
+        match ch {
+            '\n' => {
+                line += 1;
+                i += 1;
+            }
+            _ if ch.is_whitespace() => i += 1,
+            '/' if next == Some('/') => {
+                while c.get(i).is_some_and(|&x| x != '\n') {
+                    i += 1;
                 }
             }
-            for item in names.split(',').map(str::trim).filter(|i| !i.is_empty()) {
-                out.push(ident(item.rsplit(" as ").next().unwrap_or(item).trim()));
+            '/' if next == Some('*') => {
+                i += 2;
+                while i < c.len() && !(c[i] == '*' && c.get(i + 1) == Some(&'/')) {
+                    if c[i] == '\n' {
+                        line += 1;
+                    }
+                    i += 1;
+                }
+                i += 2;
             }
-        } else {
-            let l = l.strip_prefix("async ").map_or(l, str::trim_start);
-            let Some(rest) = ["function", "const ", "let ", "var ", "class "]
-                .iter()
-                .find_map(|k| l.strip_prefix(k))
-            else {
-                continue;
-            };
-            let name = ident(rest.trim_start().trim_start_matches('*').trim_start());
-            if !name.is_empty() {
-                out.push(name);
+            '/' if !divides(out.last()) => {
+                let (start, mut class) = (line, false);
+                i += 1;
+                while let Some(&x) = c.get(i) {
+                    if x == '\n' {
+                        break;
+                    }
+                    i += 1;
+                    match x {
+                        '\\' if c.get(i).is_some_and(|&y| y != '\n') => i += 1,
+                        '[' => class = true,
+                        ']' => class = false,
+                        '/' if !class => break,
+                        _ => {}
+                    }
+                }
+                while c.get(i).is_some_and(|&x| name(x)) {
+                    i += 1;
+                }
+                out.push((Tok::Lit, start));
+            }
+            '\'' | '"' => {
+                let (start, mut text) = (line, String::new());
+                i += 1;
+                while let Some(&x) = c.get(i) {
+                    if x == '\n' {
+                        break;
+                    }
+                    i += 1;
+                    if x == ch {
+                        break;
+                    }
+                    text.push(x);
+                    if let Some(&y) = c.get(i).filter(|_| x == '\\') {
+                        line += usize::from(y == '\n');
+                        text.push(y);
+                        i += 1;
+                    }
+                }
+                out.push((Tok::Str(text), start));
+            }
+            '`' | '}' if ch == '`' || holes.last() == Some(&braces) => {
+                if ch == '`' {
+                    out.push((Tok::Lit, line));
+                } else {
+                    holes.pop();
+                    braces -= 1;
+                    out.push((Tok::Punct('}'), line));
+                }
+                i += 1;
+                if template_text(&c, &mut i, &mut line) {
+                    braces += 1;
+                    holes.push(braces);
+                    out.push((Tok::Punct('{'), line));
+                }
+            }
+            _ if name(ch) => {
+                let start = i;
+                while c.get(i).is_some_and(|&x| name(x)) {
+                    i += 1;
+                }
+                out.push((Tok::Word(c[start..i].iter().collect()), line));
+            }
+            _ => {
+                match ch {
+                    '{' => braces += 1,
+                    '}' => braces = braces.saturating_sub(1),
+                    _ => {}
+                }
+                out.push((Tok::Punct(ch), line));
+                i += 1;
             }
         }
     }
     out
 }
 
-/// The lines of a handler file that reach outside it: an `import`, a re-export `from` another
-/// file, a dynamic `import(` or a `require(`. Comment lines are not read. A handler gets the site's
-/// data and the engine through its ctx and nothing else, so each such line is refused (CAP022).
-pub fn reaches(js: &str) -> Vec<String> {
-    let ident = |c: char| c.is_ascii_alphanumeric() || c == '_' || c == '$';
-    // A word at a place where the language reads it as the keyword: what may stand before it, and
-    // what must follow it after any spaces.
-    let uses = |l: &str, word: &str, before: &dyn Fn(char) -> bool, then: &[char]| {
-        l.match_indices(word).any(|(i, _)| {
-            let prior = l[..i].chars().next_back();
-            let next = l[i + word.len()..].trim_start().chars().next();
-            prior.is_none_or(before) && next.is_some_and(|c| then.contains(&c))
-        })
+/// The word at `k`, if the token there is one.
+fn word_at(t: &[(Tok, usize)], k: usize) -> Option<&str> {
+    match t.get(k) {
+        Some((Tok::Word(w), _)) => Some(w),
+        _ => None,
+    }
+}
+
+/// Whether the token at `k` is the punctuation `p`.
+fn punct_at(t: &[(Tok, usize)], k: usize, p: char) -> bool {
+    matches!(t.get(k), Some((Tok::Punct(q), _)) if *q == p)
+}
+
+/// Whether the token at `k` names a property: it follows a `.`.
+fn property(t: &[(Tok, usize)], k: usize) -> bool {
+    k > 0 && punct_at(t, k - 1, '.')
+}
+
+/// Moves `j` over an expression: to the first of `stops` outside any bracket, to a bracket that
+/// closes one opened before the expression, or to an `export` or `import` statement, which no
+/// expression holds.
+fn skip(t: &[(Tok, usize)], j: &mut usize, stops: &[char]) {
+    let mut depth = 0usize;
+    while let Some((tok, _)) = t.get(*j) {
+        match tok {
+            Tok::Punct(p) if depth == 0 && stops.contains(p) => return,
+            Tok::Punct('{' | '(' | '[') => depth += 1,
+            Tok::Punct('}' | ')' | ']') => {
+                if depth == 0 {
+                    return;
+                }
+                depth -= 1;
+            }
+            Tok::Word(w)
+                if depth == 0
+                    && (w == "export" || w == "import")
+                    && !property(t, *j)
+                    && !punct_at(t, *j + 1, '(')
+                    && !punct_at(t, *j + 1, '.') =>
+            {
+                return;
+            }
+            _ => {}
+        }
+        *j += 1;
+    }
+}
+
+/// Reads one binding from `j` into `out`: a name, an object pattern (`{ a, b: c, d = 1, ...e }`)
+/// or an array pattern (`[f, , g = 2, ...h]`), nested as deep as it is written; `j` ends after
+/// it. False when it is none of these.
+fn bindings(t: &[(Tok, usize)], j: &mut usize, out: &mut Vec<String>) -> bool {
+    let close = match t.get(*j) {
+        Some((Tok::Word(w), _)) => {
+            out.push(w.clone());
+            *j += 1;
+            return true;
+        }
+        Some((Tok::Punct('{'), _)) => '}',
+        Some((Tok::Punct('['), _)) => ']',
+        _ => return false,
     };
-    let word = |c: char| !ident(c);
-    // `from` follows a name list's `}`, a `*` or a space, never a quote: `'from'` is a string.
-    let clause = |c: char| c.is_whitespace() || c == '}' || c == '*';
-    js.lines()
-        .map(str::trim)
-        .filter(|l| !(l.starts_with("//") || l.starts_with('*') || l.starts_with("/*")))
-        .filter(|l| {
-            let import =
-                l.starts_with("import") && uses(l, "import", &word, &['{', '*', '\'', '"', '(']);
-            import
-                || uses(l, "from", &clause, &['\'', '"'])
-                || uses(l, "import", &word, &['('])
-                || uses(l, "require", &word, &['('])
-        })
-        .map(String::from)
-        .collect()
+    *j += 1;
+    loop {
+        if punct_at(t, *j, close) {
+            *j += 1;
+            return true;
+        }
+        if punct_at(t, *j, ',') {
+            *j += 1;
+            continue;
+        }
+        // A property's key, unless it is a shorthand (`a`, `a = 1`): `key:`, `"key":`, `[key]:`.
+        let keyed = if close != '}' {
+            false
+        } else if punct_at(t, *j, '[') {
+            *j += 1;
+            skip(t, j, &[']']);
+            *j += 1;
+            true
+        } else if matches!(t.get(*j), Some((Tok::Word(_) | Tok::Str(_), _)))
+            && punct_at(t, *j + 1, ':')
+        {
+            *j += 1;
+            true
+        } else {
+            false
+        };
+        if keyed {
+            if !punct_at(t, *j, ':') {
+                return false;
+            }
+            *j += 1;
+        }
+        while punct_at(t, *j, '.') {
+            *j += 1;
+        }
+        if !bindings(t, j, out) {
+            return false;
+        }
+        if punct_at(t, *j, '=') {
+            *j += 1;
+            skip(t, j, &[',', close]);
+        }
+    }
+}
+
+/// Reads the declarations of a `const`, `let` or `var` from `j`: each binding's names, over every
+/// declaration of its list.
+fn declarators(t: &[(Tok, usize)], mut j: usize, out: &mut Vec<String>) -> bool {
+    loop {
+        if !bindings(t, &mut j, out) {
+            return false;
+        }
+        if punct_at(t, j, '=') {
+            j += 1;
+            skip(t, &mut j, &[',', ';']);
+        }
+        if !punct_at(t, j, ',') {
+            return true;
+        }
+        j += 1;
+    }
+}
+
+/// Reads an export list from `j`, right after its `{`: each item's exported name, the one after
+/// `as` where there is one.
+fn names(t: &[(Tok, usize)], mut j: usize, out: &mut Vec<String>) -> bool {
+    let text = |j: usize| match t.get(j) {
+        Some((Tok::Word(w) | Tok::Str(w), _)) => Some(w.clone()),
+        _ => None,
+    };
+    loop {
+        if punct_at(t, j, '}') {
+            return true;
+        }
+        if punct_at(t, j, ',') {
+            j += 1;
+            continue;
+        }
+        let Some(mut name) = text(j) else {
+            return false;
+        };
+        j += 1;
+        if word_at(t, j) == Some("as") {
+            let Some(alias) = text(j + 1) else {
+                return false;
+            };
+            name = alias;
+            j += 2;
+        }
+        out.push(name);
+    }
+}
+
+/// Reads one export statement, from `j` right after its `export`, into `out`; false when its
+/// form is not one this check knows.
+fn exported(t: &[(Tok, usize)], mut j: usize, out: &mut Vec<String>) -> bool {
+    if word_at(t, j) == Some("async") {
+        j += 1;
+        if word_at(t, j) != Some("function") {
+            return false;
+        }
+    }
+    match word_at(t, j) {
+        Some("default") => {
+            out.push("default".into());
+            true
+        }
+        Some("function" | "class") => {
+            j += 1;
+            if punct_at(t, j, '*') {
+                j += 1;
+            }
+            match word_at(t, j) {
+                Some(name) => {
+                    out.push(name.to_string());
+                    true
+                }
+                None => false,
+            }
+        }
+        Some("const" | "let" | "var") => declarators(t, j + 1, out),
+        Some(_) => false,
+        None if punct_at(t, j, '*') => {
+            out.push("*".into());
+            true
+        }
+        None => punct_at(t, j, '{') && names(t, j + 1, out),
+    }
+}
+
+/// The names a handler file exports.
+///
+/// Every `export` at the top of the file is read as the language reads it, whatever comments or
+/// line breaks stand between its words: a function (`async`, a generator), a `class`, every name
+/// a `const`, `let` or `var` declares (each of a list, and each of a destructuring pattern), each
+/// name of an export list (`export { a, b as c }`, its exported name), `default`, and `*` for a
+/// re-export of another file's names. An `export` in a form this check does not know gives a
+/// name that says so, which no capability declares (CAP020), so no form hides a handler.
+pub fn exports(js: &str) -> Vec<String> {
+    let t = tokens(js);
+    let mut out = Vec::new();
+    let mut depth = 0usize;
+    for (k, (tok, line)) in t.iter().enumerate() {
+        match tok {
+            Tok::Punct('{' | '(' | '[') => depth += 1,
+            Tok::Punct('}' | ')' | ']') => depth = depth.saturating_sub(1),
+            Tok::Word(w) if w == "export" && depth == 0 && !property(&t, k) => {
+                let read = exported(&t, k + 1, &mut out);
+                if !read {
+                    out.push(format!(
+                        "(the export on line {line}, in a form this check cannot read)"
+                    ));
+                }
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// What in a handler file reaches outside it: an `import` in any form (`import x from`,
+/// `import { .. }`, `import * as`, `import '..'`, `import(`), a re-export `from` another file, or
+/// a `require(`, each once, with the lines its statement spans. The file is read as a lexer reads
+/// the language: a comment is not read, a string or a regular expression is not code, and a
+/// statement counts whatever comments or line breaks stand between its words. A handler gets the
+/// site's data and the engine through its ctx and nothing else, so each is refused (CAP022).
+pub fn reaches(js: &str) -> Vec<String> {
+    let t = tokens(js);
+    let lines: Vec<&str> = js.lines().collect();
+    let string = |k: usize| matches!(t.get(k), Some((Tok::Str(_), _)));
+    let mut starts = Vec::new();
+    let mut out = Vec::new();
+    for k in 0..t.len() {
+        if property(&t, k) {
+            continue;
+        }
+        let (start, end) = match word_at(&t, k) {
+            // `import.meta` names this file, and `import:` is a property's key.
+            Some("import") if !punct_at(&t, k + 1, '.') && !punct_at(&t, k + 1, ':') => {
+                let end = if punct_at(&t, k + 1, '(') {
+                    k + 1
+                } else {
+                    (k + 1..t.len())
+                        .find(|&e| string(e) || punct_at(&t, e, ';'))
+                        .unwrap_or(t.len() - 1)
+                };
+                (k, end)
+            }
+            Some("require") if punct_at(&t, k + 1, '(') => (k, k + 1),
+            // A `from` belongs to the import or export statement it ends.
+            Some("from") if string(k + 1) => {
+                let start = (0..k)
+                    .rev()
+                    .take_while(|&s| !punct_at(&t, s, ';'))
+                    .find(|&s| {
+                        matches!(word_at(&t, s), Some("import" | "export")) && !property(&t, s)
+                    })
+                    .unwrap_or(k);
+                (start, k + 1)
+            }
+            _ => continue,
+        };
+        if starts.contains(&start) {
+            continue;
+        }
+        starts.push(start);
+        let (first, last) = (t[start].1, t[end].1.min(lines.len()));
+        let text: Vec<&str> = lines[first - 1..last]
+            .iter()
+            .map(|l| l.trim())
+            .filter(|l| !l.is_empty())
+            .collect();
+        out.push(text.join(" "));
+    }
+    out
 }
 
 /// A module's name, which is also a JavaScript identifier in the composed module.
@@ -936,7 +1306,8 @@ mod tests {
                    export * from './d.js';\n} from \"./e.js\";\nconst f = await import('./f.js');\n\
                    const g = require('g');\nimport * as h from './h.js';\n";
         assert_eq!(reaches(out).len(), 8, "{:?}", reaches(out));
-        let inside = "// it imports nothing from 'anywhere'\n * from 'a comment'\n/* import x */\n\
+        let inside =
+            "// it imports nothing from 'anywhere'\n/*\n * from 'a comment'\n */\n/* import x */\n\
                       const important = 1;\nconst s = 'went from here';\nconst t = imported('x');\n\
                       const fromage = 'from';\n";
         assert_eq!(reaches(inside), Vec::<String>::new());
@@ -956,6 +1327,132 @@ mod tests {
         let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
         assert_eq!(codes(&loaded.findings), ["CAP022"], "{said:?}");
         assert!(said[0].contains("reaches outside its file: `import { x } from './x.js';`"));
+    }
+
+    #[test]
+    fn a_statement_counts_whatever_comments_or_line_breaks_stand_in_it() {
+        // The review of #167 (N1): each of these escaped the reading line by line.
+        for (js, said) in [
+            (
+                "/* c */ import { x } from './x.js';\n",
+                "/* c */ import { x } from './x.js';",
+            ),
+            (
+                "import\n* as h from './h.js';\n",
+                "import * as h from './h.js';",
+            ),
+            (
+                "export\n* from './plan.js';\n",
+                "export * from './plan.js';",
+            ),
+            ("import\n'./x.js';\n", "import './x.js';"),
+            (
+                "const v = 'http://x'; import('./y.js');\n",
+                "const v = 'http://x'; import('./y.js');",
+            ),
+            (
+                "const w = a / b; require('z');\n",
+                "const w = a / b; require('z');",
+            ),
+            (
+                "/*\n */ export { a } from './a.js';\n",
+                "*/ export { a } from './a.js';",
+            ),
+            // A regular expression or a string ends at its line's end, and so does what it hid.
+            ("const q = /abc\nimport('./y.js');\n", "import('./y.js');"),
+            ("const r = /a\\\nimport('./x.js');\n", "import('./x.js');"),
+            ("const s = 'abc\nimport('./z.js');\n", "import('./z.js');"),
+            // An import the file ends in is refused too.
+            ("const t = 1;\nimport x\n", "import x"),
+        ] {
+            assert_eq!(reaches(js), [said], "{js:?}");
+        }
+        // A comment, a string, a template literal, a regular expression or a property is no reach.
+        let inside = "/*\n import { x } from './x.js';\n */\nconst re = /import('x')|from 'y'/;\n\
+                      const u = `from '${a}' import('b')`;\nconst o = { import: 1 }.import;\n\
+                      const m = import.meta.url;\nconst d = n / 2 / k; // import('c')\n";
+        assert_eq!(reaches(inside), Vec::<String>::new());
+        // A `/` opens a regular expression where an operand is expected, and divides after one.
+        let more = "/import('a')/.test(s);\nfunction f() { return /import('b')/; }\n\
+                    const r = /a\\/b[/]import('c')/gi;\nconst q = 'a' / 2 + `b` / 3 + (c) / 4;\n\
+                    const e = 'it\\'s import(\"d\")';\nconst w = `${ {a: 1}.a } import('e')`;\n\
+                    const x = `\\` import('f')`;\nconst require = from; y.from('g');\n\
+                    /* import('h')";
+        assert_eq!(reaches(more), Vec::<String>::new());
+        assert_eq!(reaches("const s = `import('i')"), Vec::<String>::new());
+        for (js, names) in [
+            ("export /* c */ async function evil() {}\n", vec!["evil"]),
+            ("export\nasync function evil2() {}\n", vec!["evil2"]),
+            ("export const a = 1, b = 2;\n", vec!["a", "b"]),
+            (
+                "export const { c, d: e, ...f } = g, [h, , i = 1, ...[j]] = k;\n",
+                vec!["c", "e", "f", "h", "i", "j"],
+            ),
+            (
+                "export const l = (m, n) => m + n, o = { p: [1, 2], q: f(3, 4) };\n",
+                vec!["l", "o"],
+            ),
+            (
+                "export let r = `${s, t}`, u = /,/g, v = 'w, x';\n",
+                vec!["r", "u", "v"],
+            ),
+            (
+                "export const { 'y z': y, [key]: z = 1 } = obj;\n",
+                vec!["y", "z"],
+            ),
+            ("export { a1 as \"b c\" };\n", vec!["b c"]),
+            (
+                "export const d1 = 1\nexport const e1 = 2\n",
+                vec!["d1", "e1"],
+            ),
+            (
+                "const f1 = { export: 1 }.export;\n// export function g1() {}\n",
+                vec![],
+            ),
+            (
+                "const h1 = 'export function i1() {}';\n/* export const j1 = 1; */\n",
+                vec![],
+            ),
+            // What ends a declaration: its own `,` or `;`, a bracket it did not open, a statement.
+            ("export const p1 = 1 )\n", vec!["p1"]),
+            (
+                "export const q1 = import('x'), q2 = import.meta, q3 = o.export, q4 = 1;\n",
+                vec!["q1", "q2", "q3", "q4"],
+            ),
+        ] {
+            assert_eq!(exports(js), names, "{js:?}");
+        }
+        // An export in a form this check cannot read is a name nothing declares, so it is refused.
+        let unread = "(the export on line 1, in a form this check cannot read)";
+        for js in [
+            "export foo;\n",
+            "export const = 1;\n",
+            "export async () => 1;\n",
+            "export { a as };\n",
+            "export { * };\n",
+            "export function () {}\n",
+            "export const { [k] } = o;\n",
+            "export const { a: } = o;\n",
+            "export const { 'a' } = o;\n",
+        ] {
+            assert_eq!(exports(js), [unread], "{js:?}");
+        }
+        // Lines are counted through every template literal, string and comment.
+        let at = |n: &str| unread.replace("line 1", &format!("line {n}"));
+        assert_eq!(exports("\n\nexport =\n"), [at("3")]);
+        assert_eq!(exports("const s = `x\n\\\ny`;\nexport foo;\n"), [at("4")]);
+        assert_eq!(exports("const s = 'a\\\nb';\nexport foo;\n"), [at("3")]);
+        assert_eq!(exports("/*\n\n*/ export foo;\n"), [at("3")]);
+        let loaded = planted("declarators", |root: &Path| {
+            let js = "export async function validate_plan() {}\nexport const a = 1, b = 2;\n";
+            std::fs::write(root.join(HANDLERS).join("plan.js"), js).unwrap();
+        });
+        let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
+        assert_eq!(codes(&loaded.findings), ["CAP020", "CAP020"], "{said:?}");
+        assert!(
+            said[0].contains("declares no a") && said[1].contains("declares no b"),
+            "{said:?}"
+        );
     }
 
     #[test]

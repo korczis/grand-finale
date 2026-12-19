@@ -134,8 +134,12 @@ The plan's own field types are already derived from Rust: `gf-model`'s `schema` 
 - Every refusal of the compiler has a stable code, its source file, the capability and a repair
   hint, and each code has a planted-defect test.
 - A handler file imports nothing in any form (an `import`, a re-export `from` another file, a
-  dynamic `import(` or `require(`): the compiler refuses each such line (CAP022), so the executor's
-  ctx stays the only door to the site's data and the engine. Every form of export counts as one,
-  so no export hides a handler (CAP020).
+  dynamic `import(` or `require(`): the compiler refuses each such statement (CAP022), so the
+  executor's ctx stays the only door to the site's data and the engine. Every form of export counts
+  as one, and an export in a form the compiler cannot read is refused as a name nothing declares,
+  so no export hides a handler (CAP020). The compiler reads a handler file as a lexer reads the
+  language (comments, strings, template literals and regular expressions apart, a statement over
+  any comment or line break), and the executor compares the module's real exports with the
+  registry again when it starts (gf-tools.js `toolbox`), where no way of writing a file escapes.
 - The API gate compares every fact of each tool in every language with the compiled registry
   (id, version, module, behaviour, exposure, engine, output schema), not only its fingerprint.
