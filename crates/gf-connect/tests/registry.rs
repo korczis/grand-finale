@@ -102,12 +102,9 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
                 );
                 let reads = matches!(adapter, Adapter::In(_));
                 assert_eq!(reads, d.direction == Direction::Inbound, "{}", d.id);
-                assert_eq!(
-                    d.proof.is_some(),
-                    reads,
-                    "{}: an inbound connector states the proof it reads",
-                    d.id
-                );
+                // A connector that states a proof reads replies on a channel.
+                assert!(d.proof.is_none() || reads && d.channels, "{}", d.id);
+                assert!(reads || !d.channels, "{}: a sender names no channels", d.id);
                 assert_eq!(c.status(), serde_json::json!({"state": "built"}));
             }
             Connector::Pending {
@@ -149,7 +146,7 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
         .iter()
         .filter(|c| matches!(c, Connector::Built { .. }))
         .count();
-    assert_eq!((built, ALL.len()), (2, 60));
+    assert_eq!((built, ALL.len()), (17, 60));
 }
 
 #[test]

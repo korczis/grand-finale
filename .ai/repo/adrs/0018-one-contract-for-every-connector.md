@@ -67,7 +67,16 @@ these questions again, differently.
    lost answer, a 5xx, or a host that stopped after the request may have left) is held until a
    person resolves it. It is never sent again blindly, unless the provider deduplicates by key. A
    changed effect needs a new approval. A part another worker is sending is left alone for its lease.
-8. **One error taxonomy.** validation, denied, transient, permanent, unavailable, rate_limited,
+8. **What a reader may know, and secrets compared but never held.** An inbound connector reads
+   one event with a context: its binding, the plan and its digest, the channel, and every
+   challenge sent up to the receive time (expired ones included, so a late reply is judged late).
+   A code reply is matched against those challenges and never against anything the sender says.
+   A provider's request signature (HMAC-SHA256 through RustCrypto's `hmac`) and the registered
+   sender are checked against values the host resolves from `secret:` references. The comparison
+   takes constant time, and nothing resolved is returned, logged or stored. A host that cannot
+   resolve one refuses the event as `unavailable`. A connector that carries attestations,
+   acknowledgments or activity names no channel.
+9. **One error taxonomy.** validation, denied, transient, permanent, unavailable, rate_limited,
    timed_out and unknown_outcome, each with whether it may be retried unchanged. An HTTP answer maps
    to exactly one outcome.
 
@@ -85,8 +94,11 @@ these questions again, differently.
 
 ## Consequences
 
-- The first two connectors are built through it: `signed-webhook` (inbound, Ed25519 signature) and
-  `team-notification` (outbound, host only). The other 58 are pending, each with its issue.
+- Seventeen connectors are built through it. Sixteen are inbound: e-mail, SMS, phone, Telegram,
+  Matrix and team-chat check-ins, a signed webhook, a signed git commit, an event webhook, a
+  scheduled heartbeat, two channel-health observers, the coordinators' acknowledgments, and the
+  attestations of friends, an emergency contact and an independent witness. One is outbound: a
+  team notification. The other 43 are pending, each with its issue.
 - Tests run every line, region and function of `gf-connect` (`cargo llvm-cov -p gf-connect`). They
   include a property test over any order of provider faults, repeated calls and host restarts. It
   shows that a recipient is never told twice by a provider without idempotency keys, and it fails

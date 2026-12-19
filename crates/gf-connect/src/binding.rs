@@ -77,10 +77,21 @@ impl Binding {
         }
         match d.direction {
             Direction::Inbound => {
-                if self.channels.is_empty() || !self.recipients.is_empty() {
+                if !self.recipients.is_empty() {
                     return Err(ConnectorError::validation(
-                        "an inbound binding names channels and no recipients",
+                        "an inbound binding names no recipients",
                     ));
+                }
+                if d.channels == self.channels.is_empty() {
+                    let names = if d.channels {
+                        "names the plan channels it reads"
+                    } else {
+                        "names no channels"
+                    };
+                    return Err(ConnectorError::validation(format!(
+                        "a binding of {} {names}",
+                        d.id
+                    )));
                 }
                 for id in &self.channels {
                     let c = plan.channel(id).ok_or_else(|| {

@@ -13,7 +13,7 @@ Connectors: how evidence comes in from a provider and how an authorized effect g
 
 | Folder | What it holds |
 |---|---|
-| [adapters/](adapters/README.md) | The built connectors, one module each. A module holds its descriptor, its provider's format and nothing the core decides. |
+| [adapters/](adapters/README.md) | The built connectors, grouped as the catalog groups them. A module holds its descriptors, its provider's envelope and nothing the core decides; what several read the same way is in [`formats`]. |
 
 | File | What it is |
 |---|---|

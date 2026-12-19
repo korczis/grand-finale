@@ -30,6 +30,7 @@ pub mod transport;
 pub use binding::Binding;
 pub use descriptor::{Capability, Descriptor, Direction, Limits, Runtime};
 pub use error::ConnectorError;
+pub use gateway::Gateway;
 
 use gf_engine::eval::Intent;
 use gf_model::plan::Plan;
@@ -62,15 +63,64 @@ pub struct Reading {
     pub origin: String,
 }
 
+/// The host's secrets, by reference. A connector asks for one only to compare a value of an event
+/// with it (a sender, a provider's signing key); it never returns, logs or stores what it got.
+pub trait Secrets {
+    fn resolve(&self, reference: &str) -> Option<String>;
+}
+
+/// No secrets at all: what the simulator and the browser have.
+pub struct NoSecrets;
+
+impl Secrets for NoSecrets {
+    fn resolve(&self, _reference: &str) -> Option<String> {
+        None
+    }
+}
+
+/// A challenge the plan sent, as the evaluator reports it at the time an event was received.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Challenge {
+    pub cycle: u32,
+    pub nonce: String,
+    pub purpose: String,
+    pub channels: Vec<String>,
+    pub expires_at: String,
+}
+
+/// What an inbound connector may know while it reads one event.
+pub struct Context<'a> {
+    pub binding: &'a Binding,
+    pub plan: &'a Plan,
+    pub plan_digest: &'a str,
+    /// The plan channel the event came in on, for a connector that reads channels.
+    pub channel: Option<&'a str>,
+    /// Every challenge sent up to the event's receive time, oldest first, expired ones included,
+    /// so that a late reply is judged late rather than unrecognized.
+    pub challenges: Vec<Challenge>,
+    pub secrets: &'a dyn Secrets,
+}
+
+impl Context<'_> {
+    /// The value a setting of the binding refers to, resolved by the host.
+    pub fn secret(&self, setting: &str) -> Result<String, ConnectorError> {
+        let reference =
+            self.binding.settings.get(setting).ok_or_else(|| {
+                ConnectorError::validation(format!("settings.{setting} is not set"))
+            })?;
+        self.secrets
+            .resolve(reference)
+            .ok_or_else(|| ConnectorError::Unavailable {
+                why: format!("the host cannot resolve settings.{setting}"),
+            })
+    }
+}
+
 /// An inbound connector.
 pub trait Inbound: Sync {
-    /// Read one event. `channel` is the plan channel the binding names.
-    fn read(
-        &self,
-        binding: &Binding,
-        channel: &str,
-        event: &RawEvent,
-    ) -> Result<Reading, ConnectorError>;
+    /// Read one event into evidence. A connector refuses an event whose origin it cannot verify
+    /// (`denied`), records one it cannot read as `malformed`, and never decides that it confirms.
+    fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError>;
 }
 
 /// One provider request, prepared from an authorized intent. Its digest binds the decision, the

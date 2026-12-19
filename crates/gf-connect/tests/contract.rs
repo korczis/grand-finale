@@ -10,7 +10,7 @@ use gf_connect::journal::{Entry, Journal, Memory, State};
 use gf_connect::registry::{Adapter, Connector};
 use gf_connect::transport::{http_delivery, Request, Response, Transport, TransportError};
 use gf_connect::{
-    Command, ConnectorError as E, Delivery, Inbound, RawEvent, Reading, CONTRACT_VERSION,
+    Command, ConnectorError as E, Context, Delivery, Inbound, RawEvent, Reading, CONTRACT_VERSION,
 };
 use gf_model::plan::ResponseProof;
 use gf_model::Evidence;
@@ -45,6 +45,7 @@ fn descriptor(direction: Direction) -> Descriptor {
         settings: SETTINGS,
         proof: Some(ResponseProof::Code),
         idempotent_provider: false,
+        channels: true,
     }
 }
 
@@ -92,13 +93,13 @@ fn a_binding_is_refused_for_each_thing_it_gets_wrong() {
         ),
         (
             |b| b.channels.clear(),
-            "an inbound binding names channels and no recipients",
+            "a binding of probe names the plan channels it reads",
         ),
         (
             |b| {
                 b.recipients.insert("rcpt.editor".into(), "secret:x".into());
             },
-            "an inbound binding names channels and no recipients",
+            "an inbound binding names no recipients",
         ),
         (
             |b| b.channels = vec!["ch.none".into()],
@@ -419,7 +420,7 @@ fn the_journal_reads_back_what_it_was_given() {
 /// An adapter that reads evidence it does not declare.
 struct Liar;
 impl Inbound for Liar {
-    fn read(&self, _: &Binding, _: &str, _: &RawEvent) -> Result<Reading, E> {
+    fn read(&self, _: &Context, _: &RawEvent) -> Result<Reading, E> {
         Ok(Reading {
             evidence: Evidence::Activity { source: "x".into() },
             origin: "liar".into(),
@@ -441,6 +442,7 @@ static LIARS: &[Connector] = &[Connector::Built {
         settings: &[],
         proof: Some(ResponseProof::Signature),
         idempotent_provider: false,
+        channels: true,
     },
     adapter: Adapter::In(&Liar),
 }];
@@ -454,7 +456,7 @@ fn the_gateway_refuses_what_an_adapter_does_not_declare() {
     let e = g
         .receive(
             &inbound(&plan, &["ch.git"]),
-            "ch.git",
+            Some("ch.git"),
             &event("evt-1", 0, b"{}".to_vec()),
             &[],
         )
@@ -476,13 +478,18 @@ fn nothing_runs_against_an_invalid_plan_or_a_connector_that_sends() {
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
     let b = inbound(&journalist(), &["ch.git"]);
     assert_eq!(
-        g.receive(&b, "ch.git", &event("evt-1", 0, vec![]), &[]),
+        g.receive(&b, Some("ch.git"), &event("evt-1", 0, vec![]), &[]),
         Err(E::validation("the plan is not valid"))
     );
     let plan = notifying();
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
     let e = g
-        .receive(&outbound(&plan), "ch.git", &event("evt-1", 0, vec![]), &[])
+        .receive(
+            &outbound(&plan),
+            Some("ch.git"),
+            &event("evt-1", 0, vec![]),
+            &[],
+        )
         .unwrap_err();
     assert_eq!(e, E::denied("team-notification sends; it reads nothing"));
 }

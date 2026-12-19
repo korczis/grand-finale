@@ -142,3 +142,60 @@ pub fn event(id: &str, at: Instant, body: Vec<u8>) -> RawEvent {
         body,
     }
 }
+
+/// The host's secrets in a test: synthetic values only.
+pub struct Vault(pub BTreeMap<String, String>);
+
+impl gf_connect::Secrets for Vault {
+    fn resolve(&self, reference: &str) -> Option<String> {
+        self.0.get(reference).cloned()
+    }
+}
+
+pub fn vault(pairs: &[(&str, &str)]) -> Vault {
+    Vault(
+        pairs
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect(),
+    )
+}
+
+/// A binding of any inbound connector to the plan: its channels and settings.
+pub fn bind(plan: &Plan, connector: &str, channels: &[&str], settings: &[(&str, &str)]) -> Binding {
+    Binding {
+        schema: BINDING_SCHEMA.into(),
+        connector: connector.into(),
+        config_version: 1,
+        plan_digest: digest(plan),
+        channels: channels.iter().map(|c| c.to_string()).collect(),
+        recipients: BTreeMap::new(),
+        settings: settings
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect(),
+    }
+}
+
+/// The code a code channel's reply types back for a challenge.
+pub fn code(plan: &Plan, channel: &str, c: &(u32, String, String, String)) -> String {
+    let st = response_statement(
+        &plan.id,
+        &digest(plan),
+        c.0,
+        &c.2,
+        &c.1,
+        channel,
+        &plan.principal.verifier,
+        &c.3,
+    );
+    gf_model::crypto::response_code(&st)
+}
+
+/// An event with headers.
+pub fn with(mut e: RawEvent, headers: &[(&str, &str)]) -> RawEvent {
+    for (k, v) in headers {
+        e.headers.insert(k.to_string(), v.to_string());
+    }
+    e
+}

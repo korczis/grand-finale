@@ -178,7 +178,7 @@ fn an_event_that_cannot_be_journaled_is_not_read() {
     let e = g
         .receive(
             &inbound(&plan, &["ch.git"]),
-            "ch.git",
+            Some("ch.git"),
             &event("evt-1", 0, b"{}".to_vec()),
             &[],
         )
@@ -240,12 +240,12 @@ fn a_connector_that_is_not_built_does_nothing() {
     let mut b = inbound(&plan, &["ch.git"]);
     b.connector = "passkey".into();
     let e = g
-        .receive(&b, "ch.git", &event("evt-1", 0, vec![]), &[])
+        .receive(&b, Some("ch.git"), &event("evt-1", 0, vec![]), &[])
         .unwrap_err();
     assert_eq!(e, ConnectorError::validation("no connector passkey"));
     b.connector = "passkey-webauthn".into();
     let e = g
-        .receive(&b, "ch.git", &event("evt-1", 0, vec![]), &[])
+        .receive(&b, Some("ch.git"), &event("evt-1", 0, vec![]), &[])
         .unwrap_err();
     assert!(
         e.to_string()

@@ -72,6 +72,9 @@ pub struct Descriptor {
     pub settings: &'static [Field],
     /// Inbound: the proof a channel it carries must expect.
     pub proof: Option<ResponseProof>,
+    /// Whether its bindings name plan channels: a connector that carries replies or reports on a
+    /// channel does; one that carries attestations, acknowledgments or activity does not.
+    pub channels: bool,
     /// Whether the provider drops a second request with the same idempotency key, so a send whose
     /// answer was lost may be repeated.
     pub idempotent_provider: bool,

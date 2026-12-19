@@ -7,8 +7,8 @@ use crate::error::ConnectorError;
 use crate::journal::{Entry, Journal, Sink, State};
 use crate::registry::{self, Adapter, Connector};
 use crate::transport::Transport;
-use crate::{sha256_hex, Delivery, Outbound, RawEvent};
-use gf_engine::eval::evaluate_with;
+use crate::{sha256_hex, Challenge, Context, Delivery, NoSecrets, Outbound, RawEvent, Secrets};
+use gf_engine::eval::{evaluate_with, Request};
 use gf_model::plan::Plan;
 use gf_model::time::{format_instant, parse_instant, Instant, MINUTE};
 use gf_model::validate::{validate, Report};
@@ -49,6 +49,7 @@ pub struct Gateway<'a> {
     pub journal: Journal,
     calls: BTreeMap<&'static str, VecDeque<Instant>>,
     connectors: &'static [Connector],
+    secrets: &'a dyn Secrets,
 }
 
 impl<'a> Gateway<'a> {
@@ -66,6 +67,7 @@ impl<'a> Gateway<'a> {
             journal,
             calls: BTreeMap::new(),
             connectors: registry::ALL,
+            secrets: &NoSecrets,
         }
     }
 
@@ -73,6 +75,13 @@ impl<'a> Gateway<'a> {
     /// refuses what a misbehaving adapter does.
     pub fn with_connectors(mut self, connectors: &'static [Connector]) -> Gateway<'a> {
         self.connectors = connectors;
+        self
+    }
+
+    /// The host's secrets, for a connector that compares a sender or verifies a provider's
+    /// signature. Without them such a connector refuses every event as unverifiable.
+    pub fn with_secrets(mut self, secrets: &'a dyn Secrets) -> Gateway<'a> {
+        self.secrets = secrets;
         self
     }
 
@@ -112,11 +121,12 @@ impl<'a> Gateway<'a> {
         Ok(())
     }
 
-    /// Read one provider event into the next entry of the evidence log.
+    /// Read one provider event into the next entry of the evidence log. `channel` is the plan
+    /// channel it came in on, for a connector that reads channels, and `None` otherwise.
     pub fn receive(
         &mut self,
         binding: &Binding,
-        channel: &str,
+        channel: Option<&str>,
         event: &RawEvent,
         log: &[LogEntry],
     ) -> Result<Received, ConnectorError> {
@@ -127,11 +137,26 @@ impl<'a> Gateway<'a> {
                 d.id
             )));
         };
-        if !binding.channels.iter().any(|c| c == channel) {
-            return Err(ConnectorError::denied(format!(
-                "{} is not bound to channel {channel}",
-                d.id
-            )));
+        match channel {
+            Some(c) if !d.channels => {
+                return Err(ConnectorError::validation(format!(
+                    "{} reads no channel, not {c}",
+                    d.id
+                )))
+            }
+            Some(c) if !binding.channels.iter().any(|b| b == c) => {
+                return Err(ConnectorError::denied(format!(
+                    "{} is not bound to channel {c}",
+                    d.id
+                )))
+            }
+            None if d.channels => {
+                return Err(ConnectorError::validation(format!(
+                    "{} reads a channel; name it",
+                    d.id
+                )))
+            }
+            _ => {}
         }
         if event.body.len() > d.limits.max_body_bytes {
             return Err(ConnectorError::validation(format!(
@@ -162,7 +187,36 @@ impl<'a> Gateway<'a> {
             None => {}
         }
         self.admit(d, event.received_at)?;
-        let reading = inbound.read(binding, channel, event)?;
+        let challenges = evaluate_with(self.plan, &self.report, log, event.received_at)
+            .requests
+            .into_iter()
+            .filter_map(|r| match r {
+                Request::Challenge {
+                    cycle,
+                    nonce,
+                    purpose,
+                    channels,
+                    expires_at,
+                    ..
+                } => Some(Challenge {
+                    cycle,
+                    nonce,
+                    purpose,
+                    channels,
+                    expires_at,
+                }),
+                _ => None,
+            })
+            .collect();
+        let ctx = Context {
+            binding,
+            plan: self.plan,
+            plan_digest: self.digest(),
+            channel,
+            challenges,
+            secrets: self.secrets,
+        };
+        let reading = inbound.read(&ctx, event)?;
         if !d.reads(reading.evidence.kind()) {
             return Err(ConnectorError::Permanent {
                 why: format!(

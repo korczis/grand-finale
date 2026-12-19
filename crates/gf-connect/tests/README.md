@@ -17,12 +17,15 @@ The connector contract's tests: the registry against the catalog, both built con
 
 | File | What it is |
 |---|---|
+| [channels.rs](channels.rs) | The channel connectors through the gateway: e-mail, SMS, a phone notification, Telegram, Matrix and a team chat. Each provider's origin and sender are checked; only a code or a signature answers; opening, delivery, reading and reactions stay activity. |
 | [contract.rs](contract.rs) | The parts of the contract every connector shares: bindings, errors, HTTP outcomes, the journal, and the guard against an adapter that does what it does not declare. |
 | [crashes.rs](crashes.rs) | The host stops, or its journal cannot be written, at each point of a send: before the intent, after the request left and before the answer was stored, and while it holds a lost part. |
+| [evidence.rs](evidence.rs) | The connectors that carry signatures, observations and attestations through the gateway: a signed commit, events and heartbeats (activity), channel health over a window, coordinators' acknowledgments, and friends', emergency contacts' and witnesses' attestations. |
 | [inbound.rs](inbound.rs) | `signed-webhook` through the gateway: what reaches the log, and what the evaluator then decides. |
 | [outbound.rs](outbound.rs) | `team-notification` through the gateway: one send per recipient, the journal before and after it, and every outcome a provider can give. |
 | [properties.proptest-regressions](properties.proptest-regressions) | — |
 | [properties.rs](properties.rs) | Properties over any order of provider faults, repeats and host restarts. |
 | [registry.rs](registry.rs) | The registry against the catalog: every connector of `registry/connectors/` once, with the same role and direction, and every pending one with the issue that builds it. |
+| [suite.rs](suite.rs) | The contract suite, derived from the registry: every built inbound connector, bound from its own descriptor, refuses a body that is not JSON, an event its host cannot verify for lack of a secret, and an unsigned one; none of them crashes on garbage. |
 
 <!-- readme-index:end -->

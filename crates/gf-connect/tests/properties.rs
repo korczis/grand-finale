@@ -105,3 +105,73 @@ proptest! {
         }
     }
 }
+
+/// The events a mail provider may deliver for one challenge, each with its own id.
+fn mail_events(plan: &gf_model::plan::Plan, t: i64) -> Vec<gf_connect::RawEvent> {
+    let trace = gf_engine::eval::evaluate(plan, &[], t);
+    let r = gf_engine::sim::SimResult {
+        scenario: String::new(),
+        log: vec![],
+        trace,
+        ending: String::new(),
+        unmaterialized: vec![],
+        failures: vec![],
+    };
+    let code = code(plan, "ch.email", &challenge(&r));
+    let bodies = [
+        serde_json::json!({"event": "inbound", "from": "principal@example.test", "text": code}),
+        serde_json::json!({"event": "inbound", "from": "principal@example.test", "text": "0123456789"}),
+        serde_json::json!({"event": "open"}),
+        serde_json::json!({"event": "click"}),
+        serde_json::json!({"event": "inbound", "from": "principal@example.test", "text": "fine"}),
+    ];
+    bodies
+        .iter()
+        .enumerate()
+        .map(|(i, b)| {
+            let body = serde_json::to_vec(b).unwrap();
+            let sig = gf_connect::adapters::formats::hmac_hex(b"provider-key", &[&body]);
+            with(event(&format!("mail-{i}"), t, body), &[("x-signature", &sig)])
+        })
+        .collect()
+}
+
+proptest! {
+    #![proptest_config(ProptestConfig { cases: 128, ..ProptestConfig::default() })]
+
+    /// Delivering events again, in any order, adds nothing: the log holds each event once, in the
+    /// order of its first delivery, and the plan decides as it would on that log.
+    #[test]
+    fn a_second_delivery_changes_no_decision(order in proptest::collection::vec(0usize..5, 1..20)) {
+        let plan = journalist();
+        let t = gf_model::time::parse_instant("2027-01-04T10:00:00Z").unwrap();
+        let events = mail_events(&plan, t);
+        let b = bind(&plan, "email-check-in", &["ch.email"], &[("signing_secret", "secret:key"), ("account", "secret:me")]);
+        let secrets = vault(&[("secret:key", "provider-key"), ("secret:me", "principal@example.test")]);
+        let mut sink = Memory::default();
+        let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink).with_secrets(&secrets);
+        let mut log = Vec::new();
+        let mut first_seen = Vec::new();
+        for i in order {
+            match g.receive(&b, Some("ch.email"), &events[i], &log).unwrap() {
+                gf_connect::gateway::Received::Entry(e) => {
+                    prop_assert!(!first_seen.contains(&i), "event {} read twice", i);
+                    first_seen.push(i);
+                    log.push(*e);
+                }
+                gf_connect::gateway::Received::Duplicate => prop_assert!(first_seen.contains(&i)),
+            }
+        }
+        let mut once = Memory::default();
+        let mut fresh = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut once).with_secrets(&secrets);
+        let mut again = Vec::new();
+        for i in &first_seen {
+            if let gf_connect::gateway::Received::Entry(e) = fresh.receive(&b, Some("ch.email"), &events[*i], &again).unwrap() {
+                again.push(*e);
+            }
+        }
+        prop_assert_eq!(&log, &again);
+        let at = t + 8 * gf_model::time::DAY;
+        prop_assert_eq!(gf_engine::eval::evaluate(&plan, &log, at).status, gf_engine::eval::evaluate(&plan, &again, at).status);
+    }
+}

@@ -59,7 +59,7 @@ fn a_signed_answer_is_read_and_the_evaluator_accepts_it() {
     let b = inbound(&plan, &["ch.git"]);
     let e = entry(g.receive(
         &b,
-        "ch.git",
+        Some("ch.git"),
         &event(
             "evt-1",
             t + HOUR,
@@ -85,7 +85,7 @@ fn a_forged_answer_reaches_the_log_and_the_evaluator_refuses_it() {
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
     let e = entry(g.receive(
         &inbound(&plan, &["ch.git"]),
-        "ch.git",
+        Some("ch.git"),
         &event(
             "evt-1",
             t,
@@ -111,7 +111,7 @@ fn an_answer_to_another_cycle_or_purpose_never_confirms() {
         let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
         let e = entry(g.receive(
             &inbound(&plan, &["ch.git"]),
-            "ch.git",
+            Some("ch.git"),
             &event(
                 &format!("evt-{n}"),
                 t,
@@ -132,7 +132,7 @@ fn a_late_answer_does_not_confirm_the_cycle() {
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
     let e = entry(g.receive(
         &inbound(&plan, &["ch.git"]),
-        "ch.git",
+        Some("ch.git"),
         &event(
             "late",
             late,
@@ -151,18 +151,18 @@ fn a_second_delivery_is_dropped_and_a_reused_id_is_refused() {
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
     let b = inbound(&plan, &["ch.git"]);
     let body = answer(&plan, "ch.git", "key.principal", "key.principal", &c);
-    let e = entry(g.receive(&b, "ch.git", &event("evt-1", t, body.clone()), &[]));
+    let e = entry(g.receive(&b, Some("ch.git"), &event("evt-1", t, body.clone()), &[]));
     assert_eq!(
         g.receive(
             &b,
-            "ch.git",
+            Some("ch.git"),
             &event("evt-1", t, body),
             std::slice::from_ref(&e)
         ),
         Ok(Received::Duplicate)
     );
     let other = g
-        .receive(&b, "ch.git", &event("evt-1", t, b"{}".to_vec()), &[e])
+        .receive(&b, Some("ch.git"), &event("evt-1", t, b"{}".to_vec()), &[e])
         .unwrap_err();
     assert!(
         other
@@ -179,7 +179,7 @@ fn a_body_that_is_not_an_answer_is_recorded_as_malformed() {
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
     let e = entry(g.receive(
         &inbound(&plan, &["ch.git"]),
-        "ch.git",
+        Some("ch.git"),
         &event(
             "evt-1",
             first(&plan),
@@ -215,31 +215,52 @@ fn the_gateway_refuses_what_is_not_an_answer_before_reading_it() {
         ..earlier.clone()
     };
     let cases: Vec<(Result<Received, ConnectorError>, &str)> = vec![
-        (g.receive(&b, "ch.git", &text, &[]), "application/json"),
-        (g.receive(&b, "ch.git", &bare, &[]), "application/json"),
+        (
+            g.receive(&b, Some("ch.git"), &text, &[]),
+            "application/json",
+        ),
+        (
+            g.receive(&b, Some("ch.git"), &bare, &[]),
+            "application/json",
+        ),
         (
             g.receive(
                 &b,
-                "ch.git",
+                Some("ch.git"),
                 &event("big", t, vec![b' '; 8 * 1024 + 1]),
                 &[],
             ),
             "larger than 8192",
         ),
         (
-            g.receive(&b, "ch.git", &event("", t, b"{}".to_vec()), &[]),
+            g.receive(&b, Some("ch.git"), &event("", t, b"{}".to_vec()), &[]),
             "no id",
         ),
         (
-            g.receive(&b, "ch.git", &event("evt-3", t, b"{}".to_vec()), &[earlier]),
+            g.receive(
+                &b,
+                Some("ch.git"),
+                &event("evt-3", t, b"{}".to_vec()),
+                &[earlier],
+            ),
             "before the last entry",
         ),
         (
-            g.receive(&b, "ch.git", &event("evt-4", t, b"{}".to_vec()), &[broken]),
+            g.receive(
+                &b,
+                Some("ch.git"),
+                &event("evt-4", t, b"{}".to_vec()),
+                &[broken],
+            ),
             "yesterday",
         ),
         (
-            g.receive(&b, "ch.email", &event("evt-5", t, b"{}".to_vec()), &[]),
+            g.receive(
+                &b,
+                Some("ch.email"),
+                &event("evt-5", t, b"{}".to_vec()),
+                &[],
+            ),
             "not bound to channel ch.email",
         ),
     ];
@@ -257,24 +278,34 @@ fn one_connector_flooded_leaves_the_others_their_share() {
     let b = inbound(&plan, &["ch.git"]);
     let mut sink = Memory::default();
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::default(), &mut sink);
-    for n in 0..30 {
+    for n in 0..60 {
         g.receive(
             &b,
-            "ch.git",
-            &event(&format!("evt-{n}"), t + n, b"{}".to_vec()),
+            Some("ch.git"),
+            &event(&format!("evt-{n}"), t + n / 2, b"{}".to_vec()),
             &[],
         )
         .unwrap();
     }
     assert_eq!(
-        g.receive(&b, "ch.git", &event("evt-30", t + 30, b"{}".to_vec()), &[]),
+        g.receive(
+            &b,
+            Some("ch.git"),
+            &event("evt-60", t + 30, b"{}".to_vec()),
+            &[]
+        ),
         Err(ConnectorError::RateLimited {
             retry_after: Some(30)
         })
     );
     // A minute after the first, the window has room again.
     assert!(g
-        .receive(&b, "ch.git", &event("evt-31", t + 60, b"{}".to_vec()), &[])
+        .receive(
+            &b,
+            Some("ch.git"),
+            &event("evt-61", t + 60, b"{}".to_vec()),
+            &[]
+        )
         .is_ok());
     // The flood of signed-webhook did not touch team-notification's share.
     let run = scenario(&plan, "silent-release");
@@ -309,7 +340,7 @@ fn a_connector_reads_through_its_alias_and_never_sends() {
     assert!(g
         .receive(
             &b,
-            "ch.git",
+            Some("ch.git"),
             &event("evt-1", first(&plan), b"{}".to_vec()),
             &[]
         )

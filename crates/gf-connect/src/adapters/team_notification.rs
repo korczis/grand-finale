@@ -33,6 +33,7 @@ pub const DESCRIPTOR: Descriptor = Descriptor {
     }],
     proof: None,
     idempotent_provider: false,
+    channels: false,
 };
 
 pub struct TeamNotification;

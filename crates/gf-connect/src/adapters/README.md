@@ -1,6 +1,6 @@
 ---
 title: "adapters"
-description: "The built connectors, one module each. A module holds its descriptor, its provider's format and nothing the core decides."
+description: "The built connectors, grouped as the catalog groups them. A module holds its descriptors, its provider's envelope and nothing the core decides; what several read the same way is in [`formats`]."
 ---
 
 # adapters
@@ -13,8 +13,12 @@ The built connectors, one module each. A module holds its descriptor, its provid
 
 | File | What it is |
 |---|---|
-| [mod.rs](mod.rs) | The built connectors, one module each. A module holds its descriptor, its provider's format and nothing the core decides. |
-| [signed_webhook.rs](signed_webhook.rs) | `signed-webhook`: the person's own tool signs the answer to the current challenge with a key only it holds and posts it. The signature is the whole proof; the evaluator verifies it against the key registered in the plan. This adapter only reads the body. |
+| [channels.rs](channels.rs) | Replies on a channel the plan challenged: e-mail, SMS, a phone notification, Telegram, Matrix and a team chat. A reply counts only by its code (or, for the phone, its signature); opening, delivery, reading, reactions and presence are recorded as activity or a link fetch, never as an answer. Each provider's origin is checked first, and a reply from another account is refused. |
+| [crypto.rs](crypto.rs) | Replies that prove who sent them by a signature with a key registered in the plan: a signed webhook from the person's own tool, and a commit that carries a signed response. The evaluator verifies the signature; these connectors only take it out of the provider's envelope. |
+| [formats.rs](formats.rs) | What several connectors read the same way: a provider's request signature, a reply that types a challenge's code back, a reply signed with a registered key, a friend's attestation and a coordinator's acknowledgment. A connector module adds only its provider's envelope. |
+| [mod.rs](mod.rs) | The built connectors, grouped as the catalog groups them. A module holds its descriptors, its provider's envelope and nothing the core decides; what several read the same way is in [`formats`]. |
+| [observation.rs](observation.rs) | Observations that are not anybody's answer: events and heartbeats (activity, which never confirms), the health of a challenged channel over a window, and the coordinators' acknowledgments of a decision round. A health report vouches only for time that has passed when the host receives it (ADR 0016); a provider's own status page is a hint, never health. |
+| [people.rs](people.rs) | Attestations by people the person registered: friends, an emergency contact and an independent witness. Each signs with their own key; the evaluator verifies it and counts the quorum. A connector takes attestations only from the people its binding lists, so an emergency contact's connector cannot carry a friend's word, and the reverse. |
 | [team_notification.rs](team_notification.rs) | `team-notification`: a notice to a team's channel through its incoming webhook. The provider keeps no idempotency key, so a send whose answer is lost is held as unknown, never repeated. |
 
 <!-- readme-index:end -->

@@ -4,7 +4,7 @@
 //! there, a duplicate id or alias, and a role or direction that differs. A pending connector names
 //! the issue that builds it and what it waits for, and declares no capability.
 
-use crate::adapters::{signed_webhook, team_notification};
+use crate::adapters::{channels, crypto, observation, people, team_notification};
 use crate::descriptor::{Descriptor, Direction, DEFAULT_LIMITS};
 use crate::{Inbound, Outbound, CONTRACT_VERSION};
 
@@ -68,6 +68,7 @@ const fn pending(
             settings: &[],
             proof: None,
             idempotent_provider: false,
+            channels: false,
         },
         issue,
         blocker,
@@ -76,69 +77,33 @@ const fn pending(
 
 pub static ALL: &[Connector] = &[
     Connector::Built {
-        descriptor: signed_webhook::DESCRIPTOR,
-        adapter: Adapter::In(&signed_webhook::SignedWebhook),
+        descriptor: channels::EMAIL,
+        adapter: Adapter::In(&channels::EmailCheckIn),
     },
     Connector::Built {
-        descriptor: team_notification::DESCRIPTOR,
-        adapter: Adapter::Out(&team_notification::TeamNotification),
+        descriptor: channels::SMS,
+        adapter: Adapter::In(&channels::SmsCheckIn),
     },
-    pending(
-        "email-check-in",
-        "transport",
-        Direction::Inbound,
-        &["potvrzeni-e-mailem"],
-        "I0306",
-        "not built yet",
-    ),
-    pending(
-        "sms-check-in",
-        "transport",
-        Direction::Inbound,
-        &["potvrzeni-sms"],
-        "I0307",
-        "not built yet",
-    ),
-    pending(
-        "mobile-push",
-        "transport",
-        Direction::Inbound,
-        &["mobile-push-check-in", "oznameni-v-telefonu"],
-        "I0308",
-        "not built yet",
-    ),
-    pending(
-        "telegram-bot",
-        "transport",
-        Direction::Inbound,
-        &["telegram-bot-check-in"],
-        "I0309",
-        "not built yet",
-    ),
-    pending(
-        "matrix-check-in",
-        "transport",
-        Direction::Inbound,
-        &["potvrzeni-pres-matrix"],
-        "I0310",
-        "not built yet",
-    ),
-    pending(
-        "team-chat-check-in",
-        "transport",
-        Direction::Inbound,
-        &["potvrzeni-pres-slack-a-discord", "slack-discord-check-in"],
-        "I0311",
-        "not built yet",
-    ),
-    pending(
-        "git-signed-commit",
-        "authenticator",
-        Direction::Inbound,
-        &["podepsany-git-commit", "signed-git-commit"],
-        "I0312",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: channels::PUSH,
+        adapter: Adapter::In(&channels::MobilePush),
+    },
+    Connector::Built {
+        descriptor: channels::TELEGRAM,
+        adapter: Adapter::In(&channels::TelegramBot),
+    },
+    Connector::Built {
+        descriptor: channels::MATRIX,
+        adapter: Adapter::In(&channels::MatrixCheckIn),
+    },
+    Connector::Built {
+        descriptor: channels::TEAM_CHAT,
+        adapter: Adapter::In(&channels::TeamChatCheckIn),
+    },
+    Connector::Built {
+        descriptor: crypto::GIT,
+        adapter: Adapter::In(&crypto::GitSignedCommit),
+    },
     pending(
         "passkey-webauthn",
         "authenticator",
@@ -163,70 +128,42 @@ pub static ALL: &[Connector] = &[
         "I0315",
         "waits for response proofs beyond Ed25519 (I0301)",
     ),
-    pending(
-        "event-webhook",
-        "transport",
-        Direction::Inbound,
-        &["generic-event-webhook", "obecny-webhook-udalosti"],
-        "I0317",
-        "not built yet",
-    ),
-    pending(
-        "scheduled-heartbeat",
-        "evidence",
-        Direction::Inbound,
-        &["pravidelny-heartbeat"],
-        "I0318",
-        "not built yet",
-    ),
-    pending(
-        "monitoring-window-observer",
-        "observer",
-        Direction::Inbound,
-        &["check-in-window-observer", "pozorovatel-okna"],
-        "I0319",
-        "not built yet",
-    ),
-    pending(
-        "provider-health-observer",
-        "observer",
-        Direction::Inbound,
-        &["pozorovatel-zdravi-poskytovatele"],
-        "I0320",
-        "not built yet",
-    ),
-    pending(
-        "distributed-node-observation",
-        "agreement",
-        Direction::Inbound,
-        &["distributed-node-agreement", "shoda-nezavislych-uzlu"],
-        "I0321",
-        "not built yet",
-    ),
-    pending(
-        "trusted-friend-attestation",
-        "attestation",
-        Direction::Inbound,
-        &["potvrzeni-od-duveryhodnych-pratel"],
-        "I0322",
-        "not built yet",
-    ),
-    pending(
-        "emergency-contact",
-        "attestation",
-        Direction::Inbound,
-        &["nouzovy-kontakt"],
-        "I0323",
-        "not built yet",
-    ),
-    pending(
-        "independent-witness",
-        "attestation",
-        Direction::Inbound,
-        &["nezavisly-svedek"],
-        "I0324",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: crypto::SIGNED_WEBHOOK,
+        adapter: Adapter::In(&crypto::SignedWebhook),
+    },
+    Connector::Built {
+        descriptor: observation::EVENT_WEBHOOK,
+        adapter: Adapter::In(&observation::EventWebhook),
+    },
+    Connector::Built {
+        descriptor: observation::HEARTBEAT,
+        adapter: Adapter::In(&observation::ScheduledHeartbeat),
+    },
+    Connector::Built {
+        descriptor: observation::WINDOW_OBSERVER,
+        adapter: Adapter::In(&observation::MonitoringWindowObserver),
+    },
+    Connector::Built {
+        descriptor: observation::PROVIDER_HEALTH,
+        adapter: Adapter::In(&observation::ProviderHealthObserver),
+    },
+    Connector::Built {
+        descriptor: observation::NODES,
+        adapter: Adapter::In(&observation::DistributedNodeObservation),
+    },
+    Connector::Built {
+        descriptor: people::FRIENDS,
+        adapter: Adapter::In(&people::FRIEND),
+    },
+    Connector::Built {
+        descriptor: people::EMERGENCY_CONTACT,
+        adapter: Adapter::In(&people::CONTACT),
+    },
+    Connector::Built {
+        descriptor: people::WITNESS,
+        adapter: Adapter::In(&people::WITNESSED),
+    },
     pending(
         "legal-document-verification",
         "evidence",
@@ -428,6 +365,10 @@ pub static ALL: &[Connector] = &[
         "I0348",
         "not built yet",
     ),
+    Connector::Built {
+        descriptor: team_notification::DESCRIPTOR,
+        adapter: Adapter::Out(&team_notification::TeamNotification),
+    },
     pending(
         "emergency-escalation",
         "notification",
