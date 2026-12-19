@@ -35,5 +35,6 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 | [safety_trig.rs](safety_trig.rs) | Safety Sessions tests of gf-model, one file per slice; this one: the engine's own trigonometry and haversine distance (I0125). |
 | [safety_unknowns.rs](safety_unknowns.rs) | What the geography cannot show stays unknown (I0130): a stale fix, an unavailable signal, a revoked permission and an implausible jump each become their own event, at a boundary too, and never an exit. |
 | [simulation_only.rs](simulation_only.rs) | The validator's simulation-only guards (I0057): this release names simulated carriers, synthetic documents and declared recipients only. Each guard refuses one mutation of the reference plan with its own code; without the guard the mutated plan would pass. |
+| [unreadable_plan.rs](unreadable_plan.rs) | A JSON value that is not a plan: the finding names the part that is not one, whichever it is. |
 
 <!-- readme-index:end -->
