@@ -239,6 +239,10 @@ id = "evidence.ignored.cycle_not_open"
 label = "Came before its cycle opened: changes nothing"
 
 [[extra.trace]]
+id = "evidence.ignored.step_not_open"
+label = "Came before its step opened: changes nothing"
+
+[[extra.trace]]
 id = "evidence.rejected."
 label = "Evidence rejected"
 +++

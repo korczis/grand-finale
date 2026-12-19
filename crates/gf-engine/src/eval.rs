@@ -2384,11 +2384,12 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
 impl<'p> Ev<'p> {
     /// What no step read is named at the time it came, or its sender could believe that it worked.
     /// A stand-down for a cycle that is not open stops nothing, whether it verifies or not (I0188);
-    /// an answer, an attestation or an acknowledgment that came before its cycle counts for nothing,
-    /// but silences no copy that comes in time (I0221). One that the trace already names (accepted,
-    /// refused, after the effect) is not named again, and a paused cycle is neither open nor closed:
-    /// it waits for a person. Like everything said on receipt it stands before what was decided in
-    /// the same second, so a trace read later only grows.
+    /// an answer, an attestation or an acknowledgment that came before its cycle counts for
+    /// nothing, but silences no copy that comes in time (I0221); one that came in its cycle before
+    /// the step that reads it opened counts for nothing either (I0232). One that the trace already
+    /// names (accepted, refused, after the effect) is not named again, and a paused cycle is
+    /// neither open nor closed: it waits for a person. Like everything said on receipt it stands
+    /// before what was decided in the same second, so a trace read later only grows.
     fn note_unread(&mut self, cycles: &[CycleSummary]) {
         let named: BTreeSet<u64> = self.events.iter().filter_map(|e| e.evidence).collect();
         let when = |t: &str| parse_instant(t).expect("the trace's own time");
@@ -2411,7 +2412,7 @@ impl<'p> Ev<'p> {
                         let said = format!("identical to an earlier entry ({what}): {but}");
                         ("evidence.duplicate", said)
                     } else {
-                        return None;
+                        ("evidence.ignored.step_not_open", self.before_its_step(e)?)
                     };
                     return Some((i, "ignored", rule.to_string(), said));
                 }
@@ -2439,6 +2440,51 @@ impl<'p> Ev<'p> {
             self.ev(at, None, None, kind, &rule, detail, Some(seq));
         }
         self.events.extend(decided);
+    }
+
+    /// What an attestation or an acknowledgment came before, when no step that reads it had opened
+    /// by the time it came (I0232). Such a statement answers a nonce the step had not asked for
+    /// yet, so only a host whose clock was behind logs one. A step reads what comes in the second
+    /// it opens; an answer is read by its window, which opens with its cycle.
+    fn before_its_step(&self, e: &Entry) -> Option<String> {
+        let when = |t: &str| parse_instant(t).expect("the trace's own time");
+        let opened = |r: &Request| match (r, e.ev) {
+            (
+                Request::Escalation {
+                    cycle, opened_at, ..
+                },
+                Evidence::Attestation { cycle: c, .. },
+            ) => cycle == c && when(opened_at) <= e.at,
+            (
+                Request::Round {
+                    cycle,
+                    action,
+                    round,
+                    opened_at,
+                    ..
+                },
+                Evidence::Ack {
+                    cycle: c,
+                    action: a,
+                    round: n,
+                    ..
+                },
+            ) => cycle == c && action == a && round == n && when(opened_at) <= e.at,
+            _ => false,
+        };
+        if self.requests.iter().any(opened) {
+            return None;
+        }
+        match e.ev {
+            // Unread, it is not verified either, so the sender it claims is not repeated.
+            Evidence::Attestation { cycle, .. } => Some(format!(
+                "attestation for cycle {cycle}, which came before the friends were asked: nothing reads it"
+            )),
+            Evidence::Ack { cycle, action, round, .. } => Some(format!(
+                "acknowledgment for round {round} of {action} in cycle {cycle}, which came before that round opened: nothing reads it"
+            )),
+            _ => None,
+        }
     }
 
     /// The first schedule slot after `open` that is not before `closed`.

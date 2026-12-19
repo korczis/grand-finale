@@ -55,6 +55,11 @@ cs = "Přišlo dřív, než se cyklus otevřel: nic nezpůsobí"
 en = "Came before its cycle opened: changes nothing"
 
 [[label]]
+id = "evidence.ignored.step_not_open"
+cs = "Přišlo dřív, než se krok otevřel: nic nezpůsobí"
+en = "Came before its step opened: changes nothing"
+
+[[label]]
 id = "evidence.ignored.activity_is_not_confirmation"
 cs = "Aktivita zaznamenána, nepotvrzuje"
 en = "Activity recorded, confirms nothing"

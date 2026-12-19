@@ -735,7 +735,7 @@ rules = ["evidence-binding", "activity-is-not-confirmation"]
 use_cases = ["forged-replies"]
 features = ["evidence-verification"]
 academy = ["confirmation-is-evidence"]
-trace = ["evidence.rejected.", "evidence.duplicate", "evidence.ignored.cycle_not_open"]
+trace = ["evidence.rejected.", "evidence.duplicate", "evidence.ignored.cycle_not_open", "evidence.ignored.step_not_open"]
 
 [entry.cs]
 title = "Důkaz odmítnut: záznam, který plán nepočítá"

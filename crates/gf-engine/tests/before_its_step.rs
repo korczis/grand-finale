@@ -1,0 +1,215 @@
+//! A signed statement that came while its cycle was open, but before the step that reads it opened,
+//! is named at the time it came and counts for nothing (I0232). A step reads what comes in the
+//! second it opens.
+
+use gf_engine::eval::{evaluate, Event, Trace};
+use gf_engine::sim::{parse_scenario, run, SimResult};
+use gf_model::crypto::{sign_statement, test_signing_key};
+use gf_model::evidence::{ack_statement, Evidence};
+use gf_model::time::{format_instant, parse_instant};
+use gf_model::validate::parse_and_validate;
+use gf_model::{LogEntry, Plan};
+
+const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures");
+const BEFORE: &str = "evidence.ignored.step_not_open";
+
+fn ran(id: &str) -> (Plan, SimResult) {
+    let read = |path: String| std::fs::read_to_string(format!("{FIXTURES}/{path}")).unwrap();
+    let s = parse_scenario(&read(format!("scenarios/{id}.scenario.json"))).unwrap();
+    let p = parse_and_validate(&read(format!("plans/{}.plan.json", s.plan)))
+        .0
+        .unwrap();
+    let r = run(&p, &s);
+    (p, r)
+}
+
+/// The trace of `log` at the end of the run, its entries numbered in the order they came. Read at
+/// any earlier moment, and in the second each entry came, it is the beginning of this one.
+fn traced(p: &Plan, r: &SimResult, mut log: Vec<LogEntry>) -> (Trace, Vec<LogEntry>) {
+    log.sort_by_key(|e| parse_instant(&e.at).unwrap());
+    for (i, e) in log.iter_mut().enumerate() {
+        e.seq = i as u64;
+    }
+    let whole = evaluate(p, &log, parse_instant(&r.trace.now).unwrap());
+    let moments = whole
+        .events
+        .iter()
+        .map(|e| &e.at)
+        .chain(log.iter().map(|e| &e.at));
+    for at in moments {
+        let t = evaluate(p, &log, parse_instant(at).unwrap());
+        assert_eq!(t.events[..], whole.events[..t.events.len()], "at {at}");
+    }
+    (whole, log)
+}
+
+fn before(t: &Trace) -> Vec<&Event> {
+    t.events.iter().filter(|e| e.rule == BEFORE).collect()
+}
+
+/// What the plan decided, without the log positions that an entry moved in front of others shifts.
+fn decisions(t: &Trace) -> Vec<(&str, &str, &str, &str)> {
+    let decided = t.events.iter().filter(|e| e.rule != BEFORE);
+    decided
+        .map(|e| {
+            (
+                e.at.as_str(),
+                e.kind.as_str(),
+                e.rule.as_str(),
+                e.detail.as_str(),
+            )
+        })
+        .collect()
+}
+
+/// The trusted person's attestation, the second the friends were asked, and the log without it.
+fn attestation(r: &SimResult) -> (LogEntry, i64, Vec<LogEntry>) {
+    let said = r
+        .log
+        .iter()
+        .find(|e| matches!(e.evidence, Evidence::Attestation { .. }));
+    let said = said.expect("the trusted person attests").clone();
+    let asked = r
+        .trace
+        .events
+        .iter()
+        .find(|e| e.rule == "attestation.escalated")
+        .unwrap();
+    let rest = r
+        .log
+        .iter()
+        .filter(|e| e.seq != said.seq)
+        .cloned()
+        .collect();
+    (said, parse_instant(&asked.at).unwrap(), rest)
+}
+
+#[test]
+fn an_attestation_before_the_friends_are_asked_is_named_and_counts_for_nothing() {
+    let (p, r) = ran("trusted-person-reaches");
+    let (said, asked, rest) = attestation(&r);
+    let Evidence::Attestation { cycle, .. } = said.evidence else {
+        unreachable!()
+    };
+    assert_eq!(
+        r.trace.cycles[cycle as usize].result, "confirmed",
+        "the run turns on it"
+    );
+    let early = asked - 1;
+    let opened = parse_instant(&r.trace.cycles[cycle as usize].opened_at).unwrap();
+    assert!(opened <= early, "its cycle is open when it comes");
+
+    let mut moved = said.clone();
+    moved.at = format_instant(early);
+    let (t, log) = traced(&p, &r, rest.iter().cloned().chain([moved]).collect());
+    let (without, _) = traced(&p, &r, rest);
+
+    let named = before(&t);
+    assert_eq!(named.len(), 1, "named once");
+    let entry = log
+        .iter()
+        .find(|e| matches!(e.evidence, Evidence::Attestation { .. }))
+        .unwrap();
+    assert_eq!(
+        (named[0].at.as_str(), named[0].kind.as_str()),
+        (entry.at.as_str(), "ignored")
+    );
+    assert_eq!(named[0].evidence, Some(entry.seq));
+    assert!(
+        named[0].detail.contains("before the friends were asked"),
+        "{}",
+        named[0].detail
+    );
+    // It counts for nothing: the plan does what it does without it, and the cycle is not confirmed.
+    assert_eq!(decisions(&t), decisions(&without));
+    assert_eq!((&t.status, &t.cycles), (&without.status, &without.cycles));
+    assert_ne!(t.cycles[cycle as usize].result, "confirmed");
+}
+
+#[test]
+fn an_attestation_in_the_second_the_friends_are_asked_is_read() {
+    let (p, r) = ran("trusted-person-reaches");
+    let (said, asked, rest) = attestation(&r);
+    let mut moved = said.clone();
+    moved.at = format_instant(asked);
+    let (t, log) = traced(&p, &r, rest.into_iter().chain([moved]).collect());
+    assert!(before(&t).is_empty(), "{:?}", before(&t));
+    let entry = log
+        .iter()
+        .find(|e| matches!(e.evidence, Evidence::Attestation { .. }))
+        .unwrap();
+    let read = t
+        .events
+        .iter()
+        .find(|e| e.evidence == Some(entry.seq))
+        .unwrap();
+    assert_eq!(
+        (read.kind.as_str(), read.rule.as_str()),
+        ("accepted", "attestation.contact")
+    );
+    assert_eq!(t.cycles[0].result, "confirmed");
+}
+
+#[test]
+fn an_acknowledgment_before_its_round_opens_is_named_and_counts_for_nothing() {
+    let (p, r) = ran("silent-release");
+    // As the run stands, coord.c acknowledges in the second the other two agree. Its round was
+    // open, so this rule does not name it.
+    assert!(before(&r.trace).is_empty(), "{:?}", before(&r.trace));
+    let c = r.log.iter().find(|e| match &e.evidence {
+        Evidence::Ack { coordinator, .. } => coordinator == "coord.c",
+        _ => false,
+    });
+    let c = c.unwrap();
+    let Evidence::Ack {
+        cycle,
+        action,
+        evidence_position,
+        deadline,
+        vote,
+        ..
+    } = c.evidence.clone()
+    else {
+        unreachable!()
+    };
+    // The same coordinator, signing for round 1 while round 0 runs: round 0 agrees without it, so
+    // round 1 never opens.
+    let round = 1;
+    let digest = &r.trace.plan_digest;
+    let st = ack_statement(
+        digest,
+        cycle,
+        &action,
+        round,
+        evidence_position,
+        &deadline,
+        "coord.c",
+        vote,
+    );
+    let signature = sign_statement(&test_signing_key("coord.c"), &st);
+    let mut next = c.clone();
+    next.evidence = Evidence::Ack {
+        coordinator: "coord.c".into(),
+        cycle,
+        action: action.clone(),
+        round,
+        evidence_position,
+        deadline,
+        vote,
+        signature,
+    };
+    let (t, log) = traced(&p, &r, r.log.iter().cloned().chain([next]).collect());
+
+    let named = before(&t);
+    assert_eq!(named.len(), 1, "named once");
+    let entry = log.last().unwrap();
+    assert_eq!(
+        (named[0].at.as_str(), named[0].evidence),
+        (entry.at.as_str(), Some(entry.seq))
+    );
+    let detail = &named[0].detail;
+    assert!(detail.contains(&format!("round 1 of {action}")), "{detail}");
+    assert!(detail.contains("before that round opened"), "{detail}");
+    assert_eq!(decisions(&t), decisions(&r.trace));
+    assert_eq!((&t.status, &t.cycles), (&r.trace.status, &r.trace.cycles));
+}
