@@ -269,7 +269,7 @@
         </article>
         {% endif %}
       {% endfor %}
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-personas>
+      <ul class="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" data-personas>
         {% for a in ex.audiences %}{% if not loop.first %}
         <li class="flex min-w-0" data-persona="{{ a.id }}" data-need="{{ a.need }}" x-show="shown('{{ a.run.state }}', '{{ a.need }}')">
           <article class="gf-story-card gf-card group relative flex w-full flex-col shadow-xs transition hover:border-brand hover:shadow-md has-[[data-read-story]:focus-visible]:ring-4 has-[[data-read-story]:focus-visible]:ring-brand-medium motion-reduce:transition-none" x-data="{ open: false }">
