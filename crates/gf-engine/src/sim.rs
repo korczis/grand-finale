@@ -36,8 +36,27 @@ pub struct Scenario {
     pub events: Vec<SimEvent>,
     #[serde(default)]
     pub coordinators: BTreeMap<String, Behavior>,
+    /// What the simulated carrier reports about each effect it is given (semantics 2). Absent:
+    /// it reports nothing, as before delivery states existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<Delivery>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub expect: Option<Expect>,
+}
+
+/// How the simulated carrier answers an effect (ADR 0019 decision 8).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Delivery {
+    /// It acknowledges the delivery.
+    Acknowledged,
+    /// It reports a failure; a declared fallback is then acknowledged.
+    Failed,
+    /// It cannot say whether the delivery arrived.
+    Unclear,
+    /// It reports a failure, the fallback is acknowledged, and the first delivery is acknowledged
+    /// late after all.
+    LateAck,
 }
 
 /// One thing a simulated party does, `after` the opening of `cycle`. (Unknown fields are refused by
@@ -69,8 +88,13 @@ pub enum Act {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
-    /// Someone re-submits the principal's valid response from an earlier cycle.
-    Replay { channel: String, of_cycle: u32 },
+    /// Someone re-submits the principal's valid response (or duress reply) from an earlier cycle.
+    Replay {
+        channel: String,
+        of_cycle: u32,
+        #[serde(default, skip_serializing_if = "is_false")]
+        duress: bool,
+    },
     /// A mail scanner or preview bot fetches the challenge link.
     LinkFetch { channel: String },
     /// Routine activity: a commit, a scheduled post, a hashtag, a chain transaction.
@@ -105,12 +129,45 @@ pub enum Act {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
+    /// The principal sends the reply agreed for duress to this cycle's challenge (semantics 2).
+    Duress {
+        channel: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
+    /// A verifier's key is revoked, signed by that key or (`by: principal`) by the principal.
+    Revoke {
+        verifier: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        by: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
+    /// The revocation feed reports for [after, after + span), received once it can be true or
+    /// later, like a channel report.
+    RevocationStatus {
+        span: String,
+        #[serde(default = "yes")]
+        complete: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        received: Option<String>,
+    },
+    /// A listed friend attests contact for a corroborated stand-down of this cycle.
+    Corroborate {
+        friend: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
     /// Garbage on an input channel.
     Malformed { reason: String },
 }
 
 fn yes() -> bool {
     true
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 /// How a simulated coordinator node behaves.
@@ -226,6 +283,7 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
     let mut pending: Vec<Pending> = Vec::new();
     let mut done_events: BTreeSet<usize> = BTreeSet::new();
     let mut done_rounds: BTreeSet<(u32, String, u32)> = BTreeSet::new();
+    let mut delivered: BTreeSet<String> = BTreeSet::new();
     let mut unmaterialized: BTreeMap<usize, String> = BTreeMap::new();
     let mut log;
     let mut trace;
@@ -239,6 +297,11 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
         }
         if at_window_ends(&trace, &mut pending) {
             continue;
+        }
+        if let Some(d) = scenario.delivery {
+            if deliveries(d, &trace, &mut delivered, &mut pending) {
+                continue;
+            }
         }
         let opened: BTreeMap<u32, Instant> = trace
             .cycles
@@ -445,6 +508,45 @@ fn at_window_ends(trace: &Trace, pending: &mut Vec<Pending>) -> bool {
     split
 }
 
+/// What the simulated carrier reports about every effect the trace gives that it has not answered
+/// yet. True when it said something.
+fn deliveries(
+    d: Delivery,
+    trace: &Trace,
+    delivered: &mut BTreeSet<String>,
+    pending: &mut Vec<Pending>,
+) -> bool {
+    const REQUESTS: [&str; 2] = ["simulated_challenge", "simulated_escalation_notice"];
+    let mut said = false;
+    for (j, i) in trace.intents.iter().enumerate() {
+        if REQUESTS.contains(&i.kind.as_str()) || !delivered.insert(i.effect_id.clone()) {
+            continue;
+        }
+        let at = parse_instant(&i.at).expect("the trace's own time");
+        let report = |state, after: i64| Pending {
+            at: at + after,
+            order: 2_000_000 + j as u64,
+            ev: Evidence::Delivery {
+                effect: i.effect_id.clone(),
+                state,
+            },
+        };
+        let fallback = i.kind == "simulated_fallback";
+        match d {
+            _ if fallback => pending.push(report(DeliveryState::Acknowledged, 600)),
+            Delivery::Acknowledged => pending.push(report(DeliveryState::Acknowledged, 600)),
+            Delivery::Failed => pending.push(report(DeliveryState::Failed, 600)),
+            Delivery::Unclear => pending.push(report(DeliveryState::Unclear, 600)),
+            Delivery::LateAck => {
+                pending.push(report(DeliveryState::Failed, 600));
+                pending.push(report(DeliveryState::Acknowledged, 3 * 3600));
+            }
+        }
+        said = true;
+    }
+    said
+}
+
 fn to_log(pending: &mut [Pending]) -> Vec<LogEntry> {
     pending.sort_by(|a, b| a.at.cmp(&b.at).then(a.order.cmp(&b.order)));
     pending
@@ -497,7 +599,11 @@ fn materialize(
         })
     };
     let principal = plan.principal.verifier.clone();
-    let response = |cycle: u32, channel: &str, tamper: Option<&str>| -> Result<Evidence, Missing> {
+    let response = |cycle: u32,
+                    channel: &str,
+                    tamper: Option<&str>,
+                    duress: bool|
+     -> Result<Evidence, Missing> {
         let (mut nonce, mut purpose, _, mut expires_at) = challenge(cycle)
             .ok_or_else(|| Missing::Request(format!("no challenge was issued in cycle {cycle}")))?;
         let mut stmt_digest = digest.to_string();
@@ -521,7 +627,12 @@ fn materialize(
             Some("bad_proof") => {}
             Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
         }
-        let st = response_statement(
+        let statement = if duress {
+            duress_statement
+        } else {
+            response_statement
+        };
+        let st = statement(
             &plan.id,
             &stmt_digest,
             ev_cycle,
@@ -551,8 +662,103 @@ fn materialize(
         })
     };
     let ev = match &e.act {
-        Act::Confirm { channel, tamper } => response(e.cycle, channel, tamper.as_deref())?,
-        Act::Replay { channel, of_cycle } => response(*of_cycle, channel, None)?,
+        Act::Confirm { channel, tamper } => response(e.cycle, channel, tamper.as_deref(), false)?,
+        Act::Duress { channel, tamper } => response(e.cycle, channel, tamper.as_deref(), true)?,
+        Act::Replay {
+            channel,
+            of_cycle,
+            duress,
+        } => response(*of_cycle, channel, None, *duress)?,
+        Act::Revoke {
+            verifier,
+            by,
+            tamper,
+        } => {
+            let signer = match (by.as_deref(), tamper.as_deref()) {
+                (_, Some("wrong_key")) => "key.attacker".to_string(),
+                (_, Some(t)) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
+                (Some("principal"), None) => principal.clone(),
+                (Some(other), None) => other.to_string(),
+                (None, None) => verifier.clone(),
+            };
+            let st = revoke_statement(&plan.id, digest, verifier);
+            Evidence::Revocation {
+                verifier: verifier.clone(),
+                signature: sign_statement(&test_signing_key(&signer), &st),
+            }
+        }
+        Act::RevocationStatus {
+            span,
+            complete,
+            received,
+        } => {
+            let to = at + parse_span(span).map_err(|x| x.0)?;
+            let said = match received {
+                Some(after) => open + parse_span(after).map_err(|x| x.0)?,
+                None => to,
+            };
+            if said < to && *complete {
+                return Err(Missing::Invalid(format!(
+                    "complete revocation data cannot be received at {}: it is true only from {} on",
+                    format_instant(said),
+                    format_instant(to)
+                )));
+            }
+            return Ok(vec![(
+                said,
+                Evidence::RevocationStatus {
+                    from: format_instant(at),
+                    to: format_instant(to),
+                    complete: *complete,
+                },
+            )]);
+        }
+        Act::Corroborate { friend, tamper } => {
+            let (nonce, expires_at) = trace
+                .requests
+                .iter()
+                .find_map(|r| match r {
+                    Request::Corroboration {
+                        cycle,
+                        nonce,
+                        expires_at,
+                        ..
+                    } if *cycle == e.cycle => Some((nonce.clone(), expires_at.clone())),
+                    _ => None,
+                })
+                .ok_or_else(|| {
+                    Missing::Request(format!(
+                        "no corroboration was requested in cycle {}",
+                        e.cycle
+                    ))
+                })?;
+            let basis = sha256_tagged(format!("synthetic basis of contact by {friend}").as_bytes());
+            let (mut n, mut signer) = (nonce, friend.clone());
+            match tamper.as_deref() {
+                None => {}
+                Some("wrong_nonce") => n = "00000000000000000000000000000000".into(),
+                Some("wrong_key") => signer = "key.attacker".into(),
+                Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
+            }
+            let st = attestation_statement(
+                digest,
+                e.cycle,
+                &n,
+                friend,
+                Observation::Contact,
+                &basis,
+                &expires_at,
+            );
+            Evidence::Attestation {
+                friend: friend.clone(),
+                cycle: e.cycle,
+                nonce: n,
+                observation: Observation::Contact,
+                basis_digest: basis,
+                expires_at,
+                signature: sign_statement(&test_signing_key(&signer), &st),
+            }
+        }
         Act::LinkFetch { channel } => Evidence::LinkFetch {
             channel: channel.clone(),
         },
