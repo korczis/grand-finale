@@ -79,7 +79,21 @@ const HANDLERS = {
   async validate_plan({ plan }, { ask }) {
     const r = await ask('validate', { plan });
     const issues = (list) => list.map(({ code, path, message }) => ({ code, path, message }));
-    return { ok: r.ok, digest: r.digest, authorization: r.authorization.state, errors: issues(r.errors), warnings: issues(r.warnings) };
+    const { soonest, waits } = r.inferred;
+    // The same question in the form AlgoGlyph's own server reads: a client that has it connected
+    // can ask there and compare. Nothing is called from here.
+    const question = ({ action, route }) => ({
+      tool: 'algoglyph_graph_dijkstra',
+      arguments: { input: { kind: 'graph', graph: { edges: waits } }, params: { start: route[0].node, target: action } },
+    });
+    return {
+      ok: r.ok,
+      digest: r.digest,
+      authorization: r.authorization.state,
+      errors: issues(r.errors),
+      warnings: issues(r.warnings),
+      soonest: soonest.map((s) => ({ ...s, second_opinion: question(s) })),
+    };
   },
 
   async simulate_scenario({ scenario, until, lang }, ctx) {

@@ -535,7 +535,7 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
-description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest and whether it is authorized. The plan is neither sent nor stored."
+description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
 name = "validate_plan"
 title = "Check a plan"
 
@@ -806,6 +806,7 @@ endpoints_text = "Every kind has a list and one document per entry in it. The co
 entries = "Entries"
 example = "Example"
 failed = "The tool refused:"
+full_text = "The text of every page in one file"
 index = "Index of every entry"
 invalid = "The plan has errors:"
 list = "List as JSON"

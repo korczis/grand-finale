@@ -6,7 +6,39 @@
       "id": "gf->algoglyph",
       "outcome": "Cargo dependency",
       "to": "algoglyph",
-      "to_label": "AlgoGlyph (Kahn's order, rev bc0e3f0)"
+      "to_label": "AlgoGlyph (rev bc0e3f0)"
+    },
+    {
+      "from": "algoglyph",
+      "from_label": "AlgoGlyph (rev bc0e3f0)",
+      "id": "algoglyph->order",
+      "outcome": "Kahn's algorithm",
+      "to": "order",
+      "to_label": "The order of steps and the check for cycles"
+    },
+    {
+      "from": "algoglyph",
+      "from_label": "AlgoGlyph (rev bc0e3f0)",
+      "id": "algoglyph->soonest",
+      "outcome": "Dijkstra's algorithm",
+      "to": "soonest",
+      "to_label": "The least time to an effect"
+    },
+    {
+      "from": "algoglyph",
+      "from_label": "AlgoGlyph (rev bc0e3f0)",
+      "id": "algoglyph->smooth",
+      "outcome": "the One Euro filter",
+      "to": "smooth",
+      "to_label": "Smoothing of positions"
+    },
+    {
+      "from": "soonest",
+      "from_label": "The least time to an effect",
+      "id": "soonest->second-opinion",
+      "outcome": "the same question for AlgoGlyph's server",
+      "to": "second-opinion",
+      "to_label": "A second opinion over MCP"
     },
     {
       "from": "majordomus",
@@ -49,13 +81,79 @@
       "kind": "component",
       "kind_name": "Component",
       "kind_text": "Code that computes or checks something.",
-      "label": "AlgoGlyph (Kahn's order, rev bc0e3f0)",
-      "outcomes": [],
+      "label": "AlgoGlyph (rev bc0e3f0)",
+      "outcomes": [
+        "Kahn's algorithm",
+        "Dijkstra's algorithm",
+        "the One Euro filter"
+      ],
       "source": "Cargo.toml",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "AlgoGlyph (Kahn's order, rev bc0e3f0)",
+      "sub": "AlgoGlyph (rev bc0e3f0)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "order",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "The order of steps and the check for cycles",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The order of steps and the check for cycles",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "soonest",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "The least time to an effect",
+      "outcomes": [
+        "the same question for AlgoGlyph's server"
+      ],
+      "source": "crates/gf-model/src/soonest.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/soonest.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The least time to an effect",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "smooth",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Smoothing of positions",
+      "outcomes": [],
+      "source": "crates/gf-model/src/safety/smooth.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/safety/smooth.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Smoothing of positions",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "second-opinion",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "A second opinion over MCP",
+      "outcomes": [],
+      "source": "site/static/js/gf-tools.js",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/site/static/js/gf-tools.js",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A second opinion over MCP",
       "terminal": true,
       "unwired": []
     },

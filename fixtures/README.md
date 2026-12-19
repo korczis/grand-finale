@@ -13,6 +13,7 @@ Synthetic inputs the tests, the simulator and the site share: plans, Rhai polici
 
 | Folder | What it holds |
 |---|---|
+| [algoglyph/](algoglyph/README.md) | Answers AlgoGlyph's own MCP server gave to the questions validate_plan hands over, kept as they came. |
 | [plans/](plans/README.md) | Fixture plans (grand-finale.plan/v1), signed with the published test keys by cargo xtask gen. |
 | [policies/](policies/README.md) | Rhai policy modules that cargo xtask gen embeds into the fixture plans. |
 | [safety/](safety/README.md) | Safety Session fixtures (ADR 0015): signed synthetic sessions, their scenarios and the recorded traces CI replays. |

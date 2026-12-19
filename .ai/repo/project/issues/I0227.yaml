@@ -1,0 +1,32 @@
+id: I0227
+milestone: M015
+title: "A second opinion on the least time: the question AlgoGlyph's own server can answer"
+slug: least-time-second-opinion
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "validate_plan, in the browser and over MCP, returns the least time to each effect and a ready question for AlgoGlyph's MCP tool, so that a client can have the time found again by another implementation."
+why: "The owner, 2026-12-18: AlgoGlyph 'ruznymi zpusoby (optional, various channels, tech demo, ale udrzitelne ...)'. The second channel after I0225: optional, on the client's side, with no call from the site. On 2026-12-18 the real server gave the same route and the same 777600 seconds for the journalist plan."
+scope:
+  - "crates/gf-model/"
+  - "registry/tools.toml"
+  - "registry/architecture.toml"
+  - "xtask/src/site.rs"
+  - "site/static/js/gf-tools.js"
+  - "scripts/tools.test.mjs"
+  - "fixtures/algoglyph/"
+  - "docs/wiki/"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+depends_on: [I0225]
+acceptance_criteria:
+  - "The question equals the one AlgoGlyph's server answered, and our time and route equal its answer"
+  - "The tool asks nothing of AlgoGlyph: it returns data only, and the site makes no request to it"
+  - "The ecosystem page shows every use of AlgoGlyph with its source, and a test refuses a use it does not show"
+  - "A plan the validator refuses gets no time and no question"
+validation:
+  - "cargo test -p gf-model"
+  - "node --test scripts/tools.test.mjs"
+evidence_required:
+  - "the served commit and the tool run in a real browser on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

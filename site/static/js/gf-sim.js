@@ -564,6 +564,11 @@
         if (this.said) this.heard = new Set(this.said.sections.flatMap((s) => s.lines.map((l) => l.text)));
         this.said = this.report.digest && this.words.say_h ? call({ op: 'describe', plan: this.plan, words: this.words }) : null;
       },
+      /** Mark the route a sentence speaks of in the graph, until the next edit or run. */
+      show(path) {
+        window.dispatchEvent(new CustomEvent('gf:trace', { detail: { cycles: [{ path }] } }));
+        this.$root.querySelector('[data-editor="graph"]').scrollIntoView({ block: 'start' });
+      },
       changed(text) {
         return this.heard !== null && !this.heard.has(text);
       },

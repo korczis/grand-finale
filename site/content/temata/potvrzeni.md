@@ -349,7 +349,7 @@ at = "otazky/"
 title = "Otázky"
 
 [[extra.groups.items]]
-description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
+description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé, provozovatel a vztah k závěti."
 path = "otazky/"
 title = "Otázky"
 
