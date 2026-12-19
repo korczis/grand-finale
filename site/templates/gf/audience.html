@@ -26,14 +26,14 @@
 {% include "gf/parts/views.html" %}
 <div id="view-story" data-view="story" x-show="view === 'story'" :role="'tabpanel'" aria-label="{{ trans(key='view_story', lang=lang) }}">
 <section class="gf-section" aria-labelledby="helps">
-  <h2 id="helps" class="gf-h2">{{ trans(key="how_helps", lang=lang) }}</h2>
+  <h2 id="helps" class="gf-h2"><a href="#helps" class="gf-heading-link">{{ trans(key="how_helps", lang=lang) }}</a></h2>
   <p class="mt-3 text-lg text-body">{{ ex.helps }}</p>
 </section>
 
 <section class="gf-section" aria-labelledby="story">
   <div class="grid items-center gap-6 lg:grid-cols-2">
     <div>
-      <h2 id="story" class="gf-h2">{{ trans(key="story", lang=lang) }}</h2>
+      <h2 id="story" class="gf-h2"><a href="{{ base }}{{ ex.use_case.path }}" class="gf-heading-link">{{ trans(key="story", lang=lang) }}</a></h2>
       <p class="mt-3 text-lg leading-relaxed text-body" data-paragraph>{{ ex.story.paragraph }}</p>
       <p class="mt-4"><a href="#view-a4" @click.prevent="look('a4')" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-a4>{{ trans(key="story_open_a4", lang=lang) }} →</a></p>
     </div>
@@ -54,7 +54,7 @@
 {%- endif %}
 
 <section class="gf-panel border-s-4 border-s-brand gf-section" id="decision" aria-labelledby="decision-h">
-  <h2 id="decision-h" class="gf-h2-box">{{ trans(key="decision", lang=lang) }}</h2>
+  <h2 id="decision-h" class="gf-h2-box"><a href="#decision-h" class="gf-heading-link">{{ trans(key="decision", lang=lang) }}</a></h2>
   <p class="mt-2 text-body">{{ ex.decision }}</p>
   <div class="mt-4 flex flex-wrap gap-3">
     <a href="{{ base }}{{ ex.cta.path }}" class="inline-flex min-h-11 items-center rounded-base border border-brand px-4 text-base sm:text-sm font-medium text-fg-brand hover:bg-brand-softer dark:hover:bg-brand-soft">{{ trans(key="open_simulation", lang=lang) }}</a>
@@ -63,11 +63,11 @@
 </section>
 
 <section class="gf-section" aria-labelledby="cons">
-  <h2 id="cons" class="gf-h2">{{ trans(key="consequences", lang=lang) }}</h2>
+  <h2 id="cons" class="gf-h2"><a href="#cons" class="gf-heading-link">{{ trans(key="consequences", lang=lang) }}</a></h2>
   <div class="mt-4 grid gap-4 md:grid-cols-3">
     {%- for c in ex.consequences %}
     <div class="gf-panel" data-consequence="{{ c.key }}">
-      <h3 class="flex items-center gap-2 font-semibold text-heading"><span aria-hidden="true">{% if c.key == "confirm" %}✓{% elif c.key == "unknown" %}?{% else %}◆{% endif %}</span>{{ c.label }}</h3>
+      <h3 id="when-{{ c.key }}" class="flex items-center gap-2 font-semibold text-heading"><a href="#when-{{ c.key }}" class="gf-heading-link inline-flex items-center gap-2"><span aria-hidden="true">{% if c.key == "confirm" %}✓{% elif c.key == "unknown" %}?{% else %}◆{% endif %}</span>{{ c.label }}</a></h3>
       <p class="mt-2 text-base sm:text-sm text-body">{{ c.text }}</p>
     </div>
     {%- endfor %}
@@ -75,7 +75,7 @@
 </section>
 
 <section class="gf-section" aria-labelledby="not-yet">
-  <h2 id="not-yet" class="gf-h2">{{ trans(key="not_yet", lang=lang) }}</h2>
+  <h2 id="not-yet" class="gf-h2"><a href="#not-yet" class="gf-heading-link">{{ trans(key="not_yet", lang=lang) }}</a></h2>
   <p class="mt-3 border-s-4 border-default ps-4 text-lg font-medium text-heading" data-own-limit>{{ ex.limit }}</p>
   <dl class="mt-4 divide-y divide-default rounded-base border border-default bg-neutral-primary">
     {%- for l in ex.limits %}
@@ -93,10 +93,10 @@
     <p class="gf-kicker">{{ trans(key="template", lang=lang) }}</p>
     <span class="inline-flex items-center rounded-base border border-default bg-neutral-primary px-2 py-0.5 text-xs font-medium text-heading" data-status="{{ t.status }}">{{ t.status_label }}</span>
   </div>
-  <h2 id="template-{{ t.id }}-h" class="gf-h2 mt-2">{{ t.title }}</h2>
+  <h2 id="template-{{ t.id }}-h" class="gf-h2 mt-2"><a href="#template-{{ t.id }}-h" class="gf-heading-link">{{ t.title }}</a></h2>
   <p class="mt-3 text-lg text-body" data-template-persona>{{ t.persona }}</p>
   <p class="mt-3 text-base text-body" data-template-status>{{ trans(key="template_status_note", lang=lang) }}</p>
-  <h3 class="mt-6 text-lg font-semibold text-heading">{{ trans(key="template_steps", lang=lang) }}</h3>
+  <h3 id="template-{{ t.id }}-steps" class="mt-6 text-lg font-semibold text-heading"><a href="#template-{{ t.id }}-steps" class="gf-heading-link">{{ trans(key="template_steps", lang=lang) }}</a></h3>
   <ol class="mt-3 grid gap-3 md:grid-cols-2" data-template-steps>
     {%- for s in t.steps %}
     <li class="gf-card flex min-w-0 gap-3" data-node="{{ s.node }}" data-kind="{{ s.kind }}"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="min-w-0"><span class="block text-sm font-medium text-heading">{{ s.kind_name }}</span><span class="block break-words text-body">{{ s.text }}</span></span></li>

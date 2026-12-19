@@ -91,7 +91,9 @@ for (const journey of [
 
     const cases = page.locator('#use-cases + ul');
     await expect(cases.locator(`a[data-scenario-simulation][href^="${BASE + simulation}?step="]`)).toBeVisible();
-    await cases.locator(`a[href="${BASE + scenario}"]`).click();
+    // The card's title leads to the scenario, and so does its last link.
+    await expect(cases.locator(`a[href="${BASE + scenario}"]`)).toHaveCount(2);
+    await cases.locator(`h3 a[href="${BASE + scenario}"]`).click();
     await expect(page).toHaveURL(BASE + scenario);
     await page.locator(`main header a[href="${BASE + simulation}"]`).click();
     await expect(page).toHaveURL(BASE + simulation);

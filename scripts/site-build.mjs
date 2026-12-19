@@ -101,6 +101,9 @@ run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
 const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFileSync(path.join(SITE, 'site-kit.json'), 'utf8')).site;
 run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
+// Every heading leads to its page, on every page (rule project.every-heading-and-card-leads-to-its-page).
+run('node', ['--test', '--test-reporter=dot', 'scripts/headings.test.mjs']);
+run('node', ['scripts/headings.mjs', OUT, '--site', site]);
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });
 run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--bar', 'site/page-bar.json', '--json', 'target/page-inventory.json', '--md', 'target/page-inventory.md']);
 run('node', ['scripts/api-gate.mjs', OUT, '--site', site]);

@@ -1,0 +1,32 @@
+id: I0230
+milestone: M013
+title: "Every heading of every page leads to its page"
+slug: every-heading-leads-to-its-page
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every h2 and h3 inside <main> of every page in the sitemap is a link: to the page that tells more where one exists, and to its own anchor only where none does."
+why: "The owner's /loop message of 2026-12-18 asks that cards, links and titles lead somewhere and that the pages be consistent, templated and enforced. I0217 covers the simulation pages and the connector hubs. On the build of a4a2b7f9, 8746 of 9672 headings on the 522 pages of the sitemap were no link."
+scope:
+  - "site/templates/"
+  - "scripts/headings.mjs"
+  - "scripts/headings.test.mjs"
+  - "scripts/site-build.mjs"
+  - "scripts/README.md"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+  - ".ai/repo/project/issues/I0230.yaml"
+depends_on: [I0217]
+acceptance_criteria:
+  - "The site build reads every page of the sitemap and refuses a heading of <main> that is not a link, by page and heading; on the build of a4a2b7f9 it refuses"
+  - "A heading that links to its own page is refused when another page of that language carries its name"
+  - "Every target is a page or a file of the build, and an anchor target exists on its page"
+  - "The title of a shared list of links leads to the hub of what it lists, derived from the list's id in one template"
+  - "project.every-heading-and-card-leads-to-its-page has a new version that covers every page"
+validation:
+  - "node --test scripts/headings.test.mjs"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit, and scripts/headings.mjs over the pages production serves"
+created_at: 2026-12-18
+updated_at: 2026-12-18

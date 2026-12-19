@@ -9,7 +9,7 @@
 </header>
 {% include "gf/parts/moments.html" %}
 <section id="pages" class="gf-section" aria-labelledby="pages-h" x-data="filter">
-  <h2 id="pages-h" class="gf-h2">{{ trans(key="topic_pages", lang=lang) }}</h2>
+  <h2 id="pages-h" class="gf-h2"><a href="#pages-h" class="gf-heading-link">{{ trans(key="topic_pages", lang=lang) }}</a></h2>
   <div x-cloak class="mt-4">
     <label for="topic-filter" class="mb-2 block text-base font-medium text-heading">{{ trans(key="filter_label", lang=lang) }}</label>
     <input id="topic-filter" type="search" x-model="q" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand">

@@ -38,7 +38,7 @@ test('journey 3: home → journalists → evidence transfer → detection → re
   await expect(page).toHaveURL(/\/en\/connectors\/detection\/[^/]+\/$/);
   await page.goBack();
   // Release policy: the use case names the rules that gate the release.
-  await page.locator(`#use-cases + ul a[href="${BASE}en/use-cases/confidential-bundle-release/"]`).click();
+  await page.locator(`#use-cases + ul h3 a[href="${BASE}en/use-cases/confidential-bundle-release/"]`).click();
   await page.locator('#rules ~ * a[href$="/en/rules/hold-and-stand-down/"]').first().click();
   await expect(page).toHaveURL(`${BASE}en/rules/hold-and-stand-down/`);
   // The workflow: the rule leads to the exact step where it decides.

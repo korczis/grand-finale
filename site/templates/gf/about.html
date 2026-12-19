@@ -20,14 +20,14 @@
 {%- for d in ex.short %}
 <section id="{{ d.id }}" class="gf-panel gf-section" aria-labelledby="{{ d.id }}-h" x-data="{ done: false }">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <h2 id="{{ d.id }}-h" class="gf-h2-box">{{ d.label }}</h2>
+    <h2 id="{{ d.id }}-h" class="gf-h2-box"><a href="#{{ d.id }}-h" class="gf-heading-link">{{ d.label }}</a></h2>
     <button type="button" x-cloak @click="navigator.clipboard.writeText($refs.text.textContent).then(() => { done = true; setTimeout(() => done = false, 2500) })" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-no-print data-copy="{{ d.id }}"><span x-text="done ? '{{ trans(key='about_copied', lang=lang) }}' : '{{ trans(key='about_copy', lang=lang) }}'" aria-live="polite">{{ trans(key="about_copy", lang=lang) }}</span><span class="sr-only">: {{ d.label }}</span></button>
   </div>
   <p x-ref="text" class="mt-4 text-body {% if loop.first %}text-2xl font-semibold leading-snug text-heading md:text-3xl{% elif loop.index == 2 %}text-xl leading-relaxed{% else %}text-lg leading-relaxed{% endif %}" data-text="{{ d.id }}">{{ d.text }}</p>
 </section>
 {%- endfor %}
 <section class="gf-section" aria-labelledby="facts-h">
-  <h2 id="facts-h" class="gf-h2 mb-3">{{ trans(key="about_facts", lang=lang) }}</h2>
+  <h2 id="facts-h" class="gf-h2 mb-3"><a href="#facts-h" class="gf-heading-link">{{ trans(key="about_facts", lang=lang) }}</a></h2>
   <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-facts>
     {%- for f in ex.facts %}
     <li><a href="{{ base }}{{ f.path }}" class="gf-panel flex h-full flex-col hover:border-brand"><span class="text-3xl font-extrabold text-heading">{{ f.n }}</span><span class="mt-1 text-base text-body">{{ f.label }}</span></a></li>
@@ -35,7 +35,7 @@
   </ul>
 </section>
 <section id="page" class="gf-section" aria-labelledby="page-h">
-  <h2 id="page-h" class="gf-h2 mb-4">{{ ex.page.label }}</h2>
+  <h2 id="page-h" class="gf-h2 mb-4"><a href="#page-h" class="gf-heading-link">{{ ex.page.label }}</a></h2>
   <article class="format format-lg format-blue dark:format-invert" data-about-page>{{ ctx.content | safe }}</article>
 </section>
 <a href="{{ base }}{{ ex.paper_link.path }}" class="gf-panel gf-section block border-brand bg-brand-softer hover:bg-brand-soft" data-paper-link>

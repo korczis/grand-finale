@@ -17,7 +17,7 @@
 {%- if ex.groups is defined %}
 {%- for g in ex.groups %}
 <section class="gf-section" aria-labelledby="{{ g.id }}" data-task-group>
-  <h2 id="{{ g.id }}" class="gf-h2 mb-4"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %}>{{ g.title }}</h2>
+  <h2 id="{{ g.id }}" class="gf-h2 mb-4"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %}><a href="#{{ g.id }}" class="gf-heading-link">{{ g.title }}</a></h2>
   {% set items = g.items %}{% include "gf/parts/cards.html" %}
 </section>
 {%- endfor %}

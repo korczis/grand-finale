@@ -3,12 +3,12 @@
     or intended). The first one is also the page's main action. -#}
 {%- if ex.walks is defined %}
 <section class="gf-section" aria-labelledby="use-cases" data-walks>
-  <h2 id="use-cases" class="gf-h2 mb-3">{{ trans(key="walks", lang=lang) }}</h2>
+  <h2 id="use-cases" class="gf-h2 mb-3"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="gf-heading-link">{{ trans(key="walks", lang=lang) }}</a></h2>
   <ul class="grid gap-4 lg:grid-cols-2">
     {%- for w in ex.walks %}
     <li class="gf-panel flex flex-col" data-walk="{{ w.id }}" data-coverage="{{ w.coverage }}">
       <p class="text-sm font-semibold {% if w.coverage == "direct" %}text-fg-success-strong{% else %}text-body{% endif %}">{{ w.coverage_label }}</p>
-      <h3 class="mt-1 text-lg font-semibold text-heading">{{ w.title }}</h3>
+      <h3 class="mt-1 text-lg font-semibold text-heading"><a href="{{ base }}{{ w.path }}" class="gf-heading-link">{{ w.title }}</a></h3>
       <p class="mt-2 text-base text-body"><span class="font-mono text-sm text-body-subtle">{{ w.offset }}</span> {{ w.watch }}</p>
       <p class="mt-2 mb-3 text-sm text-body-subtle">{{ w.coverage_text }}</p>
       <p class="mt-auto flex flex-wrap gap-x-4 gap-y-2">

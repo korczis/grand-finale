@@ -25,23 +25,23 @@
 {%- if value_page %}
 <section aria-labelledby="meaning" class="gf-section grid gap-4 lg:grid-cols-2" data-meaning>
   <div class="gf-panel border-s-4 border-s-brand">
-    <h2 id="meaning" class="gf-h2 mb-2">{{ trans(key="cf_meaning", lang=lang) }}</h2>
+    <h2 id="meaning" class="gf-h2 mb-2"><a href="#meaning" class="gf-heading-link">{{ trans(key="cf_meaning", lang=lang) }}</a></h2>
     <p class="text-base text-body"><strong class="text-heading">{{ ex.value_label }}.</strong> {{ ex.value_text }}</p>
   </div>
   <div class="gf-panel">
-    <h3 class="mb-2 text-lg font-semibold text-heading">{{ trans(key="cf_property", lang=lang) }}: {{ ex.facet_label }}</h3>
+    <h3 class="mb-2 text-lg font-semibold text-heading"><a href="{{ base }}{{ ex.hub.path }}" class="gf-heading-link">{{ trans(key="cf_property", lang=lang) }}: {{ ex.facet_label }}</a></h3>
     <p class="text-base text-body">{{ ex.facet_text }}</p>
   </div>
 </section>
 
 <section aria-labelledby="items" class="gf-section" data-facet-items>
-  <h2 id="items" class="gf-h2 mb-4">{{ trans(key="cf_connectors", lang=lang) }} <span class="text-body-subtle">({{ ex.count }})</span></h2>
+  <h2 id="items" class="gf-h2 mb-4"><a href="#items" class="gf-heading-link">{{ trans(key="cf_connectors", lang=lang) }} <span class="text-body-subtle">({{ ex.count }})</span></a></h2>
   {% set items = ex.items %}{% include "gf/parts/cards.html" %}
 </section>
 
 {%- if ex.breakdown | length > 0 %}
 <section aria-labelledby="breakdown" class="gf-section" data-breakdown>
-  <h2 id="breakdown" class="gf-h2 mb-4">{{ trans(key="cf_breakdown", lang=lang) }}</h2>
+  <h2 id="breakdown" class="gf-h2 mb-4"><a href="#breakdown" class="gf-heading-link">{{ trans(key="cf_breakdown", lang=lang) }}</a></h2>
   <div class="grid gap-4 sm:grid-cols-2">
     {%- for b in ex.breakdown %}
     <section class="gf-card" aria-labelledby="b-{{ b.facet }}" data-breakdown-facet="{{ b.facet }}">
@@ -59,7 +59,7 @@
 
 {%- if ex.siblings | length > 0 %}
 <nav aria-labelledby="siblings" class="gf-section" data-siblings>
-  <h2 id="siblings" class="gf-h2 mb-3">{{ trans(key="cf_siblings", lang=lang) }}</h2>
+  <h2 id="siblings" class="gf-h2 mb-3"><a href="#siblings" class="gf-heading-link">{{ trans(key="cf_siblings", lang=lang) }}</a></h2>
   <ul class="flex flex-wrap gap-2">
     {%- for v in ex.siblings %}
     <li><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ v.label }}<span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></a></li>
@@ -77,14 +77,14 @@
 
 {%- else %}
 <section aria-labelledby="values" class="gf-section" data-facet-values>
-  <h2 id="values" class="gf-h2 mb-4">{{ trans(key="cf_all_values", lang=lang) }}</h2>
+  <h2 id="values" class="gf-h2 mb-4"><a href="#values" class="gf-heading-link">{{ trans(key="cf_all_values", lang=lang) }}</a></h2>
   <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {%- for v in ex.values %}
     <li class="gf-panel flex flex-col gap-2" data-value="{{ v.value }}">
-      <h3 class="flex flex-wrap items-center gap-2 text-lg font-semibold text-heading">
-        {%- if ex.facet == "status" %}{% set st = v.value %}{% set stl = v.label %}{% include "gf/parts/status.html" %}{% endif %}
-        {%- if v.path is defined %}<a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ v.label }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ v.label }}</span>{% endif %}
-      </h3>
+      {%- if ex.facet == "status" %}
+      <p>{% set st = v.value %}{% set stl = v.label %}{% include "gf/parts/status.html" %}</p>
+      {%- endif %}
+      <h3 id="value-{{ v.value }}" class="text-lg font-semibold text-heading"><a href="{% if v.path is defined %}{{ base }}{{ v.path }}{% else %}#value-{{ v.value }}{% endif %}" class="inline-flex min-h-11 items-center {% if v.path is defined %}text-fg-brand hover:underline{% else %}gf-heading-link{% endif %}">{{ v.label }}</a></h3>
       <p class="flex-1 text-base text-body">{{ v.text }}</p>
       <p class="flex flex-wrap items-center gap-3 text-base text-body">
         <span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5" data-count="{{ v.count }}">{{ trans(key="cf_count", lang=lang) }}: {{ v.count }}</span>
@@ -102,7 +102,7 @@
 {%- endif %}
 
 <nav aria-labelledby="facets" class="gf-section" data-facets>
-  <h2 id="facets" class="gf-h2 mb-3">{{ trans(key="cf_facets", lang=lang) }}</h2>
+  <h2 id="facets" class="gf-h2 mb-3"><a href="{{ base }}{{ trans(key='path_connectors_' ~ ex.family, lang=lang) }}" class="gf-heading-link">{{ trans(key="cf_facets", lang=lang) }}</a></h2>
   <ul class="flex flex-wrap gap-2">
     {%- for f in ex.facets %}{% if not f.current %}
     <li><a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default bg-neutral-primary px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ f.title }}</a></li>

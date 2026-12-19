@@ -16,7 +16,7 @@
 </header>
 <article class="format format-blue dark:format-invert">{{ ctx.content | safe }}</article>
 <section class="gf-section" aria-labelledby="diagram" data-diagram>
-  <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_feature", lang=lang) }}</h2>
+  <h2 id="diagram" class="gf-h2 mb-3"><a href="{{ base }}{{ trans(key='path_how', lang=lang) }}" class="gf-heading-link">{{ trans(key="diagram_feature", lang=lang) }}</a></h2>
   {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
 </section>
 {% include "gf/parts/walks.html" %}
@@ -27,13 +27,13 @@
   <pre data-lang="json" class="max-h-[28rem] overflow-auto rounded-base bg-neutral-secondary-medium p-4 text-base sm:text-sm text-heading"><code>{{ ex.config }}</code></pre>
 </details>
 <section class="gf-panel border-s-4 border-s-warning gf-section" aria-labelledby="lim">
-  <h2 id="lim" class="gf-h2-box">{{ trans(key="limits", lang=lang) }}</h2>
+  <h2 id="lim" class="gf-h2-box"><a href="#lim" class="gf-heading-link">{{ trans(key="limits", lang=lang) }}</a></h2>
   <p class="mt-1 text-body">{{ ex.limits | markdown(inline=true) | safe }}</p>
 </section>
 {% set ltitle = trans(key="scenario_connectors", lang=lang) %}{% set litems = config.extra.atlas.feature_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
 <section id="tests" class="gf-section" aria-labelledby="tests-h">
-  <h2 id="tests-h" class="gf-h2">{{ trans(key="tests", lang=lang) }}</h2>
+  <h2 id="tests-h" class="gf-h2"><a href="#tests-h" class="gf-heading-link">{{ trans(key="tests", lang=lang) }}</a></h2>
   <ul class="mt-2">{% for t in ex.tests %}<li><a class="inline-flex min-h-11 items-center break-all font-mono text-base text-fg-brand underline hover:no-underline sm:text-sm" href="{{ t.url }}">{{ t.path }}</a></li>{% endfor %}</ul>
 </section>
 {% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}

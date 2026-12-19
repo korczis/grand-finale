@@ -57,7 +57,8 @@ for (const f of facets) {
       const card = page.locator(`[data-value="${v.value}"]`);
       await expect(card.locator('[data-count]')).toHaveAttribute('data-count', String(v.count));
       if (v.url) await expect(card.locator('h3 a')).toHaveAttribute('href', v.url.en);
-      else await expect(card.locator('a')).toHaveCount(0);
+      // A value no connector has has no page: its name leads to its own place (rule v3).
+      else await expect(card.locator('a')).toHaveAttribute('href', `#value-${v.value}`);
     }
     expect(page.consoleErrors).toEqual([]);
   });
