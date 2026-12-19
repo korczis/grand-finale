@@ -1,1 +1,241 @@
-{"edges":[{"from":"stage-0","from_label":"Schválený plán","id":"stage-0->stage-1","outcome":"dál","to":"stage-1","to_label":"Vyhodnocení důkazů"},{"from":"stage-1","from_label":"Vyhodnocení důkazů","id":"stage-1->stage-2","outcome":"dál","to":"stage-2","to_label":"Povolení efektu"},{"from":"stage-2","from_label":"Povolení efektu","id":"stage-2->stage-3","outcome":"dál","to":"stage-3","to_label":"Doručení šifrovaného balíčku"},{"from":"stage-3","from_label":"Doručení šifrovaného balíčku","id":"stage-3->stage-4","outcome":"dál","to":"stage-4","to_label":"Záznam výsledku"},{"from":"in-0","from_label":"šifrovaný balíček pro jmenované příjemce","id":"in-0->stage-3","outcome":"vstupuje","to":"stage-3","to_label":"Doručení šifrovaného balíčku"},{"from":"in-1","from_label":"rozhodnutí plánu podle pravidla tohoto efektu","id":"in-1->stage-3","outcome":"vstupuje","to":"stage-3","to_label":"Doručení šifrovaného balíčku"},{"from":"stage-3","from_label":"Doručení šifrovaného balíčku","id":"stage-3->out-0","outcome":"vzniká","to":"out-0","to_label":"doručený šifrovaný balíček, nebo zrušení odvoláním"},{"from":"stage-4","from_label":"Záznam výsledku","id":"stage-4->out-1","outcome":"vzniká","to":"out-1","to_label":"záznam v deníku efektů"}],"lang":"cs","nodes":[{"id":"stage-0","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Schválený plán","outcomes":["dál"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Schválený plán","terminal":false,"unwired":[]},{"id":"stage-1","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Vyhodnocení důkazů","outcomes":["dál"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Vyhodnocení důkazů","terminal":false,"unwired":[]},{"id":"stage-2","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Povolení efektu","outcomes":["dál"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Povolení efektu","terminal":false,"unwired":[]},{"id":"stage-3","kind":"attestation","kind_name":"Práce konektoru","kind_text":"Krok cesty, který dělá právě tento konektor.","label":"Doručení šifrovaného balíčku","outcomes":["dál","vzniká"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Doručení šifrovaného balíčku","terminal":false,"unwired":[]},{"id":"stage-4","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Záznam výsledku","outcomes":["vzniká"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Záznam výsledku","terminal":false,"unwired":[]},{"id":"in-0","kind":"branch","kind_name":"Přichází","kind_text":"Co konektor dostane.","label":"šifrovaný balíček pro jmenované příjemce","outcomes":["vstupuje"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"šifrovaný balíček pro jmenované příjemce","terminal":false,"unwired":[]},{"id":"in-1","kind":"branch","kind_name":"Přichází","kind_text":"Co konektor dostane.","label":"rozhodnutí plánu podle pravidla tohoto efektu","outcomes":["vstupuje"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"rozhodnutí plánu podle pravidla tohoto efektu","terminal":false,"unwired":[]},{"id":"out-0","kind":"complete","kind_name":"Vychází","kind_text":"Co po konektoru zůstane nebo odejde.","label":"doručený šifrovaný balíček, nebo zrušení odvoláním","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"doručený šifrovaný balíček, nebo zrušení odvoláním","terminal":true,"unwired":[]},{"id":"out-1","kind":"complete","kind_name":"Vychází","kind_text":"Co po konektoru zůstane nebo odejde.","label":"záznam v deníku efektů","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"záznam v deníku efektů","terminal":true,"unwired":[]}],"plan":"connector-recovery-package","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "stage-0",
+      "from_label": "Schválený plán",
+      "id": "stage-0->stage-1",
+      "outcome": "dál",
+      "to": "stage-1",
+      "to_label": "Vyhodnocení důkazů"
+    },
+    {
+      "from": "stage-1",
+      "from_label": "Vyhodnocení důkazů",
+      "id": "stage-1->stage-2",
+      "outcome": "dál",
+      "to": "stage-2",
+      "to_label": "Povolení efektu"
+    },
+    {
+      "from": "stage-2",
+      "from_label": "Povolení efektu",
+      "id": "stage-2->stage-3",
+      "outcome": "dál",
+      "to": "stage-3",
+      "to_label": "Doručení šifrovaného balíčku"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Doručení šifrovaného balíčku",
+      "id": "stage-3->stage-4",
+      "outcome": "dál",
+      "to": "stage-4",
+      "to_label": "Záznam výsledku"
+    },
+    {
+      "from": "in-0",
+      "from_label": "šifrovaný balíček pro jmenované příjemce",
+      "id": "in-0->stage-3",
+      "outcome": "vstupuje",
+      "to": "stage-3",
+      "to_label": "Doručení šifrovaného balíčku"
+    },
+    {
+      "from": "in-1",
+      "from_label": "rozhodnutí plánu podle pravidla tohoto efektu",
+      "id": "in-1->stage-3",
+      "outcome": "vstupuje",
+      "to": "stage-3",
+      "to_label": "Doručení šifrovaného balíčku"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Doručení šifrovaného balíčku",
+      "id": "stage-3->out-0",
+      "outcome": "vzniká",
+      "to": "out-0",
+      "to_label": "doručený šifrovaný balíček, nebo zrušení odvoláním"
+    },
+    {
+      "from": "stage-4",
+      "from_label": "Záznam výsledku",
+      "id": "stage-4->out-1",
+      "outcome": "vzniká",
+      "to": "out-1",
+      "to_label": "záznam v deníku efektů"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "proposed": "navrženo"
+    },
+    "links": 8,
+    "parts": 9,
+    "role": "explains",
+    "shared": true,
+    "status": "proposed",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "stage-0",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Schválený plán",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Schválený plán",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-1",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Vyhodnocení důkazů",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Vyhodnocení důkazů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-2",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Povolení efektu",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Povolení efektu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-3",
+      "kind": "attestation",
+      "kind_name": "Práce konektoru",
+      "kind_text": "Krok cesty, který dělá právě tento konektor.",
+      "label": "Doručení šifrovaného balíčku",
+      "outcomes": [
+        "dál",
+        "vzniká"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Doručení šifrovaného balíčku",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-4",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Záznam výsledku",
+      "outcomes": [
+        "vzniká"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Záznam výsledku",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "in-0",
+      "kind": "branch",
+      "kind_name": "Přichází",
+      "kind_text": "Co konektor dostane.",
+      "label": "šifrovaný balíček pro jmenované příjemce",
+      "outcomes": [
+        "vstupuje"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "šifrovaný balíček pro jmenované příjemce",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "in-1",
+      "kind": "branch",
+      "kind_name": "Přichází",
+      "kind_text": "Co konektor dostane.",
+      "label": "rozhodnutí plánu podle pravidla tohoto efektu",
+      "outcomes": [
+        "vstupuje"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "rozhodnutí plánu podle pravidla tohoto efektu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out-0",
+      "kind": "complete",
+      "kind_name": "Vychází",
+      "kind_text": "Co po konektoru zůstane nebo odejde.",
+      "label": "doručený šifrovaný balíček, nebo zrušení odvoláním",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "doručený šifrovaný balíček, nebo zrušení odvoláním",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "out-1",
+      "kind": "complete",
+      "kind_name": "Vychází",
+      "kind_text": "Co po konektoru zůstane nebo odejde.",
+      "label": "záznam v deníku efektů",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "záznam v deníku efektů",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "connector-recovery-package",
+  "schema": "grand-finale.graph/v1"
+}

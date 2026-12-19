@@ -4,7 +4,7 @@
     from the engine's trace computed when the site was built. `t_ids`: see timeline.html. -#}
   <div role="status"><template x-if="adjusted"><p class="mt-3 text-base text-body" data-adjusted>{{ trans(key="how_adjusted", lang=lang) }}</p></template></div>
   <div class="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_25rem] lg:items-start">
-    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="story_run_graph", lang=lang) %}{% include "gf/parts/graph.html" %}
+    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="story_run_graph", lang=lang) %}{% set c_id = "run" %}{% set c_key = "run" %}{% include "gf/parts/composition.html" %}
       <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="story_run_note", lang=lang) }}</p>
     </div>
     {#- On a phone the wrapper is not there, so the bar stays at the bottom of the whole player;

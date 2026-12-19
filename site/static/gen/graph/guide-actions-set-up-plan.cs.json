@@ -1,1 +1,191 @@
-{"edges":[{"from":"page","from_label":"Sestavit plán","id":"page->step-schedule-due","outcome":"tady","to":"step-schedule-due","to_label":"Začíná nový cyklus"},{"from":"step-schedule-due","from_label":"Začíná nový cyklus","id":"step-schedule-due->step-challenge-issued","outcome":"+0m","to":"step-challenge-issued","to_label":"Výzva odeslána (simulovaně)"},{"from":"step-challenge-issued","from_label":"Výzva odeslána (simulovaně)","id":"step-challenge-issued->step-window-elapsed-healthy","outcome":"+7d","to":"step-window-elapsed-healthy","to_label":"Ověřené mlčení: kanály zdravé po celé okno"},{"from":"step-window-elapsed-healthy","from_label":"Ověřené mlčení: kanály zdravé po celé okno","id":"step-window-elapsed-healthy->step-rhai-policy-escalate-route","outcome":"+7d","to":"step-rhai-policy-escalate-route","to_label":"Pravidlo vybralo další krok"},{"from":"step-rhai-policy-escalate-route","from_label":"Pravidlo vybralo další krok","id":"step-rhai-policy-escalate-route->end-effected","outcome":"konec","to":"end-effected","to_label":"Dojde k předání (simulace)"},{"from":"step-rhai-policy-escalate-route","from_label":"Pravidlo vybralo další krok","id":"step-rhai-policy-escalate-route->end-cancelled","outcome":"konec","to":"end-cancelled","to_label":"Zastaveno tebou"}],"lang":"cs","nodes":[{"id":"page","kind":"attestation","kind_name":"Tato stránka","kind_text":"Kde v průběhu plánu se to, o čem stránka píše, objeví.","label":"Sestavit plán","outcomes":["tady"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Sestavit plán","terminal":false,"unwired":[]},{"id":"step-schedule-due","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Začíná nový cyklus","outcomes":["+0m"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Začíná nový cyklus","terminal":false,"unwired":[]},{"id":"step-challenge-issued","kind":"challenge","kind_name":"Výzva k ozvání","kind_text":"Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.","label":"Výzva odeslána (simulovaně)","outcomes":["+7d"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Výzva odeslána (simulovaně)","terminal":false,"unwired":[]},{"id":"step-window-elapsed-healthy","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Ověřené mlčení: kanály zdravé po celé okno","outcomes":["+7d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Ověřené mlčení: kanály zdravé po celé okno","terminal":false,"unwired":[]},{"id":"step-rhai-policy-escalate-route","kind":"branch","kind_name":"Rozhodné pravidlo","kind_text":"Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.","label":"Pravidlo vybralo další krok","outcomes":["konec"],"source":"crates/gf-engine/src/policy.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Pravidlo vybralo další krok","terminal":false,"unwired":[]},{"id":"end-effected","kind":"effect","kind_name":"Účinek","kind_text":"Co by plán způsobil. V tomto vydání jen simulace.","label":"Dojde k předání (simulace)","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Dojde k předání (simulace)","terminal":true,"unwired":[]},{"id":"end-cancelled","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Zastaveno tebou","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Zastaveno tebou","terminal":true,"unwired":[]}],"plan":"guide-actions-set-up-plan","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "page",
+      "from_label": "Sestavit plán",
+      "id": "page->step-schedule-due",
+      "outcome": "tady",
+      "to": "step-schedule-due",
+      "to_label": "Začíná nový cyklus"
+    },
+    {
+      "from": "step-schedule-due",
+      "from_label": "Začíná nový cyklus",
+      "id": "step-schedule-due->step-challenge-issued",
+      "outcome": "+0m",
+      "to": "step-challenge-issued",
+      "to_label": "Výzva odeslána (simulovaně)"
+    },
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Výzva odeslána (simulovaně)",
+      "id": "step-challenge-issued->step-window-elapsed-healthy",
+      "outcome": "+7d",
+      "to": "step-window-elapsed-healthy",
+      "to_label": "Ověřené mlčení: kanály zdravé po celé okno"
+    },
+    {
+      "from": "step-window-elapsed-healthy",
+      "from_label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "id": "step-window-elapsed-healthy->step-rhai-policy-escalate-route",
+      "outcome": "+7d",
+      "to": "step-rhai-policy-escalate-route",
+      "to_label": "Pravidlo vybralo další krok"
+    },
+    {
+      "from": "step-rhai-policy-escalate-route",
+      "from_label": "Pravidlo vybralo další krok",
+      "id": "step-rhai-policy-escalate-route->end-effected",
+      "outcome": "konec",
+      "to": "end-effected",
+      "to_label": "Dojde k předání (simulace)"
+    },
+    {
+      "from": "step-rhai-policy-escalate-route",
+      "from_label": "Pravidlo vybralo další krok",
+      "id": "step-rhai-policy-escalate-route->end-cancelled",
+      "outcome": "konec",
+      "to": "end-cancelled",
+      "to_label": "Zastaveno tebou"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "simulated": "simulováno"
+    },
+    "links": 6,
+    "parts": 7,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "Tato stránka",
+      "kind_text": "Kde v průběhu plánu se to, o čem stránka píše, objeví.",
+      "label": "Sestavit plán",
+      "outcomes": [
+        "tady"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Sestavit plán",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-schedule-due",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Začíná nový cyklus",
+      "outcomes": [
+        "+0m"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná nový cyklus",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-challenge-issued",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-window-elapsed-healthy",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení: kanály zdravé po celé okno",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-rhai-policy-escalate-route",
+      "kind": "branch",
+      "kind_name": "Rozhodné pravidlo",
+      "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
+      "label": "Pravidlo vybralo další krok",
+      "outcomes": [
+        "konec"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Pravidlo vybralo další krok",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-effected",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Dojde k předání (simulace)",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Dojde k předání (simulace)",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "end-cancelled",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Zastaveno tebou",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Zastaveno tebou",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-actions-set-up-plan",
+  "schema": "grand-finale.graph/v1"
+}

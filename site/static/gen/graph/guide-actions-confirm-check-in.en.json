@@ -1,1 +1,201 @@
-{"edges":[{"from":"step-schedule-due","from_label":"A new cycle opens","id":"step-schedule-due->step-challenge-issued","outcome":"+0m","to":"step-challenge-issued","to_label":"Challenge issued (simulated)"},{"from":"step-challenge-issued","from_label":"Challenge issued (simulated)","id":"step-challenge-issued->step-evidence-accepted-deliberate-confirmation","outcome":"+2d","to":"step-evidence-accepted-deliberate-confirmation","to_label":"Deliberate confirmation accepted"},{"from":"page","from_label":"Confirm a check-in","id":"page->step-evidence-accepted-deliberate-confirmation","outcome":"here","to":"step-evidence-accepted-deliberate-confirmation","to_label":"Deliberate confirmation accepted"},{"from":"step-evidence-accepted-deliberate-confirmation","from_label":"Deliberate confirmation accepted","id":"step-evidence-accepted-deliberate-confirmation->step-window-confirmed","outcome":"+2d","to":"step-window-confirmed","to_label":"The window ends confirmed"},{"from":"step-window-confirmed","from_label":"The window ends confirmed","id":"step-window-confirmed->step-cycle-confirmed","outcome":"+2d","to":"step-cycle-confirmed","to_label":"The cycle closes"},{"from":"step-cycle-confirmed","from_label":"The cycle closes","id":"step-cycle-confirmed->step-schedule-due","outcome":"+14d","to":"step-schedule-due","to_label":"A new cycle opens"},{"from":"step-schedule-due","from_label":"A new cycle opens","id":"step-schedule-due->end-confirmed","outcome":"end","to":"end-confirmed","to_label":"The cycle closes calmly"}],"lang":"en","nodes":[{"id":"page","kind":"attestation","kind_name":"This page","kind_text":"Where in a run the subject of this page appears.","label":"Confirm a check-in","outcomes":["here"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Confirm a check-in","terminal":false,"unwired":[]},{"id":"step-schedule-due","kind":"schedule","kind_name":"The schedule","kind_text":"Opens every cycle on the recurrence it declares.","label":"A new cycle opens","outcomes":["+0m","end"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A new cycle opens","terminal":false,"unwired":[]},{"id":"step-challenge-issued","kind":"challenge","kind_name":"A check-in request","kind_text":"Issues a fresh, cycle-bound challenge on the chosen channels.","label":"Challenge issued (simulated)","outcomes":["+2d"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Challenge issued (simulated)","terminal":false,"unwired":[]},{"id":"step-evidence-accepted-deliberate-confirmation","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Deliberate confirmation accepted","outcomes":["+2d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Deliberate confirmation accepted","terminal":false,"unwired":[]},{"id":"step-window-confirmed","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"The window ends confirmed","outcomes":["+2d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The window ends confirmed","terminal":false,"unwired":[]},{"id":"step-cycle-confirmed","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"The cycle closes","outcomes":["+14d"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The cycle closes","terminal":false,"unwired":[]},{"id":"end-confirmed","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"The cycle closes calmly","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The cycle closes calmly","terminal":true,"unwired":[]}],"plan":"guide-actions-confirm-check-in","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-schedule-due",
+      "from_label": "A new cycle opens",
+      "id": "step-schedule-due->step-challenge-issued",
+      "outcome": "+0m",
+      "to": "step-challenge-issued",
+      "to_label": "Challenge issued (simulated)"
+    },
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Challenge issued (simulated)",
+      "id": "step-challenge-issued->step-evidence-accepted-deliberate-confirmation",
+      "outcome": "+2d",
+      "to": "step-evidence-accepted-deliberate-confirmation",
+      "to_label": "Deliberate confirmation accepted"
+    },
+    {
+      "from": "page",
+      "from_label": "Confirm a check-in",
+      "id": "page->step-evidence-accepted-deliberate-confirmation",
+      "outcome": "here",
+      "to": "step-evidence-accepted-deliberate-confirmation",
+      "to_label": "Deliberate confirmation accepted"
+    },
+    {
+      "from": "step-evidence-accepted-deliberate-confirmation",
+      "from_label": "Deliberate confirmation accepted",
+      "id": "step-evidence-accepted-deliberate-confirmation->step-window-confirmed",
+      "outcome": "+2d",
+      "to": "step-window-confirmed",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "step-window-confirmed",
+      "from_label": "The window ends confirmed",
+      "id": "step-window-confirmed->step-cycle-confirmed",
+      "outcome": "+2d",
+      "to": "step-cycle-confirmed",
+      "to_label": "The cycle closes"
+    },
+    {
+      "from": "step-cycle-confirmed",
+      "from_label": "The cycle closes",
+      "id": "step-cycle-confirmed->step-schedule-due",
+      "outcome": "+14d",
+      "to": "step-schedule-due",
+      "to_label": "A new cycle opens"
+    },
+    {
+      "from": "step-schedule-due",
+      "from_label": "A new cycle opens",
+      "id": "step-schedule-due->end-confirmed",
+      "outcome": "end",
+      "to": "end-confirmed",
+      "to_label": "The cycle closes calmly"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 7,
+    "parts": 7,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "This page",
+      "kind_text": "Where in a run the subject of this page appears.",
+      "label": "Confirm a check-in",
+      "outcomes": [
+        "here"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Confirm a check-in",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-schedule-due",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "A new cycle opens",
+      "outcomes": [
+        "+0m",
+        "end"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A new cycle opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-challenge-issued",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Challenge issued (simulated)",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-accepted-deliberate-confirmation",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Deliberate confirmation accepted",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Deliberate confirmation accepted",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-window-confirmed",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The window ends confirmed",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window ends confirmed",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-cycle-confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The cycle closes",
+      "outcomes": [
+        "+14d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The cycle closes",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The cycle closes calmly",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The cycle closes calmly",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-actions-confirm-check-in",
+  "schema": "grand-finale.graph/v1"
+}

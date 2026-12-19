@@ -1,1 +1,175 @@
-{"edges":[{"from":"write","from_label":"Napíšeš vlastní pravidlo","id":"write->sign","outcome":"součást plánu","to":"sign","to_label":"Podepíšeš ho s plánem"},{"from":"sign","from_label":"Podepíšeš ho s plánem","id":"sign->calm","outcome":"jedna volba","to":"calm","to_label":"„Eskalovat“ hned"},{"from":"sign","from_label":"Podepíšeš ho s plánem","id":"sign->careful","outcome":"jiná volba","to":"careful","to_label":"„Opatrně“: počkat cyklus"},{"from":"calm","from_label":"„Eskalovat“ hned","id":"calm->friends","outcome":"po 1. mlčení","to":"friends","to_label":"Dotaz na přátele"},{"from":"careful","from_label":"„Opatrně“: počkat cyklus","id":"careful->next","outcome":"po 1. mlčení","to":"next","to_label":"Zmeškáno, další cyklus"},{"from":"careful","from_label":"„Opatrně“: počkat cyklus","id":"careful->friends","outcome":"po 2. mlčení","to":"friends","to_label":"Dotaz na přátele"}],"lang":"cs","nodes":[{"id":"write","kind":"surface","kind_name":"Ty","kind_text":"Krok, který děláš ty.","label":"Napíšeš vlastní pravidlo","outcomes":["součást plánu"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Napíšeš vlastní pravidlo","terminal":false,"unwired":[]},{"id":"sign","kind":"surface","kind_name":"Ty","kind_text":"Krok, který děláš ty.","label":"Podepíšeš ho s plánem","outcomes":["jedna volba","jiná volba"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Podepíšeš ho s plánem","terminal":false,"unwired":[]},{"id":"calm","kind":"branch","kind_name":"Rozhodné pravidlo","kind_text":"Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.","label":"„Eskalovat“ hned","outcomes":["po 1. mlčení"],"source":"crates/gf-engine/src/policy.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"„Eskalovat“ hned","terminal":false,"unwired":[]},{"id":"careful","kind":"branch","kind_name":"Rozhodné pravidlo","kind_text":"Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.","label":"„Opatrně“: počkat cyklus","outcomes":["po 1. mlčení","po 2. mlčení"],"source":"crates/gf-engine/src/policy.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"„Opatrně“: počkat cyklus","terminal":false,"unwired":[]},{"id":"friends","kind":"attestation","kind_name":"Dotaz na přátele","kind_text":"Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.","label":"Dotaz na přátele","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Dotaz na přátele","terminal":true,"unwired":[]},{"id":"next","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Zmeškáno, další cyklus","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Zmeškáno, další cyklus","terminal":true,"unwired":[]}],"plan":"feature-rhai-policies","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "write",
+      "from_label": "Napíšeš vlastní pravidlo",
+      "id": "write->sign",
+      "outcome": "součást plánu",
+      "to": "sign",
+      "to_label": "Podepíšeš ho s plánem"
+    },
+    {
+      "from": "sign",
+      "from_label": "Podepíšeš ho s plánem",
+      "id": "sign->calm",
+      "outcome": "jedna volba",
+      "to": "calm",
+      "to_label": "„Eskalovat“ hned"
+    },
+    {
+      "from": "sign",
+      "from_label": "Podepíšeš ho s plánem",
+      "id": "sign->careful",
+      "outcome": "jiná volba",
+      "to": "careful",
+      "to_label": "„Opatrně“: počkat cyklus"
+    },
+    {
+      "from": "calm",
+      "from_label": "„Eskalovat“ hned",
+      "id": "calm->friends",
+      "outcome": "po 1. mlčení",
+      "to": "friends",
+      "to_label": "Dotaz na přátele"
+    },
+    {
+      "from": "careful",
+      "from_label": "„Opatrně“: počkat cyklus",
+      "id": "careful->next",
+      "outcome": "po 1. mlčení",
+      "to": "next",
+      "to_label": "Zmeškáno, další cyklus"
+    },
+    {
+      "from": "careful",
+      "from_label": "„Opatrně“: počkat cyklus",
+      "id": "careful->friends",
+      "outcome": "po 2. mlčení",
+      "to": "friends",
+      "to_label": "Dotaz na přátele"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 6,
+    "parts": 6,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "write",
+      "kind": "surface",
+      "kind_name": "Ty",
+      "kind_text": "Krok, který děláš ty.",
+      "label": "Napíšeš vlastní pravidlo",
+      "outcomes": [
+        "součást plánu"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Napíšeš vlastní pravidlo",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "kind_name": "Ty",
+      "kind_text": "Krok, který děláš ty.",
+      "label": "Podepíšeš ho s plánem",
+      "outcomes": [
+        "jedna volba",
+        "jiná volba"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podepíšeš ho s plánem",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "calm",
+      "kind": "branch",
+      "kind_name": "Rozhodné pravidlo",
+      "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
+      "label": "„Eskalovat“ hned",
+      "outcomes": [
+        "po 1. mlčení"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "„Eskalovat“ hned",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "careful",
+      "kind": "branch",
+      "kind_name": "Rozhodné pravidlo",
+      "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
+      "label": "„Opatrně“: počkat cyklus",
+      "outcomes": [
+        "po 1. mlčení",
+        "po 2. mlčení"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "„Opatrně“: počkat cyklus",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Dotaz na přátele",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Dotaz na přátele",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "next",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Zmeškáno, další cyklus",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Zmeškáno, další cyklus",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-rhai-policies",
+  "schema": "grand-finale.graph/v1"
+}

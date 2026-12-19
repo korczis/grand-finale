@@ -1,1 +1,299 @@
-{"edges":[{"from":"step-schedule-due","from_label":"Začíná nový cyklus","id":"step-schedule-due->step-challenge-issued","outcome":"+0m","to":"step-challenge-issued","to_label":"Výzva odeslána (simulovaně)"},{"from":"page","from_label":"Výzva vydána","id":"page->step-challenge-issued","outcome":"tady","to":"step-challenge-issued","to_label":"Výzva odeslána (simulovaně)"},{"from":"step-challenge-issued","from_label":"Výzva odeslána (simulovaně)","id":"step-challenge-issued->step-evidence-accepted-deliberate-confirmation","outcome":"+2d","to":"step-evidence-accepted-deliberate-confirmation","to_label":"Vědomé potvrzení přijato"},{"from":"step-evidence-accepted-deliberate-confirmation","from_label":"Vědomé potvrzení přijato","id":"step-evidence-accepted-deliberate-confirmation->step-window-confirmed","outcome":"+2d","to":"step-window-confirmed","to_label":"Okno skončilo potvrzením"},{"from":"step-window-confirmed","from_label":"Okno skončilo potvrzením","id":"step-window-confirmed->step-cycle-confirmed","outcome":"+2d","to":"step-cycle-confirmed","to_label":"Cyklus uzavřen"},{"from":"step-cycle-confirmed","from_label":"Cyklus uzavřen","id":"step-cycle-confirmed->end-confirmed","outcome":"konec","to":"end-confirmed","to_label":"Cyklus se v klidu uzavře"},{"from":"step-challenge-issued","from_label":"Výzva odeslána (simulovaně)","id":"step-challenge-issued->step-evidence-rejected-automated-link-fetch","outcome":"+3h","to":"step-evidence-rejected-automated-link-fetch","to_label":"Důkaz odmítnut"},{"from":"step-evidence-rejected-automated-link-fetch","from_label":"Důkaz odmítnut","id":"step-evidence-rejected-automated-link-fetch->step-evidence-ignored-activity-is-not-confirmation","outcome":"+1d","to":"step-evidence-ignored-activity-is-not-confirmation","to_label":"Aktivita zaznamenána, nepotvrzuje"},{"from":"step-evidence-ignored-activity-is-not-confirmation","from_label":"Aktivita zaznamenána, nepotvrzuje","id":"step-evidence-ignored-activity-is-not-confirmation->step-window-elapsed-healthy","outcome":"+7d","to":"step-window-elapsed-healthy","to_label":"Ověřené mlčení: kanály zdravé po celé okno"},{"from":"step-window-elapsed-healthy","from_label":"Ověřené mlčení: kanály zdravé po celé okno","id":"step-window-elapsed-healthy->end-paused","outcome":"konec","to":"end-paused","to_label":"Systém se zastaví a čeká na člověka"},{"from":"step-cycle-confirmed","from_label":"Cyklus uzavřen","id":"step-cycle-confirmed->end-paused","outcome":"konec","to":"end-paused","to_label":"Systém se zastaví a čeká na člověka"}],"lang":"cs","nodes":[{"id":"page","kind":"attestation","kind_name":"Tato stránka","kind_text":"Kde v průběhu plánu se to, o čem stránka píše, objeví.","label":"Výzva vydána","outcomes":["tady"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Výzva vydána","terminal":false,"unwired":[]},{"id":"step-schedule-due","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Začíná nový cyklus","outcomes":["+0m"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Začíná nový cyklus","terminal":false,"unwired":[]},{"id":"step-challenge-issued","kind":"challenge","kind_name":"Výzva k ozvání","kind_text":"Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.","label":"Výzva odeslána (simulovaně)","outcomes":["+2d","+3h"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Výzva odeslána (simulovaně)","terminal":false,"unwired":[]},{"id":"step-evidence-accepted-deliberate-confirmation","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Vědomé potvrzení přijato","outcomes":["+2d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Vědomé potvrzení přijato","terminal":false,"unwired":[]},{"id":"step-window-confirmed","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Okno skončilo potvrzením","outcomes":["+2d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Okno skončilo potvrzením","terminal":false,"unwired":[]},{"id":"step-cycle-confirmed","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Cyklus uzavřen","outcomes":["konec"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Cyklus uzavřen","terminal":false,"unwired":[]},{"id":"end-confirmed","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Cyklus se v klidu uzavře","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Cyklus se v klidu uzavře","terminal":true,"unwired":[]},{"id":"step-evidence-rejected-automated-link-fetch","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Důkaz odmítnut","outcomes":["+1d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Důkaz odmítnut","terminal":false,"unwired":[]},{"id":"step-evidence-ignored-activity-is-not-confirmation","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Aktivita zaznamenána, nepotvrzuje","outcomes":["+7d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Aktivita zaznamenána, nepotvrzuje","terminal":false,"unwired":[]},{"id":"step-window-elapsed-healthy","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Ověřené mlčení: kanály zdravé po celé okno","outcomes":["konec"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Ověřené mlčení: kanály zdravé po celé okno","terminal":false,"unwired":[]},{"id":"end-paused","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Systém se zastaví a čeká na člověka","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Systém se zastaví a čeká na člověka","terminal":true,"unwired":[]}],"plan":"guide-activity-challenge-issued","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-schedule-due",
+      "from_label": "Začíná nový cyklus",
+      "id": "step-schedule-due->step-challenge-issued",
+      "outcome": "+0m",
+      "to": "step-challenge-issued",
+      "to_label": "Výzva odeslána (simulovaně)"
+    },
+    {
+      "from": "page",
+      "from_label": "Výzva vydána",
+      "id": "page->step-challenge-issued",
+      "outcome": "tady",
+      "to": "step-challenge-issued",
+      "to_label": "Výzva odeslána (simulovaně)"
+    },
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Výzva odeslána (simulovaně)",
+      "id": "step-challenge-issued->step-evidence-accepted-deliberate-confirmation",
+      "outcome": "+2d",
+      "to": "step-evidence-accepted-deliberate-confirmation",
+      "to_label": "Vědomé potvrzení přijato"
+    },
+    {
+      "from": "step-evidence-accepted-deliberate-confirmation",
+      "from_label": "Vědomé potvrzení přijato",
+      "id": "step-evidence-accepted-deliberate-confirmation->step-window-confirmed",
+      "outcome": "+2d",
+      "to": "step-window-confirmed",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "step-window-confirmed",
+      "from_label": "Okno skončilo potvrzením",
+      "id": "step-window-confirmed->step-cycle-confirmed",
+      "outcome": "+2d",
+      "to": "step-cycle-confirmed",
+      "to_label": "Cyklus uzavřen"
+    },
+    {
+      "from": "step-cycle-confirmed",
+      "from_label": "Cyklus uzavřen",
+      "id": "step-cycle-confirmed->end-confirmed",
+      "outcome": "konec",
+      "to": "end-confirmed",
+      "to_label": "Cyklus se v klidu uzavře"
+    },
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Výzva odeslána (simulovaně)",
+      "id": "step-challenge-issued->step-evidence-rejected-automated-link-fetch",
+      "outcome": "+3h",
+      "to": "step-evidence-rejected-automated-link-fetch",
+      "to_label": "Důkaz odmítnut"
+    },
+    {
+      "from": "step-evidence-rejected-automated-link-fetch",
+      "from_label": "Důkaz odmítnut",
+      "id": "step-evidence-rejected-automated-link-fetch->step-evidence-ignored-activity-is-not-confirmation",
+      "outcome": "+1d",
+      "to": "step-evidence-ignored-activity-is-not-confirmation",
+      "to_label": "Aktivita zaznamenána, nepotvrzuje"
+    },
+    {
+      "from": "step-evidence-ignored-activity-is-not-confirmation",
+      "from_label": "Aktivita zaznamenána, nepotvrzuje",
+      "id": "step-evidence-ignored-activity-is-not-confirmation->step-window-elapsed-healthy",
+      "outcome": "+7d",
+      "to": "step-window-elapsed-healthy",
+      "to_label": "Ověřené mlčení: kanály zdravé po celé okno"
+    },
+    {
+      "from": "step-window-elapsed-healthy",
+      "from_label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "id": "step-window-elapsed-healthy->end-paused",
+      "outcome": "konec",
+      "to": "end-paused",
+      "to_label": "Systém se zastaví a čeká na člověka"
+    },
+    {
+      "from": "step-cycle-confirmed",
+      "from_label": "Cyklus uzavřen",
+      "id": "step-cycle-confirmed->end-paused",
+      "outcome": "konec",
+      "to": "end-paused",
+      "to_label": "Systém se zastaví a čeká na člověka"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 11,
+    "parts": 11,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "Tato stránka",
+      "kind_text": "Kde v průběhu plánu se to, o čem stránka píše, objeví.",
+      "label": "Výzva vydána",
+      "outcomes": [
+        "tady"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Výzva vydána",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-schedule-due",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Začíná nový cyklus",
+      "outcomes": [
+        "+0m"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná nový cyklus",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-challenge-issued",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+2d",
+        "+3h"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-accepted-deliberate-confirmation",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Vědomé potvrzení přijato",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vědomé potvrzení přijato",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-window-confirmed",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Okno skončilo potvrzením",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno skončilo potvrzením",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-cycle-confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus uzavřen",
+      "outcomes": [
+        "konec"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus uzavřen",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus se v klidu uzavře",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus se v klidu uzavře",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-automated-link-fetch",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Důkaz odmítnut",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Důkaz odmítnut",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-ignored-activity-is-not-confirmation",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Aktivita zaznamenána, nepotvrzuje",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Aktivita zaznamenána, nepotvrzuje",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-window-elapsed-healthy",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "outcomes": [
+        "konec"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení: kanály zdravé po celé okno",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-paused",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Systém se zastaví a čeká na člověka",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Systém se zastaví a čeká na člověka",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-activity-challenge-issued",
+  "schema": "grand-finale.graph/v1"
+}

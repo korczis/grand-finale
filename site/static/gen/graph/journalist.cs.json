@@ -129,6 +129,25 @@
       "to_label": "Pauza"
     }
   ],
+  "figure": {
+    "file": "fixtures/plans/journalist.plan.json",
+    "file_url": "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json",
+    "labels": {
+      "implemented": "vyhodnocuje engine",
+      "simulated": "simulovaný účinek"
+    },
+    "links": 16,
+    "parts": 10,
+    "role": "played",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "kinds": [
     "schedule",
     "challenge",

@@ -1,1 +1,195 @@
-{"edges":[{"from":"reply","from_label":"A signed reply","id":"reply->yes","outcome":"fits the request","to":"yes","to_label":"Confirms"},{"from":"reply","from_label":"A signed reply","id":"reply->bad","outcome":"does not fit","to":"bad","to_label":"Rejected"},{"from":"noise","from_label":"Activity online","id":"noise->note","outcome":"not an answer","to":"note","to_label":"Only a note"},{"from":"silence","from_label":"Silence on the channels","id":"silence->unknown","outcome":"too few healthy","to":"unknown","to_label":"Unknown"},{"from":"silence","from_label":"Silence on the channels","id":"silence->missed","outcome":"enough healthy","to":"missed","to_label":"Verified silence"}],"lang":"en","nodes":[{"id":"reply","kind":"challenge","kind_name":"A check-in request","kind_text":"Issues a fresh, cycle-bound challenge on the chosen channels.","label":"A signed reply","outcomes":["fits the request","does not fit"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A signed reply","terminal":false,"unwired":[]},{"id":"noise","kind":"surface","kind_name":"Activity","kind_text":"Something happened, but it does not answer the challenge.","label":"Activity online","outcomes":["not an answer"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Activity online","terminal":false,"unwired":[]},{"id":"silence","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Silence on the channels","outcomes":["too few healthy","enough healthy"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Silence on the channels","terminal":false,"unwired":[]},{"id":"yes","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"Confirms","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Confirms","terminal":true,"unwired":[]},{"id":"bad","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"Rejected","outcomes":[],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Rejected","terminal":true,"unwired":[]},{"id":"note","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"Only a note","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Only a note","terminal":true,"unwired":[]},{"id":"unknown","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"Unknown","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Unknown","terminal":true,"unwired":[]},{"id":"missed","kind":"branch","kind_name":"A rule decides","kind_text":"Your rule picks one of the routes set in advance; any failure means unknown.","label":"Verified silence","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Verified silence","terminal":true,"unwired":[]}],"plan":"feature-evidence-verification","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "reply",
+      "from_label": "A signed reply",
+      "id": "reply->yes",
+      "outcome": "fits the request",
+      "to": "yes",
+      "to_label": "Confirms"
+    },
+    {
+      "from": "reply",
+      "from_label": "A signed reply",
+      "id": "reply->bad",
+      "outcome": "does not fit",
+      "to": "bad",
+      "to_label": "Rejected"
+    },
+    {
+      "from": "noise",
+      "from_label": "Activity online",
+      "id": "noise->note",
+      "outcome": "not an answer",
+      "to": "note",
+      "to_label": "Only a note"
+    },
+    {
+      "from": "silence",
+      "from_label": "Silence on the channels",
+      "id": "silence->unknown",
+      "outcome": "too few healthy",
+      "to": "unknown",
+      "to_label": "Unknown"
+    },
+    {
+      "from": "silence",
+      "from_label": "Silence on the channels",
+      "id": "silence->missed",
+      "outcome": "enough healthy",
+      "to": "missed",
+      "to_label": "Verified silence"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 5,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "reply",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A signed reply",
+      "outcomes": [
+        "fits the request",
+        "does not fit"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A signed reply",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "noise",
+      "kind": "surface",
+      "kind_name": "Activity",
+      "kind_text": "Something happened, but it does not answer the challenge.",
+      "label": "Activity online",
+      "outcomes": [
+        "not an answer"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Activity online",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "silence",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Silence on the channels",
+      "outcomes": [
+        "too few healthy",
+        "enough healthy"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Silence on the channels",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "yes",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Confirms",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Confirms",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "bad",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Rejected",
+      "outcomes": [],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Rejected",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "note",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Only a note",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Only a note",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "unknown",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "Unknown",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Unknown",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "missed",
+      "kind": "branch",
+      "kind_name": "A rule decides",
+      "kind_text": "Your rule picks one of the routes set in advance; any failure means unknown.",
+      "label": "Verified silence",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Verified silence",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-evidence-verification",
+  "schema": "grand-finale.graph/v1"
+}

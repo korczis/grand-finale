@@ -1,1 +1,190 @@
-{"edges":[{"from":"form","from_label":"Formulář pro každý krok","id":"form->check","outcome":"změna","to":"check","to_label":"Kontrola při psaní"},{"from":"check","from_label":"Kontrola při psaní","id":"check->shows","outcome":"v pořádku","to":"shows","to_label":"Co z plánu plyne a kde se zastaví"},{"from":"check","from_label":"Kontrola při psaní","id":"check->problem","outcome":"nejde to","to":"problem","to_label":"Chyba s vysvětlením"},{"from":"form","from_label":"Formulář pro každý krok","id":"form->void","outcome":"jiný obsah","to":"void","to_label":"Starý podpis přestane platit"},{"from":"void","from_label":"Starý podpis přestane platit","id":"void->sign","outcome":"podepsat","to":"sign","to_label":"Nový podpis testovacím klíčem"},{"from":"sign","from_label":"Nový podpis testovacím klíčem","id":"sign->run","outcome":"spustit","to":"run","to_label":"Simulace tvé verze"}],"lang":"cs","nodes":[{"id":"form","kind":"surface","kind_name":"Ty","kind_text":"Krok, který děláš ty.","label":"Formulář pro každý krok","outcomes":["změna","jiný obsah"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Formulář pro každý krok","terminal":false,"unwired":[]},{"id":"check","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Kontrola při psaní","outcomes":["v pořádku","nejde to"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Kontrola při psaní","terminal":false,"unwired":[]},{"id":"shows","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Co z plánu plyne a kde se zastaví","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Co z plánu plyne a kde se zastaví","terminal":true,"unwired":[]},{"id":"problem","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Chyba s vysvětlením","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Chyba s vysvětlením","terminal":true,"unwired":[]},{"id":"void","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Starý podpis přestane platit","outcomes":["podepsat"],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Starý podpis přestane platit","terminal":false,"unwired":[]},{"id":"sign","kind":"surface","kind_name":"Ty","kind_text":"Krok, který děláš ty.","label":"Nový podpis testovacím klíčem","outcomes":["spustit"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Nový podpis testovacím klíčem","terminal":false,"unwired":[]},{"id":"run","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"Simulace tvé verze","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Simulace tvé verze","terminal":true,"unwired":[]}],"plan":"feature-visual-editor","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "form",
+      "from_label": "Formulář pro každý krok",
+      "id": "form->check",
+      "outcome": "změna",
+      "to": "check",
+      "to_label": "Kontrola při psaní"
+    },
+    {
+      "from": "check",
+      "from_label": "Kontrola při psaní",
+      "id": "check->shows",
+      "outcome": "v pořádku",
+      "to": "shows",
+      "to_label": "Co z plánu plyne a kde se zastaví"
+    },
+    {
+      "from": "check",
+      "from_label": "Kontrola při psaní",
+      "id": "check->problem",
+      "outcome": "nejde to",
+      "to": "problem",
+      "to_label": "Chyba s vysvětlením"
+    },
+    {
+      "from": "form",
+      "from_label": "Formulář pro každý krok",
+      "id": "form->void",
+      "outcome": "jiný obsah",
+      "to": "void",
+      "to_label": "Starý podpis přestane platit"
+    },
+    {
+      "from": "void",
+      "from_label": "Starý podpis přestane platit",
+      "id": "void->sign",
+      "outcome": "podepsat",
+      "to": "sign",
+      "to_label": "Nový podpis testovacím klíčem"
+    },
+    {
+      "from": "sign",
+      "from_label": "Nový podpis testovacím klíčem",
+      "id": "sign->run",
+      "outcome": "spustit",
+      "to": "run",
+      "to_label": "Simulace tvé verze"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 6,
+    "parts": 7,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "form",
+      "kind": "surface",
+      "kind_name": "Ty",
+      "kind_text": "Krok, který děláš ty.",
+      "label": "Formulář pro každý krok",
+      "outcomes": [
+        "změna",
+        "jiný obsah"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Formulář pro každý krok",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "check",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Kontrola při psaní",
+      "outcomes": [
+        "v pořádku",
+        "nejde to"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Kontrola při psaní",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "shows",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Co z plánu plyne a kde se zastaví",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Co z plánu plyne a kde se zastaví",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "problem",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Chyba s vysvětlením",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Chyba s vysvětlením",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "void",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Starý podpis přestane platit",
+      "outcomes": [
+        "podepsat"
+      ],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Starý podpis přestane platit",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "kind_name": "Ty",
+      "kind_text": "Krok, který děláš ty.",
+      "label": "Nový podpis testovacím klíčem",
+      "outcomes": [
+        "spustit"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Nový podpis testovacím klíčem",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "run",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Simulace tvé verze",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Simulace tvé verze",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-visual-editor",
+  "schema": "grand-finale.graph/v1"
+}

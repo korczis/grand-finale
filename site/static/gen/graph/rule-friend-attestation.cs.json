@@ -1,1 +1,139 @@
-{"edges":[{"from":"ask","from_label":"Plán osloví registrované přátele","id":"ask->reached","outcome":"kontakt","to":"reached","to_label":"„Zastihl jsem ho“ uzavře cyklus"},{"from":"ask","from_label":"Plán osloví registrované přátele","id":"ask->missed","outcome":"bez kontaktu","to":"missed","to_label":"„Nezastihl“ se počítá do shody"},{"from":"ask","from_label":"Plán osloví registrované přátele","id":"ask->both","outcome":"obojí","to":"both","to_label":"Dvě různé odpovědi = zdržel se"},{"from":"ask","from_label":"Plán osloví registrované přátele","id":"ask->stranger","outcome":"cizí podpis","to":"stranger","to_label":"Kdo není registrovaný, neplatí"}],"lang":"cs","nodes":[{"id":"ask","kind":"attestation","kind_name":"Dotaz na přátele","kind_text":"Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.","label":"Plán osloví registrované přátele","outcomes":["kontakt","bez kontaktu","obojí","cizí podpis"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Plán osloví registrované přátele","terminal":false,"unwired":[]},{"id":"stranger","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Kdo není registrovaný, neplatí","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Kdo není registrovaný, neplatí","terminal":true,"unwired":[]},{"id":"reached","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"„Zastihl jsem ho“ uzavře cyklus","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"„Zastihl jsem ho“ uzavře cyklus","terminal":true,"unwired":[]},{"id":"missed","kind":"quorum","kind_name":"Shoda přátel","kind_text":"Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.","label":"„Nezastihl“ se počítá do shody","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"„Nezastihl“ se počítá do shody","terminal":true,"unwired":[]},{"id":"both","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Dvě různé odpovědi = zdržel se","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Dvě různé odpovědi = zdržel se","terminal":true,"unwired":[]}],"plan":"rule-friend-attestation","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "ask",
+      "from_label": "Plán osloví registrované přátele",
+      "id": "ask->reached",
+      "outcome": "kontakt",
+      "to": "reached",
+      "to_label": "„Zastihl jsem ho“ uzavře cyklus"
+    },
+    {
+      "from": "ask",
+      "from_label": "Plán osloví registrované přátele",
+      "id": "ask->missed",
+      "outcome": "bez kontaktu",
+      "to": "missed",
+      "to_label": "„Nezastihl“ se počítá do shody"
+    },
+    {
+      "from": "ask",
+      "from_label": "Plán osloví registrované přátele",
+      "id": "ask->both",
+      "outcome": "obojí",
+      "to": "both",
+      "to_label": "Dvě různé odpovědi = zdržel se"
+    },
+    {
+      "from": "ask",
+      "from_label": "Plán osloví registrované přátele",
+      "id": "ask->stranger",
+      "outcome": "cizí podpis",
+      "to": "stranger",
+      "to_label": "Kdo není registrovaný, neplatí"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "ask",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Plán osloví registrované přátele",
+      "outcomes": [
+        "kontakt",
+        "bez kontaktu",
+        "obojí",
+        "cizí podpis"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Plán osloví registrované přátele",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stranger",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Kdo není registrovaný, neplatí",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Kdo není registrovaný, neplatí",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "reached",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "„Zastihl jsem ho“ uzavře cyklus",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "„Zastihl jsem ho“ uzavře cyklus",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "missed",
+      "kind": "quorum",
+      "kind_name": "Shoda přátel",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
+      "label": "„Nezastihl“ se počítá do shody",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "„Nezastihl“ se počítá do shody",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "both",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Dvě různé odpovědi = zdržel se",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Dvě různé odpovědi = zdržel se",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-friend-attestation",
+  "schema": "grand-finale.graph/v1"
+}

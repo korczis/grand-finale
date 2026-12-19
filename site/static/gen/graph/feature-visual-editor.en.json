@@ -1,1 +1,190 @@
-{"edges":[{"from":"form","from_label":"A form for every step","id":"form->check","outcome":"a change","to":"check","to_label":"Checked as you type"},{"from":"check","from_label":"Checked as you type","id":"check->shows","outcome":"valid","to":"shows","to_label":"What follows and where it stops"},{"from":"check","from_label":"Checked as you type","id":"check->problem","outcome":"invalid","to":"problem","to_label":"A problem, explained"},{"from":"form","from_label":"A form for every step","id":"form->void","outcome":"new content","to":"void","to_label":"The old signature is void"},{"from":"void","from_label":"The old signature is void","id":"void->sign","outcome":"sign","to":"sign","to_label":"Signed again with a test key"},{"from":"sign","from_label":"Signed again with a test key","id":"sign->run","outcome":"run","to":"run","to_label":"A simulation of your version"}],"lang":"en","nodes":[{"id":"form","kind":"surface","kind_name":"You","kind_text":"A step you take yourself.","label":"A form for every step","outcomes":["a change","new content"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A form for every step","terminal":false,"unwired":[]},{"id":"check","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"Checked as you type","outcomes":["valid","invalid"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Checked as you type","terminal":false,"unwired":[]},{"id":"shows","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"What follows and where it stops","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"What follows and where it stops","terminal":true,"unwired":[]},{"id":"problem","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"A problem, explained","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A problem, explained","terminal":true,"unwired":[]},{"id":"void","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"The old signature is void","outcomes":["sign"],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The old signature is void","terminal":false,"unwired":[]},{"id":"sign","kind":"surface","kind_name":"You","kind_text":"A step you take yourself.","label":"Signed again with a test key","outcomes":["run"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Signed again with a test key","terminal":false,"unwired":[]},{"id":"run","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"A simulation of your version","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A simulation of your version","terminal":true,"unwired":[]}],"plan":"feature-visual-editor","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "form",
+      "from_label": "A form for every step",
+      "id": "form->check",
+      "outcome": "a change",
+      "to": "check",
+      "to_label": "Checked as you type"
+    },
+    {
+      "from": "check",
+      "from_label": "Checked as you type",
+      "id": "check->shows",
+      "outcome": "valid",
+      "to": "shows",
+      "to_label": "What follows and where it stops"
+    },
+    {
+      "from": "check",
+      "from_label": "Checked as you type",
+      "id": "check->problem",
+      "outcome": "invalid",
+      "to": "problem",
+      "to_label": "A problem, explained"
+    },
+    {
+      "from": "form",
+      "from_label": "A form for every step",
+      "id": "form->void",
+      "outcome": "new content",
+      "to": "void",
+      "to_label": "The old signature is void"
+    },
+    {
+      "from": "void",
+      "from_label": "The old signature is void",
+      "id": "void->sign",
+      "outcome": "sign",
+      "to": "sign",
+      "to_label": "Signed again with a test key"
+    },
+    {
+      "from": "sign",
+      "from_label": "Signed again with a test key",
+      "id": "sign->run",
+      "outcome": "run",
+      "to": "run",
+      "to_label": "A simulation of your version"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 6,
+    "parts": 7,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "form",
+      "kind": "surface",
+      "kind_name": "You",
+      "kind_text": "A step you take yourself.",
+      "label": "A form for every step",
+      "outcomes": [
+        "a change",
+        "new content"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A form for every step",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "check",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "Checked as you type",
+      "outcomes": [
+        "valid",
+        "invalid"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Checked as you type",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "shows",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "What follows and where it stops",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "What follows and where it stops",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "problem",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "A problem, explained",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A problem, explained",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "void",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "The old signature is void",
+      "outcomes": [
+        "sign"
+      ],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The old signature is void",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "kind_name": "You",
+      "kind_text": "A step you take yourself.",
+      "label": "Signed again with a test key",
+      "outcomes": [
+        "run"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Signed again with a test key",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "run",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "A simulation of your version",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A simulation of your version",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-visual-editor",
+  "schema": "grand-finale.graph/v1"
+}

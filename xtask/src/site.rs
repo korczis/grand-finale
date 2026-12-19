@@ -41,6 +41,8 @@ mod stories;
 pub mod templates;
 #[path = "topics.rs"]
 mod topics;
+#[path = "topology.rs"]
+mod topology;
 
 use crate::presence;
 use crate::svg;
@@ -1119,7 +1121,7 @@ fn leaves(kind: &str) -> bool {
 /// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language: what the
 /// editor and the pages about the plan draw. A simulation's own flowchart is `runs::src`.
 fn graph_src(sim: &Sim, lang: &str) -> String {
-    format!("gen/graph/{}.{lang}.json", graph_stem(sim))
+    topology::src(&graph_stem(sim), lang)
 }
 
 /// The fixture plan a simulation replays, by file stem: the name of its graph projection.
@@ -2982,7 +2984,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             extra.insert(
                 "graph_src".into(),
-                json!(format!("gen/graph/arch-{}.{lang}.json", a.id)),
+                json!(topology::src(&format!("arch-{}", a.id), lang)),
             );
             extra.insert(
                 "graph_alt".into(),
@@ -4271,11 +4273,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     nav::write(&mut ctx, root, &pages, out)?;
     let contract = articles::contract(&reg.articles, &pages);
     out.write(root, articles::CONTRACT, &json_pretty(&contract))?;
-    for (lang, drawn) in &graphs {
-        for (scenario, g) in drawn {
-            let file = format!("site/static/{}", runs::src(scenario, lang));
-            out.write(root, &file, &json_pretty(g))?;
-        }
+    for chart in runs::charts(&graphs) {
+        topology::write(&chart, &ctx, root, out)?;
     }
     for scenario in cases::played(&mut ctx, "silent-release") {
         for lang in LANGS {
@@ -4325,22 +4324,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             out.write(root, &file, &json_pretty(&d))?;
         }
     }
-    // One graph projection per plan and language, for the graph component (gfGraph).
+    // One projection per plan, however many runs replay it.
     let mut projected: BTreeSet<String> = BTreeSet::new();
     for sim in ctx.sims.values() {
-        let stem = graph_stem(sim);
-        if !projected.insert(stem.clone()) {
-            continue;
-        }
-        let source = format!("fixtures/plans/{stem}.plan.json");
-        let digest = gf_model::validate::plan_digest(&sim.plan);
-        for lang in ["cs", "en"] {
-            let g = gf_model::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
-            out.write(
-                root,
-                &format!("site/static/gen/graph/{stem}.{lang}.json"),
-                &json_pretty(&g),
-            )?;
+        if projected.insert(graph_stem(sim)) {
+            topology::write(sim, &ctx, root, out)?;
         }
     }
     // The strings the plan editor needs in the browser: how the projection words a node, a
@@ -4368,18 +4356,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         out.write(root, &file, &json_pretty(&data))?;
     }
     for a in &reg.arch {
-        for lang in LANGS {
-            out.write(
-                root,
-                &format!("site/static/gen/graph/arch-{}.{lang}.json", a.id),
-                &json_pretty(&a.graph(
-                    lang,
-                    |k| reg.ui(lang, k),
-                    |p| ctx.gh(p),
-                    |s| status_label(&reg, lang, s),
-                )),
-            )?;
-        }
+        topology::write(a, &ctx, root, out)?;
     }
     out.write(
         root,

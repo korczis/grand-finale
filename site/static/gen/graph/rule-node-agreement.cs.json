@@ -1,1 +1,185 @@
-{"edges":[{"from":"round","from_label":"Kolo shody s lhůtou","id":"round->same","outcome":"souhlasí","to":"same","to_label":"Dost serverů vidí totéž"},{"from":"round","from_label":"Kolo shody s lhůtou","id":"round->differs","outcome":"nesouhlasí","to":"differs","to_label":"Server vidí jiný stav"},{"from":"round","from_label":"Kolo shody s lhůtou","id":"round->failed","outcome":"mlčí","to":"failed","to_label":"Kolo skončí bez shody"},{"from":"same","from_label":"Dost serverů vidí totéž","id":"same->hold","outcome":"shoda","to":"hold","to_label":"Začne ochranná lhůta"},{"from":"differs","from_label":"Server vidí jiný stav","id":"differs->failed","outcome":"bez shody","to":"failed","to_label":"Kolo skončí bez shody"},{"from":"failed","from_label":"Kolo skončí bez shody","id":"failed->round","outcome":"zbývá kolo","to":"round","to_label":"Kolo shody s lhůtou"},{"from":"failed","from_label":"Kolo skončí bez shody","id":"failed->pause","outcome":"poslední kolo","to":"pause","to_label":"Došla kola: pauza"}],"lang":"cs","nodes":[{"id":"round","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"Kolo shody s lhůtou","outcomes":["souhlasí","nesouhlasí","mlčí"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Kolo shody s lhůtou","terminal":false,"unwired":[]},{"id":"same","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"Dost serverů vidí totéž","outcomes":["shoda"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulováno","sub":"Dost serverů vidí totéž","terminal":false,"unwired":[]},{"id":"differs","kind":"threat","kind_name":"Hrozba","kind_text":"Situace, proti které mechanismus stojí.","label":"Server vidí jiný stav","outcomes":["bez shody"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulováno","sub":"Server vidí jiný stav","terminal":false,"unwired":[]},{"id":"failed","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Kolo skončí bez shody","outcomes":["zbývá kolo","poslední kolo"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulováno","sub":"Kolo skončí bez shody","terminal":false,"unwired":[]},{"id":"hold","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Začne ochranná lhůta","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Začne ochranná lhůta","terminal":true,"unwired":[]},{"id":"pause","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Došla kola: pauza","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulováno","sub":"Došla kola: pauza","terminal":true,"unwired":[]}],"plan":"rule-node-agreement","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "round",
+      "from_label": "Kolo shody s lhůtou",
+      "id": "round->same",
+      "outcome": "souhlasí",
+      "to": "same",
+      "to_label": "Dost serverů vidí totéž"
+    },
+    {
+      "from": "round",
+      "from_label": "Kolo shody s lhůtou",
+      "id": "round->differs",
+      "outcome": "nesouhlasí",
+      "to": "differs",
+      "to_label": "Server vidí jiný stav"
+    },
+    {
+      "from": "round",
+      "from_label": "Kolo shody s lhůtou",
+      "id": "round->failed",
+      "outcome": "mlčí",
+      "to": "failed",
+      "to_label": "Kolo skončí bez shody"
+    },
+    {
+      "from": "same",
+      "from_label": "Dost serverů vidí totéž",
+      "id": "same->hold",
+      "outcome": "shoda",
+      "to": "hold",
+      "to_label": "Začne ochranná lhůta"
+    },
+    {
+      "from": "differs",
+      "from_label": "Server vidí jiný stav",
+      "id": "differs->failed",
+      "outcome": "bez shody",
+      "to": "failed",
+      "to_label": "Kolo skončí bez shody"
+    },
+    {
+      "from": "failed",
+      "from_label": "Kolo skončí bez shody",
+      "id": "failed->round",
+      "outcome": "zbývá kolo",
+      "to": "round",
+      "to_label": "Kolo shody s lhůtou"
+    },
+    {
+      "from": "failed",
+      "from_label": "Kolo skončí bez shody",
+      "id": "failed->pause",
+      "outcome": "poslední kolo",
+      "to": "pause",
+      "to_label": "Došla kola: pauza"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "simulated": "simulováno"
+    },
+    "links": 7,
+    "parts": 6,
+    "role": "explains",
+    "shared": false,
+    "status": "simulated",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "round",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Kolo shody s lhůtou",
+      "outcomes": [
+        "souhlasí",
+        "nesouhlasí",
+        "mlčí"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Kolo shody s lhůtou",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "same",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Dost serverů vidí totéž",
+      "outcomes": [
+        "shoda"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Dost serverů vidí totéž",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "differs",
+      "kind": "threat",
+      "kind_name": "Hrozba",
+      "kind_text": "Situace, proti které mechanismus stojí.",
+      "label": "Server vidí jiný stav",
+      "outcomes": [
+        "bez shody"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Server vidí jiný stav",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "failed",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Kolo skončí bez shody",
+      "outcomes": [
+        "zbývá kolo",
+        "poslední kolo"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Kolo skončí bez shody",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "hold",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Začne ochranná lhůta",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začne ochranná lhůta",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "pause",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Došla kola: pauza",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Došla kola: pauza",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-node-agreement",
+  "schema": "grand-finale.graph/v1"
+}

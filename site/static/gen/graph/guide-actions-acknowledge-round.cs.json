@@ -1,1 +1,176 @@
-{"edges":[{"from":"step-quorum-met","from_label":"Shoda přátel splněna","id":"step-quorum-met->step-coordination-round-opened","outcome":"+10d","to":"step-coordination-round-opened","to_label":"Začíná kolo shody serverů"},{"from":"step-coordination-round-opened","from_label":"Začíná kolo shody serverů","id":"step-coordination-round-opened->step-coordination-ack","outcome":"+10d1h","to":"step-coordination-ack","to_label":"Server plánu potvrzuje stejný stav (server A)"},{"from":"page","from_label":"Potvrdit kolo shody","id":"page->step-coordination-ack","outcome":"tady","to":"step-coordination-ack","to_label":"Server plánu potvrzuje stejný stav (server A)"},{"from":"step-coordination-ack","from_label":"Server plánu potvrzuje stejný stav (server A)","id":"step-coordination-ack->step-coordination-round-failed","outcome":"+11d","to":"step-coordination-round-failed","to_label":"Kolo bez shody"},{"from":"step-coordination-round-failed","from_label":"Kolo bez shody","id":"step-coordination-round-failed->step-coordination-round-opened","outcome":"+11d","to":"step-coordination-round-opened","to_label":"Začíná kolo shody serverů"},{"from":"step-coordination-ack","from_label":"Server plánu potvrzuje stejný stav (server A)","id":"step-coordination-ack->end-paused","outcome":"konec","to":"end-paused","to_label":"Systém se zastaví a čeká na člověka"}],"lang":"cs","nodes":[{"id":"page","kind":"attestation","kind_name":"Tato stránka","kind_text":"Kde v průběhu plánu se to, o čem stránka píše, objeví.","label":"Potvrdit kolo shody","outcomes":["tady"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Potvrdit kolo shody","terminal":false,"unwired":[]},{"id":"step-quorum-met","kind":"quorum","kind_name":"Shoda přátel","kind_text":"Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.","label":"Shoda přátel splněna","outcomes":["+10d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Shoda přátel splněna","terminal":false,"unwired":[]},{"id":"step-coordination-round-opened","kind":"action","kind_name":"Předem schválený účinek","kind_text":"Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.","label":"Začíná kolo shody serverů","outcomes":["+10d1h"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Začíná kolo shody serverů","terminal":false,"unwired":[]},{"id":"step-coordination-ack","kind":"action","kind_name":"Předem schválený účinek","kind_text":"Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.","label":"Server plánu potvrzuje stejný stav (server A)","outcomes":["+11d","konec"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Server plánu potvrzuje stejný stav (server A)","terminal":false,"unwired":[]},{"id":"step-coordination-round-failed","kind":"action","kind_name":"Předem schválený účinek","kind_text":"Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.","label":"Kolo bez shody","outcomes":["+11d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Kolo bez shody","terminal":false,"unwired":[]},{"id":"end-paused","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Systém se zastaví a čeká na člověka","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Systém se zastaví a čeká na člověka","terminal":true,"unwired":[]}],"plan":"guide-actions-acknowledge-round","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-quorum-met",
+      "from_label": "Shoda přátel splněna",
+      "id": "step-quorum-met->step-coordination-round-opened",
+      "outcome": "+10d",
+      "to": "step-coordination-round-opened",
+      "to_label": "Začíná kolo shody serverů"
+    },
+    {
+      "from": "step-coordination-round-opened",
+      "from_label": "Začíná kolo shody serverů",
+      "id": "step-coordination-round-opened->step-coordination-ack",
+      "outcome": "+10d1h",
+      "to": "step-coordination-ack",
+      "to_label": "Server plánu potvrzuje stejný stav (server A)"
+    },
+    {
+      "from": "page",
+      "from_label": "Potvrdit kolo shody",
+      "id": "page->step-coordination-ack",
+      "outcome": "tady",
+      "to": "step-coordination-ack",
+      "to_label": "Server plánu potvrzuje stejný stav (server A)"
+    },
+    {
+      "from": "step-coordination-ack",
+      "from_label": "Server plánu potvrzuje stejný stav (server A)",
+      "id": "step-coordination-ack->step-coordination-round-failed",
+      "outcome": "+11d",
+      "to": "step-coordination-round-failed",
+      "to_label": "Kolo bez shody"
+    },
+    {
+      "from": "step-coordination-round-failed",
+      "from_label": "Kolo bez shody",
+      "id": "step-coordination-round-failed->step-coordination-round-opened",
+      "outcome": "+11d",
+      "to": "step-coordination-round-opened",
+      "to_label": "Začíná kolo shody serverů"
+    },
+    {
+      "from": "step-coordination-ack",
+      "from_label": "Server plánu potvrzuje stejný stav (server A)",
+      "id": "step-coordination-ack->end-paused",
+      "outcome": "konec",
+      "to": "end-paused",
+      "to_label": "Systém se zastaví a čeká na člověka"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 6,
+    "parts": 6,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "Tato stránka",
+      "kind_text": "Kde v průběhu plánu se to, o čem stránka píše, objeví.",
+      "label": "Potvrdit kolo shody",
+      "outcomes": [
+        "tady"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Potvrdit kolo shody",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-quorum-met",
+      "kind": "quorum",
+      "kind_name": "Shoda přátel",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
+      "label": "Shoda přátel splněna",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Shoda přátel splněna",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-coordination-round-opened",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Začíná kolo shody serverů",
+      "outcomes": [
+        "+10d1h"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná kolo shody serverů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-coordination-ack",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
+      "outcomes": [
+        "+11d",
+        "konec"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server plánu potvrzuje stejný stav (server A)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-coordination-round-failed",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Kolo bez shody",
+      "outcomes": [
+        "+11d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Kolo bez shody",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-paused",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Systém se zastaví a čeká na člověka",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Systém se zastaví a čeká na člověka",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-actions-acknowledge-round",
+  "schema": "grand-finale.graph/v1"
+}

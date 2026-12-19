@@ -1,1 +1,141 @@
-{"edges":[{"from":"choose","from_label":"Vybereš lidi, kterým věříš","id":"choose->key","outcome":"registrovat","to":"key","to_label":"Každý má vlastní klíč"},{"from":"key","from_label":"Každý má vlastní klíč","id":"key->asked","outcome":"když mlčíš","to":"asked","to_label":"Plán se jich zeptá"},{"from":"asked","from_label":"Plán se jich zeptá","id":"asked->well","outcome":"zastihl","to":"well","to_label":"Jeden tě zastihl: konec"},{"from":"asked","from_label":"Plán se jich zeptá","id":"asked->enough","outcome":"nezastihli","to":"enough","to_label":"Dost jich nezastihlo: dál"}],"lang":"cs","nodes":[{"id":"choose","kind":"surface","kind_name":"Ty","kind_text":"Krok, který děláš ty.","label":"Vybereš lidi, kterým věříš","outcomes":["registrovat"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Vybereš lidi, kterým věříš","terminal":false,"unwired":[]},{"id":"key","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Každý má vlastní klíč","outcomes":["když mlčíš"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Každý má vlastní klíč","terminal":false,"unwired":[]},{"id":"asked","kind":"attestation","kind_name":"Dotaz na přátele","kind_text":"Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.","label":"Plán se jich zeptá","outcomes":["zastihl","nezastihli"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Plán se jich zeptá","terminal":false,"unwired":[]},{"id":"well","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Jeden tě zastihl: konec","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Jeden tě zastihl: konec","terminal":true,"unwired":[]},{"id":"enough","kind":"quorum","kind_name":"Shoda přátel","kind_text":"Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.","label":"Dost jich nezastihlo: dál","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Dost jich nezastihlo: dál","terminal":true,"unwired":[]}],"plan":"feature-trusted-contacts","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "choose",
+      "from_label": "Vybereš lidi, kterým věříš",
+      "id": "choose->key",
+      "outcome": "registrovat",
+      "to": "key",
+      "to_label": "Každý má vlastní klíč"
+    },
+    {
+      "from": "key",
+      "from_label": "Každý má vlastní klíč",
+      "id": "key->asked",
+      "outcome": "když mlčíš",
+      "to": "asked",
+      "to_label": "Plán se jich zeptá"
+    },
+    {
+      "from": "asked",
+      "from_label": "Plán se jich zeptá",
+      "id": "asked->well",
+      "outcome": "zastihl",
+      "to": "well",
+      "to_label": "Jeden tě zastihl: konec"
+    },
+    {
+      "from": "asked",
+      "from_label": "Plán se jich zeptá",
+      "id": "asked->enough",
+      "outcome": "nezastihli",
+      "to": "enough",
+      "to_label": "Dost jich nezastihlo: dál"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "choose",
+      "kind": "surface",
+      "kind_name": "Ty",
+      "kind_text": "Krok, který děláš ty.",
+      "label": "Vybereš lidi, kterým věříš",
+      "outcomes": [
+        "registrovat"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vybereš lidi, kterým věříš",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "key",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Každý má vlastní klíč",
+      "outcomes": [
+        "když mlčíš"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Každý má vlastní klíč",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "asked",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Plán se jich zeptá",
+      "outcomes": [
+        "zastihl",
+        "nezastihli"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Plán se jich zeptá",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "well",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Jeden tě zastihl: konec",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Jeden tě zastihl: konec",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "enough",
+      "kind": "quorum",
+      "kind_name": "Shoda přátel",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
+      "label": "Dost jich nezastihlo: dál",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Dost jich nezastihlo: dál",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-trusted-contacts",
+  "schema": "grand-finale.graph/v1"
+}

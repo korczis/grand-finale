@@ -1,1 +1,243 @@
-{"edges":[{"from":"in","from_label":"Příchozí důkaz","id":"in->twice","outcome":"opakované","to":"twice","to_label":"Stejný záznam už tu je?"},{"from":"in","from_label":"Příchozí důkaz","id":"in->nonce","outcome":"cizí výzva","to":"nonce","to_label":"Kód patří jiné výzvě"},{"from":"in","from_label":"Příchozí důkaz","id":"in->cycle","outcome":"cizí cyklus","to":"cycle","to_label":"Odpověď z jiného cyklu"},{"from":"in","from_label":"Příchozí důkaz","id":"in->signature","outcome":"cizí podpis","to":"signature","to_label":"Podpis neodpovídá plánu"},{"from":"in","from_label":"Příchozí důkaz","id":"in->code","outcome":"překlep","to":"code","to_label":"Chybný kód ze zprávy"},{"from":"twice","from_label":"Stejný záznam už tu je?","id":"twice->once","outcome":"ano","to":"once","to_label":"Započte se jen jednou"},{"from":"nonce","from_label":"Kód patří jiné výzvě","id":"nonce->out","outcome":"odmítnout","to":"out","to_label":"Odmítnuto s důvodem"},{"from":"cycle","from_label":"Odpověď z jiného cyklu","id":"cycle->out","outcome":"odmítnout","to":"out","to_label":"Odmítnuto s důvodem"},{"from":"signature","from_label":"Podpis neodpovídá plánu","id":"signature->out","outcome":"odmítnout","to":"out","to_label":"Odmítnuto s důvodem"},{"from":"code","from_label":"Chybný kód ze zprávy","id":"code->out","outcome":"odmítnout","to":"out","to_label":"Odmítnuto s důvodem"}],"lang":"cs","nodes":[{"id":"in","kind":"challenge","kind_name":"Výzva k ozvání","kind_text":"Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.","label":"Příchozí důkaz","outcomes":["opakované","cizí výzva","cizí cyklus","cizí podpis","překlep"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Příchozí důkaz","terminal":false,"unwired":[]},{"id":"twice","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Stejný záznam už tu je?","outcomes":["ano"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Stejný záznam už tu je?","terminal":false,"unwired":[]},{"id":"nonce","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Kód patří jiné výzvě","outcomes":["odmítnout"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Kód patří jiné výzvě","terminal":false,"unwired":[]},{"id":"cycle","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Odpověď z jiného cyklu","outcomes":["odmítnout"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Odpověď z jiného cyklu","terminal":false,"unwired":[]},{"id":"signature","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Podpis neodpovídá plánu","outcomes":["odmítnout"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Podpis neodpovídá plánu","terminal":false,"unwired":[]},{"id":"code","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Chybný kód ze zprávy","outcomes":["odmítnout"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Chybný kód ze zprávy","terminal":false,"unwired":[]},{"id":"out","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Odmítnuto s důvodem","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Odmítnuto s důvodem","terminal":true,"unwired":[]},{"id":"once","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Započte se jen jednou","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Započte se jen jednou","terminal":true,"unwired":[]}],"plan":"rule-evidence-binding","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "in",
+      "from_label": "Příchozí důkaz",
+      "id": "in->twice",
+      "outcome": "opakované",
+      "to": "twice",
+      "to_label": "Stejný záznam už tu je?"
+    },
+    {
+      "from": "in",
+      "from_label": "Příchozí důkaz",
+      "id": "in->nonce",
+      "outcome": "cizí výzva",
+      "to": "nonce",
+      "to_label": "Kód patří jiné výzvě"
+    },
+    {
+      "from": "in",
+      "from_label": "Příchozí důkaz",
+      "id": "in->cycle",
+      "outcome": "cizí cyklus",
+      "to": "cycle",
+      "to_label": "Odpověď z jiného cyklu"
+    },
+    {
+      "from": "in",
+      "from_label": "Příchozí důkaz",
+      "id": "in->signature",
+      "outcome": "cizí podpis",
+      "to": "signature",
+      "to_label": "Podpis neodpovídá plánu"
+    },
+    {
+      "from": "in",
+      "from_label": "Příchozí důkaz",
+      "id": "in->code",
+      "outcome": "překlep",
+      "to": "code",
+      "to_label": "Chybný kód ze zprávy"
+    },
+    {
+      "from": "twice",
+      "from_label": "Stejný záznam už tu je?",
+      "id": "twice->once",
+      "outcome": "ano",
+      "to": "once",
+      "to_label": "Započte se jen jednou"
+    },
+    {
+      "from": "nonce",
+      "from_label": "Kód patří jiné výzvě",
+      "id": "nonce->out",
+      "outcome": "odmítnout",
+      "to": "out",
+      "to_label": "Odmítnuto s důvodem"
+    },
+    {
+      "from": "cycle",
+      "from_label": "Odpověď z jiného cyklu",
+      "id": "cycle->out",
+      "outcome": "odmítnout",
+      "to": "out",
+      "to_label": "Odmítnuto s důvodem"
+    },
+    {
+      "from": "signature",
+      "from_label": "Podpis neodpovídá plánu",
+      "id": "signature->out",
+      "outcome": "odmítnout",
+      "to": "out",
+      "to_label": "Odmítnuto s důvodem"
+    },
+    {
+      "from": "code",
+      "from_label": "Chybný kód ze zprávy",
+      "id": "code->out",
+      "outcome": "odmítnout",
+      "to": "out",
+      "to_label": "Odmítnuto s důvodem"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 10,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "in",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Příchozí důkaz",
+      "outcomes": [
+        "opakované",
+        "cizí výzva",
+        "cizí cyklus",
+        "cizí podpis",
+        "překlep"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Příchozí důkaz",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "twice",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Stejný záznam už tu je?",
+      "outcomes": [
+        "ano"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Stejný záznam už tu je?",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "nonce",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Kód patří jiné výzvě",
+      "outcomes": [
+        "odmítnout"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Kód patří jiné výzvě",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "cycle",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Odpověď z jiného cyklu",
+      "outcomes": [
+        "odmítnout"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odpověď z jiného cyklu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "signature",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Podpis neodpovídá plánu",
+      "outcomes": [
+        "odmítnout"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podpis neodpovídá plánu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "code",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Chybný kód ze zprávy",
+      "outcomes": [
+        "odmítnout"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Chybný kód ze zprávy",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Odmítnuto s důvodem",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odmítnuto s důvodem",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "once",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Započte se jen jednou",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Započte se jen jednou",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-evidence-binding",
+  "schema": "grand-finale.graph/v1"
+}

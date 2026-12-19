@@ -20,3 +20,7 @@ fi
 if git diff --cached --name-only | grep -qE '^(registry/containers\.toml|scripts/containers|site/(styles|templates)/)'; then
   node scripts/containers.mjs || exit $?
 fi
+# Parts and connections are shown by one component (rule project.composition-is-one-component).
+if git diff --cached --name-only | grep -qE '^(scripts/composition|site/templates/)'; then
+  node scripts/composition.mjs || exit $?
+fi

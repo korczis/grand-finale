@@ -49,6 +49,25 @@
       "to_label": "grand-finale simulate"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "proposed": "navrženo"
+    },
+    "links": 6,
+    "parts": 7,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "cs",
   "nodes": [
     {

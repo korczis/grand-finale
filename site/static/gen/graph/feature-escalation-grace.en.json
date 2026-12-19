@@ -1,1 +1,185 @@
-{"edges":[{"from":"quiet","from_label":"Verified silence","id":"quiet->first","outcome":"ask","to":"first","to_label":"1. Time for your friends"},{"from":"first","from_label":"1. Time for your friends","id":"first->second","outcome":"enough friends","to":"second","to_label":"2. The servers agree"},{"from":"second","from_label":"2. The servers agree","id":"second->third","outcome":"wait","to":"third","to_label":"3. The hold"},{"from":"third","from_label":"3. The hold","id":"third->act","outcome":"runs out","to":"act","to_label":"Only now the effect"},{"from":"first","from_label":"1. Time for your friends","id":"first->you","outcome":"you answer","to":"you","to_label":"Answer any time: it stops"},{"from":"second","from_label":"2. The servers agree","id":"second->you","outcome":"you answer","to":"you","to_label":"Answer any time: it stops"},{"from":"third","from_label":"3. The hold","id":"third->you","outcome":"you answer","to":"you","to_label":"Answer any time: it stops"}],"lang":"en","nodes":[{"id":"quiet","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Verified silence","outcomes":["ask"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Verified silence","terminal":false,"unwired":[]},{"id":"first","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"1. Time for your friends","outcomes":["enough friends","you answer"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"1. Time for your friends","terminal":false,"unwired":[]},{"id":"second","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"2. The servers agree","outcomes":["wait","you answer"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulated","sub":"2. The servers agree","terminal":false,"unwired":[]},{"id":"third","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"3. The hold","outcomes":["runs out","you answer"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"3. The hold","terminal":false,"unwired":[]},{"id":"act","kind":"effect","kind_name":"Effect","kind_text":"What the plan would cause. Only simulated in this release.","label":"Only now the effect","outcomes":[],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"simulated","status_label":"simulated","sub":"Only now the effect","terminal":true,"unwired":[]},{"id":"you","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"Answer any time: it stops","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Answer any time: it stops","terminal":true,"unwired":[]}],"plan":"feature-escalation-grace","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "quiet",
+      "from_label": "Verified silence",
+      "id": "quiet->first",
+      "outcome": "ask",
+      "to": "first",
+      "to_label": "1. Time for your friends"
+    },
+    {
+      "from": "first",
+      "from_label": "1. Time for your friends",
+      "id": "first->second",
+      "outcome": "enough friends",
+      "to": "second",
+      "to_label": "2. The servers agree"
+    },
+    {
+      "from": "second",
+      "from_label": "2. The servers agree",
+      "id": "second->third",
+      "outcome": "wait",
+      "to": "third",
+      "to_label": "3. The hold"
+    },
+    {
+      "from": "third",
+      "from_label": "3. The hold",
+      "id": "third->act",
+      "outcome": "runs out",
+      "to": "act",
+      "to_label": "Only now the effect"
+    },
+    {
+      "from": "first",
+      "from_label": "1. Time for your friends",
+      "id": "first->you",
+      "outcome": "you answer",
+      "to": "you",
+      "to_label": "Answer any time: it stops"
+    },
+    {
+      "from": "second",
+      "from_label": "2. The servers agree",
+      "id": "second->you",
+      "outcome": "you answer",
+      "to": "you",
+      "to_label": "Answer any time: it stops"
+    },
+    {
+      "from": "third",
+      "from_label": "3. The hold",
+      "id": "third->you",
+      "outcome": "you answer",
+      "to": "you",
+      "to_label": "Answer any time: it stops"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 6,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "quiet",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Verified silence",
+      "outcomes": [
+        "ask"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Verified silence",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "first",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "1. Time for your friends",
+      "outcomes": [
+        "enough friends",
+        "you answer"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "1. Time for your friends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "second",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "2. The servers agree",
+      "outcomes": [
+        "wait",
+        "you answer"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "2. The servers agree",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "third",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "3. The hold",
+      "outcomes": [
+        "runs out",
+        "you answer"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "3. The hold",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "act",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "Only now the effect",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Only now the effect",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "you",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Answer any time: it stops",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Answer any time: it stops",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-escalation-grace",
+  "schema": "grand-finale.graph/v1"
+}

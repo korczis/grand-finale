@@ -1,1 +1,217 @@
-{"edges":[{"from":"files","from_label":"Tvoje soubory","id":"files->encrypt","outcome":"zašifrovat","to":"encrypt","to_label":"Zašifrují se u tebe"},{"from":"encrypt","from_label":"Zašifrují se u tebe","id":"encrypt->bundle","outcome":"obsah","to":"bundle","to_label":"Balík, který provozovatel nepřečte"},{"from":"encrypt","from_label":"Zašifrují se u tebe","id":"encrypt->shares","outcome":"klíč na díly","to":"shares","to_label":"Díly klíče u přátel nebo serverů"},{"from":"shares","from_label":"Díly klíče u přátel nebo serverů","id":"shares->enough","outcome":"podmínky plánu","to":"enough","to_label":"Spojí se dost dílů"},{"from":"bundle","from_label":"Balík, který provozovatel nepřečte","id":"bundle->open","outcome":"doručit","to":"open","to_label":"Otevře ho jen příjemce"},{"from":"enough","from_label":"Spojí se dost dílů","id":"enough->open","outcome":"odemknout","to":"open","to_label":"Otevře ho jen příjemce"},{"from":"sample","from_label":"Smyšlený dokument v plánu","id":"sample->today","outcome":"v simulaci","to":"today","to_label":"Dnes: simulace ho předá nezašifrovaný"}],"lang":"cs","nodes":[{"id":"files","kind":"surface","kind_name":"Ty","kind_text":"Krok, který děláš ty.","label":"Tvoje soubory","outcomes":["zašifrovat"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Tvoje soubory","terminal":false,"unwired":[]},{"id":"encrypt","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"Zašifrují se u tebe","outcomes":["obsah","klíč na díly"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Zašifrují se u tebe","terminal":false,"unwired":[]},{"id":"bundle","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Balík, který provozovatel nepřečte","outcomes":["doručit"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Balík, který provozovatel nepřečte","terminal":false,"unwired":[]},{"id":"shares","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Díly klíče u přátel nebo serverů","outcomes":["podmínky plánu"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Díly klíče u přátel nebo serverů","terminal":false,"unwired":[]},{"id":"enough","kind":"quorum","kind_name":"Shoda přátel","kind_text":"Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.","label":"Spojí se dost dílů","outcomes":["odemknout"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Spojí se dost dílů","terminal":false,"unwired":[]},{"id":"open","kind":"effect","kind_name":"Účinek","kind_text":"Co by plán způsobil. V tomto vydání jen simulace.","label":"Otevře ho jen příjemce","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Otevře ho jen příjemce","terminal":true,"unwired":[]},{"id":"sample","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Smyšlený dokument v plánu","outcomes":["v simulaci"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Smyšlený dokument v plánu","terminal":false,"unwired":[]},{"id":"today","kind":"effect","kind_name":"Účinek","kind_text":"Co by plán způsobil. V tomto vydání jen simulace.","label":"Dnes: simulace ho předá nezašifrovaný","outcomes":[],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"simulated","status_label":"simulováno","sub":"Dnes: simulace ho předá nezašifrovaný","terminal":true,"unwired":[]}],"plan":"feature-encrypted-bundle","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "files",
+      "from_label": "Tvoje soubory",
+      "id": "files->encrypt",
+      "outcome": "zašifrovat",
+      "to": "encrypt",
+      "to_label": "Zašifrují se u tebe"
+    },
+    {
+      "from": "encrypt",
+      "from_label": "Zašifrují se u tebe",
+      "id": "encrypt->bundle",
+      "outcome": "obsah",
+      "to": "bundle",
+      "to_label": "Balík, který provozovatel nepřečte"
+    },
+    {
+      "from": "encrypt",
+      "from_label": "Zašifrují se u tebe",
+      "id": "encrypt->shares",
+      "outcome": "klíč na díly",
+      "to": "shares",
+      "to_label": "Díly klíče u přátel nebo serverů"
+    },
+    {
+      "from": "shares",
+      "from_label": "Díly klíče u přátel nebo serverů",
+      "id": "shares->enough",
+      "outcome": "podmínky plánu",
+      "to": "enough",
+      "to_label": "Spojí se dost dílů"
+    },
+    {
+      "from": "bundle",
+      "from_label": "Balík, který provozovatel nepřečte",
+      "id": "bundle->open",
+      "outcome": "doručit",
+      "to": "open",
+      "to_label": "Otevře ho jen příjemce"
+    },
+    {
+      "from": "enough",
+      "from_label": "Spojí se dost dílů",
+      "id": "enough->open",
+      "outcome": "odemknout",
+      "to": "open",
+      "to_label": "Otevře ho jen příjemce"
+    },
+    {
+      "from": "sample",
+      "from_label": "Smyšlený dokument v plánu",
+      "id": "sample->today",
+      "outcome": "v simulaci",
+      "to": "today",
+      "to_label": "Dnes: simulace ho předá nezašifrovaný"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "proposed": "navrženo",
+      "simulated": "simulováno"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "proposed",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "files",
+      "kind": "surface",
+      "kind_name": "Ty",
+      "kind_text": "Krok, který děláš ty.",
+      "label": "Tvoje soubory",
+      "outcomes": [
+        "zašifrovat"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Tvoje soubory",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "encrypt",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Zašifrují se u tebe",
+      "outcomes": [
+        "obsah",
+        "klíč na díly"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Zašifrují se u tebe",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "bundle",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Balík, který provozovatel nepřečte",
+      "outcomes": [
+        "doručit"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Balík, který provozovatel nepřečte",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "shares",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Díly klíče u přátel nebo serverů",
+      "outcomes": [
+        "podmínky plánu"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Díly klíče u přátel nebo serverů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "enough",
+      "kind": "quorum",
+      "kind_name": "Shoda přátel",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
+      "label": "Spojí se dost dílů",
+      "outcomes": [
+        "odemknout"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Spojí se dost dílů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "open",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Otevře ho jen příjemce",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Otevře ho jen příjemce",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "sample",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Smyšlený dokument v plánu",
+      "outcomes": [
+        "v simulaci"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Smyšlený dokument v plánu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "today",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Dnes: simulace ho předá nezašifrovaný",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Dnes: simulace ho předá nezašifrovaný",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-encrypted-bundle",
+  "schema": "grand-finale.graph/v1"
+}

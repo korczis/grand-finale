@@ -1,1 +1,214 @@
-{"edges":[{"from":"stage-0","from_label":"Poskytovatel služby","id":"stage-0->stage-1","outcome":"dál","to":"stage-1","to_label":"Zkušební zpráva"},{"from":"stage-1","from_label":"Zkušební zpráva","id":"stage-1->stage-2","outcome":"dál","to":"stage-2","to_label":"Ověření podpisu pozorovatele"},{"from":"stage-2","from_label":"Ověření podpisu pozorovatele","id":"stage-2->stage-3","outcome":"dál","to":"stage-3","to_label":"Kontrola pokrytí okna"},{"from":"stage-3","from_label":"Kontrola pokrytí okna","id":"stage-3->stage-4","outcome":"dál","to":"stage-4","to_label":"Pravidlo plánu"},{"from":"in-0","from_label":"výsledky zkušebních zpráv na kanálech výzvy","id":"in-0->stage-1","outcome":"vstupuje","to":"stage-1","to_label":"Zkušební zpráva"},{"from":"stage-3","from_label":"Kontrola pokrytí okna","id":"stage-3->out-0","outcome":"vzniká","to":"out-0","to_label":"zdraví kanálu po celé okno: zdravý, nebo nedostupný"},{"from":"stage-3","from_label":"Kontrola pokrytí okna","id":"stage-3->out-1","outcome":"vzniká","to":"out-1","to_label":"záznam v deníku důkazů"}],"lang":"cs","nodes":[{"id":"stage-0","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Poskytovatel služby","outcomes":["dál"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Poskytovatel služby","terminal":false,"unwired":[]},{"id":"stage-1","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Zkušební zpráva","outcomes":["dál"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Zkušební zpráva","terminal":false,"unwired":[]},{"id":"stage-2","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Ověření podpisu pozorovatele","outcomes":["dál"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Ověření podpisu pozorovatele","terminal":false,"unwired":[]},{"id":"stage-3","kind":"attestation","kind_name":"Práce konektoru","kind_text":"Krok cesty, který dělá právě tento konektor.","label":"Kontrola pokrytí okna","outcomes":["dál","vzniká"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Kontrola pokrytí okna","terminal":false,"unwired":[]},{"id":"stage-4","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Pravidlo plánu","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Pravidlo plánu","terminal":true,"unwired":[]},{"id":"in-0","kind":"branch","kind_name":"Přichází","kind_text":"Co konektor dostane.","label":"výsledky zkušebních zpráv na kanálech výzvy","outcomes":["vstupuje"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"výsledky zkušebních zpráv na kanálech výzvy","terminal":false,"unwired":[]},{"id":"out-0","kind":"complete","kind_name":"Vychází","kind_text":"Co po konektoru zůstane nebo odejde.","label":"zdraví kanálu po celé okno: zdravý, nebo nedostupný","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"zdraví kanálu po celé okno: zdravý, nebo nedostupný","terminal":true,"unwired":[]},{"id":"out-1","kind":"complete","kind_name":"Vychází","kind_text":"Co po konektoru zůstane nebo odejde.","label":"záznam v deníku důkazů","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"záznam v deníku důkazů","terminal":true,"unwired":[]}],"plan":"connector-provider-health-observer","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "stage-0",
+      "from_label": "Poskytovatel služby",
+      "id": "stage-0->stage-1",
+      "outcome": "dál",
+      "to": "stage-1",
+      "to_label": "Zkušební zpráva"
+    },
+    {
+      "from": "stage-1",
+      "from_label": "Zkušební zpráva",
+      "id": "stage-1->stage-2",
+      "outcome": "dál",
+      "to": "stage-2",
+      "to_label": "Ověření podpisu pozorovatele"
+    },
+    {
+      "from": "stage-2",
+      "from_label": "Ověření podpisu pozorovatele",
+      "id": "stage-2->stage-3",
+      "outcome": "dál",
+      "to": "stage-3",
+      "to_label": "Kontrola pokrytí okna"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Kontrola pokrytí okna",
+      "id": "stage-3->stage-4",
+      "outcome": "dál",
+      "to": "stage-4",
+      "to_label": "Pravidlo plánu"
+    },
+    {
+      "from": "in-0",
+      "from_label": "výsledky zkušebních zpráv na kanálech výzvy",
+      "id": "in-0->stage-1",
+      "outcome": "vstupuje",
+      "to": "stage-1",
+      "to_label": "Zkušební zpráva"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Kontrola pokrytí okna",
+      "id": "stage-3->out-0",
+      "outcome": "vzniká",
+      "to": "out-0",
+      "to_label": "zdraví kanálu po celé okno: zdravý, nebo nedostupný"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Kontrola pokrytí okna",
+      "id": "stage-3->out-1",
+      "outcome": "vzniká",
+      "to": "out-1",
+      "to_label": "záznam v deníku důkazů"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "simulated": "simulováno"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "simulated",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "stage-0",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Poskytovatel služby",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Poskytovatel služby",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-1",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Zkušební zpráva",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Zkušební zpráva",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-2",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Ověření podpisu pozorovatele",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Ověření podpisu pozorovatele",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-3",
+      "kind": "attestation",
+      "kind_name": "Práce konektoru",
+      "kind_text": "Krok cesty, který dělá právě tento konektor.",
+      "label": "Kontrola pokrytí okna",
+      "outcomes": [
+        "dál",
+        "vzniká"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Kontrola pokrytí okna",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-4",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Pravidlo plánu",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Pravidlo plánu",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "in-0",
+      "kind": "branch",
+      "kind_name": "Přichází",
+      "kind_text": "Co konektor dostane.",
+      "label": "výsledky zkušebních zpráv na kanálech výzvy",
+      "outcomes": [
+        "vstupuje"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "výsledky zkušebních zpráv na kanálech výzvy",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out-0",
+      "kind": "complete",
+      "kind_name": "Vychází",
+      "kind_text": "Co po konektoru zůstane nebo odejde.",
+      "label": "zdraví kanálu po celé okno: zdravý, nebo nedostupný",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "zdraví kanálu po celé okno: zdravý, nebo nedostupný",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "out-1",
+      "kind": "complete",
+      "kind_name": "Vychází",
+      "kind_text": "Co po konektoru zůstane nebo odejde.",
+      "label": "záznam v deníku důkazů",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "záznam v deníku důkazů",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "connector-provider-health-observer",
+  "schema": "grand-finale.graph/v1"
+}

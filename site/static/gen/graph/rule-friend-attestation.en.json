@@ -1,1 +1,139 @@
-{"edges":[{"from":"ask","from_label":"The plan asks registered friends","id":"ask->reached","outcome":"contact","to":"reached","to_label":"“I reached them” closes the cycle"},{"from":"ask","from_label":"The plan asks registered friends","id":"ask->missed","outcome":"no contact","to":"missed","to_label":"“No contact” counts toward the quorum"},{"from":"ask","from_label":"The plan asks registered friends","id":"ask->both","outcome":"both","to":"both","to_label":"Two different answers = abstained"},{"from":"ask","from_label":"The plan asks registered friends","id":"ask->stranger","outcome":"stranger","to":"stranger","to_label":"An unregistered person does not count"}],"lang":"en","nodes":[{"id":"ask","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"The plan asks registered friends","outcomes":["contact","no contact","both","stranger"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The plan asks registered friends","terminal":false,"unwired":[]},{"id":"stranger","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"An unregistered person does not count","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"An unregistered person does not count","terminal":true,"unwired":[]},{"id":"reached","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"“I reached them” closes the cycle","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"“I reached them” closes the cycle","terminal":true,"unwired":[]},{"id":"missed","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"“No contact” counts toward the quorum","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"“No contact” counts toward the quorum","terminal":true,"unwired":[]},{"id":"both","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"Two different answers = abstained","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Two different answers = abstained","terminal":true,"unwired":[]}],"plan":"rule-friend-attestation","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "ask",
+      "from_label": "The plan asks registered friends",
+      "id": "ask->reached",
+      "outcome": "contact",
+      "to": "reached",
+      "to_label": "“I reached them” closes the cycle"
+    },
+    {
+      "from": "ask",
+      "from_label": "The plan asks registered friends",
+      "id": "ask->missed",
+      "outcome": "no contact",
+      "to": "missed",
+      "to_label": "“No contact” counts toward the quorum"
+    },
+    {
+      "from": "ask",
+      "from_label": "The plan asks registered friends",
+      "id": "ask->both",
+      "outcome": "both",
+      "to": "both",
+      "to_label": "Two different answers = abstained"
+    },
+    {
+      "from": "ask",
+      "from_label": "The plan asks registered friends",
+      "id": "ask->stranger",
+      "outcome": "stranger",
+      "to": "stranger",
+      "to_label": "An unregistered person does not count"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "ask",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "The plan asks registered friends",
+      "outcomes": [
+        "contact",
+        "no contact",
+        "both",
+        "stranger"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan asks registered friends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stranger",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "An unregistered person does not count",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "An unregistered person does not count",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "reached",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "“I reached them” closes the cycle",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "“I reached them” closes the cycle",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "missed",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "“No contact” counts toward the quorum",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "“No contact” counts toward the quorum",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "both",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "Two different answers = abstained",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Two different answers = abstained",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-friend-attestation",
+  "schema": "grand-finale.graph/v1"
+}

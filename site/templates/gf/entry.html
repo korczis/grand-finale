@@ -50,7 +50,7 @@
     {%- endif %}
     <section id="context" class="gf-section" aria-labelledby="context-h">
       <h2 id="context-h" class="gf-h2 mb-4">{{ trans(key="diagram_moment", lang=lang) }}</h2>
-      {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+      {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% set c_id = "context" %}{% set c_key = "context" %}{% include "gf/parts/composition.html" %}
     </section>
   </div>
   <aside class="hidden lg:block" aria-labelledby="onpage">

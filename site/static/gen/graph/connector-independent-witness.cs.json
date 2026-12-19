@@ -1,1 +1,239 @@
-{"edges":[{"from":"stage-0","from_label":"Nezávislý svědek","id":"stage-0->stage-1","outcome":"dál","to":"stage-1","to_label":"Jeho kanál"},{"from":"stage-1","from_label":"Jeho kanál","id":"stage-1->stage-2","outcome":"dál","to":"stage-2","to_label":"Ověření podpisu"},{"from":"stage-2","from_label":"Ověření podpisu","id":"stage-2->stage-3","outcome":"dál","to":"stage-3","to_label":"Kontrola výzvy a nezávislosti"},{"from":"stage-3","from_label":"Kontrola výzvy a nezávislosti","id":"stage-3->stage-4","outcome":"dál","to":"stage-4","to_label":"Pravidlo plánu"},{"from":"in-0","from_label":"výzva s otiskem plánu, číslem cyklu a nonce","id":"in-0->stage-1","outcome":"vstupuje","to":"stage-1","to_label":"Jeho kanál"},{"from":"in-1","from_label":"podepsaná odpověď svědka","id":"in-1->stage-1","outcome":"vstupuje","to":"stage-1","to_label":"Jeho kanál"},{"from":"stage-3","from_label":"Kontrola výzvy a nezávislosti","id":"stage-3->out-0","outcome":"vzniká","to":"out-0","to_label":"nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem"},{"from":"stage-3","from_label":"Kontrola výzvy a nezávislosti","id":"stage-3->out-1","outcome":"vzniká","to":"out-1","to_label":"záznam v deníku důkazů"}],"lang":"cs","nodes":[{"id":"stage-0","kind":"attestation","kind_name":"Práce konektoru","kind_text":"Krok cesty, který dělá právě tento konektor.","label":"Nezávislý svědek","outcomes":["dál"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Nezávislý svědek","terminal":false,"unwired":[]},{"id":"stage-1","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Jeho kanál","outcomes":["dál"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Jeho kanál","terminal":false,"unwired":[]},{"id":"stage-2","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Ověření podpisu","outcomes":["dál"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Ověření podpisu","terminal":false,"unwired":[]},{"id":"stage-3","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Kontrola výzvy a nezávislosti","outcomes":["dál","vzniká"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Kontrola výzvy a nezávislosti","terminal":false,"unwired":[]},{"id":"stage-4","kind":"component","kind_name":"Krok cesty","kind_text":"Krok, který dělá něco jiného než tento konektor.","label":"Pravidlo plánu","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"Pravidlo plánu","terminal":true,"unwired":[]},{"id":"in-0","kind":"branch","kind_name":"Přichází","kind_text":"Co konektor dostane.","label":"výzva s otiskem plánu, číslem cyklu a nonce","outcomes":["vstupuje"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"výzva s otiskem plánu, číslem cyklu a nonce","terminal":false,"unwired":[]},{"id":"in-1","kind":"branch","kind_name":"Přichází","kind_text":"Co konektor dostane.","label":"podepsaná odpověď svědka","outcomes":["vstupuje"],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"podepsaná odpověď svědka","terminal":false,"unwired":[]},{"id":"out-0","kind":"complete","kind_name":"Vychází","kind_text":"Co po konektoru zůstane nebo odejde.","label":"nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem","terminal":true,"unwired":[]},{"id":"out-1","kind":"complete","kind_name":"Vychází","kind_text":"Co po konektoru zůstane nebo odejde.","label":"záznam v deníku důkazů","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"navrženo","sub":"záznam v deníku důkazů","terminal":true,"unwired":[]}],"plan":"connector-independent-witness","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "stage-0",
+      "from_label": "Nezávislý svědek",
+      "id": "stage-0->stage-1",
+      "outcome": "dál",
+      "to": "stage-1",
+      "to_label": "Jeho kanál"
+    },
+    {
+      "from": "stage-1",
+      "from_label": "Jeho kanál",
+      "id": "stage-1->stage-2",
+      "outcome": "dál",
+      "to": "stage-2",
+      "to_label": "Ověření podpisu"
+    },
+    {
+      "from": "stage-2",
+      "from_label": "Ověření podpisu",
+      "id": "stage-2->stage-3",
+      "outcome": "dál",
+      "to": "stage-3",
+      "to_label": "Kontrola výzvy a nezávislosti"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Kontrola výzvy a nezávislosti",
+      "id": "stage-3->stage-4",
+      "outcome": "dál",
+      "to": "stage-4",
+      "to_label": "Pravidlo plánu"
+    },
+    {
+      "from": "in-0",
+      "from_label": "výzva s otiskem plánu, číslem cyklu a nonce",
+      "id": "in-0->stage-1",
+      "outcome": "vstupuje",
+      "to": "stage-1",
+      "to_label": "Jeho kanál"
+    },
+    {
+      "from": "in-1",
+      "from_label": "podepsaná odpověď svědka",
+      "id": "in-1->stage-1",
+      "outcome": "vstupuje",
+      "to": "stage-1",
+      "to_label": "Jeho kanál"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Kontrola výzvy a nezávislosti",
+      "id": "stage-3->out-0",
+      "outcome": "vzniká",
+      "to": "out-0",
+      "to_label": "nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Kontrola výzvy a nezávislosti",
+      "id": "stage-3->out-1",
+      "outcome": "vzniká",
+      "to": "out-1",
+      "to_label": "záznam v deníku důkazů"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "proposed": "navrženo"
+    },
+    "links": 8,
+    "parts": 9,
+    "role": "explains",
+    "shared": true,
+    "status": "proposed",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "stage-0",
+      "kind": "attestation",
+      "kind_name": "Práce konektoru",
+      "kind_text": "Krok cesty, který dělá právě tento konektor.",
+      "label": "Nezávislý svědek",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Nezávislý svědek",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-1",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Jeho kanál",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Jeho kanál",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-2",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Ověření podpisu",
+      "outcomes": [
+        "dál"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Ověření podpisu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-3",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Kontrola výzvy a nezávislosti",
+      "outcomes": [
+        "dál",
+        "vzniká"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Kontrola výzvy a nezávislosti",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-4",
+      "kind": "component",
+      "kind_name": "Krok cesty",
+      "kind_text": "Krok, který dělá něco jiného než tento konektor.",
+      "label": "Pravidlo plánu",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Pravidlo plánu",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "in-0",
+      "kind": "branch",
+      "kind_name": "Přichází",
+      "kind_text": "Co konektor dostane.",
+      "label": "výzva s otiskem plánu, číslem cyklu a nonce",
+      "outcomes": [
+        "vstupuje"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "výzva s otiskem plánu, číslem cyklu a nonce",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "in-1",
+      "kind": "branch",
+      "kind_name": "Přichází",
+      "kind_text": "Co konektor dostane.",
+      "label": "podepsaná odpověď svědka",
+      "outcomes": [
+        "vstupuje"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "podepsaná odpověď svědka",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out-0",
+      "kind": "complete",
+      "kind_name": "Vychází",
+      "kind_text": "Co po konektoru zůstane nebo odejde.",
+      "label": "nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "out-1",
+      "kind": "complete",
+      "kind_name": "Vychází",
+      "kind_text": "Co po konektoru zůstane nebo odejde.",
+      "label": "záznam v deníku důkazů",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "záznam v deníku důkazů",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "connector-independent-witness",
+  "schema": "grand-finale.graph/v1"
+}

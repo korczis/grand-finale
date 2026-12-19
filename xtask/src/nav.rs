@@ -5,6 +5,7 @@
 //! and per rule. Only names, groups and words are written by hand, each attached by a stable id;
 //! a route, a title, a status or a step number never is.
 
+use super::topology::{Topology, Use};
 use super::{
     connectors, faq_citing, route, slug, status_label, steps, topology, ArchEdge, ArchNode, Ctx,
     Kind, Page, Registry, Sim, Texts, UseCase, LANGS,
@@ -946,7 +947,7 @@ pub fn enrich(ctx: &mut Ctx, pages: &mut [Page]) {
                 };
                 p.extra.insert(
                     "graph_src".into(),
-                    json!(format!("gen/graph/{what}-{id}.{lang}.json")),
+                    json!(topology::src(&format!("{what}-{id}"), &lang)),
                 );
                 // A feature opens on the part the engine decides; a rule shows all of its own.
                 let focus = reg
@@ -975,7 +976,7 @@ pub fn enrich(ctx: &mut Ctx, pages: &mut [Page]) {
                 insert_task(reg, p, &family, &id, &lang);
                 p.extra.insert(
                     "graph_src".into(),
-                    json!(format!("gen/graph/connector-{id}.{lang}.json")),
+                    json!(topology::src(&format!("connector-{id}"), &lang)),
                 );
                 let mut cmp = vec![id.clone()];
                 for r in p.extra["related"].as_array().into_iter().flatten() {
@@ -995,7 +996,7 @@ pub fn enrich(ctx: &mut Ctx, pages: &mut [Page]) {
                 let key = p.extra["catalog_key"].as_str().unwrap_or_default();
                 p.extra.insert(
                     "graph_src".into(),
-                    json!(format!("gen/graph/guide-{key}-{id}.{lang}.json")),
+                    json!(topology::src(&format!("guide-{key}-{id}"), &lang)),
                 );
                 p.extra.insert(
                     "graph_alt".into(),
@@ -1361,6 +1362,21 @@ fn relations(reg: &Registry, sims: &BTreeMap<String, Sim>) -> Value {
     json!({"schema": RELATIONS_SCHEMA, "relations": out})
 }
 
+/// A feature's, a rule's, a connector's or a moment's diagram: what it is made of, on its page.
+impl Topology for Diagram {
+    fn stem(&self) -> String {
+        self.entity.replace(':', "-")
+    }
+
+    fn project(&self, ctx: &Ctx, lang: &str) -> Value {
+        diagram(ctx.reg, self, lang, |p| ctx.gh(p))
+    }
+
+    fn role(&self) -> Use {
+        Use::Explains
+    }
+}
+
 /// A diagram in the shape the graph component reads.
 fn diagram(reg: &Registry, d: &Diagram, lang: &str, gh: impl Fn(&str) -> String) -> Value {
     let nodes: Vec<ArchNode> = d
@@ -1588,12 +1604,11 @@ pub fn write(ctx: &mut Ctx, root: &Path, pages: &[Page], out: &mut Out) -> Resul
             return Err(format!("{lang}: {}", found.join("\n  ")));
         }
     }
-    let mut put = |file: String, v: &Value| {
-        // One line per entry keeps the files small; they are data, not reading matter.
-        out.write(root, &file, &format!("{v}\n"))
-    };
+    // One line per entry keeps the files small; they are data, not reading matter.
+    let put = |out: &mut Out, file: String, v: &Value| out.write(root, &file, &format!("{v}\n"));
     for lang in LANGS {
         put(
+            out,
             format!("site/static/gen/nav/sidebar.{lang}.json"),
             &sidebar(reg, pages, lang),
         )?;
@@ -1605,25 +1620,22 @@ pub fn write(ctx: &mut Ctx, root: &Path, pages: &[Page], out: &mut Out) -> Resul
             .map(|q| json!({"title": pick(lang, &q.cs, &q.en), "path": answer(reg, q, lang)}))
             .collect();
         put(
+            out,
             format!("site/static/gen/nav/questions.{lang}.json"),
             &json!(questions),
         )?;
         put(
+            out,
             format!("site/static/gen/nav/search.{lang}.json"),
             &search(reg, pages, lang),
         )?;
         let derived = page_diagrams(ctx, pages, lang);
         for d in reg.nav.diagrams.iter().chain(&derived) {
-            put(
-                format!(
-                    "site/static/gen/graph/{}.{lang}.json",
-                    d.entity.replace(':', "-")
-                ),
-                &diagram(reg, d, lang, |p| ctx.gh(p)),
-            )?;
+            topology::write_in(d, ctx, lang, root, out)?;
         }
     }
     put(
+        out,
         "site/static/gen/nav/relations.json".into(),
         &relations(reg, &ctx.sims),
     )

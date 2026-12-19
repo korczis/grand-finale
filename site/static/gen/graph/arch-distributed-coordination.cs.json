@@ -57,6 +57,26 @@
       "to_label": "Potvrzení serverů (k z n)"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "proposed": "navrženo",
+      "simulated": "simulováno"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "cs",
   "nodes": [
     {

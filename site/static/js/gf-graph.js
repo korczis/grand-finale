@@ -347,6 +347,8 @@
       past: null,
       // The reader asked for the current step and it has not been brought on the screen yet.
       wanted: false,
+      // A part chosen in the composition's tree or table, shown as soon as the drawing exists.
+      located: '',
       // What the validator says about the plan drawn: each finding with its step and outcome.
       found: [],
       home: 1,
@@ -368,6 +370,11 @@
           this.mount();
         }, { rootMargin: '400px' });
         io.observe(this.fig);
+        // The composition (gf/parts/composition.html) shows here a part chosen in its tree or table.
+        this.fig.addEventListener('gf:show', (ev) => {
+          this.located = ev.detail.node;
+          this.pick(this.located, true);
+        });
         // A graph the page hides has no width to lay out for; showing it fires this again.
         this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
         window.addEventListener('gf:step', (ev) => {
@@ -422,7 +429,7 @@
           // The player shows its bar only once its situation is loaded, which can be later.
           const bar = this.bar();
           if (bar) this.ro.observe(bar);
-          if (focus) this.select(focus, false);
+          if (this.located || focus) this.select(this.located || focus, Boolean(this.located));
         } catch (e) {
           this.state = 'error';
           this.error = String(e.message || e);

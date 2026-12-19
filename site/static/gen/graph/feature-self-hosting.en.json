@@ -1,1 +1,183 @@
-{"edges":[{"from":"cli","from_label":"Today: a command on your machine","id":"cli->folder","outcome":"writes","to":"folder","to_label":"Today: the log and outbox in a folder"},{"from":"cli","from_label":"Today: a command on your machine","id":"cli->agree","outcome":"replays","to":"agree","to_label":"Today: server agreement only simulated"},{"from":"a","from_label":"Proposed: a server at your place","id":"a->protocol","outcome":"vote","to":"protocol","to_label":"Proposed: agreement over a network"},{"from":"b","from_label":"Proposed: a server at a friend's","id":"b->protocol","outcome":"vote","to":"protocol","to_label":"Proposed: agreement over a network"},{"from":"c","from_label":"Proposed: a server elsewhere","id":"c->protocol","outcome":"vote","to":"protocol","to_label":"Proposed: agreement over a network"}],"lang":"en","nodes":[{"id":"cli","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Today: a command on your machine","outcomes":["writes","replays"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Today: a command on your machine","terminal":false,"unwired":[]},{"id":"folder","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"Today: the log and outbox in a folder","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Today: the log and outbox in a folder","terminal":true,"unwired":[]},{"id":"agree","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Today: server agreement only simulated","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulated","sub":"Today: server agreement only simulated","terminal":true,"unwired":[]},{"id":"a","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Proposed: a server at your place","outcomes":["vote"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Proposed: a server at your place","terminal":false,"unwired":[]},{"id":"b","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Proposed: a server at a friend's","outcomes":["vote"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Proposed: a server at a friend's","terminal":false,"unwired":[]},{"id":"c","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Proposed: a server elsewhere","outcomes":["vote"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Proposed: a server elsewhere","terminal":false,"unwired":[]},{"id":"protocol","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"Proposed: agreement over a network","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Proposed: agreement over a network","terminal":true,"unwired":[]}],"plan":"feature-self-hosting","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "cli",
+      "from_label": "Today: a command on your machine",
+      "id": "cli->folder",
+      "outcome": "writes",
+      "to": "folder",
+      "to_label": "Today: the log and outbox in a folder"
+    },
+    {
+      "from": "cli",
+      "from_label": "Today: a command on your machine",
+      "id": "cli->agree",
+      "outcome": "replays",
+      "to": "agree",
+      "to_label": "Today: server agreement only simulated"
+    },
+    {
+      "from": "a",
+      "from_label": "Proposed: a server at your place",
+      "id": "a->protocol",
+      "outcome": "vote",
+      "to": "protocol",
+      "to_label": "Proposed: agreement over a network"
+    },
+    {
+      "from": "b",
+      "from_label": "Proposed: a server at a friend's",
+      "id": "b->protocol",
+      "outcome": "vote",
+      "to": "protocol",
+      "to_label": "Proposed: agreement over a network"
+    },
+    {
+      "from": "c",
+      "from_label": "Proposed: a server elsewhere",
+      "id": "c->protocol",
+      "outcome": "vote",
+      "to": "protocol",
+      "to_label": "Proposed: agreement over a network"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "proposed": "proposed",
+      "simulated": "simulated"
+    },
+    "links": 5,
+    "parts": 7,
+    "role": "explains",
+    "shared": false,
+    "status": "proposed",
+    "view": "table",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "cli",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Today: a command on your machine",
+      "outcomes": [
+        "writes",
+        "replays"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Today: a command on your machine",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "folder",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Today: the log and outbox in a folder",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Today: the log and outbox in a folder",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "agree",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Today: server agreement only simulated",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Today: server agreement only simulated",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "a",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Proposed: a server at your place",
+      "outcomes": [
+        "vote"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Proposed: a server at your place",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "b",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Proposed: a server at a friend's",
+      "outcomes": [
+        "vote"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Proposed: a server at a friend's",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "c",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Proposed: a server elsewhere",
+      "outcomes": [
+        "vote"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Proposed: a server elsewhere",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "protocol",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Proposed: agreement over a network",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Proposed: agreement over a network",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-self-hosting",
+  "schema": "grand-finale.graph/v1"
+}

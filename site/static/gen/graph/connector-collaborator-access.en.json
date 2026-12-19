@@ -1,1 +1,241 @@
-{"edges":[{"from":"stage-0","from_label":"Authorized plan","id":"stage-0->stage-1","outcome":"then","to":"stage-1","to_label":"Evidence evaluation"},{"from":"stage-1","from_label":"Evidence evaluation","id":"stage-1->stage-2","outcome":"then","to":"stage-2","to_label":"Access authorization"},{"from":"stage-2","from_label":"Access authorization","id":"stage-2->stage-3","outcome":"then","to":"stage-3","to_label":"Invitation and acceptance"},{"from":"stage-3","from_label":"Invitation and acceptance","id":"stage-3->stage-4","outcome":"then","to":"stage-4","to_label":"Outcome record"},{"from":"in-0","from_label":"an authorized plan with a rule for this effect","id":"in-0->stage-3","outcome":"goes in","to":"stage-3","to_label":"Invitation and acceptance"},{"from":"in-1","from_label":"repositories or team, a verified account and a role","id":"in-1->stage-3","outcome":"goes in","to":"stage-3","to_label":"Invitation and acceptance"},{"from":"stage-3","from_label":"Invitation and acceptance","id":"stage-3->out-0","outcome":"results","to":"out-0","to_label":"an invitation on the forge with the given role"},{"from":"stage-4","from_label":"Outcome record","id":"stage-4->out-1","outcome":"results","to":"out-1","to_label":"an entry in the effect log with the forge's answer"}],"lang":"en","nodes":[{"id":"stage-0","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"Authorized plan","outcomes":["then"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Authorized plan","terminal":false,"unwired":[]},{"id":"stage-1","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"Evidence evaluation","outcomes":["then"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Evidence evaluation","terminal":false,"unwired":[]},{"id":"stage-2","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"Access authorization","outcomes":["then"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Access authorization","terminal":false,"unwired":[]},{"id":"stage-3","kind":"attestation","kind_name":"The connector at work","kind_text":"The step of the path this very connector does.","label":"Invitation and acceptance","outcomes":["then","results"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Invitation and acceptance","terminal":false,"unwired":[]},{"id":"stage-4","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"Outcome record","outcomes":["results"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Outcome record","terminal":false,"unwired":[]},{"id":"in-0","kind":"branch","kind_name":"Comes in","kind_text":"What the connector receives.","label":"an authorized plan with a rule for this effect","outcomes":["goes in"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"an authorized plan with a rule for this effect","terminal":false,"unwired":[]},{"id":"in-1","kind":"branch","kind_name":"Comes in","kind_text":"What the connector receives.","label":"repositories or team, a verified account and a role","outcomes":["goes in"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"repositories or team, a verified account and a role","terminal":false,"unwired":[]},{"id":"out-0","kind":"complete","kind_name":"Comes out","kind_text":"What the connector leaves or sends.","label":"an invitation on the forge with the given role","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"an invitation on the forge with the given role","terminal":true,"unwired":[]},{"id":"out-1","kind":"complete","kind_name":"Comes out","kind_text":"What the connector leaves or sends.","label":"an entry in the effect log with the forge's answer","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"an entry in the effect log with the forge's answer","terminal":true,"unwired":[]}],"plan":"connector-collaborator-access","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "stage-0",
+      "from_label": "Authorized plan",
+      "id": "stage-0->stage-1",
+      "outcome": "then",
+      "to": "stage-1",
+      "to_label": "Evidence evaluation"
+    },
+    {
+      "from": "stage-1",
+      "from_label": "Evidence evaluation",
+      "id": "stage-1->stage-2",
+      "outcome": "then",
+      "to": "stage-2",
+      "to_label": "Access authorization"
+    },
+    {
+      "from": "stage-2",
+      "from_label": "Access authorization",
+      "id": "stage-2->stage-3",
+      "outcome": "then",
+      "to": "stage-3",
+      "to_label": "Invitation and acceptance"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Invitation and acceptance",
+      "id": "stage-3->stage-4",
+      "outcome": "then",
+      "to": "stage-4",
+      "to_label": "Outcome record"
+    },
+    {
+      "from": "in-0",
+      "from_label": "an authorized plan with a rule for this effect",
+      "id": "in-0->stage-3",
+      "outcome": "goes in",
+      "to": "stage-3",
+      "to_label": "Invitation and acceptance"
+    },
+    {
+      "from": "in-1",
+      "from_label": "repositories or team, a verified account and a role",
+      "id": "in-1->stage-3",
+      "outcome": "goes in",
+      "to": "stage-3",
+      "to_label": "Invitation and acceptance"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Invitation and acceptance",
+      "id": "stage-3->out-0",
+      "outcome": "results",
+      "to": "out-0",
+      "to_label": "an invitation on the forge with the given role"
+    },
+    {
+      "from": "stage-4",
+      "from_label": "Outcome record",
+      "id": "stage-4->out-1",
+      "outcome": "results",
+      "to": "out-1",
+      "to_label": "an entry in the effect log with the forge's answer"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "proposed": "proposed"
+    },
+    "links": 8,
+    "parts": 9,
+    "role": "explains",
+    "shared": true,
+    "status": "proposed",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "stage-0",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "Authorized plan",
+      "outcomes": [
+        "then"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Authorized plan",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-1",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "Evidence evaluation",
+      "outcomes": [
+        "then"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Evidence evaluation",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-2",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "Access authorization",
+      "outcomes": [
+        "then"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Access authorization",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-3",
+      "kind": "attestation",
+      "kind_name": "The connector at work",
+      "kind_text": "The step of the path this very connector does.",
+      "label": "Invitation and acceptance",
+      "outcomes": [
+        "then",
+        "results"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Invitation and acceptance",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-4",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "Outcome record",
+      "outcomes": [
+        "results"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Outcome record",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "in-0",
+      "kind": "branch",
+      "kind_name": "Comes in",
+      "kind_text": "What the connector receives.",
+      "label": "an authorized plan with a rule for this effect",
+      "outcomes": [
+        "goes in"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "an authorized plan with a rule for this effect",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "in-1",
+      "kind": "branch",
+      "kind_name": "Comes in",
+      "kind_text": "What the connector receives.",
+      "label": "repositories or team, a verified account and a role",
+      "outcomes": [
+        "goes in"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "repositories or team, a verified account and a role",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out-0",
+      "kind": "complete",
+      "kind_name": "Comes out",
+      "kind_text": "What the connector leaves or sends.",
+      "label": "an invitation on the forge with the given role",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "an invitation on the forge with the given role",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "out-1",
+      "kind": "complete",
+      "kind_name": "Comes out",
+      "kind_text": "What the connector leaves or sends.",
+      "label": "an entry in the effect log with the forge's answer",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "an entry in the effect log with the forge's answer",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "connector-collaborator-access",
+  "schema": "grand-finale.graph/v1"
+}
