@@ -2080,7 +2080,7 @@ path = "pravidla/"
 title = "Pravidla"
 
 [[extra.sections]]
-count = 22
+count = 17
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"

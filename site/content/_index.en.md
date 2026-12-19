@@ -2080,7 +2080,7 @@ path = "en/rules/"
 title = "Rules"
 
 [[extra.sections]]
-count = 22
+count = 17
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
