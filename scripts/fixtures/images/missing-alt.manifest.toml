@@ -1,0 +1,78 @@
+# Refused: the English alt is missing.
+schema = "grand-finale.images/v1"
+style = "style.toml"
+
+[[asset]]
+asset_id = "fx"
+entities = ["fixture-entity"]
+kind = "photograph"
+fictional = true
+style = "fixture@1"
+status = "ready"
+created_at = "2026-12-19T00:00:00Z"
+references = ["files/ref-a.png", "files/ref-b.png"]
+focal = { x = 0.6, y = 0.4 }
+prompt = "Synthetic coloured blocks made by a seeded generator for the validator's fixtures."
+negative = "Not a photograph."
+
+[asset.provenance]
+tool = "a seeded block generator (fixture)"
+model = "not reported"
+seed = "7"
+
+[asset.master]
+path = "files/m-fx.png"
+mime = "image/png"
+width = 160
+height = 100
+bytes = 40798
+sha256 = "ef6be6e9742a5d95580e86d3961ac90525480b1d8bdadfc5e65b02798a2dadb5"
+
+[asset.alt]
+cs = "Syntetické barevné bloky pro testovací data validátoru."
+
+[asset.caption]
+cs = "Testovací obrázek, nikoli fotografie."
+en = "A test picture, not a photograph."
+
+[asset.review]
+by = "scripts/images.test.mjs"
+at = "2026-12-19"
+checked = ["crops"]
+verdict = "accepted"
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "files/v-fx-hero-96.webp"
+mime = "image/webp"
+width = 96
+height = 72
+bytes = 2506
+sha256 = "d0c0d9d5f1ec6bd0f94810573d77af9601b91ea66ea3689f73b23918dc3c5b86"
+crop = { x = 0.16875, y = 0, w = 0.83125, h = 1 }
+focal = { x = 0.5188, y = 0.4 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "files/v-fx-hero-phone-48.webp"
+mime = "image/webp"
+width = 48
+height = 36
+bytes = 978
+sha256 = "50f529ec020f747c9ca5bac4aac96cec4887fde6a8f5ac30c82207eaa4f467ba"
+crop = { x = 0.225, y = 0, w = 0.75625, h = 0.91 }
+focal = { x = 0.4959, y = 0.4396 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "files/v-fx-card-64.webp"
+mime = "image/webp"
+width = 64
+height = 40
+bytes = 1084
+sha256 = "f5a888819246e34db0071dc908b0d393a25f5a02efc8fa3b8e30bade3a96b379"
+crop = { x = 0, y = 0, w = 1, h = 1 }
+focal = { x = 0.6, y = 0.4 }

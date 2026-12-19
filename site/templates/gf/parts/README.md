@@ -25,6 +25,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [masthead.html](masthead.html) | The picture of a page's head (rule project.masthead-picture-fills-its-edge). |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [partner.html](partner.html) | The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. |
+| [photo.html](photo.html) | One editorial photograph from the image manifest (registry/images/manifest.toml, I0401), in one slot of the style contract (registry/images/style.toml: hero, card, detail, social). |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
 | [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
