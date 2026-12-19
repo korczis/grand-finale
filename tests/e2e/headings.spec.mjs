@@ -23,6 +23,7 @@ const OWN_ANCHOR = new Map([
   ['own-record', 'the engine record of the run with your own keys: on this page only'],
   ['cmp', 'the comparison the reader put together on this page'],
   ['browse', 'the facets under it each have a page'],
+  ['read-in', 'the pages whose text tells of this run: gathered on this page only'],
 ]);
 
 test('the sitemap lists the simulations and the family hubs in both languages', () => {
@@ -36,14 +37,16 @@ for (const url of pages) {
     await page.goto(url);
     const heads = await page.locator('main').evaluate((main) => [...main.querySelectorAll('h2, h3')].map((h) => {
       const a = h.closest('a[href]') || h.querySelector('a[href]');
-      return { id: h.id || h.closest('[id]')?.id || '', text: h.textContent.trim().replace(/\s+/g, ' '), href: a && a.href, only: !a || a.contains(h) || h.children.length === 1 };
+      return { id: h.id || h.closest('[id]')?.id || '', text: h.textContent.trim().replace(/\s+/g, ' '), href: a && a.href, article: !!h.closest('[data-article]'), only: !a || a.contains(h) || h.children.length === 1 };
     }));
     expect(heads.filter((h) => !h.href).map((h) => h.text), 'headings that are no link').toEqual([]);
     expect(heads.filter((h) => !h.only).map((h) => h.text), 'the link is not the only element').toEqual([]);
     for (const h of heads) {
       const [target, anchor] = h.href.split('#');
       const own = target === page.url().split('#')[0];
-      expect(own, `${h.text} (#${h.id}) leads to ${h.href}`).toBe(OWN_ANCHOR.has(h.id));
+      // The long text of a page is told on that page only, so each of its headings is its own anchor.
+      expect(own, `${h.text} (#${h.id}) leads to ${h.href}`).toBe(h.article || OWN_ANCHOR.has(h.id));
+      if (h.article) expect(anchor, h.text).toBe(h.id);
       if (!LIVE && target.startsWith(BASE)) expect(fileFor(target), h.href).not.toBeNull();
       if (anchor && target.startsWith(BASE)) expect(siteText(`${rel(target)}index.html`), h.href).toContain(`id="${anchor}"`);
     }
