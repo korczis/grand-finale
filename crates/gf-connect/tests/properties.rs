@@ -131,7 +131,10 @@ fn mail_events(plan: &gf_model::plan::Plan, t: i64) -> Vec<gf_connect::RawEvent>
         .map(|(i, b)| {
             let body = serde_json::to_vec(b).unwrap();
             let sig = gf_connect::adapters::formats::hmac_hex(b"provider-key", &[&body]);
-            with(event(&format!("mail-{i}"), t, body), &[("x-signature", &sig)])
+            with(
+                event(&format!("mail-{i}"), t, body),
+                &[("x-signature", &sig)],
+            )
         })
         .collect()
 }

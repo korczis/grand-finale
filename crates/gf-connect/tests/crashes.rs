@@ -2,7 +2,7 @@
 //! after the request left and before the answer was stored, and while it holds a lost part.
 mod support;
 
-use gf_connect::adapters::team_notification::{TeamNotification, DESCRIPTOR};
+use gf_connect::adapters::messages::{TEAM_NOTIFICATION as DESCRIPTOR, TEAM_NOTIFICATION_SENDER};
 use gf_connect::descriptor::{Descriptor, Limits, Runtime};
 use gf_connect::emulator::Emulator;
 use gf_connect::gateway::Gateway;
@@ -195,7 +195,7 @@ static SLOW: &[Connector] = &[Connector::Built {
         },
         ..DESCRIPTOR
     },
-    adapter: Adapter::Out(&TeamNotification),
+    adapter: Adapter::Out(&TEAM_NOTIFICATION_SENDER),
 }];
 
 #[test]

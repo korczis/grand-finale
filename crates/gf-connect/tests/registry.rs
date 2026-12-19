@@ -146,7 +146,7 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
         .iter()
         .filter(|c| matches!(c, Connector::Built { .. }))
         .count();
-    assert_eq!((built, ALL.len()), (17, 60));
+    assert_eq!((built, ALL.len()), (31, 60));
 }
 
 #[test]

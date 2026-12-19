@@ -182,15 +182,22 @@ pub enum Delivery {
     Unknown { why: String },
 }
 
+/// What an outbound connector may know while it prepares one effect: the trace that authorized it
+/// at the decisive moment (the friends' escalation nonce is in its requests), and the host's
+/// secrets, for a provider that wants its request signed. A secret goes into a request only as
+/// the signature it computes, never as itself.
+pub struct Order<'a> {
+    pub binding: &'a Binding,
+    pub plan: &'a Plan,
+    pub trace: &'a gf_engine::eval::Trace,
+    pub intent: &'a Intent,
+    pub secrets: &'a dyn Secrets,
+}
+
 /// An outbound connector.
 pub trait Outbound: Sync {
     /// Turn an authorized intent into the provider requests, without sending anything.
-    fn prepare(
-        &self,
-        binding: &Binding,
-        plan: &Plan,
-        intent: &Intent,
-    ) -> Result<Command, ConnectorError>;
+    fn prepare(&self, order: &Order) -> Result<Command, ConnectorError>;
     /// Send one part. It returns `Unknown` whenever the request may have reached the provider
     /// without an answer, and never claims a confirmation it did not receive.
     fn send(

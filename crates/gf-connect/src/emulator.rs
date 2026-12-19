@@ -27,6 +27,11 @@ pub struct Emulator {
     pub acted: Vec<Request>,
     /// Whether it drops a second request with an idempotency key it saw.
     pub deduplicates: bool,
+    /// The body every answer carries, such as a provider's error document.
+    pub answer_body: Vec<u8>,
+    /// Whether it stores content by its digest and says so in `x-content-sha256` on a 2xx
+    /// answer, as a content-addressed store does; a header the script gives wins.
+    pub echo_digest: bool,
     keys: BTreeSet<String>,
 }
 
@@ -71,14 +76,19 @@ impl Transport for Emulator {
                 if (200..300).contains(&status) {
                     self.act(request);
                 }
-                let headers: BTreeMap<String, String> = headers
+                let mut headers: BTreeMap<String, String> = headers
                     .into_iter()
                     .map(|(k, v)| (k.to_string(), v.to_string()))
                     .collect();
+                if self.echo_digest && (200..300).contains(&status) {
+                    headers
+                        .entry("x-content-sha256".into())
+                        .or_insert_with(|| crate::sha256_hex(&request.body));
+                }
                 Ok(Response {
                     status,
                     headers,
-                    body: Vec::new(),
+                    body: self.answer_body.clone(),
                 })
             }
         }

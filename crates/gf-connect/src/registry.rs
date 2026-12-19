@@ -4,7 +4,7 @@
 //! there, a duplicate id or alias, and a role or direction that differs. A pending connector names
 //! the issue that builds it and what it waits for, and declares no capability.
 
-use crate::adapters::{channels, crypto, observation, people, team_notification};
+use crate::adapters::{channels, crypto, messages, observation, people, publication};
 use crate::descriptor::{Descriptor, Direction, DEFAULT_LIMITS};
 use crate::{Inbound, Outbound, CONTRACT_VERSION};
 
@@ -67,7 +67,8 @@ const fn pending(
             limits: DEFAULT_LIMITS,
             settings: &[],
             proof: None,
-            idempotent_provider: false,
+            idempotency_window: None,
+            public: false,
             channels: false,
         },
         issue,
@@ -207,14 +208,10 @@ pub static ALL: &[Connector] = &[
         "I0329",
         "waits for effect types for delegation and state change (I0302)",
     ),
-    pending(
-        "github-release",
-        "public-disclosure",
-        Direction::Outbound,
-        &["github-release-publication", "vydani-na-githubu"],
-        "I0330",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: publication::GITHUB_RELEASE,
+        adapter: Adapter::Out(&publication::GITHUB_RELEASE_PUBLISHER),
+    },
     pending(
         "source-archive",
         "private-delivery",
@@ -223,14 +220,10 @@ pub static ALL: &[Connector] = &[
         "I0331",
         "waits for ADR 0009's encrypted bundle (I0098) and bundle delivery (I0303)",
     ),
-    pending(
-        "pages-publication",
-        "public-disclosure",
-        Direction::Outbound,
-        &["github-pages-publication", "zverejneni-github-pages"],
-        "I0332",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: publication::PAGES,
+        adapter: Adapter::Out(&publication::PAGES_PUBLISHER),
+    },
     pending(
         "domain-dns-handover",
         "delegation",
@@ -258,14 +251,10 @@ pub static ALL: &[Connector] = &[
         "I0335",
         "waits for effect types for delegation and state change (I0302)",
     ),
-    pending(
-        "team-escalation",
-        "notification",
-        Direction::Outbound,
-        &["upozorneni-tymu"],
-        "I0336",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: messages::TEAM_ESCALATION,
+        adapter: Adapter::Out(&messages::TEAM_ESCALATION_SENDER),
+    },
     pending(
         "authorized-workflow",
         "state-change",
@@ -341,42 +330,26 @@ pub static ALL: &[Connector] = &[
         "I0345",
         "waits for effect types for delegation and state change (I0302)",
     ),
-    pending(
-        "email-message",
-        "notification",
-        Direction::Outbound,
-        &["e-mailova-zprava"],
-        "I0346",
-        "not built yet",
-    ),
-    pending(
-        "sms-retrieval-notice",
-        "notification",
-        Direction::Outbound,
-        &["sms-oznameni-o-vyzvednuti"],
-        "I0347",
-        "not built yet",
-    ),
-    pending(
-        "secure-messenger-notice",
-        "notification",
-        Direction::Outbound,
-        &["oznameni-v-messengeru"],
-        "I0348",
-        "not built yet",
-    ),
     Connector::Built {
-        descriptor: team_notification::DESCRIPTOR,
-        adapter: Adapter::Out(&team_notification::TeamNotification),
+        descriptor: messages::EMAIL,
+        adapter: Adapter::Out(&messages::EMAIL_SENDER),
     },
-    pending(
-        "emergency-escalation",
-        "notification",
-        Direction::Outbound,
-        &["nouzova-eskalace"],
-        "I0350",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: messages::SMS,
+        adapter: Adapter::Out(&messages::SMS_SENDER),
+    },
+    Connector::Built {
+        descriptor: messages::MESSENGER,
+        adapter: Adapter::Out(&messages::MESSENGER_SENDER),
+    },
+    Connector::Built {
+        descriptor: messages::TEAM_NOTIFICATION,
+        adapter: Adapter::Out(&messages::TEAM_NOTIFICATION_SENDER),
+    },
+    Connector::Built {
+        descriptor: messages::ESCALATION,
+        adapter: Adapter::Out(&messages::ESCALATION_SENDER),
+    },
     pending(
         "personal-letters",
         "private-delivery",
@@ -385,62 +358,34 @@ pub static ALL: &[Connector] = &[
         "I0351",
         "waits for ADR 0009's encrypted bundle (I0098) and bundle delivery (I0303)",
     ),
-    pending(
-        "static-website",
-        "public-disclosure",
-        Direction::Outbound,
-        &["static-website-publication", "zverejneni-webove-stranky"],
-        "I0352",
-        "not built yet",
-    ),
-    pending(
-        "blog-post",
-        "public-disclosure",
-        Direction::Outbound,
-        &["blog-post-publication", "clanek-na-blogu"],
-        "I0353",
-        "not built yet",
-    ),
-    pending(
-        "social-post",
-        "public-disclosure",
-        Direction::Outbound,
-        &["prispevek-na-socialni-siti", "social-media-post"],
-        "I0354",
-        "not built yet",
-    ),
-    pending(
-        "public-document",
-        "public-disclosure",
-        Direction::Outbound,
-        &["public-document-release", "zverejneni-dokumentu"],
-        "I0355",
-        "not built yet",
-    ),
-    pending(
-        "public-evidence-archive",
-        "public-disclosure",
-        Direction::Outbound,
-        &["verejny-archiv-dukazu"],
-        "I0356",
-        "not built yet",
-    ),
-    pending(
-        "content-addressed-storage",
-        "public-disclosure",
-        Direction::Outbound,
-        &["obsahove-adresovane-uloziste"],
-        "I0357",
-        "not built yet",
-    ),
-    pending(
-        "external-workflow-webhook",
-        "notification",
-        Direction::Outbound,
-        &["webhook-externiho-workflow"],
-        "I0358",
-        "not built yet",
-    ),
+    Connector::Built {
+        descriptor: publication::STATIC_WEBSITE,
+        adapter: Adapter::Out(&publication::STATIC_WEBSITE_PUBLISHER),
+    },
+    Connector::Built {
+        descriptor: publication::BLOG,
+        adapter: Adapter::Out(&publication::BLOG_PUBLISHER),
+    },
+    Connector::Built {
+        descriptor: publication::SOCIAL,
+        adapter: Adapter::Out(&publication::SOCIAL_PUBLISHER),
+    },
+    Connector::Built {
+        descriptor: publication::PUBLIC_DOCUMENT,
+        adapter: Adapter::Out(&publication::PUBLIC_DOCUMENT_PUBLISHER),
+    },
+    Connector::Built {
+        descriptor: publication::EVIDENCE_ARCHIVE,
+        adapter: Adapter::Out(&publication::EVIDENCE_ARCHIVE_PUBLISHER),
+    },
+    Connector::Built {
+        descriptor: publication::CONTENT_ADDRESSED,
+        adapter: Adapter::Out(&publication::CONTENT_ADDRESSED_PUBLISHER),
+    },
+    Connector::Built {
+        descriptor: messages::WORKFLOW,
+        adapter: Adapter::Out(&messages::WORKFLOW_SENDER),
+    },
     pending(
         "credential-handover",
         "private-delivery",

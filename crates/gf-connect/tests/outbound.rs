@@ -457,11 +457,19 @@ fn a_notice_too_long_or_a_node_that_does_not_notify_is_refused() {
         .unwrap()
         .clone();
     intent.node = "nowhere".into();
-    let err = gf_connect::adapters::team_notification::TeamNotification
-        .prepare(&outbound(&r.plan), &r.plan, &intent)
+    let b = outbound(&r.plan);
+    let order = gf_connect::Order {
+        binding: &b,
+        plan: &r.plan,
+        trace: &r.run.trace,
+        intent: &intent,
+        secrets: &gf_connect::NoSecrets,
+    };
+    let err = gf_connect::adapters::messages::TEAM_NOTIFICATION_SENDER
+        .prepare(&order)
         .unwrap_err();
     assert_eq!(
         err,
-        ConnectorError::validation("node nowhere does not notify")
+        ConnectorError::validation("node nowhere carries no simulated_notify")
     );
 }

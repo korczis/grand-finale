@@ -75,9 +75,13 @@ pub struct Descriptor {
     /// Whether its bindings name plan channels: a connector that carries replies or reports on a
     /// channel does; one that carries attestations, acknowledgments or activity does not.
     pub channels: bool,
-    /// Whether the provider drops a second request with the same idempotency key, so a send whose
-    /// answer was lost may be repeated.
-    pub idempotent_provider: bool,
+    /// How long the provider drops a second request with the same idempotency key, in seconds:
+    /// `None` when it does not, [`FOREVER`] when a repeat can never act twice (a PUT of the same
+    /// content). A send whose answer was lost is repeated only inside this window; after it, the
+    /// part is held as unknown.
+    pub idempotency_window: Option<i64>,
+    /// Whether it publishes to everyone: its bindings name no recipients, only a `target`.
+    pub public: bool,
 }
 
 impl Descriptor {
@@ -105,6 +109,9 @@ impl Descriptor {
 }
 
 /// The limits most connectors start with.
+/// An idempotency window with no end.
+pub const FOREVER: i64 = i64::MAX;
+
 pub const DEFAULT_LIMITS: Limits = Limits {
     max_body_bytes: 64 * 1024,
     per_minute: 60,

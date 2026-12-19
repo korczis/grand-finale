@@ -7,7 +7,9 @@ use crate::error::ConnectorError;
 use crate::journal::{Entry, Journal, Sink, State};
 use crate::registry::{self, Adapter, Connector};
 use crate::transport::Transport;
-use crate::{sha256_hex, Challenge, Context, Delivery, NoSecrets, Outbound, RawEvent, Secrets};
+use crate::{
+    sha256_hex, Challenge, Context, Delivery, NoSecrets, Order, Outbound, RawEvent, Secrets,
+};
 use gf_engine::eval::{evaluate_with, Request};
 use gf_model::plan::Plan;
 use gf_model::time::{format_instant, parse_instant, Instant, MINUTE};
@@ -289,7 +291,14 @@ impl<'a> Gateway<'a> {
                 "recipient {r} has no approved address in the binding"
             )));
         }
-        let command = outbound.prepare(binding, self.plan, intent)?;
+        let order = Order {
+            binding,
+            plan: self.plan,
+            trace: &trace,
+            intent,
+            secrets: self.secrets,
+        };
+        let command = outbound.prepare(&order)?;
         let mut parts = Vec::new();
         for (i, part) in command.parts.iter().enumerate() {
             let key = command.part_key(i);
@@ -358,7 +367,9 @@ impl<'a> Gateway<'a> {
                     why: format!("worker {other} is sending it"),
                 })
             }
-            State::InFlight { .. } if !d.idempotent_provider => {
+            // The request may have left. Inside the provider's idempotency window the same key
+            // makes a repeat harmless; outside it, or with no window, the part is held.
+            State::InFlight { at, .. } if !d.idempotency_window.is_some_and(|w| now - at < w) => {
                 let why = "the host stopped after the request may have left".to_string();
                 let entry = Entry::Settled {
                     part: key.into(),

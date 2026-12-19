@@ -5,7 +5,7 @@
 
 use crate::descriptor::{Descriptor, Direction};
 use crate::error::ConnectorError;
-use gf_model::plan::Plan;
+use gf_model::plan::{Plan, Role};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -106,15 +106,30 @@ impl Binding {
                 }
             }
             Direction::Outbound => {
-                if self.recipients.is_empty() || !self.channels.is_empty() {
+                if !self.channels.is_empty() {
                     return Err(ConnectorError::validation(
-                        "an outbound binding names recipients and no channels",
+                        "an outbound binding names no channels",
+                    ));
+                }
+                if d.public && !self.recipients.is_empty() {
+                    return Err(ConnectorError::validation(format!(
+                        "{} publishes to everyone: its binding names no recipients",
+                        d.id
+                    )));
+                }
+                if !d.public && self.recipients.is_empty() {
+                    return Err(ConnectorError::validation(
+                        "an outbound binding names its recipients",
                     ));
                 }
                 for (id, target) in &self.recipients {
-                    if !plan.recipients.iter().any(|r| &r.id == id) {
+                    let friend = plan
+                        .verifiers
+                        .iter()
+                        .any(|v| &v.id == id && v.role == Role::Friend);
+                    if !friend && !plan.recipients.iter().any(|r| &r.id == id) {
                         return Err(ConnectorError::validation(format!(
-                            "recipients: no recipient {id} in the plan"
+                            "recipients: no recipient or friend {id} in the plan"
                         )));
                     }
                     if !is_secret_ref(target) {

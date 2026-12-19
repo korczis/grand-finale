@@ -199,3 +199,43 @@ pub fn with(mut e: RawEvent, headers: &[(&str, &str)]) -> RawEvent {
     }
     e
 }
+
+/// The journalist plan with its release turned into a publication of the same document.
+pub fn publishing() -> Plan {
+    let mut plan = journalist();
+    for node in &mut plan.nodes {
+        if let NodeSpec::Action { effect, .. } = &mut node.spec {
+            if let Effect::SimulatedRelease { document, .. } = effect {
+                *effect = Effect::SimulatedPublish {
+                    document: document.clone(),
+                };
+            }
+        }
+    }
+    let key = gf_model::crypto::test_signing_key(&plan.principal.verifier);
+    gf_model::validate::authorize(plan, &key)
+}
+
+/// A binding of an outbound connector: its recipients' references and its settings.
+pub fn sender(
+    plan: &Plan,
+    connector: &str,
+    recipients: &[(&str, &str)],
+    settings: &[(&str, &str)],
+) -> Binding {
+    Binding {
+        schema: BINDING_SCHEMA.into(),
+        connector: connector.into(),
+        config_version: 1,
+        plan_digest: digest(plan),
+        channels: vec![],
+        recipients: recipients
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect(),
+        settings: settings
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect(),
+    }
+}

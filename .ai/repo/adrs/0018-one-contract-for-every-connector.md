@@ -38,7 +38,8 @@ these questions again, differently.
 2. **A descriptor per connector, versioned.** Id, aliases (the catalog's Czech and English slugs),
    direction, role, the evidence kinds it reads or the intent kinds it executes, the runtimes it may
    run in, limits (body size, calls per minute, attempts), its settings with which are secret, the
-   proof an inbound one reads, and whether its provider deduplicates by key. `CONTRACT_VERSION` and
+   proof an inbound one reads, how long its provider drops a repeated idempotency key, and whether
+   it publishes to everyone. `CONTRACT_VERSION` and
    each `config_version` are checked on every call.
 3. **The registry is the catalog.** Every catalog connector is in `registry::ALL`, built or pending.
    A pending one names the issue that builds it and what that issue waits for, and declares no
@@ -65,8 +66,11 @@ these questions again, differently.
    does not authorize at that moment, is refused. Each recipient is its own part. Its intent goes to
    the journal before the request leaves, and its outcome after. A part whose outcome is unknown (a
    lost answer, a 5xx, or a host that stopped after the request may have left) is held until a
-   person resolves it. It is never sent again blindly, unless the provider deduplicates by key. A
-   changed effect needs a new approval. A part another worker is sending is left alone for its lease.
+   person resolves it. It is never sent again blindly. It is repeated only inside the window in
+   which its provider drops a repeated idempotency key: an hour for a Mastodon post, no end for a
+   PUT of the same content or a release tag that already exists, none at all for e-mail, SMS, a
+   messenger or a webhook. A changed effect needs a new approval. A part another worker is sending is
+   left alone for its lease.
 8. **What a reader may know, and secrets compared but never held.** An inbound connector reads
    one event with a context: its binding, the plan and its digest, the channel, and every
    challenge sent up to the receive time (expired ones included, so a late reply is judged late).
@@ -76,7 +80,15 @@ these questions again, differently.
    takes constant time, and nothing resolved is returned, logged or stored. A host that cannot
    resolve one refuses the event as `unavailable`. A connector that carries attestations,
    acknowledgments or activity names no channel.
-9. **One error taxonomy.** validation, denied, transient, permanent, unavailable, rate_limited,
+9. **A private message, the friends' question and a publication are separate effects.** A
+   connector executes only the intent kinds it declares, so no messenger can publish and no
+   publisher can message. A publishing connector's binding names no recipients, only a `target`;
+   a messaging one names its recipients, and the friends' escalation may name the plan's friends.
+   It prepares from the trace that authorized it, so the friends are asked with the escalation's
+   nonce and the plan's digest, and a safety notice carries only the words the engine derives
+   (ADR 0015). A text the provider would cut is refused, never cut. A signature the host owes a
+   receiving workflow is computed from a `secret:` reference, and the key never leaves the host.
+10. **One error taxonomy.** validation, denied, transient, permanent, unavailable, rate_limited,
    timed_out and unknown_outcome, each with whether it may be retried unchanged. An HTTP answer maps
    to exactly one outcome.
 
@@ -94,15 +106,22 @@ these questions again, differently.
 
 ## Consequences
 
-- Seventeen connectors are built through it. Sixteen are inbound: e-mail, SMS, phone, Telegram,
+- Thirty-one connectors are built through it. Sixteen are inbound: e-mail, SMS, phone, Telegram,
   Matrix and team-chat check-ins, a signed webhook, a signed git commit, an event webhook, a
   scheduled heartbeat, two channel-health observers, the coordinators' acknowledgments, and the
-  attestations of friends, an emergency contact and an independent witness. One is outbound: a
-  team notification. The other 43 are pending, each with its issue.
+  attestations of friends, an emergency contact and an independent witness. Fifteen are
+  outbound: a team's notification and escalation, an e-mail, an SMS, a secure messenger, an
+  outside workflow, the friends' emergency escalation, and eight publications (a release, Pages, a
+  static website, a blog, a social post, a public document, an evidence archive and
+  content-addressed storage). The other 29 are pending. Each waits for an issue that adds what it
+  needs to the core: another response proof (I0301), effects for delegation and state changes
+  (I0302), the encrypted bundle and its delivery (I0098, I0303), or the owner's decision on outside
+  documents (I0304).
 - Tests run every line, region and function of `gf-connect` (`cargo llvm-cov -p gf-connect`). They
   include a property test over any order of provider faults, repeated calls and host restarts. It
   shows that a recipient is never told twice by a provider without idempotency keys, and it fails
-  when the hold on a stale send is removed.
+  when the hold on a stale send is removed. Another test fails when a lost answer is repeated
+  outside its provider's idempotency window.
 - What the contract decides is verified at the **emulator** level: `emulator::Emulator` replays
   every answer and fault a provider can give. No connector is verified against a sandbox or a live
   provider, and none is authorized to be.

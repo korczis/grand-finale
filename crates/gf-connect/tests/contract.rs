@@ -44,7 +44,8 @@ fn descriptor(direction: Direction) -> Descriptor {
         limits: DEFAULT_LIMITS,
         settings: SETTINGS,
         proof: Some(ResponseProof::Code),
-        idempotent_provider: false,
+        idempotency_window: None,
+        public: false,
         channels: true,
     }
 }
@@ -137,17 +138,17 @@ fn a_binding_is_refused_for_each_thing_it_gets_wrong() {
     let outbound_cases: Vec<(Change, &str)> = vec![
         (
             |b| b.recipients.clear(),
-            "an outbound binding names recipients and no channels",
+            "an outbound binding names its recipients",
         ),
         (
             |b| b.channels = vec!["ch.email".into()],
-            "an outbound binding names recipients and no channels",
+            "an outbound binding names no channels",
         ),
         (
             |b| {
                 b.recipients.insert("rcpt.nobody".into(), "secret:x".into());
             },
-            "recipients: no recipient rcpt.nobody in the plan",
+            "recipients: no recipient or friend rcpt.nobody in the plan",
         ),
         (
             |b| {
@@ -364,8 +365,16 @@ fn a_command_never_shows_where_it_sends() {
         .unwrap();
     let plan = notifying();
     use gf_connect::Outbound;
-    let c: Command = gf_connect::adapters::team_notification::TeamNotification
-        .prepare(&outbound(&plan), &plan, intent)
+    let b = outbound(&plan);
+    let order = gf_connect::Order {
+        binding: &b,
+        plan: &plan,
+        trace: &r.trace,
+        intent,
+        secrets: &gf_connect::NoSecrets,
+    };
+    let c: Command = gf_connect::adapters::messages::TEAM_NOTIFICATION_SENDER
+        .prepare(&order)
         .unwrap();
     let debug = format!("{c:?}");
     assert!(
@@ -441,7 +450,8 @@ static LIARS: &[Connector] = &[Connector::Built {
         limits: DEFAULT_LIMITS,
         settings: &[],
         proof: Some(ResponseProof::Signature),
-        idempotent_provider: false,
+        idempotency_window: None,
+        public: false,
         channels: true,
     },
     adapter: Adapter::In(&Liar),

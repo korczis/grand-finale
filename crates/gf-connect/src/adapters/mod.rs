@@ -5,9 +5,10 @@
 pub mod channels;
 pub mod crypto;
 pub mod formats;
+pub mod messages;
 pub mod observation;
 pub mod people;
-pub mod team_notification;
+pub mod publication;
 
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime};
 use crate::CONTRACT_VERSION;
@@ -42,7 +43,8 @@ pub(crate) const fn reads(
         },
         settings,
         proof,
-        idempotent_provider: false,
+        idempotency_window: None,
+        public: false,
         channels,
     }
 }
@@ -93,5 +95,18 @@ mod tests {
             format!("{:?}", people::attesters(false)),
             format!("{:?}", people::FRIENDS.settings[0])
         );
+        let m = messages::WORKFLOW;
+        let again = messages::sends(
+            m.id,
+            m.role,
+            m.aliases,
+            m.capabilities,
+            m.settings,
+            m.limits.max_body_bytes,
+        );
+        assert_eq!(format!("{again:?}"), format!("{m:?}"));
+        let p = publication::SOCIAL;
+        let again = publication::publishes(p.id, p.aliases, p.idempotency_window);
+        assert_eq!(format!("{again:?}"), format!("{p:?}"));
     }
 }
