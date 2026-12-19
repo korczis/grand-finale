@@ -357,7 +357,8 @@ struct Ev<'p> {
     digest: String,
     policies: BTreeMap<String, Result<Policy, PolicyError>>,
     log: Vec<Entry<'p>>,
-    /// The receive time of every entry read whose time is known, in log order, refused entries
+    /// The receive time of every entry read whose time is known, in log order (not necessarily
+    /// sorted: a misnumbered entry does not move the last accepted time), refused entries
     /// included: what [`Ev::position_at`] counts. An entry without a valid time, or one earlier
     /// than the entry accepted before it (refused as out of order), has no known receive time and
     /// is not here (I0494).

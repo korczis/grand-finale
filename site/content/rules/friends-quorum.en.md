@@ -604,8 +604,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);'
-text = "crates/gf-engine/src/eval.rs:1551"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1551"
+text = "crates/gf-engine/src/eval.rs:1552"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1552"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -689,8 +689,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);'
-text = "crates/gf-engine/src/eval.rs:1554"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1554"
+text = "crates/gf-engine/src/eval.rs:1555"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1555"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -733,8 +733,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"quorum.conflict",'
-text = "crates/gf-engine/src/eval.rs:1536"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1536"
+text = "crates/gf-engine/src/eval.rs:1537"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1537"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -797,8 +797,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:781"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L781"
+text = "crates/gf-engine/src/eval.rs:782"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L782"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -807,18 +807,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.conflict"
-text = "crates/gf-engine/src/eval.rs:1536"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1536"
+text = "crates/gf-engine/src/eval.rs:1537"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1537"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/src/eval.rs:1551"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1551"
+text = "crates/gf-engine/src/eval.rs:1552"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1552"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.unmet"
-text = "crates/gf-engine/src/eval.rs:1554"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1554"
+text = "crates/gf-engine/src/eval.rs:1555"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1555"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -826,7 +826,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2539 · functions: 38"
+text = "lines: 2540 · functions: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1349,10 +1349,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 781
+line = 782
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L781"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L782"
 
 [extra.enforced.test]
 line = 60

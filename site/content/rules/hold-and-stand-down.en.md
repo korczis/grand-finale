@@ -391,13 +391,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:507"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L507"
+text = "crates/gf-engine/src/eval.rs:508"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L508"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:930"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L930"
+text = "crates/gf-engine/src/eval.rs:931"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L931"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -459,8 +459,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'Some((i, "ignored", "cancel.cycle_not_open".into(), said))'
-text = "crates/gf-engine/src/eval.rs:2468"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2468"
+text = "crates/gf-engine/src/eval.rs:2469"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2469"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -490,8 +490,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2068"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2068"
+text = "crates/gf-engine/src/eval.rs:2069"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2069"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -542,8 +542,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
-text = "crates/gf-engine/src/eval.rs:516"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L516"
+text = "crates/gf-engine/src/eval.rs:517"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L517"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -613,8 +613,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn stand_down("
-text = "crates/gf-engine/src/eval.rs:499"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L499"
+text = "crates/gf-engine/src/eval.rs:500"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L500"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -640,28 +640,28 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:507"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L507"
+text = "crates/gf-engine/src/eval.rs:508"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L508"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/src/eval.rs:516"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L516"
+text = "crates/gf-engine/src/eval.rs:517"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L517"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:930"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L930"
+text = "crates/gf-engine/src/eval.rs:931"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L931"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/src/eval.rs:2068"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2068"
+text = "crates/gf-engine/src/eval.rs:2069"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2069"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:2468"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2468"
+text = "crates/gf-engine/src/eval.rs:2469"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2469"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -669,7 +669,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2539 · functions: 38"
+text = "lines: 2540 · functions: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1223,10 +1223,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 499
+line = 500
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L499"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L500"
 
 [extra.enforced.test]
 line = 1525
