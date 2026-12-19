@@ -332,6 +332,7 @@ rust_tests = [
   "review_wip_a_revoked_principal_revokes_nobody",
   "review_m3_a_revocation_signed_long_ago_fires_nothing",
   "review_m1_silence_after_a_self_revocation_releases_nothing",
+  "review_m3_a_corroboration_waits_for_revocation_data_and_never_counts_a_revoked_key",
 ]
 scenarios = ["defense-seized-phone", "defense-custodian-pressure", "defense-custodian-pressure-refused"]
 # simulated: revocations of synthetic keys.

@@ -2682,3 +2682,198 @@ fn review_v2_statements_refuse_every_bad_binding() {
     let t = evaluate(&g, &with_entry(&base.log, he - 60, ev), now(&base.trace));
     assert!(has(&t, "evidence.rejected.wrong_action"), "{:?}", rules(&t));
 }
+
+/// B3: a revision keeps its plan id, names its parent's digest and comes right after it.
+#[test]
+fn review_b3_a_revision_keeps_its_plan_its_parent_and_its_number() {
+    let prev = sign(v2());
+    let mut other = prev.clone();
+    other.id = "another-plan".into();
+    other.revision = prev.revision + 3;
+    other.parent_digest = Some(sha256_tagged(b"another parent"));
+    let codes: Vec<String> = validate_revision(&prev, &other)
+        .into_iter()
+        .map(|i| i.code)
+        .collect();
+    for code in [
+        "revision_other_plan",
+        "revision_parent_mismatch",
+        "revision_not_next",
+        "revision_not_signed_by_parent",
+    ] {
+        assert!(codes.contains(&code.to_string()), "{code}: {codes:?}");
+    }
+    // under semantics 1 a later revision without its parent is only warned about
+    let mut old = fixture("journalist");
+    old.revision = 2;
+    old.parent_digest = None;
+    let r = validate(&old);
+    assert!(
+        r.warnings.iter().any(|w| w.code == "no_parent"),
+        "{:?}",
+        r.warnings
+    );
+}
+
+/// M4, M5: a preview is a pinned document of the plan, and a fallback's deadline is bounded.
+#[test]
+fn review_m4_m5_a_preview_is_pinned_and_a_fallback_deadline_is_bounded() {
+    let preview = |doc: &str, pinned: bool| {
+        let mut p = publishing();
+        let mut d = p.documents[0].clone();
+        d.id = "doc.draft".into();
+        d.manifest_digest = pinned.then(|| manifest("doc.draft"));
+        p.documents.push(d);
+        if let NodeSpec::Action { publication, .. } = node_mut(&mut p, "release") {
+            publication.as_mut().unwrap().preview = doc.into();
+        }
+        errors(&p)
+    };
+    assert!(preview("doc.nothing", true).contains(&"unknown_document".to_string()));
+    assert!(preview("doc.draft", false).contains(&"preview_not_pinned".to_string()));
+    let within = |w: &str| {
+        let mut p = with_fallback();
+        if let NodeSpec::Action { fallback, .. } = node_mut(&mut p, "help") {
+            fallback.as_mut().unwrap().within = Some(w.into());
+        }
+        errors(&p)
+    };
+    assert!(within("1m").contains(&"span_bounds".to_string()));
+    assert!(within("8d").contains(&"span_bounds".to_string()));
+    assert!(within("soon").contains(&"bad_span".to_string()));
+    assert!(within("2h").is_empty(), "{:?}", within("2h"));
+    // a duress window whose challenge is missing is refused for that, not for its channels
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    if let NodeSpec::Window { challenge, .. } = node_mut(&mut p, "window") {
+        *challenge = "nothing".into();
+    }
+    assert!(!errors(&p).contains(&"duress_needs_signature_channel".to_string()));
+    // the unverified notice has its words
+    let cut = fixture("defense-cut-off");
+    let said = gf_model::describe::describe(&cut, &validate(&cut), &|k: &str| k.to_string());
+    assert!(said.to_string().contains("notice_unverified"), "{said}");
+}
+
+/// M3: corroboration waits for revocation data that comes later, a repeat is one piece of
+/// evidence, and a revoked friend corroborates nothing.
+#[test]
+fn review_m3_a_corroboration_waits_for_revocation_data_and_never_counts_a_revoked_key() {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    p.revocation = Some(RevocationPolicy::Required);
+    let p = sign(p);
+    let covered = |more: Vec<SimEvent>| {
+        let mut v = duress_track(vec![status("1d", "2d", true), status("4d", "2h", true)]);
+        v.extend(more);
+        run(&p, &scenario(&p, "8d", v))
+    };
+    let he = hold_end(&covered(vec![]).trace, "help");
+    let span = |o: i64| format_span(he + o);
+    let r = covered(vec![
+        cancel(&span(-600 * MINUTE)),
+        corroborate(&span(-300 * MINUTE), "friend.ana", None),
+        corroborate(&span(-290 * MINUTE), "friend.ana", None),
+        corroborate(&span(-200 * MINUTE), "friend.ben", None),
+        status(&span(-400 * MINUTE), "4h", true),
+    ]);
+    assert!(
+        has(&r.trace, "cancel.corroborated"),
+        "{:?}",
+        rules(&r.trace)
+    );
+    // the same corroboration sent twice is one piece of evidence
+    assert!(has(&r.trace, "evidence.duplicate"));
+    assert!(r
+        .trace
+        .events
+        .iter()
+        .any(|e| e.rule == "attestation.corroborates" && e.detail.contains("now covered")));
+    assert!(effects(&r.trace).is_empty());
+    // a friend who revoked their own key corroborates nothing
+    let q = sign(guarded_duress_plan(to_lawyer(), Some(corroborated())));
+    let base = run(&q, &scenario(&q, "8d", duress_track(vec![])));
+    let he = hold_end(&base.trace, "help");
+    let span = |o: i64| format_span(he + o);
+    let r = run(
+        &q,
+        &scenario(
+            &q,
+            "8d",
+            duress_track(vec![
+                revoke(&span(-700 * MINUTE), "friend.ana", None, None),
+                cancel(&span(-600 * MINUTE)),
+                corroborate(&span(-300 * MINUTE), "friend.ana", None),
+                corroborate(&span(-200 * MINUTE), "friend.ben", None),
+            ]),
+        ),
+    );
+    assert!(
+        r.trace
+            .events
+            .iter()
+            .any(|e| e.rule == "evidence.rejected.revoked" && e.detail.contains("corroboration")),
+        "{:?}",
+        rules(&r.trace)
+    );
+    assert!(!has(&r.trace, "cancel.corroborated"));
+}
+
+/// M5: a delivery report on another effect of the run (a friend's escalation notice) is that
+/// effect's, and starts no fallback of the action.
+#[test]
+fn review_m5_a_report_on_another_effect_is_not_the_actions() {
+    let p = with_fallback();
+    let r = delivered(&p, Delivery::Acknowledged);
+    let other = r
+        .trace
+        .intents
+        .iter()
+        .find(|i| i.kind != "simulated_release")
+        .map(|i| i.effect_id.clone())
+        .expect("an escalation notice");
+    let he = opened(&r.trace) + hold_end(&r.trace, "help");
+    let log = with_entry(
+        &r.log,
+        he + 60,
+        Evidence::Delivery {
+            effect: other,
+            state: DeliveryState::Failed,
+        },
+    );
+    let t = evaluate(&p, &log, now(&r.trace));
+    assert!(!has(&t, "effect.fallback"), "{:?}", rules(&t));
+    assert!(has(&t, "effect.acknowledged"));
+}
+
+/// B1, at runtime: a plan that bypassed validation and takes a duress reply without a way on
+/// ends the track where it is; the principal's cycle still closes confirmed.
+#[test]
+fn review_b1_a_duress_reply_with_no_way_on_ends_its_track() {
+    let mut p = guarded_duress_plan(to_lawyer(), Some(corroborated()));
+    p.edges.retain(|e| e.on != "duress");
+    let p = authorize(p, &test_signing_key("key.principal"));
+    let r = run(&p, &scenario(&p, "8d", duress_track(vec![])));
+    assert!(effects(&r.trace).is_empty(), "{:?}", rules(&r.trace));
+}
+
+/// M3, in the simulator: a revocation signed two days before it is sent is refused as expired,
+/// whoever signed it.
+#[test]
+fn review_m3_a_stale_revocation_is_refused_whoever_signed_it() {
+    let p = sign(v2());
+    for by in [None, Some("principal"), Some("friend.cyril")] {
+        let r = run(
+            &p,
+            &scenario(
+                &p,
+                "13d",
+                silent(vec![revoke("3d", "friend.cyril", by, Some("stale"))]),
+            ),
+        );
+        assert!(!has(&r.trace, "revocation.accepted"), "{by:?}");
+        assert!(
+            has(&r.trace, "evidence.rejected.expired"),
+            "{by:?}: {:?}",
+            rules(&r.trace)
+        );
+    }
+}

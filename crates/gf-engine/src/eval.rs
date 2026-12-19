@@ -2892,6 +2892,10 @@ impl<'p> Ev<'p> {
     /// listed friends' contact attestations for this cycle, and stops the action with the last
     /// one it needs.
     fn corroborated(&mut self, k: u32, node: &str, i: usize, c: &mut Corroboration) -> Option<End> {
+        // An entry signed by a revoked key was refused when it came, and counts for nothing here.
+        if !self.live(i) {
+            return None;
+        }
         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
         // On a duress reply's track a revocation the principal's key signed after the reply is
         // a stand-down too (review B3).
