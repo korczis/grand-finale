@@ -62,8 +62,13 @@ const INDEX = process.argv.includes('--index');
 export const NO_README = [
   {
     path: '.github',
-    description: 'GitHub configuration: the Actions workflows.',
+    description: 'GitHub configuration: the Actions workflows and the issue forms.',
     because: 'GitHub shows .github/README.md as the repository README, in place of the root one.',
+  },
+  {
+    path: '.github/ISSUE_TEMPLATE',
+    description: 'The public issue forms the site leads to: the call for design partners, in Czech and English.',
+    because: 'GitHub takes every Markdown file of this folder for an issue template.',
   },
 ];
 const noReadme = (dir) => NO_README.find((x) => x.path === dir);

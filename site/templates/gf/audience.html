@@ -109,6 +109,9 @@
   </div>
 </section>
 {%- endfor %}
+{%- if ex.partner %}
+{% include "gf/parts/partner.html" %}
+{%- endif %}
 </div>
 {% include "gf/parts/view_a4.html" %}
 </div>

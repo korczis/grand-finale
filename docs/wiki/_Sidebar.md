@@ -38,6 +38,7 @@ Every effect is simulated. Product story:
 - [.cargo](cargo)
 - [.githooks](githooks)
 - `.github`
+  - `ISSUE_TEMPLATE`
   - [workflows](github-workflows)
 - [crates](crates)
   - [gf-cli](crates-gf-cli)
@@ -48,6 +49,7 @@ Every effect is simulated. Product story:
   - [Rychlý start (česky)](docs-cs)
   - [wiki](docs-wiki)
 - [fixtures](fixtures)
+  - [algoglyph](fixtures-algoglyph)
   - [plans](fixtures-plans)
   - [policies](fixtures-policies)
   - [safety](fixtures-safety)

@@ -356,8 +356,10 @@ mod tests {
         }
         let (before, after) = (lines(&before), lines(&ask(&plan, &words)));
         let changed: Vec<&String> = after.iter().filter(|l| !before.contains(l)).collect();
-        assert_eq!(changed.len(), 1, "{changed:?}");
-        assert!(changed[0].contains("8 days"), "{changed:?}");
+        // The sentence about the answer, and the least time to the effect that it is a part of.
+        assert_eq!(changed.len(), 2, "{changed:?}");
+        assert!(changed[0].contains("8 days to answer"), "{changed:?}");
+        assert!(changed[1].contains("sooner than 10 days"), "{changed:?}");
         let missing = ask(&plan, &json!({}));
         assert!(missing["error"].as_str().unwrap().contains("say_"));
     }
