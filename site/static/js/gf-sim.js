@@ -191,10 +191,11 @@
       },
       /** ← and → move a step, the space bar plays and pauses; never while typing, inside the
        * graph (its arrows pan), over a control that the space bar already presses, in a region
-       * that scrolls by these keys, or while the player is out of sight. */
+       * that scrolls by these keys, or while the player is out of sight; never a key another
+       * control already took (the timeline's arrows choose a step themselves). */
       key(ev) {
         const t = ev.target;
-        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || t.isContentEditable) return;
+        if (ev.defaultPrevented || !this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || t.isContentEditable) return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
         const box = this.place()?.getBoundingClientRect();
         if (!box || box.bottom < 0 || box.top > innerHeight) return;

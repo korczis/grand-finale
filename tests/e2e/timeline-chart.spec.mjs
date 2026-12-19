@@ -223,6 +223,23 @@ test('the keyboard drives it: arrows, Home and End choose a step; a key with Ctr
   await expect(page.locator('[data-tl-canvas]')).toHaveAttribute('aria-describedby', /-keys$/);
 });
 
+test('an arrow on the timeline moves one step even while the player beside it is in sight', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 4000 });
+  await timeline(page, ARCHIVE.en, '&step=4');
+  await expect.poll(() => step(page)).toBe(4);
+  const canvas = page.locator('[data-tl-canvas]');
+  await canvas.focus();
+  const sight = await page.evaluate(() => {
+    const box = document.querySelector('[data-scenario-views]').getBoundingClientRect();
+    return box.bottom > 0 && box.top < innerHeight;
+  });
+  expect(sight, 'the player is in sight, so its own arrows listen').toBe(true);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => step(page)).toBe(5);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => step(page)).toBe(4);
+});
+
 test('reduced motion draws without animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await timeline(page, ARCHIVE.en);
