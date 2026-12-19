@@ -25,7 +25,7 @@ readers = ["journalists"]
 recipients = "The primary release is addressed to her lawyer and her editor: one made-up dossier with no real content, whose digest is written into the signed plan. The fallback may send only the same dossier and only to part of the recipients, here her lawyer. Nobody gets access, a password or authority. When the carrier cannot say whether a delivery went through, nothing is sent again. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/a-blocked-provider/"
 situation = "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed."
-table = [["Normal course", "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed.", "Right after the report the plan uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated.", ["The handover happens (simulated)"]], ["Exception", "Radmila answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "Radmila signs a stand-down during the hold", "The release is cancelled and the fallback is not used", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down is signed with a stranger's key", "Rejected; the release goes ahead and after the failure only her lawyer gets the dossier", ["The handover happens (simulated)"]], ["Exception", "Only one friend signs", "Too few signatures: the plan pauses and nothing is released", ["The system stops and waits for a person"]], ["Exception", "Two of three ways have no health reports", "Unknown: the plan pauses, asks no friends and releases nothing", ["The system stops and waits for a person"]], ["Exception", "The carrier cannot say whether the delivery went through", "Recorded as unclear: nothing is resent, no fallback, the plan waits for evidence", ["The handover happens (simulated)"]], ["Exception", "Radmila's stand-down comes after the release, before the failure report", "The release stands; after the failure no fallback is used", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A blocked provider: when a delivery fails"
 title_tag = "A blocked provider: when a delivery fails · Grand Finale"
 view = "story"
@@ -179,6 +179,331 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radmila does not answer for 7 days, although all three ways to her worked. two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. the carrier then reports that handing the dossier to her lawyer and her editor failed."
+text = "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "right after the report the plan uses the fallback radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. her editor gets nothing from this run. all of it is simulated."
+text = "Right after the report the plan uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radmila answers within the 7-day window"
+text = "Radmila answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody receives anything"
+text = "The cycle closes and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radmila signs a stand-down during the hold"
+text = "Radmila signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the release is cancelled and the fallback is not used"
+text = "The release is cancelled and the fallback is not used"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a stand-down is signed with a stranger's key"
+text = "A stand-down is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "rejected; the release goes ahead and after the failure only her lawyer gets the dossier"
+text = "Rejected; the release goes ahead and after the failure only her lawyer gets the dossier"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one friend signs"
+text = "Only one friend signs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "too few signatures: the plan pauses and nothing is released"
+text = "Too few signatures: the plan pauses and nothing is released"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two of three ways have no health reports"
+text = "Two of three ways have no health reports"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan pauses, asks no friends and releases nothing"
+text = "Unknown: the plan pauses, asks no friends and releases nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the carrier cannot say whether the delivery went through"
+text = "The carrier cannot say whether the delivery went through"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "recorded as unclear: nothing is resent, no fallback, the plan waits for evidence"
+text = "Recorded as unclear: nothing is resent, no fallback, the plan waits for evidence"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radmila's stand-down comes after the release, before the failure report"
+text = "Radmila's stand-down comes after the release, before the failure report"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the release stands; after the failure no fallback is used"
+text = "The release stands; after the failure no fallback is used"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 code = "D18"

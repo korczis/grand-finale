@@ -25,7 +25,7 @@ readers = ["whistleblowers"]
 recipients = "Under the plan Vanda signed, only the trusted colleague receives one sentence, and only in a simulation: verify independently the change asked of this plan before it is applied. She does not learn who is pressing Vanda or where she is. Ana, Ben and Cyril receive only a request to confirm whether they reached her. No document moves and nothing is published."
 sim_path = "en/simulate/forced-to-switch-protection-off/"
 situation = "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down."
-table = [["Normal course", "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down.", "On the sealed track the stand-down is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated).", ["The handover happens (simulated)"]], ["Exception", "A duress reply on a way the challenge did not use, then the coerced stand-down", "Refused; the stand-down counts at once, the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "None of the friends signs that they could not reach Vanda", "No friends' quorum: the sealed track pauses, no request is raised", ["The system stops and waits for a person"]], ["Exception", "Cyril and Ana back the stand-down during the hold", "The check is stopped and the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "Vanda signs a stand-down with no duress reply", "The stand-down counts at once; the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "Vanda answers only with the ordinary reply", "The cycle closes and nobody is told anything", ["The cycle closes calmly"]], ["Exception", "Two of three nodes do not answer in either round", "The sealed track pauses and no request to check is raised", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Forced switch-off: a coerced stand-down is not enough"
 title_tag = "Forced switch-off: a coerced stand-down is not enough"
 view = "story"
@@ -194,6 +194,295 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "three hours after the challenge vanda signs, in a git repository, the reply agreed for duress. her cycle closes as confirmed. two hours later she is made to sign a stand-down."
+text = "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "on the sealed track the stand-down is recorded, but it waits for two friends to back it. meanwhile ana and ben sign that they could not reach vanda. after 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated)."
+text = "On the sealed track the stand-down is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated)."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a duress reply on a way the challenge did not use, then the coerced stand-down"
+text = "A duress reply on a way the challenge did not use, then the coerced stand-down"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused; the stand-down counts at once, the colleague learns nothing"
+text = "Refused; the stand-down counts at once, the colleague learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "none of the friends signs that they could not reach vanda"
+text = "None of the friends signs that they could not reach Vanda"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no friends' quorum: the sealed track pauses, no request is raised"
+text = "No friends' quorum: the sealed track pauses, no request is raised"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "cyril and ana back the stand-down during the hold"
+text = "Cyril and Ana back the stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the check is stopped and the colleague learns nothing"
+text = "The check is stopped and the colleague learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "vanda signs a stand-down with no duress reply"
+text = "Vanda signs a stand-down with no duress reply"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the stand-down counts at once; the colleague learns nothing"
+text = "The stand-down counts at once; the colleague learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "vanda answers only with the ordinary reply"
+text = "Vanda answers only with the ordinary reply"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody is told anything"
+text = "The cycle closes and nobody is told anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two of three nodes do not answer in either round"
+text = "Two of three nodes do not answer in either round"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the sealed track pauses and no request to check is raised"
+text = "The sealed track pauses and no request to check is raised"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

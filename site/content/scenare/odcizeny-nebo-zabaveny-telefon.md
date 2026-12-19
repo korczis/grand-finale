@@ -25,7 +25,7 @@ readers = ["solo-travellers"]
 recipients = "Jen Emina sestra, a to jedno upozornění bez dokumentu a bez polohy: kontakt se ztratil a příčina není známá (simulace). Kdo drží telefon, nedostane nic."
 sim_path = "simulace/odcizeny-nebo-zabaveny-telefon/"
 situation = "Ema přijde o telefon a s ním o klíč, kterým podepisuje odpovědi. Hodinu po začátku cyklu klíč ze záložního tabletu zneplatní. Den nato přijde z telefonu odpověď podepsaná tímtéž klíčem."
-table = [["Běžný průběh", "Ema přijde o telefon a s ním o klíč, kterým podepisuje odpovědi. Hodinu po začátku cyklu klíč ze záložního tabletu zneplatní. Den nato přijde z telefonu odpověď podepsaná tímtéž klíčem.", "Odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. Cesty fungovaly celých 7 dní, okno skončí jako ověřené ticho a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Zneplatnění podepíše jiný klíč než Emin", "Odmítne se; pozdější odpověď s Eminým klíčem platí a cyklus se zavře", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Zneplatnění někdo podepsal dávno předem a poslal až teď", "Odmítne se jako prošlé; odpověď z telefonu platí a cyklus se zavře", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Ema klíč nezneplatní", "Odpověď z telefonu platí jako její a cyklus se zavře; sestra se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Po zneplatnění přijde i odpověď kódem z e-mailu", "Odmítne se také: zneplatněný klíč neplatí na žádné cestě", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Nejde ověřit, že cesty fungovaly", "Neznámý stav: plán se zastaví a sestře nic nepošle", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Zabavený telefon: jeho klíč už nic neuklidní"
 title_tag = "Zabavený telefon: jeho klíč už nic neuklidní · Grand Finale"
 view = "story"
@@ -186,6 +186,259 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ema přijde o telefon a s ním o klíč, kterým podepisuje odpovědi. hodinu po začátku cyklu klíč ze záložního tabletu zneplatní. den nato přijde z telefonu odpověď podepsaná tímtéž klíčem."
+text = "Ema přijde o telefon a s ním o klíč, kterým podepisuje odpovědi. Hodinu po začátku cyklu klíč ze záložního tabletu zneplatní. Den nato přijde z telefonu odpověď podepsaná tímtéž klíčem."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. cesty fungovaly celých 7 dní, okno skončí jako ověřené ticho a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+text = "Odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. Cesty fungovaly celých 7 dní, okno skončí jako ověřené ticho a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zneplatnění podepíše jiný klíč než emin"
+text = "Zneplatnění podepíše jiný klíč než Emin"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se; pozdější odpověď s eminým klíčem platí a cyklus se zavře"
+text = "Odmítne se; pozdější odpověď s Eminým klíčem platí a cyklus se zavře"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zneplatnění někdo podepsal dávno předem a poslal až teď"
+text = "Zneplatnění někdo podepsal dávno předem a poslal až teď"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se jako prošlé; odpověď z telefonu platí a cyklus se zavře"
+text = "Odmítne se jako prošlé; odpověď z telefonu platí a cyklus se zavře"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ema klíč nezneplatní"
+text = "Ema klíč nezneplatní"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odpověď z telefonu platí jako její a cyklus se zavře; sestra se nic nedozví"
+text = "Odpověď z telefonu platí jako její a cyklus se zavře; sestra se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po zneplatnění přijde i odpověď kódem z e-mailu"
+text = "Po zneplatnění přijde i odpověď kódem z e-mailu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se také: zneplatněný klíč neplatí na žádné cestě"
+text = "Odmítne se také: zneplatněný klíč neplatí na žádné cestě"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nejde ověřit, že cesty fungovaly"
+text = "Nejde ověřit, že cesty fungovaly"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a sestře nic nepošle"
+text = "Neznámý stav: plán se zastaví a sestře nic nepošle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

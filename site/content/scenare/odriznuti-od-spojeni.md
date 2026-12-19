@@ -25,7 +25,7 @@ readers = ["researchers"]
 recipients = "Jediný příjemce je Igorův bratr Pavel. Dostane jen soukromé upozornění, že kontakt s Igorem nejde ověřit a příčina není známá. Upozornění neříká, že Igor nereagoval, ani kde je. Plán nemá žádný dokument a nikomu nedává přístup ani pravomoc. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/odriznuti-od-spojeni/"
 situation = "Igor jezdí po odlehlých měřicích stanicích. V cyklu, kdy je na cestě, hlásí hlídání kanálů, že e-mail i SMS nefungují celé 2 dny. Git repozitář funguje, ale Igor neodpoví."
-table = [["Běžný průběh", "Igor jezdí po odlehlých měřicích stanicích. V cyklu, kdy je na cestě, hlásí hlídání kanálů, že e-mail i SMS nefungují celé 2 dny. Git repozitář funguje, ale Igor neodpoví.", "Prokazatelně fungovala jen jedna cesta ze dvou potřebných, a tak okno skončí jako neznámé, ne jako ticho. Do hodiny se shodnou dva ze tří serverů a bratr Pavel dostane jedno simulované upozornění: kontakt nejde ověřit a příčina není známá. Nic se nepředá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Igor během okna podepíše odpověď v Git repozitáři", "Cyklus se zavře; výpadek nic nezmění a bratr se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Za Igora odpoví někdo cizím klíčem", "Podpis se odmítne a nic nezavře; okno skončí jako neznámé a bratr dostane totéž upozornění", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Všechny tři cesty celé okno fungují a Igor neodpoví", "Ověřené ticho: po shodě serverů dostane bratr jiné upozornění, že se kontakt ztratil", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "O cestách nepřijde žádné hlášení", "Okno skončí jako neznámé hodinu po svém konci a bratr dostane upozornění, že kontakt nejde ověřit", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Okno skončí jako neznámé, ale žádný server není dostupný ani v jednom ze dvou kol", "Shoda nevznikne, plán se zastaví a bratr nedostane nic", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Odříznutí od spojení: výpadek není ticho"
 title_tag = "Odříznutí od spojení: výpadek není ticho · Grand Finale"
 view = "story"
@@ -193,6 +193,259 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "igor jezdí po odlehlých měřicích stanicích. v cyklu, kdy je na cestě, hlásí hlídání kanálů, že e-mail i sms nefungují celé 2 dny. git repozitář funguje, ale igor neodpoví."
+text = "Igor jezdí po odlehlých měřicích stanicích. V cyklu, kdy je na cestě, hlásí hlídání kanálů, že e-mail i SMS nefungují celé 2 dny. Git repozitář funguje, ale Igor neodpoví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "prokazatelně fungovala jen jedna cesta ze dvou potřebných, a tak okno skončí jako neznámé, ne jako ticho. do hodiny se shodnou dva ze tří serverů a bratr pavel dostane jedno simulované upozornění: kontakt nejde ověřit a příčina není známá. nic se nepředá."
+text = "Prokazatelně fungovala jen jedna cesta ze dvou potřebných, a tak okno skončí jako neznámé, ne jako ticho. Do hodiny se shodnou dva ze tří serverů a bratr Pavel dostane jedno simulované upozornění: kontakt nejde ověřit a příčina není známá. Nic se nepředá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "igor během okna podepíše odpověď v git repozitáři"
+text = "Igor během okna podepíše odpověď v Git repozitáři"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se zavře; výpadek nic nezmění a bratr se nic nedozví"
+text = "Cyklus se zavře; výpadek nic nezmění a bratr se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "za igora odpoví někdo cizím klíčem"
+text = "Za Igora odpoví někdo cizím klíčem"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpis se odmítne a nic nezavře; okno skončí jako neznámé a bratr dostane totéž upozornění"
+text = "Podpis se odmítne a nic nezavře; okno skončí jako neznámé a bratr dostane totéž upozornění"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "všechny tři cesty celé okno fungují a igor neodpoví"
+text = "Všechny tři cesty celé okno fungují a Igor neodpoví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ověřené ticho: po shodě serverů dostane bratr jiné upozornění, že se kontakt ztratil"
+text = "Ověřené ticho: po shodě serverů dostane bratr jiné upozornění, že se kontakt ztratil"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "o cestách nepřijde žádné hlášení"
+text = "O cestách nepřijde žádné hlášení"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "okno skončí jako neznámé hodinu po svém konci a bratr dostane upozornění, že kontakt nejde ověřit"
+text = "Okno skončí jako neznámé hodinu po svém konci a bratr dostane upozornění, že kontakt nejde ověřit"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "okno skončí jako neznámé, ale žádný server není dostupný ani v jednom ze dvou kol"
+text = "Okno skončí jako neznámé, ale žádný server není dostupný ani v jednom ze dvou kol"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "shoda nevznikne, plán se zastaví a bratr nedostane nic"
+text = "Shoda nevznikne, plán se zastaví a bratr nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

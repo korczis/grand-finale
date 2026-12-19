@@ -25,7 +25,7 @@ readers = ["self-hosters"]
 recipients = "The only recipient is his colleague Jitka: a made-up archive with no real content, whose digest is written into the signed plan. In the simulation the custodians of the nodes hold neither the archive nor a key; they only acknowledge the same state. The revoked custodian has no authority in the plan. Today this is a simulation and nothing is handed over."
 sim_path = "en/simulate/pressure-on-a-custodian/"
 situation = "The custodian of node A tells Zdeněk that someone is pressing him. An hour after the cycle opens, Zdeněk signs a revocation of his key. Then he does not answer for 7 days, although every way works, and two of three friends sign that they could not reach him."
-table = [["Normal course", "The custodian of node A tells Zdeněk that someone is pressing him. An hour after the cycle opens, Zdeněk signs a revocation of his key. Then he does not answer for 7 days, although every way works, and two of three friends sign that they could not reach him.", "Node A's acknowledgment is refused. The acknowledgments of nodes B and C wait until revocation data covers them, and then they agree. After a 24-hour hold his colleague Jitka gets the made-up archive, only in a simulation. The threshold of two of three never dropped.", ["The handover happens (simulated)"]], ["Exception", "Node B is revoked as well", "One valid node is left and the threshold does not drop: no round agrees, the plan pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "A revocation of node B is signed with a stranger's key", "The revocation is rejected, node B still counts and agrees with node C", ["The handover happens (simulated)"]], ["Exception", "Zdeněk answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "Only one friend signs", "Too few signatures: the plan pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "Zdeněk signs a stand-down during the hold", "The release is cancelled and Jitka gets nothing", ["Stopped in time, nothing goes out"]], ["Exception", "No revocation data comes in", "The friends' signatures wait and do not count: the state is unknown, the plan pauses and nothing is handed over", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Pressure on a custodian: the threshold does not drop"
 title_tag = "Pressure on a custodian: the threshold does not drop"
 view = "story"
@@ -185,6 +185,295 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the custodian of node a tells zdeněk that someone is pressing him. an hour after the cycle opens, zdeněk signs a revocation of his key. then he does not answer for 7 days, although every way works, and two of three friends sign that they could not reach him."
+text = "The custodian of node A tells Zdeněk that someone is pressing him. An hour after the cycle opens, Zdeněk signs a revocation of his key. Then he does not answer for 7 days, although every way works, and two of three friends sign that they could not reach him."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "node a's acknowledgment is refused. the acknowledgments of nodes b and c wait until revocation data covers them, and then they agree. after a 24-hour hold his colleague jitka gets the made-up archive, only in a simulation. the threshold of two of three never dropped."
+text = "Node A's acknowledgment is refused. The acknowledgments of nodes B and C wait until revocation data covers them, and then they agree. After a 24-hour hold his colleague Jitka gets the made-up archive, only in a simulation. The threshold of two of three never dropped."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "node b is revoked as well"
+text = "Node B is revoked as well"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "one valid node is left and the threshold does not drop: no round agrees, the plan pauses and nothing is handed over"
+text = "One valid node is left and the threshold does not drop: no round agrees, the plan pauses and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a revocation of node b is signed with a stranger's key"
+text = "A revocation of node B is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the revocation is rejected, node b still counts and agrees with node c"
+text = "The revocation is rejected, node B still counts and agrees with node C"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zdeněk answers within the 7-day window"
+text = "Zdeněk answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody receives anything"
+text = "The cycle closes and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one friend signs"
+text = "Only one friend signs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "too few signatures: the plan pauses and nothing is handed over"
+text = "Too few signatures: the plan pauses and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zdeněk signs a stand-down during the hold"
+text = "Zdeněk signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the release is cancelled and jitka gets nothing"
+text = "The release is cancelled and Jitka gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "no revocation data comes in"
+text = "No revocation data comes in"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the friends' signatures wait and do not count: the state is unknown, the plan pauses and nothing is handed over"
+text = "The friends' signatures wait and do not count: the state is unknown, the plan pauses and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

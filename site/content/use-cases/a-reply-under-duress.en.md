@@ -25,7 +25,7 @@ readers = ["human-rights-defenders"]
 recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben receive nothing; only their signatures would stop the notice. No document moves and nothing is published."
 sim_path = "en/simulate/a-reply-under-duress/"
 situation = "Two hours after the challenge Vašek signs, in a Git repository, the reply agreed for duress. His cycle closes as confirmed. 30 minutes later he signs the ordinary reply too."
-table = [["Normal course", "Two hours after the challenge Vašek signs, in a Git repository, the reply agreed for duress. His cycle closes as confirmed. 30 minutes later he signs the ordinary reply too.", "The ordinary reply is recorded as a stand-down that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated).", ["The chosen people get a notice (simulated)"]], ["Exception", "The duress reply is signed for another challenge", "Refused; the ordinary reply then closes the cycle and nobody is told anything", ["The cycle closes calmly"]], ["Exception", "The duress reply comes only as a code by SMS", "Refused, because anyone who holds the plan can compute a code; the ordinary reply closes the cycle", ["The cycle closes calmly"]], ["Exception", "Ana and Ben both sign in the hold that they spoke to Vašek", "The notice stops and nobody is told anything", ["Stopped in time, nothing goes out"]], ["Exception", "Only Ana signs", "One signature is not enough; the notice goes after the hold (simulated)", ["The chosen people get a notice (simulated)"]], ["Exception", "Vašek signs only the ordinary reply", "The cycle closes and nobody is told anything", ["The cycle closes calmly"]], ["Exception", "Two of three nodes do not answer in either round", "No notice is raised; Vašek's cycle stays confirmed", ["The system stops and waits for a person"]], ["Exception", "Vašek does not answer at all and no way can be verified", "Unknown: the plan pauses and tells nobody anything", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A reply under duress: the phone shows a confirmation"
 title_tag = "A reply under duress: the phone shows a confirmation"
 view = "story"
@@ -186,6 +186,331 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The chosen people get a notice (simulated)", "The cycle closes calmly", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two hours after the challenge vašek signs, in a git repository, the reply agreed for duress. his cycle closes as confirmed. 30 minutes later he signs the ordinary reply too."
+text = "Two hours after the challenge Vašek signs, in a Git repository, the reply agreed for duress. His cycle closes as confirmed. 30 minutes later he signs the ordinary reply too."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the ordinary reply is recorded as a stand-down that waits for ana and ben. they do not come forward. two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
+text = "The ordinary reply is recorded as a stand-down that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply is signed for another challenge"
+text = "The duress reply is signed for another challenge"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused; the ordinary reply then closes the cycle and nobody is told anything"
+text = "Refused; the ordinary reply then closes the cycle and nobody is told anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply comes only as a code by sms"
+text = "The duress reply comes only as a code by SMS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused, because anyone who holds the plan can compute a code; the ordinary reply closes the cycle"
+text = "Refused, because anyone who holds the plan can compute a code; the ordinary reply closes the cycle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ana and ben both sign in the hold that they spoke to vašek"
+text = "Ana and Ben both sign in the hold that they spoke to Vašek"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice stops and nobody is told anything"
+text = "The notice stops and nobody is told anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only ana signs"
+text = "Only Ana signs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "one signature is not enough; the notice goes after the hold (simulated)"
+text = "One signature is not enough; the notice goes after the hold (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "vašek signs only the ordinary reply"
+text = "Vašek signs only the ordinary reply"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody is told anything"
+text = "The cycle closes and nobody is told anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two of three nodes do not answer in either round"
+text = "Two of three nodes do not answer in either round"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no notice is raised; vašek's cycle stays confirmed"
+text = "No notice is raised; Vašek's cycle stays confirmed"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "vašek does not answer at all and no way can be verified"
+text = "Vašek does not answer at all and no way can be verified"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan pauses and tells nobody anything"
+text = "Unknown: the plan pauses and tells nobody anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

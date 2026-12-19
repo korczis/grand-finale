@@ -486,8 +486,8 @@ away = false
 href = "funkce/pravidelne-vyzvy/#use-cases"
 key = "situations"
 kind = "number"
-sort = "8"
-text = "8"
+sort = "17"
+text = "17"
 zero = false
 
 [extra.presence_table.rows.cells.data]

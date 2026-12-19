@@ -25,7 +25,7 @@ readers = ["self-hosters"]
 recipients = "Jediná příjemkyně je kolegyně Jitka: vymyšlený archiv bez skutečného obsahu, jehož otisk je zapsaný v podepsaném plánu. Správci serverů v simulaci nemají archiv ani klíč, jen potvrzují stejný stav. Odvolaný správce nemá v plánu žádnou pravomoc. Dnes je to simulace a nic se nepředává."
 sim_path = "simulace/natlak-na-spravce-uschovy/"
 situation = "Správce serveru A Zdeňkovi řekne, že na něj někdo tlačí. Hodinu po začátku cyklu Zdeněk podepíše odvolání jeho klíče. Pak se 7 dní neozve, i když všechny cesty fungují, a dva ze tří přátel podepíšou, že ho nezastihli."
-table = [["Běžný průběh", "Správce serveru A Zdeňkovi řekne, že na něj někdo tlačí. Hodinu po začátku cyklu Zdeněk podepíše odvolání jeho klíče. Pak se 7 dní neozve, i když všechny cesty fungují, a dva ze tří přátel podepíšou, že ho nezastihli.", "Potvrzení serveru A se odmítne. Potvrzení serverů B a C počkají, až je pokryjí data o odvoláních, a pak se shodnou. Po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně Jitka, jen v simulaci. Práh dvou ze tří se nesnížil.", ["Dojde k předání (simulace)"]], ["Výjimka", "Odvolaný je i server B", "Zbývá jediný platný server a práh se nesníží: žádné kolo se neshodne, plán se zastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odvolání serveru B podepíše cizí klíč", "Odvolání se odmítne, server B dál platí a se serverem C se shodne", ["Dojde k předání (simulace)"]], ["Výjimka", "Zdeněk odpoví během 7denního okna", "Cyklus se zavře a nikdo nic nedostane", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Podepíše jen jeden přítel", "Podpisů je málo: plán se zastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Zdeněk během ochranné lhůty podepíše odvolání předání", "Předání se zruší a Jitka nedostane nic", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Data o odvoláních nepřijdou", "Podpisy přátel čekají a nepočítají se: stav je neznámý, plán se zastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Nátlak na správce úschovy: práh se nesnižuje"
 title_tag = "Nátlak na správce úschovy: práh se nesnižuje · Grand Finale"
 view = "story"
@@ -185,6 +185,295 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "správce serveru a zdeňkovi řekne, že na něj někdo tlačí. hodinu po začátku cyklu zdeněk podepíše odvolání jeho klíče. pak se 7 dní neozve, i když všechny cesty fungují, a dva ze tří přátel podepíšou, že ho nezastihli."
+text = "Správce serveru A Zdeňkovi řekne, že na něj někdo tlačí. Hodinu po začátku cyklu Zdeněk podepíše odvolání jeho klíče. Pak se 7 dní neozve, i když všechny cesty fungují, a dva ze tří přátel podepíšou, že ho nezastihli."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "potvrzení serveru a se odmítne. potvrzení serverů b a c počkají, až je pokryjí data o odvoláních, a pak se shodnou. po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně jitka, jen v simulaci. práh dvou ze tří se nesnížil."
+text = "Potvrzení serveru A se odmítne. Potvrzení serverů B a C počkají, až je pokryjí data o odvoláních, a pak se shodnou. Po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně Jitka, jen v simulaci. Práh dvou ze tří se nesnížil."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolaný je i server b"
+text = "Odvolaný je i server B"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zbývá jediný platný server a práh se nesníží: žádné kolo se neshodne, plán se zastaví a nic se nepředá"
+text = "Zbývá jediný platný server a práh se nesníží: žádné kolo se neshodne, plán se zastaví a nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání serveru b podepíše cizí klíč"
+text = "Odvolání serveru B podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odvolání se odmítne, server b dál platí a se serverem c se shodne"
+text = "Odvolání se odmítne, server B dál platí a se serverem C se shodne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zdeněk odpoví během 7denního okna"
+text = "Zdeněk odpoví během 7denního okna"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se zavře a nikdo nic nedostane"
+text = "Cyklus se zavře a nikdo nic nedostane"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "podepíše jen jeden přítel"
+text = "Podepíše jen jeden přítel"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpisů je málo: plán se zastaví a nic se nepředá"
+text = "Podpisů je málo: plán se zastaví a nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zdeněk během ochranné lhůty podepíše odvolání předání"
+text = "Zdeněk během ochranné lhůty podepíše odvolání předání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "předání se zruší a jitka nedostane nic"
+text = "Předání se zruší a Jitka nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "data o odvoláních nepřijdou"
+text = "Data o odvoláních nepřijdou"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpisy přátel čekají a nepočítají se: stav je neznámý, plán se zastaví a nic se nepředá"
+text = "Podpisy přátel čekají a nepočítají se: stav je neznámý, plán se zastaví a nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

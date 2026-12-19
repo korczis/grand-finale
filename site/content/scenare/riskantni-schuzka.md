@@ -25,7 +25,7 @@ readers = ["walking-home"]
 recipients = "Jen Olga, a jen jednou větou: kontakt se nepodařilo navázat a příčina není známá. Nedostane polohu, jméno prodejce ani nic z Kristýnina telefonu. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/riskantni-schuzka/"
 situation = "Kristýna se v devět ráno sejde v kavárně s prodejcem, kterého zná jen ze zpráv. Na potvrzení návratu má 3 hodiny. Neozve se, a cesta k ní přes SMS přitom celou dobu prokazatelně fungovala."
-table = [["Běžný průběh", "Kristýna se v devět ráno sejde v kavárně s prodejcem, kterého zná jen ze zpráv. Na potvrzení návratu má 3 hodiny. Neozve se, a cesta k ní přes SMS přitom celou dobu prokazatelně fungovala.", "Plán počká na zprávy o cestách, zapíše ověřené ticho a dva ze tří serverů to potvrdí. Olga dostane simulované upozornění: kontakt se nepodařilo navázat a příčina není známá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Kristýna odpoví do 3 hodin", "Cyklus se uzavře a Olga se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Kristýna po konci okna, ale dřív, než zpráva odejde, podepíše odpověď v Gitu", "Chystaná zpráva se zruší a cyklus skončí", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Kristýna odpoví po konci okna jen kódem z SMS", "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; Olga zprávu dostane", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Kristýna pošle během schůzky podepsané SOS", "Zpráva pro Olgu se chystá hned, na konec okna se nečeká", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "SOS podepíše cizí klíč", "SOS se odmítne a nic neurychlí; plán dál čeká na konec okna", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Jediná zpráva o SMS přizná, že je neúplná", "Neznámý stav: plán se zastaví a Olze nic nepošle", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Shodu potvrdí jen jeden server", "Plán se po dvou kolech zastaví a zpráva nevznikne", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Riziková schůzka: když se po ní neozveš"
 title_tag = "Riziková schůzka: když se po ní neozveš · Grand Finale"
 view = "story"
@@ -182,6 +182,331 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Běžný průběh", "Výjimka"]
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Cyklus se v klidu uzavře", "Systém se zastaví a čeká na člověka", "Vybraní lidé dostanou upozornění (simulace)", "Zastaveno včas, nic neodejde"]
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna se v devět ráno sejde v kavárně s prodejcem, kterého zná jen ze zpráv. na potvrzení návratu má 3 hodiny. neozve se, a cesta k ní přes sms přitom celou dobu prokazatelně fungovala."
+text = "Kristýna se v devět ráno sejde v kavárně s prodejcem, kterého zná jen ze zpráv. Na potvrzení návratu má 3 hodiny. Neozve se, a cesta k ní přes SMS přitom celou dobu prokazatelně fungovala."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán počká na zprávy o cestách, zapíše ověřené ticho a dva ze tří serverů to potvrdí. olga dostane simulované upozornění: kontakt se nepodařilo navázat a příčina není známá."
+text = "Plán počká na zprávy o cestách, zapíše ověřené ticho a dva ze tří serverů to potvrdí. Olga dostane simulované upozornění: kontakt se nepodařilo navázat a příčina není známá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna odpoví do 3 hodin"
+text = "Kristýna odpoví do 3 hodin"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře a olga se nic nedozví"
+text = "Cyklus se uzavře a Olga se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna po konci okna, ale dřív, než zpráva odejde, podepíše odpověď v gitu"
+text = "Kristýna po konci okna, ale dřív, než zpráva odejde, podepíše odpověď v Gitu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "chystaná zpráva se zruší a cyklus skončí"
+text = "Chystaná zpráva se zruší a cyklus skončí"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna odpoví po konci okna jen kódem z sms"
+text = "Kristýna odpoví po konci okna jen kódem z SMS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; olga zprávu dostane"
+text = "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; Olga zprávu dostane"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna pošle během schůzky podepsané sos"
+text = "Kristýna pošle během schůzky podepsané SOS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zpráva pro olgu se chystá hned, na konec okna se nečeká"
+text = "Zpráva pro Olgu se chystá hned, na konec okna se nečeká"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "sos podepíše cizí klíč"
+text = "SOS podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "sos se odmítne a nic neurychlí; plán dál čeká na konec okna"
+text = "SOS se odmítne a nic neurychlí; plán dál čeká na konec okna"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jediná zpráva o sms přizná, že je neúplná"
+text = "Jediná zpráva o SMS přizná, že je neúplná"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a olze nic nepošle"
+text = "Neznámý stav: plán se zastaví a Olze nic nepošle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "shodu potvrdí jen jeden server"
+text = "Shodu potvrdí jen jeden server"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se po dvou kolech zastaví a zpráva nevznikne"
+text = "Plán se po dvou kolech zastaví a zpráva nevznikne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

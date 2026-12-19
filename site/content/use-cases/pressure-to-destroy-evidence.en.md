@@ -25,7 +25,7 @@ readers = ["researchers"]
 recipients = "Only the custodian gets the signed (made-up) version of the archive, in a simulation. The water works, the manager, the authorities and the friends get nothing from the plan. The plan publishes nothing."
 sim_path = "en/simulate/pressure-to-destroy-evidence/"
 situation = "Šimon's manager wants him to delete a record of an exceeded limit. Šimon does not answer within 7 days, while all three ways to him worked."
-table = [["Normal course", "Šimon's manager wants him to delete a record of an exceeded limit. Šimon does not answer within 7 days, while all three ways to him worked.", "Ana and Ben sign that they failed to reach him, and the nodes agree. After a 72-hour hold the custodian gets exactly the signed version of the archive, only simulated so far. The simulated carrier reports taking the archive over after 10 minutes.", ["The handover happens (simulated)"]], ["Exception", "Šimon answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "A reply with an invalid code comes, and none of the friends signs", "The reply is refused, the quorum is missing: a pause", ["The system stops and waits for a person"]], ["Exception", "Nobody can show that SMS and Git worked", "Unknown: the plan stops and hands over nothing", ["The system stops and waits for a person"]], ["Exception", "Šimon signs a stand-down during the hold", "The cycle ends stopped and nobody gets the archive", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down in the hold is signed with a stranger's key", "Refused, and the handover goes ahead (simulated)", ["The handover happens (simulated)"]], ["Exception", "Šimon sends a signed answer by Git during the hold", "The cycle ends stopped and nobody gets the archive", ["Stopped in time, nothing goes out"]], ["Exception", "Šimon answers only with a code by SMS during the hold", "A code stops nothing, as anyone holding the plan can compute it; the handover goes ahead (simulated)", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Pressure to destroy evidence: archive in custody"
 title_tag = "Pressure to destroy evidence: archive in custody · Grand Finale"
 view = "story"
@@ -186,6 +186,331 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "šimon's manager wants him to delete a record of an exceeded limit. šimon does not answer within 7 days, while all three ways to him worked."
+text = "Šimon's manager wants him to delete a record of an exceeded limit. Šimon does not answer within 7 days, while all three ways to him worked."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ana and ben sign that they failed to reach him, and the nodes agree. after a 72-hour hold the custodian gets exactly the signed version of the archive, only simulated so far. the simulated carrier reports taking the archive over after 10 minutes."
+text = "Ana and Ben sign that they failed to reach him, and the nodes agree. After a 72-hour hold the custodian gets exactly the signed version of the archive, only simulated so far. The simulated carrier reports taking the archive over after 10 minutes."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "šimon answers within the 7-day window"
+text = "Šimon answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody receives anything"
+text = "The cycle closes and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a reply with an invalid code comes, and none of the friends signs"
+text = "A reply with an invalid code comes, and none of the friends signs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the reply is refused, the quorum is missing: a pause"
+text = "The reply is refused, the quorum is missing: a pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nobody can show that sms and git worked"
+text = "Nobody can show that SMS and Git worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and hands over nothing"
+text = "Unknown: the plan stops and hands over nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "šimon signs a stand-down during the hold"
+text = "Šimon signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle ends stopped and nobody gets the archive"
+text = "The cycle ends stopped and nobody gets the archive"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a stand-down in the hold is signed with a stranger's key"
+text = "A stand-down in the hold is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused, and the handover goes ahead (simulated)"
+text = "Refused, and the handover goes ahead (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "šimon sends a signed answer by git during the hold"
+text = "Šimon sends a signed answer by Git during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle ends stopped and nobody gets the archive"
+text = "The cycle ends stopped and nobody gets the archive"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "šimon answers only with a code by sms during the hold"
+text = "Šimon answers only with a code by SMS during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "a code stops nothing, as anyone holding the plan can compute it; the handover goes ahead (simulated)"
+text = "A code stops nothing, as anyone holding the plan can compute it; the handover goes ahead (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

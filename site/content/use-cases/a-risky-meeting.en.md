@@ -25,7 +25,7 @@ readers = ["walking-home"]
 recipients = "Only Olga, and only one sentence: contact could not be established and the cause is unknown. She gets no location, no name of the seller and nothing from Kristýna's phone. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/a-risky-meeting/"
 situation = "At nine in the morning Kristýna meets, in a café, a seller she knows only from messages. She has 3 hours to confirm her return. She does not, and the way to her by text message verifiably worked the whole time."
-table = [["Normal course", "At nine in the morning Kristýna meets, in a café, a seller she knows only from messages. She has 3 hours to confirm her return. She does not, and the way to her by text message verifiably worked the whole time.", "The plan waits for the reports on the ways, records verified silence, and two of three nodes confirm it. Olga gets a simulated notice: contact could not be established and the cause is unknown.", ["The chosen people get a notice (simulated)"]], ["Exception", "Kristýna answers within 3 hours", "The cycle closes and Olga learns nothing", ["The cycle closes calmly"]], ["Exception", "After the window, but before the notice goes out, Kristýna signs an answer in Git", "The notice being prepared is cancelled and the cycle ends", ["Stopped in time, nothing goes out"]], ["Exception", "After the window Kristýna answers only with the code from a text message", "A code after the window stops nothing, because anyone holding the plan can compute it; Olga gets the notice", ["The chosen people get a notice (simulated)"]], ["Exception", "Kristýna sends a signed SOS during the meeting", "The notice to Olga is prepared at once, without waiting for the window to end", ["The chosen people get a notice (simulated)"]], ["Exception", "The SOS is signed with a stranger's key", "The SOS is refused and brings nothing forward; the plan still waits for the window to end", ["The chosen people get a notice (simulated)"]], ["Exception", "The only text-message report admits it is incomplete", "Unknown: the plan stops and sends Olga nothing", ["The system stops and waits for a person"]], ["Exception", "Only one node confirms the agreement", "The plan stops after two rounds and no notice is raised", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A risky meeting: when you do not check in afterwards"
 title_tag = "A risky meeting: when you do not check in afterwards"
 view = "story"
@@ -182,6 +182,331 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The chosen people get a notice (simulated)", "The cycle closes calmly", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "at nine in the morning kristýna meets, in a café, a seller she knows only from messages. she has 3 hours to confirm her return. she does not, and the way to her by text message verifiably worked the whole time."
+text = "At nine in the morning Kristýna meets, in a café, a seller she knows only from messages. She has 3 hours to confirm her return. She does not, and the way to her by text message verifiably worked the whole time."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan waits for the reports on the ways, records verified silence, and two of three nodes confirm it. olga gets a simulated notice: contact could not be established and the cause is unknown."
+text = "The plan waits for the reports on the ways, records verified silence, and two of three nodes confirm it. Olga gets a simulated notice: contact could not be established and the cause is unknown."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna answers within 3 hours"
+text = "Kristýna answers within 3 hours"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and olga learns nothing"
+text = "The cycle closes and Olga learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the window, but before the notice goes out, kristýna signs an answer in git"
+text = "After the window, but before the notice goes out, Kristýna signs an answer in Git"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice being prepared is cancelled and the cycle ends"
+text = "The notice being prepared is cancelled and the cycle ends"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the window kristýna answers only with the code from a text message"
+text = "After the window Kristýna answers only with the code from a text message"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "a code after the window stops nothing, because anyone holding the plan can compute it; olga gets the notice"
+text = "A code after the window stops nothing, because anyone holding the plan can compute it; Olga gets the notice"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kristýna sends a signed sos during the meeting"
+text = "Kristýna sends a signed SOS during the meeting"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice to olga is prepared at once, without waiting for the window to end"
+text = "The notice to Olga is prepared at once, without waiting for the window to end"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the sos is signed with a stranger's key"
+text = "The SOS is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the sos is refused and brings nothing forward; the plan still waits for the window to end"
+text = "The SOS is refused and brings nothing forward; the plan still waits for the window to end"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the only text-message report admits it is incomplete"
+text = "The only text-message report admits it is incomplete"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and sends olga nothing"
+text = "Unknown: the plan stops and sends Olga nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one node confirms the agreement"
+text = "Only one node confirms the agreement"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan stops after two rounds and no notice is raised"
+text = "The plan stops after two rounds and no notice is raised"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

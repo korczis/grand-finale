@@ -24,7 +24,7 @@ readers = ["family-business"]
 recipients = "Jediná příjemkyně je kolegyně Iveta. Dostane jedinou zprávu, jejíž text je zapsaný v podepsaném plánu: ohraničené pokyny na 14 dní, potom skončí a kontrola se vrací Teodoře. Plán jí nedává heslo, klíč, přístup ani pravomoc a konec platnosti sám nevynucuje. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/docasne-zastoupeni/"
 situation = "Teodora vede rodinnou truhlářskou dílnu a odjíždí na delší dobu. Na výzvu 7 dní neodpoví, i když všechny tři cesty fungovaly. Ana a Ben podepíšou, že ji nezastihli, a servery A a B se shodnou."
-table = [["Běžný průběh", "Teodora vede rodinnou truhlářskou dílnu a odjíždí na delší dobu. Na výzvu 7 dní neodpoví, i když všechny tři cesty fungovaly. Ana a Ben podepíšou, že ji nezastihli, a servery A a B se shodnou.", "Po 24hodinové ochranné lhůtě dostane kolegyně Iveta jedinou zprávu: ohraničené pokyny na 14 dní, které pak skončí, a kontrola se vrátí Teodoře. Dnes jen v simulaci.", ["Dojde k předání (simulace)"]], ["Výjimka", "Teodora odpoví během 7denního okna", "Cyklus se zavře a Iveta nedostane nic", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Teodora pozdě, ale ještě během ochranné lhůty, podepíše odpověď v Gitu", "Zpráva se zruší a Iveta nedostane nic", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Teodora odpoví během ochranné lhůty jen kódem z SMS", "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; Iveta po lhůtě dostane pokyny (simulace)", ["Dojde k předání (simulace)"]], ["Výjimka", "Teodora během ochranné lhůty podepíše odvolání", "Zpráva se zruší a Iveta nedostane nic", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání podepíše cizí klíč", "Odvolání se odmítne a Iveta po lhůtě dostane pokyny (simulace)", ["Dojde k předání (simulace)"]], ["Výjimka", "Podepíše jen jeden přítel", "Podpisů je málo: plán se zastaví a Iveta nedostane nic", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Žádný server není dostupný ani v jednom ze dvou kol", "Shoda nevznikne: plán se zastaví a Iveta nedostane nic", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Dočasné zastoupení: pokyny s koncem platnosti"
 title_tag = "Dočasné zastoupení: pokyny s koncem platnosti · Grand Finale"
 view = "story"
@@ -296,6 +296,331 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Běžný průběh", "Výjimka"]
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Cyklus se v klidu uzavře", "Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka", "Zastaveno včas, nic neodejde"]
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora vede rodinnou truhlářskou dílnu a odjíždí na delší dobu. na výzvu 7 dní neodpoví, i když všechny tři cesty fungovaly. ana a ben podepíšou, že ji nezastihli, a servery a a b se shodnou."
+text = "Teodora vede rodinnou truhlářskou dílnu a odjíždí na delší dobu. Na výzvu 7 dní neodpoví, i když všechny tři cesty fungovaly. Ana a Ben podepíšou, že ji nezastihli, a servery A a B se shodnou."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "po 24hodinové ochranné lhůtě dostane kolegyně iveta jedinou zprávu: ohraničené pokyny na 14 dní, které pak skončí, a kontrola se vrátí teodoře. dnes jen v simulaci."
+text = "Po 24hodinové ochranné lhůtě dostane kolegyně Iveta jedinou zprávu: ohraničené pokyny na 14 dní, které pak skončí, a kontrola se vrátí Teodoře. Dnes jen v simulaci."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora odpoví během 7denního okna"
+text = "Teodora odpoví během 7denního okna"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se zavře a iveta nedostane nic"
+text = "Cyklus se zavře a Iveta nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora pozdě, ale ještě během ochranné lhůty, podepíše odpověď v gitu"
+text = "Teodora pozdě, ale ještě během ochranné lhůty, podepíše odpověď v Gitu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zpráva se zruší a iveta nedostane nic"
+text = "Zpráva se zruší a Iveta nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora odpoví během ochranné lhůty jen kódem z sms"
+text = "Teodora odpoví během ochranné lhůty jen kódem z SMS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; iveta po lhůtě dostane pokyny (simulace)"
+text = "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; Iveta po lhůtě dostane pokyny (simulace)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora během ochranné lhůty podepíše odvolání"
+text = "Teodora během ochranné lhůty podepíše odvolání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zpráva se zruší a iveta nedostane nic"
+text = "Zpráva se zruší a Iveta nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání podepíše cizí klíč"
+text = "Odvolání podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odvolání se odmítne a iveta po lhůtě dostane pokyny (simulace)"
+text = "Odvolání se odmítne a Iveta po lhůtě dostane pokyny (simulace)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "podepíše jen jeden přítel"
+text = "Podepíše jen jeden přítel"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpisů je málo: plán se zastaví a iveta nedostane nic"
+text = "Podpisů je málo: plán se zastaví a Iveta nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "žádný server není dostupný ani v jednom ze dvou kol"
+text = "Žádný server není dostupný ani v jednom ze dvou kol"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "shoda nevznikne: plán se zastaví a iveta nedostane nic"
+text = "Shoda nevznikne: plán se zastaví a Iveta nedostane nic"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

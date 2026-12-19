@@ -25,7 +25,7 @@ readers = ["living-alone"]
 recipients = "Only Irena's lawyer gets the signed (made-up) statement, in a simulation. Ana, Ben and Cyril get only a request to confirm whether they reached Irena. The police, the court and the driver's family get nothing from the plan. The plan publishes nothing."
 sim_path = "en/simulate/threatened-witness/"
 situation = "Irena saw who hit a pedestrian outside her house and drove off. The driver's relatives press her to withdraw her statement. A day after the challenge she signs, in Git, the reply agreed for duress, and her cycle closes as confirmed."
-table = [["Normal course", "Irena saw who hit a pedestrian outside her house and drove off. The driver's relatives press her to withdraw her statement. A day after the challenge she signs, in Git, the reply agreed for duress, and her cycle closes as confirmed.", "All the plan takes from the reply is that the agreed signal came. Within two hours Ana and Ben sign that they could not reach Irena. After 3 days the friends' quorum is met, two of three nodes agree, and after a 12-hour hold the lawyer gets her signed statement. The delivery is acknowledged 10 minutes later, only simulated so far.", ["The handover happens (simulated)"]], ["Exception", "Irena sends the ordinary reply", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "Irena is silent the whole window while the ways work", "Silence alone hands nothing over: the plan stops and waits for a person", ["The system stops and waits for a person"]], ["Exception", "None of the friends signs that they could not reach Irena", "Without the friends' quorum the sealed track pauses and nobody receives anything", ["The system stops and waits for a person"]], ["Exception", "After the duress reply, Irena alone sends a stand-down", "Not enough by itself: without Cyril the lawyer gets the statement", ["The handover happens (simulated)"]], ["Exception", "Cyril adds his signature in the hold that he spoke with her", "The handover stops and nobody receives anything", ["Stopped in time, nothing goes out"]], ["Exception", "The duress reply belongs to another cycle", "Refused; with no data on the ways the state is unknown: a pause", ["The system stops and waits for a person"]], ["Exception", "The duress reply is signed with a stranger's key", "Refused and starts nothing: a pause", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Threatened witness: statement to the lawyer"
 title_tag = "Threatened witness: statement to the lawyer · Grand Finale"
 view = "story"
@@ -194,6 +194,331 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "irena saw who hit a pedestrian outside her house and drove off. the driver's relatives press her to withdraw her statement. a day after the challenge she signs, in git, the reply agreed for duress, and her cycle closes as confirmed."
+text = "Irena saw who hit a pedestrian outside her house and drove off. The driver's relatives press her to withdraw her statement. A day after the challenge she signs, in Git, the reply agreed for duress, and her cycle closes as confirmed."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "all the plan takes from the reply is that the agreed signal came. within two hours ana and ben sign that they could not reach irena. after 3 days the friends' quorum is met, two of three nodes agree, and after a 12-hour hold the lawyer gets her signed statement. the delivery is acknowledged 10 minutes later, only simulated so far."
+text = "All the plan takes from the reply is that the agreed signal came. Within two hours Ana and Ben sign that they could not reach Irena. After 3 days the friends' quorum is met, two of three nodes agree, and after a 12-hour hold the lawyer gets her signed statement. The delivery is acknowledged 10 minutes later, only simulated so far."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "irena sends the ordinary reply"
+text = "Irena sends the ordinary reply"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody receives anything"
+text = "The cycle closes and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "irena is silent the whole window while the ways work"
+text = "Irena is silent the whole window while the ways work"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "silence alone hands nothing over: the plan stops and waits for a person"
+text = "Silence alone hands nothing over: the plan stops and waits for a person"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "none of the friends signs that they could not reach irena"
+text = "None of the friends signs that they could not reach Irena"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "without the friends' quorum the sealed track pauses and nobody receives anything"
+text = "Without the friends' quorum the sealed track pauses and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the duress reply, irena alone sends a stand-down"
+text = "After the duress reply, Irena alone sends a stand-down"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not enough by itself: without cyril the lawyer gets the statement"
+text = "Not enough by itself: without Cyril the lawyer gets the statement"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "cyril adds his signature in the hold that he spoke with her"
+text = "Cyril adds his signature in the hold that he spoke with her"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the handover stops and nobody receives anything"
+text = "The handover stops and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply belongs to another cycle"
+text = "The duress reply belongs to another cycle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused; with no data on the ways the state is unknown: a pause"
+text = "Refused; with no data on the ways the state is unknown: a pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply is signed with a stranger's key"
+text = "The duress reply is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused and starts nothing: a pause"
+text = "Refused and starts nothing: a pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

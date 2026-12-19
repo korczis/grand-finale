@@ -485,8 +485,8 @@ away = false
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 key = "situations"
 kind = "number"
-sort = "5"
-text = "5"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]

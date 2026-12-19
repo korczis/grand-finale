@@ -25,7 +25,7 @@ readers = ["living-alone"]
 recipients = "Only her sister Iva. After an SOS she gets one message: Nikola asked for help and the cause is unknown. Nobody receives the diary or anything from it, because the plan does not have it. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/stalking/"
 situation = "A day after the cycle begins, Nikola writes down another encounter and sends a signed request for help. The signature belongs to her key and to this cycle."
-table = [["Normal course", "A day after the cycle begins, Nikola writes down another encounter and sends a signed request for help. The signature belongs to her key and to this cycle.", "Two of three nodes agree, and her sister Iva gets a simulated notice: Nikola asked for help and the cause is unknown. The plan does not have the diary and sends it nowhere.", ["The chosen people get a notice (simulated)"]], ["Exception", "Nikola only answers the challenge and sends no SOS", "The cycle closes and Iva learns nothing", ["The cycle closes calmly"]], ["Exception", "The SOS is bound to another cycle", "It is refused; with no reports on the ways the window ends unknown and the plan stops", ["The system stops and waits for a person"]], ["Exception", "The SOS is signed with a stranger's key", "It is refused and no notice is raised; the plan stops", ["The system stops and waits for a person"]], ["Exception", "Only one node confirms the agreement", "After two rounds the plan stops and Iva learns nothing", ["The system stops and waits for a person"]], ["Exception", "Nikola is silent for 7 days, the ways work, and two friends sign that they could not reach her", "The plan pauses and hands nothing over: it acts only on her signed SOS", ["The system stops and waits for a person"]], ["Exception", "Nikola is silent, but Ana signs that she spoke to her", "The cycle closes and Iva learns nothing", ["The cycle closes calmly"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Stalking: a call for help, a diary that stays"
 title_tag = "Stalking: a call for help, a diary that stays · Grand Finale"
 view = "story"
@@ -172,6 +172,295 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a day after the cycle begins, nikola writes down another encounter and sends a signed request for help. the signature belongs to her key and to this cycle."
+text = "A day after the cycle begins, Nikola writes down another encounter and sends a signed request for help. The signature belongs to her key and to this cycle."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "two of three nodes agree, and her sister iva gets a simulated notice: nikola asked for help and the cause is unknown. the plan does not have the diary and sends it nowhere."
+text = "Two of three nodes agree, and her sister Iva gets a simulated notice: Nikola asked for help and the cause is unknown. The plan does not have the diary and sends it nowhere."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nikola only answers the challenge and sends no sos"
+text = "Nikola only answers the challenge and sends no SOS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and iva learns nothing"
+text = "The cycle closes and Iva learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the sos is bound to another cycle"
+text = "The SOS is bound to another cycle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it is refused; with no reports on the ways the window ends unknown and the plan stops"
+text = "It is refused; with no reports on the ways the window ends unknown and the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the sos is signed with a stranger's key"
+text = "The SOS is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it is refused and no notice is raised; the plan stops"
+text = "It is refused and no notice is raised; the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one node confirms the agreement"
+text = "Only one node confirms the agreement"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "after two rounds the plan stops and iva learns nothing"
+text = "After two rounds the plan stops and Iva learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nikola is silent for 7 days, the ways work, and two friends sign that they could not reach her"
+text = "Nikola is silent for 7 days, the ways work, and two friends sign that they could not reach her"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan pauses and hands nothing over: it acts only on her signed sos"
+text = "The plan pauses and hands nothing over: it acts only on her signed SOS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nikola is silent, but ana signs that she spoke to her"
+text = "Nikola is silent, but Ana signs that she spoke to her"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and iva learns nothing"
+text = "The cycle closes and Iva learns nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

@@ -25,7 +25,7 @@ readers = ["whistleblowers"]
 recipients = "Only the independent lawyer gets the limited (made-up) bundle, in a simulation. The firm, the authorities, the media and the friends get nothing. The plan publishes nothing and creates no legal protection."
 sim_path = "en/simulate/whistleblower/"
 situation = "Bohdana found invoices at her firm for repairs nobody carried out, and her manager told her to let it go. She does not answer within 7 days, while the ways to her worked."
-table = [["Normal course", "Bohdana found invoices at her firm for repairs nobody carried out, and her manager told her to let it go. She does not answer within 7 days, while the ways to her worked.", "Ana and Ben sign that they failed to reach her, and data on revoked keys covers their signatures and the nodes'. After a 48-hour hold the lawyer gets the bundle, only simulated so far. 10 minutes later the simulated carrier reports that it took the bundle over.", ["The handover happens (simulated)"]], ["Exception", "Bohdana answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "No data on revoked keys arrives at all", "The friends' signatures are unverified: the plan stops", ["The system stops and waits for a person"]], ["Exception", "Data on keys arrives but is not complete", "The state is unknown: the plan stops", ["The system stops and waits for a person"]], ["Exception", "Bohdana revokes Ben's key before the signatures", "Ben's signature does not count, one is not enough: a pause", ["The system stops and waits for a person"]], ["Exception", "Ben's signature is really a stranger's key", "The signature is refused, the quorum is missing: a pause", ["The system stops and waits for a person"]], ["Exception", "Bohdana signs a stand-down during the hold", "The cycle ends stopped and nobody gets the bundle", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Whistleblower: one bundle to independent counsel"
 title_tag = "Whistleblower: one bundle to independent counsel · Grand Finale"
 view = "story"
@@ -188,6 +188,295 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "bohdana found invoices at her firm for repairs nobody carried out, and her manager told her to let it go. she does not answer within 7 days, while the ways to her worked."
+text = "Bohdana found invoices at her firm for repairs nobody carried out, and her manager told her to let it go. She does not answer within 7 days, while the ways to her worked."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ana and ben sign that they failed to reach her, and data on revoked keys covers their signatures and the nodes'. after a 48-hour hold the lawyer gets the bundle, only simulated so far. 10 minutes later the simulated carrier reports that it took the bundle over."
+text = "Ana and Ben sign that they failed to reach her, and data on revoked keys covers their signatures and the nodes'. After a 48-hour hold the lawyer gets the bundle, only simulated so far. 10 minutes later the simulated carrier reports that it took the bundle over."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "bohdana answers within the 7-day window"
+text = "Bohdana answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody receives anything"
+text = "The cycle closes and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "no data on revoked keys arrives at all"
+text = "No data on revoked keys arrives at all"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the friends' signatures are unverified: the plan stops"
+text = "The friends' signatures are unverified: the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "data on keys arrives but is not complete"
+text = "Data on keys arrives but is not complete"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the state is unknown: the plan stops"
+text = "The state is unknown: the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "bohdana revokes ben's key before the signatures"
+text = "Bohdana revokes Ben's key before the signatures"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ben's signature does not count, one is not enough: a pause"
+text = "Ben's signature does not count, one is not enough: a pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ben's signature is really a stranger's key"
+text = "Ben's signature is really a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the signature is refused, the quorum is missing: a pause"
+text = "The signature is refused, the quorum is missing: a pause"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "bohdana signs a stand-down during the hold"
+text = "Bohdana signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle ends stopped and nobody gets the bundle"
+text = "The cycle ends stopped and nobody gets the bundle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

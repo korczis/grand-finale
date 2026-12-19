@@ -496,8 +496,8 @@ away = false
 href = "en/features/evidence-verification/#use-cases"
 key = "situations"
 kind = "number"
-sort = "4"
-text = "4"
+sort = "15"
+text = "15"
 zero = false
 
 [extra.presence_table.rows.cells.data]

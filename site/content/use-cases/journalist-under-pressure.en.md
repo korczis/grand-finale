@@ -25,7 +25,7 @@ readers = ["journalists"]
 recipients = "The (made-up) publishable text goes to the editor and the lawyer in a simulation, and after a duress reply to the editor alone. Sources, notes and contacts are not in the plan and go to nobody. The plan publishes nothing."
 sim_path = "en/simulate/journalist-under-pressure/"
 situation = "Radek is writing about the contracts of a building firm and is being threatened. He does not answer within 7 days, though all three ways to him worked throughout."
-table = [["Normal course", "Radek is writing about the contracts of a building firm and is being threatened. He does not answer within 7 days, though all three ways to him worked throughout.", "Ana and Ben each sign that they failed to reach him, and the nodes agree. After a 24-hour hold the publishable text goes to the editor and the lawyer, only simulated so far. The simulated carrier acknowledges the delivery 10 minutes later.", ["The handover happens (simulated)"]], ["Exception", "Radek answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "Radek signs the reply agreed for duress in Git", "His phone shows an ordinary confirmation. Separately the friends are asked; after two of them sign, the nodes agree and the hold, the editor alone gets the text (simulated)", ["The handover happens (simulated)"]], ["Exception", "The duress reply comes only as a code by SMS", "Refused, as anyone holding the plan can compute the code; the cycle runs on as if no reply came", ["The handover happens (simulated)"]], ["Exception", "After the duress reply, Radek alone signs a stand-down", "The stand-down waits for Ana and Ben; without them the editor gets the text (simulated)", ["The handover happens (simulated)"]], ["Exception", "After Radek's stand-down, Ana and Ben both confirm in the hold that they spoke to him", "The handover stops and nobody receives anything", ["Stopped in time, nothing goes out"]], ["Exception", "The duress reply is signed with a stranger's key", "Refused; the plan runs on as if it had never come", ["The handover happens (simulated)"]], ["Exception", "E-mail and SMS are down for the whole window", "Unknown: the plan stops and hands over nothing", ["The system stops and waits for a person"]], ["Exception", "Radek signs a stand-down during the hold", "The cycle ends stopped and nobody gets the text", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Journalist under pressure: text to the editor"
 title_tag = "Journalist under pressure: text to the editor · Grand Finale"
 view = "story"
@@ -186,6 +186,367 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radek is writing about the contracts of a building firm and is being threatened. he does not answer within 7 days, though all three ways to him worked throughout."
+text = "Radek is writing about the contracts of a building firm and is being threatened. He does not answer within 7 days, though all three ways to him worked throughout."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ana and ben each sign that they failed to reach him, and the nodes agree. after a 24-hour hold the publishable text goes to the editor and the lawyer, only simulated so far. the simulated carrier acknowledges the delivery 10 minutes later."
+text = "Ana and Ben each sign that they failed to reach him, and the nodes agree. After a 24-hour hold the publishable text goes to the editor and the lawyer, only simulated so far. The simulated carrier acknowledges the delivery 10 minutes later."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radek answers within the 7-day window"
+text = "Radek answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody receives anything"
+text = "The cycle closes and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radek signs the reply agreed for duress in git"
+text = "Radek signs the reply agreed for duress in Git"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "his phone shows an ordinary confirmation. separately the friends are asked; after two of them sign, the nodes agree and the hold, the editor alone gets the text (simulated)"
+text = "His phone shows an ordinary confirmation. Separately the friends are asked; after two of them sign, the nodes agree and the hold, the editor alone gets the text (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply comes only as a code by sms"
+text = "The duress reply comes only as a code by SMS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused, as anyone holding the plan can compute the code; the cycle runs on as if no reply came"
+text = "Refused, as anyone holding the plan can compute the code; the cycle runs on as if no reply came"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the duress reply, radek alone signs a stand-down"
+text = "After the duress reply, Radek alone signs a stand-down"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the stand-down waits for ana and ben; without them the editor gets the text (simulated)"
+text = "The stand-down waits for Ana and Ben; without them the editor gets the text (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after radek's stand-down, ana and ben both confirm in the hold that they spoke to him"
+text = "After Radek's stand-down, Ana and Ben both confirm in the hold that they spoke to him"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the handover stops and nobody receives anything"
+text = "The handover stops and nobody receives anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply is signed with a stranger's key"
+text = "The duress reply is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused; the plan runs on as if it had never come"
+text = "Refused; the plan runs on as if it had never come"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "e-mail and sms are down for the whole window"
+text = "E-mail and SMS are down for the whole window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and hands over nothing"
+text = "Unknown: the plan stops and hands over nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "radek signs a stand-down during the hold"
+text = "Radek signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle ends stopped and nobody gets the text"
+text = "The cycle ends stopped and nobody gets the text"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

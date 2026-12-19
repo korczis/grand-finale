@@ -440,8 +440,8 @@ away = false
 href = "funkce/simulator/#use-cases"
 key = "situations"
 kind = "number"
-sort = "7"
-text = "7"
+sort = "20"
+text = "20"
 zero = false
 
 [extra.presence_table.rows.cells.data]

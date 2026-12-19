@@ -25,7 +25,7 @@ readers = ["researchers"]
 recipients = "The only recipient is Igor's brother Pavel. He gets only a private notice that contact with Igor cannot be verified and the cause is unknown. The notice does not say that Igor failed to answer, nor where he is. The plan has no document and gives nobody access or authority. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/cut-off-from-communication/"
 situation = "Igor travels between remote measuring stations. In the cycle he is on the road, the channel monitors report e-mail and SMS down for the whole 2 days. The Git repository works, but Igor does not answer."
-table = [["Normal course", "Igor travels between remote measuring stations. In the cycle he is on the road, the channel monitors report e-mail and SMS down for the whole 2 days. The Git repository works, but Igor does not answer.", "Only one of the two ways needed verifiably worked, so the window ends unknown, not as silence. Within an hour two of three nodes agree, and his brother Pavel gets one simulated notice: contact cannot be verified and the cause is unknown. Nothing is handed over.", ["The chosen people get a notice (simulated)"]], ["Exception", "Igor signs an answer in the Git repository within the window", "The cycle closes; the outage changes nothing and his brother hears nothing", ["The cycle closes calmly"]], ["Exception", "Someone answers for Igor with a stranger's key", "The signature is refused and closes nothing; the window ends unknown and his brother gets the same notice", ["The chosen people get a notice (simulated)"]], ["Exception", "All three ways work for the whole window and Igor does not answer", "Verified silence: once the nodes agree, his brother gets a different notice, that contact was lost", ["The chosen people get a notice (simulated)"]], ["Exception", "No report on the ways comes in at all", "The window ends unknown an hour after it closes, and his brother gets the notice that contact cannot be verified", ["The chosen people get a notice (simulated)"]], ["Exception", "The window ends unknown, but no node can be reached in either of the two rounds", "No agreement: the plan pauses and his brother gets nothing", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Cut off from communication: an outage is not silence"
 title_tag = "Cut off from communication: an outage is not silence"
 view = "story"
@@ -193,6 +193,259 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "igor travels between remote measuring stations. in the cycle he is on the road, the channel monitors report e-mail and sms down for the whole 2 days. the git repository works, but igor does not answer."
+text = "Igor travels between remote measuring stations. In the cycle he is on the road, the channel monitors report e-mail and SMS down for the whole 2 days. The Git repository works, but Igor does not answer."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "only one of the two ways needed verifiably worked, so the window ends unknown, not as silence. within an hour two of three nodes agree, and his brother pavel gets one simulated notice: contact cannot be verified and the cause is unknown. nothing is handed over."
+text = "Only one of the two ways needed verifiably worked, so the window ends unknown, not as silence. Within an hour two of three nodes agree, and his brother Pavel gets one simulated notice: contact cannot be verified and the cause is unknown. Nothing is handed over."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "igor signs an answer in the git repository within the window"
+text = "Igor signs an answer in the Git repository within the window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes; the outage changes nothing and his brother hears nothing"
+text = "The cycle closes; the outage changes nothing and his brother hears nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "someone answers for igor with a stranger's key"
+text = "Someone answers for Igor with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the signature is refused and closes nothing; the window ends unknown and his brother gets the same notice"
+text = "The signature is refused and closes nothing; the window ends unknown and his brother gets the same notice"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "all three ways work for the whole window and igor does not answer"
+text = "All three ways work for the whole window and Igor does not answer"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "verified silence: once the nodes agree, his brother gets a different notice, that contact was lost"
+text = "Verified silence: once the nodes agree, his brother gets a different notice, that contact was lost"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "no report on the ways comes in at all"
+text = "No report on the ways comes in at all"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the window ends unknown an hour after it closes, and his brother gets the notice that contact cannot be verified"
+text = "The window ends unknown an hour after it closes, and his brother gets the notice that contact cannot be verified"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the window ends unknown, but no node can be reached in either of the two rounds"
+text = "The window ends unknown, but no node can be reached in either of the two rounds"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no agreement: the plan pauses and his brother gets nothing"
+text = "No agreement: the plan pauses and his brother gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

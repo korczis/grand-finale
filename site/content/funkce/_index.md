@@ -986,8 +986,8 @@ away = false
 href = "funkce/pravidelne-vyzvy/#use-cases"
 key = "situations"
 kind = "number"
-sort = "8"
-text = "8"
+sort = "17"
+text = "17"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1091,8 +1091,8 @@ away = false
 href = "funkce/duveryhodne-kontakty/#use-cases"
 key = "situations"
 kind = "number"
-sort = "3"
-text = "3"
+sort = "13"
+text = "13"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1196,8 +1196,8 @@ away = false
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 key = "situations"
 kind = "number"
-sort = "5"
-text = "5"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1301,8 +1301,8 @@ away = false
 href = "funkce/overeni-dukazu/#use-cases"
 key = "situations"
 kind = "number"
-sort = "4"
-text = "4"
+sort = "15"
+text = "15"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1406,8 +1406,8 @@ away = false
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 key = "situations"
 kind = "number"
-sort = "6"
-text = "6"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1511,8 +1511,8 @@ away = false
 href = "funkce/sifrovany-balik/#use-cases"
 key = "situations"
 kind = "number"
-sort = "1"
-text = "1"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1616,8 +1616,8 @@ away = false
 href = "funkce/simulator/#use-cases"
 key = "situations"
 kind = "number"
-sort = "7"
-text = "7"
+sort = "20"
+text = "20"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -1931,8 +1931,8 @@ away = false
 href = "funkce/samohostovani/#use-cases"
 key = "situations"
 kind = "number"
-sort = "2"
-text = "2"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]

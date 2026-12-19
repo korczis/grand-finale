@@ -25,7 +25,7 @@ readers = ["human-rights-defenders"]
 recipients = "Jen jeho advokát (vymyšlený), a jen jeden předem připravený dokument s omezenými pokyny. Přátelé z jeho obsahu nedostanou nic. Nic se nezveřejní. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/zadrzeni/"
 situation = "Hynek na výzvu 7 dní neodpoví. Všechny tři cesty k němu přitom prokazatelně fungovaly. Ana a Ben pak podepíšou, že ho nezastihli."
-table = [["Běžný průběh", "Hynek na výzvu 7 dní neodpoví. Všechny tři cesty k němu přitom prokazatelně fungovaly. Ana a Ben pak podepíšou, že ho nezastihli.", "Dva ze tří serverů se shodnou, uplyne ochranná lhůta 24 hodin a jeho advokát dostane omezené pokyny (vymyšlené, v simulaci). Nikdo jiný nedostane nic a nic se nezveřejní.", ["Dojde k předání (simulace)"]], ["Výjimka", "Hynek odpoví v okně 7 dní", "Cyklus se uzavře a nic se nepředá", ["Cyklus se v klidu uzavře"]], ["Výjimka", "U dvou ze tří cest nejde ověřit, že fungovaly", "Neznámý stav: plán se zastaví a přátel se neptá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Obě potvrzení podepíše cizí klíč", "Potvrzení se odmítnou, kvórum chybí a plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Hynek podepíše odvolání v ochranné lhůtě", "Odvolání vyhraje a pokyny se nepředají", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Hynek podepíše v Gitu odpověď domluvenou pro nátlak a Ana s Benem pak podepíšou, že ho nezastihli", "Hynek uvidí potvrzený cyklus; na oddělené stopě dostane pokyny po shodě serverů a lhůtě 24 hodin jen advokát", ["Dojde k předání (simulace)"]], ["Výjimka", "Po odpovědi pro nátlak podepíše jen Ana", "Samotná odpověď nestačí: oddělená stopa se zastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Po odpovědi pro nátlak přijde v lhůtě samotné odvolání", "Nestačí: bez potvrzení Any a Bena se pokyny po lhůtě předají", ["Dojde k předání (simulace)"]], ["Výjimka", "Po odvolání potvrdí Ana i Ben, že Hynka zastihli", "Odvolání platí a pokyny se nepředají", ["Zastaveno včas, nic neodejde"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Zadržení: omezené pokyny pro advokáta"
 title_tag = "Zadržení: omezené pokyny pro advokáta · Grand Finale"
 view = "story"
@@ -170,6 +170,367 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Běžný průběh", "Výjimka"]
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Cyklus se v klidu uzavře", "Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka", "Zastaveno včas, nic neodejde"]
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek na výzvu 7 dní neodpoví. všechny tři cesty k němu přitom prokazatelně fungovaly. ana a ben pak podepíšou, že ho nezastihli."
+text = "Hynek na výzvu 7 dní neodpoví. Všechny tři cesty k němu přitom prokazatelně fungovaly. Ana a Ben pak podepíšou, že ho nezastihli."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "dva ze tří serverů se shodnou, uplyne ochranná lhůta 24 hodin a jeho advokát dostane omezené pokyny (vymyšlené, v simulaci). nikdo jiný nedostane nic a nic se nezveřejní."
+text = "Dva ze tří serverů se shodnou, uplyne ochranná lhůta 24 hodin a jeho advokát dostane omezené pokyny (vymyšlené, v simulaci). Nikdo jiný nedostane nic a nic se nezveřejní."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek odpoví v okně 7 dní"
+text = "Hynek odpoví v okně 7 dní"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře a nic se nepředá"
+text = "Cyklus se uzavře a nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "u dvou ze tří cest nejde ověřit, že fungovaly"
+text = "U dvou ze tří cest nejde ověřit, že fungovaly"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a přátel se neptá"
+text = "Neznámý stav: plán se zastaví a přátel se neptá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "obě potvrzení podepíše cizí klíč"
+text = "Obě potvrzení podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "potvrzení se odmítnou, kvórum chybí a plán se zastaví"
+text = "Potvrzení se odmítnou, kvórum chybí a plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek podepíše odvolání v ochranné lhůtě"
+text = "Hynek podepíše odvolání v ochranné lhůtě"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odvolání vyhraje a pokyny se nepředají"
+text = "Odvolání vyhraje a pokyny se nepředají"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek podepíše v gitu odpověď domluvenou pro nátlak a ana s benem pak podepíšou, že ho nezastihli"
+text = "Hynek podepíše v Gitu odpověď domluvenou pro nátlak a Ana s Benem pak podepíšou, že ho nezastihli"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "hynek uvidí potvrzený cyklus; na oddělené stopě dostane pokyny po shodě serverů a lhůtě 24 hodin jen advokát"
+text = "Hynek uvidí potvrzený cyklus; na oddělené stopě dostane pokyny po shodě serverů a lhůtě 24 hodin jen advokát"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po odpovědi pro nátlak podepíše jen ana"
+text = "Po odpovědi pro nátlak podepíše jen Ana"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "samotná odpověď nestačí: oddělená stopa se zastaví a nic se nepředá"
+text = "Samotná odpověď nestačí: oddělená stopa se zastaví a nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po odpovědi pro nátlak přijde v lhůtě samotné odvolání"
+text = "Po odpovědi pro nátlak přijde v lhůtě samotné odvolání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "nestačí: bez potvrzení any a bena se pokyny po lhůtě předají"
+text = "Nestačí: bez potvrzení Any a Bena se pokyny po lhůtě předají"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po odvolání potvrdí ana i ben, že hynka zastihli"
+text = "Po odvolání potvrdí Ana i Ben, že Hynka zastihli"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odvolání platí a pokyny se nepředají"
+text = "Odvolání platí a pokyny se nepředají"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

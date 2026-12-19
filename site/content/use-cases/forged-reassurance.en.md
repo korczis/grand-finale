@@ -25,7 +25,7 @@ readers = ["family-friends"]
 recipients = "Only Věra's flatmate, and only one notice with no position and no document: contact is lost and the cause is unknown (simulated). Whoever sent the forgeries gets nothing."
 sim_path = "en/simulate/forged-reassurance/"
 situation = "Věra does not answer the challenge. Five answers come instead: an e-mail with a wrong code, sent twice, a text message for another challenge, a signature in Git made with a stranger's key, an e-mail for another cycle and a text message with an altered expiry. Every way to Věra works the whole time."
-table = [["Normal course", "Věra does not answer the challenge. Five answers come instead: an e-mail with a wrong code, sent twice, a text message for another challenge, a signature in Git made with a stranger's key, an e-mail for another cycle and a text message with an altered expiry. Every way to Věra works the whole time.", "The plan refuses each answer and records why; the e-mail sent twice counts once. The window ends as verified silence with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is unknown.", ["The chosen people get a notice (simulated)"]], ["Exception", "The forgeries come, but there are no reports on the ways", "The silence is not verified: unknown, the plan stops and the flatmate hears nothing", ["The system stops and waits for a person"]], ["Exception", "Věra answers herself, with her own signature", "The cycle closes; the forgeries around it change nothing", ["The cycle closes calmly"]], ["Exception", "After the window the right code comes by SMS, before the nodes agree", "A code stops nothing, because anyone who holds the plan can compute it; the notice goes out", ["The chosen people get a notice (simulated)"]], ["Exception", "Věra answers with her signature after the window, before the nodes agree", "The notice is cancelled and the cycle ends as stood down", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A forged reassurance: a false answer calms nothing"
 title_tag = "A forged reassurance: a false answer calms nothing · Grand Finale"
 view = "story"
@@ -190,6 +190,223 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "věra does not answer the challenge. five answers come instead: an e-mail with a wrong code, sent twice, a text message for another challenge, a signature in git made with a stranger's key, an e-mail for another cycle and a text message with an altered expiry. every way to věra works the whole time."
+text = "Věra does not answer the challenge. Five answers come instead: an e-mail with a wrong code, sent twice, a text message for another challenge, a signature in Git made with a stranger's key, an e-mail for another cycle and a text message with an altered expiry. Every way to Věra works the whole time."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan refuses each answer and records why; the e-mail sent twice counts once. the window ends as verified silence with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is unknown."
+text = "The plan refuses each answer and records why; the e-mail sent twice counts once. The window ends as verified silence with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is unknown."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the forgeries come, but there are no reports on the ways"
+text = "The forgeries come, but there are no reports on the ways"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the silence is not verified: unknown, the plan stops and the flatmate hears nothing"
+text = "The silence is not verified: unknown, the plan stops and the flatmate hears nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "věra answers herself, with her own signature"
+text = "Věra answers herself, with her own signature"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes; the forgeries around it change nothing"
+text = "The cycle closes; the forgeries around it change nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the window the right code comes by sms, before the nodes agree"
+text = "After the window the right code comes by SMS, before the nodes agree"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "a code stops nothing, because anyone who holds the plan can compute it; the notice goes out"
+text = "A code stops nothing, because anyone who holds the plan can compute it; the notice goes out"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "věra answers with her signature after the window, before the nodes agree"
+text = "Věra answers with her signature after the window, before the nodes agree"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice is cancelled and the cycle ends as stood down"
+text = "The notice is cancelled and the cycle ends as stood down"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

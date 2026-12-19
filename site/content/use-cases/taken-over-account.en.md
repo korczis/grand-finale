@@ -25,7 +25,7 @@ readers = ["maintainers-founders"]
 recipients = "When Leoš answers on two ways, nobody receives anything. Otherwise, only after the friends sign, the nodes agree and the hold ends, may the plan hand a limited bundle of material to the lawyer alone (made up, simulated). Nobody else receives anything and nothing is published."
 sim_path = "en/simulate/taken-over-account/"
 situation = "Leoš fears that someone will take over his e-mail account and answer in his place. So the plan wants two valid answers to each challenge, each on a different way. The next day he answers with the code from the e-mail, and an hour later with a signature in Git."
-table = [["Normal course", "Leoš fears that someone will take over his e-mail account and answer in his place. So the plan wants two valid answers to each challenge, each on a different way. The next day he answers with the code from the e-mail, and an hour later with a signature in Git.", "Only the second answer, on another way, closes the cycle as confirmed. Neither the friends, the nodes nor the lawyer hear anything, and the next challenge goes out on schedule.", ["The cycle closes calmly"]], ["Exception", "Only the e-mail account answers and there are no reports on the ways", "One way is not enough; unknown, the plan stops", ["The system stops and waits for a person"]], ["Exception", "The second answer, in Git, carries a stranger's signature", "It is refused; one valid way remains and the plan stops", ["The system stops and waits for a person"]], ["Exception", "Only the e-mail answers, but every way verifiably worked", "The plan takes it as silence and asks the friends; nobody signs and the plan stops", ["The system stops and waits for a person"]], ["Exception", "Only the e-mail answers, the ways worked and two friends sign that they could not reach Leoš", "After the nodes agree and the hold ends, the lawyer gets the limited bundle (simulated)", ["The handover happens (simulated)"]], ["Exception", "Leoš's signed stand-down comes during the hold", "The handover stops and the cycle ends as cancelled", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A taken-over account: one way is not enough"
 title_tag = "A taken-over account: one way is not enough · Grand Finale"
 view = "story"
@@ -186,6 +186,259 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "leoš fears that someone will take over his e-mail account and answer in his place. so the plan wants two valid answers to each challenge, each on a different way. the next day he answers with the code from the e-mail, and an hour later with a signature in git."
+text = "Leoš fears that someone will take over his e-mail account and answer in his place. So the plan wants two valid answers to each challenge, each on a different way. The next day he answers with the code from the e-mail, and an hour later with a signature in Git."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "only the second answer, on another way, closes the cycle as confirmed. neither the friends, the nodes nor the lawyer hear anything, and the next challenge goes out on schedule."
+text = "Only the second answer, on another way, closes the cycle as confirmed. Neither the friends, the nodes nor the lawyer hear anything, and the next challenge goes out on schedule."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only the e-mail account answers and there are no reports on the ways"
+text = "Only the e-mail account answers and there are no reports on the ways"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "one way is not enough; unknown, the plan stops"
+text = "One way is not enough; unknown, the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the second answer, in git, carries a stranger's signature"
+text = "The second answer, in Git, carries a stranger's signature"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it is refused; one valid way remains and the plan stops"
+text = "It is refused; one valid way remains and the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only the e-mail answers, but every way verifiably worked"
+text = "Only the e-mail answers, but every way verifiably worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan takes it as silence and asks the friends; nobody signs and the plan stops"
+text = "The plan takes it as silence and asks the friends; nobody signs and the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only the e-mail answers, the ways worked and two friends sign that they could not reach leoš"
+text = "Only the e-mail answers, the ways worked and two friends sign that they could not reach Leoš"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "after the nodes agree and the hold ends, the lawyer gets the limited bundle (simulated)"
+text = "After the nodes agree and the hold ends, the lawyer gets the limited bundle (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "leoš's signed stand-down comes during the hold"
+text = "Leoš's signed stand-down comes during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the handover stops and the cycle ends as cancelled"
+text = "The handover stops and the cycle ends as cancelled"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

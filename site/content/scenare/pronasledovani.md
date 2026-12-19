@@ -25,7 +25,7 @@ readers = ["living-alone"]
 recipients = "Jen sestra Iva. Po SOS dostane jedinou zprávu: Nikola požádala o pomoc a příčina není známá. Deník ani nic z něj nedostane nikdo, protože ho plán nemá. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/pronasledovani/"
 situation = "Den po začátku cyklu Nikola zapíše další setkání a pošle podepsanou žádost o pomoc. Podpis patří jejímu klíči a tomuto cyklu."
-table = [["Běžný průběh", "Den po začátku cyklu Nikola zapíše další setkání a pošle podepsanou žádost o pomoc. Podpis patří jejímu klíči a tomuto cyklu.", "Dva ze tří serverů se shodnou a sestra Iva dostane simulované upozornění: Nikola požádala o pomoc a příčina není známá. Deník plán nemá a nikam ho neposílá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Nikola jen odpoví na výzvu a SOS nepošle", "Cyklus se uzavře a Iva se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "SOS je vázané na jiný cyklus", "Odmítne se; bez zpráv o cestách okno skončí jako neznámé a plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "SOS podepíše cizí klíč", "Odmítne se a upozornění nevznikne; plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Shodu potvrdí jen jeden server", "Po dvou kolech se plán zastaví a Iva se nic nedozví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Nikola 7 dní mlčí, cesty fungují a dva přátelé podepíšou, že ji nezastihli", "Plán se zastaví a nic nepředá: jedná jen na její podepsané SOS", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Nikola mlčí, ale Ana podepíše, že s ní mluvila", "Cyklus se zavře a Iva se nic nedozví", ["Cyklus se v klidu uzavře"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Pronásledování: žádost o pomoc a deník u tebe"
 title_tag = "Pronásledování: žádost o pomoc a deník u tebe · Grand Finale"
 view = "story"
@@ -172,6 +172,295 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "den po začátku cyklu nikola zapíše další setkání a pošle podepsanou žádost o pomoc. podpis patří jejímu klíči a tomuto cyklu."
+text = "Den po začátku cyklu Nikola zapíše další setkání a pošle podepsanou žádost o pomoc. Podpis patří jejímu klíči a tomuto cyklu."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "dva ze tří serverů se shodnou a sestra iva dostane simulované upozornění: nikola požádala o pomoc a příčina není známá. deník plán nemá a nikam ho neposílá."
+text = "Dva ze tří serverů se shodnou a sestra Iva dostane simulované upozornění: Nikola požádala o pomoc a příčina není známá. Deník plán nemá a nikam ho neposílá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nikola jen odpoví na výzvu a sos nepošle"
+text = "Nikola jen odpoví na výzvu a SOS nepošle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře a iva se nic nedozví"
+text = "Cyklus se uzavře a Iva se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "sos je vázané na jiný cyklus"
+text = "SOS je vázané na jiný cyklus"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se; bez zpráv o cestách okno skončí jako neznámé a plán se zastaví"
+text = "Odmítne se; bez zpráv o cestách okno skončí jako neznámé a plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "sos podepíše cizí klíč"
+text = "SOS podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se a upozornění nevznikne; plán se zastaví"
+text = "Odmítne se a upozornění nevznikne; plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "shodu potvrdí jen jeden server"
+text = "Shodu potvrdí jen jeden server"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "po dvou kolech se plán zastaví a iva se nic nedozví"
+text = "Po dvou kolech se plán zastaví a Iva se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nikola 7 dní mlčí, cesty fungují a dva přátelé podepíšou, že ji nezastihli"
+text = "Nikola 7 dní mlčí, cesty fungují a dva přátelé podepíšou, že ji nezastihli"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se zastaví a nic nepředá: jedná jen na její podepsané sos"
+text = "Plán se zastaví a nic nepředá: jedná jen na její podepsané SOS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nikola mlčí, ale ana podepíše, že s ní mluvila"
+text = "Nikola mlčí, ale Ana podepíše, že s ní mluvila"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se zavře a iva se nic nedozví"
+text = "Cyklus se zavře a Iva se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

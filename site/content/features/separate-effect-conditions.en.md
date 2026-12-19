@@ -495,8 +495,8 @@ away = false
 href = "en/features/separate-effect-conditions/#use-cases"
 key = "situations"
 kind = "number"
-sort = "6"
-text = "6"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]

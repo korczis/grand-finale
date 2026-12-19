@@ -25,7 +25,7 @@ readers = ["family-friends"]
 recipients = "Jen Věřina spolubydlící, a to jedno upozornění bez polohy a bez dokumentu: kontakt se ztratil a příčina není známá (simulace). Kdo posílal podvrhy, nedostane nic."
 sim_path = "simulace/podvrzene-ujisteni/"
 situation = "Věra na výzvu neodpoví. Místo ní přijde pět odpovědí: e-mail se špatným kódem, poslaný dvakrát, SMS k jiné výzvě, podpis v Gitu cizím klíčem, e-mail k jinému cyklu a SMS se změněnou platností. Všechny cesty k Věře přitom po celou dobu fungují."
-table = [["Běžný průběh", "Věra na výzvu neodpoví. Místo ní přijde pět odpovědí: e-mail se špatným kódem, poslaný dvakrát, SMS k jiné výzvě, podpis v Gitu cizím klíčem, e-mail k jinému cyklu a SMS se změněnou platností. Všechny cesty k Věře přitom po celou dobu fungují.", "Plán každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako ověřené ticho s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Podvrhy přijdou, ale o cestách nejsou hlášení", "Ticho není ověřené: neznámý stav, plán se zastaví a spolubydlící se nic nedozví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Věra sama odpoví svým podpisem", "Cyklus se zavře; podvrhy kolem nic nezmění", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Po konci okna přijde správný kód z SMS, ještě než se servery shodnou", "Kód nic nezastaví, protože ho spočítá každý, kdo má plán; upozornění odejde", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Věra odpoví podpisem po konci okna, ještě než se servery shodnou", "Upozornění se zruší a cyklus skončí jako zastavený", ["Zastaveno včas, nic neodejde"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržené ujištění: falešná odpověď plán neuklidní"
 title_tag = "Podvržené ujištění: falešná odpověď plán neuklidní · Grand Finale"
 view = "story"
@@ -190,6 +190,223 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "věra na výzvu neodpoví. místo ní přijde pět odpovědí: e-mail se špatným kódem, poslaný dvakrát, sms k jiné výzvě, podpis v gitu cizím klíčem, e-mail k jinému cyklu a sms se změněnou platností. všechny cesty k věře přitom po celou dobu fungují."
+text = "Věra na výzvu neodpoví. Místo ní přijde pět odpovědí: e-mail se špatným kódem, poslaný dvakrát, SMS k jiné výzvě, podpis v Gitu cizím klíčem, e-mail k jinému cyklu a SMS se změněnou platností. Všechny cesty k Věře přitom po celou dobu fungují."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. okno skončí jako ověřené ticho s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+text = "Plán každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako ověřené ticho s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "podvrhy přijdou, ale o cestách nejsou hlášení"
+text = "Podvrhy přijdou, ale o cestách nejsou hlášení"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ticho není ověřené: neznámý stav, plán se zastaví a spolubydlící se nic nedozví"
+text = "Ticho není ověřené: neznámý stav, plán se zastaví a spolubydlící se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "věra sama odpoví svým podpisem"
+text = "Věra sama odpoví svým podpisem"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se zavře; podvrhy kolem nic nezmění"
+text = "Cyklus se zavře; podvrhy kolem nic nezmění"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po konci okna přijde správný kód z sms, ještě než se servery shodnou"
+text = "Po konci okna přijde správný kód z SMS, ještě než se servery shodnou"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "kód nic nezastaví, protože ho spočítá každý, kdo má plán; upozornění odejde"
+text = "Kód nic nezastaví, protože ho spočítá každý, kdo má plán; upozornění odejde"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "věra odpoví podpisem po konci okna, ještě než se servery shodnou"
+text = "Věra odpoví podpisem po konci okna, ještě než se servery shodnou"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "upozornění se zruší a cyklus skončí jako zastavený"
+text = "Upozornění se zruší a cyklus skončí jako zastavený"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

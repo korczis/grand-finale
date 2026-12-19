@@ -24,7 +24,7 @@ readers = ["family-business"]
 recipients = "The only recipient is her colleague Iveta. She gets one message whose text is written into the signed plan: bounded instructions for 14 days, after which they end and control returns to Teodora. The plan gives her no password, key, access or authority, and it does not enforce the end date itself. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/temporary-delegation/"
 situation = "Teodora runs a family carpentry workshop and is going away for a longer time. She does not answer the challenge for 7 days, although all three ways worked. Ana and Ben sign that they could not reach her, and nodes A and B agree."
-table = [["Normal course", "Teodora runs a family carpentry workshop and is going away for a longer time. She does not answer the challenge for 7 days, although all three ways worked. Ana and Ben sign that they could not reach her, and nodes A and B agree.", "After a 24-hour hold her colleague Iveta gets one message: bounded instructions for 14 days, after which they end and control returns to Teodora. Only simulated today.", ["The handover happens (simulated)"]], ["Exception", "Teodora answers within the 7-day window", "The cycle closes and Iveta gets nothing", ["The cycle closes calmly"]], ["Exception", "Late, but still during the hold, Teodora signs an answer in Git", "The message is cancelled and Iveta gets nothing", ["Stopped in time, nothing goes out"]], ["Exception", "During the hold Teodora answers only with the code from a text message", "A code after the window stops nothing, because anyone holding the plan can compute it; after the hold Iveta gets the instructions (simulated)", ["The handover happens (simulated)"]], ["Exception", "Teodora signs a stand-down during the hold", "The message is cancelled and Iveta gets nothing", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down is signed with a stranger's key", "The stand-down is rejected, and after the hold Iveta gets the instructions (simulated)", ["The handover happens (simulated)"]], ["Exception", "Only one friend signs", "Too few signatures: the plan pauses and Iveta gets nothing", ["The system stops and waits for a person"]], ["Exception", "No node can be reached in either of the two rounds", "No agreement: the plan pauses and Iveta gets nothing", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Temporary delegation: instructions with an end date"
 title_tag = "Temporary delegation: instructions with an end date"
 view = "story"
@@ -296,6 +296,331 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora runs a family carpentry workshop and is going away for a longer time. she does not answer the challenge for 7 days, although all three ways worked. ana and ben sign that they could not reach her, and nodes a and b agree."
+text = "Teodora runs a family carpentry workshop and is going away for a longer time. She does not answer the challenge for 7 days, although all three ways worked. Ana and Ben sign that they could not reach her, and nodes A and B agree."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "after a 24-hour hold her colleague iveta gets one message: bounded instructions for 14 days, after which they end and control returns to teodora. only simulated today."
+text = "After a 24-hour hold her colleague Iveta gets one message: bounded instructions for 14 days, after which they end and control returns to Teodora. Only simulated today."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora answers within the 7-day window"
+text = "Teodora answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and iveta gets nothing"
+text = "The cycle closes and Iveta gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "late, but still during the hold, teodora signs an answer in git"
+text = "Late, but still during the hold, Teodora signs an answer in Git"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the message is cancelled and iveta gets nothing"
+text = "The message is cancelled and Iveta gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "during the hold teodora answers only with the code from a text message"
+text = "During the hold Teodora answers only with the code from a text message"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "a code after the window stops nothing, because anyone holding the plan can compute it; after the hold iveta gets the instructions (simulated)"
+text = "A code after the window stops nothing, because anyone holding the plan can compute it; after the hold Iveta gets the instructions (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "teodora signs a stand-down during the hold"
+text = "Teodora signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the message is cancelled and iveta gets nothing"
+text = "The message is cancelled and Iveta gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a stand-down is signed with a stranger's key"
+text = "A stand-down is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the stand-down is rejected, and after the hold iveta gets the instructions (simulated)"
+text = "The stand-down is rejected, and after the hold Iveta gets the instructions (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one friend signs"
+text = "Only one friend signs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "too few signatures: the plan pauses and iveta gets nothing"
+text = "Too few signatures: the plan pauses and Iveta gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "no node can be reached in either of the two rounds"
+text = "No node can be reached in either of the two rounds"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no agreement: the plan pauses and iveta gets nothing"
+text = "No agreement: the plan pauses and Iveta gets nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

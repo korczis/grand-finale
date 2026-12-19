@@ -25,7 +25,7 @@ readers = ["walking-home"]
 recipients = "Under the plan Dominik signed, only the counsel he chose in advance receives a private notice, and only in a simulation. She learns one thing: Dominik signed a request for help, and the plan does not know the cause. The plan holds no document and no image. Nobody else receives anything, and nothing is published."
 sim_path = "en/simulate/blackmail-with-intimate-images/"
 situation = "Someone threatens to send out Dominik's intimate photographs. Two hours after the challenge Dominik signs a request for help."
-table = [["Normal course", "Someone threatens to send out Dominik's intimate photographs. Two hours after the challenge Dominik signs a request for help.", "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The plan holds no image or other content and publishes nothing.", ["The chosen people get a notice (simulated)"]], ["Exception", "The request for help is signed with another key", "Refused; with no verified ways the window ends unknown and the plan pauses", ["The system stops and waits for a person"]], ["Exception", "Dominik signs a stand-down before the nodes agree", "No notice is raised and the cycle closes", ["Stopped in time, nothing goes out"]], ["Exception", "The stand-down comes after the notice is recorded", "Recorded as late; the notice stands", ["The chosen people get a notice (simulated)"]], ["Exception", "Dominik is silent for 3 days and two ways to him verifiably work", "The plan pauses and tells nobody anything", ["The system stops and waits for a person"]], ["Exception", "Two of three nodes do not answer in either round", "The plan pauses and no notice is raised", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Blackmail with intimate images: a call for help only"
 title_tag = "Blackmail with intimate images: a call for help only"
 view = "story"
@@ -188,6 +188,259 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "someone threatens to send out dominik's intimate photographs. two hours after the challenge dominik signs a request for help."
+text = "Someone threatens to send out Dominik's intimate photographs. Two hours after the challenge Dominik signs a request for help."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). the plan holds no image or other content and publishes nothing."
+text = "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The plan holds no image or other content and publishes nothing."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the request for help is signed with another key"
+text = "The request for help is signed with another key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused; with no verified ways the window ends unknown and the plan pauses"
+text = "Refused; with no verified ways the window ends unknown and the plan pauses"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "dominik signs a stand-down before the nodes agree"
+text = "Dominik signs a stand-down before the nodes agree"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no notice is raised and the cycle closes"
+text = "No notice is raised and the cycle closes"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the stand-down comes after the notice is recorded"
+text = "The stand-down comes after the notice is recorded"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "recorded as late; the notice stands"
+text = "Recorded as late; the notice stands"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "dominik is silent for 3 days and two ways to him verifiably work"
+text = "Dominik is silent for 3 days and two ways to him verifiably work"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan pauses and tells nobody anything"
+text = "The plan pauses and tells nobody anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two of three nodes do not answer in either round"
+text = "Two of three nodes do not answer in either round"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan pauses and no notice is raised"
+text = "The plan pauses and no notice is raised"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

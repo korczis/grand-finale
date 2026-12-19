@@ -397,8 +397,8 @@ away = false
 href = "en/features/encrypted-bundle/#use-cases"
 key = "situations"
 kind = "number"
-sort = "1"
-text = "1"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]

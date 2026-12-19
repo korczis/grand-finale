@@ -25,7 +25,7 @@ readers = ["maintainers-founders"]
 recipients = "Když Leoš odpoví dvěma cestami, nikdo nic nedostane. Jinak smí plán až po podpisech přátel, shodě serverů a ochranné lhůtě předat jen právníkovi omezený balík podkladů (vymyšlený, simulace). Nikdo jiný nic nedostane a nic se nezveřejní."
 sim_path = "simulace/prevzaty-ucet/"
 situation = "Leoš se bojí, že mu někdo převezme e-mailový účet a bude za něj odpovídat. Plán proto chce na každou výzvu dvě platné odpovědi, každou jinou cestou. Druhý den odpoví kódem z e-mailu a o hodinu později podpisem v Gitu."
-table = [["Běžný průběh", "Leoš se bojí, že mu někdo převezme e-mailový účet a bude za něj odpovídat. Plán proto chce na každou výzvu dvě platné odpovědi, každou jinou cestou. Druhý den odpoví kódem z e-mailu a o hodinu později podpisem v Gitu.", "Až druhá odpověď jinou cestou cyklus zavře jako potvrzený. Přátelé, servery ani právník se nic nedozví a další výzva odejde podle plánu.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Odpoví jen e-mailový účet a o cestách nejsou hlášení", "Jedna cesta nestačí; neznámý stav, plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Druhá odpověď v Gitu nese cizí podpis", "Odmítne se; zůstane jediná platná cesta a plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odpoví jen e-mail, ale všechny cesty prokazatelně fungovaly", "Plán to bere jako ticho a zeptá se přátel; nikdo nepodepíše a plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odpoví jen e-mail, cesty fungovaly a dva přátelé podepíšou, že Leoše nezastihli", "Po shodě serverů a ochranné lhůtě dostane právník omezený balík (simulace)", ["Dojde k předání (simulace)"]], ["Výjimka", "V ochranné lhůtě přijde Leošovo podepsané odvolání", "Předání se zastaví a cyklus skončí jako zrušený", ["Zastaveno včas, nic neodejde"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Převzatý účet: jedna cesta nestačí"
 title_tag = "Převzatý účet: jedna cesta nestačí · Grand Finale"
 view = "story"
@@ -186,6 +186,259 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "leoš se bojí, že mu někdo převezme e-mailový účet a bude za něj odpovídat. plán proto chce na každou výzvu dvě platné odpovědi, každou jinou cestou. druhý den odpoví kódem z e-mailu a o hodinu později podpisem v gitu."
+text = "Leoš se bojí, že mu někdo převezme e-mailový účet a bude za něj odpovídat. Plán proto chce na každou výzvu dvě platné odpovědi, každou jinou cestou. Druhý den odpoví kódem z e-mailu a o hodinu později podpisem v Gitu."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "až druhá odpověď jinou cestou cyklus zavře jako potvrzený. přátelé, servery ani právník se nic nedozví a další výzva odejde podle plánu."
+text = "Až druhá odpověď jinou cestou cyklus zavře jako potvrzený. Přátelé, servery ani právník se nic nedozví a další výzva odejde podle plánu."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odpoví jen e-mailový účet a o cestách nejsou hlášení"
+text = "Odpoví jen e-mailový účet a o cestách nejsou hlášení"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "jedna cesta nestačí; neznámý stav, plán se zastaví"
+text = "Jedna cesta nestačí; neznámý stav, plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "druhá odpověď v gitu nese cizí podpis"
+text = "Druhá odpověď v Gitu nese cizí podpis"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se; zůstane jediná platná cesta a plán se zastaví"
+text = "Odmítne se; zůstane jediná platná cesta a plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odpoví jen e-mail, ale všechny cesty prokazatelně fungovaly"
+text = "Odpoví jen e-mail, ale všechny cesty prokazatelně fungovaly"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán to bere jako ticho a zeptá se přátel; nikdo nepodepíše a plán se zastaví"
+text = "Plán to bere jako ticho a zeptá se přátel; nikdo nepodepíše a plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odpoví jen e-mail, cesty fungovaly a dva přátelé podepíšou, že leoše nezastihli"
+text = "Odpoví jen e-mail, cesty fungovaly a dva přátelé podepíšou, že Leoše nezastihli"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "po shodě serverů a ochranné lhůtě dostane právník omezený balík (simulace)"
+text = "Po shodě serverů a ochranné lhůtě dostane právník omezený balík (simulace)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "v ochranné lhůtě přijde leošovo podepsané odvolání"
+text = "V ochranné lhůtě přijde Leošovo podepsané odvolání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "předání se zastaví a cyklus skončí jako zrušený"
+text = "Předání se zastaví a cyklus skončí jako zrušený"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

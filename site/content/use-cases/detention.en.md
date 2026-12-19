@@ -25,7 +25,7 @@ readers = ["human-rights-defenders"]
 recipients = "Only his lawyer (made up), and only one document with limited instructions, prepared in advance. His friends get nothing of its content. Nothing is published. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/detention/"
 situation = "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him."
-table = [["Normal course", "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him.", "Two of three nodes agree, a hold of 24 hours passes, and his lawyer receives limited instructions (made up, simulated). Nobody else receives anything, and nothing is published.", ["The handover happens (simulated)"]], ["Exception", "Hynek answers within the 7-day window", "The cycle closes and nothing is handed over", ["The cycle closes calmly"]], ["Exception", "Two of three ways cannot be shown to work", "Unknown: the plan stops and asks no friend", ["The system stops and waits for a person"]], ["Exception", "Both statements are signed with a stranger's key", "Refused: no quorum, the plan stops", ["The system stops and waits for a person"]], ["Exception", "Hynek signs a stand-down during the hold", "The stand-down wins; nothing is handed over", ["Stopped in time, nothing goes out"]], ["Exception", "Hynek signs the duress reply in Git; Ana and Ben cannot reach him", "He sees a confirmed cycle; on a sealed track, after node agreement and a 24-hour hold, only the lawyer gets the instructions", ["The handover happens (simulated)"]], ["Exception", "After the duress reply only Ana signs", "Not enough: the sealed track pauses, nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "After the duress reply, a stand-down alone during the hold", "Not enough without Ana and Ben; the instructions go out after the hold", ["The handover happens (simulated)"]], ["Exception", "Ana and Ben confirm the stand-down: they reached Hynek", "The stand-down counts; nothing is handed over", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Detention: limited instructions for a lawyer"
 title_tag = "Detention: limited instructions for a lawyer · Grand Finale"
 view = "story"
@@ -170,6 +170,367 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek does not answer the challenge for 7 days. all three ways to him verifiably worked the whole time. ana and ben then sign that they could not reach him."
+text = "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "two of three nodes agree, a hold of 24 hours passes, and his lawyer receives limited instructions (made up, simulated). nobody else receives anything, and nothing is published."
+text = "Two of three nodes agree, a hold of 24 hours passes, and his lawyer receives limited instructions (made up, simulated). Nobody else receives anything, and nothing is published."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek answers within the 7-day window"
+text = "Hynek answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nothing is handed over"
+text = "The cycle closes and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two of three ways cannot be shown to work"
+text = "Two of three ways cannot be shown to work"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and asks no friend"
+text = "Unknown: the plan stops and asks no friend"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "both statements are signed with a stranger's key"
+text = "Both statements are signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused: no quorum, the plan stops"
+text = "Refused: no quorum, the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek signs a stand-down during the hold"
+text = "Hynek signs a stand-down during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the stand-down wins; nothing is handed over"
+text = "The stand-down wins; nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "hynek signs the duress reply in git; ana and ben cannot reach him"
+text = "Hynek signs the duress reply in Git; Ana and Ben cannot reach him"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "he sees a confirmed cycle; on a sealed track, after node agreement and a 24-hour hold, only the lawyer gets the instructions"
+text = "He sees a confirmed cycle; on a sealed track, after node agreement and a 24-hour hold, only the lawyer gets the instructions"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the duress reply only ana signs"
+text = "After the duress reply only Ana signs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not enough: the sealed track pauses, nothing is handed over"
+text = "Not enough: the sealed track pauses, nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the duress reply, a stand-down alone during the hold"
+text = "After the duress reply, a stand-down alone during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not enough without ana and ben; the instructions go out after the hold"
+text = "Not enough without Ana and Ben; the instructions go out after the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ana and ben confirm the stand-down: they reached hynek"
+text = "Ana and Ben confirm the stand-down: they reached Hynek"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the stand-down counts; nothing is handed over"
+text = "The stand-down counts; nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

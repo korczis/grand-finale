@@ -25,7 +25,7 @@ readers = ["human-rights-defenders"]
 recipients = "Only the editor, and only a made-up dossier, after silence, two friends' signatures, the nodes agreeing and the hold (simulated). The request to confirm goes only to Ben and Cyril; the plan sends the revoked Ana nothing more. Nobody else receives anything and nothing is published."
 sim_path = "en/simulate/trusted-contact-at-risk/"
 situation = "Ana tells Miroslav that she can no longer vouch for her key. An hour after the cycle opens, Miroslav revokes Ana's key. Then he does not answer for 7 days, while every way to him works."
-table = [["Normal course", "Ana tells Miroslav that she can no longer vouch for her key. An hour after the cycle opens, Miroslav revokes Ana's key. Then he does not answer for 7 days, while every way to him works.", "Ben and Cyril sign that they could not reach Miroslav, and meet the threshold of two. After the nodes agree and the hold ends, the editor receives a made-up dossier, only simulated.", ["The handover happens (simulated)"]], ["Exception", "Miroslav revokes both Ana and Ben", "One friend is left and the threshold of two is not lowered; the plan stops", ["The system stops and waits for a person"]], ["Exception", "The revoked Ana still signs that she reached Miroslav", "The signature is refused and closes nothing; Ben and Cyril decide", ["The handover happens (simulated)"]], ["Exception", "A stranger's key signs Ana's revocation", 'It is refused; Ana stays in the plan and her signed "I reached him" closes the cycle', ["The cycle closes calmly"]], ["Exception", "Miroslav's signed stand-down comes during the hold", "The handover stops and the cycle ends as cancelled", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A contact at risk: a revoked key keeps the threshold"
 title_tag = "A contact at risk: a revoked key keeps the threshold"
 view = "story"
@@ -189,6 +189,223 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ana tells miroslav that she can no longer vouch for her key. an hour after the cycle opens, miroslav revokes ana's key. then he does not answer for 7 days, while every way to him works."
+text = "Ana tells Miroslav that she can no longer vouch for her key. An hour after the cycle opens, Miroslav revokes Ana's key. Then he does not answer for 7 days, while every way to him works."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ben and cyril sign that they could not reach miroslav, and meet the threshold of two. after the nodes agree and the hold ends, the editor receives a made-up dossier, only simulated."
+text = "Ben and Cyril sign that they could not reach Miroslav, and meet the threshold of two. After the nodes agree and the hold ends, the editor receives a made-up dossier, only simulated."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "miroslav revokes both ana and ben"
+text = "Miroslav revokes both Ana and Ben"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "one friend is left and the threshold of two is not lowered; the plan stops"
+text = "One friend is left and the threshold of two is not lowered; the plan stops"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the revoked ana still signs that she reached miroslav"
+text = "The revoked Ana still signs that she reached Miroslav"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the signature is refused and closes nothing; ben and cyril decide"
+text = "The signature is refused and closes nothing; Ben and Cyril decide"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a stranger's key signs ana's revocation"
+text = "A stranger's key signs Ana's revocation"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = 'it is refused; ana stays in the plan and her signed "i reached him" closes the cycle'
+text = 'It is refused; Ana stays in the plan and her signed "I reached him" closes the cycle'
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "miroslav's signed stand-down comes during the hold"
+text = "Miroslav's signed stand-down comes during the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the handover stops and the cycle ends as cancelled"
+text = "The handover stops and the cycle ends as cancelled"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

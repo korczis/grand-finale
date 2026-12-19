@@ -25,7 +25,7 @@ readers = ["solo-travellers"]
 recipients = "Only Ema's sister, and only one notice with no document and no position: contact is lost and the cause is unknown (simulated). Whoever holds the phone gets nothing."
 sim_path = "en/simulate/stolen-or-seized-phone/"
 situation = "Ema loses her phone, and with it the key she signs her answers with. An hour after the cycle opens she revokes that key from a backup tablet. A day later a reply signed with the same key comes from the phone."
-table = [["Normal course", "Ema loses her phone, and with it the key she signs her answers with. An hour after the cycle opens she revokes that key from a backup tablet. A day later a reply signed with the same key comes from the phone.", "The reply from the phone is refused because a revoked key signed it. The ways worked for all 7 days, the window ends as verified silence and her sister gets one simulated notice: contact is lost and the cause is unknown.", ["The chosen people get a notice (simulated)"]], ["Exception", "The revocation is signed by a key that is not Ema's", "It is refused; the later reply with Ema's key counts and the cycle closes", ["The cycle closes calmly"]], ["Exception", "A revocation was signed long before and is sent only now", "It is refused as expired; the reply from the phone counts and the cycle closes", ["The cycle closes calmly"]], ["Exception", "Ema does not revoke the key", "The reply from the phone counts as hers and the cycle closes; her sister hears nothing", ["The cycle closes calmly"]], ["Exception", "After the revocation a reply with the e-mail code comes too", "It is refused as well: a revoked key counts on no way at all", ["The chosen people get a notice (simulated)"]], ["Exception", "It cannot be shown that the ways worked", "Unknown: the plan stops and sends her sister nothing", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A seized phone: its key can no longer reassure"
 title_tag = "A seized phone: its key can no longer reassure · Grand Finale"
 view = "story"
@@ -186,6 +186,259 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ema loses her phone, and with it the key she signs her answers with. an hour after the cycle opens she revokes that key from a backup tablet. a day later a reply signed with the same key comes from the phone."
+text = "Ema loses her phone, and with it the key she signs her answers with. An hour after the cycle opens she revokes that key from a backup tablet. A day later a reply signed with the same key comes from the phone."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the reply from the phone is refused because a revoked key signed it. the ways worked for all 7 days, the window ends as verified silence and her sister gets one simulated notice: contact is lost and the cause is unknown."
+text = "The reply from the phone is refused because a revoked key signed it. The ways worked for all 7 days, the window ends as verified silence and her sister gets one simulated notice: contact is lost and the cause is unknown."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the revocation is signed by a key that is not ema's"
+text = "The revocation is signed by a key that is not Ema's"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it is refused; the later reply with ema's key counts and the cycle closes"
+text = "It is refused; the later reply with Ema's key counts and the cycle closes"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a revocation was signed long before and is sent only now"
+text = "A revocation was signed long before and is sent only now"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it is refused as expired; the reply from the phone counts and the cycle closes"
+text = "It is refused as expired; the reply from the phone counts and the cycle closes"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ema does not revoke the key"
+text = "Ema does not revoke the key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the reply from the phone counts as hers and the cycle closes; her sister hears nothing"
+text = "The reply from the phone counts as hers and the cycle closes; her sister hears nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "after the revocation a reply with the e-mail code comes too"
+text = "After the revocation a reply with the e-mail code comes too"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it is refused as well: a revoked key counts on no way at all"
+text = "It is refused as well: a revoked key counts on no way at all"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "it cannot be shown that the ways worked"
+text = "It cannot be shown that the ways worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and sends her sister nothing"
+text = "Unknown: the plan stops and sends her sister nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

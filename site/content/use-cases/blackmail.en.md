@@ -25,7 +25,7 @@ readers = ["journalists"]
 recipients = "Under the plan Ivana signed, only her lawyer receives the limited bundle, and only in a simulation. Its content is fixed in advance and its fingerprint is in the signed plan, so nobody can change it on the way. Ana, Ben and Cyril receive only a request to confirm whether they reached Ivana. They never see the bundle's content. Nothing is published."
 sim_path = "en/simulate/blackmail/"
 situation = "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply."
-table = [["Normal course", "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply.", "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published.", ["The handover happens (simulated)"]], ["Exception", "The duress reply is signed with another key", "Refused; the window ends unknown and the plan pauses", ["The system stops and waits for a person"]], ["Exception", "Ivana answers with the ordinary reply, not the agreed one", "The cycle closes and no sealed track opens", ["The cycle closes calmly"]], ["Exception", "Cyril signs that he reached Ivana", "The sealed track closes and nothing is handed over", ["The cycle closes calmly"]], ["Exception", "None of the friends signs that they could not reach her", "No friends' quorum: the sealed track pauses", ["The system stops and waits for a person"]], ["Exception", "Ivana's stand-down without Ana and Ben", "Not enough; after the hold the lawyer gets the bundle (simulated)", ["The handover happens (simulated)"]], ["Exception", "In the hold Ana and Ben sign that they spoke to her", "The handover stops and nothing is handed over", ["Stopped in time, nothing goes out"]], ["Exception", "Two of three nodes do not answer in either round", "The sealed track pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "Ivana is silent 7 days, two ways work, two friends cannot reach her", "The plan pauses; silence alone hands nothing over", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Blackmail: a duress reply and a bundle for a lawyer"
 title_tag = "Blackmail: a duress reply and a bundle for a lawyer"
 view = "story"
@@ -184,6 +184,367 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Exception", "Normal course"]
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = ["Stopped in time, nothing goes out", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "someone is blackmailing ivana. a day after the challenge she signs, in a git repository, the reply she agreed with her plan in advance for duress. her cycle closes as confirmed, just as after an ordinary reply."
+text = "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the sealed track asks ana, ben and cyril. within two hours ana and ben sign that they could not reach ivana. after 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). nothing is published."
+text = "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the duress reply is signed with another key"
+text = "The duress reply is signed with another key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "refused; the window ends unknown and the plan pauses"
+text = "Refused; the window ends unknown and the plan pauses"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ivana answers with the ordinary reply, not the agreed one"
+text = "Ivana answers with the ordinary reply, not the agreed one"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and no sealed track opens"
+text = "The cycle closes and no sealed track opens"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "cyril signs that he reached ivana"
+text = "Cyril signs that he reached Ivana"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the sealed track closes and nothing is handed over"
+text = "The sealed track closes and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "none of the friends signs that they could not reach her"
+text = "None of the friends signs that they could not reach her"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no friends' quorum: the sealed track pauses"
+text = "No friends' quorum: the sealed track pauses"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ivana's stand-down without ana and ben"
+text = "Ivana's stand-down without Ana and Ben"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not enough; after the hold the lawyer gets the bundle (simulated)"
+text = "Not enough; after the hold the lawyer gets the bundle (simulated)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "in the hold ana and ben sign that they spoke to her"
+text = "In the hold Ana and Ben sign that they spoke to her"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the handover stops and nothing is handed over"
+text = "The handover stops and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "two of three nodes do not answer in either round"
+text = "Two of three nodes do not answer in either round"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the sealed track pauses and nothing is handed over"
+text = "The sealed track pauses and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ivana is silent 7 days, two ways work, two friends cannot reach her"
+text = "Ivana is silent 7 days, two ways work, two friends cannot reach her"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan pauses; silence alone hands nothing over"
+text = "The plan pauses; silence alone hands nothing over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []

@@ -501,8 +501,8 @@ away = false
 href = "funkce/duveryhodne-kontakty/#use-cases"
 key = "situations"
 kind = "number"
-sort = "3"
-text = "3"
+sort = "13"
+text = "13"
 zero = false
 
 [extra.presence_table.rows.cells.data]

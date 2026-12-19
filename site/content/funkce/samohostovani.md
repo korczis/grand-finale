@@ -423,8 +423,8 @@ away = false
 href = "funkce/samohostovani/#use-cases"
 key = "situations"
 kind = "number"
-sort = "2"
-text = "2"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]

@@ -25,7 +25,7 @@ readers = ["human-rights-defenders"]
 recipients = "Jen editor, a to vymyšlenou složku, až po tichu, podpisech dvou přátel, shodě serverů a ochranné lhůtě (simulace). Žádost o potvrzení dostanou jen Ben a Cyril; zneplatněné Aně plán už nic nepošle. Nikdo jiný nic nedostane a nic se nezveřejní."
 sim_path = "simulace/rizikovy-duveryhodny-kontakt/"
 situation = "Ana řekne Miroslavovi, že za svůj klíč už nemůže ručit. Hodinu po začátku cyklu Miroslav Anin klíč zneplatní. Pak 7 dní neodpoví a všechny cesty k němu přitom fungují."
-table = [["Běžný průběh", "Ana řekne Miroslavovi, že za svůj klíč už nemůže ručit. Hodinu po začátku cyklu Miroslav Anin klíč zneplatní. Pak 7 dní neodpoví a všechny cesty k němu přitom fungují.", "Ben a Cyril podepíšou, že Miroslava nezastihli, a splní práh dvou. Po shodě serverů a ochranné lhůtě dostane editor vymyšlenou složku, jen v simulaci.", ["Dojde k předání (simulace)"]], ["Výjimka", "Miroslav zneplatní Anu i Bena", "Zbude jediný přítel a práh dvou se nesníží; plán se zastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Zneplatněná Ana přesto podepíše, že Miroslava zastihla", "Podpis se odmítne a cyklus nezavře; rozhodnou Ben a Cyril", ["Dojde k předání (simulace)"]], ["Výjimka", "Zneplatnění Any podepíše cizí klíč", "Odmítne se; Ana zůstane v plánu a její podpis „zastihla jsem ho“ cyklus zavře", ["Cyklus se v klidu uzavře"]], ["Výjimka", "V ochranné lhůtě přijde Miroslavovo podepsané odvolání", "Předání se zastaví a cyklus skončí jako zrušený", ["Zastaveno včas, nic neodejde"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Rizikový kontakt: odvolaný podpis práh nesníží"
 title_tag = "Rizikový kontakt: odvolaný podpis práh nesníží · Grand Finale"
 view = "story"
@@ -189,6 +189,223 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ana řekne miroslavovi, že za svůj klíč už nemůže ručit. hodinu po začátku cyklu miroslav anin klíč zneplatní. pak 7 dní neodpoví a všechny cesty k němu přitom fungují."
+text = "Ana řekne Miroslavovi, že za svůj klíč už nemůže ručit. Hodinu po začátku cyklu Miroslav Anin klíč zneplatní. Pak 7 dní neodpoví a všechny cesty k němu přitom fungují."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ben a cyril podepíšou, že miroslava nezastihli, a splní práh dvou. po shodě serverů a ochranné lhůtě dostane editor vymyšlenou složku, jen v simulaci."
+text = "Ben a Cyril podepíšou, že Miroslava nezastihli, a splní práh dvou. Po shodě serverů a ochranné lhůtě dostane editor vymyšlenou složku, jen v simulaci."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "miroslav zneplatní anu i bena"
+text = "Miroslav zneplatní Anu i Bena"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zbude jediný přítel a práh dvou se nesníží; plán se zastaví"
+text = "Zbude jediný přítel a práh dvou se nesníží; plán se zastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zneplatněná ana přesto podepíše, že miroslava zastihla"
+text = "Zneplatněná Ana přesto podepíše, že Miroslava zastihla"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpis se odmítne a cyklus nezavře; rozhodnou ben a cyril"
+text = "Podpis se odmítne a cyklus nezavře; rozhodnou Ben a Cyril"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "zneplatnění any podepíše cizí klíč"
+text = "Zneplatnění Any podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odmítne se; ana zůstane v plánu a její podpis „zastihla jsem ho“ cyklus zavře"
+text = "Odmítne se; Ana zůstane v plánu a její podpis „zastihla jsem ho“ cyklus zavře"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "v ochranné lhůtě přijde miroslavovo podepsané odvolání"
+text = "V ochranné lhůtě přijde Miroslavovo podepsané odvolání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "předání se zastaví a cyklus skončí jako zrušený"
+text = "Předání se zastaví a cyklus skončí jako zrušený"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [extra.defense]
 also = []
