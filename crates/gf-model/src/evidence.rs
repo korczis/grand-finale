@@ -127,7 +127,8 @@ impl Evidence {
 
     /// Who signs this evidence and the statement they sign, so a key the engine never holds (in a
     /// browser or on a device) can sign what the evaluator will verify. The signature the evidence
-    /// carries is not read. `None` for evidence nobody signs, a reply with a code among it.
+    /// carries is not read. `None` for evidence nobody signs, a reply with a code among it, and for
+    /// a reply on a channel the plan does not have.
     pub fn statement(&self, plan: &Plan, plan_digest: &str) -> Option<(String, Value)> {
         let principal = || plan.principal.verifier.clone();
         Some(match self {
@@ -140,7 +141,7 @@ impl Evidence {
                 expires_at,
                 ..
             } => {
-                if plan.channel(channel)?.proof != ResponseProof::Signature {
+                if plan.channel(channel)?.proof == ResponseProof::Code {
                     return None;
                 }
                 let st = response_statement(
