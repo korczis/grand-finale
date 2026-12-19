@@ -1,7 +1,7 @@
 {#- The next step after a simulation or a story: follow the project on GitHub (watch, discussions).
     No email is collected. -#}
 <section class="gf-panel gf-section" aria-labelledby="follow" data-follow>
-  <h2 id="follow" class="gf-h2-box">{{ trans(key="follow_title", lang=lang) }}</h2>
+  <h2 id="follow" class="gf-h2-box"><a href="#follow" class="gf-heading-link">{{ trans(key="follow_title", lang=lang) }}</a></h2>
   <p class="mt-2 text-base text-body">{{ trans(key="follow_text", lang=lang) }}</p>
   <div class="mt-4 flex flex-wrap gap-3">
     <a href="{{ config.extra.repo_url }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ trans(key="follow_watch", lang=lang) }}</a>

@@ -43,14 +43,14 @@
 <noscript><p class="gf-card mt-4 text-base text-body">{{ trans(key="sim_noscript", lang=lang) }}</p></noscript>
 
 <section id="player" class="gf-section" aria-labelledby="player-h" x-ref="player">
-  <h2 id="player-h" class="gf-h2">{{ trans(key="story_steps_h", lang=lang) }}</h2>
+  <h2 id="player-h" class="gf-h2"><a href="{{ base }}{{ ex.use_case.path }}" class="gf-heading-link">{{ trans(key="story_steps_h", lang=lang) }}</a></h2>
   {% set t_ids = true %}{% include "gf/parts/run_player.html" %}
 </section>
 
 <div id="result" class="gf-section space-y-8">
   <div class="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
   <section aria-labelledby="outcome-h">
-    <h2 id="outcome-h" class="gf-h2">{{ trans(key="story_outcome_h", lang=lang) }}</h2>
+    <h2 id="outcome-h" class="gf-h2"><a href="#outcome-h" class="gf-heading-link">{{ trans(key="story_outcome_h", lang=lang) }}</a></h2>
     <div class="gf-panel mt-4" data-outcome="{{ sv }}">
       <p class="flex flex-wrap items-center gap-2">{% set svl = trans(key="story_" ~ sw ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}</p>
       <p class="mt-3 text-xl font-semibold text-heading">{{ trans(key="story_" ~ sw ~ "_line", lang=lang) }}</p>
@@ -64,7 +64,7 @@
   </section>
 
   <section aria-labelledby="received-h">
-    <h2 id="received-h" class="gf-h2">{{ trans(key="story_received_h", lang=lang) }}</h2>
+    <h2 id="received-h" class="gf-h2"><a href="{{ base }}{{ trans(key='path_connectors_release', lang=lang) }}" class="gf-heading-link">{{ trans(key="story_received_h", lang=lang) }}</a></h2>
     {%- if ex.sim.released | length > 0 %}
     <ul class="mt-4 grid gap-3" data-received>
       {%- for i in ex.sim.released %}
@@ -82,7 +82,7 @@
 
   {%- if ex.rules | length > 0 %}
   <section aria-labelledby="why-h" data-why>
-    <h2 id="why-h" class="gf-h2">{{ trans(key="story_why_h", lang=lang) }}</h2>
+    <h2 id="why-h" class="gf-h2"><a href="{{ base }}{{ trans(key='path_rules', lang=lang) }}" class="gf-heading-link">{{ trans(key="story_why_h", lang=lang) }}</a></h2>
     <p class="mt-2 text-base text-body">{{ trans(key="story_why_lead", lang=lang) }}</p>
     <ul class="mt-3 divide-y divide-default border-y border-default">
       {%- for r in ex.rules %}
@@ -97,7 +97,7 @@
 
   {%- if ex.counter | length > 0 %}
   <section aria-labelledby="counter-h" data-counter>
-    <h2 id="counter-h" class="gf-h2">{{ trans(key="story_counter_h", lang=lang) }}</h2>
+    <h2 id="counter-h" class="gf-h2"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="gf-heading-link">{{ trans(key="story_counter_h", lang=lang) }}</a></h2>
     <p class="mt-2 text-base text-body">{{ trans(key="story_counter_lead", lang=lang) }}</p>
     <ul class="mt-4 grid gap-3 sm:grid-cols-2">
       {%- for c in ex.counter %}{% set sv = c.state %}{% set svl = c.state_label %}
@@ -108,7 +108,7 @@
   {%- endif %}
 
   <section class="gf-panel" aria-labelledby="verify-h" data-verify>
-    <h2 id="verify-h" class="gf-h2-box">{{ trans(key="story_verify_h", lang=lang) }}</h2>
+    <h2 id="verify-h" class="gf-h2-box"><a href="{{ base }}{% if ex.own %}{{ ex.own.path }}{% else %}{{ trans(key='path_api', lang=lang) }}{% endif %}" class="gf-heading-link">{{ trans(key="story_verify_h", lang=lang) }}</a></h2>
     <p class="mt-2 text-base text-body">{{ trans(key="story_verify_lead", lang=lang) }}</p>
     {% include "gf/parts/proof.html" %}
     {%- if ex.own %}
@@ -117,7 +117,7 @@
     <details class="mt-4" data-engineers>
       <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-heading">{{ trans(key="story_tech", lang=lang) }}</summary>
       {% include "gf/parts/facts.html" %}
-      <h3 class="mt-6 text-lg font-semibold text-heading">{{ trans(key="story_record", lang=lang) }}</h3>
+      <h3 id="record-h" class="mt-6 text-lg font-semibold text-heading"><a href="#record-h" class="gf-heading-link">{{ trans(key="story_record", lang=lang) }}</a></h3>
       <div class="mt-2">{% set r_ids = false %}{% include "gf/parts/record_table.html" %}</div>
       <ul class="mt-4 flex flex-wrap gap-2 text-sm">
         <li><a href="{{ base }}{{ ex.sim.data }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-fg-brand hover:bg-neutral-secondary-soft" data-input>{{ trans(key="story_input", lang=lang) }}</a></li>
@@ -131,8 +131,8 @@
   <a href="{{ base }}{{ ex.prev.path }}" class="gf-card flex min-h-11 flex-col hover:border-brand" rel="prev"><span class="text-sm text-body-subtle">← {{ trans(key="story_prev", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.prev.title }}</span></a>
   <a href="{{ base }}{{ ex.next.path }}" class="gf-card flex min-h-11 flex-col sm:text-right hover:border-brand" rel="next"><span class="text-sm text-body-subtle">{{ trans(key="story_next", lang=lang) }} →</span><span class="font-semibold text-heading">{{ ex.next.title }}</span></a>
 </nav>
-{% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = config.extra.atlas.case_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
-{% set ltitle = trans(key="simulation_connectors", lang=lang) %}{% set litems = config.extra.atlas.case_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% set lnote = trans(key="simulation_connectors_note", lang=lang) %}{% include "gf/parts/links.html" %}{% set lnote = "" %}{% set lindex = false %}
+{% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = config.extra.atlas.case_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "features" %}{% set lpath = trans(key="path_features", lang=lang) %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="simulation_connectors", lang=lang) %}{% set litems = config.extra.atlas.case_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% set lnote = trans(key="simulation_connectors_note", lang=lang) %}{% set lpath = trans(key="path_connectors", lang=lang) %}{% include "gf/parts/links.html" %}{% set lnote = "" %}{% set lpath = "" %}{% set lindex = false %}
 {% include "gf/parts/follow.html" %}
 </div>
 {% endblock content %}

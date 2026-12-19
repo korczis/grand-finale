@@ -365,7 +365,16 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
         let (verdict, e, end) = (x.verdict, x.example, x.end);
         let t = &x.out.trace;
         let ev = &t.events[x.event];
-        let cycles: Vec<&String> = t.cycles.iter().map(|c| &c.result).collect();
+        // A cycle still open when the run stops is waiting; every other result keeps its name.
+        let cycles: Vec<String> = t
+            .cycles
+            .iter()
+            .map(|c| match c.result.as_str() {
+                "pending" => "awaiting",
+                result => result,
+            })
+            .map(|result| reg.ui(lang, &format!("state_short_{result}")))
+            .collect();
         let (cycle, offset) = when(t, ev).unzip();
         let events: Vec<Value> = x.scenario["events"]
             .as_array()
@@ -440,6 +449,12 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
     }
     if !examples.is_empty() {
         extra.insert("examples".into(), json!(examples));
+        // The reader's own run can end in any way, so the page carries the words for all of them.
+        let ends: BTreeMap<&str, String> = super::ENDINGS
+            .iter()
+            .map(|end| (*end, reg.ui(lang, &format!("case_end_{end}"))))
+            .collect();
+        extra.insert("ends".into(), json!(ends));
         extra.insert("examples_data".into(), json!(data_path(&r.id)));
     }
 }

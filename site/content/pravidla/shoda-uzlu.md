@@ -372,6 +372,17 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.ends]
+awaiting = "Cyklus běží dál"
+cancelled = "Zastaveno tebou"
+confirmed = "Cyklus se v klidu uzavře"
+effected = "Dojde k předání (simulace)"
+invalid = "Plán je neplatný a neběží"
+missed = "Cyklus skončí bez odpovědi"
+notified = "Vybraní lidé dostanou upozornění (simulace)"
+paused = "Systém se zastaví a čeká na člověka"
+scheduled = "První výzva ještě nepřišla"
+
 [extra.enforced.function]
 line = 1667
 name = "action"
@@ -386,7 +397,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.examples]]
 changes = []
-cycles = ["effected"]
+cycles = ["simulovaný účinek"]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
 label = "Servery plánu se shodly, běží ochranná lhůta"
@@ -432,7 +443,7 @@ title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.examples]]
 changes = []
-cycles = ["paused"]
+cycles = ["pauza"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
 label = "Kolo bez shody"
@@ -697,10 +708,10 @@ refuses = "Odmítne"
 run = "Spustit jádro"
 running = "Jádro běží…"
 same = "Stejná stopa jako při sestavení webu"
-state = "Stav plánu"
 test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unmoved = "Vypnuté události na rozhodnutí ani na konci běhu nic nezměnily."
 unsigned = "plán bez podpisu autora"
 when = "Cyklus a čas od jeho začátku"
 +++

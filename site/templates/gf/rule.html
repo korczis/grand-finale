@@ -44,7 +44,7 @@
         <dd class="font-mono" data-when>{{ w.cycle }} {{ e.event.cycle }} · {{ e.event.offset }}</dd>
         {%- endif %}
         <dt class="text-body-subtle">{{ w.ended }}</dt>
-        <dd>{% set sv = e.end %}{% set svl = e.end_label %}{% include "gf/parts/state.html" %}{% if e.cycles | length > 1 %} <span class="text-sm text-body-subtle">({{ w.cycles }}: {{ e.cycles | join(sep=", ") }})</span>{% endif %}</dd>
+        <dd>{% set sv = e.end %}{% set svl = e.end_label %}{% include "gf/parts/state.html" %}{% if e.cycles | length > 1 %} <span class="text-sm text-body-subtle" data-cycles>({{ w.cycles }}: {{ e.cycles | join(sep=", ") }})</span>{% endif %}</dd>
       </dl>
       {%- if e.changes | length > 0 %}
       <p class="mt-3 text-sm font-medium text-heading">{{ w.changed }}</p>
@@ -54,7 +54,7 @@
     </article>
     {%- endfor %}
   </div>
-  <div class="gf-card mt-6 bg-neutral-secondary-soft" x-data="gfRuleRun('{{ base }}{{ ex.examples_data }}', {{ ex.examples | length }})" data-rule-run data-js>
+  <div class="gf-card mt-6 bg-neutral-secondary-soft" x-data="gfRuleRun('{{ base }}{{ ex.examples_data }}', {{ ex.examples | length }}, {{ ex.ends | json_encode() }})" data-rule-run data-js>
     <h3 class="text-lg font-semibold text-heading">{{ w.try_h }}</h3>
     <p class="mt-1 text-base text-body">{{ w.try_lead }}</p>
     <fieldset class="mt-3">
@@ -77,8 +77,9 @@
     {%- endfor %}
     <button type="button" class="mt-3 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium disabled:opacity-60" @click="run()" :disabled="busy" data-rule-run-button><span x-show="!busy">{{ w.run }}</span><span x-cloak x-show="busy">{{ w.running }}</span></button>
     <div x-cloak x-show="result" class="mt-4" aria-live="polite" data-rule-result>
-      <p class="text-base text-heading"><span class="font-medium">{{ w.state }}:</span> <code class="rounded-base bg-neutral-primary px-1.5 py-0.5" x-text="result && result.state" data-result-state></code></p>
+      <p class="text-base text-heading"><span class="font-medium">{{ w.ended }}:</span> <span x-text="result && ends[result.end]" data-result-end></span> <code class="rounded-base bg-neutral-primary px-1.5 py-0.5 text-sm" x-text="result && result.end" data-result-state></code></p>
       <p class="mt-1 text-sm"><span x-show="result && result.same" class="text-fg-success-strong" data-result-same>{{ w.same }}</span><span x-show="result && !result.same" class="text-body" data-result-differs>{{ w.differs }}</span></p>
+      <p x-show="result && result.unmoved" class="mt-1 text-base text-body" data-result-unmoved>{{ w.unmoved }}</p>
       <p class="mt-3 text-sm font-medium text-heading">{{ w.decided }}</p>
       <ul class="mt-1 space-y-1" data-result-decisions>
         <template x-for="d in (result ? result.decided : [])" :key="d.n"><li class="break-words font-mono text-sm text-body"><span class="text-heading" x-text="d.kind + ' · ' + d.rule"></span> <span x-text="d.detail"></span></li></template>
