@@ -3,7 +3,7 @@
 One command runs every producer of evidence, keeps each producer's own output, and judges it against
 a matrix declared before any result exists. Continuous integration runs the same command and the same
 code. Every product scenario in it is synthetic, and every effect is simulated. Decision record:
-[ADR 0023](../../.ai/repo/adrs/0023-verification-is-reported-from-real-runs.md); issue I0450.
+[ADR 0023](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0023-verification-is-reported-from-real-runs.md); issue I0450.
 
 ## Run it locally
 

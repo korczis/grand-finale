@@ -62,9 +62,9 @@ jobs:
       # --json), one result per theorem. A failed build or check fails the step.
       - name: lake build and check.py (cargo xtask verify run --step lean)
         working-directory: .
-        run: |
-          lean --version
-          cargo xtask verify run --step lean
+        # The step records the Lean version itself, from formal/GrandFinale where elan finds
+        # lean-toolchain; at the repository's root no toolchain is configured.
+        run: cargo xtask verify run --step lean
 
       - name: Keep the producer's output for the report
         if: always()
