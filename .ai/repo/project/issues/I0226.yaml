@@ -1,0 +1,28 @@
+id: I0226
+title: "The editor says a plan's state in the reader's language"
+slug: plan-state-in-words
+milestone: M005
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "After a run the editor says the plan's state with the site's own words, in Czech on the Czech page; the engine's English reason stands under it, named as the engine's text."
+why: "Found on 2026-12-18 on the live pictures of f0b58ab5: the first person's Czech result read 'Stav plánu: awaiting next cycle 1 opens'. The registry already had words for every state, but the editor was not given them."
+scope:
+  - "xtask/src/site.rs"
+  - "registry/site.toml"
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0216]
+acceptance_criteria:
+  - "The line with the plan's state holds no English on the Czech page except the state's code"
+  - "The engine's reason is still shown, marked as English and labelled as the engine's text"
+  - "The browser test of both people checks the sentence in both languages"
+  - "No plan digest and no trace digest changes"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
