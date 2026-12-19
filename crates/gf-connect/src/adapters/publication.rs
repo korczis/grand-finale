@@ -11,7 +11,7 @@
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime, FOREVER};
 use crate::transport::{http_delivery, Request, Transport};
 use crate::{
-    sha256_hex, Command, ConnectorError, Delivery, Order, Outbound, Part, CONTRACT_VERSION,
+    sha256_hex, Command, ConnectorError, Delivery, Grant, Order, Outbound, Part, CONTRACT_VERSION,
 };
 use serde_json::json;
 
@@ -275,8 +275,8 @@ impl Outbound for Publication {
         })
     }
 
-    fn send(&self, command: &Command, part: usize, transport: &mut dyn Transport) -> Delivery {
-        let request = &command.parts[part].request;
+    fn send(&self, grant: &Grant, command: &Command, transport: &mut dyn Transport) -> Delivery {
+        let request = &command.parts[grant.part()].request;
         let answer = transport.send(request);
         match (self.format, &answer) {
             // The tag exists: an earlier send of this very effect created it.

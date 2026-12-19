@@ -56,7 +56,7 @@ proptest! {
         let mut clock = now(&run);
         for s in steps {
             clock += 61;
-            let mut sink = Memory::default();
+            let mut sink = Memory(stored.0.clone());
             let mut g = Gateway::new(&plan, Runtime::Host, Journal::load(stored.0.clone()), &mut sink);
             match s {
                 Step::Run(w) => {
@@ -78,24 +78,26 @@ proptest! {
                     }
                 }
             }
-            stored.0.extend(sink.0);
+            stored = sink;
         }
         for target in ["secret:editor-webhook", "secret:lawyer-webhook"] {
             let acted = emulator.acted.iter().filter(|q| q.target == target).count();
             prop_assert!(acted <= 1, "{target} acted on {acted} times");
-            let part = format!("{id}/{}", target.replace("secret:", "rcpt.").replace("-webhook", ""));
+            let part = part(&plan, &run, "simulated_notify", &target.replace("secret:", "rcpt.").replace("-webhook", ""));
             if Journal::load(stored.0.clone()).state(&part) == State::Confirmed {
                 prop_assert_eq!(acted, 1, "{} confirmed and never acted on", part);
             }
         }
     }
 
-    /// An answer is confirmed exactly when its status is 2xx, and a status that leaves open whether
+    /// An answer is confirmed exactly when its status is 2xx other than 202, which only says the
+    /// provider took it; and a status that leaves open whether
     /// the provider acted is never a failure that invites a retry.
     #[test]
     fn a_status_means_confirmed_only_when_it_is_2xx(status in 100u16..600) {
         let d = http_delivery(Ok(Response { status, headers: Default::default(), body: vec![] }));
-        prop_assert_eq!(matches!(d, Delivery::Confirmed { .. }), (200..300).contains(&status));
+        prop_assert_eq!(matches!(d, Delivery::Confirmed { .. }), (200..300).contains(&status) && status != 202);
+        prop_assert_eq!(matches!(d, Delivery::Accepted { .. }), status == 202);
         if (500..600).contains(&status) && status != 503 {
             prop_assert!(matches!(d, Delivery::Unknown { .. }), "{} is {:?}", status, d);
         }
@@ -119,11 +121,11 @@ fn mail_events(plan: &gf_model::plan::Plan, t: i64) -> Vec<gf_connect::RawEvent>
     };
     let code = code(plan, "ch.email", &challenge(&r));
     let bodies = [
-        serde_json::json!({"event": "inbound", "from": "principal@example.test", "text": code}),
-        serde_json::json!({"event": "inbound", "from": "principal@example.test", "text": "0123456789"}),
+        serde_json::json!({"event": "inbound", "from": "principal@example.test", "dmarc": "pass", "text": code}),
+        serde_json::json!({"event": "inbound", "from": "principal@example.test", "dmarc": "pass", "text": "0123456789"}),
         serde_json::json!({"event": "open"}),
         serde_json::json!({"event": "click"}),
-        serde_json::json!({"event": "inbound", "from": "principal@example.test", "text": "fine"}),
+        serde_json::json!({"event": "inbound", "from": "principal@example.test", "dmarc": "pass", "text": "fine"}),
     ];
     bodies
         .iter()

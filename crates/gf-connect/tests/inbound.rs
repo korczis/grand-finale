@@ -6,17 +6,9 @@ use gf_connect::gateway::{Gateway, Received};
 use gf_connect::journal::{Journal, Memory};
 use gf_connect::ConnectorError;
 use gf_engine::eval::evaluate;
-use gf_model::plan::NodeSpec;
 use gf_model::time::{parse_instant, Instant, HOUR};
 use gf_model::{Evidence, LogEntry};
 use support::*;
-
-fn first(plan: &gf_model::plan::Plan) -> Instant {
-    match &plan.schedule().unwrap().spec {
-        NodeSpec::Schedule { first, .. } => parse_instant(first).unwrap(),
-        _ => unreachable!("schedule() returns the schedule"),
-    }
-}
 
 /// The challenge open an hour after the first cycle began.
 fn open(plan: &gf_model::plan::Plan) -> (Instant, (u32, String, String, String)) {
@@ -307,27 +299,11 @@ fn one_connector_flooded_leaves_the_others_their_share() {
             &[]
         )
         .is_ok());
-    // The flood of signed-webhook did not touch team-notification's share.
-    let run = scenario(&plan, "silent-release");
-    let mut emulator = gf_connect::emulator::Emulator::default();
-    let intent = run
-        .trace
-        .intents
-        .iter()
-        .find(|i| i.kind == "simulated_notify")
-        .unwrap();
-    let out = g
-        .execute(
-            &outbound(&plan),
-            &run.log,
-            now(&run),
-            &intent.effect_id,
-            "w1",
-            60,
-            &mut emulator,
-        )
-        .unwrap();
-    assert!(out.parts.iter().all(|p| p.refused.is_none()), "{out:?}");
+    // The flood of signed-webhook did not touch another connector's share.
+    let nodes = bind(&plan, "distributed-node-observation", &[], &[]);
+    assert!(g
+        .receive(&nodes, None, &event("node-1", t + 30, b"{}".to_vec()), &[])
+        .is_ok());
 }
 
 #[test]

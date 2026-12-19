@@ -19,6 +19,8 @@ pub enum Entry {
         connector: String,
         event_id: String,
         digest: String,
+        /// The digest of the evidence it was read into: the log entry the host must hold.
+        read_into: String,
         at: Instant,
     },
     /// A request is about to leave for one recipient of one effect.
@@ -56,6 +58,8 @@ pub enum State {
         at: Instant,
     },
     Confirmed,
+    /// The provider took it and has not said yet whether it reached anyone; it is not sent again.
+    Accepted,
     /// Refused; `attempts` sends so far, and whether another may follow.
     Failed {
         error: ConnectorError,
@@ -67,9 +71,21 @@ pub enum State {
     },
 }
 
+/// Why a store did not take an entry.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SinkError {
+    /// The store holds more entries than the journal that wrote: another host wrote since it
+    /// was loaded. Nothing was appended.
+    Moved,
+    /// The store could not keep it.
+    Failed(String),
+}
+
 /// Something that keeps entries durably. A host appends to a file and flushes before it returns.
+/// An append is conditional: it lands only at `position`, the number of entries the writer has
+/// seen, so two hosts over one store can never both write the same next entry (fencing).
 pub trait Sink {
-    fn append(&mut self, entry: &Entry) -> Result<(), String>;
+    fn append(&mut self, position: usize, entry: &Entry) -> Result<(), SinkError>;
 }
 
 /// Entries in memory, for tests and the browser.
@@ -77,7 +93,10 @@ pub trait Sink {
 pub struct Memory(pub Vec<Entry>);
 
 impl Sink for Memory {
-    fn append(&mut self, entry: &Entry) -> Result<(), String> {
+    fn append(&mut self, position: usize, entry: &Entry) -> Result<(), SinkError> {
+        if self.0.len() != position {
+            return Err(SinkError::Moved);
+        }
         self.0.push(entry.clone());
         Ok(())
     }
@@ -103,33 +122,68 @@ impl Journal {
         sink: &mut dyn Sink,
         entry: Entry,
     ) -> Result<(), ConnectorError> {
-        sink.append(&entry)
-            .map_err(|e| ConnectorError::Unavailable {
-                why: format!("the journal cannot be written: {e}"),
+        sink.append(self.entries.len(), &entry)
+            .map_err(|e| match e {
+                SinkError::Moved => ConnectorError::Transient {
+                    why: "another host wrote the journal since it was loaded; load it again".into(),
+                },
+                SinkError::Failed(e) => ConnectorError::Unavailable {
+                    why: format!("the journal cannot be written: {e}"),
+                },
             })?;
         self.entries.push(entry);
         Ok(())
     }
 
-    /// The digest an event id was first received with, if it was.
-    pub fn received(&self, connector: &str, event_id: &str) -> Option<&str> {
+    /// The digests an event id was first received with and read into, if it was.
+    pub fn received(&self, connector: &str, event_id: &str) -> Option<(&str, &str)> {
         self.entries.iter().find_map(|e| match e {
             Entry::Received {
                 connector: c,
                 event_id: i,
                 digest,
+                read_into,
                 ..
-            } if c == connector && i == event_id => Some(digest.as_str()),
+            } if c == connector && i == event_id => Some((digest.as_str(), read_into.as_str())),
             _ => None,
         })
     }
 
-    /// The digest a part was first intended with.
-    pub fn first_digest(&self, part: &str) -> Option<&str> {
+    /// Every evidence digest this journal read an event into, with the event's id.
+    pub fn admitted(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.entries.iter().filter_map(|e| match e {
+            Entry::Received {
+                event_id,
+                read_into,
+                ..
+            } => Some((event_id.as_str(), read_into.as_str())),
+            _ => None,
+        })
+    }
+
+    /// The time of the latest entry.
+    pub fn last_at(&self) -> Option<Instant> {
+        self.entries
+            .iter()
+            .map(|e| match e {
+                Entry::Received { at, .. }
+                | Entry::Intended { at, .. }
+                | Entry::Settled { at, .. }
+                | Entry::Resolved { at, .. } => *at,
+            })
+            .max()
+    }
+
+    /// The digest a part was first intended with, and when: a send that changed since needs a
+    /// new approval, and a provider's idempotency window runs from that moment.
+    pub fn first_intent(&self, part: &str) -> Option<(&str, Instant)> {
         self.entries.iter().find_map(|e| match e {
             Entry::Intended {
-                part: p, digest, ..
-            } if p == part => Some(digest.as_str()),
+                part: p,
+                digest,
+                at,
+                ..
+            } if p == part => Some((digest.as_str(), *at)),
             _ => None,
         })
     }
@@ -156,6 +210,7 @@ impl Journal {
                     part: p, delivery, ..
                 } if p == part => match delivery {
                     Delivery::Confirmed { .. } => State::Confirmed,
+                    Delivery::Accepted { .. } => State::Accepted,
                     Delivery::Failed { error } => State::Failed {
                         error: error.clone(),
                         attempts,

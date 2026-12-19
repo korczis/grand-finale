@@ -239,3 +239,17 @@ pub fn sender(
             .collect(),
     }
 }
+
+/// The journal's key of one recipient of the first intent of a kind in a run.
+pub fn part(plan: &Plan, r: &SimResult, kind: &str, recipient: &str) -> String {
+    let intent = r.trace.intents.iter().find(|i| i.kind == kind).unwrap();
+    gf_connect::gateway::part_key(&gf_connect::gateway::operation(plan, intent), recipient)
+}
+
+/// When a plan's schedule opens its first challenge.
+pub fn first(plan: &Plan) -> Instant {
+    match &plan.schedule().unwrap().spec {
+        NodeSpec::Schedule { first, .. } => parse_instant(first).unwrap(),
+        _ => unreachable!("schedule() returns the schedule"),
+    }
+}

@@ -265,11 +265,16 @@ fn an_http_answer_means_one_outcome() {
         Delivery::Confirmed { reference } => format!("confirmed {reference:?}"),
         Delivery::Failed { error } => error.to_string(),
         Delivery::Unknown { why } => format!("unknown: {why}"),
+        Delivery::Accepted { reference } => format!("accepted {reference:?}"),
     };
     let table = [
         (
             answer(201, &[("x-provider-reference", "r1")]),
             "confirmed Some(\"r1\")",
+        ),
+        (
+            answer(202, &[("x-provider-reference", "q1")]),
+            "accepted Some(\"q1\")",
         ),
         (answer(204, &[]), "confirmed None"),
         (
@@ -386,7 +391,16 @@ fn a_command_never_shows_where_it_sends() {
         !json.contains("secret:") && !json.contains("parts"),
         "{json}"
     );
-    assert_eq!(c.part_key(1), format!("{}/rcpt.lawyer", intent.effect_id));
+    assert_eq!(
+        gf_connect::gateway::part_key(
+            &gf_connect::gateway::operation(&plan, intent),
+            "rcpt.lawyer"
+        ),
+        format!(
+            "journalist/c{}/{}/simulated_notify/rcpt.lawyer",
+            intent.cycle, intent.node
+        )
+    );
 }
 
 #[test]

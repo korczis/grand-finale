@@ -563,7 +563,7 @@ fn content_addressed_storage_confirms_only_the_bytes_it_was_sent() {
 #[test]
 fn a_lost_answer_is_repeated_only_inside_the_providers_idempotency_window() {
     let r = Run::of(publishing(), "silent-release");
-    let key = format!("{}/public", r.id("simulated_publish"));
+    let key = part(&r.plan, &r.run, "simulated_publish", "public");
     for (connector, after, resent) in [
         ("social-post", 120, true),
         ("social-post", 3700, false),

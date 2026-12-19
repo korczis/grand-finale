@@ -5,7 +5,7 @@ mod support;
 use gf_connect::descriptor::Runtime;
 use gf_connect::emulator::{Emulator, Fault};
 use gf_connect::gateway::{Gateway, Outcome};
-use gf_connect::journal::{Entry, Journal, Memory, Sink, State};
+use gf_connect::journal::{Entry, Journal, Memory, Sink, SinkError, State};
 use gf_connect::{ConnectorError, Delivery};
 use gf_engine::sim::SimResult;
 use gf_model::plan::Plan;
@@ -122,8 +122,8 @@ fn a_lost_answer_is_held_until_a_person_resolves_it() {
     assert_eq!(e.received.len(), 2);
     let held = g.journal.held();
     assert_eq!(held.len(), 2);
-    let editor = format!("{}/rcpt.editor", r.id);
-    let lawyer = format!("{}/rcpt.lawyer", r.id);
+    let editor = part(&r.plan, &r.run, "simulated_notify", "rcpt.editor");
+    let lawyer = part(&r.plan, &r.run, "simulated_notify", "rcpt.lawyer");
     // The editor's provider did act; the lawyer's did not, so it is sent again, the same.
     g.resolve(
         &editor,
@@ -166,7 +166,7 @@ fn a_resolution_names_who_made_it() {
     let mut sink = Memory::default();
     let mut g = Gateway::new(&r.plan, Runtime::Host, Journal::default(), &mut sink);
     go(&mut g, &r, "w1", 0, &mut Emulator::new([Fault::LoseAnswer])).unwrap();
-    let part = format!("{}/rcpt.editor", r.id);
+    let part = part(&r.plan, &r.run, "simulated_notify", "rcpt.editor");
     assert_eq!(
         g.resolve(&part, true, "", "", now(&r.run)),
         Err(ConnectorError::validation("a resolution names who made it"))
@@ -176,7 +176,7 @@ fn a_resolution_names_who_made_it() {
 #[test]
 fn a_restart_after_the_request_left_holds_the_part_instead_of_sending_twice() {
     let r = release();
-    let part = format!("{}/rcpt.editor", r.id);
+    let part = part(&r.plan, &r.run, "simulated_notify", "rcpt.editor");
     // The host wrote the intent, the request may have left, and the host stopped.
     let mut first = Memory::default();
     let mut g = Gateway::new(&r.plan, Runtime::Host, Journal::default(), &mut first);
@@ -191,7 +191,7 @@ fn a_restart_after_the_request_left_holds_the_part_instead_of_sending_twice() {
         worker: "w1".into(),
         at: now(&r.run),
     }];
-    let mut sink = Memory::default();
+    let mut sink = Memory(stopped.clone());
     let mut g = Gateway::new(&r.plan, Runtime::Host, Journal::load(stopped), &mut sink);
     let mut e = Emulator::default();
     // Another worker within the lease leaves it alone.
@@ -390,8 +390,8 @@ fn the_prefix_is_put_before_the_notice() {
 fn nothing_is_sent_when_the_journal_cannot_be_written() {
     struct Full;
     impl Sink for Full {
-        fn append(&mut self, _: &Entry) -> Result<(), String> {
-            Err("disk full".into())
+        fn append(&mut self, _: usize, _: &Entry) -> Result<(), SinkError> {
+            Err(SinkError::Failed("disk full".into()))
         }
     }
     let r = release();

@@ -9,20 +9,13 @@ use gf_connect::gateway::{Gateway, Received};
 use gf_connect::journal::{Journal, Memory};
 use gf_connect::{Binding, ConnectorError as E, RawEvent};
 use gf_engine::eval::evaluate;
-use gf_model::plan::{NodeSpec, Plan};
+use gf_model::plan::Plan;
 use gf_model::time::{parse_instant, Instant, DAY, HOUR};
 use gf_model::{Evidence, LogEntry};
 use serde_json::json;
 use support::*;
 
 type Challenge = (u32, String, String, String);
-
-fn first(plan: &Plan) -> Instant {
-    match &plan.schedule().unwrap().spec {
-        NodeSpec::Schedule { first, .. } => parse_instant(first).unwrap(),
-        _ => unreachable!("schedule() returns the schedule"),
-    }
-}
 
 /// The plan, an instant an hour into the first window, and the challenge then open.
 fn open() -> (Plan, Instant, Challenge) {
@@ -109,7 +102,7 @@ fn an_email_reply_with_the_code_confirms_and_nothing_else_does() {
     let (plan, t, c) = open();
     let b = mail_binding(&plan);
     let code = code(&plan, "ch.email", &c);
-    let reply = |text: &str| json!({"event": "inbound", "from": "<PRINCIPAL@example.test>", "subject": "Re: check-in", "text": text});
+    let reply = |text: &str| json!({"event": "inbound", "from": "<PRINCIPAL@example.test>", "dmarc": "pass", "subject": "Re: check-in", "text": text});
     let ok = receive(
         &plan,
         &b,
@@ -202,7 +195,8 @@ fn an_email_from_another_sender_or_without_the_provider_signature_is_refused() {
     let (plan, t, c) = open();
     let b = mail_binding(&plan);
     let code = code(&plan, "ch.email", &c);
-    let body = json!({"event": "inbound", "from": "someone@example.test", "text": code});
+    let body =
+        json!({"event": "inbound", "from": "someone@example.test", "dmarc": "pass", "text": code});
     let e = receive(
         &plan,
         &b,
@@ -262,7 +256,7 @@ fn a_code_before_any_challenge_or_after_its_window_confirms_nothing() {
     let (plan, _, c) = open();
     let b = mail_binding(&plan);
     let code = code(&plan, "ch.email", &c);
-    let body = json!({"event": "inbound", "from": "principal@example.test", "text": code});
+    let body = json!({"event": "inbound", "from": "principal@example.test", "dmarc": "pass", "text": code});
     // Before the first challenge nothing was sent.
     let early = receive(
         &plan,
@@ -305,7 +299,7 @@ fn an_sms_reply_counts_by_its_code_and_a_delivery_report_never() {
         &signed(
             "s1",
             t,
-            json!({"event": "inbound", "from": "principal@example.test", "text": code}),
+            json!({"event": "inbound", "from": "principal@example.test", "dmarc": "pass", "text": code}),
         ),
         &[],
     )
@@ -815,7 +809,7 @@ fn a_host_that_cannot_resolve_the_account_or_room_refuses_instead_of_guessing() 
     let mail = signed(
         "m1",
         t,
-        json!({"event": "inbound", "from": "principal@example.test", "text": code}),
+        json!({"event": "inbound", "from": "principal@example.test", "dmarc": "pass", "text": code}),
     );
     let e = g
         .receive(&mail_binding(&plan), Some("ch.email"), &mail, &[])

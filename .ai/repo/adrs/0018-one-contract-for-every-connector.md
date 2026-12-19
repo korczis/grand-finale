@@ -51,8 +51,10 @@ these questions again, differently.
    Addresses and credentials appear only as `secret:<name>` references the host resolves, so no
    binding, command, journal or log holds one. The plan format is unchanged, and older plans stay
    valid.
-5. **One guard for every entry point.** `Gateway` is the only way to a connector, from the CLI, the
-   API, MCP, WebMCP or a library. It refuses an invalid plan, an unknown or pending connector, a
+5. **One guard for every entry point.** `Gateway` is the only way to a connector. An adapter sends
+   only with a `Grant`, which only the gateway can make (a sealed type: code outside the crate
+   cannot build one, proven by a `compile_fail` test). The CLI, API, MCP and WebMCP surfaces are
+   to be built on it; none exists yet. It refuses an invalid plan, an unknown or pending connector, a
    runtime the connector does not declare, a binding for another plan revision, and a connector
    over its own rate limit. A flood on one connector leaves the others their share.
 6. **Inbound: the host's time, once, and only what is declared.** The receive time is the host's.
@@ -60,17 +62,30 @@ these questions again, differently.
    dropped, and the same id with other content is refused. An adapter that reads a kind it did not
    declare is refused. A body that is not an answer is recorded as `malformed`, never read. The
    evaluator, not the connector, decides whether a reply confirms: a replay, another cycle or
-   purpose, or a late reply does not.
+   purpose, or a late reply does not. The journal records the digest of the evidence each event was
+   read into. A redelivery whose entry the host's log lacks (the host stopped between the journal
+   and its log) returns the entry again, and is a duplicate only once the log holds it. An event's
+   origin is verified before it counts against the connector's limit, so forged events cannot
+   spend the genuine ones' share. A mail's sender is proven by the provider's DMARC verdict, never
+   by its `From` alone.
 7. **Outbound: decided again at the decisive moment, intended before it is sent.** The plan is
-   evaluated again when an effect is executed. An effect a stand-down cancelled, or one the plan
+   evaluated again when an effect is executed, over a log that must hold the evidence of every
+   event this gateway admitted (a caller cannot drop a stand-down), and at a moment no earlier than
+   the journal's last entry. An effect a stand-down cancelled, or one the plan
    does not authorize at that moment, is refused. Each recipient is its own part. Its intent goes to
    the journal before the request leaves, and its outcome after. A part whose outcome is unknown (a
    lost answer, a 5xx, or a host that stopped after the request may have left) is held until a
    person resolves it. It is never sent again blindly. It is repeated only inside the window in
    which its provider drops a repeated idempotency key: an hour for a Mastodon post, no end for a
    PUT of the same content or a release tag that already exists, none at all for e-mail, SMS, a
-   messenger or a webhook. A changed effect needs a new approval. A part another worker is sending is
-   left alone for its lease.
+   messenger or a webhook. The window runs from the first attempt. A part is keyed by its
+   operation (plan, cycle, node, kind and recipient), which a new plan revision keeps, so a
+   revision does not repeat what an earlier one sent. Its digest covers the method, the target and
+   the body, so a retry to another address, or with other content, needs a new approval. A part
+   another worker is sending is left alone for its lease. Every append to the journal is
+   conditional on the position its writer has seen, so two hosts over one store cannot both send.
+   A provider that only took a request (202) is recorded as `accepted`: not sent again, and not
+   reported as delivered.
 8. **What a reader may know, and secrets compared but never held.** An inbound connector reads
    one event with a context: its binding, the plan and its digest, the channel, and every
    challenge sent up to the receive time (expired ones included, so a late reply is judged late).
@@ -125,3 +140,18 @@ these questions again, differently.
 - What the contract decides is verified at the **emulator** level: `emulator::Emulator` replays
   every answer and fault a provider can give. No connector is verified against a sandbox or a live
   provider, and none is authorized to be.
+- An independent review (2026-12-19, PR #144) found what the guards above now close, each with a
+  test in `tests/guards.rs` that fails on the code before it. It also found what stays open:
+  - **Branch coverage** is not measured: stable Rust does not count branches, and no nightly is
+    pinned (taken by the crypto-proofs work).
+  - **Signed bindings.** A binding is the host's own configuration and is not signed; a change to
+    a target is caught only once a part was intended.
+  - **Readiness, timeouts, scopes, cursors, reconciliation, cancellation and shutdown** are not in
+    the contract, and an optional operation has no typed "unsupported" answer.
+  - **Who may resolve** an unknown part is not checked: `resolve` takes a name, and an answer that
+    the provider did not act arms another send.
+  - **The response code is not a secret** (ADR 0011): its nonce is derived, so a code proves that
+    a challenge was read only together with the channel's own origin check.
+  - **Delivery states** are confirmed, accepted, failed and unknown. Rejected is a failure,
+    prepared is a command, pending is an intent in flight, and cancelled is a refusal before the
+    send; none of these has a state of its own.

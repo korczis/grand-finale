@@ -45,6 +45,9 @@ pub fn http_delivery(result: Result<Response, TransportError>) -> crate::Deliver
     let failed = |error| Failed { error };
     match result {
         Ok(r) => match r.status {
+            202 => crate::Delivery::Accepted {
+                reference: r.headers.get("x-provider-reference").cloned(),
+            },
             200..=299 => Confirmed {
                 reference: r.headers.get("x-provider-reference").cloned(),
             },

@@ -6,7 +6,7 @@ use gf_connect::adapters::messages::{TEAM_NOTIFICATION as DESCRIPTOR, TEAM_NOTIF
 use gf_connect::descriptor::{Descriptor, Limits, Runtime};
 use gf_connect::emulator::Emulator;
 use gf_connect::gateway::Gateway;
-use gf_connect::journal::{Entry, Journal, Memory, Sink, State};
+use gf_connect::journal::{Entry, Journal, Memory, Sink, SinkError, State};
 use gf_connect::registry::{Adapter, Connector};
 use gf_connect::ConnectorError;
 use support::*;
@@ -18,9 +18,9 @@ struct Fills {
 }
 
 impl Sink for Fills {
-    fn append(&mut self, entry: &Entry) -> Result<(), String> {
+    fn append(&mut self, _: usize, entry: &Entry) -> Result<(), SinkError> {
         if self.kept.len() == self.room {
-            return Err("disk full".into());
+            return Err(SinkError::Failed("disk full".into()));
         }
         self.kept.push(entry.clone());
         Ok(())
@@ -64,7 +64,7 @@ fn a_stop_after_the_request_left_and_before_the_answer_was_stored_holds_the_part
     assert_eq!(e.acted.len(), 1);
     // The host starts again from what it stored: the part was intended and never settled.
     let stored = sink.kept.clone();
-    let mut sink = Memory::default();
+    let mut sink = Memory(stored.clone());
     let mut g = Gateway::new(&plan, Runtime::Host, Journal::load(stored), &mut sink);
     let out = g
         .execute(
@@ -94,7 +94,8 @@ fn a_stop_after_the_request_left_and_before_the_answer_was_stored_holds_the_part
         "never twice"
     );
     assert!(matches!(
-        g.journal.state(&format!("{id}/rcpt.editor")),
+        g.journal
+            .state(&part(&plan, &run, "simulated_notify", "rcpt.editor")),
         State::Unknown { .. }
     ));
 }
@@ -104,7 +105,7 @@ fn a_part_that_cannot_be_marked_unknown_is_not_sent() {
     let plan = notifying();
     let (run, id) = intent(&plan);
     let stale = vec![Entry::Intended {
-        part: format!("{id}/rcpt.editor"),
+        part: part(&plan, &run, "simulated_notify", "rcpt.editor"),
         digest: String::new(),
         worker: "w1".into(),
         at: now(&run),
@@ -143,7 +144,7 @@ fn a_part_that_cannot_be_marked_unknown_is_not_sent() {
         _ => unreachable!(),
     };
     let stale = vec![Entry::Intended {
-        part: format!("{id}/rcpt.editor"),
+        part: part(&plan, &run, "simulated_notify", "rcpt.editor"),
         digest,
         worker: "w1".into(),
         at: now(&run),

@@ -1,5 +1,6 @@
-//! The one application command every entry point goes through: the CLI, the API, MCP, WebMCP and
-//! a library call. Nothing reaches a connector around it.
+//! The one application command through which anything reaches a connector: a library call
+//! today, and the CLI, API, MCP and WebMCP surfaces when they are built on it (I0300). An adapter
+//! can send only with a [`Grant`], which only this gateway makes.
 
 use crate::binding::Binding;
 use crate::descriptor::{Descriptor, Runtime};
@@ -8,15 +9,31 @@ use crate::journal::{Entry, Journal, Sink, State};
 use crate::registry::{self, Adapter, Connector};
 use crate::transport::Transport;
 use crate::{
-    sha256_hex, Challenge, Context, Delivery, NoSecrets, Order, Outbound, RawEvent, Secrets,
+    evidence_digest, sha256_hex, Challenge, Context, Delivery, Grant, NoSecrets, Order, Outbound,
+    RawEvent, Secrets,
 };
-use gf_engine::eval::{evaluate_with, Request};
+use gf_engine::eval::{evaluate_with, Intent, Request};
 use gf_model::plan::Plan;
 use gf_model::time::{format_instant, parse_instant, Instant, MINUTE};
 use gf_model::validate::{validate, Report};
 use gf_model::LogEntry;
 use serde::Serialize;
 use std::collections::{BTreeMap, VecDeque};
+
+/// What one effect is across plan revisions: the plan, the cycle, the node and the kind. A new
+/// revision changes every effect id (they hash the plan digest), and must not repeat what an
+/// earlier one already sent.
+pub fn operation(plan: &Plan, intent: &Intent) -> String {
+    format!(
+        "{}/c{}/{}/{}",
+        plan.id, intent.cycle, intent.node, intent.kind
+    )
+}
+
+/// The journal's key of one part: an operation and one of its recipients.
+pub fn part_key(operation: &str, recipient: &str) -> String {
+    format!("{operation}/{recipient}")
+}
 
 /// What `receive` did with an event.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -179,16 +196,20 @@ impl<'a> Gateway<'a> {
             }
         }
         let digest = sha256_hex(&event.body);
-        match self.journal.received(d.id, &event.event_id) {
-            Some(seen) if seen == digest => return Ok(Received::Duplicate),
-            Some(_) => {
+        // A second delivery adds nothing, unless the host lost the entry the first one was read
+        // into (it stopped between the journal and its log): then it gets the entry again.
+        let again = match self.journal.received(d.id, &event.event_id) {
+            Some((seen, _)) if seen != digest => {
                 return Err(ConnectorError::validation(
                     "the event id was delivered before with other content",
                 ))
             }
-            None => {}
-        }
-        self.admit(d, event.received_at)?;
+            Some((_, entry)) if log.iter().any(|l| evidence_digest(&l.evidence) == entry) => {
+                return Ok(Received::Duplicate)
+            }
+            Some((_, entry)) => Some(entry.to_string()),
+            None => None,
+        };
         let challenges = evaluate_with(self.plan, &self.report, log, event.received_at)
             .requests
             .into_iter()
@@ -218,6 +239,8 @@ impl<'a> Gateway<'a> {
             challenges,
             secrets: self.secrets,
         };
+        // The origin is verified before the event counts against the limit, so forged events
+        // cannot spend the share of the genuine ones.
         let reading = inbound.read(&ctx, event)?;
         if !d.reads(reading.evidence.kind()) {
             return Err(ConnectorError::Permanent {
@@ -228,13 +251,26 @@ impl<'a> Gateway<'a> {
                 ),
             });
         }
-        let entry = Entry::Received {
-            connector: d.id.into(),
-            event_id: event.event_id.clone(),
-            digest,
-            at: event.received_at,
-        };
-        self.journal.write(self.sink, entry)?;
+        let read_into = evidence_digest(&reading.evidence);
+        match again {
+            Some(entry) if entry != read_into => {
+                return Err(ConnectorError::Permanent {
+                    why: "a redelivered event reads differently than the first time".into(),
+                })
+            }
+            Some(_) => {}
+            None => {
+                self.admit(d, event.received_at)?;
+                let entry = Entry::Received {
+                    connector: d.id.into(),
+                    event_id: event.event_id.clone(),
+                    digest,
+                    read_into,
+                    at: event.received_at,
+                };
+                self.journal.write(self.sink, entry)?;
+            }
+        }
         Ok(Received::Entry(Box::new(LogEntry {
             seq: log.len() as u64,
             at: format_instant(event.received_at),
@@ -266,6 +302,21 @@ impl<'a> Gateway<'a> {
                 d.id
             )));
         };
+        // The decision is taken again over everything this gateway admitted: a log that lacks an
+        // event it read (a stand-down dropped by the caller), or a moment before its last entry,
+        // is refused.
+        if self.journal.last_at().is_some_and(|last| now < last) {
+            return Err(ConnectorError::validation(
+                "the moment of execution precedes the journal's last entry",
+            ));
+        }
+        let held: std::collections::BTreeSet<String> =
+            log.iter().map(|l| evidence_digest(&l.evidence)).collect();
+        if let Some((event, _)) = self.journal.admitted().find(|(_, e)| !held.contains(*e)) {
+            return Err(ConnectorError::denied(format!(
+                "the log lacks the evidence of event {event}, which this gateway received"
+            )));
+        }
         let trace = evaluate_with(self.plan, &self.report, log, now);
         let intent = trace
             .intents
@@ -299,20 +350,22 @@ impl<'a> Gateway<'a> {
             secrets: self.secrets,
         };
         let command = outbound.prepare(&order)?;
+        let operation = operation(self.plan, intent);
         let mut parts = Vec::new();
         for (i, part) in command.parts.iter().enumerate() {
-            let key = command.part_key(i);
+            let key = part_key(&operation, &part.recipient);
+            let digest = part.digest();
             if self
                 .journal
-                .first_digest(&key)
-                .is_some_and(|first| first != command.digest)
+                .first_intent(&key)
+                .is_some_and(|(first, _)| first != digest)
             {
                 return Err(ConnectorError::denied(
                     "the effect changed since it was first sent; it needs a new approval",
                 ));
             }
             let result = self.send_part(
-                d, outbound, &command, i, &key, now, worker, lease, transport,
+                d, outbound, &command, i, &key, &digest, now, worker, lease, transport,
             );
             parts.push(match result {
                 Ok(sent) => PartOutcome {
@@ -341,13 +394,14 @@ impl<'a> Gateway<'a> {
         command: &crate::Command,
         index: usize,
         key: &str,
+        digest: &str,
         now: Instant,
         worker: &str,
         lease: i64,
         transport: &mut dyn Transport,
     ) -> Result<Option<Delivery>, ConnectorError> {
         match self.journal.state(key) {
-            State::Confirmed => return Ok(None),
+            State::Confirmed | State::Accepted => return Ok(None),
             State::Unknown { why } => {
                 return Err(ConnectorError::UnknownOutcome {
                     why: format!("held until resolved: {why}"),
@@ -369,7 +423,14 @@ impl<'a> Gateway<'a> {
             }
             // The request may have left. Inside the provider's idempotency window the same key
             // makes a repeat harmless; outside it, or with no window, the part is held.
-            State::InFlight { at, .. } if !d.idempotency_window.is_some_and(|w| now - at < w) => {
+            // The window runs from the first attempt: the provider keeps the key from there.
+            State::InFlight { .. }
+                if !d.idempotency_window.is_some_and(|w| {
+                    self.journal
+                        .first_intent(key)
+                        .is_some_and(|(_, first)| now - first < w)
+                }) =>
+            {
                 let why = "the host stopped after the request may have left".to_string();
                 let entry = Entry::Settled {
                     part: key.into(),
@@ -386,12 +447,12 @@ impl<'a> Gateway<'a> {
         self.admit(d, now)?;
         let intended = Entry::Intended {
             part: key.into(),
-            digest: command.digest.clone(),
+            digest: digest.into(),
             worker: worker.into(),
             at: now,
         };
         self.journal.write(self.sink, intended)?;
-        let delivery = outbound.send(command, index, transport);
+        let delivery = outbound.send(&Grant::new(index), command, transport);
         self.journal.write(
             self.sink,
             Entry::Settled {

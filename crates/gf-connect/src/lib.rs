@@ -162,10 +162,46 @@ pub struct Part {
     pub request: transport::Request,
 }
 
-impl Command {
-    /// The journal's key of one part: an effect and one of its recipients.
-    pub fn part_key(&self, index: usize) -> String {
-        format!("{}/{}", self.effect_id, self.parts[index].recipient)
+impl Part {
+    /// What the journal compares across attempts: where it goes and what it says. A send whose
+    /// target or content changed since its first attempt needs a new approval.
+    pub fn digest(&self) -> String {
+        let r = &self.request;
+        let json = serde_json::to_vec(&serde_json::json!([
+            r.method,
+            r.target,
+            sha256_hex(&r.body)
+        ]))
+        .expect("serializes");
+        sha256_hex(&json)
+    }
+}
+
+/// The gateway's permission to send one part of one command, given after it evaluated the plan
+/// again at the decisive moment and wrote the intent. Only this crate can make one, so no code
+/// outside it reaches a provider through an adapter around the guard:
+///
+/// ```compile_fail
+/// let grant = gf_connect::Grant::new(0);
+/// ```
+///
+/// ```compile_fail
+/// let grant = gf_connect::Grant { part: 0, _sealed: () };
+/// ```
+#[derive(Debug)]
+pub struct Grant {
+    part: usize,
+    _sealed: (),
+}
+
+impl Grant {
+    pub(crate) fn new(part: usize) -> Grant {
+        Grant { part, _sealed: () }
+    }
+
+    /// The part it lets the adapter send.
+    pub fn part(&self) -> usize {
+        self.part
     }
 }
 
@@ -173,8 +209,12 @@ impl Command {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "state", rename_all = "snake_case")]
 pub enum Delivery {
-    /// The provider accepted every request; `reference` is its own id of the operation, if any.
+    /// The provider says it carried out the request; `reference` is its own id of the operation,
+    /// if any.
     Confirmed { reference: Option<String> },
+    /// The provider took the request (202) and has not said whether it reached anyone. It is not
+    /// sent again, and it is not reported as delivered.
+    Accepted { reference: Option<String> },
     /// The provider refused, and nothing reached a recipient.
     Failed { error: ConnectorError },
     /// Some request may have reached the provider and its answer was lost: it may or may not
@@ -198,16 +238,21 @@ pub struct Order<'a> {
 pub trait Outbound: Sync {
     /// Turn an authorized intent into the provider requests, without sending anything.
     fn prepare(&self, order: &Order) -> Result<Command, ConnectorError>;
-    /// Send one part. It returns `Unknown` whenever the request may have reached the provider
-    /// without an answer, and never claims a confirmation it did not receive.
+    /// Send the part a grant names. It returns `Unknown` whenever the request may have reached
+    /// the provider without an answer, and never claims a confirmation it did not receive.
     fn send(
         &self,
+        grant: &Grant,
         command: &Command,
-        part: usize,
         transport: &mut dyn transport::Transport,
     ) -> Delivery {
-        transport::http_delivery(transport.send(&command.parts[part].request))
+        transport::http_delivery(transport.send(&command.parts[grant.part()].request))
     }
+}
+
+/// The digest of a piece of evidence: how the journal names the log entry an event was read into.
+pub fn evidence_digest(evidence: &gf_model::evidence::Evidence) -> String {
+    sha256_hex(&serde_json::to_vec(evidence).expect("evidence serializes"))
 }
 
 /// SHA-256, lowercase hex.

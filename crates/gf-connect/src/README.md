@@ -21,7 +21,7 @@ Connectors: how evidence comes in from a provider and how an authorized effect g
 | [descriptor.rs](descriptor.rs) | The versioned descriptor every connector has, built or not. |
 | [emulator.rs](emulator.rs) | Emulated providers: a [`Transport`] that answers from a script and records what reached it, so every outcome a provider can give, and every fault on the way, can be replayed without a network. A test or the simulator says what the provider does; nothing leaves the process. |
 | [error.rs](error.rs) | One taxonomy of failure for every connector and every entry point. |
-| [gateway.rs](gateway.rs) | The one application command every entry point goes through: the CLI, the API, MCP, WebMCP and a library call. Nothing reaches a connector around it. |
+| [gateway.rs](gateway.rs) | The one application command through which anything reaches a connector: a library call today, and the CLI, API, MCP and WebMCP surfaces when they are built on it (I0300). An adapter can send only with a [`Grant`], which only this gateway makes. |
 | [journal.rs](journal.rs) | The journal: every event received and every send, written before it happens, append-only. |
 | [lib.rs](lib.rs) | Connectors: how evidence comes in from a provider and how an authorized effect goes out to one. |
 | [registry.rs](registry.rs) | The registry: every connector of `registry/connectors/`, built or pending, once. |

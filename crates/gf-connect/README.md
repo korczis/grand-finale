@@ -14,7 +14,7 @@ Grand Finale connectors: one versioned contract, one registry and one guard for 
 | Folder | What it holds |
 |---|---|
 | [src/](src/README.md) | Connectors: how evidence comes in from a provider and how an authorized effect goes out to one. |
-| [tests/](tests/README.md) | The connector contract's tests: the registry against the catalog, both built connectors through the guard, provider faults, host crashes and the properties that must hold under any of them. |
+| [tests/](tests/README.md) | The connector contract's tests: the registry against the catalog, every built connector through the guard, the guards an independent review asked for, provider faults, host crashes and the properties that must hold under any of them. |
 
 | File | What it is |
 |---|---|

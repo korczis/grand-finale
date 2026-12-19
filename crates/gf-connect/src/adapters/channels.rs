@@ -85,12 +85,15 @@ pub const EMAIL: Descriptor = reads(
     64 * 1024,
 );
 
-/// An inbound-mail provider's event: a received message, or what happened to the challenge.
+/// An inbound-mail provider's event: a received message, or what happened to the challenge. A
+/// received message carries the provider's DMARC verdict: a `From` alone can be forged by anyone.
 #[derive(Deserialize)]
 struct Mail {
     event: String,
     #[serde(default)]
     from: String,
+    #[serde(default)]
+    dmarc: String,
     #[serde(default)]
     subject: String,
     #[serde(default)]
@@ -117,6 +120,16 @@ impl Inbound for EmailCheckIn {
         let ch = channel(ctx);
         match mail.event.as_str() {
             "inbound" => {
+                if mail.dmarc != "pass" {
+                    return Err(ConnectorError::denied(format!(
+                        "the mail did not pass DMARC ({}): its sender is not proven",
+                        if mail.dmarc.is_empty() {
+                            "no verdict"
+                        } else {
+                            &mail.dmarc
+                        }
+                    )));
+                }
                 from_account(ctx, &mail.from)?;
                 read(
                     code_reply(ctx, ch, &format!("{}\n{}", mail.subject, mail.text)),

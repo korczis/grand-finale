@@ -12,18 +12,11 @@ use gf_engine::eval::{evaluate, Request};
 use gf_engine::sim::{parse_scenario, run_until};
 use gf_model::crypto::{sign_statement, test_signing_key};
 use gf_model::evidence::{attestation_statement, HealthStatus};
-use gf_model::plan::{NodeSpec, Plan};
+use gf_model::plan::Plan;
 use gf_model::time::{format_instant, parse_instant, Instant, DAY, HOUR};
 use gf_model::{Evidence, LogEntry};
 use serde_json::json;
 use support::*;
-
-fn first(plan: &Plan) -> Instant {
-    match &plan.schedule().unwrap().spec {
-        NodeSpec::Schedule { first, .. } => parse_instant(first).unwrap(),
-        _ => unreachable!("schedule() returns the schedule"),
-    }
-}
 
 fn receive(
     plan: &Plan,
