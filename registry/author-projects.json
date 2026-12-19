@@ -1,0 +1,350 @@
+{
+  "schema": "grand-finale.author-projects/v1",
+  "sources": {
+    "en": "https://korczis.github.io/resume.json",
+    "cs": "https://korczis.github.io/cs/resume.json"
+  },
+  "modified": "2026-12-18T19:23:40Z",
+  "projects": [
+    {
+      "url": "https://majordomus.dev",
+      "keywords": [
+        "Rust",
+        "MCP",
+        "Zola"
+      ],
+      "en": {
+        "name": "Majordomus",
+        "description": "One policy for every AI coding tool, scoped tasks with a finish contract, a mesh for many sessions and machines, and an integration queue that lands only verified work. Local; it never invokes a model."
+      },
+      "cs": {
+        "name": "Majordomus",
+        "description": "Jedna politika pro každý AI nástroj pro programování, vymezené úkoly se smlouvou o dokončení, síť pro mnoho sezení a strojů a integrační fronta, která pustí jen ověřenou práci. Lokální; nikdy nevolá model."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/oscilla/",
+      "keywords": [
+        "JavaScript",
+        "Web Audio"
+      ],
+      "en": {
+        "name": "Oscilla",
+        "description": "Generate, measure and reproduce sound experiments, and know how far each result can be trusted. Every readout carries its uncertainty."
+      },
+      "cs": {
+        "name": "Oscilla",
+        "description": "Generujte, měřte a opakujte zvukové experimenty a vězte, jak moc lze kterému výsledku věřit. Každý údaj nese svou nejistotu."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/prismatic-boxer/",
+      "keywords": [
+        "TypeScript",
+        "MediaPipe",
+        "Rust",
+        "WebAssembly",
+        "p5.js",
+        "Apache ECharts",
+        "Alpine.js",
+        "Flowbite Pro"
+      ],
+      "en": {
+        "name": "Prismatic BoxER",
+        "description": "A training diary that watches through the camera: pose recognition runs in the browser (MediaPipe with a Rust WebAssembly kernel), names form faults and keeps one record per training. No frame leaves the device."
+      },
+      "cs": {
+        "name": "Prismatic BoxER",
+        "description": "Tréninkový deník, který se dívá kamerou: rozpoznávání pózy běží v prohlížeči (MediaPipe s jádrem v Rustu a WebAssembly), pojmenuje chyby techniky a z tréninku udělá jeden zápis. Žádný snímek neopustí zařízení."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/algoglyph/",
+      "keywords": [
+        "TypeScript",
+        "p5.js",
+        "Apache ECharts",
+        "Alpine.js",
+        "Flowbite Pro"
+      ],
+      "en": {
+        "name": "algoglyph",
+        "description": "Seeded, interactive p5.js plates: sorting, graphs, fractals, chaos, waves and gravity in 2D and 3D, each with measured readouts and a tested core."
+      },
+      "cs": {
+        "name": "algoglyph",
+        "description": "Seedované interaktivní plakáty v p5.js: řazení, grafy, fraktály, chaos, vlny a gravitace ve 2D i 3D, každý se změřenými údaji a otestovaným jádrem."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/waveglass/",
+      "keywords": [
+        "Python",
+        "JavaScript",
+        "Rust",
+        "WebAssembly",
+        "Apache ECharts",
+        "Flowbite Pro"
+      ],
+      "en": {
+        "name": "waveglass",
+        "description": "Spectrum, waterfall and a receiver for a HackRF, with stereo and RDS, demodulated by algoglyph's DSP on the server or, as wasm in a Worker, in your browser. HTTP API and MCP tools."
+      },
+      "cs": {
+        "name": "waveglass",
+        "description": "Spektrum, vodopád a přijímač pro HackRF se stereem a RDS, demodulovaný DSP z algoglyph na serveru, nebo jako wasm ve Workeru přímo ve vašem prohlížeči. HTTP API a nástroje MCP."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/kompendium-epistemicke-anihilace/",
+      "keywords": [
+        "Zola",
+        "Cytoscape.js",
+        "Apache ECharts",
+        "Alpine.js",
+        "Flowbite Pro"
+      ],
+      "en": {
+        "name": "Kompendium",
+        "description": "A book, a website and a wiki: mechanisms, detection signatures, defence and recovery, cross-linked into a graph you can explore."
+      },
+      "cs": {
+        "name": "Kompendium",
+        "description": "Kniha, web a wiki: mechanismy, detekční signatury, obrana a zotavení, propojené do grafu, který můžete prozkoumat."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/data-atlas/",
+      "keywords": [
+        "Python"
+      ],
+      "en": {
+        "name": "Data Atlas",
+        "description": "Datasets, cadastre, transport, remote sensing and spatial analytics in one single-file, searchable page."
+      },
+      "cs": {
+        "name": "Data Atlas",
+        "description": "Datové sady, katastr, doprava, dálkový průzkum a prostorová analytika na jedné prohledávatelné stránce."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/majordomus-reel/",
+      "keywords": [
+        "HTML"
+      ],
+      "en": {
+        "name": "Majordomus reel",
+        "description": "Voice, frames, music and sound, all generated and versioned like software."
+      },
+      "cs": {
+        "name": "Majordomus reel",
+        "description": "Hlas, snímky, hudba i zvuk, vše generované a verzované jako software."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/homenet-public/",
+      "keywords": [
+        "Next.js",
+        "React",
+        "ECharts",
+        "MCP"
+      ],
+      "en": {
+        "name": "homenet",
+        "description": "DNS views, probes, alert rules, routes, dashboards and docs derived from one inventory, with a page per machine, link, service and alert, what-if simulators, SQL in the browser, a JSON API and MCP."
+      },
+      "cs": {
+        "name": "homenet",
+        "description": "DNS pohledy, sondy, pravidla alertů, trasy, dashboardy a dokumentace odvozené z jednoho inventáře, se stránkou pro každý stroj, linku, službu a alert, simulátory „co kdyby“, SQL v prohlížeči, JSON API a MCP."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/crisis-map/",
+      "keywords": [
+        "Elixir",
+        "PostGIS",
+        "MCP"
+      ],
+      "en": {
+        "name": "Crisis map",
+        "description": "Reports geocoded through a local Nominatim, stored as PostGIS geography and served from one capability registry: LiveView, REST, OpenAPI, MCP and CLI."
+      },
+      "cs": {
+        "name": "Crisis map",
+        "description": "Hlášení geokódovaná přes lokální Nominatim, uložená jako PostGIS geografie a servírovaná z jednoho registru schopností: LiveView, REST, OpenAPI, MCP a CLI."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/catharsis-as-a-service/",
+      "keywords": [
+        "HTML"
+      ],
+      "en": {
+        "name": "Catharsis as a Service",
+        "description": "A Sig Nihl / Prismatic digital artifact."
+      },
+      "cs": {
+        "name": "Catharsis as a Service",
+        "description": "Digitální artefakt Sig Nihl / Prismatic."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/sonic-playground/",
+      "keywords": [
+        "Elixir"
+      ],
+      "en": {
+        "name": "Sonic Playground",
+        "description": "A hand-picked music blog built with Phoenix and Elixir on the Kita theme."
+      },
+      "cs": {
+        "name": "Sonic Playground",
+        "description": "Ručně vybíraný hudební blog postavený na Phoenixu a Elixiru s tématem Kita."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/prismatic-site/",
+      "keywords": [
+        "Zola",
+        "Node.js",
+        "Apache ECharts",
+        "Alpine.js",
+        "Flowbite Pro"
+      ],
+      "en": {
+        "name": "Prismatic site",
+        "description": "Applications, dependencies, domains, decisions and governance of the Prismatic umbrella, mined at one commit through an NDA text guard and derived into pages, visuals and llms.txt. Refreshed daily and gated before every deploy."
+      },
+      "cs": {
+        "name": "Prismatic site",
+        "description": "Aplikace, závislosti, domény, rozhodnutí a governance umbrelly Prismatic, vytěžené v jednom commitu přes NDA strážce textu a odvozené do stránek, vizualizací a llms.txt. Obnovuje se denně a před každým nasazením projde branami."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/sig/",
+      "keywords": [
+        "Rust",
+        "WebAssembly",
+        "Rhai",
+        "MCP"
+      ],
+      "en": {
+        "name": "SIG",
+        "description": "Answers people who ask about the owner and his projects from what each repository records in its Majordomus .ai layer: every fact cites its file, only what the asker may see is read, and a reply is a draft the owner sends. A Rust core ranks the records with BM25, natively and as wasm32, behind a sig CLI with an MCP server and intents in Rhai. Its page answers questions from its public records in the browser and serves them as a JSON API with OpenAPI."
+      },
+      "cs": {
+        "name": "SIG",
+        "description": "Odpovídá lidem, kteří se ptají na autora a jeho projekty, z toho, co každý repozitář zapsal ve své vrstvě .ai pro Majordomus: každý fakt cituje svůj soubor, čte se jen to, co tazatel smí vidět, a odpověď je koncept, který autor odešle sám. Jádro v Rustu řadí záznamy podle BM25 nativně i jako wasm32, za ním stojí CLI sig se serverem MCP a záměry v Rhai. Stránka odpovídá na otázky z jeho veřejných záznamů přímo v prohlížeči a servíruje je jako JSON API s OpenAPI."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/grand-finale/en/",
+      "keywords": [
+        "Rust",
+        "Rhai",
+        "WebAssembly",
+        "Zola"
+      ],
+      "en": {
+        "name": "Grand Finale",
+        "description": "A self-hostable, simulation-first safeguard for continuity, safety and digital legacy. A person declares in advance when to check in, whom to ask, how to verify and what to do; a deterministic Rust engine with Rhai policies evaluates the plan against signed evidence. Loss of contact is a workflow condition, never a declaration of death, and every real effect is inert: it is simulated, never executed."
+      },
+      "cs": {
+        "name": "Grand Finale",
+        "description": "Samostatně hostovatelná pojistka pro kontinuitu, bezpečí a digitální odkaz, postavená na simulaci. Člověk předem určí, kdy se má ozvat, koho se zeptat, jak to ověřit a co udělat; deterministický engine v Rustu s politikami v Rhai vyhodnotí plán nad podepsanými důkazy. Ztráta kontaktu je podmínka workflow, nikdy prohlášení za mrtvého, a každý skutečný účinek je inertní: simuluje se, nikdy se neprovede."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/prismatic-flipperzero/",
+      "keywords": [
+        "C",
+        "Flipper Zero",
+        "Python",
+        "Apache ECharts"
+      ],
+      "en": {
+        "name": "Prismatic Pocket",
+        "description": "Articles, marker detectors, source grading, scorecards, crisis simulations and spaced-repetition quizzes, offline on a 128x64 screen. A deterministic compiler builds the pack; a bounds-checked C core reads it through a 2 KiB cache."
+      },
+      "cs": {
+        "name": "Prismatic Pocket",
+        "description": "Články, detektory markerů, hodnocení zdrojů, skórovací karty, krizové simulace a kvízy s opakováním v intervalech, offline na displeji 128x64. Balíček staví deterministický kompilátor; čte ho jádro v C s kontrolou mezí přes 2 KiB cache."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/u-tygra/",
+      "keywords": [
+        "Zola",
+        "Alpine.js",
+        "Flowbite Pro",
+        "Firebase",
+        "Playwright"
+      ],
+      "en": {
+        "name": "U Tygra",
+        "description": "A Zola site on GitHub and GitLab Pages: menus from Google Sheets, events from Firestore that only staff can write, a glossary of about four hundred beer terms, and Playwright gates on coverage, accessibility and production."
+      },
+      "cs": {
+        "name": "U Tygra",
+        "description": "Web v Zole na GitHub i GitLab Pages: lístky z Google Sheets, akce z Firestore, kam smí zapisovat jen personál, glosář asi čtyř set pivních pojmů a Playwright brány na pokrytí, přístupnost i produkci."
+      }
+    },
+    {
+      "url": "https://github.com/korczis/json2csv",
+      "keywords": [
+        "Ruby"
+      ],
+      "en": {
+        "name": "json2csv",
+        "description": "A small Ruby command-line converter."
+      },
+      "cs": {
+        "name": "json2csv",
+        "description": "Malý převodník pro příkazovou řádku v Ruby."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/maze-rs/",
+      "keywords": [
+        "Rust"
+      ],
+      "en": {
+        "name": "maze-rs",
+        "description": "Maze generation algorithms from the book, in Rust."
+      },
+      "cs": {
+        "name": "maze-rs",
+        "description": "Algoritmy generování bludišť z knihy, v Rustu."
+      }
+    },
+    {
+      "url": "https://korczis.github.io/csv2psql/",
+      "keywords": [
+        "Ruby",
+        "PostgreSQL"
+      ],
+      "en": {
+        "name": "csv2psql",
+        "description": "Turns CSV into insert or update statements for PostgreSQL."
+      },
+      "cs": {
+        "name": "csv2psql",
+        "description": "Převádí CSV na příkazy insert nebo update pro PostgreSQL."
+      }
+    },
+    {
+      "url": "https://github.com/korczis/big-png",
+      "keywords": [
+        "Python"
+      ],
+      "en": {
+        "name": "big-png",
+        "description": "A compression curiosity: an enormous PNG in a tiny file."
+      },
+      "cs": {
+        "name": "big-png",
+        "description": "Kompresní kuriozita: obrovské PNG v malém souboru."
+      }
+    }
+  ]
+}
