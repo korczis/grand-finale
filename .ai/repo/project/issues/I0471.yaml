@@ -1,0 +1,31 @@
+id: "I0471"
+milestone: "M016"
+title: "A tool's result is checked against its output schema before anybody gets it"
+slug: "tool-output-contract"
+priority: "p1"
+profile: "implementation"
+parallel_safe: true
+objective: "toolbox.call checks every result against the tool's output schema, compiled from registry/tools.toml, and a result outside it is a ContractError on every surface: console, WebMCP and MCP."
+why: "The owner handed over GRAND_FINALE_DERIVED_TOOLING_EXECUTION_PROMPT.md on 2026-12-19 (session 28d7affd) as step 2 of its delivery sequence: 'Close the known contract gap. Add runtime output enforcement and its meaningful negative tests.' Measured at 21c1656c: toolbox.call validated the input, the readable paths and the engine operations, then returned the handler's result unchecked; only tools.test.mjs held results to their schemas, with Ajv."
+scope:
+  - "site/static/js/gf-tools.js"
+  - "site/static/js/gen/"
+  - "scripts/tool-outputs.mjs"
+  - "scripts/tools.test.mjs"
+  - "scripts/site-build.mjs"
+  - ".githooks/pre-commit"
+  - "registry/tools.toml"
+  - "docs/wiki/API-and-Tools.md"
+depends_on: []
+acceptance_criteria:
+  - "A result outside its output schema is refused as ContractError with the path and the broken keyword, never its value"
+  - "MCP answers it as an internal error (-32603), never as a result"
+  - "A registry whose output schema differs from the compiled one is refused"
+  - "The compiled module is current (pre-commit and site build) and imports nothing"
+  - "Each new test fails with the check disabled"
+validation:
+  - "node --test scripts/tools.test.mjs (after node scripts/site-build.mjs)"
+evidence_required:
+  - "the merged commit, production serving it, and the pages run's tools tests passing on it"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

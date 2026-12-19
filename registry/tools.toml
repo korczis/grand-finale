@@ -8,7 +8,8 @@
 # by its name, its parameters or its operations (rule project.public-data-has-an-api).
 #
 # A parameter's `fill` takes its allowed values from the site: kinds, langs or scenarios.
-# `output` is the JSON Schema of the result.
+# `output` is the JSON Schema of the result. scripts/tool-outputs.mjs compiles it into
+# site/static/js/gen/tool-outputs.mjs, and gf-tools.js refuses a result outside it (I0471).
 
 [[tool]]
 name = "list_entities"

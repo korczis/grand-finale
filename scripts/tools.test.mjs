@@ -8,9 +8,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { ToolError, problems, toolbox } from '../site/static/js/gf-tools.js';
+import { ContractError, ToolError, problems, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
-import { open } from './mcp-server.mjs';
+import { open, session } from './mcp-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site/public');
@@ -177,4 +177,55 @@ test('a run whose digest is not the published one is not explained', async () =>
 
 test('a cancelled call stops', async () => {
   await assert.rejects(boxes.en.box.call('list_entities', { kind: 'rules' }, { signal: AbortSignal.abort() }), { name: 'AbortError' });
+});
+
+// I0471: a result is checked against the tool's output schema before anybody gets it, on every
+// surface, because every surface calls the same toolbox.
+const lying = (lang, change) => {
+  const read = (file) => {
+    const doc = JSON.parse(fs.readFileSync(path.join(SITE, file), 'utf8'));
+    return file.endsWith('/index.json') ? change(doc) : doc;
+  };
+  return toolbox({ registry: boxes[lang].registry, read, engine: () => { throw new Error('not asked'); } });
+};
+
+test('a result outside its output schema is a contract failure, not a result', async () => {
+  const box = lying('en', (doc) => ({ ...doc, count: 'many' }));
+  await assert.rejects(box.call('list_entities', { kind: 'rules' }), (e) => e instanceof ContractError
+    && !(e instanceof ToolError) && /list_entities returned a result outside its output schema: \/count must be integer/.test(e.message)
+    && !e.message.includes('many'));
+  // One missing field of one item, deep in the result.
+  const deep = lying('en', (doc) => ({ ...doc, items: doc.items.map(({ title, ...rest }, i) => (i ? { title, ...rest } : rest)) }));
+  await assert.rejects(deep.call('list_entities', { kind: 'rules' }), (e) => e instanceof ContractError && /\/items\/0 must have required property 'title'/.test(e.message));
+  // The same data unchanged is a result.
+  assert.ok((await lying('en', (doc) => doc).call('list_entities', { kind: 'rules' })).count > 0);
+});
+
+test('a registry whose output schema is not the compiled one is refused', async () => {
+  const registry = structuredClone(boxes.cs.registry);
+  registry.tools.find((t) => t.name === 'list_entities').outputSchema.properties.count = { type: 'string' };
+  const box = toolbox({ registry, read: (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8')), engine: () => null });
+  await assert.rejects(box.call('list_entities', { kind: 'rules' }), (e) => e instanceof ContractError
+    && /the output schema of list_entities is not the one its checks were compiled from/.test(e.message));
+});
+
+test('an MCP client gets a contract failure as an internal error, never as a result', async () => {
+  const box = lying('en', (doc) => ({ ...doc, count: 'many' }));
+  const receive = session({ registry: boxes.en.registry, box });
+  await receive(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } }));
+  const reply = JSON.parse(await receive(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'list_entities', arguments: { kind: 'rules' } } })));
+  assert.equal(reply.error.code, -32603);
+  assert.match(reply.error.message, /outside its output schema/);
+  assert.equal(reply.result, undefined);
+});
+
+test('the compiled output checks are current and import nothing', async () => {
+  const { moduleFor, declared, OUT } = await import('./tool-outputs.mjs');
+  const text = moduleFor(declared());
+  assert.equal(fs.readFileSync(path.join(ROOT, OUT), 'utf8'), text);
+  assert.doesNotMatch(text, /\brequire\(|^import /m);
+  // Every declared tool has its check, and nothing else does.
+  const mod = await import(path.join(ROOT, OUT));
+  assert.deepEqual(Object.keys(mod.SCHEMAS).sort(), declared().map((t) => t.name).sort());
+  for (const t of declared()) assert.equal(typeof mod[t.name], 'function', t.name);
 });

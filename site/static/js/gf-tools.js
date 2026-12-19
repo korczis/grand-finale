@@ -7,6 +7,30 @@
 // A refusal the caller can act on, as opposed to a defect.
 export class ToolError extends Error {}
 
+// A tool's code broke its own contract: its result does not fit the tool's output schema, or the
+// registry's schema is not the one the checks were compiled from. A defect, never the caller's
+// fault and never a result; MCP answers it as an internal error, the console and WebMCP show it.
+export class ContractError extends Error {}
+
+// The output checks, compiled from registry/tools.toml by scripts/tool-outputs.mjs, loaded with the
+// first call so that a page that offers the tools carries none of their weight.
+let compiled = null;
+const outputs = () => (compiled ??= import('./gen/tool-outputs.mjs'));
+
+// Object keys sorted, so the registry's schema and the compiled one compare as data.
+export const canonical = (v) => (Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`
+    : JSON.stringify(v));
+
+// Where a result leaves its contract, without the result's own values.
+export async function outputProblem(tool, result) {
+  const { SCHEMAS, [tool.name]: check } = await outputs();
+  if (SCHEMAS[tool.name] !== canonical(tool.outputSchema)) return `the output schema of ${tool.name} is not the one its checks were compiled from`;
+  if (check(result)) return null;
+  const [e] = check.errors;
+  return `${tool.name} returned a result outside its output schema: ${e.instancePath || '/'} ${e.message}`;
+}
+
 // What a tool may read: the API, the recorded runs and their explanations.
 const READABLE = /^(?:api\/v1\/(?:cs|en)|sim|gen\/cases)\/[a-z0-9/.-]+\.json$/;
 
@@ -155,6 +179,8 @@ export function toolbox({ registry, read, engine }) {
       },
     });
     signal?.throwIfAborted();
+    const broken = await outputProblem(tool, result);
+    if (broken) throw new ContractError(broken);
     return result;
   };
   return { tools: registry.tools, call };
