@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // The output contract of the public tools (I0471), compiled once from the capability registry
-// (ADR 0025): the modules registry/capabilities.toml composes, then the records still in
-// registry/tools.toml.
+// (ADR 0025): the capabilities of the modules registry/capabilities.toml composes.
 //
 // Every tool's `output` is a JSON Schema. Ajv compiles all of them into one standalone ES module,
 // site/static/js/gen/tool-outputs.js, which imports nothing. gf-tools.js checks every result
@@ -38,14 +37,13 @@ export function moduleFor(tools) {
   ].join('\n');
 }
 
-/** What the registry declares now: every capability of the composed modules, in the composition's
- * order, then the records not yet moved out of registry/tools.toml. xtask's compiler refuses a
- * module the composition lists without its file, so a missing one is an error here too. */
+/** What the registry declares: every capability of the composed modules, in the composition's
+ * order. xtask's compiler refuses a module the composition lists without its file, so a missing
+ * one is an error here too. */
 export function declared(root = ROOT) {
   const read = (file) => parse(fs.readFileSync(path.join(root, file), 'utf8'));
   const { modules } = read('registry/capabilities.toml');
-  const composed = modules.flatMap((m) => read(`registry/capabilities/${m}.toml`).capability);
-  return [...composed, ...(read('registry/tools.toml').tool ?? [])];
+  return modules.flatMap((m) => read(`registry/capabilities/${m}.toml`).capability);
 }
 
 /* c8 ignore start -- the command line, run by the site build and the pre-commit hook */

@@ -215,8 +215,9 @@ test('each surface offers what the registry exposes on it, and a new capability 
   const mcp = toolbox({ registry: grown, read, engine, surface: 'mcp', modules });
   assert.ok(!mcp.tools.some((t) => t.name === 'echo_words'));
   await assert.rejects(mcp.call('echo_words', { words: 'hi' }), (e) => e instanceof ToolError && /there is no tool 'echo_words' here/.test(e.message));
-  // Every capability of the composed modules is offered on the surfaces it names, and only there.
-  for (const t of registry.tools.filter((x) => x.exposure)) {
+  // Every capability is offered on the surfaces it names, and only there.
+  assert.ok(registry.tools.every((x) => Array.isArray(x.exposure)));
+  for (const t of registry.tools) {
     for (const surface of ['console', 'webmcp', 'mcp']) {
       const offered = toolbox({ registry, read, engine, surface }).tools.some((x) => x.name === t.name);
       assert.equal(offered, t.exposure.includes(surface), `${t.name} on ${surface}`);
@@ -224,22 +225,23 @@ test('each surface offers what the registry exposes on it, and a new capability 
   }
 });
 
-test('the output contract is compiled from the composed modules and the unmoved records', async () => {
+test('the output contract is compiled from the composed modules alone, in their order', async () => {
   const { declared } = await import('./tool-outputs.mjs');
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-caps-'));
   const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
   write('registry/capabilities.toml', 'modules = ["b", "a"]\n');
   write('registry/capabilities/a.toml', '[[capability]]\nname = "from_a"\noutput = "{}"\n');
   write('registry/capabilities/b.toml', '[[capability]]\nname = "from_b"\noutput = "{}"\n');
-  write('registry/tools.toml', '[[tool]]\nname = "unmoved"\noutput = "{}"\n');
-  assert.deepEqual(declared(root).map((t) => t.name), ['from_b', 'from_a', 'unmoved']);
-  write('registry/tools.toml', '[[kind]]\nid = "rules"\n');
+  // A record left in the tools file is no capability: the generator refuses it (CAP021), and the
+  // output contract never compiles it.
+  write('registry/tools.toml', '[[tool]]\nname = "stray"\noutput = "{}"\n');
   assert.deepEqual(declared(root).map((t) => t.name), ['from_b', 'from_a']);
   write('registry/capabilities.toml', 'modules = ["c"]\n');
   assert.throws(() => declared(root), /ENOENT/);
   fs.rmSync(root, { recursive: true });
-  // The repository's own: every module capability comes before the unmoved records.
-  assert.equal(declared()[0].name, 'validate_plan');
+  // The repository's own, in the composition's order.
+  assert.deepEqual(declared().map((t) => t.name), boxes.en.registry.tools.map((t) => t.name));
+  assert.deepEqual(declared().map((t) => t.name), ['list_entities', 'get_entity', 'search_site', 'validate_plan', 'simulate_scenario', 'explain_run']);
 });
 
 test('a cancelled call stops', async () => {

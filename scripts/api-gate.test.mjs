@@ -133,6 +133,7 @@ test('the capability registry is published, holds its schema and agrees with eve
   finds(/^en\/tools.json: its fingerprint is not the registry's/, (t) => { t.docs['en/tools.json'].fingerprint = `sha256:${'1'.repeat(64)}`; });
   finds(/^capabilities.json: gf.m.gone is no tool of cs\/tools.json/, (t) => { t.docs['capabilities.json'].capabilities.push({ id: 'gf.m.gone', name: 'gone', version: 1 }); });
   finds(/^capabilities.json: gf.m.look is no tool of en\/tools.json/, (t) => { t.docs['en/tools.json'].tools[0].version = 2; });
+  finds(/^cs\/tools.json: tool look is no capability of the registry/, (t) => { t.docs['capabilities.json'].capabilities = []; });
   // An operation the engine's table does not make public is refused, whatever its name.
   finds(/tool look: it asks the engine to simulate/, (t) => { t.docs['capabilities.json'].operations[0].public = false; });
 });

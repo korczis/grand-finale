@@ -70,7 +70,6 @@ pub struct Capability {
     /// The public name: the tool's name in MCP, WebMCP and the console, and its handler's export.
     pub name: String,
     /// The contract's version. It rises with every change a caller can notice.
-    #[serde(default)]
     pub version: u32,
     /// The surfaces that offer it. A surface it does not name never offers it; none means it is
     /// offered nowhere yet.
@@ -91,8 +90,7 @@ pub struct Capability {
     /// The JSON Schema of the result: the normative contract, never read from a sample.
     pub output: String,
     pub param: Vec<Param>,
-    /// The module that declares it, from its file; empty for a record still in
-    /// `registry/tools.toml`, whose handler is still in `gf-tools.js`.
+    /// The module that declares it, from the name of its file.
     #[serde(skip)]
     pub module: String,
 }
@@ -162,11 +160,7 @@ impl Capability {
 
     /// The file that declares it.
     pub fn file(&self) -> String {
-        if self.module.is_empty() {
-            "registry/tools.toml".into()
-        } else {
-            format!("{CONTRACTS}/{}.toml", self.module)
-        }
+        format!("{CONTRACTS}/{}.toml", self.module)
     }
 }
 
@@ -195,6 +189,7 @@ impl Capability {
 /// | CAP018 | an alias on a surface that does not offer the capability, or where its tool name is its public name |
 /// | CAP019 | a capability its module's handler file does not export |
 /// | CAP020 | a handler file's export that no capability of its module declares |
+/// | CAP021 | a tool record in `registry/tools.toml`, outside every module |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -205,7 +200,7 @@ pub struct Finding {
 }
 
 impl Finding {
-    fn new(
+    pub(super) fn new(
         code: &'static str,
         file: impl Into<String>,
         capability: impl Into<String>,
@@ -316,7 +311,7 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
                     }
                     for name in written.iter().filter(|w| !declared.contains(&w.as_str())) {
                         let what = format!("{contracts} declares no {name}");
-                        let repair = "declare it, or move the helper to capabilities/shared.js";
+                        let repair = "declare it, or stop exporting it: a helper stays in its file";
                         findings.push(Finding::new(
                             "CAP020",
                             &handlers,
@@ -380,11 +375,7 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
     let mut names = BTreeSet::new();
     for c in caps {
         let file = c.file();
-        let who = if c.module.is_empty() {
-            c.name.clone()
-        } else {
-            c.id()
-        };
+        let who = c.id();
         let mut say = |code, what: String, repair: String| {
             out.push(Finding::new(
                 code,
@@ -439,64 +430,62 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
                 Some(_) => {}
             }
         }
-        if !c.module.is_empty() {
-            for s in c
-                .exposure
-                .iter()
-                .filter(|s| !SURFACES.contains(&s.as_str()))
-            {
-                let what = format!("there is no surface '{s}'");
+        for s in c
+            .exposure
+            .iter()
+            .filter(|s| !SURFACES.contains(&s.as_str()))
+        {
+            let what = format!("there is no surface '{s}'");
+            say(
+                "CAP006",
+                what,
+                format!("name one of: {}", SURFACES.join(", ")),
+            );
+        }
+        let surfaces: BTreeSet<&String> = c.exposure.iter().collect();
+        if surfaces.len() != c.exposure.len() {
+            let what = "it is offered on one surface twice".into();
+            say(
+                "CAP007",
+                what,
+                "name each surface that offers it once".into(),
+            );
+        }
+        for (surface, alias) in &c.alias {
+            if !SURFACES.contains(&surface.as_str()) {
+                let what = format!("there is no surface '{surface}'");
                 say(
                     "CAP006",
                     what,
                     format!("name one of: {}", SURFACES.join(", ")),
                 );
-            }
-            let surfaces: BTreeSet<&String> = c.exposure.iter().collect();
-            if surfaces.len() != c.exposure.len() {
-                let what = "it is offered on one surface twice".into();
+            } else if NAMED.contains(&surface.as_str()) {
+                let what = format!("an alias on {surface}, where its tool name is its name");
                 say(
-                    "CAP007",
+                    "CAP018",
                     what,
-                    "name each surface that offers it once".into(),
+                    format!("drop the alias {surface} = \"{alias}\""),
+                );
+            } else if !c.exposure.contains(surface) {
+                let what = format!("an alias on {surface}, which does not offer it");
+                say(
+                    "CAP018",
+                    what,
+                    format!("offer it on {surface}, or drop the alias"),
                 );
             }
-            for (surface, alias) in &c.alias {
-                if !SURFACES.contains(&surface.as_str()) {
-                    let what = format!("there is no surface '{surface}'");
-                    say(
-                        "CAP006",
-                        what,
-                        format!("name one of: {}", SURFACES.join(", ")),
-                    );
-                } else if NAMED.contains(&surface.as_str()) {
-                    let what = format!("an alias on {surface}, where its tool name is its name");
-                    say(
-                        "CAP018",
-                        what,
-                        format!("drop the alias {surface} = \"{alias}\""),
-                    );
-                } else if !c.exposure.contains(surface) {
-                    let what = format!("an alias on {surface}, which does not offer it");
-                    say(
-                        "CAP018",
-                        what,
-                        format!("offer it on {surface}, or drop the alias"),
-                    );
-                }
-                if !capability_name(alias) {
-                    let repair = "use lower-case letters, digits and _, at most 64".into();
-                    say(
-                        "CAP002",
-                        format!("alias '{alias}': not a tool name"),
-                        repair,
-                    );
-                }
+            if !capability_name(alias) {
+                let repair = "use lower-case letters, digits and _, at most 64".into();
+                say(
+                    "CAP002",
+                    format!("alias '{alias}': not a tool name"),
+                    repair,
+                );
             }
-            if c.version < 1 {
-                let what = "its contract version is below 1".into();
-                say("CAP008", what, "start at version = 1".into());
-            }
+        }
+        if c.version < 1 {
+            let what = "its contract version is below 1".into();
+            say("CAP008", what, "start at version = 1".into());
         }
         for p in &c.param {
             if !TYPES.contains(&p.ty.as_str()) {
@@ -853,20 +842,6 @@ mod tests {
         assert_eq!(codes(&loaded.findings), ["CAP019", "CAP020"], "{said:?}");
         assert!(said[0].contains("exports no validate_plan"), "{said:?}");
         assert!(said[1].contains("declares no other"), "{said:?}");
-    }
-
-    #[test]
-    fn a_record_still_in_the_tools_file_is_named_by_its_name() {
-        let mut c = load(Path::new(REPO)).unwrap().capabilities.remove(0);
-        c.module.clear();
-        c.exposure.clear();
-        c.version = 0;
-        assert_eq!(c.file(), "registry/tools.toml");
-        assert_eq!(check(&[c.clone()]), vec![]);
-        c.name = "Bad".into();
-        assert!(check(&[c]).iter().any(|f| f
-            .to_string()
-            .starts_with("CAP002 registry/tools.toml: Bad:")));
     }
 
     #[test]

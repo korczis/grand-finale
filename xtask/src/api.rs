@@ -51,9 +51,9 @@ const LAYOUT: [&str; 14] = [
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ToolsFile {
-    /// Records not yet moved into a capability module; I0480 moves them all.
+    /// A tool record left here, outside every module: read only to be refused (CAP021).
     #[serde(default)]
-    tool: Vec<Capability>,
+    tool: Vec<toml::Value>,
     kind: Vec<EntryKind>,
     page_kinds: BTreeMap<String, String>,
     pub page: Lang<PageText>,
@@ -116,9 +116,8 @@ pub fn load(root: &Path) -> Result<ToolsFile, String> {
     let loaded = capabilities::load(root)?;
     file.modules = loaded.modules;
     file.capabilities = loaded.capabilities;
-    // Records still in the tools file follow the modules' until they move (I0480).
-    file.capabilities.append(&mut file.tool);
     let mut problems: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
+    problems.extend(strays(&file.tool).iter().map(ToString::to_string));
     problems.extend(check(&file));
     if problems.is_empty() {
         Ok(file)
@@ -128,6 +127,30 @@ pub fn load(root: &Path) -> Result<ToolsFile, String> {
             problems.join("\n  ")
         ))
     }
+}
+
+/// A tool declared in the tools file, outside every module: no surface would offer it, so it is
+/// refused with the place it belongs (ADR 0025).
+fn strays(records: &[toml::Value]) -> Vec<capabilities::Finding> {
+    records
+        .iter()
+        .map(|r| {
+            let name = r
+                .get("name")
+                .and_then(toml::Value::as_str)
+                .unwrap_or("a tool");
+            capabilities::Finding::new(
+                "CAP021",
+                FILE,
+                name,
+                "a [[tool]] record outside every module is not read",
+                format!(
+                    "declare it as a [[capability]] of its module under {}/",
+                    capabilities::CONTRACTS
+                ),
+            )
+        })
+        .collect()
 }
 
 fn check(file: &ToolsFile) -> Vec<String> {
@@ -562,7 +585,6 @@ fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
         .tools
         .capabilities
         .iter()
-        .filter(|t| !t.module.is_empty())
         .map(|t| {
             let mut input = input(ctx, kinds, t, "en");
             for p in input["properties"]
@@ -598,11 +620,34 @@ fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
         "schema": "grand-finale.capabilities/v1", "modules": reg.tools.modules,
         "surfaces": SURFACES, "operations": operations, "capabilities": caps,
     });
-    let fingerprint =
-        gf_model::canonical::digest_value(&compiled).expect("JSON of strings and integers");
+    let fingerprint = fingerprint(&compiled);
     let mut out = compiled;
     out["fingerprint"] = json!(fingerprint);
     out
+}
+
+/// The registry's fingerprint (ADR 0025 decision 6): SHA-256 over GF-CJ1 of the compiled registry
+/// with each list in one order (modules by name, operations by name, capabilities by id). The order
+/// in which modules are composed, their files are read or their capabilities are declared changes
+/// nothing, and the registry holds no path or other fact of the machine; a fact a caller can notice
+/// changes it.
+fn fingerprint(compiled: &Value) -> String {
+    let mut c = compiled.clone();
+    let sort = |list: &mut Value, key: Option<&str>| {
+        if let Some(items) = list.as_array_mut() {
+            let of = |v: &Value| {
+                key.map_or(v, |k| &v[k])
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_owned()
+            };
+            items.sort_by_key(of);
+        }
+    };
+    sort(&mut c["modules"], None);
+    sort(&mut c["operations"], Some("op"));
+    sort(&mut c["capabilities"], Some("id"));
+    gf_model::canonical::digest_value(&c).expect("JSON of strings and integers")
 }
 
 /// The tools in one language: what the browser, the console and the MCP server all read.
@@ -626,13 +671,11 @@ fn tools(ctx: &mut Ctx, kinds: &[EntryKind], lang: &str) -> Value {
                 },
                 "engine": t.engine, "example": example(t, lang),
             });
-            if !t.module.is_empty() {
-                d["id"] = json!(t.id());
-                d["version"] = json!(t.version);
-                d["module"] = json!(t.module);
-                d["behavior"] = t.behavior();
-                d["exposure"] = json!(t.exposure);
-            }
+            d["id"] = json!(t.id());
+            d["version"] = json!(t.version);
+            d["module"] = json!(t.module);
+            d["behavior"] = t.behavior();
+            d["exposure"] = json!(t.exposure);
             d
         })
         .collect();
@@ -803,6 +846,11 @@ fn schemas(
             "annotations",
             "engine",
             "example",
+            "id",
+            "version",
+            "module",
+            "behavior",
+            "exposure",
         ],
         json!({
             "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"}, "title": text(), "description": text(),
@@ -1161,7 +1209,7 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
             .tools
             .capabilities
             .iter()
-            .filter(|t| t.module.is_empty() || t.exposure.iter().any(|s| s == "console"))
+            .filter(|t| t.exposure.iter().any(|s| s == "console"))
             .map(|t| {
                 let tt = pick(lang, &t.cs, &t.en);
                 let params: Vec<Value> = t
@@ -1185,9 +1233,8 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
                     .collect();
                 let types: BTreeMap<&str, &str> =
                     t.param.iter().map(|p| (p.name.as_str(), p.ty.as_str())).collect();
-                let id = (!t.module.is_empty()).then(|| t.id());
                 json!({"name": t.name, "title": tt.title, "description": tt.description,
-                       "id": id, "version": (!t.module.is_empty()).then_some(t.version),
+                       "id": t.id(), "version": t.version,
                        "params": params, "types": types, "example": example(t, lang)})
             })
             .collect();
@@ -1324,6 +1371,73 @@ mod tests {
         for op in ["sign_test", "test_public_key", "safety_sign_test"] {
             let said = refusal(|f| f.capabilities[0].engine = vec![op.into()]);
             assert!(said.contains(&format!("engine operation '{op}'")), "{said}");
+        }
+    }
+
+    #[test]
+    fn every_tool_is_a_capability_of_a_module_and_a_stray_record_is_refused() {
+        let f = file();
+        assert!(f.tool.is_empty(), "registry/tools.toml declares no tool");
+        let names: Vec<String> = f.capabilities.iter().map(Capability::id).collect();
+        assert_eq!(
+            names,
+            [
+                "gf.catalog.list_entities",
+                "gf.catalog.get_entity",
+                "gf.catalog.search_site",
+                "gf.plan.validate_plan",
+                "gf.simulation.simulate_scenario",
+                "gf.simulation.explain_run",
+            ]
+        );
+        let records: toml::Value =
+            toml::from_str("[[tool]]\nname = \"look\"\n[[tool]]\nengine = []\n").unwrap();
+        let said: Vec<String> = strays(records["tool"].as_array().unwrap())
+            .iter()
+            .map(ToString::to_string)
+            .collect();
+        assert_eq!(said.len(), 2);
+        assert!(
+            said[0].starts_with("CAP021 registry/tools.toml: look: a [[tool]] record outside")
+                && said[0].ends_with("its module under registry/capabilities/"),
+            "{said:?}"
+        );
+        assert!(
+            said[1].starts_with("CAP021 registry/tools.toml: a tool:"),
+            "{said:?}"
+        );
+    }
+
+    /// ADR 0025 decision 6 and I0480: the fingerprint changes with a fact a caller can notice, and
+    /// with nothing else: not the order of the modules, of their files or of their records, and
+    /// not the machine, whose paths the registry never holds.
+    #[test]
+    fn the_fingerprint_follows_the_facts_and_not_their_order() {
+        let (docs, _, _) = built();
+        let published = &docs[&format!("{ROOT}capabilities.json")];
+        let mut compiled = published.clone();
+        compiled.as_object_mut().unwrap().remove("fingerprint");
+        let own = fingerprint(&compiled);
+        assert_eq!(published["fingerprint"], json!(own));
+        assert!(own.starts_with("sha256:") && own.len() == 71, "{own}");
+        let mut turned = compiled.clone();
+        for list in ["modules", "operations", "capabilities"] {
+            turned[list].as_array_mut().unwrap().reverse();
+        }
+        assert_ne!(turned, compiled);
+        assert_eq!(fingerprint(&turned), own);
+        let mut changed = compiled.clone();
+        changed["capabilities"][0]["version"] = json!(2);
+        assert_ne!(fingerprint(&changed), own);
+        let text = compiled.to_string();
+        let repo = std::fs::canonicalize(REPO).unwrap();
+        assert!(!text.contains(repo.to_str().unwrap()) && !text.contains("/Users/"));
+        // Every language's tools repeat it.
+        for lang in LANGS {
+            assert_eq!(
+                docs[&format!("{ROOT}{lang}/tools.json")]["fingerprint"],
+                json!(own)
+            );
         }
     }
 

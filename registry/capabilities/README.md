@@ -14,7 +14,8 @@ order their capabilities are offered. A capability is one `[[capability]]` recor
 contract `version`, the surfaces it is offered on (`exposure`: `console`, `webmcp`, `mcp`, `http`,
 `cli`), an `alias` where a surface names it otherwise (`http`, `cli`), the engine operations its
 handler may ask for, its texts in both languages, its example, arguments and the JSON Schema of its
-result. Its id, `gf.<module>.<name>`, and its behaviour are derived.
+result. An argument's `fill` takes its allowed values from the site (`kinds`, `langs` or `scenarios`).
+Its id, `gf.<module>.<name>`, and its behaviour are derived.
 
 `cargo xtask gen` compiles the modules with `xtask/src/capabilities.rs`. Each conflict is refused
 with its code (`CAP001` to `CAP020`, listed there): a duplicate name or alias, an engine operation
@@ -29,6 +30,8 @@ handlers, `site/static/js/gen/capabilities.js`.
 
 | File | What it is |
 |---|---|
+| [catalog.toml](catalog.toml) | The catalog module (ADR 0025): what a tool may read from the site's published entries, in either language. |
 | [plan.toml](plan.toml) | The plan module (ADR 0025): what a tool may ask about a plan the caller hands over. |
+| [simulation.toml](simulation.toml) | The simulation module (ADR 0025): what a tool may ask about the published scenarios. |
 
 <!-- readme-index:end -->

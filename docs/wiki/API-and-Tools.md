@@ -3,12 +3,11 @@
 Everything the site publishes is also data, and the simulator behind it can be called. One registry
 declares the tools (ADR 0025): each tool is a capability, declared once in its module under
 [`registry/capabilities/`](https://github.com/korczis/grand-finale/tree/main/registry/capabilities)
-and composed by
-[`registry/capabilities.toml`](https://github.com/korczis/grand-finale/blob/main/registry/capabilities.toml);
-the tools not yet moved there are still records of
-[`registry/tools.toml`](https://github.com/korczis/grand-finale/blob/main/registry/tools.toml), which
-also holds the API page's words. Three surfaces offer them, each exactly what the registry exposes
-on it. The reader's page, with a form for every tool:
+(`catalog`, `plan`, `simulation`) and composed by
+[`registry/capabilities.toml`](https://github.com/korczis/grand-finale/blob/main/registry/capabilities.toml).
+[`registry/tools.toml`](https://github.com/korczis/grand-finale/blob/main/registry/tools.toml) holds
+the API page's words and the kinds of documents, and declares no tool. Three surfaces offer the
+tools, each exactly what the registry exposes on it. The reader's page, with a form for every tool:
 <https://korczis.github.io/grand-finale/en/api/>.
 
 | Surface | What it is | Code |

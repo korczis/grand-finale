@@ -55,9 +55,7 @@
     {%- for t in ex.tools %}
     <article id="tool-{{ t.name }}" class="{{ card }}" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
       <h3 id="tool-{{ t.name }}-h" class="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold text-heading">{{ t.title }} <code class="text-sm font-normal text-body-subtle">{{ t.name }}</code></h3>
-      {%- if t.id %}
       <p class="mt-1 text-sm text-body-subtle" data-capability="{{ t.id }}">{{ w.capability }} <code>{{ t.id }}</code>, {{ w.contract_version }} {{ t.version }}</p>
-      {%- endif %}
       <p class="mt-2 text-base text-body">{{ t.description }}</p>
       <form class="mt-4 grid gap-4 md:grid-cols-2" @submit.prevent="run()">
         {%- for p in t.params %}

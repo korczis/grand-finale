@@ -16,8 +16,8 @@ export class ToolError extends Error {}
 // fault and never a result; MCP answers it as an internal error, the console and WebMCP show it.
 export class ContractError extends Error {}
 
-// The output checks, compiled from registry/tools.toml by scripts/tool-outputs.mjs, loaded with the
-// first call so that a page that offers the tools carries none of their weight.
+// The output checks, compiled from the capability registry by scripts/tool-outputs.mjs, loaded with
+// the first call so that a page that offers the tools carries none of their weight.
 let compiled = null;
 const outputs = () => (compiled ??= import('./gen/tool-outputs.js'));
 
@@ -72,92 +72,20 @@ export function problems(schema, args) {
   return out;
 }
 
-// Letter case and accents do not matter when searching.
-const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+// Every handler by its capability's name: the exports of the composed modules.
+const handlersOf = (modules) => Object.assign({}, ...Object.values(modules));
 
-async function playScenario(id, until, { read, ask }) {
-  const run = await read(`sim/${id}.json`);
-  const { trace } = await ask('simulate', { plan: run.plan, scenario: run.scenario, ...(until && { until }) });
-  return { run, trace, same: trace.trace_digest === run.expect.trace_digest };
-}
-
-const item = async (kind, id, lang, read) => (await read(`api/v1/${lang}/${kind}/index.json`)).items.find((i) => i.id === id);
-
-// The handlers not yet moved into their modules (I0480).
-const UNMOVED = {
-  async list_entities({ kind, lang }, { read }) {
-    const { count, items } = await read(`api/v1/${lang}/${kind}/index.json`);
-    return { kind, lang, count, items };
-  },
-
-  async get_entity({ kind, id, lang }, { read, refuse }) {
-    if (!await item(kind, id, lang, read)) refuse(`there is no '${id}' among ${kind}; list_entities gives their ids`);
-    return read(`api/v1/${lang}/${kind}/${id}.json`);
-  },
-
-  async search_site({ query, kind, limit = 20, lang }, { read }) {
-    const words = plain(query).split(/\s+/).filter(Boolean);
-    const { items } = await read(`api/v1/${lang}/index.json`);
-    const inTitle = (i) => words.every((w) => plain(i.title).includes(w));
-    const found = items.filter((i) => (!kind || i.kind === kind)
-      && words.every((w) => plain(`${i.title} ${i.description} ${i.id}`).includes(w)));
-    const ranked = [...found.filter(inTitle), ...found.filter((i) => !inTitle(i))];
-    return { query, lang, count: found.length, items: ranked.slice(0, limit) };
-  },
-
-  async simulate_scenario({ scenario, until, lang }, ctx) {
-    const { trace, same } = await playScenario(scenario, until, ctx);
-    return {
-      scenario,
-      plan: trace.plan,
-      plan_digest: trace.plan_digest,
-      trace_digest: trace.trace_digest,
-      as_published: until ? null : same,
-      now: trace.now,
-      state: trace.status.state,
-      reason: trace.status.reason,
-      cycles: trace.cycles.map(({ cycle, result }) => ({ cycle, result })),
-      simulated_effects: trace.intents.map(({ at, cycle, kind, reason }) => ({ at, cycle, kind, reason })),
-      url: (await item('scenarios', scenario, lang, ctx.read)).url,
-    };
-  },
-
-  async explain_run({ scenario, lang }, ctx) {
-    const { trace, same } = await playScenario(scenario, '', ctx);
-    if (!same) ctx.refuse(`the run of ${scenario} differs from the explained one (${trace.trace_digest}), so its explanation does not apply`);
-    const [told, shown, rules] = await Promise.all([
-      ctx.read(`gen/cases/${scenario}.${lang}.json`),
-      item('scenarios', scenario, lang, ctx.read),
-      ctx.read(`api/v1/${lang}/rules/index.json`),
-    ]);
-    const step = (s) => {
-      const rule = s.rule && rules.items.find((r) => r.url.endsWith(`/${s.rule.path}`));
-      return {
-        n: s.n, at: s.at, offset: s.offset, what: s.label, where: s.node_name, then: s.then, who_can_step_in: s.intervene,
-        engine_rule: s.engine_rule, ...(rule && { rule: { title: rule.title, url: rule.url } }),
-      };
-    };
-    return { scenario, title: told.title, end: told.end_label, trace_digest: trace.trace_digest, decided: step(told.decided), steps: told.steps.map(step), url: shown.url };
-  },
-};
-
-// Every handler by its capability's name: the composed modules' exports, then the unmoved ones.
-const handlersOf = (modules) => Object.assign({}, ...Object.values(modules), UNMOVED);
-
-// Whether the registry offers a tool on a surface. A record not yet moved into a module carries no
-// exposure and is offered on every surface, as before (I0480 moves them all).
-const offeredOn = (tool, surface) => !tool.exposure || tool.exposure.includes(surface);
-
-// The tools of one tools.json offered on one surface (`console`, `webmcp` or `mcp`), ready to call.
-// Every declared tool has its code and every piece of code is declared, or nothing is offered at
-// all. `modules` is the composition, given by the tests; a new capability changes no line here.
+// The tools of one tools.json offered on one surface (`console`, `webmcp` or `mcp`), ready to call:
+// exactly those whose exposure names it. Every declared tool has its code and every piece of code
+// is declared, or nothing is offered at all. `modules` is the composition, given by the tests; a new
+// capability changes no line here.
 export function toolbox({ registry, read, engine, surface, modules = MODULES }) {
   if (!['console', 'webmcp', 'mcp'].includes(surface)) throw new Error(`gf-tools: no surface '${surface}'`);
   const HANDLERS = handlersOf(modules);
   const declared = registry.tools.map((t) => t.name).sort().join(' ');
   const written = Object.keys(HANDLERS).sort().join(' ');
   if (declared !== written) throw new Error(`gf-tools: declared tools (${declared}) are not the written ones (${written})`);
-  const tools = registry.tools.filter((t) => offeredOn(t, surface));
+  const tools = registry.tools.filter((t) => t.exposure.includes(surface));
   const call = async (name, args = {}, { signal } = {}) => {
     const tool = tools.find((t) => t.name === name);
     if (!tool) throw new ToolError(`there is no tool '${name}' here`);

@@ -2,4 +2,4 @@
 # contract file registry/capabilities/<module>.toml and its handler file
 # site/static/js/capabilities/<module>.js; adding one is those two files and its name here.
 # `cargo xtask gen` composes the handlers into site/static/js/gen/capabilities.js from this list.
-modules = ["plan"]
+modules = ["catalog", "plan", "simulation"]

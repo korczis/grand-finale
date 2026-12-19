@@ -106,6 +106,9 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
       const t = tools?.tools?.find((x) => x.name === c.name);
       if (!t || t.id !== c.id || t.version !== c.version) say('capabilities.json', `${c.id} is no tool of ${lang}/tools.json`);
     }
+    for (const t of registry ? tools?.tools ?? [] : []) {
+      if (!registry.capabilities?.some((c) => c.id === t.id)) say(`${lang}/tools.json`, `tool ${t.name} is no capability of the registry`);
+    }
   }
 
   for (const [file, doc] of docs) {

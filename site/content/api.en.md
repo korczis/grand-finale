@@ -253,32 +253,11 @@ path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
 [[extra.tools]]
-description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
-id = "gf.plan.validate_plan"
-name = "validate_plan"
-title = "Check a plan"
-version = 1
-
-[extra.tools.example]
-plan = "{}"
-
-[[extra.tools.params]]
-help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
-label = "Plan (JSON)"
-max_length = 200000
-name = "plan"
-options = []
-required = true
-type = "plan"
-value = "{}"
-
-[extra.tools.types]
-plan = "plan"
-
-[[extra.tools]]
 description = "Lists every entry of one kind (rules or connectors, say) with its title, description and the address of its page."
+id = "gf.catalog.list_entities"
 name = "list_entities"
 title = "List the entries"
+version = 1
 
 [extra.tools.example]
 kind = "rules"
@@ -360,8 +339,10 @@ lang = "string"
 
 [[extra.tools]]
 description = "Returns the whole document of one entry: what its page says, links to related entries and the page's address in both languages."
+id = "gf.catalog.get_entity"
 name = "get_entity"
 title = "Read one entry"
+version = 1
 
 [extra.tools.example]
 id = "hold-and-stand-down"
@@ -455,8 +436,10 @@ lang = "string"
 
 [[extra.tools]]
 description = "Finds the entries whose title, description or id holds every word you give. Letter case and accents do not matter."
+id = "gf.catalog.search_site"
 name = "search_site"
 title = "Search"
+version = 1
 
 [extra.tools.example]
 query = "quorum"
@@ -558,9 +541,34 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
+description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
+id = "gf.plan.validate_plan"
+name = "validate_plan"
+title = "Check a plan"
+version = 1
+
+[extra.tools.example]
+plan = "{}"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+required = true
+type = "plan"
+value = "{}"
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
 description = "Runs one of the sample scenarios through the real engine. Returns how it ended, what the plan would do (simulated) and the digest of the run, which must equal the command line's. Nothing is sent anywhere."
+id = "gf.simulation.simulate_scenario"
 name = "simulate_scenario"
 title = "Run a scenario"
+version = 1
 
 [extra.tools.example]
 scenario = "late-confirmation"
@@ -676,8 +684,10 @@ until = "string"
 
 [[extra.tools]]
 description = "Runs a scenario and says step by step in plain words what happened, which rule decided and who could still step in. It explains only when the digest of the run matches."
+id = "gf.simulation.explain_run"
 name = "explain_run"
 title = "Explain a run"
+version = 1
 
 [extra.tools.example]
 scenario = "late-confirmation"

@@ -21,6 +21,8 @@ capability changes no line of `gf-tools.js`, `gf-console.js`, `gf-webmcp.js` or
 
 | File | What it is |
 |---|---|
+| [catalog.js](catalog.js) | The catalog module (ADR 0025): what a tool may read from the site's published entries. |
 | [plan.js](plan.js) | The plan module (ADR 0025): what a tool may ask about a plan the caller hands over. |
+| [simulation.js](simulation.js) | The simulation module (ADR 0025): what a tool may ask about the published scenarios. |
 
 <!-- readme-index:end -->
