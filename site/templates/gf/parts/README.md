@@ -15,6 +15,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 |---|---|
 | [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
+| [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
@@ -27,7 +28,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [record_table.html](record_table.html) | The engine's own record of a run, for engineers: each step with its exact time, kind, rule id and detail, as one table that never scrolls sideways. |
-| [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the run's own flowchart (never the plan's, which many runs share), the controls and the timeline of the run, all on one step. |
+| [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the run's own flowchart (never the plan's, which many runs share), the controls above it on a phone and beside it from lg, and the timeline of the run, all on one step. |
 | [session.html](session.html) | A safety session minute by minute (registry/sessions.toml, xtask/src/sessions.rs, component gfSession in js/gf-session.js): what can happen on the way, the position on the agreed route, the state and who is told what. |
 | [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
