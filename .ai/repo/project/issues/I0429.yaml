@@ -1,0 +1,23 @@
+id: I0429
+milestone: M017
+title: "Bounded sessions and expiring effects for semantics 2 plans"
+slug: bounded-sessions
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Give a defensive plan a one-off or bounded schedule (D05, D08) and an effect an expiry the engine enforces (D20), or move them to the Safety Session model and the connector effect types of I0302."
+why: "D05 (I0407) and D08 (I0410) describe a time-bounded session but repeat every 14 days; D20 (I0422) needs an expiry no effect carries."
+scope:
+  - "crates/gf-model/src/plan.rs"
+  - "crates/gf-engine/src/eval.rs"
+  - "xtask/src/fixtures.rs"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A bounded session ends and is tested"
+  - "An expired instruction is refused at runtime"
+validation:
+  - "cargo test -p gf-engine -p gf-model"
+evidence_required:
+  - "the red test of the gap and its pinned run"
+created_at: 2026-12-19
+updated_at: 2026-12-19

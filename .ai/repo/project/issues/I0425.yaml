@@ -1,0 +1,25 @@
+id: I0425
+milestone: M017
+title: "A duress reply that cannot be told from a confirmation on the wire"
+slug: sealed-duress-proof
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Design and implement a duress proof that only the evaluator can tell from a confirmation (a sealed proof, or a memorised secret not derivable from the plan), so that someone holding the device and the plan cannot tell the replies apart by verifying the signature against both statements."
+why: "Review B1: under ADR 0019 decision 3 the signature verifies against exactly one of gf.confirm/v1 and gf.duress/v1 under the plan's public key; the principal's view is equal, the wire message is not."
+scope:
+  - "crates/gf-model/src/evidence.rs"
+  - "crates/gf-model/src/crypto.rs"
+  - "crates/gf-engine/src/eval.rs"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A test holds a duress reply and a confirmation indistinguishable to a verifier holding the plan"
+  - "ADR 0019 decision 3 no longer states the wire limit"
+  - "No page claims undetectability before this lands"
+validation:
+  - "cargo test -p gf-engine -p gf-model"
+evidence_required:
+  - "the red test of the gap and its pinned run"
+created_at: 2026-12-19
+updated_at: 2026-12-19

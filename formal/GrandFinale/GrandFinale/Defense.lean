@@ -18,10 +18,23 @@ definition here names the Rust function it abstracts, and every theorem is about
   for the cycle (the engine counts a friend once and refuses an unlisted one).
 
 **What it does not cover.** The Rhai policies, the channel health and late outages (modelled for
-semantics 1 in `Health.lean`), the coordination rounds themselves (`agreed` is taken as given),
-the acknowledgments under `revocation: required`, the simulator, and every real carrier: all
-carriers are simulated and every real adapter is inert. A theorem here proves a property of this
-model; it is not a claim that the product is formally safe.
+semantics 1 in `Health.lean`), the coordination rounds themselves (`agreed` is taken as given:
+coordinator agreement is an assumption here, not a result), the acknowledgments under
+`revocation: required`, the simulator, and every real carrier: all carriers are simulated and
+every real adapter is inert. A theorem here proves a property of this model; it is not a claim
+that the product is formally safe.
+
+**Limits after the security review of I0400**, each held by a Rust test instead:
+- Unforgeable proofs say nothing about indistinguishability: on the wire a signature verifies
+  against exactly one of the two statements (ADR 0019 decision 3, I0425). The duress reply's
+  sealed track and the equality of `principal_view` are tested in `defense.rs`, not modelled.
+- A code is modelled as a proof like a signature; `checkResponse` takes the channel's kind, and a
+  duress reply counts only on a signature channel.
+- Revisions (`validate_revision`), the freshness of a revocation and its binding to the plan id,
+  the principal's self-revocation as a lock, and a principal-signed revocation read as a
+  stand-down on a duress track are not modelled.
+- The rule that an action on a duress path takes only a corroborated stand-down is the
+  validator's (`needs_corroborated_stand_down`); `gates` here asks only for some rule.
 -/
 
 namespace GrandFinale
@@ -60,10 +73,11 @@ inductive Reply where
 
 /-- `eval.rs` `Ev::check_response`: the bindings first, then the proof against the confirmation,
 then, where the window takes one, against the duress statement. -/
-def checkResponse (expected : Ctx) (takesDuress : Bool) (claimed : Ctx) (p : Proof) : Reply :=
+def checkResponse (expected : Ctx) (takesDuress signed : Bool) (claimed : Ctx) (p : Proof) :
+    Reply :=
   if claimed = expected then
     if p = ⟨.confirm, expected⟩ then .confirmed
-    else if takesDuress = true ∧ p = ⟨.duress, expected⟩ then .duress
+    else if takesDuress = true ∧ signed = true ∧ p = ⟨.duress, expected⟩ then .duress
     else .refused
   else .refused
 
@@ -71,6 +85,7 @@ inductive Notice where
   | sos
   | contactLost
   | duress
+  | unverified
   deriving DecidableEq, Repr
 
 /-- The effects of a plan: a class A notice, a class C release, a class D publication. -/
@@ -106,7 +121,8 @@ def allowed : Eff → Path → Bool
   | .notice .duress, p => p.duress && !p.sos && !p.unknown
   | .notice .sos, p => p.sos && !p.unknown
   | .notice .contactLost, p => p.elapsed && !p.sos && !p.unknown
-  | .release, p => !p.sos && !p.unknown && (p.duress || (p.elapsed && p.met))
+  | .notice .unverified, p => p.unknown && !p.sos && !p.duress
+  | .release, p => !p.sos && !p.unknown && p.met && (p.duress || p.elapsed)
   | .publish, p => !p.sos && !p.duress && !p.unknown && p.elapsed && p.met
 
 inductive StandDown where
@@ -312,12 +328,14 @@ theorem inv016_no_defensive_effect_without_authorization {a : Action} {r : Run} 
                 rcases hx with hx | hx <;> cases hx
   · cases h
 
-/-- **INV-017 A duress reply never publishes (S1b), an SOS only warns, unknown never acts.**
+/-- **INV-017 A duress reply never publishes (S1b), an SOS only warns, unknown only says so.**
 Models `crates/gf-model/src/validate.rs` fn `path_refusal` (and its runtime twin in
-`Ev::action`): on a path through `duress` the effect is class A or C, never D; on a path through
-`sos` it is class A; a path through `unknown` reaches nothing. -/
+`Ev::action`): on a path through `duress` the effect is class A or C, never D, and class C only
+through the friends' quorum; on a path through `sos` it is class A; a path through `unknown`
+reaches only the class A notice that contact cannot be verified. -/
 theorem inv017_duress_never_publishes {e : Eff} {p : Path} (h : allowed e p = true) :
-    (p.duress = true → e.cls ≠ .d) ∧ (p.sos = true → e.cls = .a) ∧ p.unknown = false := by
+    (p.duress = true → e.cls ≠ .d) ∧ (p.duress = true → e.cls = .c → p.met = true) ∧
+    (p.sos = true → e.cls = .a) ∧ (p.unknown = true → e = .notice .unverified) := by
   cases e with
   | notice r =>
     cases r <;> simp_all [allowed, Eff.cls]
@@ -328,19 +346,24 @@ theorem inv017_duress_never_publishes {e : Eff} {p : Path} (h : allowed e p = tr
 Models `crates/gf-engine/src/eval.rs` fn `Ev::check_response`: a reply whose bindings differ
 from the challenge (another plan digest, cycle, nonce, purpose, channel, verifier or expiry) is
 refused, so is a proof made for another context, a window that agreed no duress reply never
-reads one, and a confirmation's proof is never read as duress. -/
-theorem inv018_wrong_context_is_refused (expected claimed : Ctx) (d : Bool) (p : Proof) :
-    (claimed ≠ expected → checkResponse expected d claimed p = .refused) ∧
-    (p.ctx ≠ expected → checkResponse expected d claimed p = .refused) ∧
-    checkResponse expected false claimed p ≠ .duress ∧
-    (p.stmt = .confirm → checkResponse expected d claimed p ≠ .duress) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+reads one, a code channel never carries one, and a confirmation's proof is never read as
+duress. -/
+theorem inv018_wrong_context_is_refused (expected claimed : Ctx) (d s : Bool) (p : Proof) :
+    (claimed ≠ expected → checkResponse expected d s claimed p = .refused) ∧
+    (p.ctx ≠ expected → checkResponse expected d s claimed p = .refused) ∧
+    checkResponse expected false s claimed p ≠ .duress ∧
+    checkResponse expected d false claimed p ≠ .duress ∧
+    (p.stmt = .confirm → checkResponse expected d s claimed p ≠ .duress) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro h
     simp [checkResponse, h]
   · intro h
     have h1 : p ≠ ⟨.confirm, expected⟩ := fun h' => h (by rw [h'])
     have h2 : p ≠ ⟨.duress, expected⟩ := fun h' => h (by rw [h'])
     simp [checkResponse, h1, h2]
+  · unfold checkResponse
+    by_cases h1 : claimed = expected <;> by_cases h2 : p = ⟨.confirm, expected⟩ <;>
+      simp [h1, h2]
   · unfold checkResponse
     by_cases h1 : claimed = expected <;> by_cases h2 : p = ⟨.confirm, expected⟩ <;>
       simp [h1, h2]
@@ -447,7 +470,7 @@ namespace Defense
 
 def ctx0 : Ctx := ⟨1, 0, 7, 3, 2, 1, 604800⟩
 
-def duressPath : Path := ⟨false, false, false, false, true⟩
+def duressPath : Path := ⟨false, true, false, false, true⟩
 
 def toLawyer : Action := ⟨.release, some .plain, false⟩
 
@@ -459,7 +482,7 @@ def run0 : Run :=
 end Defense
 
 theorem defense_witness_duress_reply :
-    checkResponse ctx0 true ctx0 ⟨.duress, ctx0⟩ = .duress := by decide
+    checkResponse ctx0 true true ctx0 ⟨.duress, ctx0⟩ = .duress := by decide
 
 theorem defense_witness_effect :
     act toLawyer run0 200000 = .effected 176400 := by decide
