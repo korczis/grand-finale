@@ -1,0 +1,31 @@
+id: I0233
+milestone: M008
+title: "Every social card is a PNG, and no picture of the site is a JPEG"
+slug: cards-are-png
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The 1200x630 card of every page is a PNG with a palette of 256 colours at the address the site always used, a check refuses a JPEG among the tracked files and in the built site, and every page also names its theme colour."
+why: "The owner, 2026-12-19: 'nikde nechceme jpeh, chceme png,enforce it, fix it'. I0218 had turned the cards into JPEGs, and the owner's home page, which shows this site's card at its PNG address, showed no picture from that day on. Measured on production the same day: 522 pages, every og:image a JPEG, no page with a theme-color."
+scope:
+  - "scripts/cards.mjs"
+  - "scripts/pictures.mjs"
+  - "scripts/site-build.mjs"
+  - "site/"
+  - "xtask/src/site.rs"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+depends_on: []
+acceptance_criteria:
+  - "Every card under site/static/social is a 1200x630 PNG of at most 300 kB, and the og:image and twitter:image of every page name it with og:image:type image/png"
+  - "scripts/pictures.mjs refuses a JPEG by name or bytes and a text that names one, among the tracked files and in the built site, and the site build runs it"
+  - "tests/e2e/social.spec.mjs and tests/e2e/routes.spec.mjs refuse a page whose card is not a PNG"
+  - "Every page carries theme-color for the light and the dark scheme"
+validation:
+  - "node --test scripts/cards.test.mjs scripts/pictures.test.mjs scripts/front-matter.test.mjs"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e -- tests/e2e/social.spec.mjs tests/e2e/routes.spec.mjs"
+evidence_required:
+  - "the served commit and GF_LIVE=1 social.spec.mjs on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19
