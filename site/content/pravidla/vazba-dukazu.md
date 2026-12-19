@@ -260,6 +260,1114 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "3 · +1d · Duplicitní záznam započten jednou"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.email rejected: bad_code"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "4 · +1d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce · response on ch.sms rejected: wrong_nonce"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "5 · +2d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=6#s6"
+text = "6 · +3d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle · response on ch.email rejected: wrong_cycle"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "7 · +4d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "effected"
+path = "simulace/podvrzene-ujisteni/"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+note = "Kdo mohl potom zasáhnout: Ty (kódem nebo podpisem) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "8 · +15d · Duplicitní záznam započten jednou"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "9 · +15d1h · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.sms rejected: bad_code"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-odpovedi/?step=10#s10"
+text = "10 · +16d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce · response on ch.email rejected: wrong_nonce"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-odpovedi/?step=11#s11"
+text = "11 · +17d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycle"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
+path = "simulace/podvrzene-odpovedi/?step=12#s12"
+text = "12 · +18d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Ověřené mlčení: kanály zdravé po celé okno"
+path = "simulace/podvrzene-odpovedi/?step=13#s13"
+text = "13 · +19d · Důkaz odmítnut"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.wrong_nonce"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Důkaz odmítnut"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 11 (+17d)"
+path = "simulace/podvrzene-odpovedi/?step=11#s11"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 5 (+2d)"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to another nonce is refused and takes no duress route. The principal's ordinary check-in an hour later confirms the cycle; nobody is told."
+text = "defense-duress-reply-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses."
+text = "forged-and-replayed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.wrong_cycle"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Důkaz odmítnut"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 12 (+18d)"
+path = "simulace/podvrzene-odpovedi/?step=12#s12"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+4d)"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);'
+text = "crates/gf-engine/tests/semantics.rs:1482"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1482"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '["evidence.rejected.wrong_cycle"] => of_cycle == 1,'
+text = "crates/gf-engine/tests/semantics.rs:1738"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1738"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to the next cycle is refused in this one; the window ends unknown without health data and the plan pauses."
+text = "defense-threatened-witness-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-threatened-witness-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses."
+text = "forged-and-replayed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.signature_mismatch"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Důkaz odmítnut"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 9 (+15d1h), 13 (+19d)"
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 6 (+3d)"
+path = "simulace/podvrzene-ujisteni/?step=6#s6"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '["evidence.rejected.signature_mismatch"] => true,'
+text = "crates/gf-engine/tests/semantics.rs:1736"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1736"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
+text = "cancel-after-effect"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over."
+text = "defense-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told."
+text = "defense-cut-off-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both no-contact attestations are signed by another key. They are refused, the quorum is not met and the plan pauses; the lawyer is told nothing."
+text = "defense-detention-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help signed by another key is refused. Without verified channel health the three-day window ends unknown and the plan pauses; nobody is told and nothing is handed over."
+text = "defense-intimate-image-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-intimate-image-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both attestations of no contact are signed with another key. They are refused, the friends' time ends without a verified quorum and the plan pauses: nothing is released, no delivery is attempted and the fallback is never used."
+text = "defense-provider-blocked-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-provider-blocked-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs a revocation of the principal's key. It is refused, so the principal's later reply still counts and the cycle closes as confirmed."
+text = "defense-seized-phone-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help bound to the next cycle is refused in this one. Without verified channel health the window ends unknown and the plan pauses."
+text = "defense-stalking-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-stalking-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses."
+text = "forged-and-replayed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "One genuine attestation, one for another plan revision, one signed with a wrong key, one from an unregistered person: a quorum of one is no quorum."
+text = "forged-attestations"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.bad_code"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Důkaz odmítnut"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 10 (+16d)"
+path = "simulace/podvrzene-odpovedi/?step=10#s10"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d)"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply without a valid code is refused. The channels are healthy and the window elapses, but no friend attests no contact, so the quorum is not met and the plan pauses."
+text = "defense-evidence-destruction-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses."
+text = "defense-forged-reassurance-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses."
+text = "forged-and-replayed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.duplicate"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Duplicitní záznam započten jednou"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+15d)"
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d)"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(!rules(&t).contains(&"evidence.duplicate"));'
+text = "crates/gf-engine/tests/semantics.rs:282"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L282"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&t).contains(&"evidence.duplicate"));'
+text = "crates/gf-engine/tests/semantics.rs:1377"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1377"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses."
+text = "forged-and-replayed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Garbage arrives, a health report is delivered twice and the e-mail code reply is delivered twice. Duplicates count once, garbage is never interpreted, the confirmation holds."
+text = "malformed-and-duplicates"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/malformed-and-duplicates.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scénáře, kde se objevit nesmí"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "early-stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-model/src/evidence.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "pub fn response_statement("
+text = "crates/gf-model/src/evidence.rs:318"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L318"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-model/src/evidence.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "The statement a response answers (and the principal signs or the code derives from)."
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-model/src/evidence.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 470 · funkcí: 14"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.duplicate"
+text = "crates/gf-engine/tests/semantics.rs:282"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L282"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.duplicate"
+text = "crates/gf-engine/tests/semantics.rs:1377"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1377"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.rejected.wrong_cycle"
+text = "crates/gf-engine/tests/semantics.rs:1482"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1482"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.rejected.signature_mismatch"
+text = "crates/gf-engine/tests/semantics.rs:1736"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1736"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.rejected.wrong_cycle"
+text = "crates/gf-engine/tests/semantics.rs:1738"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1738"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/forged-and-replayed.scenario.json"
+source = "fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.duplicate, evidence.rejected.signature_mismatch, evidence.rejected.bad_code, evidence.rejected.wrong_nonce, evidence.rejected.wrong_cycle"
+lang = "en"
+note = "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses."
+text = "Scénář očekává konec: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cyklus 0 · +1d"
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+text = "Duplicitní záznam započten jednou"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "cyklus 1 · +1d1h"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.sms rejected: bad_code"
+note = "cyklus 1 · +2d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce · response on ch.email rejected: wrong_nonce"
+note = "cyklus 1 · +3d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycle"
+note = "cyklus 1 · +4d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "cyklus 1 · +5d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +1d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · přehraná dřívější odpověď (channel: ch.git, of_cycle: 0)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d1h · odpověď autora plánu (channel: ch.git, tamper: wrong_key)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +2d · odpověď autora plánu (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +3d · odpověď autora plánu (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +4d · odpověď autora plánu (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +5d · odpověď autora plánu (channel: ch.git, tamper: wrong_digest)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+text = "Duplicitní záznam započten jednou"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "cyklus 1 · +1d1h"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.sms rejected: bad_code"
+note = "cyklus 1 · +2d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce · response on ch.email rejected: wrong_nonce"
+note = "cyklus 1 · +3d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycle"
+note = "cyklus 1 · +4d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "cyklus 1 · +5d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=11#s11"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +1d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · přehraná dřívější odpověď (channel: ch.git, of_cycle: 0)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d1h · odpověď autora plánu (channel: ch.git, tamper: wrong_key)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +2d · odpověď autora plánu (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +3d · odpověď autora plánu (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +4d · odpověď autora plánu (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +5d · odpověď autora plánu (channel: ch.git, tamper: wrong_digest)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Ty (kódem nebo podpisem) (1×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "Ty (do konce okna kódem, podpisem nebo odvoláním) (10×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "evidence-binding · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.duplicate · identical to an earlier entry (response): counted once"
+note = "2×"
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Podvržená a znovu použitá odpověď · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "3×"
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "Podvržená a znovu použitá odpověď · krok 9"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.bad_code · response on ch.sms rejected: bad_code"
+note = "1×"
+path = "simulace/podvrzene-odpovedi/?step=10#s10"
+text = "Podvržená a znovu použitá odpověď · krok 10"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_nonce · response on ch.email rejected: wrong_nonce"
+note = "1×"
+path = "simulace/podvrzene-odpovedi/?step=11#s11"
+text = "Podvržená a znovu použitá odpověď · krok 11"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycle"
+note = "1×"
+path = "simulace/podvrzene-odpovedi/?step=12#s12"
+text = "Podvržená a znovu použitá odpověď · krok 12"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.bad_code · response on ch.email rejected: bad_code"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_nonce · response on ch.sms rejected: wrong_nonce"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_cycle · response on ch.email rejected: wrong_cycle"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 7"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Jednoznačný zápis JSON, nad kterým se počítají otisky a podpisy, aby stejný obsah dal vždy stejné bajty."
+text = "kanonický JSON GF-CJ1"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu."
+text = "cyklus"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence-binding · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +15d · krok 8"
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Podvržená a znovu použitá odpověď · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +15d1h · krok 9"
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "Podvržená a znovu použitá odpověď · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +16d · krok 10"
+path = "simulace/podvrzene-odpovedi/?step=10#s10"
+text = "Podvržená a znovu použitá odpověď · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +17d · krok 11"
+path = "simulace/podvrzene-odpovedi/?step=11#s11"
+text = "Podvržená a znovu použitá odpověď · krok 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +18d · krok 12"
+path = "simulace/podvrzene-odpovedi/?step=12#s12"
+text = "Podvržená a znovu použitá odpověď · krok 12"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +19d · krok 13"
+path = "simulace/podvrzene-odpovedi/?step=13#s13"
+text = "Podvržená a znovu použitá odpověď · krok 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/podvrzene-ujisteni/?step=4#s4"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d · krok 5"
+path = "simulace/podvrzene-ujisteni/?step=5#s5"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3d · krok 6"
+path = "simulace/podvrzene-ujisteni/?step=6#s6"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +4d · krok 7"
+path = "simulace/podvrzene-ujisteni/?step=7#s7"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 7"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Čerstvá žádost o potvrzení s vlastním jednorázovým kódem (nonce), vázaná na plán, cyklus a účel, takže stará odpověď neplatí."
+text = "výzva"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "evidence-binding · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/vedome-potvrzeni/"
+text = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/neznamy-stav/"
+text = "Neznámý stav není mlčení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 1"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 1"
+path = "pravidla/shoda-uzlu/"
+text = "Shoda serverů na stejném stavu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/politika-navrhuje/"
+text = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "evidence-binding · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "ignored · evidence.duplicate"
+note = "ignorováno"
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Duplicitní záznam započten jednou (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch"
+note = "odmítnuto"
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "Důkaz odmítnut (3×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · evidence.rejected.bad_code"
+note = "odmítnuto"
+path = "simulace/podvrzene-odpovedi/?step=10#s10"
+text = "Důkaz odmítnut (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce"
+note = "odmítnuto"
+path = "simulace/podvrzene-odpovedi/?step=11#s11"
+text = "Důkaz odmítnut (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle"
+note = "odmítnuto"
+path = "simulace/podvrzene-odpovedi/?step=12#s12"
+text = "Důkaz odmítnut (2×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/podvrzene-ujisteni/"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "evidence-binding · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Otevře každý cyklus podle deklarovaného opakování."
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Plán kontrol (2×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
+path = "simulace/podvrzene-odpovedi/?step=9#s9"
+text = "Čas na odpověď (9×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Registrovaná osoba s vlastním klíčem, kterou se plán zeptá, zda principála zastihla, když se principál neozve."
+text = "přítel, důvěryhodný kontakt"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Vědomá podepsaná odpověď principála na čerstvou výzvu doručená v okně; aktivita ani otevření odkazu potvrzením nejsou."
+text = "potvrzení"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+text = "odvolání"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "evidence-binding · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 318
 name = "response_statement"
@@ -545,12 +1653,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, [potvrzení](/grand-finale/slovnik/#confirmation) [přítele](/grand-finale/slovnik/#friend), potvrzení serveru nebo [odvolání](/grand-finale/slovnik/#stand-down)."
+text = "Jakákoli odpověď, [potvrzení](/slovnik/#confirmation) [přítele](/slovnik/#friend), potvrzení serveru nebo [odvolání](/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/grand-finale/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/grand-finale/slovnik/#cycle)."
+text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/slovnik/#cycle)."
 
 [[extra.table]]
 key = "authority"
@@ -560,7 +1668,7 @@ text = "Držitel registrovaného klíče pro danou roli."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Platnost uvedená ve [výzvě](/grand-finale/slovnik/#challenge)."
+text = "Platnost uvedená ve [výzvě](/slovnik/#challenge)."
 
 [[extra.table]]
 key = "result"

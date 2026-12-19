@@ -5,7 +5,7 @@ your machine. **No command here has an external effect:** simulated effects are 
 local outbox, and every signature uses the published test keys.
 
 > There are no release binaries; you build from source.
-> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
+> The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -144,7 +144,7 @@ exist: `journalist` and `journalist-cautious`, the same graph under a stricter p
 `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown` builds
 `target/wasm32-unknown-unknown/wasm/gf_wasm.wasm`, the module the site loads for its simulations
 and the editor. Its interface is on [[WASM and Browser Editor]]; the site's copy runs
-at <https://korczis.github.io/grand-finale/en/simulate/>.
+at <https://ifever.dev/en/simulate/>.
 
 ## Next
 

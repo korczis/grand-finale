@@ -841,4 +841,4 @@ step = "en/simulate/temporary-delegation/?step=4#s4"
 title = "Temporary delegation: instructions with an end date"
 watch = "The policy chose the next step"
 +++
-When you go quiet, the [plan](/grand-finale/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/grand-finale/en/glossary/#hold) runs, and your signed stop during it wins over everything else.
+When you go quiet, the [plan](/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/en/glossary/#hold) runs, and your signed stop during it wins over everything else.

@@ -93,7 +93,7 @@ path = "funkce/simulator/"
 title = "Simulátor s virtuálním časem"
 
 [[extra.article.questions]]
-a = "Je to totéž z různé blízkosti. Příběhy říkají server, protože si ho každý umí představit. Koordinátor je jeho role v plánu: potvrzuje, že vidí stejný stav jako ostatní. Víc o ní najdeš v [návodu pro koordinátora](/grand-finale/lide/koordinator/)."
+a = "Je to totéž z různé blízkosti. Příběhy říkají server, protože si ho každý umí představit. Koordinátor je jeho role v plánu: potvrzuje, že vidí stejný stav jako ostatní. Víc o ní najdeš v [návodu pro koordinátora](/lide/koordinator/)."
 q = "Proč se jednou píše server a jindy koordinátor?"
 
 [[extra.article.questions]]
@@ -101,14 +101,14 @@ a = "Nemusíš. Mluv o otázce, odpovědi a podpisu. Jediné, na čem trvej, je 
 q = "Musím ta slova používat před rodinou?"
 
 [[extra.article.questions]]
-a = "Pak je to chyba a budeme rádi, když ji nahlásíš. Definice je krátká a drží jádro, stránka přidává souvislosti. Pokud jde o to, co plán opravdu udělá, rozhoduje [spuštěná simulace](/grand-finale/funkce/simulator/), ne věta v textu."
+a = "Pak je to chyba a budeme rádi, když ji nahlásíš. Definice je krátká a drží jádro, stránka přidává souvislosti. Pokud jde o to, co plán opravdu udělá, rozhoduje [spuštěná simulace](/funkce/simulator/), ne věta v textu."
 q = "Co když slovník a jiná stránka říkají něco jiného?"
 
 [[extra.article.sections]]
 body = """
-Tomášův plán jednou skončil větou „cesty k němu nejde ověřit“. Kdyby v ní stálo „Tomáš neodpovídá“, znělo by to skoro stejně. Jenže přátelé by začali obvolávat známé, i když se jen porouchala brána pro SMS. [Celý ten běh](/grand-finale/scenare/vypadek-kontaktu/) stojí na rozdílu mezi dvěma slovy.
+Tomášův plán jednou skončil větou „cesty k němu nejde ověřit“. Kdyby v ní stálo „Tomáš neodpovídá“, znělo by to skoro stejně. Jenže přátelé by začali obvolávat známé, i když se jen porouchala brána pro SMS. [Celý ten běh](/scenare/vypadek-kontaktu/) stojí na rozdílu mezi dvěma slovy.
 
-Proto slovník nepopisuje synonyma. Každé slovo tu má jednu práci a určuje, co plán udělá dál. Řekneš-li [neznámý stav](/grand-finale/akademie/ticho-a-nejistota/), plán se zastaví. Řekneš-li mlčení, může se zeptat přátel. V běžné řeči si takovou nepřesnost odpustíme. U něčeho, co má jednou předávat tvoje dokumenty jiným lidem, se vyplatí být pedant.
+Proto slovník nepopisuje synonyma. Každé slovo tu má jednu práci a určuje, co plán udělá dál. Řekneš-li [neznámý stav](/akademie/ticho-a-nejistota/), plán se zastaví. Řekneš-li mlčení, může se zeptat přátel. V běžné řeči si takovou nepřesnost odpustíme. U něčeho, co má jednou předávat tvoje dokumenty jiným lidem, se vyplatí být pedant.
 
 Definice čti ve skupinách a ne podle abecedy. Lidé, plán, cyklus, stavy a běh na sebe navazují. Kdo potřebuje slovníček jen pro svého přítele, vystačí s první a třetí skupinou. Slova z té poslední, třeba stopa nebo adaptér, jsou hlavně pro zvědavé. A jedno upozornění ke všem: co se tu nazývá účinkem, je dnes pouze simulovaný zápis. Opravdu se nikam nic neposílá."""
 id = "article-why"
@@ -118,23 +118,23 @@ title = "Jedno slovo navíc a přátelé jedou naprázdno"
 body = """
 Každá z těchhle dvojic svádí k jinému omylu. Přečti si aspoň tu poslední, než někoho do plánu zapíšeš.
 
-- **Potvrzení a atestace.** Potvrzuješ ty, a to jen sám za sebe. [Přítel atestuje](/grand-finale/akce/atestovat-kontakt/), tedy podepisuje, co sám zažil. Přítel za tebe potvrdit nemůže, ale jeho podpis, že tě zastihl, cyklus také zavře.
+- **Potvrzení a atestace.** Potvrzuješ ty, a to jen sám za sebe. [Přítel atestuje](/akce/atestovat-kontakt/), tedy podepisuje, co sám zažil. Přítel za tebe potvrdit nemůže, ale jeho podpis, že tě zastihl, cyklus také zavře.
 - **Potvrzení a autorizace.** Autorizuješ plán jednou, při podpisu jeho znění. Potvrzuješ pořád dokola. Když potvrdíš cyklus, neschvaluješ tím žádnou změnu v plánu.
 - **Ověřené mlčení a neznámý stav.** V obou případech odpověď chybí. Liší se jen tím, zda má plán doklad, že cesty fungovaly.
-- **Shoda přátel a shoda serverů.** Přátelé mluví o člověku, servery o záznamech. Kdyby se servery shodly stokrát, o tom, jak ti je, neřeknou nic. Proč plán chce obojí, rozebírá téma [shoda serverů](/grand-finale/temata/shoda-serveru/).
-- **Pauza a ochranná lhůta.** Obě vypadají jako čekání. Lhůta ale sama doběhne a předání po ní přijde. Z [pauzy](/grand-finale/zpetna-vazba/plan-pozastaven/) se plán sám nerozjede, dokud nepodepíšeš novou verzi. A nikomu ji neohlásí.
-- **Odvolání a pozdní odpověď.** Odvolání je podepsaný příkaz k zastavení. [Pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/) je jen obyčejná odpověď po termínu. Do konce lhůty zastaví plán obojí, i kód z e-mailu. Platí to bohužel i pro toho, kdo ti čte poštu.
+- **Shoda přátel a shoda serverů.** Přátelé mluví o člověku, servery o záznamech. Kdyby se servery shodly stokrát, o tom, jak ti je, neřeknou nic. Proč plán chce obojí, rozebírá téma [shoda serverů](/temata/shoda-serveru/).
+- **Pauza a ochranná lhůta.** Obě vypadají jako čekání. Lhůta ale sama doběhne a předání po ní přijde. Z [pauzy](/zpetna-vazba/plan-pozastaven/) se plán sám nerozjede, dokud nepodepíšeš novou verzi. A nikomu ji neohlásí.
+- **Odvolání a pozdní odpověď.** Odvolání je podepsaný příkaz k zastavení. [Pozdní odpověď](/scenare/pozdni-odpoved/) je jen obyčejná odpověď po termínu. Do konce lhůty zastaví plán obojí, i kód z e-mailu. Platí to bohužel i pro toho, kdo ti čte poštu.
 - **Přítel a příjemce.** Přítel podepisuje, příjemce dostává. Jeden člověk může být obojím, ale pak se hůř pozná, proč podepsal."""
 id = "article-pairs"
 title = "Sedm dvojic, které se pletou"
 
 [[extra.article.sections]]
 body = """
-Vezmi si [Janin archiv](/grand-finale/scenare/predani-digitalniho-archivu/) a čti ho se slovníkem v ruce. Plánovač otevře **cyklus** a Janě odejde **výzva** třemi cestami. Tím začíná **okno**. Kdyby Jana opsala kód nebo odpověď podepsala, bylo by to **potvrzení** a cyklus by skončil **uzavřením**. Běžný cyklus dál než sem nedojde.
+Vezmi si [Janin archiv](/scenare/predani-digitalniho-archivu/) a čti ho se slovníkem v ruce. Plánovač otevře **cyklus** a Janě odejde **výzva** třemi cestami. Tím začíná **okno**. Kdyby Jana opsala kód nebo odpověď podepsala, bylo by to **potvrzení** a cyklus by skončil **uzavřením**. Běžný cyklus dál než sem nedojde.
 
 Jana mlčí. Plán se podívá na **zdraví kanálu**. Protože cesty prokazatelně fungovaly, může mluvit o **ověřeném mlčení** a začíná **eskalace**: zeptá se přátel. Ana i Ben podepíší každý svou **atestaci**, že se s Janou nespojili. Tím je **shoda přátel** hotová. Potom dostanou slovo **koordinátoři**, tedy nezávislé servery, a když se shodnou dva ze tří serverů, rozběhne se **ochranná lhůta**.
 
-Teprve po ní nastane **simulovaný účinek** a plán tím končí. Všimni si, kolikrát mohl příběh skončit jinak. Na každém z těch míst stojí jiné slovo: potvrzení, neznámý stav, podpis přítele, který tě zastihl, pauza, [odvolání](/grand-finale/akce/odvolat/). Jestli si z celého slovníku odneseš jen tohle pořadí, porozumíš všem ostatním příběhům na webu."""
+Teprve po ní nastane **simulovaný účinek** a plán tím končí. Všimni si, kolikrát mohl příběh skončit jinak. Na každém z těch míst stojí jiné slovo: potvrzení, neznámý stav, podpis přítele, který tě zastihl, pauza, [odvolání](/akce/odvolat/). Jestli si z celého slovníku odneseš jen tohle pořadí, porozumíš všem ostatním příběhům na webu."""
 id = "article-cycle"
 title = "Janin cyklus, slovo po slově"
 
@@ -142,9 +142,9 @@ title = "Janin cyklus, slovo po slově"
 body = """
 Některá slova chybějí schválně. Nenajdeš tu žádné, které by z ticha dělalo zprávu o zdraví nebo o životě. Píšeme „nepřišla platná odpověď“, protože přesně tohle plán ví. Zní to suše. Ale představ si, že si takovou větu přečte tvoje máma. Suchá věta ji vede k telefonu, dramatická k panice.
 
-Nepíšeme ani „online“ nebo „aktivní“, jako by to něco znamenalo. Počítač umí být aktivní celý týden sám. Pravidlo [vědomé odpovědi](/grand-finale/pravidla/vedome-potvrzeni/) tohle slovo nahrazuje jediným: odpověděl.
+Nepíšeme ani „online“ nebo „aktivní“, jako by to něco znamenalo. Počítač umí být aktivní celý týden sám. Pravidlo [vědomé odpovědi](/pravidla/vedome-potvrzeni/) tohle slovo nahrazuje jediným: odpověděl.
 
-Neslibujeme ochranu, bezpečí ani anonymitu. U takových slov si čtenář domyslí, že už nic nehrozí, a přestane dávat pozor. Místo nich popisujeme, [co plán ustojí a co ne](/grand-finale/architektura/model-hrozeb/). Stejně opatrní jsme se slovy z práva. Podpis v plánu není souhlas pro úřad a příjemce není dědic.
+Neslibujeme ochranu, bezpečí ani anonymitu. U takových slov si čtenář domyslí, že už nic nehrozí, a přestane dávat pozor. Místo nich popisujeme, [co plán ustojí a co ne](/architektura/model-hrozeb/). Stejně opatrní jsme se slovy z práva. Podpis v plánu není souhlas pro úřad a příjemce není dědic.
 
 A ještě jedno tiché pravidlo: o otázce plánu neříkáme, že ji máš v ruce. Víme jen, že odešla a že cesta fungovala. Jestli jsi ji četl, nebo skončila ve spamu, nepozná nikdo než ty. Kdybychom psali víc, vymýšleli bychom si."""
 id = "article-avoid"
@@ -154,11 +154,11 @@ title = "Co tu nenajdeš a proč"
 body = """
 Se čtyřiceti pojmy nezačínej. Pro první večer stačí pět a ke každému místo, kde ho uvidíš při práci:
 
-1. **Cyklus.** Jedno kolo od otázky ke konci. Nejklidnější najdeš v [běžném potvrzení](/grand-finale/simulace/bezne-potvrzeni/).
-2. **Okno.** Čas, který máš na odpověď. Co se stane, když uplyne, ukazuje [žádost přátelům](/grand-finale/zpetna-vazba/zadost-pratelum/).
-3. **Neznámý stav.** Poctivé „nevím“. Pochopíš ho nejlíp, když si přečteš o [dohledu nad cestami](/grand-finale/udalosti/stav-kanalu/).
-4. **Atestace.** Podpis přítele o tom, co zažil. Vidět je v [příběhu Lenky a Kláry](/grand-finale/scenare/ozve-se-ti-blizky-clovek/).
-5. **Ochranná lhůta.** Poslední chvíle, kdy se dá všechno zastavit. Běží v [simulaci Petřina balíku](/grand-finale/simulace/predani-duverneho-balicku/).
+1. **Cyklus.** Jedno kolo od otázky ke konci. Nejklidnější najdeš v [běžném potvrzení](/simulace/bezne-potvrzeni/).
+2. **Okno.** Čas, který máš na odpověď. Co se stane, když uplyne, ukazuje [žádost přátelům](/zpetna-vazba/zadost-pratelum/).
+3. **Neznámý stav.** Poctivé „nevím“. Pochopíš ho nejlíp, když si přečteš o [dohledu nad cestami](/udalosti/stav-kanalu/).
+4. **Atestace.** Podpis přítele o tom, co zažil. Vidět je v [příběhu Lenky a Kláry](/scenare/ozve-se-ti-blizky-clovek/).
+5. **Ochranná lhůta.** Poslední chvíle, kdy se dá všechno zastavit. Běží v [simulaci Petřina balíku](/simulace/predani-duverneho-balicku/).
 
 Slova se nejlíp učí mluvením. Zkus někomu blízkému převyprávět jeden scénář a použít všech pět. Kde se zadrhneš nebo začneš říkat „no prostě se to nějak ověří“, tam se vrať k definici. Zbytek slovníku nech na dobu, kdy na ta slova narazíš jinde. Každé z nich má na stránce vlastní místo, takže na něj můžeš poslat odkaz i příteli, který se zeptá, co po něm vlastně chceš."""
 id = "article-start"

@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "forged-reassurance"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní", "Pět odpovědí, které nesedí: špatný kód, jiná výzva, cizí klíč, jiný [cyklus](/grand-finale/slovnik/#cycle), změněná platnost", "Doklad, že všechny tři cesty po celé [okno](/grand-finale/slovnik/#window) fungovaly", "Souhlas dvou ze tří serverů"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní", "Pět odpovědí, které nesedí: špatný kód, jiná výzva, cizí klíč, jiný [cyklus](/slovnik/#cycle), změněná platnost", "Doklad, že všechny tři cesty po celé [okno](/slovnik/#window) fungovaly", "Souhlas dvou ze tří serverů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Podvržené ujištění: falešná odpověď plán neuklidní – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Za Věru přijde pět odpovědí, které nesedí. Plán je odmítne, okno skončí jako…"
 og_image = "social/cs/use-case-forged-reassurance.jpg"
-outcome = "[Plán](/grand-finale/slovnik/#plan) každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako [ověřené ticho](/grand-finale/slovnik/#verified-silence) s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+outcome = "[Plán](/slovnik/#plan) každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako [ověřené ticho](/slovnik/#verified-silence) s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
 path = "scenare/podvrzene-ujisteni/"
 readers = ["family-friends"]
 recipients = "Jen Věřina spolubydlící, a to jedno upozornění bez polohy a bez dokumentu: kontakt se ztratil a příčina není známá (simulace). Kdo posílal podvrhy, nedostane nic."
@@ -91,7 +91,7 @@ path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.article.questions]]
-a = "Ne. Odmítnutá odpověď plán nepopožene ani nezastaví. Upozornění odejde jen po ověřeném tichu a [shodě serverů](/grand-finale/slovnik/#node-agreement). Kdyby podvrhy přišly, ale o cestách nebyla hlášení, plán by se zastavil a nikomu nic neposlal."
+a = "Ne. Odmítnutá odpověď plán nepopožene ani nezastaví. Upozornění odejde jen po ověřeném tichu a [shodě serverů](/slovnik/#node-agreement). Kdyby podvrhy přišly, ale o cestách nebyla hlášení, plán by se zastavil a nikomu nic neposlal."
 q = "Spustí podvržená odpověď upozornění dřív?"
 
 [[extra.article.questions]]
@@ -110,7 +110,7 @@ q = "Dozví se spolubydlící, že přišly podvrhy?"
 body = """
 Rozhoduje konec okna. Plán sečte platné odpovědi a vyjde mu nula. Odmítnutých je pět, ale ty se nepočítají ani jako odpověď, ani jako poplach. Hlášení přitom ukazují, že všechny tři cesty k Věře celou dobu fungovaly. Pro plán je to tedy stejné ticho, jako kdyby nepřišlo vůbec nic.
 
-Proč to stojí za pochopení? Kdo posílá falešné ujištění, chce, aby plán zůstal v klidu. Kdyby se mu to povedlo, spolubydlící by se nic nedozvěděla a Věřino mlčení by nikdo neviděl. Tady se to nepovedlo. Žádný z podvrhů nesplnil to, co [vazba odpovědi na výzvu](/grand-finale/pravidla/vazba-dukazu/) chce.
+Proč to stojí za pochopení? Kdo posílá falešné ujištění, chce, aby plán zůstal v klidu. Kdyby se mu to povedlo, spolubydlící by se nic nedozvěděla a Věřino mlčení by nikdo neviděl. Tady se to nepovedlo. Žádný z podvrhů nesplnil to, co [vazba odpovědi na výzvu](/pravidla/vazba-dukazu/) chce.
 
 Stejně důležité je, co plán neudělal. Z podvrhů nevyvodil, že je Věra v nebezpečí. Nespěchal a nikoho nevaroval. Pět pokusů nic nespustilo, nic nezveřejnilo a ani nic neurychlilo. Upozornění přišlo kvůli ověřenému tichu, ne kvůli nim.
 
@@ -128,23 +128,23 @@ Každý podvrh narazil jinde, a důvod plán zapsal:
 - **Pátý den, e-mail.** Odpověď mířila na jiný cyklus. Patřila by k výzvě, která ještě ani nevznikla.
 - **Šestý den, SMS.** Někdo v odpovědi změnil, dokdy platí. Taková změna podpis ani kód nepřežije.
 
-Tohle všechno umí [ověřování důkazů](/grand-finale/funkce/overeni-dukazu/). Říká, proč se něco nepočítá. Neříká, kdo to poslal ani s jakým úmyslem. Stejný důvod by vyrobil i Věřin překlep.
+Tohle všechno umí [ověřování důkazů](/funkce/overeni-dukazu/). Říká, proč se něco nepočítá. Neříká, kdo to poslal ani s jakým úmyslem. Stejný důvod by vyrobil i Věřin překlep.
 
 V tomto plánu jsou důvody odmítnutí pro záznam, ne pro rozhodnutí. Na konci okna rozhoduje jediné číslo: kolik přišlo platných odpovědí. Okno sice zapíše, že odmítlo pět, ale na výsledku to nic nezmění.
 
-Po 7 dnech se plán podíval na hlášení o cestách. Všechny tři fungovaly, dvě by stačily. Proto ticho platilo. Bez hlášení by se plán podle [pravidla o neznámém stavu](/grand-finale/pravidla/neznamy-stav/) zastavil.
+Po 7 dnech se plán podíval na hlášení o cestách. Všechny tři fungovaly, dvě by stačily. Proto ticho platilo. Bez hlášení by se plán podle [pravidla o neznámém stavu](/pravidla/neznamy-stav/) zastavil.
 
-Pak se musely shodnout servery. Do hodiny potvrdily dva ze tří serverů stejný stav, jak chce [shoda serverů](/grand-finale/pravidla/shoda-uzlu/). [Ochranná lhůta](/grand-finale/slovnik/#hold) tu není, takže hned potom proběhlo jedno simulované upozornění."""
+Pak se musely shodnout servery. Do hodiny potvrdily dva ze tří serverů stejný stav, jak chce [shoda serverů](/pravidla/shoda-uzlu/). [Ochranná lhůta](/slovnik/#hold) tu není, takže hned potom proběhlo jedno simulované upozornění."""
 id = "article-reasons"
 title = "Proč plán každou odpověď odmítl"
 
 [[extra.article.sections]]
 body = """
-Spolubydlící dostala jednu zprávu a stálo v ní jen tohle: kontakt se ztratil a příčina není známá. Podvrhy se v ní nezmiňují. Nedostala polohu, žádný soubor ani jméno toho, kdo podvrhy poslal. To plán stejně neví. Co se zprávou udělá, si musí s Věrou domluvit předem. Jak se na to připravit z pohledu blízkých, rozebírá stránka pro [rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/).
+Spolubydlící dostala jednu zprávu a stálo v ní jen tohle: kontakt se ztratil a příčina není známá. Podvrhy se v ní nezmiňují. Nedostala polohu, žádný soubor ani jméno toho, kdo podvrhy poslal. To plán stejně neví. Co se zprávou udělá, si musí s Věrou domluvit předem. Jak se na to připravit z pohledu blízkých, rozebírá stránka pro [rodinu a přátele](/pro-koho/rodina-a-pratele/).
 
 Věra neviděla nic, protože mlčela. Kdyby otevřela záznam plánu, našla by tam pět odmítnutých odpovědí i s důvody. Plán ji na ně neupozornil. Proč sama neodpověděla, z běhu nevyčteš a plán to nehádá.
 
-Kdo podvrhy posílal, nezískal nic. Plán mu nic nepředal. Jestli si všiml, že neuspěl, běh neříká. Nezjistil ani, komu plán píše. Podobně skromné upozornění jedné blízké osobě popisuje příběh o [večerní cestě domů](/grand-finale/scenare/vecerni-cesta-domu/), kde žádný podvrh nebyl.
+Kdo podvrhy posílal, nezískal nic. Plán mu nic nepředal. Jestli si všiml, že neuspěl, běh neříká. Nezjistil ani, komu plán píše. Podobně skromné upozornění jedné blízké osobě popisuje příběh o [večerní cestě domů](/scenare/vecerni-cesta-domu/), kde žádný podvrh nebyl.
 
 Spolubydlící se může ptát, jestli má upozornění věřit, když jí někdo jiný tvrdí, že je Věra v pořádku. Upozornění vzniklo z ověřeného ticha a podepsaných hlášení. Znamená ale jen to, že Věřina odpověď chybí. Zpráva od někoho třetího s ním nemá nic společného a plán ji nevidí."""
 id = "article-seen"
@@ -152,11 +152,11 @@ title = "Spolubydlící ví jen to podstatné"
 
 [[extra.article.sections]]
 body = """
-Jedna změna všechno zastaví. O cestách nepřijdou žádná hlášení. Podvrhy se odmítnou stejně, ale ticho už není ověřené. Okno skončí jako [neznámé](/grand-finale/slovnik/#unknown), hodinu po svém konci, aby stihla dorazit i pozdní hlášení. Plán se zastaví a spolubydlící nic nepošle. To je běh, který stránka ukazuje jako odmítnutý. Jak plán hlášení o cestách zapisuje, popisuje [zapsaný stav kanálu](/grand-finale/udalosti/stav-kanalu/).
+Jedna změna všechno zastaví. O cestách nepřijdou žádná hlášení. Podvrhy se odmítnou stejně, ale ticho už není ověřené. Okno skončí jako [neznámé](/slovnik/#unknown), hodinu po svém konci, aby stihla dorazit i pozdní hlášení. Plán se zastaví a spolubydlící nic nepošle. To je běh, který stránka ukazuje jako odmítnutý. Jak plán hlášení o cestách zapisuje, popisuje [zapsaný stav kanálu](/udalosti/stav-kanalu/).
 
 Druhá změna je dobrá zpráva. Věra sama odpoví svým podpisem kdykoli během okna. Cyklus se zavře a podvrhy kolem nic nezmění. Stačí i její pozdní podpis po konci okna, pokud přijde, než se servery shodnou. Upozornění se pak zruší.
 
-Třetí změna vypadá podobně, ale skončí jinak. Po konci okna přijde správný kód z SMS. Kód ale spočítá každý, kdo má plán v ruce, a proto po konci okna nic nezastaví. Plán ho zapíše jako odmítnutý a upozornění odejde. Všechny varianty si můžeš [projít v simulaci](/grand-finale/simulace/podvrzene-ujisteni/). Šest podvrhů v plánu s přáteli rozebírá příběh o [podvržených odpovědích](/grand-finale/scenare/podvrzene-odpovedi/).
+Třetí změna vypadá podobně, ale skončí jinak. Po konci okna přijde správný kód z SMS. Kód ale spočítá každý, kdo má plán v ruce, a proto po konci okna nic nezastaví. Plán ho zapíše jako odmítnutý a upozornění odejde. Všechny varianty si můžeš [projít v simulaci](/simulace/podvrzene-ujisteni/). Šest podvrhů v plánu s přáteli rozebírá příběh o [podvržených odpovědích](/scenare/podvrzene-odpovedi/).
 
 Všimni si, že žádná varianta nevede k ničemu většímu než k jednomu upozornění. Plán nemá dokument ani veřejný krok. Podvrhy tedy nemají co spustit, ani kdyby některý prošel."""
 id = "article-otherwise"
@@ -164,15 +164,15 @@ title = "Kdyby chyběla hlášení o cestách"
 
 [[extra.article.sections]]
 body = """
-Plán pozná špatný kód, cizí klíč i odpověď z jiné výzvy. Nepozná ale člověka, který má správný kód. Kdo čte tvoje zprávy, může plán v okně uklidnit, a plán ho od tebe nerozezná. Pokud se toho bojíš, odpovídej raději podpisem než [kódem z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) a klíč drž mimo dosah ostatních.
+Plán pozná špatný kód, cizí klíč i odpověď z jiné výzvy. Nepozná ale člověka, který má správný kód. Kdo čte tvoje zprávy, může plán v okně uklidnit, a plán ho od tebe nerozezná. Pokud se toho bojíš, odpovídej raději podpisem než [kódem z SMS](/konektory/detekce/potvrzeni-sms/) a klíč drž mimo dosah ostatních.
 
 Podpis má i svou cenu. Když klíč ztratíš, neodpovíš ani ty. Kód je pohodlnější, jenže ho přečte každý, kdo vidí do tvých zpráv. Po konci okna navíc už nic nezastaví. Vyber si podle toho, čeho se bojíš víc.
 
 Spolubydlící řekni dvě věci. Upozornění znamená jen to, že chybí odpověď. A plán ji nikdy nebude uklidňovat zprávou, že je všechno v pořádku. Kdo jí takovou zprávu pošle tvým jménem, není plán.
 
-Občas si otevři záznam. Odmítnuté odpovědi tam zůstávají i s důvodem a [vysvětlení odmítnutí](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/) ti řekne, co nesedělo. Překlep v kódu je běžný. Opakovaný cizí podpis už je důvod vyměnit klíč a zjistit, kdo se k plánu dostal.
+Občas si otevři záznam. Odmítnuté odpovědi tam zůstávají i s důvodem a [vysvětlení odmítnutí](/zpetna-vazba/vysvetlene-odmitnuti/) ti řekne, co nesedělo. Překlep v kódu je běžný. Opakovaný cizí podpis už je důvod vyměnit klíč a zjistit, kdo se k plánu dostal.
 
-Tahle verze jen simuluje a žádnou skutečnou zprávu neposílá. Nepozná ani, jestli tě někdo k odpovědi tlačí. Hranice toho všeho mapuje [model hrozeb](/grand-finale/architektura/model-hrozeb/) a co plán bere jako důkaz, téma [důkazů](/grand-finale/temata/dukazy-a-podpisy/)."""
+Tahle verze jen simuluje a žádnou skutečnou zprávu neposílá. Nepozná ani, jestli tě někdo k odpovědi tlačí. Hranice toho všeho mapuje [model hrozeb](/architektura/model-hrozeb/) a co plán bere jako důkaz, téma [důkazů](/temata/dukazy-a-podpisy/)."""
 id = "article-yours"
 title = "Kód, podpis a domluva doma"
 

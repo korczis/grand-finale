@@ -12,12 +12,12 @@ alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/evening-walk-missed.scenario.json --json"
 editor = "simulace/"
 id = "evening-walk"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) přes SMS a 90 minut na odpověď", "Doklad, že SMS po celou dobu fungovaly"]
+inputs = ["[Výzva](/slovnik/#challenge) přes SMS a 90 minut na odpověď", "Doklad, že SMS po celou dobu fungovaly"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Večerní cesta domů: jedno upozornění a nic víc – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované…"
 og_image = "social/cs/use-case-evening-walk.jpg"
-outcome = "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. [Přátel](/grand-finale/slovnik/#friend) se [plán](/grand-finale/slovnik/#plan) neptá, protože nic nepředává."
+outcome = "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. [Přátel](/slovnik/#friend) se [plán](/slovnik/#plan) neptá, protože nic nepředává."
 path = "scenare/vecerni-cesta-domu/"
 readers = ["walking-home"]
 recipients = "Jen Maina sestra a spolubydlící, a to jedno upozornění bez polohy a bez dokumentu (simulace)."
@@ -98,11 +98,11 @@ q = "Přijde po takovém pátku další výzva?"
 
 [[extra.article.sections]]
 body = """
-[Okno](/grand-finale/slovnik/#window) skončilo a za 2 minuty bylo upozornění na světě. U plánů, které něco předávají, začíná v tu chvíli teprve dlouhé čekání. Shánějí tě přátelé, běží [ochranná lhůta](/grand-finale/slovnik/#hold), máš čas všechno zastavit. Maina zkratka působí jako odbytá verze. Není to tak, jen jde o jinou věc.
+[Okno](/slovnik/#window) skončilo a za 2 minuty bylo upozornění na světě. U plánů, které něco předávají, začíná v tu chvíli teprve dlouhé čekání. Shánějí tě přátelé, běží [ochranná lhůta](/slovnik/#hold), máš čas všechno zastavit. Maina zkratka působí jako odbytá verze. Není to tak, jen jde o jinou věc.
 
 Rozdíl je v tom, co se dá vzít zpátky. Když omylem odejde archiv, je pryč. Když omylem odejde věta „nedaří se navázat kontakt“, Mai rozespale zvedne telefon a sestra se uklidní. Každá pojistka navíc by tu jen ubírala čas, kvůli kterému ten plán existuje.
 
-Rozhodnutí tedy nepadlo o půlnoci. Padlo dávno předtím, když si Mai do plánu napsala upozornění, a ne předání. Od té chvíle platily mírnější podmínky. A kdo by k upozornění chtěl přibalit dokument, narazí: [cesta k předání bez přátel](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) se jako plán vůbec nepřijme."""
+Rozhodnutí tedy nepadlo o půlnoci. Padlo dávno předtím, když si Mai do plánu napsala upozornění, a ne předání. Od té chvíle platily mírnější podmínky. A kdo by k upozornění chtěl přibalit dokument, narazí: [cesta k předání bez přátel](/pravidla/bezpecna-cesta-k-ucinku/) se jako plán vůbec nepřijme."""
 id = "article-point"
 title = "Dvě minuty tam, kde jiné plány čekají celé dny"
 
@@ -112,9 +112,9 @@ Dotaz na přátele v plánu chybí z prostého důvodu: upozornění samo je tí
 
 Dvě brzdy si ale plán nechal, i za cenu zdržení.
 
-První je doklad, že SMS celých 90 minut fungovaly. Bez něj je [stav neznámý](/grand-finale/pravidla/neznamy-stav/) a plán se zastaví i v noci, i když by někdo mohl říct „tak radši pošli“. Jenže pak by při každé poruše brány vstávali blízcí všech, kdo takový plán mají. Po druhé takové noci by si zprávu přečetli až ráno. Když se doklad o SMS opozdí, plán na něj po konci okna ještě chvíli počká, nejvýš hodinu. Pak radši přizná, že neví.
+První je doklad, že SMS celých 90 minut fungovaly. Bez něj je [stav neznámý](/pravidla/neznamy-stav/) a plán se zastaví i v noci, i když by někdo mohl říct „tak radši pošli“. Jenže pak by při každé poruše brány vstávali blízcí všech, kdo takový plán mají. Po druhé takové noci by si zprávu přečetli až ráno. Když se doklad o SMS opozdí, plán na něj po konci okna ještě chvíli počká, nejvýš hodinu. Pak radši přizná, že neví.
 
-Druhá je [shoda dvou ze tří serverů](/grand-finale/pravidla/shoda-uzlu/). První potvrdil stav za 1 minutu, druhý hned po něm a na třetí se už nečekalo. Za tu cenu o ničem nerozhodne jediný počítač, který se opozdil a odpověď od Mai ještě nemá. Všimni si, co servery nedělají: neposuzují, jestli je páteční noc nebezpečná. Jen potvrdí, že mluví o stejném záznamu. Důvod ticha nehledá v tomhle plánu nikdo."""
+Druhá je [shoda dvou ze tří serverů](/pravidla/shoda-uzlu/). První potvrdil stav za 1 minutu, druhý hned po něm a na třetí se už nečekalo. Za tu cenu o ničem nerozhodne jediný počítač, který se opozdil a odpověď od Mai ještě nemá. Všimni si, co servery nedělají: neposuzují, jestli je páteční noc nebezpečná. Jen potvrdí, že mluví o stejném záznamu. Důvod ticha nehledá v tomhle plánu nikdo."""
 id = "article-reasons"
 title = "Které dvě brzdy zůstaly a proč"
 
@@ -126,27 +126,27 @@ Je tu ještě druhá věta, kterou v tomhle běhu nikdo nečetl. Kdyby Mai běhe
 
 Upozornění také nikam nevede zpátky. Sestra Mai za chvíli sežene a nemá to komu podepsat, protože plán v ní nevidí přítelkyni, která něco potvrzuje, jen příjemkyni zprávy. Druhé ženě to musí napsat sama. Když to neudělá, bude spolubydlící dál obvolávat kamarádky a plán jí v tom nezabrání.
 
-A co viděla Mai? Nic. Plán jí nenapsal, že okno skončilo, ani že se její blízcí něco dozvěděli. Kdyby usnula na gauči, probudil by ji až telefon. Proto má první hovor znít přátelsky: člověk na druhém konci možná vůbec netuší, proč mu o půlnoci voláš. Kdo takové upozornění dostává a co se po něm čeká, rozebírá [konektor pro nouzový kontakt](/grand-finale/konektory/predani/nouzova-eskalace/)."""
+A co viděla Mai? Nic. Plán jí nenapsal, že okno skončilo, ani že se její blízcí něco dozvěděli. Kdyby usnula na gauči, probudil by ji až telefon. Proto má první hovor znít přátelsky: člověk na druhém konci možná vůbec netuší, proč mu o půlnoci voláš. Kdo takové upozornění dostává a co se po něm čeká, rozebírá [konektor pro nouzový kontakt](/konektory/predani/nouzova-eskalace/)."""
 id = "article-seen"
 title = "Jedna věta a všechno, co v ní není"
 
 [[extra.article.sections]]
 body = """
-Nejčastější jiný konec je ten nudný. Mai opíše kód cestou nebo doma, [cyklus](/grand-finale/slovnik/#cycle) se zavře a dvě ženy dál spí. Tak běží [obyčejné potvrzení](/grand-finale/scenare/bezne-potvrzeni/). Méně známé je, že by to šlo i o chlup později: dokud se servery neshodnou, pozdní odpověď upozornění ještě zastaví. V tomhle běhu jsou to ale jen dvě minuty a potom už nic. Ochranná lhůta, na kterou se dá spoléhat jinde, tu žádná není.
+Nejčastější jiný konec je ten nudný. Mai opíše kód cestou nebo doma, [cyklus](/slovnik/#cycle) se zavře a dvě ženy dál spí. Tak běží [obyčejné potvrzení](/scenare/bezne-potvrzeni/). Méně známé je, že by to šlo i o chlup později: dokud se servery neshodnou, pozdní odpověď upozornění ještě zastaví. V tomhle běhu jsou to ale jen dvě minuty a potom už nic. Ochranná lhůta, na kterou se dá spoléhat jinde, tu žádná není.
 
-Změna, která zaskočí víc, leží úplně mimo Mai. Stejná noc, stejné mlčení, jen se u SMS nedá doložit, že celou dobu fungovaly. Sestra se nedozví nic. Nedostane ani zprávu, že plán neví. Proč to tak je, vidíš na [výpadku, po kterém se plán zastavil](/grand-finale/scenare/vypadek-kontaktu/).
+Změna, která zaskočí víc, leží úplně mimo Mai. Stejná noc, stejné mlčení, jen se u SMS nedá doložit, že celou dobu fungovaly. Sestra se nedozví nic. Nedostane ani zprávu, že plán neví. Proč to tak je, vidíš na [výpadku, po kterém se plán zastavil](/scenare/vypadek-kontaktu/).
 
-Podobně tiše by to skončilo, kdyby se neshodly servery. Na každé kolo mají 1 hodinu a kola jsou dvě, takže by plán ještě dlouho zkoušel, a přesto by na konci mohl zůstat stát. Průběh ukazuje [scénář](/grand-finale/slovnik/#scenario), ve kterém [odpovídá jediný server](/grand-finale/scenare/nedosazena-shoda-uzlu/)."""
+Podobně tiše by to skončilo, kdyby se neshodly servery. Na každé kolo mají 1 hodinu a kola jsou dvě, takže by plán ještě dlouho zkoušel, a přesto by na konci mohl zůstat stát. Průběh ukazuje [scénář](/slovnik/#scenario), ve kterém [odpovídá jediný server](/scenare/nedosazena-shoda-uzlu/)."""
 id = "article-otherwise"
 title = "Stačila by porucha, která s Mai nesouvisí"
 
 [[extra.article.sections]]
 body = """
-Než si takový plán opíšeš, řekni si, co ti vadí víc: zbytečný noční telefonát, nebo noc, kdy se nikdo neozve. Upozornění se hodí, když je správná odpověď „raději dvakrát zbytečně“. Když se tě naopak nikdo nemusí shánět hned a vadilo by ti budit lidi kvůli maličkosti, vezmi si pomalejší plán s přáteli, jaký má [Klára na horách](/grand-finale/scenare/ozve-se-ti-blizky-clovek/).
+Než si takový plán opíšeš, řekni si, co ti vadí víc: zbytečný noční telefonát, nebo noc, kdy se nikdo neozve. Upozornění se hodí, když je správná odpověď „raději dvakrát zbytečně“. Když se tě naopak nikdo nemusí shánět hned a vadilo by ti budit lidi kvůli maličkosti, vezmi si pomalejší plán s přáteli, jaký má [Klára na horách](/scenare/ozve-se-ti-blizky-clovek/).
 
-Největší slabinu máš v jedné cestě. Kdyby Mai přidala druhou a plánu by dál stačila jedna ověřená, porucha SMS by ho nezastavila. Další aplikace ve stejném telefonu ovšem pomůže jen proti výpadku brány, proti vybité baterce ne. Druhou možností je třeba [odpověď e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) z počítače doma.
+Největší slabinu máš v jedné cestě. Kdyby Mai přidala druhou a plánu by dál stačila jedna ověřená, porucha SMS by ho nezastavila. Další aplikace ve stejném telefonu ovšem pomůže jen proti výpadku brány, proti vybité baterce ne. Druhou možností je třeba [odpověď e-mailem](/konektory/detekce/potvrzeni-e-mailem/) z počítače doma.
 
-[Pravidelná výzva](/grand-finale/funkce/pravidelne-vyzvy/) navíc nehlídá Mai, ale jen páteční termín. A všechno se zatím odehrává jenom jako simulace, takže o půlnoci dnes nikoho nevzbudí. [Pusť si její pátek](/grand-finale/simulace/vecerni-cesta-domu/) společně s tím, komu bys o sobě dal vědět. Zastavte se v místě, kde [simulátor](/grand-finale/funkce/simulator/) zapíše upozornění, a ať ten druhý řekne nahlas, co by v tu chvíli udělal. Když odpoví „asi bych počkal do rána“, zjistili jste to včas.
+[Pravidelná výzva](/funkce/pravidelne-vyzvy/) navíc nehlídá Mai, ale jen páteční termín. A všechno se zatím odehrává jenom jako simulace, takže o půlnoci dnes nikoho nevzbudí. [Pusť si její pátek](/simulace/vecerni-cesta-domu/) společně s tím, komu bys o sobě dal vědět. Zastavte se v místě, kde [simulátor](/funkce/simulator/) zapíše upozornění, a ať ten druhý řekne nahlas, co by v tu chvíli udělal. Když odpoví „asi bych počkal do rána“, zjistili jste to včas.
 
 Zkuste si to i obráceně, s planým poplachem. Mai spí, sestra ji vzbudí a obě jsou mrzuté. Jestli už při zkoušce cítíš, že by ses za to omlouval, vyber si delší okno nebo pozdější hodinu. Upozornění, za které se člověk stydí, po třetím pátku vypne."""
 id = "article-yours"

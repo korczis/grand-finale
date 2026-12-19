@@ -841,4 +841,4 @@ step = "simulace/docasne-zastoupeni/?step=4#s4"
 title = "Dočasné zastoupení: pokyny s koncem platnosti"
 watch = "Pravidlo vybralo další krok"
 +++
-Když se neozveš, [plán](/grand-finale/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/grand-finale/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.
+Když se neozveš, [plán](/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

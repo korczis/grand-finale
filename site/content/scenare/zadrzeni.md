@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "detention"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že aspoň dvě ze tří cest fungovaly celé [okno](/grand-finale/slovnik/#window)", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Souhlas dvou ze tří serverů a [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že aspoň dvě ze tří cest fungovaly celé [okno](/slovnik/#window)", "Dvě podepsaná [potvrzení](/slovnik/#confirmation) [přátel](/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Souhlas dvou ze tří serverů a [ochranná lhůta](/slovnik/#hold) 24 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Zadržení: omezené pokyny pro advokáta – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Hynek se 7 dní neozve, cesty k němu fungují a dva přátelé podepíšou, že ho nezastihli. Po…"
@@ -108,51 +108,51 @@ q = "Je to právní ochrana?"
 
 [[extra.article.sections]]
 body = """
-Samotné Hynkovo ticho v tomhle běhu nerozhoduje nic. Po 7 dnech bez odpovědi [plán](/grand-finale/slovnik/#plan) věděl jen to, že všechny tři cesty k němu fungovaly. To je fakt o cestách, ne o člověku. Běh se rozhodne desátý den, když se zavře okno přátel a plán napočítá dva platné podpisy: Anin a Benův. Teprve pak platí [kvórum přátel](/grand-finale/pravidla/shoda-pratel/).
+Samotné Hynkovo ticho v tomhle běhu nerozhoduje nic. Po 7 dnech bez odpovědi [plán](/slovnik/#plan) věděl jen to, že všechny tři cesty k němu fungovaly. To je fakt o cestách, ne o člověku. Běh se rozhodne desátý den, když se zavře okno přátel a plán napočítá dva platné podpisy: Anin a Benův. Teprve pak platí [kvórum přátel](/pravidla/shoda-pratel/).
 
-Proč trvat na lidech? Protože zmeškaná výzva nedokazuje zadržení. Hynek může být nemocný, na cestách, nebo má prostě telefonu dost. Ana a Ben ho znají a zkusí cesty, které plán nemá: zavolají sousedce, zajdou za ním, zeptají se tam, kde pomáhá. Každý podepisuje [vlastním klíčem](/grand-finale/pravidla/atestace-pritele/) a důvod, který uvede, drží plán jen jako otisk. Plán se dozví, že ho nezastihli, ne co zjistili.
+Proč trvat na lidech? Protože zmeškaná výzva nedokazuje zadržení. Hynek může být nemocný, na cestách, nebo má prostě telefonu dost. Ana a Ben ho znají a zkusí cesty, které plán nemá: zavolají sousedce, zajdou za ním, zeptají se tam, kde pomáhá. Každý podepisuje [vlastním klíčem](/pravidla/atestace-pritele/) a důvod, který uvede, drží plán jen jako otisk. Plán se dozví, že ho nezastihli, ne co zjistili.
 
-Na tom záleží i opačně. Kdyby jeden z přátel podepsal, že Hynka zastihl, [cyklus](/grand-finale/slovnik/#cycle) by se hned zavřel. Jeden podpis tedy stačí k uklidnění, ale k předání jsou potřeba dva. Tahle nesouměrnost je úmyslná. Omyl, který nic nepředá, je levnější než omyl, který předá."""
+Na tom záleží i opačně. Kdyby jeden z přátel podepsal, že Hynka zastihl, [cyklus](/slovnik/#cycle) by se hned zavřel. Jeden podpis tedy stačí k uklidnění, ale k předání jsou potřeba dva. Tahle nesouměrnost je úmyslná. Omyl, který nic nepředá, je levnější než omyl, který předá."""
 id = "article-point"
 title = "Dva podpisy, ne ticho"
 
 [[extra.article.sections]]
 body = """
-Výzva odešla v pondělí v devět e-mailem, SMS a do Gitu. Hynkův plán chce, aby celé okno prokazatelně fungovaly aspoň dvě ze tří cest. Jedna rozbitá brána se tak [nezmění v ticho](/grand-finale/pravidla/neznamy-stav/). Všechny tři hlásily 7 dní, že fungují. Další pondělí plán zapsal [ověřené ticho](/grand-finale/slovnik/#verified-silence) a o dalším kroku nechal rozhodnout jeho vlastní pravidlo. To řeklo: zeptej se přátel. Dalo jim 3 dny, jak vysvětluje stránka o [eskalaci k přátelům](/grand-finale/funkce/eskalace-a-ochranna-lhuta/).
+Výzva odešla v pondělí v devět e-mailem, SMS a do Gitu. Hynkův plán chce, aby celé okno prokazatelně fungovaly aspoň dvě ze tří cest. Jedna rozbitá brána se tak [nezmění v ticho](/pravidla/neznamy-stav/). Všechny tři hlásily 7 dní, že fungují. Další pondělí plán zapsal [ověřené ticho](/slovnik/#verified-silence) a o dalším kroku nechal rozhodnout jeho vlastní pravidlo. To řeklo: zeptej se přátel. Dalo jim 3 dny, jak vysvětluje stránka o [eskalaci k přátelům](/funkce/eskalace-a-ochranna-lhuta/).
 
-Ana druhý den podepsala, že Hynka nezastihla. Ben totéž podepsal o 6 hodin později. Cyril neodpověděl a nebylo to potřeba. Když 3 dny uplynuly, plán napočítal dva platné podpisy a práh byl dva. Za hodinu se servery A a B shodly na stejných důkazech. Pak plán spustil [ochrannou lhůtu 24 hodin](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Advokát dostal pokyny, až když uplynula bez [odvolání](/grand-finale/slovnik/#stand-down). Všechno bylo simulované."""
+Ana druhý den podepsala, že Hynka nezastihla. Ben totéž podepsal o 6 hodin později. Cyril neodpověděl a nebylo to potřeba. Když 3 dny uplynuly, plán napočítal dva platné podpisy a práh byl dva. Za hodinu se servery A a B shodly na stejných důkazech. Pak plán spustil [ochrannou lhůtu 24 hodin](/pravidla/ochranna-lhuta-a-odvolani/). Advokát dostal pokyny, až když uplynula bez [odvolání](/slovnik/#stand-down). Všechno bylo simulované."""
 id = "article-reasons"
 title = "Co plán věděl den po dni"
 
 [[extra.article.sections]]
 body = """
-Ana, Ben a Cyril dostali prosbu, aby se Hynkovi ozvali, a nic víc. Pokyny nikdy neviděli. Nedozvěděli se, kdo je advokát ani co dokument říká. Je to [záměr](/grand-finale/slovnik/#intent): lidé, kteří potvrzují ticho, nejsou ti, kdo něco dostanou, a potvrzení nikdy nenese obsah. Stránka o [důvěryhodných kontaktech](/grand-finale/funkce/duveryhodne-kontakty/) popisuje, o co se přítel žádá a co jeho podpis znamená. Jak plán odmítne odpověď, kterou za advokátku napsal někdo cizí, ukazuje vymyšlená Lucía na stránce pro [obhájce lidských práv](/grand-finale/pro-koho/obhajci-lidskych-prav/).
+Ana, Ben a Cyril dostali prosbu, aby se Hynkovi ozvali, a nic víc. Pokyny nikdy neviděli. Nedozvěděli se, kdo je advokát ani co dokument říká. Je to [záměr](/slovnik/#intent): lidé, kteří potvrzují ticho, nejsou ti, kdo něco dostanou, a potvrzení nikdy nenese obsah. Stránka o [důvěryhodných kontaktech](/funkce/duveryhodne-kontakty/) popisuje, o co se přítel žádá a co jeho podpis znamená. Jak plán odmítne odpověď, kterou za advokátku napsal někdo cizí, ukazuje vymyšlená Lucía na stránce pro [obhájce lidských práv](/pro-koho/obhajci-lidskych-prav/).
 
-Advokát dostal jeden dokument, připravený a podepsaný předem. Ve skutečném plánu by v něm Hynek měl jen to, co advokát potřebuje: že souhlasí se zastoupením, komu to smí říct a že bere každý den lék. Tady je dokument vymyšlený. Plán jeho otisk zamkl, když Hynek plán podepisoval, takže změněný dokument by neodešel. Co s pokyny advokát udělá, je na něm a na jeho domluvě s Hynkem; plán mu nic nenařizuje. Nikdo jiný nedostal nic a nic se nezveřejnilo. Tak to drží [samostatné podmínky pro každý účinek](/grand-finale/funkce/samostatne-podminky-ucinku/)."""
+Advokát dostal jeden dokument, připravený a podepsaný předem. Ve skutečném plánu by v něm Hynek měl jen to, co advokát potřebuje: že souhlasí se zastoupením, komu to smí říct a že bere každý den lék. Tady je dokument vymyšlený. Plán jeho otisk zamkl, když Hynek plán podepisoval, takže změněný dokument by neodešel. Co s pokyny advokát udělá, je na něm a na jeho domluvě s Hynkem; plán mu nic nenařizuje. Nikdo jiný nedostal nic a nic se nezveřejnilo. Tak to drží [samostatné podmínky pro každý účinek](/funkce/samostatne-podminky-ucinku/)."""
 id = "article-seen"
 title = "Kdo co viděl"
 
 [[extra.article.sections]]
 body = """
-Nejobyčejnější změna je odpověď. Kdyby Hynek odpověděl kdykoli během 7 dní, cyklus by se zavřel a nikoho by se nic neptalo. Podepsané odvolání vyhraje i během ochranné lhůty a pokyny zůstanou, kde jsou. Obojí si můžeš zkusit v [simulaci tohoto běhu](/grand-finale/simulace/zadrzeni/). Stejnou lhůtu najdeš i v příběhu o [důvěrném balíku](/grand-finale/scenare/predani-duverneho-balicku/).
+Nejobyčejnější změna je odpověď. Kdyby Hynek odpověděl kdykoli během 7 dní, cyklus by se zavřel a nikoho by se nic neptalo. Podepsané odvolání vyhraje i během ochranné lhůty a pokyny zůstanou, kde jsou. Obojí si můžeš zkusit v [simulaci tohoto běhu](/simulace/zadrzeni/). Stejnou lhůtu najdeš i v příběhu o [důvěrném balíku](/scenare/predani-duverneho-balicku/).
 
-Změna, která plán prověří, je padělek. V odmítnutém běhu jsou obě potvrzení podepsaná klíčem, který není Anin ani Benův. Plán je [odmítne jako důkaz](/grand-finale/udalosti/dukaz-odmitnut/), napočítá nula platných podpisů a zastaví se. Advokát nedostane nic. Kvórum nikdy nesníží laťku podle toho, co zrovna přišlo.
+Změna, která plán prověří, je padělek. V odmítnutém běhu jsou obě potvrzení podepsaná klíčem, který není Anin ani Benův. Plán je [odmítne jako důkaz](/udalosti/dukaz-odmitnut/), napočítá nula platných podpisů a zastaví se. Advokát nedostane nic. Kvórum nikdy nesníží laťku podle toho, co zrovna přišlo.
 
 Poslední změna je odpověď domluvená pro nátlak. Hynek ji musí podepsat svým klíčem v Gitu; kód z SMS by se odmítl, protože ho spočítá každý, kdo má plán. Dokazuje jen to, že k této výzvě přišel tento signál, ne že ho někdo nutil. Hynkovi plán pak ukáže totéž co po běžné odpovědi: potvrzený cyklus a další výzvu. Kdo ale drží jeho zařízení a plán, obě odpovědi rozliší. A kdo sleduje přátele, kterých se plán ptá, uvidí, že se ptá.
 
-Na oddělené [stopě](/grand-finale/slovnik/#trace) se plán zeptá Any, Bena a Cyrila. Teprve když dva podepíšou, že Hynka nezastihli, servery se shodnou a uplyne lhůta 24 hodin, dostane tytéž pokyny tentýž advokát. Samotná odpověď bez jejich podpisů nepředá nic. Odvolání v té lhůtě platí, jen když Ana i Ben potvrdí, že Hynka zastihli. Na této cestě se nikdy nic nezveřejní."""
+Na oddělené [stopě](/slovnik/#trace) se plán zeptá Any, Bena a Cyrila. Teprve když dva podepíšou, že Hynka nezastihli, servery se shodnou a uplyne lhůta 24 hodin, dostane tytéž pokyny tentýž advokát. Samotná odpověď bez jejich podpisů nepředá nic. Odvolání v té lhůtě platí, jen když Ana i Ben potvrdí, že Hynka zastihli. Na této cestě se nikdy nic nezveřejní."""
 id = "article-otherwise"
 title = "Kde se běh mohl stočit jinam"
 
 [[extra.article.sections]]
 body = """
-Vyber přátele, kteří tě opravdu zkusí zastihnout, a řekni jim, o co je plán požádá. Přítel, který bez snahy podepíše, že tě nezastihl, z [kvóra](/grand-finale/slovnik/#quorum) udělá formalitu. Přítel, který plánu nikdy neodpoví, kvórum ztíží. Vyber tři a nastav, že stačí dva. Jak taková prosba vypadá, ukazuje stránka o [potvrzení kontaktu](/grand-finale/akce/atestovat-kontakt/).
+Vyber přátele, kteří tě opravdu zkusí zastihnout, a řekni jim, o co je plán požádá. Přítel, který bez snahy podepíše, že tě nezastihl, z [kvóra](/slovnik/#quorum) udělá formalitu. Přítel, který plánu nikdy neodpoví, kvórum ztíží. Vyber tři a nastav, že stačí dva. Jak taková prosba vypadá, ukazuje stránka o [potvrzení kontaktu](/akce/atestovat-kontakt/).
 
-Pokyny pro advokáta piš krátce a omezeně. Žádná hesla, klíče, seznam kontaktů ani veřejné prohlášení. Kdybys někdy chtěl veřejné prohlášení, je to samostatný plán s vlastním souhlasem a žádný vzorový plán nic nezveřejňuje. Promysli i ochrannou lhůtu: 24 hodin ti dá šanci zastavit omyl a advokáta to stojí den. Kdo smí co zastavit a kdy, vysvětluje téma [zastavení plánu](/grand-finale/temata/kdy-jde-vse-zastavit/).
+Pokyny pro advokáta piš krátce a omezeně. Žádná hesla, klíče, seznam kontaktů ani veřejné prohlášení. Kdybys někdy chtěl veřejné prohlášení, je to samostatný plán s vlastním souhlasem a žádný vzorový plán nic nezveřejňuje. Promysli i ochrannou lhůtu: 24 hodin ti dá šanci zastavit omyl a advokáta to stojí den. Kdo smí co zastavit a kdy, vysvětluje téma [zastavení plánu](/temata/kdy-jde-vse-zastavit/).
 
 Odpověď pro nátlak si domluv jen sám se sebou a s plánem. Nesmí být podobná běžné odpovědi natolik, abys je spletl. Vyzkoušej si ji v simulaci, ať víš, co po ní následuje: prosba přátelům a po jejich kvóru tytéž pokyny pro advokáta, nic pro veřejnost.
 
-Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho [adaptéry](/grand-finale/slovnik/#adapter) jsou nečinné a jeden běh skončí nejvýš jedním [účinkem](/grand-finale/slovnik/#action)."""
+Pamatuj, co plán neumí. Neví, kde jsi. Nerozezná zadržení od ztraceného telefonu. Nedává žádnou právní ochranu a není plná moc. Dnes běží jen jako simulace, jeho [adaptéry](/slovnik/#adapter) jsou nečinné a jeden běh skončí nejvýš jedním [účinkem](/slovnik/#action)."""
 id = "article-yours"
 title = "Než půjdeš pozorovat"
 

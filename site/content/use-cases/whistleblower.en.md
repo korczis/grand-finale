@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "whistleblower"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole [window](/grand-finale/en/glossary/#window)", "Signatures of two of three [friends](/grand-finale/en/glossary/#friend) within 3 days", "Complete data on revoked keys for every signature", "Two of three nodes agreeing, then a 48-hour [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole [window](/en/glossary/#window)", "Signatures of two of three [friends](/en/glossary/#friend) within 3 days", "Complete data on revoked keys for every signature", "Two of three nodes agreeing, then a 48-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Whistleblower: one bundle to independent counsel – A Grand Finale card picturing the made-up people the page is for: Bohdana prepares a limited bundle of records for independent counsel. It goes only…"
@@ -108,27 +108,27 @@ q = "Can Bohdana hand over the bundle without the plan?"
 
 [[extra.article.sections]]
 body = """
-Ana and Ben signed that they had failed to reach Bohdana. In an ordinary [plan](/grand-finale/en/glossary/#plan) that would be enough. Not here. Bohdana had switched on a rule beforehand: every signature counts only when complete data shows that nobody had revoked the key at that moment. So the deciding moment was not the second signature, but the report that covered both.
+Ana and Ben signed that they had failed to reach Bohdana. In an ordinary [plan](/en/glossary/#plan) that would be enough. Not here. Bohdana had switched on a rule beforehand: every signature counts only when complete data shows that nobody had revoked the key at that moment. So the deciding moment was not the second signature, but the report that covered both.
 
-Why so much care? Whoever wants to silence the records does not have to break the plan. It is enough to take a friend's phone and sign anything with that key. The rule that [a friend attests under their own identity](/grand-finale/en/rules/friend-attestation/) is then not enough on its own. The identity must also be valid, and valid at that moment.
+Why so much care? Whoever wants to silence the records does not have to break the plan. It is enough to take a friend's phone and sign anything with that key. The rule that [a friend attests under their own identity](/en/rules/friend-attestation/) is then not enough on its own. The identity must also be valid, and valid at that moment.
 
 For Bohdana the data on keys means certainty that nobody signed in place of her friends. She pays for it in that without the data the plan decides nothing.
 
 For a reader this has a simple meaning. When the plan waits, that need not be a fault. It may only be waiting for a report on keys. Bohdana knows this, and accepts that the handover will be slower than in an ordinary plan.
 
-In this run the data came in time and covered everything. That is why it ended in a handover. Without it, the run would have ended in a [pause](/grand-finale/en/glossary/#pause), and Bohdana would have decided herself once she was back."""
+In this run the data came in time and covered everything. That is why it ended in a handover. Without it, the run would have ended in a [pause](/en/glossary/#pause), and Bohdana would have decided herself once she was back."""
 id = "article-point"
 title = "A signature counts only if the key was valid"
 
 [[extra.article.sections]]
 body = """
-The challenge went out by three ways, and Bohdana had 7 days to answer. She did not, though all the ways worked. That is why the plan turned to Ana, Ben and Cyril. They are in the plan as [trusted contacts](/grand-finale/en/features/trusted-contacts/), and they had 3 days to answer.
+The challenge went out by three ways, and Bohdana had 7 days to answer. She did not, though all the ways worked. That is why the plan turned to Ana, Ben and Cyril. They are in the plan as [trusted contacts](/en/features/trusted-contacts/), and they had 3 days to answer.
 
-Ana signed on the eighth day, Ben 6 hours later. The report on keys covered the time from the seventh to the tenth day. Both signatures lay inside it, so they counted. Two of the three are enough, as [the friends' quorum](/grand-finale/en/rules/friends-quorum/) says.
+Ana signed on the eighth day, Ben 6 hours later. The report on keys covered the time from the seventh to the tenth day. Both signatures lay inside it, so they counted. Two of the three are enough, as [the friends' quorum](/en/rules/friends-quorum/) says.
 
-Then it was the nodes' turn. They answered an hour after the round began, but there was no data for that hour yet. The plan did not throw their signatures away; it let them wait. The next report covered them too, and the nodes agreed. Without that agreement nothing would have happened, because [the nodes must agree on the same state](/grand-finale/en/rules/node-agreement/).
+Then it was the nodes' turn. They answered an hour after the round began, but there was no data for that hour yet. The plan did not throw their signatures away; it let them wait. The next report covered them too, and the nodes agreed. Without that agreement nothing would have happened, because [the nodes must agree on the same state](/en/rules/node-agreement/).
 
-Each of those steps went through [evidence verification](/grand-finale/en/features/evidence-verification/). After the agreement a 48-hour hold ran, and only then did the lawyer get the bundle, in a simulation.
+Each of those steps went through [evidence verification](/en/features/evidence-verification/). After the agreement a 48-hour hold ran, and only then did the lawyer get the bundle, in a simulation.
 
 The order of the steps is not chance. Each step may begin only once the one before has ended with a result that is shown. Had any of them ended uncertain, the plan would have stopped and waited for people."""
 id = "article-reasons"
@@ -136,13 +136,13 @@ title = "What the plan knew, and when"
 
 [[extra.article.sections]]
 body = """
-The friends learned nothing about the invoices. They were only asked to get in touch with Bohdana. They do not even know that a bundle exists. The guide on [how to attest a contact](/grand-finale/en/actions/attest-contact/) is all they need; the plan wants nothing more from them.
+The friends learned nothing about the invoices. They were only asked to get in touch with Bohdana. They do not even know that a bundle exists. The guide on [how to attest a contact](/en/actions/attest-contact/) is all they need; the plan wants nothing more from them.
 
-The lawyer got one bundle, chosen in advance. Its content is recorded in the plan as a digest, and Bohdana's signature on the plan ties it to this one recipient. Had anybody changed the bundle or the recipient after signing, the plan would not run. The firm, the authorities and the media got nothing. With that one handover the plan ended; one run cannot have more [effects](/grand-finale/en/glossary/#action) than that.
+The lawyer got one bundle, chosen in advance. Its content is recorded in the plan as a digest, and Bohdana's signature on the plan ties it to this one recipient. Had anybody changed the bundle or the recipient after signing, the plan would not run. The firm, the authorities and the media got nothing. With that one handover the plan ended; one run cannot have more [effects](/en/glossary/#action) than that.
 
-Cyril signed nothing and learned nothing. The plan counts his silence neither as consent nor as refusal; it simply leaves it out of the [quorum](/grand-finale/en/glossary/#quorum). Had Cyril signed within the friends' window that he had seen Bohdana, the [cycle](/grand-finale/en/glossary/#cycle) would have closed.
+Cyril signed nothing and learned nothing. The plan counts his silence neither as consent nor as refusal; it simply leaves it out of the [quorum](/en/glossary/#quorum). Had Cyril signed within the friends' window that he had seen Bohdana, the [cycle](/en/glossary/#cycle) would have closed.
 
-One more thing is missing: legal protection. Handing records to a lawyer gives Bohdana none by itself. Whether a whistleblower is protected is decided by the law and its own [channels](/grand-finale/en/glossary/#channel), not by this plan. Nor does the plan know why Bohdana is silent, and it claims nothing about it.
+One more thing is missing: legal protection. Handing records to a lawyer gives Bohdana none by itself. Whether a whistleblower is protected is decided by the law and its own [channels](/en/glossary/#channel), not by this plan. Nor does the plan know why Bohdana is silent, and it claims nothing about it.
 
 Whoever runs the plan sees the times of the signatures and of the reports on keys. They cannot tell the bundle's content from them. They can tell, though, that the plan is nearing a handover, and that is worth knowing when you choose an operator. An operator with the key can also act outside the plan, so pick someone you trust."""
 id = "article-seen"
@@ -150,27 +150,27 @@ title = "Who learned what"
 
 [[extra.article.sections]]
 body = """
-It is enough for the report on keys never to come. Ana's and Ben's signatures are then the same, but the plan cannot check them. The quorum is [unknown](/grand-finale/en/glossary/#unknown) and the plan stops. You can [step through the main run](/grand-finale/en/simulate/whistleblower/) and watch where the data on keys decided. A report that comes incomplete ends the same way.
+It is enough for the report on keys never to come. Ana's and Ben's signatures are then the same, but the plan cannot check them. The quorum is [unknown](/en/glossary/#unknown) and the plan stops. You can [step through the main run](/en/simulate/whistleblower/) and watch where the data on keys decided. A report that comes incomplete ends the same way.
 
 A lost phone has another ending too. If Ben loses his mobile, Bohdana revokes his key. Ben's later signature then does not count. Only Ana's is left, and one of three is not enough. The plan does not lower the threshold to fit what remains. It would rather stop.
 
-A forgery ends the same way. A signature that poses as Ben's but carries a stranger's key is refused. Why such strictness makes sense is explained by the [threat model](/grand-finale/en/architecture/threat-model/).
+A forgery ends the same way. A signature that poses as Ben's but carries a stranger's key is refused. Why such strictness makes sense is explained by the [threat model](/en/architecture/threat-model/).
 
-And what if Bohdana answered? One valid answer in the window [closes the cycle](/grand-finale/en/glossary/#complete), and nobody learns anything. Not even the friends would be asked. A signed [stand-down](/grand-finale/en/glossary/#stand-down) within the 48-hour hold would stop the handover too. So the plan offers several points where Bohdana can take the decision back, and none of them needs an explanation."""
+And what if Bohdana answered? One valid answer in the window [closes the cycle](/en/glossary/#complete), and nobody learns anything. Not even the friends would be asked. A signed [stand-down](/en/glossary/#stand-down) within the 48-hour hold would stop the handover too. So the plan offers several points where Bohdana can take the decision back, and none of them needs an explanation."""
 id = "article-otherwise"
 title = "Without the data nothing goes"
 
 [[extra.article.sections]]
 body = """
-Start with the selection. The bundle should hold only what an independent person needs to understand what this is about. The less it holds, the less can leak. The [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is only proposed so far, so the simulation hands over a made-up document.
+Start with the selection. The bundle should hold only what an independent person needs to understand what this is about. The less it holds, the less can leak. The [encrypted bundle](/en/features/encrypted-bundle/) is only proposed so far, so the simulation hands over a made-up document.
 
-Then the hold. Bohdana chose 48 hours, because nothing is urgent for the lawyer and she needs time to get to her key. Within the hold one signature of hers is enough to stop the handover, as the rule about [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) says.
+Then the hold. Bohdana chose 48 hours, because nothing is urgent for the lawyer and she needs time to get to her key. Within the hold one signature of hers is enough to stop the handover, as the rule about [the hold and the stand-down](/en/rules/hold-and-stand-down/) says.
 
-Talk to your friends about phones. If one of them loses theirs, you need to know, so that you can revoke their key. How to choose people who can carry this role is shown in the lesson [about trusted people](/grand-finale/en/academy/trusted-people/).
+Talk to your friends about phones. If one of them loses theirs, you need to know, so that you can revoke their key. How to choose people who can carry this role is shown in the lesson [about trusted people](/en/academy/trusted-people/).
 
 Think too about what you will do if the pressure grows. This plan has no reply for duress. Its only brakes are your stand-down in the hold and your answer in the window. You must be able to sign both yourself, even without your own computer.
 
-Finally, read what other [whistleblowers](/grand-finale/en/for/whistleblowers/) deal with, and do not forget: today all of this runs only in simulation, and the real [adapters](/grand-finale/en/glossary/#adapter) are inert. How the site treats records is summed up in the topic of [evidence](/grand-finale/en/topics/evidence-and-signatures/)."""
+Finally, read what other [whistleblowers](/en/for/whistleblowers/) deal with, and do not forget: today all of this runs only in simulation, and the real [adapters](/en/glossary/#adapter) are inert. How the site treats records is summed up in the topic of [evidence](/en/topics/evidence-and-signatures/)."""
 id = "article-yours"
 title = "How to build your own plan"
 

@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "compromised-contact"
-inputs = ["Zneplatnění Anina klíče podepsané Miroslavem", "[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní, a doklad, že cesty fungovaly", "Dva podpisy „nezastihl jsem ho“ od Bena a Cyrila", "Shoda dvou ze tří serverů a [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin"]
+inputs = ["Zneplatnění Anina klíče podepsané Miroslavem", "[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní, a doklad, že cesty fungovaly", "Dva podpisy „nezastihl jsem ho“ od Bena a Cyrila", "Shoda dvou ze tří serverů a [ochranná lhůta](/slovnik/#hold) 24 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Rizikový kontakt: odvolaný podpis práh nesníží – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Miroslav zneplatní klíč přítelkyně, která o něj mohla přijít. Ana pak nic…"
 og_image = "social/cs/use-case-compromised-contact.jpg"
-outcome = "Ben a Cyril podepíšou, že Miroslava nezastihli, a splní práh dvou. Po [shodě serverů](/grand-finale/slovnik/#node-agreement) a ochranné lhůtě dostane editor vymyšlenou složku, jen v simulaci."
+outcome = "Ben a Cyril podepíšou, že Miroslava nezastihli, a splní práh dvou. Po [shodě serverů](/slovnik/#node-agreement) a ochranné lhůtě dostane editor vymyšlenou složku, jen v simulaci."
 path = "scenare/rizikovy-duveryhodny-kontakt/"
 readers = ["human-rights-defenders"]
 recipients = "Jen editor, a to vymyšlenou složku, až po tichu, podpisech dvou přátel, shodě serverů a ochranné lhůtě (simulace). Žádost o potvrzení dostanou jen Ben a Cyril; zneplatněné Aně plán už nic nepošle. Nikdo jiný nic nedostane a nic se nezveřejní."
@@ -112,13 +112,13 @@ q = "Co když se zneplatnění později ukáže jako zbytečné?"
 
 [[extra.article.sections]]
 body = """
-Rozhoduje chvíle, kdy se zavře [okno](/grand-finale/slovnik/#window) [přátel](/grand-finale/slovnik/#friend). [Plán](/grand-finale/slovnik/#plan) spočítá, kdo smí podepisovat. Ana je zneplatněná, takže zbývají Ben a Cyril. Plán přitom chce dva podpisy, že Miroslava nezastihli. Ten počet nesníží jen proto, že jeden člověk vypadl. Ben a Cyril podepsali oba, a tak [kvórum přátel](/grand-finale/pravidla/shoda-pratel/) platí.
+Rozhoduje chvíle, kdy se zavře [okno](/slovnik/#window) [přátel](/slovnik/#friend). [Plán](/slovnik/#plan) spočítá, kdo smí podepisovat. Ana je zneplatněná, takže zbývají Ben a Cyril. Plán přitom chce dva podpisy, že Miroslava nezastihli. Ten počet nesníží jen proto, že jeden člověk vypadl. Ben a Cyril podepsali oba, a tak [kvórum přátel](/pravidla/shoda-pratel/) platí.
 
 Proč je to důležité? Pohodlné řešení by bylo práh snížit. Plánoval sis dva ze tří, teď máš jen dva, tak stačí jeden. Jenže pak by o předání složky rozhodl jediný člověk. Přesně tomu měl práh zabránit. Plán proto práh drží a raději se zastaví.
 
 Druhá polovina je stejně důležitá. Od zneplatnění se Anin podpis nepočítá vůbec. Ať podepíše, že Miroslava zastihla, nebo že ho nezastihla, plán ho odmítne. Kdo by měl Anin ukradený klíč, nemůže plán uklidnit ani popohnat.
 
-Kdyby Ana podepsala, že Miroslava zastihla, a plán ji ještě počítal, [cyklus](/grand-finale/slovnik/#cycle) by se zavřel a složka by nikam nešla. Kdyby podepsala, že ho nezastihla, chyběl by k předání už jen jeden další podpis. Zneplatnění obojí uzavře."""
+Kdyby Ana podepsala, že Miroslava zastihla, a plán ji ještě počítal, [cyklus](/slovnik/#cycle) by se zavřel a složka by nikam nešla. Kdyby podepsala, že ho nezastihla, chyběl by k předání už jen jeden další podpis. Zneplatnění obojí uzavře."""
 id = "article-point"
 title = "Práh, který se nesníží"
 
@@ -127,13 +127,13 @@ body = """
 Každý krok stál jen na tom, co někdo podepsal nebo nahlásil:
 
 - **O hodinu po začátku cyklu.** Přišlo zneplatnění Anina klíče podepsané Miroslavovým klíčem a vázané na tento plán. Ana tím vypadla na zbytek plánu.
-- **Po 7 dnech.** Okno skončilo bez odpovědi a hlášení ukázala, že všechny tři cesty fungovaly. Šlo tedy o [ověřené ticho](/grand-finale/slovnik/#verified-silence).
-- **Hned potom.** Pravidlo zvolilo dotaz na přátele a dalo jim 3 dny. Žádost šla jen Benovi a Cyrilovi. Jak se ta doba určuje, popisuje [eskalace s lhůtou](/grand-finale/funkce/eskalace-a-ochranna-lhuta/).
+- **Po 7 dnech.** Okno skončilo bez odpovědi a hlášení ukázala, že všechny tři cesty fungovaly. Šlo tedy o [ověřené ticho](/slovnik/#verified-silence).
+- **Hned potom.** Pravidlo zvolilo dotaz na přátele a dalo jim 3 dny. Žádost šla jen Benovi a Cyrilovi. Jak se ta doba určuje, popisuje [eskalace s lhůtou](/funkce/eskalace-a-ochranna-lhuta/).
 - **Druhý den okna přátel.** Ben podepsal, že Miroslava nezastihl. O 6 hodin později totéž podepsal Cyril.
 - **Na konci okna přátel.** Plán sečetl dva platné podpisy z dvou potřebných. Servery se do hodiny shodly.
 - **Po 24 hodinách ochranné lhůty.** Nikdo nic neodvolal a editor dostal vymyšlenou složku, jen v simulaci.
 
-Proč tolik kroků? Každý z nich hlídá něco jiného. Ticho bez ověřených cest by nic neznamenalo. Podpisy přátel bez platných klíčů taky ne. A ochranná lhůta dává Miroslavovi poslední slovo podle [pravidla o lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+Proč tolik kroků? Každý z nich hlídá něco jiného. Ticho bez ověřených cest by nic neznamenalo. Podpisy přátel bez platných klíčů taky ne. A ochranná lhůta dává Miroslavovi poslední slovo podle [pravidla o lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/).
 
 Všimni si, co plán nevěděl. Neví, proč Miroslav Anin klíč zneplatnil. Zneplatnění žádný důvod nenese a plán se na něj neptá. Neví ani, jestli je Ana v bezpečí. Ví jen, že podpis Miroslavovým klíčem sedí a je vázaný na tento plán. Víc k rozhodnutí nepotřebuje a víc z něj nevyvozuje."""
 id = "article-reasons"
@@ -141,35 +141,35 @@ title = "Co plán věděl v každém kroku"
 
 [[extra.article.sections]]
 body = """
-Tady je jedna věc, kterou je dobré vědět předem. Žádost o [potvrzení](/grand-finale/slovnik/#confirmation) šla jen Benovi a Cyrilovi. Zneplatněné Aně plán už nic neposlal. Kdo by měl její ukradené zařízení, se tak z plánu nedozvěděl, že Miroslav mlčí. Ana sama to ví jen tehdy, když jí to někdo řekne mimo plán.
+Tady je jedna věc, kterou je dobré vědět předem. Žádost o [potvrzení](/slovnik/#confirmation) šla jen Benovi a Cyrilovi. Zneplatněné Aně plán už nic neposlal. Kdo by měl její ukradené zařízení, se tak z plánu nedozvěděl, že Miroslav mlčí. Ana sama to ví jen tehdy, když jí to někdo řekne mimo plán.
 
-Ben a Cyril dostali žádost o potvrzení. Každý podepsal vlastním klíčem, že Miroslava nezastihl, jak to chce pravidlo o [potvrzení přítelem](/grand-finale/pravidla/atestace-pritele/). Plán si z jejich důvodů nechal jen otisk, ne text. Co přesně přítel podepisuje, popisuje [potvrzení, že nezastihl](/grand-finale/akce/atestovat-nezastizeni/).
+Ben a Cyril dostali žádost o potvrzení. Každý podepsal vlastním klíčem, že Miroslava nezastihl, jak to chce pravidlo o [potvrzení přítelem](/pravidla/atestace-pritele/). Plán si z jejich důvodů nechal jen otisk, ne text. Co přesně přítel podepisuje, popisuje [potvrzení, že nezastihl](/akce/atestovat-nezastizeni/).
 
-Editor dostal složku, a to až po ochranné lhůtě. O Aně, o zneplatnění ani o podpisech přátel v ní nic není. Miroslav neviděl nic, protože mlčel. Plán neví proč a netvrdí to. Jak se na takové situace připravit, rozebírá stránka pro [obránce lidských práv](/grand-finale/pro-koho/obhajci-lidskych-prav/)."""
+Editor dostal složku, a to až po ochranné lhůtě. O Aně, o zneplatnění ani o podpisech přátel v ní nic není. Miroslav neviděl nic, protože mlčel. Plán neví proč a netvrdí to. Jak se na takové situace připravit, rozebírá stránka pro [obránce lidských práv](/pro-koho/obhajci-lidskych-prav/)."""
 id = "article-seen"
 title = "Co viděla Ana a co ostatní"
 
 [[extra.article.sections]]
 body = """
-Jediná změna stačí, aby plán stál. Miroslav zneplatní Anu i Bena. Zbude Cyril a ten sám práh dvou nesplní, ani když podepíše. Kvórum je [neznámé](/grand-finale/slovnik/#unknown) a plán se zastaví. Je to běh, který stránka ukazuje jako odmítnutý. Nikdo nic nedostane a plán čeká na Miroslava nebo na novou verzi.
+Jediná změna stačí, aby plán stál. Miroslav zneplatní Anu i Bena. Zbude Cyril a ten sám práh dvou nesplní, ani když podepíše. Kvórum je [neznámé](/slovnik/#unknown) a plán se zastaví. Je to běh, který stránka ukazuje jako odmítnutý. Nikdo nic nedostane a plán čeká na Miroslava nebo na novou verzi.
 
 Další změny ukazují, co zneplatnění dělá. Když zneplatněná Ana přesto podepíše, že Miroslava zastihla, plán podpis odmítne a cyklus nezavře. Rozhodnou Ben a Cyril. Když ale Anino zneplatnění podepíše cizí klíč, plán ho odmítne. Ana pak zůstane v plánu a její „zastihla jsem ho“ cyklus zavře.
 
-Poslední změna je [odvolání](/grand-finale/slovnik/#stand-down). Když ho Miroslav podepíše během ochranné lhůty, předání se zastaví a cyklus skončí jako zrušený. Všechny varianty si můžeš [projít v simulaci](/grand-finale/simulace/rizikovy-duveryhodny-kontakt/). Stejnou cestu, jen bez zneplatnění, ukazuje [předání digitálního archivu](/grand-finale/scenare/predani-digitalniho-archivu/).
+Poslední změna je [odvolání](/slovnik/#stand-down). Když ho Miroslav podepíše během ochranné lhůty, předání se zastaví a cyklus skončí jako zrušený. Všechny varianty si můžeš [projít v simulaci](/simulace/rizikovy-duveryhodny-kontakt/). Stejnou cestu, jen bez zneplatnění, ukazuje [předání digitálního archivu](/scenare/predani-digitalniho-archivu/).
 
-Všimni si, že žádná z těch změn nevede ke zveřejnění. Nejvíc, co se může stát, je předání jednomu editorovi po všech podpisech a ochranné lhůtě. Častější je [pauza](/grand-finale/slovnik/#pause) a ta nikomu nic nedá."""
+Všimni si, že žádná z těch změn nevede ke zveřejnění. Nejvíc, co se může stát, je předání jednomu editorovi po všech podpisech a ochranné lhůtě. Častější je [pauza](/slovnik/#pause) a ta nikomu nic nedá."""
 id = "article-otherwise"
 title = "Kdyby vypadli dva přátelé"
 
 [[extra.article.sections]]
 body = """
-Když chceš, aby jedno zneplatnění neznamenalo pauzu, potřebuješ rezervu v lidech. Vyber víc přátel, než kolik podpisů plán chce. Snížit práh nejde a je to tak dobře. Jak přátele vybírat a co od nich čekat, popisují [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) a téma [lidí, kterým věříš](/grand-finale/temata/lide-kterym-veris/).
+Když chceš, aby jedno zneplatnění neznamenalo pauzu, potřebuješ rezervu v lidech. Vyber víc přátel, než kolik podpisů plán chce. Snížit práh nejde a je to tak dobře. Jak přátele vybírat a co od nich čekat, popisují [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) a téma [lidí, kterým věříš](/temata/lide-kterym-veris/).
 
-Zneplatnění podepisuješ ty, svým klíčem. Udělej to hned, jak se dozvíš, že přítel o klíč přišel. Nečekej, až se plán rozběhne. Kdo přišel o vlastní klíč ty, najde svůj případ v příběhu o [odcizeném telefonu](/grand-finale/scenare/odcizeny-nebo-zabaveny-telefon/).
+Zneplatnění podepisuješ ty, svým klíčem. Udělej to hned, jak se dozvíš, že přítel o klíč přišel. Nečekej, až se plán rozběhne. Kdo přišel o vlastní klíč ty, najde svůj případ v příběhu o [odcizeném telefonu](/scenare/odcizeny-nebo-zabaveny-telefon/).
 
-Zneplatněného přítele se plán už na nic neptá, ale jeho místo nikdo jiný nezaujme. Když ho chceš nahradit, [uprav plán](/grand-finale/akce/upravit-plan/) a podepiš novou verzi s někým jiným. Přátelům řekni, co přesně podepisují: [podpis přítele](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) říká jen to, jestli tě zastihli.
+Zneplatněného přítele se plán už na nic neptá, ale jeho místo nikdo jiný nezaujme. Když ho chceš nahradit, [uprav plán](/akce/upravit-plan/) a podepiš novou verzi s někým jiným. Přátelům řekni, co přesně podepisují: [podpis přítele](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) říká jen to, jestli tě zastihli.
 
-Všechno je dnes simulace a nikomu nic neodejde. Plán nepozná, jestli je přítel v nebezpečí, ani jestli ho někdo nutí podepsat. Kde ochrana plánu končí, popisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Všechno je dnes simulace a nikomu nic neodejde. Plán nepozná, jestli je přítel v nebezpečí, ani jestli ho někdo nutí podepsat. Kde ochrana plánu končí, popisuje [model hrozeb](/architektura/model-hrozeb/).
 
 Mluv o tom s přáteli dřív, než se něco stane. Kdo přijde o klíč, má ti to říct hned, i když se stydí. Zneplatnění není výčitka ani obvinění. Je to jen způsob, jak zajistit, že za něj nikdo cizí nepodepíše."""
 id = "article-yours"

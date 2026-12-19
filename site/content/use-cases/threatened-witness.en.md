@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "threatened-witness"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "The duress reply signed with Irena's key", "Two of three [friends](/grand-finale/en/glossary/#friend) sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A 12-hour [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "The duress reply signed with Irena's key", "Two of three [friends](/en/glossary/#friend) sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A 12-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Threatened witness: statement to the lawyer – A Grand Finale card picturing the made-up people the page is for: Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After…"
 og_image = "social/en/use-case-threatened-witness.jpg"
-outcome = "All the [plan](/grand-finale/en/glossary/#plan) takes from the reply is that the agreed signal came. Within two hours Ana and Ben sign that they could not reach Irena. After 3 days the [friends' quorum](/grand-finale/en/glossary/#quorum) is met, two of three nodes agree, and after a 12-hour hold the lawyer gets her signed statement. The delivery is acknowledged 10 minutes later, only simulated so far."
+outcome = "All the [plan](/en/glossary/#plan) takes from the reply is that the agreed signal came. Within two hours Ana and Ben sign that they could not reach Irena. After 3 days the [friends' quorum](/en/glossary/#quorum) is met, two of three nodes agree, and after a 12-hour hold the lawyer gets her signed statement. The delivery is acknowledged 10 minutes later, only simulated so far."
 path = "en/use-cases/threatened-witness/"
 readers = ["living-alone"]
 recipients = "Only Irena's lawyer gets the signed (made-up) statement, in a simulation. Ana, Ben and Cyril get only a request to confirm whether they reached Irena. The police, the court and the driver's family get nothing from the plan. The plan publishes nothing."
@@ -112,23 +112,23 @@ q = "What if Irena sends the duress reply by mistake?"
 
 [[extra.article.sections]]
 body = """
-A single message decided the whole run. A day after the challenge Irena signed in Git the second reply, the one she had agreed beforehand for duress. The driver's relatives at the door saw her answer, and then a confirmed [cycle](/grand-finale/en/glossary/#cycle) on her phone, the same as after the ordinary reply. Apart from it a sealed track opened, which Irena's phone does not show.
+A single message decided the whole run. A day after the challenge Irena signed in Git the second reply, the one she had agreed beforehand for duress. The driver's relatives at the door saw her answer, and then a confirmed [cycle](/en/glossary/#cycle) on her phone, the same as after the ordinary reply. Apart from it a sealed track opened, which Irena's phone does not show.
 
 That does not mean the difference cannot be found. Someone who knows Irena's plan and sees the sent message can check which of the two wordings the signature belongs to. So the duress reply is not invisible. It is only as easy as the ordinary one, and after it Irena's phone looks the same.
 
 What did the plan conclude from that message? Only that the agreed signal had come for this challenge. It concluded no accusation, no deed, and not that Irena was in danger. The plan cannot recognise pressure. It recognises only a signal that Irena sent herself, because she chose to.
 
-And where may that signal lead? At most to a handover to a named recipient, and only after the friends agree. Never to a publication. That is what [a safe path to an effect](/grand-finale/en/rules/safe-path-to-an-effect/) demands: no path leads from a duress reply to anything appearing in public."""
+And where may that signal lead? At most to a handover to a named recipient, and only after the friends agree. Never to a publication. That is what [a safe path to an effect](/en/rules/safe-path-to-an-effect/) demands: no path leads from a duress reply to anything appearing in public."""
 id = "article-point"
 title = "A reply that looks like any other"
 
 [[extra.article.sections]]
 body = """
-A challenge goes out every 14 days, as [regular check-ins](/grand-finale/en/features/regular-check-ins/) set out, and Irena has 7 days to answer. This time she answered on the very next day. First the plan checked that the reply belonged to this plan, cycle and challenge, and that Irena's key had signed it. Without that it would have refused it, because [evidence counts only for its own plan and cycle](/grand-finale/en/rules/evidence-binding/).
+A challenge goes out every 14 days, as [regular check-ins](/en/features/regular-check-ins/) set out, and Irena has 7 days to answer. This time she answered on the very next day. First the plan checked that the reply belonged to this plan, cycle and challenge, and that Irena's key had signed it. Without that it would have refused it, because [evidence counts only for its own plan and cycle](/en/rules/evidence-binding/).
 
-Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](/grand-finale/en/rules/friends-quorum/) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything.
+Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](/en/rules/friends-quorum/) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything.
 
-After that the plan asked the nodes. Within an hour two of the three agreed, as [the nodes' agreement](/grand-finale/en/rules/node-agreement/) requires. Only then did the 12-hour hold begin.
+After that the plan asked the nodes. Within an hour two of the three agreed, as [the nodes' agreement](/en/rules/node-agreement/) requires. Only then did the 12-hour hold begin.
 
 Why any hold at all? Because Irena, too, can make a mistake, for instance pick the wrong reply. It gives her time to put it right, but only together with Cyril. The friends' quorum adds waiting, but without it a single reply would lead straight on to a document being handed over.
 
@@ -138,13 +138,13 @@ title = "What the plan did, and why so fast"
 
 [[extra.article.sections]]
 body = """
-The driver's relatives saw Irena answer and her phone show a [confirmation](/grand-finale/en/glossary/#confirmation). The plan sent them nothing. But Irena has no certainty that they notice nothing. Someone who knows the plan can tell the replies apart by the signature. And someone watching her friends may see the plan ask them something.
+The driver's relatives saw Irena answer and her phone show a [confirmation](/en/glossary/#confirmation). The plan sent them nothing. But Irena has no certainty that they notice nothing. Someone who knows the plan can tell the replies apart by the signature. And someone watching her friends may see the plan ask them something.
 
-The lawyer got one document, Irena's signed statement. No other [effect](/grand-finale/en/glossary/#action) followed, because one run has one effect at most. Nobody else got anything from the plan: not the police, not the court, not the family. What the lawyer does with the statement is their decision and their job. The plan does not decide for them, and does not even see what happened next.
+The lawyer got one document, Irena's signed statement. No other [effect](/en/glossary/#action) followed, because one run has one effect at most. Nobody else got anything from the plan: not the police, not the court, not the family. What the lawyer does with the statement is their decision and their job. The plan does not decide for them, and does not even see what happened next.
 
 Nor did the lawyer learn from the plan why the statement came just now. The plan sends no explanation. So Irena had talked with the lawyer beforehand about what to do once the statement came one day.
 
-Ana, Ben and Cyril got only a request to sign whether they had reached Irena. They never saw the statement. As a [trusted contact](/grand-finale/en/features/trusted-contacts/), Cyril has one more role in the plan: only his signature can back Irena's [stand-down](/grand-finale/en/glossary/#stand-down). What such a signature means exactly is described in the guide for a [trusted friend](/grand-finale/en/people/trusted-friend/).
+Ana, Ben and Cyril got only a request to sign whether they had reached Irena. They never saw the statement. As a [trusted contact](/en/features/trusted-contacts/), Cyril has one more role in the plan: only his signature can back Irena's [stand-down](/en/glossary/#stand-down). What such a signature means exactly is described in the guide for a [trusted friend](/en/people/trusted-friend/).
 
 And nobody learned what happened at the door. That stays outside the plan's knowledge, and it makes no claim about it. The sealed record of the track waits for Irena; she can open it whenever she feels safe."""
 id = "article-seen"
@@ -152,11 +152,11 @@ title = "Who saw what, at the door and elsewhere"
 
 [[extra.article.sections]]
 body = """
-Had the duress reply belonged to another cycle, the plan would have refused it. The [window](/grand-finale/en/glossary/#window) would then have ended with no proof about the ways, so as [unknown](/grand-finale/en/glossary/#unknown), and the plan would have stopped. That an unknown state is a state, and not silence, is explained in the lesson [on the unknown state](/grand-finale/en/academy/silence-and-uncertainty/). You can [follow the main run step by step](/grand-finale/en/simulate/threatened-witness/).
+Had the duress reply belonged to another cycle, the plan would have refused it. The [window](/en/glossary/#window) would then have ended with no proof about the ways, so as [unknown](/en/glossary/#unknown), and the plan would have stopped. That an unknown state is a state, and not silence, is explained in the lesson [on the unknown state](/en/academy/silence-and-uncertainty/). You can [follow the main run step by step](/en/simulate/threatened-witness/).
 
-A duress reply signed with a stranger's key would end the same way. Whoever steals Irena's phone without her key cannot start the handover with it. Why the plan reckons even with such an attacker is explained by the [threat model](/grand-finale/en/architecture/threat-model/).
+A duress reply signed with a stranger's key would end the same way. Whoever steals Irena's phone without her key cannot start the handover with it. Why the plan reckons even with such an attacker is explained by the [threat model](/en/architecture/threat-model/).
 
-Had no friend reported a failed attempt to reach Irena, the quorum would have failed and the sealed track would have paused. And had Irena been silent the whole window? Even then nothing would have been handed over. In this plan silence leads only to a [pause](/grand-finale/en/glossary/#pause), and to a person who reviews it.
+Had no friend reported a failed attempt to reach Irena, the quorum would have failed and the sealed track would have paused. And had Irena been silent the whole window? Even then nothing would have been handed over. In this plan silence leads only to a [pause](/en/glossary/#pause), and to a person who reviews it.
 
 Each of those paths ends the same way: the plan hands nothing over and waits for a person. That is on purpose. When the plan is not sure, it would rather do nothing than do something that cannot be taken back.
 
@@ -166,15 +166,15 @@ title = "When nothing would have happened"
 
 [[extra.article.sections]]
 body = """
-First the replies. Both must be so simple that you could send them under pressure without mixing them up. Practise them at home, calmly, several times. How the plan reads an ordinary reply, and why it takes it as evidence, is summed up in the topic [about confirmation](/grand-finale/en/topics/confirmation/).
+First the replies. Both must be so simple that you could send them under pressure without mixing them up. Practise them at home, calmly, several times. How the plan reads an ordinary reply, and why it takes it as evidence, is summed up in the topic [about confirmation](/en/topics/confirmation/).
 
-Then the hold. Irena chose 12 hours. A longer one would delay the statement; a shorter one would leave her and Cyril no time to put a mistake right. The rule about [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) applies here too, with one condition more: Cyril must sign the stand-down too.
+Then the hold. Irena chose 12 hours. A longer one would delay the statement; a shorter one would leave her and Cyril no time to put a mistake right. The rule about [the hold and the stand-down](/en/rules/hold-and-stand-down/) applies here too, with one condition more: Cyril must sign the stand-down too.
 
 Choose Cyril well. He must be able to find you, and he must be able to tell that he is really speaking with you, and that you are calm. Tell him beforehand what his confirmation means and what it does not.
 
-Remember, too, that things change. If the pressure ends or Irena moves away, she signs a new [revision](/grand-finale/en/glossary/#plan-revision) of the plan.
+Remember, too, that things change. If the pressure ends or Irena moves away, she signs a new [revision](/en/glossary/#plan-revision) of the plan.
 
-Finally, try the whole plan in the [simulator with virtual time](/grand-finale/en/features/simulator/). More situations of people who live alone are on the page [for people living alone](/grand-finale/en/for/living-alone/). Today the plan only simulates and the real [adapters](/grand-finale/en/glossary/#adapter) are inert. When someone threatens you, the plan does not protect you: call for help as soon as you can.
+Finally, try the whole plan in the [simulator with virtual time](/en/features/simulator/). More situations of people who live alone are on the page [for people living alone](/en/for/living-alone/). Today the plan only simulates and the real [adapters](/en/glossary/#adapter) are inert. When someone threatens you, the plan does not protect you: call for help as soon as you can.
 
 Nor does the plan replace anyone who can actually come. Beside the plan, Irena has a neighbour with a key to her flat and a number to call."""
 id = "article-yours"

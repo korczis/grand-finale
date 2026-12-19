@@ -607,4 +607,4 @@ step = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
 title = "Nátlak na správce úschovy: práh se nesnižuje"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
-CLI `grand-finale` ověří, podepíše a přehraje [plán](/grand-finale/slovnik/#plan) lokálně a ukládá log, [stopu](/grand-finale/slovnik/#trace) a schránku [účinků](/grand-finale/slovnik/#action) do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících.
+CLI `grand-finale` ověří, podepíše a přehraje [plán](/slovnik/#plan) lokálně a ukládá log, [stopu](/slovnik/#trace) a schránku [účinků](/slovnik/#action) do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících.

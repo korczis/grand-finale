@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "forced-disable"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "The duress reply signed with her key, bound to this challenge and way", "Two of three [friends](/grand-finale/en/glossary/#friend) sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A [hold](/grand-finale/en/glossary/#hold) of 6 hours"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "The duress reply signed with her key, bound to this challenge and way", "Two of three [friends](/en/glossary/#friend) sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A [hold](/en/glossary/#hold) of 6 hours"]
 kind = "use_case"
 lang = "en"
 og_alt = "Forced switch-off: a coerced stand-down is not enough – A Grand Finale card picturing the made-up people the page is for: Vanda sends the duress reply, then a coerced stand-down. That alone is not…"
 og_image = "social/en/use-case-forced-disable.jpg"
-outcome = "On the sealed track the [stand-down](/grand-finale/en/glossary/#stand-down) is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the [friends' quorum](/grand-finale/en/glossary/#quorum) is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated)."
+outcome = "On the sealed track the [stand-down](/en/glossary/#stand-down) is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the [friends' quorum](/en/glossary/#quorum) is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated)."
 path = "en/use-cases/forced-to-switch-protection-off/"
 readers = ["whistleblowers"]
 recipients = "Under the plan Vanda signed, only the trusted colleague receives one sentence, and only in a simulation: verify independently the change asked of this plan before it is applied. She does not learn who is pressing Vanda or where she is. Ana, Ben and Cyril receive only a request to confirm whether they reached her. No document moves and nothing is published."
@@ -120,9 +120,9 @@ q = "Why must two friends back the stand-down, and not just one?"
 
 [[extra.article.sections]]
 body = """
-Everything turns on the order. The man leaning on Vanda wants one thing: for her to sign a stand-down so the [plan](/grand-finale/en/glossary/#plan) goes quiet. Vanda gives in. But three hours after the challenge, before that, she puts into the Git repository a signed duress reply, the one she settled with the plan. Her screen then shows a closed [cycle](/grand-finale/en/glossary/#cycle), exactly as if she had answered normally. Apart from it, a sealed track opens. Only two hours later does Vanda sign the stand-down she is being forced to sign.
+Everything turns on the order. The man leaning on Vanda wants one thing: for her to sign a stand-down so the [plan](/en/glossary/#plan) goes quiet. Vanda gives in. But three hours after the challenge, before that, she puts into the Git repository a signed duress reply, the one she settled with the plan. Her screen then shows a closed [cycle](/en/glossary/#cycle), exactly as if she had answered normally. Apart from it, a sealed track opens. Only two hours later does Vanda sign the stand-down she is being forced to sign.
 
-Both carry her key and belong to this challenge and this plan. That is checked by [the tie to one challenge](/grand-finale/en/rules/evidence-binding/). The only difference is what came first. On the sealed track the plan no longer trusts a stand-down on its own. It records it and waits to see whether two of Vanda's friends back it with their signatures.
+Both carry her key and belong to this challenge and this plan. That is checked by [the tie to one challenge](/en/rules/evidence-binding/). The only difference is what came first. On the sealed track the plan no longer trusts a stand-down on its own. It records it and waits to see whether two of Vanda's friends back it with their signatures.
 
 Had Vanda reversed the order, or not sent the duress reply at all, the stand-down would have counted at once. The plan would have stopped and nobody would have learned anything. So the whole protection rests on one step that Vanda must take herself, and in time."""
 id = "article-point"
@@ -130,13 +130,13 @@ title = "The order of two signatures"
 
 [[extra.article.sections]]
 body = """
-The duress reply alone starts nothing. The sealed track first asked Ana, Ben and Cyril to sign within 3 days whether they had reached Vanda. Within a few hours Ana and Ben answered that they had failed. After three days a [friends' quorum](/grand-finale/en/rules/friends-quorum/) of two votes out of three therefore stood. A single signed "I spoke to her" would have been enough to end the track.
+The duress reply alone starts nothing. The sealed track first asked Ana, Ben and Cyril to sign within 3 days whether they had reached Vanda. Within a few hours Ana and Ben answered that they had failed. After three days a [friends' quorum](/en/rules/friends-quorum/) of two votes out of three therefore stood. A single signed "I spoke to her" would have been enough to end the track.
 
-The coerced stand-down came in meanwhile. The plan did not refuse it; after all, Vanda signed it. It recorded it as waiting. An ordinary plan would have accepted it at once, as [the rule on holds and stand-downs](/grand-finale/en/rules/hold-and-stand-down/) describes. On the sealed track a stand-down still waits for two friends to sign that they spoke to Vanda.
+The coerced stand-down came in meanwhile. The plan did not refuse it; after all, Vanda signed it. It recorded it as waiting. An ordinary plan would have accepted it at once, as [the rule on holds and stand-downs](/en/rules/hold-and-stand-down/) describes. On the sealed track a stand-down still waits for two friends to sign that they spoke to Vanda.
 
-Then the plan asked three nodes to confirm, and within an hour two of them agreed. Without [the agreement of the nodes](/grand-finale/en/rules/node-agreement/) not even this single message would have been raised. Then a hold of 6 hours began. The friends are in the plan as [close people with keys of their own](/grand-finale/en/features/trusted-contacts/). None of them backed the stand-down.
+Then the plan asked three nodes to confirm, and within an hour two of them agreed. Without [the agreement of the nodes](/en/rules/node-agreement/) not even this single message would have been raised. Then a hold of 6 hours began. The friends are in the plan as [close people with keys of their own](/en/features/trusted-contacts/). None of them backed the stand-down.
 
-The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. One run has one [effect](/grand-finale/en/glossary/#action), and here it is a single sentence: check the change before it is applied."""
+The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. One run has one [effect](/en/glossary/#action), and here it is a single sentence: check the change before it is applied."""
 id = "article-reasons"
 title = "What the plan did, and why nothing more"
 
@@ -148,9 +148,9 @@ Why the colleague? Vanda has worked with her for years. She knows how Vanda writ
 
 The man who pressed Vanda saw a confirmed cycle and a signed stand-down. He may have left thinking the plan was switched off. That is no certainty, though. Anyone who knows the plan can learn from the sent message which reply Vanda signed, because the signature matches only one wording. He may also notice the plan asking the friends, or the colleague starting to ask questions. The plan does not promise that nothing will give it away.
 
-People who speak up about wrongdoing know such fear well. Their situation, and how a plan guards their records, is described on the page for [whistleblowers](/grand-finale/en/for/whistleblowers/).
+People who speak up about wrongdoing know such fear well. Their situation, and how a plan guards their records, is described on the page for [whistleblowers](/en/for/whistleblowers/).
 
-Vanda herself can later read the sealed record of the track: both of her messages and the waiting stand-down. After the pressure she can sign a [new revision of the plan](/grand-finale/en/actions/revise-a-plan/) and set everything up again."""
+Vanda herself can later read the sealed record of the track: both of her messages and the waiting stand-down. After the pressure she can sign a [new revision of the plan](/en/actions/revise-a-plan/) and set everything up again."""
 id = "article-seen"
 title = "What the colleague saw, and what the other man saw"
 
@@ -158,25 +158,25 @@ title = "What the colleague saw, and what the other man saw"
 body = """
 Had Cyril and Ana signed during the hold that they had spoken to Vanda, the stand-down would have counted and the colleague would have received nothing. That path is for when the pressure is gone and Vanda truly wants to stop the plan.
 
-Had the duress reply come by a way the challenge never used, the plan would have refused it. The coerced stand-down would then have counted at once. With no stand-down, the [window](/grand-finale/en/glossary/#window) would have ended [unknown](/grand-finale/en/glossary/#unknown) after 7 days, because no way can be verified in the simulation, and the plan would have paused. That follows from the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/); nothing starts. Why anything is refused is described under [evidence verification](/grand-finale/en/features/evidence-verification/).
+Had the duress reply come by a way the challenge never used, the plan would have refused it. The coerced stand-down would then have counted at once. With no stand-down, the [window](/en/glossary/#window) would have ended [unknown](/en/glossary/#unknown) after 7 days, because no way can be verified in the simulation, and the plan would have paused. That follows from the rule that [unknown is not silence](/en/rules/unknown-is-not-silence/); nothing starts. Why anything is refused is described under [evidence verification](/en/features/evidence-verification/).
 
 Had no friend come forward to say they could not get through to Vanda, the quorum would have been missing and the sealed track would have paused. Had two nodes not answered in either round, the same would have happened. Neither way would a request have been raised.
 
 And the most ordinary change? Had Vanda answered with only the ordinary reply, the cycle would have closed and the colleague would have known nothing. The plan would have had no reason to watch anything. Had someone then forced Vanda to sign a stand-down, it would have counted without trouble. The duress reply is the one place where the plan learns that it should be more careful.
 
-The same principle, where an ordinary message after the duress reply erases nothing, is shown in [a reply under duress](/grand-finale/en/use-cases/a-reply-under-duress/). A plain stand-down that wins in the hold with no further conditions is shown in the story of a [confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/)."""
+The same principle, where an ordinary message after the duress reply erases nothing, is shown in [a reply under duress](/en/use-cases/a-reply-under-duress/). A plain stand-down that wins in the hold with no further conditions is shown in the story of a [confidential bundle](/en/use-cases/confidential-bundle-release/)."""
 id = "article-otherwise"
 title = "Where it would have ended otherwise"
 
 [[extra.article.sections]]
 body = """
-Be honest with yourself about what the plan cannot do. It does not detect pressure. The duress reply works only if you send it, and in time. Whoever holds both your key and you can sign a new [revision](/grand-finale/en/glossary/#plan-revision) of the plan with no duress reply in it. The plan will not notice. Why no signature can tell the difference is explained in the [threat model](/grand-finale/en/architecture/threat-model/).
+Be honest with yourself about what the plan cannot do. It does not detect pressure. The duress reply works only if you send it, and in time. Whoever holds both your key and you can sign a new [revision](/en/glossary/#plan-revision) of the plan with no duress reply in it. The plan will not notice. Why no signature can tell the difference is explained in the [threat model](/en/architecture/threat-model/).
 
-That is why the colleague matters so much. Checking the change is a human step, and the plan does not take it for her. Choose someone who knows you and whom nobody can easily get around. How to divide who gets what and who may do what is the subject of the lesson [on the recipient and control](/grand-finale/en/academy/recipient-and-control/).
+That is why the colleague matters so much. Checking the change is a human step, and the plan does not take it for her. Choose someone who knows you and whom nobody can easily get around. How to divide who gets what and who may do what is the subject of the lesson [on the recipient and control](/en/academy/recipient-and-control/).
 
-Keep a way back as well. Store a spare key somewhere other than on you, and after the pressure [register a new key](/grand-finale/en/actions/register-a-key/) in a new signed revision of the plan.
+Keep a way back as well. Store a spare key somewhere other than on you, and after the pressure [register a new key](/en/actions/register-a-key/) in a new signed revision of the plan.
 
-Today none of this leaves the simulation. The real [adapters](/grand-finale/en/glossary/#adapter) are inert, and no message reaches anyone. You can [follow Vanda's run from challenge to request](/grand-finale/en/simulate/forced-to-switch-protection-off/) and try what two friends' signatures do. How the [simulator](/grand-finale/en/features/simulator/) replays runs is described on its own."""
+Today none of this leaves the simulation. The real [adapters](/en/glossary/#adapter) are inert, and no message reaches anyone. You can [follow Vanda's run from challenge to request](/en/simulate/forced-to-switch-protection-off/) and try what two friends' signatures do. How the [simulator](/en/features/simulator/) replays runs is described on its own."""
 id = "article-yours"
 title = "What the plan does not prevent"
 

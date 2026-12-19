@@ -972,4 +972,4 @@ step = "simulace/odriznuti-od-spojeni/?step=3#s3"
 title = "Odříznutí od spojení: výpadek není ticho"
 watch = "Fungovala jen jedna cesta ze dvou potřebných. Okno skončí jako neznámé, ne jako ticho."
 +++
-Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/grand-finale/slovnik/#cycle) a [plánovač](/grand-finale/slovnik/#schedule) ho opakuje. Každá [výzva](/grand-finale/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/grand-finale/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/grand-finale/slovnik/#inert-adapter).
+Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/slovnik/#cycle) a [plánovač](/slovnik/#schedule) ho opakuje. Každá [výzva](/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/slovnik/#inert-adapter).

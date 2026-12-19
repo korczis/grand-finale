@@ -100,9 +100,9 @@ q = "A co signál, který se pošle, jen když telefon odemknu?"
 
 [[extra.article.sections]]
 body = """
-Telefon, který se ozve každou hodinu, udělá mezi dvěma výzvami vzorového [plánu](/grand-finale/slovnik/#plan) přes tři sta zápisů. Přesně 336, když nevynechá. Lea za stejnou dobu udělá jeden: odpoví. Kdo by [deník](/grand-finale/slovnik/#evidence-log) jen prolétl očima, řekl by, že hlavní postavou je telefon.
+Telefon, který se ozve každou hodinu, udělá mezi dvěma výzvami vzorového [plánu](/slovnik/#plan) přes tři sta zápisů. Přesně 336, když nevynechá. Lea za stejnou dobu udělá jeden: odpoví. Kdo by [deník](/slovnik/#evidence-log) jen prolétl očima, řekl by, že hlavní postavou je telefon.
 
-Ten jeden řádek ale stojí na něčem jiném než všechny ostatní. Lea se musela zastavit a rozhodnout se. Telefon se nerozhodl nikdy, jen mu to kdysi někdo nastavil. Proto plán z těch 336 řádků odpověď neudělá, i když si je spočítá. Tak to říká pravidlo, že [aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/).
+Ten jeden řádek ale stojí na něčem jiném než všechny ostatní. Lea se musela zastavit a rozhodnout se. Telefon se nerozhodl nikdy, jen mu to kdysi někdo nastavil. Proto plán z těch 336 řádků odpověď neudělá, i když si je spočítá. Tak to říká pravidlo, že [aktivita není potvrzení](/pravidla/aktivita-neni-potvrzeni/).
 
 V obyčejném týdnu si signálu nevšimneš vůbec, a tak to má být. Dobrý heartbeat je nudný jako tikot hodin v kuchyni. Zpozorníš teprve ve chvíli, kdy přestane. Jenže si všimni, co přesně v tu chvíli víš: něco je s hodinami. O tom, kdo v kuchyni seděl, ti ticho neřeklo nic."""
 id = "article-day"
@@ -112,9 +112,9 @@ title = "Tři sta řádků o telefonu, jeden o Lee"
 body = """
 Když věc, je heartbeat nejlepší nástroj, jaký existuje. Záloha, teploměr ve skleníku, čerpadlo ve sklepě: u všech chceš vědět, že přestaly, a nikdo je nemusí prosit o názor. Stojí to pár řádků a jednoho člověka, kterému přijde zpráva, když signál chybí.
 
-Když člověka, přestaň nastavovat a začni se domlouvat. Kdo má starost o maminku, která [žije sama](/grand-finale/pro-koho/ziju-sam/), tomu hodinky s pravidelným signálem řeknou, že se nabíjejí na poličce. Krátký hovor v neděli řekne víc a nikoho nesleduje. Na pád nebo náhlou nevolnost ale nestačí ani jedno, tam patří tísňové tlačítko. Pro vědomou odpověď je tu obyčejná [výzva](/grand-finale/slovnik/#challenge), třeba [esemeskou](/grand-finale/konektory/detekce/potvrzeni-sms/).
+Když člověka, přestaň nastavovat a začni se domlouvat. Kdo má starost o maminku, která [žije sama](/pro-koho/ziju-sam/), tomu hodinky s pravidelným signálem řeknou, že se nabíjejí na poličce. Krátký hovor v neděli řekne víc a nikoho nesleduje. Na pád nebo náhlou nevolnost ale nestačí ani jedno, tam patří tísňové tlačítko. Pro vědomou odpověď je tu obyčejná [výzva](/slovnik/#challenge), třeba [esemeskou](/konektory/detekce/potvrzeni-sms/).
 
-Heartbeat se často plete se sousedy ze stejné skupiny. [Webhook událostí](/grand-finale/konektory/detekce/obecny-webhook-udalosti/) přijde, když se něco stalo, kdežto heartbeat právě proto, že se nic nestalo. [Pozorovatel okna](/grand-finale/konektory/detekce/pozorovatel-okna/) zase nezkoumá, jestli běží tvoje zařízení, ale jestli ses mohl ozvat. Tvůj telefon může být nabitý a v síti, a přitom k tobě výzva neměla kudy."""
+Heartbeat se často plete se sousedy ze stejné skupiny. [Webhook událostí](/konektory/detekce/obecny-webhook-udalosti/) přijde, když se něco stalo, kdežto heartbeat právě proto, že se nic nestalo. [Pozorovatel okna](/konektory/detekce/pozorovatel-okna/) zase nezkoumá, jestli běží tvoje zařízení, ale jestli ses mohl ozvat. Tvůj telefon může být nabitý a v síti, a přitom k tobě výzva neměla kudy."""
 id = "article-choose"
 title = "Hlídáš věc, nebo člověka?"
 
@@ -126,17 +126,17 @@ Chyba je na jediném řádku. Signál na začátku hlásí, že se někdo pokusi
 
 Odhalíš to pokusem, ne čtením. Zaplň disk, odpoj síť, přejmenuj složku a sleduj, jestli kontrolka zčervená. A jednou za čas z té zálohy opravdu obnov jednu fotku, protože ani poctivý signál neví, jestli je na ní to, co tam má být.
 
-Totéž platí pro hlášení o cestách, kterými k tobě výzva jde. I tam nestačí, že hlídač běží. Musí mít [doklad o tom, že cesta fungovala](/grand-finale/akce/nahlasit-stav-kanalu/), jinak by plánu tvrdil víc, než ví. A z takového tvrzení by plán usoudil, že tvoje [ticho se počítá](/grand-finale/temata/ticho-a-nejistota/)."""
+Totéž platí pro hlášení o cestách, kterými k tobě výzva jde. I tam nestačí, že hlídač běží. Musí mít [doklad o tom, že cesta fungovala](/akce/nahlasit-stav-kanalu/), jinak by plánu tvrdil víc, než ví. A z takového tvrzení by plán usoudil, že tvoje [ticho se počítá](/temata/ticho-a-nejistota/)."""
 id = "article-trouble"
 title = "Zelená kontrolka nad prázdnou zálohou"
 
 [[extra.article.sections]]
 body = """
-Žádný telefon se dnes plánu ozvat nemůže, tahle verze takové [stopy](/grand-finale/slovnik/#trace) jen simuluje. Pusť si [běh, ve kterém pracují samé automaty](/grand-finale/simulace/aktivita-neni-potvrzeni/), a místo naplánovaného příspěvku si představ Lein telefon. Dopadne to stejně: zápis, nula [potvrzení](/grand-finale/slovnik/#confirmation), konec [okna](/grand-finale/slovnik/#window). S opatrným pravidlem by to dopadlo hůř. To se při jakékoli aktivitě ve zmeškaném okně zastaví, takže telefon v šuplíku by zařídil, že se [přátel](/grand-finale/slovnik/#friend) nikdo nezeptá.
+Žádný telefon se dnes plánu ozvat nemůže, tahle verze takové [stopy](/slovnik/#trace) jen simuluje. Pusť si [běh, ve kterém pracují samé automaty](/simulace/aktivita-neni-potvrzeni/), a místo naplánovaného příspěvku si představ Lein telefon. Dopadne to stejně: zápis, nula [potvrzení](/slovnik/#confirmation), konec [okna](/slovnik/#window). S opatrným pravidlem by to dopadlo hůř. To se při jakékoli aktivitě ve zmeškaném okně zastaví, takže telefon v šuplíku by zařídil, že se [přátel](/slovnik/#friend) nikdo nezeptá.
 
 Užitek z heartbeatu ale můžeš mít ještě dnes večer. Vezmi úlohu, která ti běží sama, a přidej jí na konec zprávu o úspěchu. Pak nastav to důležitější: ať ti něco napíše, když zpráva nepřijde. Tahle druhá půlka se snadno vynechá a za měsíc už zprávy o úspěchu mažeš bez čtení. Hlídat to ale musí něco jiného než stroj, na kterém úloha běží. Když zhasne celý počítač, nenapíše ti ani úloha, ani její hlídač, a ticho bude vypadat jako klid.
 
-Nakonec zkontroluj, kdo má který klíč. Zařízení smí mít vlastní, kterým podepisuje svoje měření, ale do plánu ten klíč nepatří. Klíč, kterým odpovídáš plánu, na něm ležet nemá, jinak by jednou mohlo odpovědět za tebe. Jak se klíče dělí podle rolí, najdeš u [registrace klíče](/grand-finale/akce/zaregistrovat-klic/). Praktický příklad s měřicí stanicí mají na své stránce [výzkumníci](/grand-finale/pro-koho/vyzkumnici-v-terenu/)."""
+Nakonec zkontroluj, kdo má který klíč. Zařízení smí mít vlastní, kterým podepisuje svoje měření, ale do plánu ten klíč nepatří. Klíč, kterým odpovídáš plánu, na něm ležet nemá, jinak by jednou mohlo odpovědět za tebe. Jak se klíče dělí podle rolí, najdeš u [registrace klíče](/akce/zaregistrovat-klic/). Praktický příklad s měřicí stanicí mají na své stránce [výzkumníci](/pro-koho/vyzkumnici-v-terenu/)."""
 id = "article-today"
 title = "Půjč heartbeat záloze, ne sobě"
 

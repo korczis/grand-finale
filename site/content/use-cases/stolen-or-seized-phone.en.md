@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "seized-phone"
-inputs = ["A revocation of the key, signed with that same key on a backup device and valid for one day from signing", "A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that all three ways worked for the whole [window](/grand-finale/en/glossary/#window)", "Two of three nodes agreeing"]
+inputs = ["A revocation of the key, signed with that same key on a backup device and valid for one day from signing", "A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that all three ways worked for the whole [window](/en/glossary/#window)", "Two of three nodes agreeing"]
 kind = "use_case"
 lang = "en"
 og_alt = "A seized phone: its key can no longer reassure – A Grand Finale card picturing the made-up people the page is for: From a backup tablet Ema revokes her own key. A reply signed on the phone is then…"
 og_image = "social/en/use-case-seized-phone.jpg"
-outcome = "The reply from the phone is refused because a revoked key signed it. The ways worked for all 7 days, the window ends as [verified silence](/grand-finale/en/glossary/#verified-silence) and her sister gets one simulated notice: contact is lost and the cause is [unknown](/grand-finale/en/glossary/#unknown)."
+outcome = "The reply from the phone is refused because a revoked key signed it. The ways worked for all 7 days, the window ends as [verified silence](/en/glossary/#verified-silence) and her sister gets one simulated notice: contact is lost and the cause is [unknown](/en/glossary/#unknown)."
 path = "en/use-cases/stolen-or-seized-phone/"
 readers = ["solo-travellers"]
 recipients = "Only Ema's sister, and only one notice with no document and no position: contact is lost and the cause is unknown (simulated). Whoever holds the phone gets nothing."
@@ -112,9 +112,9 @@ q = "Will my sister learn what happened to my phone?"
 
 [[extra.article.sections]]
 body = """
-A single moment decides it. A day after the [cycle](/grand-finale/en/glossary/#cycle) opens, a reply comes from the phone and carries Ema's signature. That signature is not forged. The key is genuine, because it sits on the phone Ema carried with her. If all that mattered were a matching signature, the cycle would close and nobody would notice a thing.
+A single moment decides it. A day after the [cycle](/en/glossary/#cycle) opens, a reply comes from the phone and carries Ema's signature. That signature is not forged. The key is genuine, because it sits on the phone Ema carried with her. If all that mattered were a matching signature, the cycle would close and nobody would notice a thing.
 
-But an hour earlier Ema revoked that key. So the [plan](/grand-finale/en/glossary/#plan) refuses the reply. It does not refuse it for what it says or for who wrote it. The plan does not know that and never will. It refuses it because the signature belongs to a key that no longer counts for this plan. The [trace](/grand-finale/en/glossary/#trace) lists it as [rejected evidence](/grand-finale/en/activity/evidence-rejected/), with the reason that the key was revoked.
+But an hour earlier Ema revoked that key. So the [plan](/en/glossary/#plan) refuses the reply. It does not refuse it for what it says or for who wrote it. The plan does not know that and never will. It refuses it because the signature belongs to a key that no longer counts for this plan. The [trace](/en/glossary/#trace) lists it as [rejected evidence](/en/activity/evidence-rejected/), with the reason that the key was revoked.
 
 Why is this worth understanding? A lost phone usually means that someone can write in your name. Here that no longer works. The key from the phone can neither calm the plan, nor stop it, nor hurry it. That holds from the moment the revocation is received until the plan ends."""
 id = "article-point"
@@ -124,21 +124,21 @@ title = "A genuine signature that no longer counts"
 body = """
 At each step the plan knew only what someone had signed or reported to it:
 
-- **The cycle opens.** The plan sent a check-in three ways at once: e-mail, SMS and a Git repository. The plan does this every 14 days, as the page on [regular check-ins](/grand-finale/en/features/regular-check-ins/) describes.
+- **The cycle opens.** The plan sent a check-in three ways at once: e-mail, SMS and a Git repository. The plan does this every 14 days, as the page on [regular check-ins](/en/features/regular-check-ins/) describes.
 - **An hour later.** A revocation of Ema's key arrived, signed with that same key. It was bound to this plan, to that key and to the moment it was signed. It counts for one day from then, so a revocation signed long before and held back would start nothing.
 - **23 hours after that.** A reply with that key came in. The plan refused it, whichever way it took. The code from the e-mail would have fared the same. The window kept the refused reply in its count.
 - **After 7 days.** The window closed with no valid answer. Reports on all three ways showed they had worked the whole time. Two would have been enough.
 - **An hour later.** Two of the three nodes agreed on the same state, and her sister got the notice.
 
-Why was silence enough? Because the ways had verifiably worked. Had that been impossible to show, the [rule on unknown states](/grand-finale/en/rules/unknown-is-not-silence/) would have applied and the plan would have stopped. An outage is not silence, and silence is no proof that anything happened to Ema.
+Why was silence enough? Because the ways had verifiably worked. Had that been impossible to show, the [rule on unknown states](/en/rules/unknown-is-not-silence/) would have applied and the plan would have stopped. An outage is not silence, and silence is no proof that anything happened to Ema.
 
-Why nothing more? The plan holds no document and no other recipient. It can send one notice, and there it ends. There is no [hold](/grand-finale/en/glossary/#hold), so once the nodes agreed there was nothing left to wait for. Had the plan handed anything over after silence, the revoked key would have paused it. Only a notice that contact is missing may pass."""
+Why nothing more? The plan holds no document and no other recipient. It can send one notice, and there it ends. There is no [hold](/en/glossary/#hold), so once the nodes agreed there was nothing left to wait for. Had the plan handed anything over after silence, the revoked key would have paused it. Only a notice that contact is missing may pass."""
 id = "article-reasons"
 title = "What the plan knew, step by step"
 
 [[extra.article.sections]]
 body = """
-Her sister got a single message: contact is lost and the cause is unknown. She learned nothing about the phone, the revoked key or the refused reply. She got no position and no file. The message does not tell her what to do. That is something she and Ema must agree on in advance. How to do that on the road is covered on the page for [people who travel alone](/grand-finale/en/for/solo-travellers/).
+Her sister got a single message: contact is lost and the cause is unknown. She learned nothing about the phone, the revoked key or the refused reply. She got no position and no file. The message does not tell her what to do. That is something she and Ema must agree on in advance. How to do that on the road is covered on the page for [people who travel alone](/en/for/solo-travellers/).
 
 Whoever held the phone sent a reply, and nothing more happened. The trace records the attempt with the reason it was refused. Whether they noticed, the run does not say. The plan handed them nothing and told them nothing about the sister.
 
@@ -152,9 +152,9 @@ title = "Who saw what, and what they never learned"
 body = """
 One change turns the whole run around. It is enough that Ema does not revoke the key. The reply from the phone would then count as hers. The cycle would close as confirmed and her sister would learn nothing. This shows what is really at work here. It is not a clever algorithm, it is one signature that Ema sends in time and from another device.
 
-A second change looks similar but ends differently. A stranger's key signs the revocation, perhaps someone who would like Ema out of the plan. The plan refuses it, because only the key itself may revoke its own key. Ema's key then stays valid, and the later reply [closes the cycle](/grand-finale/en/glossary/#complete). This is exactly the run the page shows as refused. A revocation someone signed long before and sends only now ends the same way: it has expired.
+A second change looks similar but ends differently. A stranger's key signs the revocation, perhaps someone who would like Ema out of the plan. The plan refuses it, because only the key itself may revoke its own key. Ema's key then stays valid, and the later reply [closes the cycle](/en/glossary/#complete). This is exactly the run the page shows as refused. A revocation someone signed long before and sends only now ends the same way: it has expired.
 
-The third change is a quiet one. Had no reports on the ways come in, the window would have ended as unknown. The plan would have stopped and sent her sister nothing. You can [run every variant in the simulation](/grand-finale/en/simulate/stolen-or-seized-phone/) and walk through them step by step. A similar contest with forged replies, only without a revoked key, is described in [a forged reassurance](/grand-finale/en/use-cases/forged-reassurance/).
+The third change is a quiet one. Had no reports on the ways come in, the window would have ended as unknown. The plan would have stopped and sent her sister nothing. You can [run every variant in the simulation](/en/simulate/stolen-or-seized-phone/) and walk through them step by step. A similar contest with forged replies, only without a revoked key, is described in [a forged reassurance](/en/use-cases/forged-reassurance/).
 
 None of these changes leads to a handover or a publication. At most the plan can send one notice to the sister, nothing more."""
 id = "article-otherwise"
@@ -164,11 +164,11 @@ title = "If nobody had revoked the key"
 body = """
 This plan does not work without a copy of the key away from the phone. The revocation must be signed by that same key, and once the phone is gone you do not have it. Ema kept hers on a backup tablet. Hide the copy well, because whoever finds it can answer and revoke in your name.
 
-Count the cost too. After the revocation the plan no longer listens to you. A reply, a [stand-down](/grand-finale/en/glossary/#stand-down) or an SOS with that key will not get through. There is no way back in this version. Only an [authorized revision](/grand-finale/en/rules/authorized-revision/) steers the plan further, and [a fresh revision of your plan](/grand-finale/en/actions/revise-a-plan/) must be signed by the current key, which is the revoked one. Even if you [register a new key](/grand-finale/en/actions/register-a-key/), the plan will not take it without such a [revision](/grand-finale/en/glossary/#plan-revision). A recovery key is only on the roadmap. A revocation is a lock, not a lever.
+Count the cost too. After the revocation the plan no longer listens to you. A reply, a [stand-down](/en/glossary/#stand-down) or an SOS with that key will not get through. There is no way back in this version. Only an [authorized revision](/en/rules/authorized-revision/) steers the plan further, and [a fresh revision of your plan](/en/actions/revise-a-plan/) must be signed by the current key, which is the revoked one. Even if you [register a new key](/en/actions/register-a-key/), the plan will not take it without such a [revision](/en/glossary/#plan-revision). A recovery key is only on the roadmap. A revocation is a lock, not a lever.
 
-Whoever holds the phone holds the key as well. They could revoke it too, and the result would be the same: a notice to the sister, never a handover. That is why the plan has no document and no public step. Answering with a signature, for example a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/), makes sense only when the key does not live on the phone alone.
+Whoever holds the phone holds the key as well. They could revoke it too, and the result would be the same: a notice to the sister, never a handover. That is why the plan has no document and no public step. Answering with a signature, for example a [signed commit](/en/connectors/detection/signed-git-commit/), makes sense only when the key does not live on the phone alone.
 
-Everything here is a simulation today, and no real [channel](/grand-finale/en/glossary/#channel) sends anything. What [evidence verification](/grand-finale/en/features/evidence-verification/) manages is [binding a reply to the plan and the key](/grand-finale/en/rules/evidence-binding/). It cannot tell whether someone is forcing you to answer. What the plan can do against whom is summed up in the [threat model](/grand-finale/en/architecture/threat-model/), and how a plan is stopped in the topic of [stopping](/grand-finale/en/topics/when-you-can-stop-it/)."""
+Everything here is a simulation today, and no real [channel](/en/glossary/#channel) sends anything. What [evidence verification](/en/features/evidence-verification/) manages is [binding a reply to the plan and the key](/en/rules/evidence-binding/). It cannot tell whether someone is forcing you to answer. What the plan can do against whom is summed up in the [threat model](/en/architecture/threat-model/), and how a plan is stopped in the topic of [stopping](/en/topics/when-you-can-stop-it/)."""
 id = "article-yours"
 title = "A spare key and the price of a revocation"
 

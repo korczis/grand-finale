@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "evidence-destruction"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé [okno](/grand-finale/slovnik/#window) fungovaly", "Podpisy dvou ze tří [přátel](/grand-finale/slovnik/#friend) do 3 dnů", "Souhlas dvou ze tří serverů a lhůta 72 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé [okno](/slovnik/#window) fungovaly", "Podpisy dvou ze tří [přátel](/slovnik/#friend) do 3 dnů", "Souhlas dvou ze tří serverů a lhůta 72 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Nátlak na zničení důkazů: archiv v úschově – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po…"
@@ -108,9 +108,9 @@ q = "Proč má lhůta zrovna 72 hodin?"
 
 [[extra.article.sections]]
 body = """
-Nejdůležitější chvíle tohoto běhu nastala dřív, než běh začal. Když Šimon podepsal [plán](/grand-finale/slovnik/#plan), stal se jeho součástí otisk archivu. Od té chvíle plán zná jen tuhle jednu verzi. Cokoli se pak ve vodárně stane se soubory, na ni to nemá vliv.
+Nejdůležitější chvíle tohoto běhu nastala dřív, než běh začal. Když Šimon podepsal [plán](/slovnik/#plan), stal se jeho součástí otisk archivu. Od té chvíle plán zná jen tuhle jednu verzi. Cokoli se pak ve vodárně stane se soubory, na ni to nemá vliv.
 
-Kdyby někdo archiv v plánu po podpisu vyměnil, plán by neprošel kontrolou podpisu a neběžel by. To hlídá [ověřování dokladů](/grand-finale/funkce/overeni-dukazu/). Správce úschovy proto na konci dostal přesně to, co Šimon podepsal. Ne novější soubor, ne opravenou tabulku.
+Kdyby někdo archiv v plánu po podpisu vyměnil, plán by neprošel kontrolou podpisu a neběžel by. To hlídá [ověřování dokladů](/funkce/overeni-dukazu/). Správce úschovy proto na konci dostal přesně to, co Šimon podepsal. Ne novější soubor, ne opravenou tabulku.
 
 Pro Šimona to má praktický důsledek. Na verzi, kterou podepsal, se může spolehnout, i kdyby ve vodárně zmizelo všechno ostatní. Zároveň ji ale nemůže tiše vylepšit. Každá změna znamená nový podpis plánu a s ním nový otisk.
 
@@ -120,15 +120,15 @@ title = "Verze zapečetěná podpisem"
 
 [[extra.article.sections]]
 body = """
-Výzva odešla jako vždy po 14 dnech, jak určují [pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/). Šimon měl 7 dní na odpověď a žádnou nedal. Všechny tři cesty přitom fungovaly. Plán tedy věděl, že odpověď nepřišla. Proč, to nevěděl a ani nehádal.
+Výzva odešla jako vždy po 14 dnech, jak určují [pravidelné výzvy](/funkce/pravidelne-vyzvy/). Šimon měl 7 dní na odpověď a žádnou nedal. Všechny tři cesty přitom fungovaly. Plán tedy věděl, že odpověď nepřišla. Proč, to nevěděl a ani nehádal.
 
 Pak se zeptal přátel. Ana podepsala den po konci okna, že Šimona nezastihla, Ben o 6 hodin později. Plán ještě počkal, až uplynou 3 dny pro přátele. Teprve potom se do hodiny shodly dva ze tří serverů.
 
-Až potom začala lhůta 72 hodin. Je delší než v jiných plánech, a to schválně. Archiv nikam nespěchá, kdežto Šimon pod tlakem může potřebovat čas, aby se ke klíči vůbec dostal. Každý krok musel mít doklad, jak žádá [bezpečná cesta k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/). Chybějící doklad by plán zastavil.
+Až potom začala lhůta 72 hodin. Je delší než v jiných plánech, a to schválně. Archiv nikam nespěchá, kdežto Šimon pod tlakem může potřebovat čas, aby se ke klíči vůbec dostal. Každý krok musel mít doklad, jak žádá [bezpečná cesta k účinku](/pravidla/bezpecna-cesta-k-ucinku/). Chybějící doklad by plán zastavil.
 
 Pomalost tu není chyba. Každý den navíc je den, kdy může Šimon zasáhnout. Plán, který by jednal rychle, by mu tuhle možnost vzal, a s ní i rozhodnutí o vlastní práci.
 
-Teprve po lhůtě dostal správce úschovy archiv, a to jen v simulaci. Tímhle jediným [účinkem](/grand-finale/slovnik/#action) běh skončil."""
+Teprve po lhůtě dostal správce úschovy archiv, a to jen v simulaci. Tímhle jediným [účinkem](/slovnik/#action) běh skončil."""
 id = "article-reasons"
 title = "Proč plán postupoval tak pomalu"
 
@@ -136,21 +136,21 @@ title = "Proč plán postupoval tak pomalu"
 body = """
 Ana, Ben a Cyril nevědí nic o vodě ani o limitu. Dostali jen prosbu, aby se Šimonovi ozvali. Nevědí, že nějaký archiv existuje. To je dobře: koho nikdo nezná, na toho nikdo netlačí. Přátelé tak nemusí nic tajit, protože nic nevědí.
 
-Správce úschovy dostal jedinou věc, podepsanou verzi archivu. Vodárna, vedoucí ani úřady z plánu nedostali nic. Plán nic nezveřejnil a nikoho neobvinil. Co se s archivem stane dál, je na správci a na lidech, kterým ho případně ukáže. Jak se s doklady na tomhle webu zachází, shrnuje téma [o důkazech](/grand-finale/temata/dukazy-a-podpisy/).
+Správce úschovy dostal jedinou věc, podepsanou verzi archivu. Vodárna, vedoucí ani úřady z plánu nedostali nic. Plán nic nezveřejnil a nikoho neobvinil. Co se s archivem stane dál, je na správci a na lidech, kterým ho případně ukáže. Jak se s doklady na tomhle webu zachází, shrnuje téma [o důkazech](/temata/dukazy-a-podpisy/).
 
 Originály ve vodárně plán nevidí a neochrání. Kdyby je někdo smazal, plán se to nedozví a nijak tomu nezabrání. Uchová jen tu kopii, kterou Šimon podepsal.
 
 Jedno ale správce nedostal: vysvětlení. Plán mu nepošle dopis o tom, proč archiv přišel. Šimon proto se správcem mluvil předem, aby věděl, co dostane a co s tím má dělat.
 
-A proč Šimon zmlkl, zůstalo všem [neznámé](/grand-finale/slovnik/#unknown). Plán to neví a nic o tom netvrdí. Provozovatel plánu vidí, kdy který podpis přišel, ale ne, co je v archivu."""
+A proč Šimon zmlkl, zůstalo všem [neznámé](/slovnik/#unknown). Plán to neví a nic o tom netvrdí. Provozovatel plánu vidí, kdy který podpis přišel, ale ne, co je v archivu."""
 id = "article-seen"
 title = "Co se kdo dozvěděl"
 
 [[extra.article.sections]]
 body = """
-Představ si, že druhý den přijde odpověď s neplatným kódem. Plán ji odmítne a [cyklus](/grand-finale/slovnik/#cycle) běží dál, jako by nepřišla. Platí totiž, že cyklus zavře jen [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) se správným kódem. Kdyby pak nikdo z přátel nepodepsal, kvórum by chybělo a plán by se zastavil. Hlavní běh si můžeš [projít krok za krokem](/grand-finale/simulace/natlak-na-zniceni-dukazu/) a porovnat, kde by se cesty rozdělily.
+Představ si, že druhý den přijde odpověď s neplatným kódem. Plán ji odmítne a [cyklus](/slovnik/#cycle) běží dál, jako by nepřišla. Platí totiž, že cyklus zavře jen [vědomá odpověď](/pravidla/vedome-potvrzeni/) se správným kódem. Kdyby pak nikdo z přátel nepodepsal, kvórum by chybělo a plán by se zastavil. Hlavní běh si můžeš [projít krok za krokem](/simulace/natlak-na-zniceni-dukazu/) a porovnat, kde by se cesty rozdělily.
 
-Stejně dopadne [odvolání](/grand-finale/slovnik/#stand-down) s cizím klíčem. Plán ho odmítne a předání proběhne, protože [doklad platí jen pro svůj plán, cyklus a klíč](/grand-finale/pravidla/vazba-dukazu/). Proč přesně plán něco odmítl, vysvětluje návod [o odmítnutých dokladech](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/).
+Stejně dopadne [odvolání](/slovnik/#stand-down) s cizím klíčem. Plán ho odmítne a předání proběhne, protože [doklad platí jen pro svůj plán, cyklus a klíč](/pravidla/vazba-dukazu/). Proč přesně plán něco odmítl, vysvětluje návod [o odmítnutých dokladech](/zpetna-vazba/vysvetlene-odmitnuti/).
 
 Jiné je to s donucením. Když Šimona někdo přinutí, aby odvolání podepsal vlastním klíčem, plán předání zastaví. Nátlak nepozná, protože ho nepozná žádný podpis. Tohle je hranice, kterou plán nepřekročí, a Šimon o ní musí vědět předem.
 
@@ -162,13 +162,13 @@ title = "Podvrh nic nezmění, donucení ano"
 body = """
 Rozhodni, co je jedna verze. Šimon uložil záznamy k určitému dni a podepsal je. Novější měření do ní nepřidal potichu. Když chce archiv doplnit, podepíše novou verzi plánu, a tím i nový otisk.
 
-Pak lhůta. Šimon zvolil 72 hodin, protože pod tlakem může trvat, než se ke klíči dostane. Během ní stačí jeho podepsané odvolání nebo odpověď podepsaná jeho klíčem a předání se zastaví. Samotný kód ze SMS nestačí, protože ho spočítá každý, kdo má plán. Jak na to, ukazuje návod [jak cyklus odvolat](/grand-finale/akce/odvolat/) a pravidlo o [lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+Pak lhůta. Šimon zvolil 72 hodin, protože pod tlakem může trvat, než se ke klíči dostane. Během ní stačí jeho podepsané odvolání nebo odpověď podepsaná jeho klíčem a předání se zastaví. Samotný kód ze SMS nestačí, protože ho spočítá každý, kdo má plán. Jak na to, ukazuje návod [jak cyklus odvolat](/akce/odvolat/) a pravidlo o [lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/).
 
 Správce vyber mimo dosah svého vedoucího. Nemusí být právník, ale musí unést, že jednou dostane něco, o co nežádal. Měl by také vědět, co s tím smí a nesmí dělat.
 
 Řekni také přátelům, co jejich podpis znamená. Nepodepisují, že se Šimonovi něco stalo. Podepisují jen to, že se s ním nespojili. Víc z jejich podpisu plán nevyvozuje. Čím jasněji to řekneš teď, tím méně otázek bude později.
 
-Než plán spustíš, vyzkoušej ho. [Simulátor s virtuálním časem](/grand-finale/funkce/simulator/) projde celý cyklus za pár vteřin. Lekce [proč je potvrzení doklad](/grand-finale/akademie/vedome-potvrzeni/) vysvětlí, proč plán nevěří dojmům. Další situace z měření a výzkumu najdeš u [výzkumníků](/grand-finale/pro-koho/vyzkumnici-v-terenu/). Dnes všechno běží jen v simulaci a skutečné [adaptéry](/grand-finale/slovnik/#adapter) nic nepředávají."""
+Než plán spustíš, vyzkoušej ho. [Simulátor s virtuálním časem](/funkce/simulator/) projde celý cyklus za pár vteřin. Lekce [proč je potvrzení doklad](/akademie/vedome-potvrzeni/) vysvětlí, proč plán nevěří dojmům. Další situace z měření a výzkumu najdeš u [výzkumníků](/pro-koho/vyzkumnici-v-terenu/). Dnes všechno běží jen v simulaci a skutečné [adaptéry](/slovnik/#adapter) nic nepředávají."""
 id = "article-yours"
 title = "Jak si nastavit vlastní úschovu"
 

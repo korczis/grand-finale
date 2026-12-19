@@ -131,15 +131,15 @@ path = "funkce/overeni-dukazu/"
 title = "Ověření důkazů"
 
 [[extra.article.questions]]
-a = "Odvolání zavře jen tento cyklus a další [výzva](/grand-finale/slovnik/#challenge) přijde v běžném termínu. Když už balík předat nechceš nikdy, uprav plán a novou verzi podepiš. Odvolávat ho pokaždé znovu by znamenalo spoléhat na to, že se ke klíči vždycky dostaneš včas."
+a = "Odvolání zavře jen tento cyklus a další [výzva](/slovnik/#challenge) přijde v běžném termínu. Když už balík předat nechceš nikdy, uprav plán a novou verzi podepiš. Odvolávat ho pokaždé znovu by znamenalo spoléhat na to, že se ke klíči vždycky dostaneš včas."
 q = "Co když si to rozmyslím úplně?"
 
 [[extra.article.questions]]
-a = "Sami ne. Plán se jich ptá až po ověřeném tichu a po jejich podpisech následuje [shoda serverů](/grand-finale/slovnik/#node-agreement) i [ochranná lhůta](/grand-finale/slovnik/#hold). Kdyby se ale dva domluvili a podepsali nepravdu, plán by to nepoznal. Zastavit to bys pak mohl už jen ty, odvoláním nebo pozdní odpovědí, a proto záleží na tom, koho vybereš."
+a = "Sami ne. Plán se jich ptá až po ověřeném tichu a po jejich podpisech následuje [shoda serverů](/slovnik/#node-agreement) i [ochranná lhůta](/slovnik/#hold). Kdyby se ale dva domluvili a podepsali nepravdu, plán by to nepoznal. Zastavit to bys pak mohl už jen ty, odvoláním nebo pozdní odpovědí, a proto záleží na tom, koho vybereš."
 q = "Mohou přátelé předání spustit beze mě?"
 
 [[extra.article.questions]]
-a = "Pozná, že ho podepsal tvůj klíč a že patří k tomuto cyklu. Tak [ověřuje každý důkaz](/grand-finale/funkce/overeni-dukazu/). Nepozná, čí ruka klíč držela ani jestli jednala dobrovolně. Podpis cizím klíčem odmítne a zapíše, ale běžící lhůtu tím nezastaví."
+a = "Pozná, že ho podepsal tvůj klíč a že patří k tomuto cyklu. Tak [ověřuje každý důkaz](/funkce/overeni-dukazu/). Nepozná, čí ruka klíč držela ani jestli jednala dobrovolně. Podpis cizím klíčem odmítne a zapíše, ale běžící lhůtu tím nezastaví."
 q = "Pozná plán, že odvolání opravdu píšu já?"
 
 [[extra.article.questions]]
@@ -152,37 +152,37 @@ Dokud máš dokumenty u sebe, rozhoduješ o nich každý den znovu. Můžeš po�
 
 Petra proto nehledá způsob, jak balík odeslat co nejrychleji. Hledá způsob, jak ho neodeslat omylem. Připravila ho pro editora a právníka a oba si vybrala sama. Nechce ale, aby o chvíli předání rozhodla náhoda: ztracený telefon, pobyt v nemocnici nebo známý, který to myslel dobře a pospíšil si.
 
-Na druhé straně je stejně nepříjemná možnost. Materiál leží v zásuvce, ví o něm jediný člověk a ten zrovna nemůže mluvit. Obvyklé řešení zní „dej kopii někomu, komu věříš“. Tím ale na jeho bedra přesuneš celé rozhodnutí, a často i riziko. [Plán](/grand-finale/slovnik/#plan) to rozděluje: jeden člověk potvrzuje, že tě nezastihl, jiný přijímá dokumenty a poslední slovo zůstává tobě. Proč je dobré tyto role nemíchat, vysvětluje [lekce o příjemci a hranicích předání](/grand-finale/akademie/prijemce-a-kontrola/)."""
+Na druhé straně je stejně nepříjemná možnost. Materiál leží v zásuvce, ví o něm jediný člověk a ten zrovna nemůže mluvit. Obvyklé řešení zní „dej kopii někomu, komu věříš“. Tím ale na jeho bedra přesuneš celé rozhodnutí, a často i riziko. [Plán](/slovnik/#plan) to rozděluje: jeden člověk potvrzuje, že tě nezastihl, jiný přijímá dokumenty a poslední slovo zůstává tobě. Proč je dobré tyto role nemíchat, vysvětluje [lekce o příjemci a hranicích předání](/akademie/prijemce-a-kontrola/)."""
 id = "article-why"
 title = "Nejtěžší otázka není komu, ale kdy"
 
 [[extra.article.sections]]
 body = """
-Začni u toho, kdo dokumenty dostane. [Příjemce](/grand-finale/lide/prijemce/) v plánu nic nepodepisuje a o průběhu nerozhoduje, jen na konci něco dostane. U Petry jsou dva a dostali by tentýž dokument ve stejnou chvíli. To je dobré vědět předem. Pokud chceš, aby právník viděl materiál jako první a editor až po jeho radě, dnešní plán to neumí. Zvláštní [podmínky pro každý účinek](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh, v jednom [cyklu](/grand-finale/slovnik/#cycle) je jen jedno předání.
+Začni u toho, kdo dokumenty dostane. [Příjemce](/lide/prijemce/) v plánu nic nepodepisuje a o průběhu nerozhoduje, jen na konci něco dostane. U Petry jsou dva a dostali by tentýž dokument ve stejnou chvíli. To je dobré vědět předem. Pokud chceš, aby právník viděl materiál jako první a editor až po jeho radě, dnešní plán to neumí. Zvláštní [podmínky pro každý účinek](/funkce/samostatne-podminky-ucinku/) jsou zatím návrh, v jednom [cyklu](/slovnik/#cycle) je jen jedno předání.
 
-Pak vyber přátele, kterých se plán zeptá. Jejich úkol je nudný a má takový zůstat: zkusit tě sehnat a podepsat, jak to dopadlo. Nemusejí vědět, co je v balíku. Hodí se ale, aby na jeho osudu neměli vlastní zájem. Kolega z místa, o kterém dokumenty mluví, se snadno dostane do kouta. Klidnější volbou bývá [nezávislý svědek](/grand-finale/lide/nezavisly-svedek/), který tě zná odjinud.
+Pak vyber přátele, kterých se plán zeptá. Jejich úkol je nudný a má takový zůstat: zkusit tě sehnat a podepsat, jak to dopadlo. Nemusejí vědět, co je v balíku. Hodí se ale, aby na jeho osudu neměli vlastní zájem. Kolega z místa, o kterém dokumenty mluví, se snadno dostane do kouta. Klidnější volbou bývá [nezávislý svědek](/lide/nezavisly-svedek/), který tě zná odjinud.
 
-Nakonec plán podepíšeš svým klíčem. Od té chvíle platí přesně to, co v něm stojí. Kdyby někdo vyměnil příjemce nebo zkrátil čekání, podpis přestane sedět a plán se zastaví, protože [běžet smí jen verze s tvým podpisem](/grand-finale/pravidla/autorizovana-revize/). Totéž se týká tebe: i drobná oprava chce nový podpis."""
+Nakonec plán podepíšeš svým klíčem. Od té chvíle platí přesně to, co v něm stojí. Kdyby někdo vyměnil příjemce nebo zkrátil čekání, podpis přestane sedět a plán se zastaví, protože [běžet smí jen verze s tvým podpisem](/pravidla/autorizovana-revize/). Totéž se týká tebe: i drobná oprava chce nový podpis."""
 id = "article-setup"
 title = "Co si rozmyslet, než balík zapíšeš do plánu"
 
 [[extra.article.sections]]
 body = """
-Petra leží v nemocnici a telefon nemá. Cesty k ní přitom podle hlášení fungovaly celých 7 dní, takže plán její ticho započítá. O nemocnici neví a nic takového netvrdí. Osloví tři přátele. Ana a Ben podepíšou, že Petru nezastihli, třetí [přítel](/grand-finale/slovnik/#friend) se neozve. Dva ze tří přátel stačí, aby se šlo dál, ale ne k předání. Na stejném stavu se ještě musí shodnout servery plánu.
+Petra leží v nemocnici a telefon nemá. Cesty k ní přitom podle hlášení fungovaly celých 7 dní, takže plán její ticho započítá. O nemocnici neví a nic takového netvrdí. Osloví tři přátele. Ana a Ben podepíšou, že Petru nezastihli, třetí [přítel](/slovnik/#friend) se neozve. Dva ze tří přátel stačí, aby se šlo dál, ale ne k předání. Na stejném stavu se ještě musí shodnout servery plánu.
 
-Teprve pak začne [ochranná lhůta, ve které vyhrává odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Trvá 24 hodin a žádná splněná podmínka ji nezkrátí. Právě v ní se Petra dostane ke svému klíči. Podepíše [odvolání](/grand-finale/slovnik/#stand-down), plán podpis ověří a cyklus zavře. Editor ani právník se nedozvědí, jak blízko to bylo, protože plán se na ně do té chvíle vůbec neobrátil.
+Teprve pak začne [ochranná lhůta, ve které vyhrává odvolání](/pravidla/ochranna-lhuta-a-odvolani/). Trvá 24 hodin a žádná splněná podmínka ji nezkrátí. Právě v ní se Petra dostane ke svému klíči. Podepíše [odvolání](/slovnik/#stand-down), plán podpis ověří a cyklus zavře. Editor ani právník se nedozvědí, jak blízko to bylo, protože plán se na ně do té chvíle vůbec neobrátil.
 
-Důležité je i to, co Petra dělat nemusela. Nevysvětlovala, kde byla. Nemusela přesvědčovat Anu s Benem, aby svůj podpis vzali zpět, protože podepsali pravdu. [Přehraj si celý příběh v simulaci](/grand-finale/simulace/predani-duverneho-balicku/). Jiné konce najdeš [na stránce scénáře](/grand-finale/scenare/predani-duverneho-balicku/): odvolání po lhůtě se jen zapíše jako pozdní a předání už nevrátí. V této verzi je to naštěstí pořád jen smyšlený dokument."""
+Důležité je i to, co Petra dělat nemusela. Nevysvětlovala, kde byla. Nemusela přesvědčovat Anu s Benem, aby svůj podpis vzali zpět, protože podepsali pravdu. [Přehraj si celý příběh v simulaci](/simulace/predani-duverneho-balicku/). Jiné konce najdeš [na stránce scénáře](/scenare/predani-duverneho-balicku/): odvolání po lhůtě se jen zapíše jako pozdní a předání už nevrátí. V této verzi je to naštěstí pořád jen smyšlený dokument."""
 id = "article-course"
 title = "Petra se vrací, když už lhůta běží"
 
 [[extra.article.sections]]
 body = """
-Petřin příběh má slabé místo, které se snadno přehlédne. Podepsané odvolání chce klíč. Kdyby ho měla jen v telefonu, o který přišla, zbyla by jí jediná cesta: pozdní odpověď kódem z e-mailu, a k té se musí dostat do schránky z počítače, kterému věří. Platí to i obráceně. Kdo čte tvou poštu, může předání stejným kódem zastavit taky. Záložní [přístupový klíč](/grand-finale/konektory/detekce/pristupovy-klic/) na jiném zařízení je zatím jen návrh a byl by to další předmět, který může někdo najít. Správná odpověď záleží na tom, čeho se bojíš víc, a patří do rozhovoru s odborníkem.
+Petřin příběh má slabé místo, které se snadno přehlédne. Podepsané odvolání chce klíč. Kdyby ho měla jen v telefonu, o který přišla, zbyla by jí jediná cesta: pozdní odpověď kódem z e-mailu, a k té se musí dostat do schránky z počítače, kterému věří. Platí to i obráceně. Kdo čte tvou poštu, může předání stejným kódem zastavit taky. Záložní [přístupový klíč](/konektory/detekce/pristupovy-klic/) na jiném zařízení je zatím jen návrh a byl by to další předmět, který může někdo najít. Správná odpověď záleží na tom, čeho se bojíš víc, a patří do rozhovoru s odborníkem.
 
-Cizí odvolání plán odmítne. Každý podpis je [svázaný s tímto plánem a tímto cyklem](/grand-finale/pravidla/vazba-dukazu/), takže nepomůže ani okopírovaný starý. Jak vypadá celá řada podobných pokusů, ukazuje [scénář](/grand-finale/slovnik/#scenario) [podvržených odpovědí](/grand-finale/scenare/podvrzene-odpovedi/). Kdo by však získal samotný klíč, může předání zastavit místo tebe nebo podepsat novou verzi s jinými příjemci. A když tě k podpisu někdo přinutí, plán to nepozná.
+Cizí odvolání plán odmítne. Každý podpis je [svázaný s tímto plánem a tímto cyklem](/pravidla/vazba-dukazu/), takže nepomůže ani okopírovaný starý. Jak vypadá celá řada podobných pokusů, ukazuje [scénář](/slovnik/#scenario) [podvržených odpovědí](/scenare/podvrzene-odpovedi/). Kdo by však získal samotný klíč, může předání zastavit místo tebe nebo podepsat novou verzi s jinými příjemci. A když tě k podpisu někdo přinutí, plán to nepozná.
 
-Poslední mez je nejméně vidět. Kdo provozuje počítač s čitelnými dokumenty, může je otevřít nebo předat a žádnou shodu k tomu nepotřebuje. Pravidla platí jen uvnitř programu. Proto existuje návrh na [balík zašifrovaný pro konkrétního příjemce](/grand-finale/funkce/sifrovany-balik/). Hotový není. Poctivý přehled toho, co plán neřeší, najdeš v [modelu hrozeb](/grand-finale/architektura/model-hrozeb/)."""
+Poslední mez je nejméně vidět. Kdo provozuje počítač s čitelnými dokumenty, může je otevřít nebo předat a žádnou shodu k tomu nepotřebuje. Pravidla platí jen uvnitř programu. Proto existuje návrh na [balík zašifrovaný pro konkrétního příjemce](/funkce/sifrovany-balik/). Hotový není. Poctivý přehled toho, co plán neřeší, najdeš v [modelu hrozeb](/architektura/model-hrozeb/)."""
 id = "article-trouble"
 title = "Klíč, nátlak a lidé kolem serverů"
 
@@ -192,7 +192,7 @@ Přátelům stačí málo, ale to málo musí být pravda. Třeba takhle: „Má
 
 S právníkem je rozhovor jiný. Ptej se ho ještě předtím, než ho zapíšeš: smí takové dokumenty převzít, co s nimi udělá první den a co by udělal, kdyby se s tebou nemohl spojit? U Petry je právník zároveň příjemce, takže by o dalším kroku uvažoval bez ní. To je velká důvěra a má být vyslovená nahlas.
 
-Editor zase potřebuje vědět, na co se dívá. Hromada souborů bez vysvětlení nikomu neposlouží. Krátký průvodní list, který říká, co dokumenty ukazují a co naopak neukazují, ušetří omyly. Jména lidí, kterých se věc netýká, do něj nepatří. Rozmysli si i větu pro chvíli, kdy předání odvoláš: [odvolat můžeš bez udání důvodu](/grand-finale/akce/odvolat/) a nikomu ho nedlužíš."""
+Editor zase potřebuje vědět, na co se dívá. Hromada souborů bez vysvětlení nikomu neposlouží. Krátký průvodní list, který říká, co dokumenty ukazují a co naopak neukazují, ušetří omyly. Jména lidí, kterých se věc netýká, do něj nepatří. Rozmysli si i větu pro chvíli, kdy předání odvoláš: [odvolat můžeš bez udání důvodu](/akce/odvolat/) a nikomu ho nedlužíš."""
 id = "article-people"
 title = "Kolik komu říct"
 
@@ -202,7 +202,7 @@ Tohle je simulace. Nic neodešle, nic neuschová a nechrání tvoji totožnost. 
 
 V Česku vede [Ministerstvo spravedlnosti stránky pro oznamovatele](https://oznamovatel.justice.cz/), kde najdeš vysvětlení pojmů a cestu k podání oznámení. Bezplatné právní poradenství lidem, kteří narazili na korupci, nabízí [Transparency International](https://www.transparency.cz/). Jestli uvažuješ o médiích, řada redakcí přijímá podklady přes systém [SecureDrop](https://securedrop.org/). Než ho použiješ, přečti si celý jeho návod pro zdroje. A na nic z toho nepoužívej pracovní počítač.
 
-Plán má smysl teprve vedle takové rady. Odpovídá na jedinou otázku: co se má stát s rozhodnutím, které už padlo, když se k němu chvíli nemůžeš dostat. Kdo potřebuje hlavně vědět, jak se pozná pravý podpis od cizího, najde víc u [právničky Lucíe](/grand-finale/pro-koho/obhajci-lidskych-prav/). Všechny chvíle, kdy máš ještě poslední slovo, shrnuje téma [kdy jde vše zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/)."""
+Plán má smysl teprve vedle takové rady. Odpovídá na jedinou otázku: co se má stát s rozhodnutím, které už padlo, když se k němu chvíli nemůžeš dostat. Kdo potřebuje hlavně vědět, jak se pozná pravý podpis od cizího, najde víc u [právničky Lucíe](/pro-koho/obhajci-lidskych-prav/). Všechny chvíle, kdy máš ještě poslední slovo, shrnuje téma [kdy jde vše zastavit](/temata/kdy-jde-vse-zastavit/)."""
 id = "article-elsewhere"
 title = "Nejdřív rada, potom plán"
 

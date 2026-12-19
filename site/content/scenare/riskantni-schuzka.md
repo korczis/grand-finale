@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "risky-meeting"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) v devět ráno, na odpověď 3 hodiny", "Úplná zpráva, že cesta přes SMS fungovala celé [okno](/grand-finale/slovnik/#window)", "Podpisy dvou ze tří serverů"]
+inputs = ["[Výzva](/slovnik/#challenge) v devět ráno, na odpověď 3 hodiny", "Úplná zpráva, že cesta přes SMS fungovala celé [okno](/slovnik/#window)", "Podpisy dvou ze tří serverů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Riziková schůzka: když se po ní neozveš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní…"
 og_image = "social/cs/use-case-risky-meeting.jpg"
-outcome = "[Plán](/grand-finale/slovnik/#plan) počká na zprávy o cestách, zapíše [ověřené ticho](/grand-finale/slovnik/#verified-silence) a dva ze tří serverů to potvrdí. Olga dostane simulované upozornění: kontakt se nepodařilo navázat a příčina není známá."
+outcome = "[Plán](/slovnik/#plan) počká na zprávy o cestách, zapíše [ověřené ticho](/slovnik/#verified-silence) a dva ze tří serverů to potvrdí. Olga dostane simulované upozornění: kontakt se nepodařilo navázat a příčina není známá."
 path = "scenare/riskantni-schuzka/"
 readers = ["walking-home"]
 recipients = "Jen Olga, a jen jednou větou: kontakt se nepodařilo navázat a příčina není známá. Nedostane polohu, jméno prodejce ani nic z Kristýnina telefonu. Dnes je to simulace a nic se neposílá."
@@ -99,7 +99,7 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.article.questions]]
-a = "Ne. Znamená jen to, že plán od tebe nedostal odpověď, ačkoli aspoň jedna cesta k tobě prokazatelně fungovala. Příčinu nikdo nezná. Doprovod ji má brát jako důvod ti zavolat, ne jako závěr. Rozdíl vysvětluje lekce o [neznámém stavu](/grand-finale/akademie/ticho-a-nejistota/)."
+a = "Ne. Znamená jen to, že plán od tebe nedostal odpověď, ačkoli aspoň jedna cesta k tobě prokazatelně fungovala. Příčinu nikdo nezná. Doprovod ji má brát jako důvod ti zavolat, ne jako závěr. Rozdíl vysvětluje lekce o [neznámém stavu](/akademie/ticho-a-nejistota/)."
 q = "Znamená zpráva, že se mi něco stalo?"
 
 [[extra.article.questions]]
@@ -120,9 +120,9 @@ q = "Musím mít zapnuté všechny tři cesty?"
 
 [[extra.article.sections]]
 body = """
-O tomhle běhu se rozhoduje v poledne. Tehdy skončí okno [výzvy se třemi hodinami na odpověď](/grand-finale/funkce/pravidelne-vyzvy/) a v něm nic není. Plán ale v tu chvíli nejedná. Ze tří cest k Kristýně zná jistě jen jednu: zpráva o SMS bráně je úplná a pokrývá celé okno. O e-mailu a Gitu neví vůbec nic. Dá proto chybějícím zprávám ještě nejvýš hodinu a teprve potom rozhodne.
+O tomhle běhu se rozhoduje v poledne. Tehdy skončí okno [výzvy se třemi hodinami na odpověď](/funkce/pravidelne-vyzvy/) a v něm nic není. Plán ale v tu chvíli nejedná. Ze tří cest k Kristýně zná jistě jen jednu: zpráva o SMS bráně je úplná a pokrývá celé okno. O e-mailu a Gitu neví vůbec nic. Dá proto chybějícím zprávám ještě nejvýš hodinu a teprve potom rozhodne.
 
-Ta hodina stojí za pozornost. Ticho samo nic neříká. Telefon bez signálu, vybitá baterie nebo rozbitá brána vypadají stejně jako člověk, který nemůže odpovědět. Plán počítá ticho jen tam, kde umí ukázat, že cesta fungovala. Tady stačila jedna, protože Kristýnin plán jednu žádá. [Ticho, které nejde ukázat, není ticho](/grand-finale/pravidla/neznamy-stav/). Kdyby chyběla i zpráva o SMS, běh by se zastavil právě tady.
+Ta hodina stojí za pozornost. Ticho samo nic neříká. Telefon bez signálu, vybitá baterie nebo rozbitá brána vypadají stejně jako člověk, který nemůže odpovědět. Plán počítá ticho jen tam, kde umí ukázat, že cesta fungovala. Tady stačila jedna, protože Kristýnin plán jednu žádá. [Ticho, které nejde ukázat, není ticho](/pravidla/neznamy-stav/). Kdyby chyběla i zpráva o SMS, běh by se zastavil právě tady.
 
 Pro čtenáře z toho plyne jednoduchá věc. Když chceš, aby plán po schůzce mohl jednat, musí o tvé cestě chodit zprávy. Bez nich bude čekat a nakonec se zastaví, i kdyby ses opravdu neozval."""
 id = "article-point"
@@ -130,9 +130,9 @@ title = "Hodina, kterou plán počkal"
 
 [[extra.article.sections]]
 body = """
-V devět se otevřel [cyklus](/grand-finale/slovnik/#cycle) a výzva odešla všemi třemi cestami. Jediná [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) kódem z SMS by ho zavřela. Nepřišlo nic. V jednu odpoledne, 4 hodiny po začátku, plán zprávy přečetl. SMS: úplná zpráva za celé okno. E-mail a Git: ani slovo. Kristýnin plán potřebuje jednu prokázanou cestu ze tří. Plán proto zapsal ověřené ticho, jak to popisuje stránka o [zavřeném okně](/grand-finale/udalosti/okno-skoncilo/).
+V devět se otevřel [cyklus](/slovnik/#cycle) a výzva odešla všemi třemi cestami. Jediná [vědomá odpověď](/pravidla/vedome-potvrzeni/) kódem z SMS by ho zavřela. Nepřišlo nic. V jednu odpoledne, 4 hodiny po začátku, plán zprávy přečetl. SMS: úplná zpráva za celé okno. E-mail a Git: ani slovo. Kristýnin plán potřebuje jednu prokázanou cestu ze tří. Plán proto zapsal ověřené ticho, jak to popisuje stránka o [zavřeném okně](/udalosti/okno-skoncilo/).
 
-Ověřené ticho ale pořád není důvod. Plán neví, jestli Kristýna jen mluví déle, ztratila telefon, nebo má potíže. A nehádá. Zeptá se [tří serverů plánu](/grand-finale/pravidla/shoda-uzlu/), jestli mají stejné důkazy. Servery A a B řekly ano ve dvě odpoledne, 5 hodin po začátku. Krátká zpráva nic nepředává, a tak před ni Kristýna žádné čekání nedala. Simulovaná zpráva vznikla hned.
+Ověřené ticho ale pořád není důvod. Plán neví, jestli Kristýna jen mluví déle, ztratila telefon, nebo má potíže. A nehádá. Zeptá se [tří serverů plánu](/pravidla/shoda-uzlu/), jestli mají stejné důkazy. Servery A a B řekly ano ve dvě odpoledne, 5 hodin po začátku. Krátká zpráva nic nepředává, a tak před ni Kristýna žádné čekání nedala. Simulovaná zpráva vznikla hned.
 
 Dvě věci se nestaly a obě jsou důležité. Plán Kristýně neposlal druhou otázku. A nikoho nepožádal, aby ji hledal. Celá jeho práce v tomhle běhu byla říct Olze v domluvenou dobu jednu větu a netvrdit nic, co neumí ukázat."""
 id = "article-reasons"
@@ -140,29 +140,29 @@ title = "Co plán věděl krok za krokem"
 
 [[extra.article.sections]]
 body = """
-Olga dostala jedinou větu: plán se s Kristýnou nespojil a nikdo neví proč. To je celé [simulované upozornění](/grand-finale/zpetna-vazba/simulovany-ucinek/). Nedozvěděla se, kde kavárna je, s kým se Kristýna schází ani co naposledy napsala. Plán nic z toho nemá, takže to ani nemůže vyzradit. Chce-li Olga vědět víc, musí Kristýně zavolat sama, nebo udělat, co spolu domluvily. Plán jí nic nenařizuje a nikoho za ni nevolá. Co udělá, si s Kristýnou domluvila dřív, než šla do kavárny.
+Olga dostala jedinou větu: plán se s Kristýnou nespojil a nikdo neví proč. To je celé [simulované upozornění](/zpetna-vazba/simulovany-ucinek/). Nedozvěděla se, kde kavárna je, s kým se Kristýna schází ani co naposledy napsala. Plán nic z toho nemá, takže to ani nemůže vyzradit. Chce-li Olga vědět víc, musí Kristýně zavolat sama, nebo udělat, co spolu domluvily. Plán jí nic nenařizuje a nikoho za ni nevolá. Co udělá, si s Kristýnou domluvila dřív, než šla do kavárny.
 
-Kristýna neviděla vůbec nic. Plán jí nepošle zprávu, že začal jednat. Jestli by si plánu přesto někdo u stolu všiml, to plán říct neumí. Prodejce se z plánu nedozvěděl nic. Co se stalo, ví jen záznam: kdy okno skončilo, která zpráva byla úplná a které servery se shodly. Mai, která chodí v pátek pozdě domů, má se svými lidmi podobnou dohodu. Stránka o [cestě domů v noci](/grand-finale/pro-koho/cesta-domu-v-noci/) ji vypráví z její strany."""
+Kristýna neviděla vůbec nic. Plán jí nepošle zprávu, že začal jednat. Jestli by si plánu přesto někdo u stolu všiml, to plán říct neumí. Prodejce se z plánu nedozvěděl nic. Co se stalo, ví jen záznam: kdy okno skončilo, která zpráva byla úplná a které servery se shodly. Mai, která chodí v pátek pozdě domů, má se svými lidmi podobnou dohodu. Stránka o [cestě domů v noci](/pro-koho/cesta-domu-v-noci/) ji vypráví z její strany."""
 id = "article-seen"
 title = "Co se Olga dozvěděla a co ne"
 
 [[extra.article.sections]]
 body = """
-Nejmenší změna je kód. Kdyby ho Kristýna opsala do tří hodin, třeba ještě u dveří kavárny, cyklus by se zavřel jako potvrzený a Olga by nic neslyšela. Po konci okna už kód nestačí, protože ho spočítá každý, kdo má plán. Počítá se jen odpověď podepsaná Kristýniným klíčem v Gitu, a to jen dokud zpráva neodešla: plán pak chystanou zprávu zahodí. Tenhle běh si můžeš [přehrát znovu](/grand-finale/simulace/riskantni-schuzka/) v [simulátoru](/grand-finale/funkce/simulator/). Posouvej odpověď sem a tam a uvidíš, kde ta hranice leží.
+Nejmenší změna je kód. Kdyby ho Kristýna opsala do tří hodin, třeba ještě u dveří kavárny, cyklus by se zavřel jako potvrzený a Olga by nic neslyšela. Po konci okna už kód nestačí, protože ho spočítá každý, kdo má plán. Počítá se jen odpověď podepsaná Kristýniným klíčem v Gitu, a to jen dokud zpráva neodešla: plán pak chystanou zprávu zahodí. Tenhle běh si můžeš [přehrát znovu](/simulace/riskantni-schuzka/) v [simulátoru](/funkce/simulator/). Posouvej odpověď sem a tam a uvidíš, kde ta hranice leží.
 
-Opačná změna je podepsané SOS. Kristýna by ho mohla poslat během schůzky, kdyby se jí něco nelíbilo. Pak se na okno nečeká: servery se ptají hned a zpráva pro Olgu říká, že požádala o pomoc. SOS podepsané cizím klíčem se odmítne a nic neurychlí. Stejný plán jezdí s Jonasem a [jeho jízda na motorce](/grand-finale/scenare/po-jizde-se-neozval/) ukazuje větev se SOS podrobněji.
+Opačná změna je podepsané SOS. Kristýna by ho mohla poslat během schůzky, kdyby se jí něco nelíbilo. Pak se na okno nečeká: servery se ptají hned a zpráva pro Olgu říká, že požádala o pomoc. SOS podepsané cizím klíčem se odmítne a nic neurychlí. Stejný plán jezdí s Jonasem a [jeho jízda na motorce](/scenare/po-jizde-se-neozval/) ukazuje větev se SOS podrobněji.
 
-Třetí změna zastaví všechno. Když jediná zpráva o SMS přizná, že je neúplná, okno skončí v [neznámém stavu](/grand-finale/zpetna-vazba/neznamy-stav/). Plán se zastaví a Olga se nic nedozví. Výpadek není důkaz útoku a plán ho tak nebere."""
+Třetí změna zastaví všechno. Když jediná zpráva o SMS přizná, že je neúplná, okno skončí v [neznámém stavu](/zpetna-vazba/neznamy-stav/). Plán se zastaví a Olga se nic nedozví. Výpadek není důkaz útoku a plán ho tak nebere."""
 id = "article-otherwise"
 title = "Jedna změna, jiný konec"
 
 [[extra.article.sections]]
 body = """
-Okno vybírej podle schůzky, ne podle strachu. Na kávu stačí tři hodiny. Kratší okno znamená planý poplach, jakmile se rozhovor protáhne. Delší znamená, že se tvůj doprovod dozví pozdě. Mezi cestami, které plán smí počítat, nech [potvrzení přes SMS](/grand-finale/konektory/detekce/potvrzeni-sms/), protože telefon máš u sebe. A postarej se, aby o té cestě chodily zprávy, jinak [ticho zůstane neprokázané](/grand-finale/temata/ticho-a-nejistota/).
+Okno vybírej podle schůzky, ne podle strachu. Na kávu stačí tři hodiny. Kratší okno znamená planý poplach, jakmile se rozhovor protáhne. Delší znamená, že se tvůj doprovod dozví pozdě. Mezi cestami, které plán smí počítat, nech [potvrzení přes SMS](/konektory/detekce/potvrzeni-sms/), protože telefon máš u sebe. A postarej se, aby o té cestě chodily zprávy, jinak [ticho zůstane neprokázané](/temata/ticho-a-nejistota/).
 
 Domluv se s doprovodem, co zpráva znamená a co ne. Neříká, že jsi v nebezpečí. Říká jen, že se s tebou plán nespojil. Domluvte se, co pak udělá: zavolá tobě, zavolá do kavárny, nebo chvíli počká. Když ti u stolu něco opravdu nesedí, plán není cesta k pomoci. Zavolej sám na [linku tísňového volání](https://digital-strategy.ec.europa.eu/en/policies/112).
 
-Dnes celý plán běží jen jako simulace. Každý [adaptér](/grand-finale/slovnik/#adapter) je nečinný a jeden běh skončí nejvýš jedním [účinkem](/grand-finale/slovnik/#action). Díky [samostatným podmínkám pro každý účinek](/grand-finale/funkce/samostatne-podminky-ucinku/) se zpráva jako ta pro Olgu nikdy nezmění v předání čehokoli.
+Dnes celý plán běží jen jako simulace. Každý [adaptér](/slovnik/#adapter) je nečinný a jeden běh skončí nejvýš jedním [účinkem](/slovnik/#action). Díky [samostatným podmínkám pro každý účinek](/funkce/samostatne-podminky-ucinku/) se zpráva jako ta pro Olgu nikdy nezmění v předání čehokoli.
 
 Ještě jedna věc k času. Vzorový plán otevře nový cyklus každých 14 dní, což se hodí spíš k pravidelnému potvrzování než k jedné schůzce. Pro schůzku je důležitý jen první cyklus. Když zpráva odejde, plán končí a pro další schůzku podepíšeš nový, s vlastním oknem."""
 id = "article-yours"

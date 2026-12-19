@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "journalist-under-pressure"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole [window](/grand-finale/en/glossary/#window)", 'Two of three [friends](/grand-finale/en/glossary/#friend) signing "I could not reach him" within 3 days', "Two of three nodes agreeing, then a 24-hour [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole [window](/en/glossary/#window)", 'Two of three [friends](/en/glossary/#friend) signing "I could not reach him" within 3 days', "Two of three nodes agreeing, then a 24-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Journalist under pressure: text to the editor – A Grand Finale card picturing the made-up people the page is for: If Radek stays silent on ways shown to work and two friends sign it, his finished…"
@@ -103,16 +103,16 @@ a = "Because whoever forced the first reply can also force the stand-down. Ana a
 q = "Why is Radek's own stand-down not enough after a duress reply?"
 
 [[extra.article.questions]]
-a = "The plan hands the text to whoever it names, even if she no longer works there. The plan cannot find that out. So check your recipients now and then, and sign a new [revision](/grand-finale/en/glossary/#plan-revision) of the plan when they change. Until then the old one holds."
+a = "The plan hands the text to whoever it names, even if she no longer works there. The plan cannot find that out. So check your recipients now and then, and sign a new [revision](/en/glossary/#plan-revision) of the plan when they change. Until then the old one holds."
 q = "What if the editor leaves the newsroom in the meantime?"
 
 [[extra.article.sections]]
 body = """
-In this run it was not Radek's absence that decided. It was the record that all three ways to him worked for the whole window. E-mail, SMS and the Git repository all reported that they were fine. Only because of that could the [plan](/grand-finale/en/glossary/#plan) say that Radek was silent, and not that nobody could hear him.
+In this run it was not Radek's absence that decided. It was the record that all three ways to him worked for the whole window. E-mail, SMS and the Git repository all reported that they were fine. Only because of that could the [plan](/en/glossary/#plan) say that Radek was silent, and not that nobody could hear him.
 
-That difference is what the rule that [an unknown state is not silence](/grand-finale/en/rules/unknown-is-not-silence/) rests on. Had e-mail and SMS been down all week, the plan would have stopped and asked nobody. An outage is not proof of an attack, nor of anything having happened to Radek. The plan was just as careful in the run about a [contact outage](/grand-finale/en/use-cases/contact-outage/).
+That difference is what the rule that [an unknown state is not silence](/en/rules/unknown-is-not-silence/) rests on. Had e-mail and SMS been down all week, the plan would have stopped and asked nobody. An outage is not proof of an attack, nor of anything having happened to Radek. The plan was just as careful in the run about a [contact outage](/en/use-cases/contact-outage/).
 
-Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. Here they would gain nothing by it: instead of a handover there would be a [pause](/grand-finale/en/glossary/#pause).
+Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. Here they would gain nothing by it: instead of a handover there would be a [pause](/en/glossary/#pause).
 
 For Radek this leads to practical advice. Having a plan is not enough. Each way must also leave a record that it works. Without that record the plan decides nothing, not even when a handover would be right."""
 id = "article-point"
@@ -120,13 +120,13 @@ title = "Silence on ways that worked"
 
 [[extra.article.sections]]
 body = """
-The plan sends a challenge every 14 days, as [regular check-ins](/grand-finale/en/features/regular-check-ins/) set out. Radek had 7 days to answer and gave no answer. So the plan knew one thing only: no answer came and the ways worked. Why, it did not know.
+The plan sends a challenge every 14 days, as [regular check-ins](/en/features/regular-check-ins/) set out. Radek had 7 days to answer and gave no answer. So the plan knew one thing only: no answer came and the ways worked. Why, it did not know.
 
-That is why it asked people. Ana, Ben and Cyril were asked to get in touch with him, and they had 3 days for it. That is what [escalation with a grace period](/grand-finale/en/features/escalation-and-grace/) sets. Ana signed a day after the window closed that she had failed to reach Radek. Ben signed the same 6 hours later. Cyril signed nothing.
+That is why it asked people. Ana, Ben and Cyril were asked to get in touch with him, and they had 3 days for it. That is what [escalation with a grace period](/en/features/escalation-and-grace/) sets. Ana signed a day after the window closed that she had failed to reach Radek. Ben signed the same 6 hours later. Cyril signed nothing.
 
-Each of those steps was evidence, not an impression. The challenge carried a one-time code, the friends' signatures were bound to this [cycle](/grand-finale/en/glossary/#cycle), and the nodes signed the same order of evidence. Had one of them been missing, the plan would have stopped rather than guess.
+Each of those steps was evidence, not an impression. The challenge carried a one-time code, the friends' signatures were bound to this [cycle](/en/glossary/#cycle), and the nodes signed the same order of evidence. Had one of them been missing, the plan would have stopped rather than guess.
 
-Two signatures of three are enough, says [the friends' quorum](/grand-finale/en/rules/friends-quorum/). Yet the plan did not decide right after Ben. It waited until the friends' window closed, because until then any of them could still write that they had found Radek. Then two nodes agreed on the same state within the hour.
+Two signatures of three are enough, says [the friends' quorum](/en/rules/friends-quorum/). Yet the plan did not decide right after Ben. It waited until the friends' window closed, because until then any of them could still write that they had found Radek. Then two nodes agreed on the same state within the hour.
 
 The hold of 24 hours followed. Only after it did the editor and the lawyer get the text. The simulated carrier confirmed it within 10 minutes."""
 id = "article-reasons"
@@ -136,27 +136,27 @@ title = "What the plan knew at each step"
 body = """
 Ana, Ben and Cyril learned nothing about the story. They were only asked to get in touch with Radek. They do not know who the text goes to, nor what it is about. That is on purpose: a friend who knows nothing has nothing to give away.
 
-The editor and the lawyer got one document, the text for print. The plan knows it by a digest of its content, and the plan's signature binds it to those two recipients. Had anybody changed the text after signing, the plan would not run. The run had a single [effect](/grand-finale/en/glossary/#action), this handover, and it ended there. Who a [recipient is and what they can expect](/grand-finale/en/people/recipient/) is described in its own guide.
+The editor and the lawyer got one document, the text for print. The plan knows it by a digest of its content, and the plan's signature binds it to those two recipients. Had anybody changed the text after signing, the plan would not run. The run had a single [effect](/en/glossary/#action), this handover, and it ended there. Who a [recipient is and what they can expect](/en/people/recipient/) is described in its own guide.
 
 Nobody got the sources. They were not in the plan, so the plan could not hand them over even by mistake. The same goes for the notes and the recordings. Radek kept them outside the plan, and that is where they stayed.
 
 One more person saw more than it seems: whoever runs the plan. They see the time of each signature and know when the nodes agreed. They cannot tell the content of the text from that, but they can tell that something is going on. Anyone choosing an operator should count on it. An operator with a key could also act outside the plan, and no condition in it would prevent that.
 
-And nobody learned why Radek was silent. The plan does not know and claims nothing about it. Unconfirmed silence does not mean a kidnapping or an injury. The carrier's [confirmation](/grand-finale/en/glossary/#confirmation), too, says only that the text was taken over. It does not say that the editor read it. Still less does it say what she will do with it. That is her decision, which the plan does not answer for and does not even see."""
+And nobody learned why Radek was silent. The plan does not know and claims nothing about it. Unconfirmed silence does not mean a kidnapping or an injury. The carrier's [confirmation](/en/glossary/#confirmation), too, says only that the text was taken over. It does not say that the editor read it. Still less does it say what she will do with it. That is her decision, which the plan does not answer for and does not even see."""
 id = "article-seen"
 title = "Who saw what, and what not"
 
 [[extra.article.sections]]
 body = """
-It is enough for e-mail and SMS to report an outage for the whole window. Only Git would work, and the plan wants two ways. The window would end as [unknown](/grand-finale/en/glossary/#unknown) and the plan would stop. The friends would get no request, and the text would stay with Radek. You can [go through the main run step by step](/grand-finale/en/simulate/journalist-under-pressure/) and find the point where the two would part.
+It is enough for e-mail and SMS to report an outage for the whole window. Only Git would work, and the plan wants two ways. The window would end as [unknown](/en/glossary/#unknown) and the plan would stop. The friends would get no request, and the text would stay with Radek. You can [go through the main run step by step](/en/simulate/journalist-under-pressure/) and find the point where the two would part.
 
 The reply agreed for duress has another ending too. If someone forced Radek to answer, he would sign it in Git instead of the ordinary one. His phone then shows the same as after an ordinary reply: the cycle is confirmed and the next challenge comes.
 
-Separately, though, the plan turns to his three friends and asks whether they can find him. If two of them sign within 3 days that they could not reach him, and the nodes agree, a 24-hour hold runs. After it, the editor alone gets the text. His [stand-down](/grand-finale/en/glossary/#stand-down) can stop it, but only if both Ana and Ben confirm that they spoke to him. A stand-down alone is not enough, since he might have signed it under pressure.
+Separately, though, the plan turns to his three friends and asks whether they can find him. If two of them sign within 3 days that they could not reach him, and the nodes agree, a 24-hour hold runs. After it, the editor alone gets the text. His [stand-down](/en/glossary/#stand-down) can stop it, but only if both Ana and Ben confirm that they spoke to him. A stand-down alone is not enough, since he might have signed it under pressure.
 
 Nor is this path invisible. Whoever holds his phone and knows the plan can tell from the signature which reply he sent. And whoever watches the friends will see the plan asking them to sign. The plan promises no more than that the phone itself shows nothing else.
 
-A forgery starts none of this. The plan refuses a duress reply signed with a stranger's key, because [every piece of evidence is bound to the plan and the cycle](/grand-finale/en/rules/evidence-binding/). A duress reply sent only as a code by SMS is refused too: anyone holding the plan can compute the code. The cycle then runs on as if it had never come."""
+A forgery starts none of this. The plan refuses a duress reply signed with a stranger's key, because [every piece of evidence is bound to the plan and the cycle](/en/rules/evidence-binding/). A duress reply sent only as a code by SMS is refused too: anyone holding the plan can compute the code. The cycle then runs on as if it had never come."""
 id = "article-otherwise"
 title = "One change, another ending"
 
@@ -164,11 +164,11 @@ title = "One change, another ending"
 body = """
 Begin with what you leave out of the plan. Sources, contacts and working notes belong elsewhere. A plan that does not hold them cannot hand them over, even if somebody makes a mistake in it. Whatever you put in, one day another person will get it whole, with no explanation.
 
-Then the hold. Do not measure it by how fast you want the text to get out. Measure it by the road from wherever you are to your key. The rule about [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) gives you the last moment to stop, not the first.
+Then the hold. Do not measure it by how fast you want the text to get out. Measure it by the road from wherever you are to your key. The rule about [the hold and the stand-down](/en/rules/hold-and-stand-down/) gives you the last moment to stop, not the first.
 
-The reply for duress has a price worth knowing. Once you send it, you cannot stop it alone: you need both Ana and Ben. Agree with them before you need it. Write down what you agreed, and show it to the editor as well. And be clear about when stopping is possible at all, as the topic of [when you can stop it](/grand-finale/en/topics/when-you-can-stop-it/) sums it up.
+The reply for duress has a price worth knowing. Once you send it, you cannot stop it alone: you need both Ana and Ben. Agree with them before you need it. Write down what you agreed, and show it to the editor as well. And be clear about when stopping is possible at all, as the topic of [when you can stop it](/en/topics/when-you-can-stop-it/) sums it up.
 
-Finally, try it all out. The [simulator with virtual time](/grand-finale/en/features/simulator/) goes through the same plan in a few seconds. More situations of reporters are on the page [for journalists](/grand-finale/en/for/journalists/). Bear in mind that today everything is simulated and real [adapters](/grand-finale/en/glossary/#adapter) send nothing."""
+Finally, try it all out. The [simulator with virtual time](/en/features/simulator/) goes through the same plan in a few seconds. More situations of reporters are on the page [for journalists](/en/for/journalists/). Bear in mind that today everything is simulated and real [adapters](/en/glossary/#adapter) send nothing."""
 id = "article-yours"
 title = "How to set it up for yourself"
 

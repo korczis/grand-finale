@@ -10,16 +10,16 @@ surfaces (`xtask/src/presence.rs`). Every effect is simulated.
 
 | Feature | Moments to play | Situations | Rules | Test files | Audiences | JSON document | Wiki |
 |---|---|---|---|---|---|---|---|
-| [Regular check-ins](#regular-challenges) | [8](https://korczis.github.io/grand-finale/en/features/regular-check-ins/#moments) | [17](https://korczis.github.io/grand-finale/en/features/regular-check-ins/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/regular-check-ins/#rules) | [3](https://korczis.github.io/grand-finale/en/features/regular-check-ins/#tests) | [7](https://korczis.github.io/grand-finale/en/features/regular-check-ins/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/regular-challenges.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#regular-challenges) |
-| [Trusted contacts](#trusted-contacts) | [5](https://korczis.github.io/grand-finale/en/features/trusted-contacts/#moments) | [13](https://korczis.github.io/grand-finale/en/features/trusted-contacts/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/trusted-contacts/#rules) | [6](https://korczis.github.io/grand-finale/en/features/trusted-contacts/#tests) | [6](https://korczis.github.io/grand-finale/en/features/trusted-contacts/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/trusted-contacts.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts) |
-| [Escalation and grace periods](#escalation-grace) | [9](https://korczis.github.io/grand-finale/en/features/escalation-and-grace/#moments) | [10](https://korczis.github.io/grand-finale/en/features/escalation-and-grace/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/escalation-and-grace/#rules) | [5](https://korczis.github.io/grand-finale/en/features/escalation-and-grace/#tests) | [5](https://korczis.github.io/grand-finale/en/features/escalation-and-grace/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/escalation-grace.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#escalation-grace) |
-| [Evidence verification](#evidence-verification) | [3](https://korczis.github.io/grand-finale/en/features/evidence-verification/#moments) | [15](https://korczis.github.io/grand-finale/en/features/evidence-verification/#use-cases) | [3](https://korczis.github.io/grand-finale/en/features/evidence-verification/#rules) | [4](https://korczis.github.io/grand-finale/en/features/evidence-verification/#tests) | [4](https://korczis.github.io/grand-finale/en/features/evidence-verification/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/evidence-verification.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#evidence-verification) |
-| [Separate conditions per effect](#separate-effect-conditions) | [4](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/#moments) | [10](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/#rules) | [3](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/#tests) | [5](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/separate-effect-conditions.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions) |
-| [Encrypted bundle handover](#encrypted-bundle) | [4](https://korczis.github.io/grand-finale/en/features/encrypted-bundle/#moments) | [3](https://korczis.github.io/grand-finale/en/features/encrypted-bundle/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/encrypted-bundle/#rules) | [4](https://korczis.github.io/grand-finale/en/features/encrypted-bundle/#tests) | [2](https://korczis.github.io/grand-finale/en/features/encrypted-bundle/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/encrypted-bundle.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle) |
-| [Simulator with virtual time](#simulator) | [3](https://korczis.github.io/grand-finale/en/features/simulator/#moments) | [20](https://korczis.github.io/grand-finale/en/features/simulator/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/simulator/#rules) | [4](https://korczis.github.io/grand-finale/en/features/simulator/#tests) | [3](https://korczis.github.io/grand-finale/en/features/simulator/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/simulator.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#simulator) |
-| [Your own plan rules](#rhai-policies) | [8](https://korczis.github.io/grand-finale/en/features/rhai-policies/#moments) | [1](https://korczis.github.io/grand-finale/en/features/rhai-policies/#use-cases) | [1](https://korczis.github.io/grand-finale/en/features/rhai-policies/#rules) | [2](https://korczis.github.io/grand-finale/en/features/rhai-policies/#tests) | [1](https://korczis.github.io/grand-finale/en/features/rhai-policies/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/rhai-policies.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#rhai-policies) |
-| [Plan editor](#visual-editor) | [3](https://korczis.github.io/grand-finale/en/features/visual-editor/#moments) | [1](https://korczis.github.io/grand-finale/en/features/visual-editor/#use-cases) | [2](https://korczis.github.io/grand-finale/en/features/visual-editor/#rules) | [1](https://korczis.github.io/grand-finale/en/features/visual-editor/#tests) | [1](https://korczis.github.io/grand-finale/en/features/visual-editor/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/visual-editor.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#visual-editor) |
-| [Self-hosted independent nodes](#self-hosting) | [3](https://korczis.github.io/grand-finale/en/features/self-hosting/#moments) | [3](https://korczis.github.io/grand-finale/en/features/self-hosting/#use-cases) | [1](https://korczis.github.io/grand-finale/en/features/self-hosting/#rules) | [3](https://korczis.github.io/grand-finale/en/features/self-hosting/#tests) | [3](https://korczis.github.io/grand-finale/en/features/self-hosting/#audiences) | [1](https://korczis.github.io/grand-finale/api/v1/en/features/self-hosting.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#self-hosting) |
+| [Regular check-ins](#regular-challenges) | [8](https://ifever.dev/en/features/regular-check-ins/#moments) | [17](https://ifever.dev/en/features/regular-check-ins/#use-cases) | [2](https://ifever.dev/en/features/regular-check-ins/#rules) | [3](https://ifever.dev/en/features/regular-check-ins/#tests) | [7](https://ifever.dev/en/features/regular-check-ins/#audiences) | [1](https://ifever.dev/api/v1/en/features/regular-challenges.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#regular-challenges) |
+| [Trusted contacts](#trusted-contacts) | [5](https://ifever.dev/en/features/trusted-contacts/#moments) | [13](https://ifever.dev/en/features/trusted-contacts/#use-cases) | [2](https://ifever.dev/en/features/trusted-contacts/#rules) | [6](https://ifever.dev/en/features/trusted-contacts/#tests) | [6](https://ifever.dev/en/features/trusted-contacts/#audiences) | [1](https://ifever.dev/api/v1/en/features/trusted-contacts.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts) |
+| [Escalation and grace periods](#escalation-grace) | [9](https://ifever.dev/en/features/escalation-and-grace/#moments) | [10](https://ifever.dev/en/features/escalation-and-grace/#use-cases) | [2](https://ifever.dev/en/features/escalation-and-grace/#rules) | [5](https://ifever.dev/en/features/escalation-and-grace/#tests) | [5](https://ifever.dev/en/features/escalation-and-grace/#audiences) | [1](https://ifever.dev/api/v1/en/features/escalation-grace.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#escalation-grace) |
+| [Evidence verification](#evidence-verification) | [3](https://ifever.dev/en/features/evidence-verification/#moments) | [15](https://ifever.dev/en/features/evidence-verification/#use-cases) | [3](https://ifever.dev/en/features/evidence-verification/#rules) | [4](https://ifever.dev/en/features/evidence-verification/#tests) | [4](https://ifever.dev/en/features/evidence-verification/#audiences) | [1](https://ifever.dev/api/v1/en/features/evidence-verification.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#evidence-verification) |
+| [Separate conditions per effect](#separate-effect-conditions) | [4](https://ifever.dev/en/features/separate-effect-conditions/#moments) | [10](https://ifever.dev/en/features/separate-effect-conditions/#use-cases) | [2](https://ifever.dev/en/features/separate-effect-conditions/#rules) | [3](https://ifever.dev/en/features/separate-effect-conditions/#tests) | [5](https://ifever.dev/en/features/separate-effect-conditions/#audiences) | [1](https://ifever.dev/api/v1/en/features/separate-effect-conditions.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions) |
+| [Encrypted bundle handover](#encrypted-bundle) | [4](https://ifever.dev/en/features/encrypted-bundle/#moments) | [3](https://ifever.dev/en/features/encrypted-bundle/#use-cases) | [2](https://ifever.dev/en/features/encrypted-bundle/#rules) | [4](https://ifever.dev/en/features/encrypted-bundle/#tests) | [2](https://ifever.dev/en/features/encrypted-bundle/#audiences) | [1](https://ifever.dev/api/v1/en/features/encrypted-bundle.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle) |
+| [Simulator with virtual time](#simulator) | [3](https://ifever.dev/en/features/simulator/#moments) | [20](https://ifever.dev/en/features/simulator/#use-cases) | [2](https://ifever.dev/en/features/simulator/#rules) | [4](https://ifever.dev/en/features/simulator/#tests) | [3](https://ifever.dev/en/features/simulator/#audiences) | [1](https://ifever.dev/api/v1/en/features/simulator.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#simulator) |
+| [Your own plan rules](#rhai-policies) | [8](https://ifever.dev/en/features/rhai-policies/#moments) | [1](https://ifever.dev/en/features/rhai-policies/#use-cases) | [1](https://ifever.dev/en/features/rhai-policies/#rules) | [2](https://ifever.dev/en/features/rhai-policies/#tests) | [1](https://ifever.dev/en/features/rhai-policies/#audiences) | [1](https://ifever.dev/api/v1/en/features/rhai-policies.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#rhai-policies) |
+| [Plan editor](#visual-editor) | [3](https://ifever.dev/en/features/visual-editor/#moments) | [1](https://ifever.dev/en/features/visual-editor/#use-cases) | [2](https://ifever.dev/en/features/visual-editor/#rules) | [1](https://ifever.dev/en/features/visual-editor/#tests) | [1](https://ifever.dev/en/features/visual-editor/#audiences) | [1](https://ifever.dev/api/v1/en/features/visual-editor.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#visual-editor) |
+| [Self-hosted independent nodes](#self-hosting) | [3](https://ifever.dev/en/features/self-hosting/#moments) | [3](https://ifever.dev/en/features/self-hosting/#use-cases) | [1](https://ifever.dev/en/features/self-hosting/#rules) | [3](https://ifever.dev/en/features/self-hosting/#tests) | [3](https://ifever.dev/en/features/self-hosting/#audiences) | [1](https://ifever.dev/api/v1/en/features/self-hosting.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#self-hosting) |
 
 ## <a id="regular-challenges"></a>Regular check-ins
 
@@ -27,9 +27,9 @@ Every N days the plan issues a fresh challenge bound to the plan, cycle and purp
 
 - Status: `simulated`
 - Limits: Real e-mail, SMS and Git channels are inert.
-- Page: <https://korczis.github.io/grand-finale/en/features/regular-check-ins/>
-- Rule: [A deliberate confirmation closes the cycle](https://korczis.github.io/grand-finale/en/rules/deliberate-confirmation/)
-- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/)
+- Page: <https://ifever.dev/en/features/regular-check-ins/>
+- Rule: [A deliberate confirmation closes the cycle](https://ifever.dev/en/rules/deliberate-confirmation/)
+- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://ifever.dev/en/rules/evidence-binding/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/forged-and-replayed.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json)
 - Test: [`fixtures/scenarios/timely-confirmation.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json)
@@ -40,9 +40,9 @@ Registered friends attest under their own key whether they reached you. One conf
 
 - Status: `implemented`
 - Limits: Rotating friends' keys mid-cycle is a design.
-- Page: <https://korczis.github.io/grand-finale/en/features/trusted-contacts/>
-- Rule: [A friend attests under their own identity](https://korczis.github.io/grand-finale/en/rules/friend-attestation/)
-- Rule: [Friends' quorum: at least as many friends as the plan asks](https://korczis.github.io/grand-finale/en/rules/friends-quorum/)
+- Page: <https://ifever.dev/en/features/trusted-contacts/>
+- Rule: [A friend attests under their own identity](https://ifever.dev/en/rules/friend-attestation/)
+- Rule: [Friends' quorum: at least as many friends as the plan asks](https://ifever.dev/en/rules/friends-quorum/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/cautious-policy.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json)
 - Test: [`fixtures/scenarios/conflicting-attestations.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json)
@@ -56,9 +56,9 @@ You decide when your friends are asked and how long to wait. Before any effect a
 
 - Status: `implemented`
 - Limits: A rule sees no clock and nothing outside the plan, so nobody can sway it from outside.
-- Page: <https://korczis.github.io/grand-finale/en/features/escalation-and-grace/>
-- Rule: [The policy proposes, the host enforces](https://korczis.github.io/grand-finale/en/rules/policy-proposes-host-enforces/)
-- Rule: [The hold and the stand-down](https://korczis.github.io/grand-finale/en/rules/hold-and-stand-down/)
+- Page: <https://ifever.dev/en/features/escalation-and-grace/>
+- Rule: [The policy proposes, the host enforces](https://ifever.dev/en/rules/policy-proposes-host-enforces/)
+- Rule: [The hold and the stand-down](https://ifever.dev/en/rules/hold-and-stand-down/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/cancel-during-hold.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json)
 - Test: [`fixtures/scenarios/cautious-policy.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json)
@@ -71,10 +71,10 @@ Every reply must belong to your plan, this cycle and this challenge, and carry y
 
 - Status: `implemented`
 - Limits: Watching the health of real channels is still only proposed.
-- Page: <https://korczis.github.io/grand-finale/en/features/evidence-verification/>
-- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/)
-- Rule: [Neither activity nor a link fetch is a confirmation](https://korczis.github.io/grand-finale/en/rules/activity-is-not-confirmation/)
-- Rule: [Unknown is not silence](https://korczis.github.io/grand-finale/en/rules/unknown-is-not-silence/)
+- Page: <https://ifever.dev/en/features/evidence-verification/>
+- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://ifever.dev/en/rules/evidence-binding/)
+- Rule: [Neither activity nor a link fetch is a confirmation](https://ifever.dev/en/rules/activity-is-not-confirmation/)
+- Rule: [Unknown is not silence](https://ifever.dev/en/rules/unknown-is-not-silence/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/automated-activity.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json)
 - Test: [`fixtures/scenarios/channel-outage.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json)
@@ -86,9 +86,9 @@ A private message, a bundle handover and a public release each need their own co
 
 - Status: `proposed`
 - Limits: One action per path; public publication is not modeled.
-- Page: <https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/>
-- Rule: [A safe path to an effect](https://korczis.github.io/grand-finale/en/rules/safe-path-to-an-effect/)
-- Rule: [Node agreement on the same state](https://korczis.github.io/grand-finale/en/rules/node-agreement/)
+- Page: <https://ifever.dev/en/features/separate-effect-conditions/>
+- Rule: [A safe path to an effect](https://ifever.dev/en/rules/safe-path-to-an-effect/)
+- Rule: [Node agreement on the same state](https://ifever.dev/en/rules/node-agreement/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/no-agreement.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json)
 - Test: [`fixtures/scenarios/partition-recovery.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json)
@@ -99,9 +99,9 @@ A bundle encrypted to one recipient and a key released only by threshold agreeme
 
 - Status: `proposed`
 - Limits: Not implemented; the simulation releases a synthetic document.
-- Page: <https://korczis.github.io/grand-finale/en/features/encrypted-bundle/>
-- Rule: [The hold and the stand-down](https://korczis.github.io/grand-finale/en/rules/hold-and-stand-down/)
-- Rule: [Only an authorized plan revision runs](https://korczis.github.io/grand-finale/en/rules/authorized-revision/)
+- Page: <https://ifever.dev/en/features/encrypted-bundle/>
+- Rule: [The hold and the stand-down](https://ifever.dev/en/rules/hold-and-stand-down/)
+- Rule: [Only an authorized plan revision runs](https://ifever.dev/en/rules/authorized-revision/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/cancel-during-hold.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json)
 - Test: [`fixtures/scenarios/early-stand-down.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json)
@@ -113,9 +113,9 @@ A scenario plays the principal, friends, channel monitors and nodes; the same da
 
 - Status: `implemented`
 - Limits: Test keys are public and valid for no service.
-- Page: <https://korczis.github.io/grand-finale/en/features/simulator/>
-- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/)
-- Rule: [Node agreement on the same state](https://korczis.github.io/grand-finale/en/rules/node-agreement/)
+- Page: <https://ifever.dev/en/features/simulator/>
+- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://ifever.dev/en/rules/evidence-binding/)
+- Rule: [Node agreement on the same state](https://ifever.dev/en/rules/node-agreement/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/forged-and-replayed.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json)
 - Test: [`fixtures/scenarios/no-agreement.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json)
@@ -127,8 +127,8 @@ When to escalate, how long to wait, how many friends must agree: you set it. The
 
 - Status: `implemented`
 - Limits: A rule has no way out, by design.
-- Page: <https://korczis.github.io/grand-finale/en/features/rhai-policies/>
-- Rule: [The policy proposes, the host enforces](https://korczis.github.io/grand-finale/en/rules/policy-proposes-host-enforces/)
+- Page: <https://ifever.dev/en/features/rhai-policies/>
+- Rule: [The policy proposes, the host enforces](https://ifever.dev/en/rules/policy-proposes-host-enforces/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/cautious-policy.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json)
 
@@ -138,9 +138,9 @@ Edit your plan step by step in a form, save and export it, and see right away wh
 
 - Status: `implemented`
 - Limits: The editor is a per-node form: you cannot draw the plan or add a node or an edge in it. No signing with a real key in the browser.
-- Page: <https://korczis.github.io/grand-finale/en/features/visual-editor/>
-- Rule: [A safe path to an effect](https://korczis.github.io/grand-finale/en/rules/safe-path-to-an-effect/)
-- Rule: [Only an authorized plan revision runs](https://korczis.github.io/grand-finale/en/rules/authorized-revision/)
+- Page: <https://ifever.dev/en/features/visual-editor/>
+- Rule: [A safe path to an effect](https://ifever.dev/en/rules/safe-path-to-an-effect/)
+- Rule: [Only an authorized plan revision runs](https://ifever.dev/en/rules/authorized-revision/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 
 ## <a id="self-hosting"></a>Self-hosted independent nodes
@@ -149,8 +149,8 @@ The goal is independent self-hosted nodes with no central server. Today a local 
 
 - Status: `proposed`
 - Limits: No network traffic between nodes.
-- Page: <https://korczis.github.io/grand-finale/en/features/self-hosting/>
-- Rule: [Node agreement on the same state](https://korczis.github.io/grand-finale/en/rules/node-agreement/)
+- Page: <https://ifever.dev/en/features/self-hosting/>
+- Rule: [Node agreement on the same state](https://ifever.dev/en/rules/node-agreement/)
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/no-agreement.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json)
 - Test: [`fixtures/scenarios/partition-recovery.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json)

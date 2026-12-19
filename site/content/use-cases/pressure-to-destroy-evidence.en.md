@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "evidence-destruction"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole [window](/grand-finale/en/glossary/#window)", "Signatures of two of three [friends](/grand-finale/en/glossary/#friend) within 3 days", "Two of three nodes agreeing, then a 72-hour [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole [window](/en/glossary/#window)", "Signatures of two of three [friends](/en/glossary/#friend) within 3 days", "Two of three nodes agreeing, then a 72-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Pressure to destroy evidence: archive in custody – A Grand Finale card picturing the made-up people the page is for: Šimon deposits a signed version of his measurement records. A custodian gets it…"
@@ -99,7 +99,7 @@ a = "It does not. The digest says only that the custodian got the same version �
 q = "Does the digest prove that the manager did wrong?"
 
 [[extra.article.questions]]
-a = "The cycle is then stopped and does not open again. The plan itself goes on, and the next challenge goes out on [schedule](/grand-finale/en/glossary/#schedule). Šimon can also hand over the archive himself, without the plan, whenever he decides to. The plan is for a time when he cannot."
+a = "The cycle is then stopped and does not open again. The plan itself goes on, and the next challenge goes out on [schedule](/en/glossary/#schedule). Šimon can also hand over the archive himself, without the plan, whenever he decides to. The plan is for a time when he cannot."
 q = "What if Šimon stands it down and then regrets it?"
 
 [[extra.article.questions]]
@@ -108,9 +108,9 @@ q = "Why is the hold exactly 72 hours?"
 
 [[extra.article.sections]]
 body = """
-The most important moment of this run came before the run began. When Šimon signed the [plan](/grand-finale/en/glossary/#plan), the digest of the archive became part of it. From then on the plan knows only that one version. Whatever then happens to the files at the water works has no [effect](/grand-finale/en/glossary/#action) on it.
+The most important moment of this run came before the run began. When Šimon signed the [plan](/en/glossary/#plan), the digest of the archive became part of it. From then on the plan knows only that one version. Whatever then happens to the files at the water works has no [effect](/en/glossary/#action) on it.
 
-Had anybody swapped the archive in the plan after signing, the plan would have failed its signature check and would not run. That is what [evidence verification](/grand-finale/en/features/evidence-verification/) watches over. So in the end the custodian got exactly what Šimon had signed. Not a newer file, not a corrected table.
+Had anybody swapped the archive in the plan after signing, the plan would have failed its signature check and would not run. That is what [evidence verification](/en/features/evidence-verification/) watches over. So in the end the custodian got exactly what Šimon had signed. Not a newer file, not a corrected table.
 
 For Šimon this has a practical consequence. He can rely on the version he signed, even if everything else at the water works vanished. But he also cannot quietly improve that version. Every change means signing the plan again, and with it a new digest.
 
@@ -120,11 +120,11 @@ title = "A version sealed by a signature"
 
 [[extra.article.sections]]
 body = """
-The challenge went out after 14 days as always, as [regular check-ins](/grand-finale/en/features/regular-check-ins/) set out. Šimon had 7 days to answer and gave none. All three ways worked all the same. So the plan knew that no answer had come. Why, it did not know, and it did not guess.
+The challenge went out after 14 days as always, as [regular check-ins](/en/features/regular-check-ins/) set out. Šimon had 7 days to answer and gave none. All three ways worked all the same. So the plan knew that no answer had come. Why, it did not know, and it did not guess.
 
 Then it asked the friends. On the day after the window, Ana signed that she could not find Šimon, and Ben followed 6 hours later. The plan still waited for the 3 days for friends to pass. Only then did two of the three nodes agree, within the hour.
 
-Only then did the 72-hour hold begin. It is longer than in other plans, and on purpose. The archive is in no hurry, whereas Šimon under pressure may need time just to get to his key. Every step needed evidence, as [a safe path to an effect](/grand-finale/en/rules/safe-path-to-an-effect/) demands. A missing piece would have stopped the plan.
+Only then did the 72-hour hold begin. It is longer than in other plans, and on purpose. The archive is in no hurry, whereas Šimon under pressure may need time just to get to his key. Every step needed evidence, as [a safe path to an effect](/en/rules/safe-path-to-an-effect/) demands. A missing piece would have stopped the plan.
 
 The slowness here is not a fault. Each extra day is a day in which Šimon can step in. A plan that acted fast would take that chance from him, and with it the decision about his own work.
 
@@ -136,21 +136,21 @@ title = "Why the plan moved so slowly"
 body = """
 Ana, Ben and Cyril know nothing about the water or the limit. They were only asked to get in touch with Šimon. They do not know that an archive exists. That is good: nobody presses a person nobody knows about. So the friends have nothing to hide, because they know nothing.
 
-The custodian got one thing, the signed version of the archive. The water works, the manager and the authorities got nothing from the plan. The plan published nothing and accused nobody. What happens to the archive next is up to the custodian and to whoever they may show it to. How this site treats records is summed up in the topic [about evidence](/grand-finale/en/topics/evidence-and-signatures/).
+The custodian got one thing, the signed version of the archive. The water works, the manager and the authorities got nothing from the plan. The plan published nothing and accused nobody. What happens to the archive next is up to the custodian and to whoever they may show it to. How this site treats records is summed up in the topic [about evidence](/en/topics/evidence-and-signatures/).
 
 The plan does not see the originals at the water works and does not protect them. If someone deleted them, the plan would not learn of it and could do nothing about it. It keeps only the copy Šimon signed.
 
 One thing the custodian did not get: an explanation. The plan sends no letter about why the archive came. So Šimon talked to the custodian beforehand, so that they knew what they would get and what to do with it.
 
-And why Šimon fell silent stayed [unknown](/grand-finale/en/glossary/#unknown) to everyone. The plan has no idea and makes no claim about it. The operator of the plan can see when each signature came, but not what the archive holds."""
+And why Šimon fell silent stayed [unknown](/en/glossary/#unknown) to everyone. The plan has no idea and makes no claim about it. The operator of the plan can see when each signature came, but not what the archive holds."""
 id = "article-seen"
 title = "What each person found out"
 
 [[extra.article.sections]]
 body = """
-Imagine that on the second day a reply comes with an invalid code. The plan refuses it, and the [cycle](/grand-finale/en/glossary/#cycle) runs on as if it had not come. For only [a deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/) with the right code closes a cycle. Had none of the friends signed after that, the [quorum](/grand-finale/en/glossary/#quorum) would have been missing and the plan would have stopped. [Walk through the main run](/grand-finale/en/simulate/pressure-to-destroy-evidence/) and compare where the paths would split.
+Imagine that on the second day a reply comes with an invalid code. The plan refuses it, and the [cycle](/en/glossary/#cycle) runs on as if it had not come. For only [a deliberate confirmation](/en/rules/deliberate-confirmation/) with the right code closes a cycle. Had none of the friends signed after that, the [quorum](/en/glossary/#quorum) would have been missing and the plan would have stopped. [Walk through the main run](/en/simulate/pressure-to-destroy-evidence/) and compare where the paths would split.
 
-A [stand-down](/grand-finale/en/glossary/#stand-down) signed with a stranger's key ends the same way. The plan refuses it and the handover goes ahead, because [evidence counts only for its own plan, cycle and key](/grand-finale/en/rules/evidence-binding/). Why exactly the plan refused something is explained in the guide [on refused evidence](/grand-finale/en/feedback/refusal-explained/).
+A [stand-down](/en/glossary/#stand-down) signed with a stranger's key ends the same way. The plan refuses it and the handover goes ahead, because [evidence counts only for its own plan, cycle and key](/en/rules/evidence-binding/). Why exactly the plan refused something is explained in the guide [on refused evidence](/en/feedback/refusal-explained/).
 
 Coercion is another matter. If someone makes Šimon sign a stand-down with his own key, the plan stops the handover. It cannot recognise the pressure, because no signature can show it. That is a line the plan will not cross, and Šimon must know about it beforehand.
 
@@ -160,15 +160,15 @@ title = "A forgery changes nothing, coercion does"
 
 [[extra.article.sections]]
 body = """
-Decide what one version is. Šimon stored the records as of a certain day and signed them. He did not quietly add newer measurements to it. If he wants to extend the archive, he signs a new [revision](/grand-finale/en/glossary/#plan-revision) of the plan, and with it a new digest.
+Decide what one version is. Šimon stored the records as of a certain day and signed them. He did not quietly add newer measurements to it. If he wants to extend the archive, he signs a new [revision](/en/glossary/#plan-revision) of the plan, and with it a new digest.
 
-Then the hold. Šimon chose 72 hours, because under pressure it may take him a while to get to his key. During it, his signed stand-down or an answer signed with his key is enough to stop the handover. A code by SMS alone is not, because anyone holding the plan can compute it. How to do that is shown in the guide on [how to stand a cycle down](/grand-finale/en/actions/stand-down/) and in the rule about [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/).
+Then the hold. Šimon chose 72 hours, because under pressure it may take him a while to get to his key. During it, his signed stand-down or an answer signed with his key is enough to stop the handover. A code by SMS alone is not, because anyone holding the plan can compute it. How to do that is shown in the guide on [how to stand a cycle down](/en/actions/stand-down/) and in the rule about [the hold and the stand-down](/en/rules/hold-and-stand-down/).
 
 Pick a custodian outside your manager's power. They need not be a lawyer, but they must be able to cope with getting, one day, something they never asked for. They should also know what they may and may not do with it.
 
 Tell your friends, too, what their signature means. They do not sign that something has happened to Šimon. They sign only that they did not manage to get in touch with him. The plan draws nothing more from it. The more clearly you say it now, the fewer questions there will be later.
 
-Before you start the plan, try it out. The [simulator with virtual time](/grand-finale/en/features/simulator/) runs a whole cycle in a few seconds. The lesson on [why a confirmation is evidence](/grand-finale/en/academy/deliberate-check-ins/) explains why the plan does not trust impressions. More situations from measurement and research are with the [researchers](/grand-finale/en/for/field-researchers/). Today everything runs only in simulation and the real [adapters](/grand-finale/en/glossary/#adapter) hand nothing over."""
+Before you start the plan, try it out. The [simulator with virtual time](/en/features/simulator/) runs a whole cycle in a few seconds. The lesson on [why a confirmation is evidence](/en/academy/deliberate-check-ins/) explains why the plan does not trust impressions. More situations from measurement and research are with the [researchers](/en/for/field-researchers/). Today everything runs only in simulation and the real [adapters](/en/glossary/#adapter) hand nothing over."""
 id = "article-yours"
 title = "How to set up your own custody"
 

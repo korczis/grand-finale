@@ -604,4 +604,4 @@ step = "en/simulate/pressure-on-a-custodian/?step=14#s14"
 title = "Pressure on a custodian: the threshold does not drop"
 watch = "Node A acknowledges, but its key is revoked: the plan refuses the acknowledgment and waits for two valid nodes."
 +++
-A k-of-n [quorum](/grand-finale/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/grand-finale/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).
+A k-of-n [quorum](/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).

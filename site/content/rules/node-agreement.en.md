@@ -600,6 +600,2030 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Simulated effect (nothing is sent)"
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-09T10:00:00Z"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Effect prepared (simulated)"
+path = "en/simulate/blackmail/?step=19#s19"
+text = "19 · +4d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/trusted-contact-at-risk/?step=16#s16"
+text = "16 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: You stand down: nothing happens"
+path = "en/simulate/confidential-bundle-release/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T11:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+text = "19 · +10d2h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.cut-off.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cut-off.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-06T10:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/cut-off-from-communication/?step=7#s7"
+text = "7 · +2d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.cut-off.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cut-off.facts.items]]
+code = "effected"
+path = "en/simulate/cut-off-from-communication/"
+text = "Cut off from communication: an outage is not silence: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/detention/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T13:00:00Z"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Effect prepared (simulated)"
+path = "en/simulate/a-reply-under-duress/?step=13#s13"
+text = "13 · +3h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-reply-under-duress/"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-03-06T00:02:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Simulated effect (nothing is sent)"
+path = "en/simulate/evening-walk-home/?step=7#s7"
+text = "7 · +1h32m · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "effected"
+path = "en/simulate/evening-walk-home/"
+text = "An evening walk home: one notice and nothing more: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-07T19:00:00Z"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Effect prepared (simulated)"
+path = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+text = "21 · +3d4h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-11T10:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/forged-reassurance/?step=13#s13"
+text = "13 · +7d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "effected"
+path = "en/simulate/forged-reassurance/"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.intimate-image-blackmail.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.intimate-image-blackmail.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T12:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+text = "8 · +3h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.intimate-image-blackmail.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.intimate-image-blackmail.facts.items]]
+code = "effected"
+path = "en/simulate/blackmail-with-intimate-images/"
+text = "Blackmail with intimate images: a call for help only: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/journalist-under-pressure/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Simulated effect (nothing is sent)"
+path = "en/simulate/project-handover-to-successor/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · coordination.round_failed · round 0 failed: 1/2 acknowledgments by the deadline"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/no-node-agreement/?step=14#s14"
+text = "14 · +11d · The round fails"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · coordination.round_failed · round 1 failed: 1/2 acknowledgments by the deadline"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: No node agreement: pause"
+path = "en/simulate/no-node-agreement/?step=17#s17"
+text = "17 · +12d · The round fails"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "status · coordination.pause · no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: Paused: waiting for a person and a new authorized revision"
+path = "en/simulate/no-node-agreement/?step=18#s18"
+text = "18 · +12d · No node agreement: pause"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-29T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: You stand down: nothing happens"
+path = "en/simulate/planned-absence/?step=21#s21"
+text = "21 · +24d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/a-blocked-provider/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "rejected · coordination.disagreement · coord.b acknowledged position 4, the host holds 5: views differ"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The round fails (server B)"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "14 · +10d1h · A node sees a different state (server B)"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · coordination.round_failed · round 0 failed: coord.b saw a different evidence position"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/recovery-after-lost-connection/?step=15#s15"
+text = "15 · +11d · The round fails (server B)"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-16T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Simulated effect (nothing is sent)"
+path = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+text = "19 · +11d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-06-12T13:12:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Simulated effect (nothing is sent)"
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "7 · +3h12m · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "effected"
+path = "en/simulate/no-answer-after-a-ride/"
+text = "No answer after a motorcycle ride: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.risky-meeting.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.risky-meeting.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T14:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/a-risky-meeting/?step=7#s7"
+text = "7 · +5h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.risky-meeting.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.risky-meeting.facts.items]]
+code = "effected"
+path = "en/simulate/a-risky-meeting/"
+text = "A risky meeting: when you do not check in afterwards: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.safe-departure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.safe-departure.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T22:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/a-safe-departure/?step=7#s7"
+text = "7 · +13h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.safe-departure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.safe-departure.facts.items]]
+code = "effected"
+path = "en/simulate/a-safe-departure/"
+text = "A safe departure: a checkpoint and two helpers: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.seized-phone.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.seized-phone.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-11T10:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/stolen-or-seized-phone/?step=9#s9"
+text = "9 · +7d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.seized-phone.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.seized-phone.facts.items]]
+code = "effected"
+path = "en/simulate/stolen-or-seized-phone/"
+text = "A seized phone: its key can no longer reassure: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.stalking.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.stalking.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-05T10:00:00Z"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Effect prepared (simulated)"
+path = "en/simulate/stalking/?step=8#s8"
+text = "8 · +1d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.stalking.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.stalking.facts.items]]
+code = "effected"
+path = "en/simulate/stalking/"
+text = "Stalking: a call for help, a diary that stays: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/temporary-delegation/?step=15#s15"
+text = "15 · +10d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-08T22:00:00Z"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Effect prepared (simulated)"
+path = "en/simulate/threatened-witness/?step=19#s19"
+text = "19 · +4d1h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-16T11:00:00Z"
+note = "Who could still act afterwards: You (late reply or stand-down until the hold ends) · then: Effect prepared (simulated)"
+path = "en/simulate/whistleblower/?step=19#s19"
+text = "19 · +10d2h · The plan's nodes agree; the hold runs"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.engine]]
+id = "coordination.agreed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The plan's nodes agree; the hold runs"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+3h12m)"
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "No answer after a motorcycle ride"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/confidential-bundle-release/?step=15#s15"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 19 (+11d1h)"
+path = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/project-handover-to-successor/?step=15#s15"
+text = "Handing a project to a named successor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 21 (+24d1h)"
+path = "en/simulate/planned-absence/?step=21#s21"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+1h32m)"
+path = "en/simulate/evening-walk-home/?step=7#s7"
+text = "An evening walk home: one notice and nothing more"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 19 (+4d1h)"
+path = "en/simulate/blackmail/?step=19#s19"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+3h)"
+path = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+text = "Blackmail with intimate images: a call for help only"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 13 (+3h)"
+path = "en/simulate/a-reply-under-duress/?step=13#s13"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 21 (+3d4h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+5h)"
+path = "en/simulate/a-risky-meeting/?step=7#s7"
+text = "A risky meeting: when you do not check in afterwards"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/detention/?step=15#s15"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+1d1h)"
+path = "en/simulate/stalking/?step=8#s8"
+text = "Stalking: a call for help, a diary that stays"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+13h)"
+path = "en/simulate/a-safe-departure/?step=7#s7"
+text = "A safe departure: a checkpoint and two helpers"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/journalist-under-pressure/?step=15#s15"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 19 (+10d2h)"
+path = "en/simulate/whistleblower/?step=19#s19"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 19 (+4d1h)"
+path = "en/simulate/threatened-witness/?step=19#s19"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 9 (+7d1h)"
+path = "en/simulate/stolen-or-seized-phone/?step=9#s9"
+text = "A seized phone: its key can no longer reassure"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 16 (+10d1h)"
+path = "en/simulate/trusted-contact-at-risk/?step=16#s16"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 13 (+7d1h)"
+path = "en/simulate/forged-reassurance/?step=13#s13"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+2d1h)"
+path = "en/simulate/cut-off-from-communication/?step=7#s7"
+text = "Cut off from communication: an outage is not silence"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/a-blocked-provider/?step=15#s15"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 19 (+10d2h)"
+path = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/temporary-delegation/?step=15#s15"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"coordination.agreed",'
+text = "crates/gf-engine/src/eval.rs:2487"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2487"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(rs.contains(&"coordination.agreed"));'
+text = "crates/gf-engine/tests/semantics.rs:2180"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2180"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
+text = "cancel-during-hold"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A day into the window the principal signs the reply agreed for duress on the signature channel (a code could be computed by whoever holds the plan, so a duress reply counts only as a signature). The principal's own device then shows what a confirmation shows: the cycle closes confirmed and the next challenge will come. Apart from that view, the reply's track asks the friends; two attest that they cannot reach the principal, the quorum is met, the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published, and no other route of this plan hands anything over."
+text = "defense-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal revokes node A, whose operator is under pressure. After verified silence and two attestations, nodes B and C agree and after the hold the archive goes to the trusted colleague (simulated). Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the nodes agree and the hold passes: the limited instructions go to the lawyer (simulated)."
+text = "defense-detention"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Two hours in, the principal signs the reply agreed for duress. Half an hour later a signed ordinary check-in arrives. On the duress reply's track it is a stand-down, and this plan's stand-down needs two friends' confirmed contact; without them it is recorded as awaiting corroboration and the private notice goes to the sister and the flatmate (simulated). The principal's own view closes the cycle confirmed, as after any check-in."
+text = "defense-duress-reply"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the 72-hour hold the pinned archive goes to the custodian (simulated)."
+text = "defense-evidence-destruction"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "After a signed duress reply the principal is made to send a signed stand-down. On the duress reply's track it counts only with two of three friends' confirmed contact; none come, so it waits for corroboration. Two friends attest that they cannot reach the principal, the quorum is met, and after the agreement and the 6-hour hold the colleague is asked to verify the change (simulated). The principal's own view shows a confirmed cycle."
+text = "defense-forced-disable"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forced-disable.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Two hours in, the principal signs a request for help. Once two of three nodes agree, a private notice goes to the specialist counsel (simulated). No document exists in this plan and nothing can be published."
+text = "defense-intimate-image-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-intimate-image-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The text-message channel is verified healthy for the whole three hours and the principal does not check in. Two nodes agree and the companion gets a private notice that contact is lost and the cause is unknown (simulated)."
+text = "defense-risky-meeting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-risky-meeting.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the hold the colleague is told the bounded instructions and their expiry (simulated)."
+text = "defense-temporary-delegation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-temporary-delegation.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact. Complete revocation data covers their attestations and later the nodes' acknowledgments, so the agreement stands and after the 48-hour hold the bundle goes to the counsel (simulated)."
+text = "defense-whistleblower"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-whistleblower.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "early-stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum."
+text = "evening-walk-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/evening-walk-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic family archive is released (simulated) to the brother alone."
+text = "family-archive-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone."
+text = "maintainer-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/maintainer-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "partition-recovery"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "silent-release"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over."
+text = "defense-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over. Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both attestations of no contact are signed with another key. They are refused, the friends' time ends without a verified quorum and the plan pauses: nothing is released, no delivery is attempted and the fallback is never used."
+text = "defense-provider-blocked-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-provider-blocked-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same silence, but every node is unreachable in both rounds. No round agrees and the plan pauses; the colleague is told nothing."
+text = "defense-temporary-delegation-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-temporary-delegation-refused.scenario.json"
+
+[[extra.detail.engine]]
+id = "coordination.disagreement"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "A node sees a different state"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 14 (+10d1h)"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));'
+text = "crates/gf-engine/src/eval.rs:2370"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2370"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'let dispute = at(&full.trace, "coordination.disagreement").remove(0);'
+text = "crates/gf-engine/tests/semantics.rs:1871"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1871"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "partition-recovery"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.engine]]
+id = "coordination.round_failed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The round fails"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+11d)"
+path = "en/simulate/recovery-after-lost-connection/?step=15#s15"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 14 (+11d), 17 (+12d)"
+path = "en/simulate/no-node-agreement/?step=14#s14"
+text = "Missing node agreement leads to a pause"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"coordination.round_failed",'
+text = "crates/gf-engine/src/eval.rs:2449"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2449"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'at(&full.trace, "coordination.round_failed"),'
+text = "crates/gf-engine/tests/semantics.rs:1864"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1864"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(at(&t, "coordination.round_failed").is_empty());'
+text = "crates/gf-engine/tests/semantics.rs:1884"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1884"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses."
+text = "no-agreement"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "partition-recovery"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.engine]]
+id = "coordination.pause"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "No node agreement: pause"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 18 (+12d)"
+path = "en/simulate/no-node-agreement/?step=18#s18"
+text = "Missing node agreement leads to a pause"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"coordination.pause",'
+text = "crates/gf-engine/src/eval.rs:2466"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2466"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert_eq!(at(&full.trace, "coordination.pause"), [deadline(1)]);'
+text = "crates/gf-engine/tests/semantics.rs:1867"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1867"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over. Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same silence, but every node is unreachable in both rounds. No round agrees and the plan pauses; the colleague is told nothing."
+text = "defense-temporary-delegation-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-temporary-delegation-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses."
+text = "no-agreement"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Verified silence"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends' quorum"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Node agreement"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Assumptions"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn action("
+text = "crates/gf-engine/src/eval.rs:2081"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2081"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.disagreement"
+text = "crates/gf-engine/src/eval.rs:2370"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2370"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/src/eval.rs:2449"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2449"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.pause"
+text = "crates/gf-engine/src/eval.rs:2466"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2466"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.agreed"
+text = "crates/gf-engine/src/eval.rs:2487"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2487"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 3783 · functions: 51"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/tests/semantics.rs:1864"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1864"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.pause"
+text = "crates/gf-engine/tests/semantics.rs:1867"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1867"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.disagreement"
+text = "crates/gf-engine/tests/semantics.rs:1871"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1871"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/tests/semantics.rs:1884"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1884"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.agreed"
+text = "crates/gf-engine/tests/semantics.rs:2180"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2180"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/partition-recovery.scenario.json"
+source = "fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.disagreement, coordination.round_failed, coordination.agreed"
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "The scenario expects the end: effected"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/no-agreement.scenario.json"
+source = "fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.round_failed, coordination.pause"
+lang = "en"
+note = "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "cycle 0 · +10d1h"
+text = "The plan's nodes agree; the hold runs"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "effected"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · coordination.round_failed · round 0 failed: 1/2 acknowledgments by the deadline"
+note = "cycle 0 · +11d"
+text = "The round fails"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · coordination.round_failed · round 1 failed: 1/2 acknowledgments by the deadline"
+note = "cycle 0 · +12d"
+text = "The round fails"
+
+[[extra.detail.examples.facts.items]]
+code = "status · coordination.pause · no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+note = "cycle 0 · +12d"
+text = "No node agreement: pause"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/no-node-agreement/?step=14#s14"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "speakers"
+label = "Who acted"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "coord.b"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "server B (2×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "Nobody: the effect ran and history is not rewritten (9×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "You (late reply or stand-down until the hold ends) (13×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "You (late reply or stand-down) and the servers (acknowledge or hold) (3×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/no-node-agreement/?step=17#s17"
+text = "Only you, with a new authorized plan revision (2×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/blackmail/?step=19#s19"
+text = "Nobody: the cycle is closed; the next comes on schedule (4×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "An independent node that confirms it sees the same plan state before an effect may continue; simulated in this version."
+text = "coordinator"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "node-agreement · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-06-12T13:12:00Z"
+note = "1×"
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "No answer after a motorcycle ride · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "7×"
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "Passing a digital archive to a designated recipient · step 15"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.disagreement · coord.b acknowledged position 4, the host holds 5: views differ"
+note = "1×"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "Recovery after a lost connection · step 14"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.round_failed · round 0 failed: coord.b saw a different evidence position"
+note = "1×"
+path = "en/simulate/recovery-after-lost-connection/?step=15#s15"
+text = "Recovery after a lost connection · step 15"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-16T10:00:00Z"
+note = "1×"
+path = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+text = "Recovery after a lost connection · step 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.round_failed · round 0 failed: 1/2 acknowledgments by the deadline"
+note = "1×"
+path = "en/simulate/no-node-agreement/?step=14#s14"
+text = "Missing node agreement leads to a pause · step 14"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.round_failed · round 1 failed: 1/2 acknowledgments by the deadline"
+note = "1×"
+path = "en/simulate/no-node-agreement/?step=17#s17"
+text = "Missing node agreement leads to a pause · step 17"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.pause · no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+note = "1×"
+path = "en/simulate/no-node-agreement/?step=18#s18"
+text = "Missing node agreement leads to a pause · step 18"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
+note = "2×"
+path = "en/simulate/project-handover-to-successor/?step=15#s15"
+text = "Handing a project to a named successor · step 15"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-29T10:00:00Z"
+note = "1×"
+path = "en/simulate/planned-absence/?step=21#s21"
+text = "A planned absence: a stand-down ahead is not enough · step 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-03-06T00:02:00Z"
+note = "1×"
+path = "en/simulate/evening-walk-home/?step=7#s7"
+text = "An evening walk home: one notice and nothing more · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-09T10:00:00Z"
+note = "1×"
+path = "en/simulate/blackmail/?step=19#s19"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T12:00:00Z"
+note = "1×"
+path = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+text = "Blackmail with intimate images: a call for help only · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T13:00:00Z"
+note = "1×"
+path = "en/simulate/a-reply-under-duress/?step=13#s13"
+text = "A reply under duress: the phone shows a confirmation · step 13"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-07T19:00:00Z"
+note = "1×"
+path = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+text = "Forced switch-off: a coerced stand-down is not enough · step 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T14:00:00Z"
+note = "1×"
+path = "en/simulate/a-risky-meeting/?step=7#s7"
+text = "A risky meeting: when you do not check in afterwards · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-05T10:00:00Z"
+note = "1×"
+path = "en/simulate/stalking/?step=8#s8"
+text = "Stalking: a call for help, a diary that stays · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T22:00:00Z"
+note = "1×"
+path = "en/simulate/a-safe-departure/?step=7#s7"
+text = "A safe departure: a checkpoint and two helpers · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-16T11:00:00Z"
+note = "1×"
+path = "en/simulate/whistleblower/?step=19#s19"
+text = "Whistleblower: one bundle to independent counsel · step 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-08T22:00:00Z"
+note = "1×"
+path = "en/simulate/threatened-witness/?step=19#s19"
+text = "Threatened witness: statement to the lawyer · step 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-11T10:00:00Z"
+note = "2×"
+path = "en/simulate/stolen-or-seized-phone/?step=9#s9"
+text = "A seized phone: its key can no longer reassure · step 9"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-06T10:00:00Z"
+note = "1×"
+path = "en/simulate/cut-off-from-communication/?step=7#s7"
+text = "Cut off from communication: an outage is not silence · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-15T11:00:00Z"
+note = "1×"
+path = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+text = "Pressure on a custodian: the threshold does not drop · step 19"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "node-agreement · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h12m · step 7"
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "No answer after a motorcycle ride · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "Passing a digital archive to a designated recipient · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/confidential-bundle-release/?step=15#s15"
+text = "A confidential bundle and a stand-down in the hold · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 14"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "Recovery after a lost connection · step 14"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d · step 15"
+path = "en/simulate/recovery-after-lost-connection/?step=15#s15"
+text = "Recovery after a lost connection · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d1h · step 19"
+path = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+text = "Recovery after a lost connection · step 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d · step 14"
+path = "en/simulate/no-node-agreement/?step=14#s14"
+text = "Missing node agreement leads to a pause · step 14"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +12d · step 17"
+path = "en/simulate/no-node-agreement/?step=17#s17"
+text = "Missing node agreement leads to a pause · step 17"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +12d · step 18"
+path = "en/simulate/no-node-agreement/?step=18#s18"
+text = "Missing node agreement leads to a pause · step 18"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/project-handover-to-successor/?step=15#s15"
+text = "Handing a project to a named successor · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +24d1h · step 21"
+path = "en/simulate/planned-absence/?step=21#s21"
+text = "A planned absence: a stand-down ahead is not enough · step 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1h32m · step 7"
+path = "en/simulate/evening-walk-home/?step=7#s7"
+text = "An evening walk home: one notice and nothing more · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d1h · step 19"
+path = "en/simulate/blackmail/?step=19#s19"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 8"
+path = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+text = "Blackmail with intimate images: a call for help only · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 13"
+path = "en/simulate/a-reply-under-duress/?step=13#s13"
+text = "A reply under duress: the phone shows a confirmation · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3d4h · step 21"
+path = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+text = "Forced switch-off: a coerced stand-down is not enough · step 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +5h · step 7"
+path = "en/simulate/a-risky-meeting/?step=7#s7"
+text = "A risky meeting: when you do not check in afterwards · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/detention/?step=15#s15"
+text = "Detention: limited instructions for a lawyer · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d1h · step 8"
+path = "en/simulate/stalking/?step=8#s8"
+text = "Stalking: a call for help, a diary that stays · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +13h · step 7"
+path = "en/simulate/a-safe-departure/?step=7#s7"
+text = "A safe departure: a checkpoint and two helpers · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/journalist-under-pressure/?step=15#s15"
+text = "Journalist under pressure: text to the editor · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d2h · step 19"
+path = "en/simulate/whistleblower/?step=19#s19"
+text = "Whistleblower: one bundle to independent counsel · step 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+text = "Pressure to destroy evidence: archive in custody · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d1h · step 19"
+path = "en/simulate/threatened-witness/?step=19#s19"
+text = "Threatened witness: statement to the lawyer · step 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d1h · step 9"
+path = "en/simulate/stolen-or-seized-phone/?step=9#s9"
+text = "A seized phone: its key can no longer reassure · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 16"
+path = "en/simulate/trusted-contact-at-risk/?step=16#s16"
+text = "A contact at risk: a revoked key keeps the threshold · step 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d1h · step 13"
+path = "en/simulate/forged-reassurance/?step=13#s13"
+text = "A forged reassurance: a false answer calms nothing · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d1h · step 7"
+path = "en/simulate/cut-off-from-communication/?step=7#s7"
+text = "Cut off from communication: an outage is not silence · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/a-blocked-provider/?step=15#s15"
+text = "A blocked provider: when a delivery fails · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d2h · step 19"
+path = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+text = "Pressure on a custodian: the threshold does not drop · step 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d1h · step 15"
+path = "en/simulate/temporary-delegation/?step=15#s15"
+text = "Temporary delegation: instructions with an end date · step 15"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "A typed acyclic graph of one cycle (`grand-finale.plan/v1`) that says when to check, whom to ask, how evidence is verified and what may happen under which conditions."
+text = "plan"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "node-agreement · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 5"
+path = "en/rules/evidence-binding/"
+text = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 21"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 34"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 17"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/hold-and-stand-down/"
+text = "The hold and the stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 12"
+path = "en/rules/safe-path-to-an-effect/"
+text = "A safe path to an effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 48"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "node-agreement · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · coordination.agreed"
+note = "outcome"
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "The plan's nodes agree; the hold runs (26×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · coordination.disagreement"
+note = "rejected"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "A node sees a different state (server B) (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · coordination.round_failed"
+note = "outcome"
+path = "en/simulate/recovery-after-lost-connection/?step=15#s15"
+text = "The round fails (server B) (3×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "status · coordination.pause"
+note = "status"
+path = "en/simulate/no-node-agreement/?step=18#s18"
+text = "No node agreement: pause (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/no-answer-after-a-ride/"
+text = "No answer after a motorcycle ride: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/evening-walk-home/"
+text = "An evening walk home: one notice and nothing more: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/blackmail-with-intimate-images/"
+text = "Blackmail with intimate images: a call for help only: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-reply-under-duress/"
+text = "A reply under duress: the phone shows a confirmation: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-risky-meeting/"
+text = "A risky meeting: when you do not check in afterwards: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/stalking/"
+text = "Stalking: a call for help, a diary that stays: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-safe-departure/"
+text = "A safe departure: a checkpoint and two helpers: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/stolen-or-seized-phone/"
+text = "A seized phone: its key can no longer reassure: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/forged-reassurance/"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/cut-off-from-communication/"
+text = "Cut off from communication: an outage is not silence: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A safe stop of the plan until the principal authorizes a new revision."
+text = "pause"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The time between the agreement and the effect in which the principal can still cancel it."
+text = "hold (grace period)"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "node-agreement · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "notice-contact"
+note = "A pre-authorized simulated effect behind node agreement and a hold."
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "A pre-approved effect (31×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Met (`met`) when at least *k* different friends with different keys attest that they did not reach the principal."
+text = "friends' quorum (`quorum`)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "node-agreement · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 2081
 name = "action"
@@ -799,7 +2823,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A met [friends' quorum](/grand-finale/en/glossary/#quorum) on a safe path to an [action](/grand-finale/en/glossary/#action)."
+text = "A met [friends' quorum](/en/glossary/#quorum) on a safe path to an [action](/en/glossary/#action)."
 
 [[extra.table]]
 key = "conditions"
@@ -809,17 +2833,17 @@ text = "At least `threshold` matching signed `proceed` acknowledgments before th
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Registered [coordinators](/grand-finale/en/glossary/#coordinator) (simulated nodes in this release)."
+text = "Registered [coordinators](/en/glossary/#coordinator) (simulated nodes in this release)."
 
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "Each round's deadline; the [plan](/grand-finale/en/glossary/#plan) sets the number of rounds."
+text = "Each round's deadline; the [plan](/en/glossary/#plan) sets the number of rounds."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`agreed` continues into the [hold](/grand-finale/en/glossary/#hold); otherwise another round or a [pause](/grand-finale/en/glossary/#pause)."
+text = "`agreed` continues into the [hold](/en/glossary/#hold); otherwise another round or a [pause](/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

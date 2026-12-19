@@ -91,13 +91,13 @@ Ask an administrator what they did for the systems this week and they will say: 
 
 Systems that "run by themselves" are made of such trifles. You will find none of them on a list of servers, and yet without them things start to crumble within weeks. Not with a bang but little by little, and your successor will not know why.
 
-So for the map the [plan](/grand-finale/en/glossary/#plan) might one day hand over, a week of notes is better than a drawing of the network. It also shows what only you [hold](/grand-finale/en/glossary/#hold) in person: a card, a mailbox, a phone for the [confirmation](/grand-finale/en/glossary/#confirmation) code. Anyone who looks after servers entirely alone will find similar questions on the page for [those who run the plan themselves](/grand-finale/en/for/self-hosters/)."""
+So for the map the [plan](/en/glossary/#plan) might one day hand over, a week of notes is better than a drawing of the network. It also shows what only you [hold](/en/glossary/#hold) in person: a card, a mailbox, a phone for the [confirmation](/en/glossary/#confirmation) code. Anyone who looks after servers entirely alone will find similar questions on the page for [those who run the plan themselves](/en/for/self-hosters/)."""
 id = "article-day"
 title = "The week in which you supposedly do nothing"
 
 [[extra.article.sections]]
 body = """
-These are two different handovers, and quite often the first will do. If your colleague has access of their own and lacks only the knowledge, send them [a description of how things run](/grand-finale/en/connectors/release/infrastructure-runbook-handover/). It is text, it gives nobody any power, and even the simulation can at least try handing it over with a made-up document. If on the contrary they know everything but have nowhere to sign in, they need [access with a key of their own](/grand-finale/en/connectors/release/ssh-key-handover/).
+These are two different handovers, and quite often the first will do. If your colleague has access of their own and lacks only the knowledge, send them [a description of how things run](/en/connectors/release/infrastructure-runbook-handover/). It is text, it gives nobody any power, and even the simulation can at least try handing it over with a made-up document. If on the contrary they know everything but have nowhere to sign in, they need [access with a key of their own](/en/connectors/release/ssh-key-handover/).
 
 An operational handover joins the two, and so it calls for more care. With a role at the hosting company your successor also gets other people's data: orders, addresses, customers' messages. Those people have never heard of them. The role can be taken away, but what they have seen or downloaded cannot be wiped from their memory or their disk.
 
@@ -109,19 +109,19 @@ title = "Should your successor know, or be allowed?"
 body = """
 The handover has taken place, your successor is at work. A little later you open your laptop in a hotel and see that somebody has signed in to your server. It looks like an attack. You change the passwords and lock them out. At that moment they are moving a database, and the connection drops halfway. Both of you acted sensibly, and the customers bear the damage.
 
-The plan does not step in. For the plan it is over, and it [merely writes down](/grand-finale/en/activity/stand-down-received/) your late [stand-down](/grand-finale/en/glossary/#stand-down). The role does not vanish by itself, a person has to take it away. And your own access may have been cancelled meanwhile, just as you had agreed.
+The plan does not step in. For the plan it is over, and it [merely writes down](/en/activity/stand-down-received/) your late [stand-down](/en/glossary/#stand-down). The role does not vanish by itself, a person has to take it away. And your own access may have been cancelled meanwhile, just as you had agreed.
 
-One sentence at the top of the map helps: "When I come back I will touch nothing until we have spoken. Until then the decisions are yours." The other such trap is the post. Your successor has a role, but password resets still go to you, so the first forgotten password stops them. The same goes for the domain, where [the registrar has rules of its own](/grand-finale/en/connectors/release/domain-and-dns-handover/). Go through the services together one by one and ask of each who would get the letter. In the sample project the [hold before the handover](/grand-finale/en/use-cases/project-handover-to-successor/) lasts 72 hours. Extra time like that may decide whether you get in touch before there are two administrators."""
+One sentence at the top of the map helps: "When I come back I will touch nothing until we have spoken. Until then the decisions are yours." The other such trap is the post. Your successor has a role, but password resets still go to you, so the first forgotten password stops them. The same goes for the domain, where [the registrar has rules of its own](/en/connectors/release/domain-and-dns-handover/). Go through the services together one by one and ask of each who would get the letter. In the sample project the [hold before the handover](/en/use-cases/project-handover-to-successor/) lasts 72 hours. Extra time like that may decide whether you get in touch before there are two administrators."""
 id = "article-trouble"
 title = "You come back and there are two administrators"
 
 [[extra.article.sections]]
 body = """
-Today the plan switches on no role, not even as a rehearsal. The simulation can only hand over a made-up document, as [Jana's archive for her brother](/grand-finale/en/simulate/digital-archive-handover/) shows. Look at the time before the handover in it, and try to say what would happen to your systems before anybody gets to them at all.
+Today the plan switches on no role, not even as a rehearsal. The simulation can only hand over a made-up document, as [Jana's archive for her brother](/en/simulate/digital-archive-handover/) shows. Look at the time before the handover in it, and try to say what would happen to your systems before anybody gets to them at all.
 
 An afternoon with a colleague will tell you far more. Give them your notes, sit them down at the computer and ask them to restore yesterday's backup to a test machine. You sit next to them and keep quiet. Every place where they turn to you is a hole in the map. Write it down, do not answer at once. The first time there are surprisingly many.
 
-Then settle what need not wait for any plan: a second person at the domain registrar, a shared mailbox for invoices, an account of their own at the hosting company. Once these exist, all that is left for the plan is the moment when your successor should take the lead. And whenever any of it changes, [a new version of the plan has to be approved](/grand-finale/en/rules/authorized-revision/), otherwise it would point at somebody who no longer works there."""
+Then settle what need not wait for any plan: a second person at the domain registrar, a shared mailbox for invoices, an account of their own at the hosting company. Once these exist, all that is left for the plan is the moment when your successor should take the lead. And whenever any of it changes, [a new version of the plan has to be approved](/en/rules/authorized-revision/), otherwise it would point at somebody who no longer works there."""
 id = "article-today"
 title = "An hour in which you say nothing"
 

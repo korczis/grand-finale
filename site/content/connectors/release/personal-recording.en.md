@@ -90,17 +90,17 @@ Jana tries to record the lullaby in the kitchen once it is quiet. On the first t
 
 At the start she says whom the message is for and what year it is. It sounds official, but with time a file gets renamed, copied and moved to another phone. A voice carries its own label.
 
-In spring she records a new version, and only that one belongs in the [plan](/grand-finale/en/glossary/#plan). But do not delete last year's; keep it at home among the photographs. In a few years it will be interesting to hear how both Lea and Jana have changed. What really has to wait and what belongs in the family box today is easier to sort out after the lesson on [the recipient and the right to cancel](/grand-finale/en/academy/recipient-and-control/)."""
+In spring she records a new version, and only that one belongs in the [plan](/en/glossary/#plan). But do not delete last year's; keep it at home among the photographs. In a few years it will be interesting to hear how both Lea and Jana have changed. What really has to wait and what belongs in the family box today is easier to sort out after the lesson on [the recipient and the right to cancel](/en/academy/recipient-and-control/)."""
 id = "article-day"
 title = "A lullaby with a humming fridge"
 
 [[extra.article.sections]]
 body = """
-Some people cannot bear to listen to a recording of someone close for months. Some never can. So before you record, ask what would happen then. If your answer is "she would miss something important", do not speak, write. A contract number or a request to ring an aunt belongs on paper, or among the [documents handed over](/grand-finale/en/connectors/release/private-document-handover/). If your answer is "nothing, it is a gift", a voice is the right thing.
+Some people cannot bear to listen to a recording of someone close for months. Some never can. So before you record, ask what would happen then. If your answer is "she would miss something important", do not speak, write. A contract number or a request to ring an aunt belongs on paper, or among the [documents handed over](/en/connectors/release/private-document-handover/). If your answer is "nothing, it is a gift", a voice is the right thing.
 
-A [personal letter](/grand-finale/en/connectors/release/personal-letters/) stands in between. It can be put down halfway, read in three sittings, and returned to for a single sentence. A recording runs at its own pace and is hard to find your way around in. But she will hear you laugh in it. Nothing stops you from doing both: write down the words and sing only the song.
+A [personal letter](/en/connectors/release/personal-letters/) stands in between. It can be put down halfway, read in three sittings, and returned to for a single sentence. A recording runs at its own pace and is hard to find your way around in. But she will hear you laugh in it. Nothing stops you from doing both: write down the words and sing only the song.
 
-Add a picture only if it has something to show. Video is good for hands: how Grandma wraps dumplings, how the old bicycle is adjusted. For a message from one person to another the face is often too much, because people watch themselves on camera and then sound like somebody else. Anyone who dislikes talking to a phone can tell the message to somebody and let them ask questions, because a conversation sounds more natural than a speech. And holiday footage in which you speak to nobody in particular belongs with the [photos and videos](/grand-finale/en/connectors/release/photo-and-video-delivery/)."""
+Add a picture only if it has something to show. Video is good for hands: how Grandma wraps dumplings, how the old bicycle is adjusted. For a message from one person to another the face is often too much, because people watch themselves on camera and then sound like somebody else. Anyone who dislikes talking to a phone can tell the message to somebody and let them ask questions, because a conversation sounds more natural than a speech. And holiday footage in which you speak to nobody in particular belongs with the [photos and videos](/en/connectors/release/photo-and-video-delivery/)."""
 id = "article-choose"
 title = "Would it matter if she never played it?"
 
@@ -112,17 +112,17 @@ The safeguard is simple and has nothing to do with technology. Tell one more adu
 
 The other trouble is that you cannot ask a recording anything. The sentence "one day you will understand why we moved away back then" opens a question and leaves the child alone with it. Say such things in person or not at all.
 
-And mind the notice beforehand. It is a second step beside the handover itself, and today's plan can manage only one in a [cycle](/grand-finale/en/glossary/#cycle). Until there are [conditions for each step of its own](/grand-finale/en/features/separate-effect-conditions/), it is you who must prepare the [recipient](/grand-finale/en/people/recipient/)."""
+And mind the notice beforehand. It is a second step beside the handover itself, and today's plan can manage only one in a [cycle](/en/glossary/#cycle). Until there are [conditions for each step of its own](/en/features/separate-effect-conditions/), it is you who must prepare the [recipient](/en/people/recipient/)."""
 id = "article-trouble"
 title = "A message somebody else has to pass on"
 
 [[extra.article.sections]]
 body = """
-The plan does not take or play anybody's voice yet. In the simulation [a made-up archive goes to a brother](/grand-finale/en/simulate/digital-archive-handover/), and you have to imagine the recording in its place. But recording itself need not wait for anything. Take your phone and record today what you do at home without thinking: a song, a fairy tale with your voices in it, the dog's nickname. Then ask an older relative for the same. While you sit at one table, you can also ask about the words in the song that you do not understand, and who in the family sang it first.
+The plan does not take or play anybody's voice yet. In the simulation [a made-up archive goes to a brother](/en/simulate/digital-archive-handover/), and you have to imagine the recording in its place. But recording itself need not wait for anything. Take your phone and record today what you do at home without thinking: a song, a fairy tale with your voices in it, the dog's nickname. Then ask an older relative for the same. While you sit at one table, you can also ask about the words in the song that you do not understand, and who in the family sang it first.
 
 Save the file as ordinary audio in two places that will not fail together. Do not put it on a public page. These days an imitation can be made from a sample of a voice, and somebody can use it to ring Grandma and ask for money. So agree at home on a question that a stranger cannot answer, and on a rule that in such a moment you hang up and ring back on a number you know.
 
-If you are also thinking about what your family should do when nobody can get through to you for a while, there is a page [for family and friends](/grand-finale/en/for/family-and-friends/)."""
+If you are also thinking about what your family should do when nobody can get through to you for a while, there is a page [for family and friends](/en/for/family-and-friends/)."""
 id = "article-today"
 title = "Record it even if it goes nowhere"
 

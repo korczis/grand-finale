@@ -709,6 +709,1891 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 3)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/activity-is-not-proof/?step=8#s8"
+text = "8 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/activity-is-not-proof/?step=9#s9"
+text = "9 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The friends' quorum is not met"
+path = "en/simulate/activity-is-not-proof/?step=12#s12"
+text = "12 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/digital-archive-handover/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/digital-archive-handover/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Registered friends asked"
+path = "en/simulate/blackmail/?step=5#s5"
+text = "5 · +1d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The friends' quorum is met"
+path = "en/simulate/blackmail/?step=13#s13"
+text = "13 · +4d · The policy set how many friends must agree"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/cautious-policy/?step=9#s9"
+text = "9 · +21d · The policy chose the next step"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.grace_hours · grace period 5d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/cautious-policy/?step=10#s10"
+text = "10 · +21d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.threshold · threshold 3 of 3"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The friends' quorum is not met"
+path = "en/simulate/cautious-policy/?step=15#s15"
+text = "15 · +26d · The policy set how many friends must agree"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/trusted-contact-at-risk/?step=5#s5"
+text = "5 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/trusted-contact-at-risk/?step=6#s6"
+text = "6 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/trusted-contact-at-risk/?step=11#s11"
+text = "11 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/confidential-bundle-release/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/confidential-bundle-release/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/confidential-bundle-release/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/pressure-on-a-custodian/?step=5#s5"
+text = "5 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/pressure-on-a-custodian/?step=6#s6"
+text = "6 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/pressure-on-a-custodian/?step=11#s11"
+text = "11 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/detention/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/detention/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/detention/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/pressure-to-destroy-evidence/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/pressure-to-destroy-evidence/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/pressure-to-destroy-evidence/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Registered friends asked"
+path = "en/simulate/forced-to-switch-protection-off/?step=5#s5"
+text = "5 · +3h · The policy set how long to wait for friends"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The friends' quorum is met"
+path = "en/simulate/forced-to-switch-protection-off/?step=15#s15"
+text = "15 · +3d3h · The policy set how many friends must agree"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/forged-replies/?step=15#s15"
+text = "15 · +21d · The policy chose the next step"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/forged-replies/?step=16#s16"
+text = "16 · +21d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The friends' quorum is not met"
+path = "en/simulate/forged-replies/?step=19#s19"
+text = "19 · +24d · The policy set how many friends must agree"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/friend-confirmation/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/friend-confirmation/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "confirmed"
+path = "en/simulate/friend-confirmation/"
+text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/journalist-under-pressure/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/journalist-under-pressure/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/journalist-under-pressure/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/late-reply/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/late-reply/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/project-handover-to-successor/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/project-handover-to-successor/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/project-handover-to-successor/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/no-node-agreement/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/no-node-agreement/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/no-node-agreement/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/planned-absence/?step=10#s10"
+text = "10 · +21d · The policy chose the next step"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/planned-absence/?step=11#s11"
+text = "11 · +21d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/planned-absence/?step=16#s16"
+text = "16 · +24d · The policy set how many friends must agree"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/a-blocked-provider/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/a-blocked-provider/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/a-blocked-provider/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/recovery-after-lost-connection/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/recovery-after-lost-connection/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/recovery-after-lost-connection/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/temporary-delegation/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/temporary-delegation/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/temporary-delegation/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: Registered friends asked"
+path = "en/simulate/threatened-witness/?step=5#s5"
+text = "5 · +1d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The friends' quorum is met"
+path = "en/simulate/threatened-witness/?step=13#s13"
+text = "13 · +4d · The policy set how many friends must agree"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy set how long to wait for friends"
+path = "en/simulate/whistleblower/?step=4#s4"
+text = "4 · +7d · The policy chose the next step"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/whistleblower/?step=5#s5"
+text = "5 · +7d · The policy set how long to wait for friends"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: The friends' quorum is met"
+path = "en/simulate/whistleblower/?step=10#s10"
+text = "10 · +10d · The policy set how many friends must agree"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.engine]]
+id = "rhai."
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The policy proposes, the host checked bounds"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d)"
+path = "en/simulate/friend-confirmation/?step=4#s4"
+text = "A friend's confirmation closes the cycle"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/confidential-bundle-release/?step=4#s4"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/recovery-after-lost-connection/?step=4#s4"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/no-node-agreement/?step=4#s4"
+text = "Missing node agreement leads to a pause"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d)"
+path = "en/simulate/late-reply/?step=4#s4"
+text = "A late reply stops the cycle"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 15 (+21d), 16 (+21d), 19 (+24d)"
+path = "en/simulate/forged-replies/?step=15#s15"
+text = "Forged and replayed replies"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+7d), 9 (+7d), 12 (+10d)"
+path = "en/simulate/activity-is-not-proof/?step=8#s8"
+text = "Activity is not confirmation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 9 (+21d), 10 (+21d), 15 (+26d)"
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "The same silence, a more cautious rule"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/project-handover-to-successor/?step=4#s4"
+text = "Handing a project to a named successor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 10 (+21d), 11 (+21d), 16 (+24d)"
+path = "en/simulate/planned-absence/?step=10#s10"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+1d), 13 (+4d)"
+path = "en/simulate/blackmail/?step=5#s5"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+3h), 15 (+3d3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=5#s5"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/detention/?step=4#s4"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/journalist-under-pressure/?step=4#s4"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/whistleblower/?step=4#s4"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=4#s4"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+1d), 13 (+4d)"
+path = "en/simulate/threatened-witness/?step=5#s5"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "en/simulate/trusted-contact-at-risk/?step=5#s5"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/a-blocked-provider/?step=4#s4"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "en/simulate/pressure-on-a-custodian/?step=5#s5"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/temporary-delegation/?step=4#s4"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.route",'
+text = "crates/gf-engine/tests/semantics.rs:1258"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1258"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.grace_hours",'
+text = "crates/gf-engine/tests/semantics.rs:1262"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1262"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.threshold",'
+text = "crates/gf-engine/tests/semantics.rs:1266"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1266"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.route.operation_limit",'
+text = "crates/gf-engine/tests/semantics.rs:1270"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1270"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.grace_hours.missing_function",'
+text = "crates/gf-engine/tests/semantics.rs:1274"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1274"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same verified silence as silent-release, under policy.cautious: the first miss only re-checks, the second escalates with a 5-day grace and requires every friend. Two of three is not enough, so the plan pauses. No Rust was recompiled."
+text = "cautious-policy"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0005 · Rhai for changeable policy, no native dynamic libraries"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "No native dynamic library is ever loaded"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "pub fn sandboxed_engine() -> Engine"
+text = "crates/gf-engine/src/policy.rs:74"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "The sandboxed engine every policy runs in."
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 292 · functions: 19"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn policies_only_propose_and_the_host_enforces_bounds()"
+text = "crates/gf-engine/tests/semantics.rs:1253"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1253"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1258"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1258"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1262"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1262"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1266"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1266"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1270"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1270"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1274"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1274"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/cautious-policy.scenario.json"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai.policy.cautious.route, rhai.policy.cautious.threshold, quorum.unmet"
+lang = "en"
+note = "The same verified silence as silent-release, under policy.cautious: the first miss only re-checks, the second escalates with a 5-day grace and requires every friend. Two of three is not enough, so the plan pauses. No Rust was recompiled."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "cycle 0 · +7d"
+text = "The policy chose the next step"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "cycle 1 · +7d"
+text = "The policy chose the next step"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.grace_hours · grace period 5d (bounds 1d..7d)"
+note = "cycle 1 · +7d"
+text = "The policy set how long to wait for friends"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.threshold · threshold 3 of 3"
+note = "cycle 1 · +12d"
+text = "The policy set how many friends must agree"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "missed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/cautious-policy/?step=10#s10"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "cycle 0 · +7d"
+text = "The policy chose the next step"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "cycle 1 · +7d"
+text = "The policy chose the next step"
+
+[[extra.detail.examples.facts.items]]
+code = "violation · rhai.policy.cautious.grace_hours · policy proposed 500h outside 1d..7d; host refuses"
+note = "cycle 1 · +7d"
+text = "The policy set how long to wait for friends"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "missed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/use-cases/cautious-policy/"
+text = "policy replaced: policy.cautious"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ba2aa9725f0bf2ea99b030472484c82c0292d9f1b22a0d03bf3ac14eec306b92"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:8a3d317e1d6fc4a50dbfcdb5fc306f0c215385e55c6944a86c39bda186461520"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "You (late reply or stand-down) and the registered friends (attestation) (38×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=10#s10"
+text = "You (late reply or stand-down) and the servers (acknowledge or hold) (14×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/forged-replies/?step=19#s19"
+text = "Only you, with a new authorized plan revision (3×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "Nobody: the cycle is closed; the next comes on schedule (7×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "SHA-256 of the canonical plan without its authorization and without the editor layout, which is exactly what the principal signed."
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The principal's signature over the plan digest; any change of the content voids it and the plan pauses."
+text = "authorization"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "A script in the Rhai language that proposes a route or a value within the bounds of its node; the Rust host always decides and enforces."
+text = "policy"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "policy-proposes-host-enforces · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "17×"
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "Passing a digital archive to a designated recipient · step 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "21×"
+path = "en/simulate/digital-archive-handover/?step=5#s5"
+text = "Passing a digital archive to a designated recipient · step 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "19×"
+path = "en/simulate/digital-archive-handover/?step=10#s10"
+text = "Passing a digital archive to a designated recipient · step 10"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 3)"
+note = "1×"
+path = "en/simulate/activity-is-not-proof/?step=8#s8"
+text = "Activity is not confirmation · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "1×"
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "The same silence, a more cautious rule · step 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "1×"
+path = "en/simulate/cautious-policy/?step=9#s9"
+text = "The same silence, a more cautious rule · step 9"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.grace_hours · grace period 5d (bounds 1d..7d)"
+note = "1×"
+path = "en/simulate/cautious-policy/?step=10#s10"
+text = "The same silence, a more cautious rule · step 10"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.threshold · threshold 3 of 3"
+note = "1×"
+path = "en/simulate/cautious-policy/?step=15#s15"
+text = "The same silence, a more cautious rule · step 15"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "policy-proposes-host-enforces · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "Passing a digital archive to a designated recipient · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/digital-archive-handover/?step=5#s5"
+text = "Passing a digital archive to a designated recipient · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/digital-archive-handover/?step=10#s10"
+text = "Passing a digital archive to a designated recipient · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/friend-confirmation/?step=4#s4"
+text = "A friend's confirmation closes the cycle · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/friend-confirmation/?step=5#s5"
+text = "A friend's confirmation closes the cycle · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/confidential-bundle-release/?step=4#s4"
+text = "A confidential bundle and a stand-down in the hold · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/confidential-bundle-release/?step=5#s5"
+text = "A confidential bundle and a stand-down in the hold · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/confidential-bundle-release/?step=10#s10"
+text = "A confidential bundle and a stand-down in the hold · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/recovery-after-lost-connection/?step=4#s4"
+text = "Recovery after a lost connection · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/recovery-after-lost-connection/?step=5#s5"
+text = "Recovery after a lost connection · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/recovery-after-lost-connection/?step=10#s10"
+text = "Recovery after a lost connection · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/no-node-agreement/?step=4#s4"
+text = "Missing node agreement leads to a pause · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/no-node-agreement/?step=5#s5"
+text = "Missing node agreement leads to a pause · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/no-node-agreement/?step=10#s10"
+text = "Missing node agreement leads to a pause · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/late-reply/?step=4#s4"
+text = "A late reply stops the cycle · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/late-reply/?step=5#s5"
+text = "A late reply stops the cycle · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 15"
+path = "en/simulate/forged-replies/?step=15#s15"
+text = "Forged and replayed replies · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 16"
+path = "en/simulate/forged-replies/?step=16#s16"
+text = "Forged and replayed replies · step 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +24d · step 19"
+path = "en/simulate/forged-replies/?step=19#s19"
+text = "Forged and replayed replies · step 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 8"
+path = "en/simulate/activity-is-not-proof/?step=8#s8"
+text = "Activity is not confirmation · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 9"
+path = "en/simulate/activity-is-not-proof/?step=9#s9"
+text = "Activity is not confirmation · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 12"
+path = "en/simulate/activity-is-not-proof/?step=12#s12"
+text = "Activity is not confirmation · step 12"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "The same silence, a more cautious rule · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 9"
+path = "en/simulate/cautious-policy/?step=9#s9"
+text = "The same silence, a more cautious rule · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 10"
+path = "en/simulate/cautious-policy/?step=10#s10"
+text = "The same silence, a more cautious rule · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +26d · step 15"
+path = "en/simulate/cautious-policy/?step=15#s15"
+text = "The same silence, a more cautious rule · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/project-handover-to-successor/?step=4#s4"
+text = "Handing a project to a named successor · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/project-handover-to-successor/?step=5#s5"
+text = "Handing a project to a named successor · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/project-handover-to-successor/?step=10#s10"
+text = "Handing a project to a named successor · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 10"
+path = "en/simulate/planned-absence/?step=10#s10"
+text = "A planned absence: a stand-down ahead is not enough · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 11"
+path = "en/simulate/planned-absence/?step=11#s11"
+text = "A planned absence: a stand-down ahead is not enough · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +24d · step 16"
+path = "en/simulate/planned-absence/?step=16#s16"
+text = "A planned absence: a stand-down ahead is not enough · step 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 5"
+path = "en/simulate/blackmail/?step=5#s5"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d · step 13"
+path = "en/simulate/blackmail/?step=13#s13"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 5"
+path = "en/simulate/forced-to-switch-protection-off/?step=5#s5"
+text = "Forced switch-off: a coerced stand-down is not enough · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3d3h · step 15"
+path = "en/simulate/forced-to-switch-protection-off/?step=15#s15"
+text = "Forced switch-off: a coerced stand-down is not enough · step 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/detention/?step=4#s4"
+text = "Detention: limited instructions for a lawyer · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/detention/?step=5#s5"
+text = "Detention: limited instructions for a lawyer · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/detention/?step=10#s10"
+text = "Detention: limited instructions for a lawyer · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/journalist-under-pressure/?step=4#s4"
+text = "Journalist under pressure: text to the editor · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/journalist-under-pressure/?step=5#s5"
+text = "Journalist under pressure: text to the editor · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/journalist-under-pressure/?step=10#s10"
+text = "Journalist under pressure: text to the editor · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/whistleblower/?step=4#s4"
+text = "Whistleblower: one bundle to independent counsel · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/whistleblower/?step=5#s5"
+text = "Whistleblower: one bundle to independent counsel · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/whistleblower/?step=10#s10"
+text = "Whistleblower: one bundle to independent counsel · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/pressure-to-destroy-evidence/?step=4#s4"
+text = "Pressure to destroy evidence: archive in custody · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/pressure-to-destroy-evidence/?step=5#s5"
+text = "Pressure to destroy evidence: archive in custody · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/pressure-to-destroy-evidence/?step=10#s10"
+text = "Pressure to destroy evidence: archive in custody · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 5"
+path = "en/simulate/threatened-witness/?step=5#s5"
+text = "Threatened witness: statement to the lawyer · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d · step 13"
+path = "en/simulate/threatened-witness/?step=13#s13"
+text = "Threatened witness: statement to the lawyer · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/trusted-contact-at-risk/?step=5#s5"
+text = "A contact at risk: a revoked key keeps the threshold · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 6"
+path = "en/simulate/trusted-contact-at-risk/?step=6#s6"
+text = "A contact at risk: a revoked key keeps the threshold · step 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/trusted-contact-at-risk/?step=11#s11"
+text = "A contact at risk: a revoked key keeps the threshold · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/a-blocked-provider/?step=4#s4"
+text = "A blocked provider: when a delivery fails · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/a-blocked-provider/?step=5#s5"
+text = "A blocked provider: when a delivery fails · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/a-blocked-provider/?step=10#s10"
+text = "A blocked provider: when a delivery fails · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/pressure-on-a-custodian/?step=5#s5"
+text = "Pressure on a custodian: the threshold does not drop · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 6"
+path = "en/simulate/pressure-on-a-custodian/?step=6#s6"
+text = "Pressure on a custodian: the threshold does not drop · step 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/pressure-on-a-custodian/?step=11#s11"
+text = "Pressure on a custodian: the threshold does not drop · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/temporary-delegation/?step=4#s4"
+text = "Temporary delegation: instructions with an end date · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/temporary-delegation/?step=5#s5"
+text = "Temporary delegation: instructions with an end date · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 10"
+path = "en/simulate/temporary-delegation/?step=10#s10"
+text = "Temporary delegation: instructions with an end date · step 10"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "policy-proposes-host-enforces · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Scenario changes the examples try"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "policy replaced: policy.cautious"
+path = "en/use-cases/cautious-policy/"
+text = "Refuses: The host refused what the policy proposed"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/activity-is-not-confirmation/"
+text = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 6"
+path = "en/rules/evidence-binding/"
+text = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 20"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 38"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 20"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 21"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 5"
+path = "en/rules/hold-and-stand-down/"
+text = "The hold and the stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 12"
+path = "en/rules/safe-path-to-an-effect/"
+text = "A safe path to an effect"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "policy-proposes-host-enforces · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.escalate.route"
+note = "policy"
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "The policy chose the next step (18×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours"
+note = "policy"
+path = "en/simulate/digital-archive-handover/?step=5#s5"
+text = "The policy set how long to wait for friends (21×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.escalate.threshold"
+note = "policy"
+path = "en/simulate/digital-archive-handover/?step=10#s10"
+text = "The policy set how many friends must agree (19×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.cautious.route"
+note = "policy"
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "The policy chose the next step (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.cautious.grace_hours"
+note = "policy"
+path = "en/simulate/cautious-policy/?step=10#s10"
+text = "The policy set how long to wait for friends (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.cautious.threshold"
+note = "policy"
+path = "en/simulate/cautious-policy/?step=15#s15"
+text = "The policy set how many friends must agree (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/friend-confirmation/"
+text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A safe stop of the plan until the principal authorizes a new revision."
+text = "pause"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy-proposes-host-enforces · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "policy"
+note = "Your rule picks one of the routes set in advance; any failure means unknown."
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "A rule decides (20×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "friends"
+note = "Escalates to registered friends and collects their signed attestations."
+path = "en/simulate/digital-archive-handover/?step=5#s5"
+text = "Friends are asked (22×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "quorum"
+note = "As many distinct friends as the plan asks for attested no contact."
+path = "en/simulate/digital-archive-handover/?step=10#s10"
+text = "Friends agree (20×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A script in the Rhai language that proposes a route or a value within the bounds of its node; the Rust host always decides and enforces."
+text = "policy"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A node in which a policy picks one of the declared routes."
+text = "branch"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The step from the principal's silence to asking the registered friends."
+text = "escalation"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Met (`met`) when at least *k* different friends with different keys attest that they did not reach the principal."
+text = "friends' quorum (`quorum`)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "policy-proposes-host-enforces · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 74
 name = "sandboxed_engine"
@@ -898,7 +2783,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A [branch](/grand-finale/en/glossary/#branch), [escalation](/grand-finale/en/glossary/#escalation) or [quorum](/grand-finale/en/glossary/#quorum) node with a [policy](/grand-finale/en/glossary/#policy) call."
+text = "A [branch](/en/glossary/#branch), [escalation](/en/glossary/#escalation) or [quorum](/en/glossary/#quorum) node with a [policy](/en/glossary/#policy) call."
 
 [[extra.table]]
 key = "conditions"
@@ -908,7 +2793,7 @@ text = "The answer is a declared route, a value within the node's bounds or a hi
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "The policy source is pinned by the [plan digest](/grand-finale/en/glossary/#plan-digest); a change needs a new [authorized revision](/grand-finale/en/glossary/#authorization)."
+text = "The policy source is pinned by the [plan digest](/en/glossary/#plan-digest); a change needs a new [authorized revision](/en/glossary/#authorization)."
 
 [[extra.table]]
 key = "deadline"
@@ -918,7 +2803,7 @@ text = "When the node is evaluated."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "A valid proposal is used; otherwise `unknown` and a [pause](/grand-finale/en/glossary/#pause)."
+text = "A valid proposal is used; otherwise `unknown` and a [pause](/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

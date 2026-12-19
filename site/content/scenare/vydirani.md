@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "blackmail"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná jejím klíčem, vázaná na tuto výzvu", "Dva ze tří [přátel](/grand-finale/slovnik/#friend) podepíšou, že ji nezastihli, a to do 3 dnů", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná jejím klíčem, vázaná na tuto výzvu", "Dva ze tří [přátel](/slovnik/#friend) podepíšou, že ji nezastihli, a to do 3 dnů", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/slovnik/#hold) 24 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Vydírání: odpověď pro nátlak a balík pro právníka – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ivana odpoví podepsanou odpovědí pro nátlak a telefon ukáže běžné potvrzení…"
 og_image = "social/cs/use-case-blackmail.jpg"
-outcome = "Skrytá větev požádá Anu, Bena a Cyrila. Ana a Ben do dvou hodin podepíšou, že Ivanu nezastihli. Po 3 dnech je [shoda přátel](/grand-finale/slovnik/#quorum) splněná, dva ze tří serverů se do hodiny shodnou a po lhůtě 24 hodin dostane omezený balík její právník (simulace). Nic se nezveřejní."
+outcome = "Skrytá větev požádá Anu, Bena a Cyrila. Ana a Ben do dvou hodin podepíšou, že Ivanu nezastihli. Po 3 dnech je [shoda přátel](/slovnik/#quorum) splněná, dva ze tří serverů se do hodiny shodnou a po lhůtě 24 hodin dostane omezený balík její právník (simulace). Nic se nezveřejní."
 path = "scenare/vydirani/"
 readers = ["journalists"]
 recipients = "Podle plánu, který Ivana podepsala, dostane omezený balík jen její právník, a to v simulaci. Obsah balíku je daný předem a jeho otisk je v podepsaném plánu, takže ho nikdo cestou nezmění. Ana, Ben a Cyril dostanou jen žádost, aby potvrdili, zda Ivanu zastihli. Obsah balíku neuvidí. Nic se nezveřejní."
@@ -112,23 +112,23 @@ q = "Co když přijde podvržená odpověď pro nátlak?"
 
 [[extra.article.sections]]
 body = """
-Celý běh se rozhodne v jedné chvíli. Den po výzvě Ivana v Gitu podepíše odpověď, kterou si s [plánem](/grand-finale/slovnik/#plan) domluvila pro nátlak. Musí být podepsaná. Kód z e-mailu nebo SMS by nestačil, protože ho spočítá každý, kdo má plán. Odpověď nejdřív projde stejnou kontrolou jako každá jiná. Musí patřit k této výzvě, tomuto [cyklu](/grand-finale/slovnik/#cycle) a tomuto plánu a nést Ivanin klíč. To hlídá [vazba odpovědi na jednu výzvu](/grand-finale/pravidla/vazba-dukazu/).
+Celý běh se rozhodne v jedné chvíli. Den po výzvě Ivana v Gitu podepíše odpověď, kterou si s [plánem](/slovnik/#plan) domluvila pro nátlak. Musí být podepsaná. Kód z e-mailu nebo SMS by nestačil, protože ho spočítá každý, kdo má plán. Odpověď nejdřív projde stejnou kontrolou jako každá jiná. Musí patřit k této výzvě, tomuto [cyklu](/slovnik/#cycle) a tomuto plánu a nést Ivanin klíč. To hlídá [vazba odpovědi na jednu výzvu](/pravidla/vazba-dukazu/).
 
-Pak se stane to hlavní. Ivanin vlastní [cyklus se uzavře](/grand-finale/slovnik/#complete) jako potvrzený. Na telefonu uvidí totéž, co po běžné odpovědi: [potvrzení](/grand-finale/slovnik/#confirmation) a za 14 dní další výzvu. Stranou se otevře skrytá větev. Každý její krok je v záznamu zapečetěný a k Ivaně se nevrací.
+Pak se stane to hlavní. Ivanin vlastní [cyklus se uzavře](/slovnik/#complete) jako potvrzený. Na telefonu uvidí totéž, co po běžné odpovědi: [potvrzení](/slovnik/#confirmation) a za 14 dní další výzvu. Stranou se otevře skrytá větev. Každý její krok je v záznamu zapečetěný a k Ivaně se nevrací.
 
-Neznamená to, že je odpověď neviditelná. Kdo drží její telefon a zná plán, obě odpovědi od sebe rozezná přímo ve zprávě, protože podpis sedí jen na jednu z nich. Neuvidí to až potom, v tom, co plán Ivaně ukazuje. Sama odpověď dokládá jen jedno: domluvený signál patří k této výzvě. Nedokazuje vydírání a nikoho neobviňuje. Co plán u odpovědi ověřuje, popisuje [ověření důkazů](/grand-finale/funkce/overeni-dukazu/)."""
+Neznamená to, že je odpověď neviditelná. Kdo drží její telefon a zná plán, obě odpovědi od sebe rozezná přímo ve zprávě, protože podpis sedí jen na jednu z nich. Neuvidí to až potom, v tom, co plán Ivaně ukazuje. Sama odpověď dokládá jen jedno: domluvený signál patří k této výzvě. Nedokazuje vydírání a nikoho neobviňuje. Co plán u odpovědi ověřuje, popisuje [ověření důkazů](/funkce/overeni-dukazu/)."""
 id = "article-point"
 title = "Odpověď, po které telefon ukáže totéž"
 
 [[extra.article.sections]]
 body = """
-Samotná odpověď pro nátlak balík nepředá. Skrytá větev se nejdřív zeptala Any, Bena a Cyrila, jestli Ivanu zastihli. Na podpis měli 3 dny. Ana a Ben do dvou hodin podepsali, že ne. Když [okno](/grand-finale/slovnik/#window) pro přátele skončilo, byla [shoda přátel](/grand-finale/pravidla/shoda-pratel/) splněná: dva ze tří. Kdyby kdokoli z nich podepsal, že s Ivanou mluvil, větev by se uzavřela a nic by se nepředalo.
+Samotná odpověď pro nátlak balík nepředá. Skrytá větev se nejdřív zeptala Any, Bena a Cyrila, jestli Ivanu zastihli. Na podpis měli 3 dny. Ana a Ben do dvou hodin podepsali, že ne. Když [okno](/slovnik/#window) pro přátele skončilo, byla [shoda přátel](/pravidla/shoda-pratel/) splněná: dva ze tří. Kdyby kdokoli z nich podepsal, že s Ivanou mluvil, větev by se uzavřela a nic by se nepředalo.
 
-Ani shoda přátel nestačila. Plán se zeptal tří serverů, jestli viděly totéž, a dva to do hodiny podepsaly. Bez té [shody serverů](/grand-finale/pravidla/shoda-uzlu/) by se nestalo nic, protože jediný stroj se může mýlit nebo být napadený.
+Ani shoda přátel nestačila. Plán se zeptal tří serverů, jestli viděly totéž, a dva to do hodiny podepsaly. Bez té [shody serverů](/pravidla/shoda-uzlu/) by se nestalo nic, protože jediný stroj se může mýlit nebo být napadený.
 
-Pak běžela ochranná lhůta 24 hodin. [Odvolání](/grand-finale/slovnik/#stand-down) v ní samo nestačí. Kdo Ivanu vydírá, ji k němu může donutit. Proto platí jen spolu s podpisy Any a Bena, že s ní mluvili. Jak se v běžných plánech chová [odvolání a ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), stojí za porovnání.
+Pak běžela ochranná lhůta 24 hodin. [Odvolání](/slovnik/#stand-down) v ní samo nestačí. Kdo Ivanu vydírá, ji k němu může donutit. Proto platí jen spolu s podpisy Any a Bena, že s ní mluvili. Jak se v běžných plánech chová [odvolání a ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/), stojí za porovnání.
 
-Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](/grand-finale/funkce/duveryhodne-kontakty/). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Jeden běh nemá víc [účinků](/grand-finale/slovnik/#action)."""
+Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](/funkce/duveryhodne-kontakty/). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Jeden běh nemá víc [účinků](/slovnik/#action)."""
 id = "article-reasons"
 title = "Proč skrytá větev čekala a na koho"
 
@@ -136,23 +136,23 @@ title = "Proč skrytá větev čekala a na koho"
 body = """
 Právník dostal jedinou věc: omezený balík, který Ivana sestavila předem. Otisk jeho obsahu je v podepsaném plánu, takže ho nikdo nemohl cestou vyměnit. Ani to ale neříká, že je obsah pravdivý. Je to jen ten balík, který Ivana schválila. Dnes je navíc vymyšlený a předání proběhlo jen v simulaci.
 
-Ana, Ben a Cyril z balíku neviděli nic. Dostali jen žádost, aby podepsali, jestli Ivanu zastihli. Tahle žádost je ale vidět. Kdo sleduje její přátele, pozná, že je plán o něco žádá. Diskrétní cesta se dá prozradit i jinak, například když právník začne jednat. Jak takové předání vidí lidé, kteří pracují s citlivými zdroji, popisuje stránka pro [novináře](/grand-finale/pro-koho/novinari/).
+Ana, Ben a Cyril z balíku neviděli nic. Dostali jen žádost, aby podepsali, jestli Ivanu zastihli. Tahle žádost je ale vidět. Kdo sleduje její přátele, pozná, že je plán o něco žádá. Diskrétní cesta se dá prozradit i jinak, například když právník začne jednat. Jak takové předání vidí lidé, kteří pracují s citlivými zdroji, popisuje stránka pro [novináře](/pro-koho/novinari/).
 
 Ten, kdo vydírá, od plánu nedostal nic. Plán mu nic neposlal a nic nezveřejnil.
 
-Ivana sama na telefonu viděla jen potvrzený cyklus. Zapečetěný záznam větve si může přečíst později, až bude v klidu. Víc o tom, kdy a komu se co předává, shrnuje téma [předání](/grand-finale/temata/bezpecne-predani/)."""
+Ivana sama na telefonu viděla jen potvrzený cyklus. Zapečetěný záznam větve si může přečíst později, až bude v klidu. Víc o tom, kdy a komu se co předává, shrnuje téma [předání](/temata/bezpecne-predani/)."""
 id = "article-seen"
 title = "Co se kdo dozvěděl"
 
 [[extra.article.sections]]
 body = """
-Kdyby domluvenou odpověď podepsal cizí klíč, plán by ji odmítl a skrytá větev by se neotevřela. V simulaci pak k Ivaně nevede žádná ověřená cesta, takže okno po 7 dnech skončí jako [neznámé](/grand-finale/slovnik/#unknown) a plán se zastaví. [Neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/) a nic nepředá.
+Kdyby domluvenou odpověď podepsal cizí klíč, plán by ji odmítl a skrytá větev by se neotevřela. V simulaci pak k Ivaně nevede žádná ověřená cesta, takže okno po 7 dnech skončí jako [neznámé](/slovnik/#unknown) a plán se zastaví. [Neznámý stav není ticho](/pravidla/neznamy-stav/) a nic nepředá.
 
 Kdyby žádný z přátel nepodepsal, že ji nezastihl, shoda přátel by se nesešla a větev by se zastavila. Kdyby Cyril podepsal, že s ní mluvil, větev by se uzavřela. Neshoda serverů v obou kolech ji také zastaví. Ve všech třech případech se nic nepředá.
 
 Kdyby Ivana během lhůty podepsala odvolání a Ana s Benem ho potvrdili, předání by se zastavilo. Bez jejich podpisů odvolání jen čeká a balík po lhůtě odejde stejně.
 
-A co když Ivana prostě 7 dní mlčí? Plán požádá přátele i po ověřeném tichu. I když dva ze tří podepíšou, že ji nezastihli, plán se jen zastaví. Mlčení samo balík nepředá; to umí jen podepsaná odpověď pro nátlak. Jinou cestu k předání, po tichu, ukazuje příběh o [důvěrném balíku](/grand-finale/scenare/predani-duverneho-balicku/). Bez balíku, jen s upozorněním pro dva blízké lidi, pracuje [odpověď pod nátlakem](/grand-finale/scenare/odpoved-pod-natlakem/)."""
+A co když Ivana prostě 7 dní mlčí? Plán požádá přátele i po ověřeném tichu. I když dva ze tří podepíšou, že ji nezastihli, plán se jen zastaví. Mlčení samo balík nepředá; to umí jen podepsaná odpověď pro nátlak. Jinou cestu k předání, po tichu, ukazuje příběh o [důvěrném balíku](/scenare/predani-duverneho-balicku/). Bez balíku, jen s upozorněním pro dva blízké lidi, pracuje [odpověď pod nátlakem](/scenare/odpoved-pod-natlakem/)."""
 id = "article-otherwise"
 title = "Jedna změna a jiný konec"
 
@@ -160,13 +160,13 @@ title = "Jedna změna a jiný konec"
 body = """
 Rozhodni nejdřív, co má plán udělat, a ne čeho se bojíš. Tento plán dělá jedinou věc: předá jeden předem daný balík jednomu člověku. Nezveřejňuje, nevaruje veřejnost a nikoho neobviňuje. Veřejné prohlášení by muselo být samostatný plán s vlastním schválením a takový tu nenabízíme.
 
-Potom vyber odpověď pro nátlak. Musí jít podepsat stejně snadno jako běžná a nesmí se ti plést. Kdo tě přinutí odpovědět, tě může přinutit i k běžné odpovědi. Domluvená odpověď proto pomůže jen tehdy, když ji pošleš ty. Plán nátlak sám nepozná. To vysvětluje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Potom vyber odpověď pro nátlak. Musí jít podepsat stejně snadno jako běžná a nesmí se ti plést. Kdo tě přinutí odpovědět, tě může přinutit i k běžné odpovědi. Domluvená odpověď proto pomůže jen tehdy, když ji pošleš ty. Plán nátlak sám nepozná. To vysvětluje [model hrozeb](/architektura/model-hrozeb/).
 
 Do balíku dej jen to, co právník opravdu potřebuje: zprávy, data a krátký popis. Nedávej tam nic, co by ublížilo tobě nebo jiným lidem, kdyby to četl někdo cizí. Balík se po podpisu plánu nemění, takže ho připrav v klidu.
 
 Ivana platí dvě ceny. Bez dvou přátel, kteří podepíšou, že ji nezastihli, se balík nepředá. A bez podpisů Any a Bena ho nezastaví ani ona sama. Rozmysli si, jestli je chceš platit.
 
-Tahle verze jen simuluje a skutečné [adaptéry](/grand-finale/slovnik/#adapter) jsou nečinné. Nic se nikam neodešle. Celý běh si můžeš [projít krok za krokem](/grand-finale/simulace/vydirani/) a vyzkoušet odmítnutý podpis i odvolání. Jak [simulátor](/grand-finale/funkce/simulator/) funguje, je popsané zvlášť."""
+Tahle verze jen simuluje a skutečné [adaptéry](/slovnik/#adapter) jsou nečinné. Nic se nikam neodešle. Celý běh si můžeš [projít krok za krokem](/simulace/vydirani/) a vyzkoušet odmítnutý podpis i odvolání. Jak [simulátor](/funkce/simulator/) funguje, je popsané zvlášť."""
 id = "article-yours"
 title = "Jak si takový plán nastavit"
 

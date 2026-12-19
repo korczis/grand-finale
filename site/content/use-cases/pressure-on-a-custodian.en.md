@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "custodian-pressure"
-inputs = ["Zdeněk's signed revocation of node A's key, an hour after the [cycle](/grand-finale/en/glossary/#cycle) opens", "A [challenge](/grand-finale/en/glossary/#challenge) every 14 days in three ways, 7 days to answer, and proof that the ways worked", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach him" within 3 days""", "Complete revocation data, signed by node C, that covers every signature", "Two of three nodes with valid keys agreeing, and a 24-hour [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["Zdeněk's signed revocation of node A's key, an hour after the [cycle](/en/glossary/#cycle) opens", "A [challenge](/en/glossary/#challenge) every 14 days in three ways, 7 days to answer, and proof that the ways worked", """Two [friends](/en/glossary/#friend)' signed "I could not reach him" within 3 days""", "Complete revocation data, signed by node C, that covers every signature", "Two of three nodes with valid keys agreeing, and a 24-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Pressure on a custodian: the threshold does not drop – A Grand Finale card picturing the made-up people the page is for: When a custodian is under pressure, Zdeněk revokes his key. The plan still…"
@@ -91,7 +91,7 @@ path = "en/architecture/distributed-coordination/"
 title = "Distributed coordination: what is simulated and what is a design"
 
 [[extra.article.questions]]
-a = "No. After the revocation nothing his key signs counts in this plan, neither an acknowledgment nor anything else. Only Zdeněk can stop the handover: with a valid answer in the window, with his own signed [stand-down](/grand-finale/en/glossary/#stand-down), or with a late signed answer before the hold ends."
+a = "No. After the revocation nothing his key signs counts in this plan, neither an acknowledgment nor anything else. Only Zdeněk can stop the handover: with a valid answer in the window, with his own signed [stand-down](/en/glossary/#stand-down), or with a late signed answer before the hold ends."
 q = "Can a revoked custodian still stop the handover?"
 
 [[extra.article.questions]]
@@ -103,7 +103,7 @@ a = "Because then one remaining custodian would decide everything, at exactly th
 q = "Why not simply lower the threshold to one?"
 
 [[extra.article.questions]]
-a = "Not yet. The nodes, the custodians, the revocation data, the archive and the handover are simulated, and the real [adapters](/grand-finale/en/glossary/#adapter) do nothing. What you do see, step by step, is how the engine treats a revoked key, in the same record the command line produces."
+a = "Not yet. The nodes, the custodians, the revocation data, the archive and the handover are simulated, and the real [adapters](/en/glossary/#adapter) do nothing. What you do see, step by step, is how the engine treats a revoked key, in the same record the command line produces."
 q = "Is any of this real today?"
 
 [[extra.article.questions]]
@@ -112,11 +112,11 @@ q = "Will the custodian of node A learn that I revoked him?"
 
 [[extra.article.sections]]
 body = """
-The decisive moment comes when the nodes are asked to agree. Node A answers along with the others. Its signature is genuine, and its key is the one the [plan](/grand-finale/en/glossary/#plan) knows. A week earlier it would have counted. Now the plan refuses it, because Zdeněk revoked that key an hour after the cycle opened.
+The decisive moment comes when the nodes are asked to agree. Node A answers along with the others. Its signature is genuine, and its key is the one the [plan](/en/glossary/#plan) knows. A week earlier it would have counted. Now the plan refuses it, because Zdeněk revoked that key an hour after the cycle opened.
 
 What makes this moment worth knowing is what the plan does next. It does not shrink the agreement to fit. It still wants two of three nodes, and only two may speak now. So both must agree, or nothing happens. Even their word does not count at once. This plan counts every signature only once complete revocation data covers it. So nodes B and C waited an hour for that data, then agreed, and only then did the hold begin.
 
-For the custodian of node A this is a relief of sorts, because his signature no longer weighs anything in the plan. You can follow both acknowledgments, the wait and the refusal between them in the [simulation of this run](/grand-finale/en/simulate/pressure-on-a-custodian/)."""
+For the custodian of node A this is a relief of sorts, because his signature no longer weighs anything in the plan. You can follow both acknowledgments, the wait and the refusal between them in the [simulation of this run](/en/simulate/pressure-on-a-custodian/)."""
 id = "article-point"
 title = "A signature that no longer counted"
 
@@ -127,45 +127,45 @@ The plan went only by what it had signed:
 - **After an hour.** A revocation of node A's key came in, signed with Zdeněk's own key. The plan checked the signature and accepted the revocation for the rest of the plan.
 - **After 7 days.** No answer, and all three ways had worked. The silence was verified.
 - **After the friends.** Within 3 days two friends, Ana and Ben, signed that Zdeněk was out of their reach. Revocation data signed by node C covered their signatures, so they counted.
-- **At the agreement.** Node A's acknowledgment was refused as revoked. The acknowledgments of nodes B and C waited until more revocation data covered them. Then they met [node agreement](/grand-finale/en/rules/node-agreement/).
+- **At the agreement.** Node A's acknowledgment was refused as revoked. The acknowledgments of nodes B and C waited until more revocation data covered them. Then they met [node agreement](/en/rules/node-agreement/).
 
 Why did the revocation count at all? The plan knows whose signature may revoke whom. A custodian's key can be revoked by that custodian or by Zdeněk, never by a stranger. Why did the plan not end? A revocation removes one voice and decides nothing about Zdeněk. It neither starts a release nor stops one.
 
-Why the revocation data? Without it the plan could not know whether the key that just signed had been revoked in the meantime. So this plan holds every signature until complete data covers it. If none comes, the state is [unknown](/grand-finale/en/glossary/#unknown) and the plan [pauses](/grand-finale/en/glossary/#pause).
+Why the revocation data? Without it the plan could not know whether the key that just signed had been revoked in the meantime. So this plan holds every signature until complete data covers it. If none comes, the state is [unknown](/en/glossary/#unknown) and the plan [pauses](/en/glossary/#pause).
 
-Why did the threshold stay at two? Lowering it would give the decision to fewer people at exactly the moment when someone is pressing them. Only a [new signed revision of the plan](/grand-finale/en/rules/authorized-revision/) changes who the custodians are."""
+Why did the threshold stay at two? Lowering it would give the decision to fewer people at exactly the moment when someone is pressing them. Only a [new signed revision of the plan](/en/rules/authorized-revision/) changes who the custodians are."""
 id = "article-reasons"
 title = "What the plan knew before each step"
 
 [[extra.article.sections]]
 body = """
-The custodian of node A saw that his acknowledgment was refused, and nothing else. He learned no more about Zdeněk than before. If someone is pressing him, that matters. Whatever he signs now changes nothing in the plan, so pressing him harder gains nobody anything. That is also why the [role of a coordinator](/grand-finale/en/people/coordinator/) asks so little of him.
+The custodian of node A saw that his acknowledgment was refused, and nothing else. He learned no more about Zdeněk than before. If someone is pressing him, that matters. Whatever he signs now changes nothing in the plan, so pressing him harder gains nobody anything. That is also why the [role of a coordinator](/en/people/coordinator/) asks so little of him.
 
-The custodians of nodes B and C saw the same state and acknowledged it. The custodian of node C also signed the revocation data. In this simulation the nodes hold neither the archive nor a key. In the real world, though, that is exactly the weak point. Whoever holds a readable copy can act outside any plan. An [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) whose key is released only after agreement is still only a design.
+The custodians of nodes B and C saw the same state and acknowledged it. The custodian of node C also signed the revocation data. In this simulation the nodes hold neither the archive nor a key. In the real world, though, that is exactly the weak point. Whoever holds a readable copy can act outside any plan. An [encrypted bundle](/en/features/encrypted-bundle/) whose key is released only after agreement is still only a design.
 
-Jitka received the made-up archive after the hold, in the simulation. She did not learn about the revocation. The three friends knew only that they had been asked to confirm. What it is like to be one of the custodians is told on the page for [people who run their own nodes](/grand-finale/en/for/self-hosters/). Zdeněk himself was silent at that point and saw none of it."""
+Jitka received the made-up archive after the hold, in the simulation. She did not learn about the revocation. The three friends knew only that they had been asked to confirm. What it is like to be one of the custodians is told on the page for [people who run their own nodes](/en/for/self-hosters/). Zdeněk himself was silent at that point and saw none of it."""
 id = "article-seen"
 title = "What the custodians, Jitka and the friends saw"
 
 [[extra.article.sections]]
 body = """
-The one change that turns this run around is a second revocation. In the refused run of this page Zdeněk revokes nodes A and B. Only node C acknowledges, one acknowledgment where two are needed. The first round fails, the second fails too, and the plan pauses. Nothing is handed over. That is what a [coordination round](/grand-finale/en/activity/coordination-round/) looks like when it cannot finish. It is the right end, because one custodian must never decide alone.
+The one change that turns this run around is a second revocation. In the refused run of this page Zdeněk revokes nodes A and B. Only node C acknowledges, one acknowledgment where two are needed. The first round fails, the second fails too, and the plan pauses. Nothing is handed over. That is what a [coordination round](/en/activity/coordination-round/) looks like when it cannot finish. It is the right end, because one custodian must never decide alone.
 
 A forged revocation changes nothing. In a run where a stranger's key signs a revocation of node B, the signature does not fit and the revocation is rejected. Node B keeps its voice and agrees with node C. Whoever wants to remove a custodian needs Zdeněk's key or that custodian's own.
 
 A quiet change is missing revocation data. The friends sign, but nothing covers their signatures, so they do not count. The state is unknown, the plan pauses and the archive goes nowhere.
 
-And had Zdeněk answered in the [window](/grand-finale/en/glossary/#window), or stopped the handover with his own signature before the hold ran out, Jitka would have got nothing. That is the rule of the [hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/). How nodes that cannot agree look from outside is shown on the page about [no node agreement](/grand-finale/en/use-cases/no-node-agreement/)."""
+And had Zdeněk answered in the [window](/en/glossary/#window), or stopped the handover with his own signature before the hold ran out, Jitka would have got nothing. That is the rule of the [hold and the stand-down](/en/rules/hold-and-stand-down/). How nodes that cannot agree look from outside is shown on the page about [no node agreement](/en/use-cases/no-node-agreement/)."""
 id = "article-otherwise"
 title = "If a second custodian had fallen too"
 
 [[extra.article.sections]]
 body = """
-Choose custodians who do not depend on one another. Three nodes kept by three people from one office share one weak point; three people in different places do not. The idea of [independent self-hosted nodes](/grand-finale/en/features/self-hosting/) is still mostly a design, and today every node is simulated.
+Choose custodians who do not depend on one another. Three nodes kept by three people from one office share one weak point; three people in different places do not. The idea of [independent self-hosted nodes](/en/features/self-hosting/) is still mostly a design, and today every node is simulated.
 
-Agree with each custodian how they will tell you that they are under pressure, and agree it before it happens. A short call or a word that means stop is enough. Then practise signing a revocation, and keep your key where you can get at it under stress. What the plan needs from you is described on the page about [registering a key](/grand-finale/en/actions/register-a-key/).
+Agree with each custodian how they will tell you that they are under pressure, and agree it before it happens. A short call or a word that means stop is enough. Then practise signing a revocation, and keep your key where you can get at it under stress. What the plan needs from you is described on the page about [registering a key](/en/actions/register-a-key/).
 
-Think about the threshold too. With three nodes and a threshold of two, you can lose one custodian and the handover still goes ahead. Lose two and the plan stops. If that is too fragile for you, add a custodian in a new signed [revision](/grand-finale/en/glossary/#plan-revision) instead of lowering the bar. Try both cases in the [simulator](/grand-finale/en/features/simulator/). Before you rely on real nodes, read how [nodes coordinate](/grand-finale/en/architecture/distributed-coordination/).
+Think about the threshold too. With three nodes and a threshold of two, you can lose one custodian and the handover still goes ahead. Lose two and the plan stops. If that is too fragile for you, add a custodian in a new signed [revision](/en/glossary/#plan-revision) instead of lowering the bar. Try both cases in the [simulator](/en/features/simulator/). Before you rely on real nodes, read how [nodes coordinate](/en/architecture/distributed-coordination/).
 
 Do not forget Jitka either. She should know that the archive may come even when one custodian has dropped out, and that this is no error. She should also know what to do with it. Apart from the archive the plan gives her nothing, neither access nor authority."""
 id = "article-yours"

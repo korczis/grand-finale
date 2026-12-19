@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "seized-phone"
-inputs = ["Zneplatnění klíče podepsané tímtéž klíčem na záložním zařízení, platné jen den od podpisu", "[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že všechny tři cesty po celé [okno](/grand-finale/slovnik/#window) fungovaly", "Souhlas dvou ze tří serverů"]
+inputs = ["Zneplatnění klíče podepsané tímtéž klíčem na záložním zařízení, platné jen den od podpisu", "[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že všechny tři cesty po celé [okno](/slovnik/#window) fungovaly", "Souhlas dvou ze tří serverů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Zabavený telefon: jeho klíč už nic neuklidní – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak…"
 og_image = "social/cs/use-case-seized-phone.jpg"
-outcome = "Odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. Cesty fungovaly celých 7 dní, okno skončí jako [ověřené ticho](/grand-finale/slovnik/#verified-silence) a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+outcome = "Odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. Cesty fungovaly celých 7 dní, okno skončí jako [ověřené ticho](/slovnik/#verified-silence) a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
 path = "scenare/odcizeny-nebo-zabaveny-telefon/"
 readers = ["solo-travellers"]
 recipients = "Jen Emina sestra, a to jedno upozornění bez dokumentu a bez polohy: kontakt se ztratil a příčina není známá (simulace). Kdo drží telefon, nedostane nic."
@@ -112,9 +112,9 @@ q = "Dozví se sestra, co se stalo s mým telefonem?"
 
 [[extra.article.sections]]
 body = """
-Rozhoduje jediný okamžik. Den po začátku [cyklu](/grand-finale/slovnik/#cycle) přijde z telefonu odpověď a nese Emin podpis. Ten podpis není padělaný. Klíč je pravý, protože leží v telefonu, který Ema nosila u sebe. Kdyby šlo jen o to, jestli podpis sedí, cyklus by se zavřel a nikdo by nic nepoznal.
+Rozhoduje jediný okamžik. Den po začátku [cyklu](/slovnik/#cycle) přijde z telefonu odpověď a nese Emin podpis. Ten podpis není padělaný. Klíč je pravý, protože leží v telefonu, který Ema nosila u sebe. Kdyby šlo jen o to, jestli podpis sedí, cyklus by se zavřel a nikdo by nic nepoznal.
 
-Jenže Ema o hodinu dřív ten klíč zneplatnila. [Plán](/grand-finale/slovnik/#plan) proto odpověď odmítne. Neodmítá ji kvůli obsahu ani kvůli tomu, kdo ji psal. To plán neví a nikdy vědět nebude. Odmítá ji, protože podpis patří klíči, který už pro tenhle plán neplatí. Ve [stopě](/grand-finale/slovnik/#trace) to stojí jako [odmítnutý důkaz](/grand-finale/udalosti/dukaz-odmitnut/) s důvodem, že klíč byl zneplatněn.
+Jenže Ema o hodinu dřív ten klíč zneplatnila. [Plán](/slovnik/#plan) proto odpověď odmítne. Neodmítá ji kvůli obsahu ani kvůli tomu, kdo ji psal. To plán neví a nikdy vědět nebude. Odmítá ji, protože podpis patří klíči, který už pro tenhle plán neplatí. Ve [stopě](/slovnik/#trace) to stojí jako [odmítnutý důkaz](/udalosti/dukaz-odmitnut/) s důvodem, že klíč byl zneplatněn.
 
 Proč to stojí za pochopení? Ztracený telefon obvykle znamená, že někdo může psát tvým jménem. Tady to neplatí. Klíč z telefonu plán neuklidní, nezastaví ani nepopožene. Platí to od chvíle, kdy zneplatnění dorazí, a až do konce plánu."""
 id = "article-point"
@@ -124,21 +124,21 @@ title = "Pravý podpis, který už neplatí"
 body = """
 Plán v každém kroku věděl jen to, co mu někdo podepsal nebo nahlásil:
 
-- **Začátek cyklu.** Výzva odešla e-mailem, SMS a do Git repozitáře. Tak to plán dělá každých 14 dní, jak popisují [pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/).
+- **Začátek cyklu.** Výzva odešla e-mailem, SMS a do Git repozitáře. Tak to plán dělá každých 14 dní, jak popisují [pravidelné výzvy](/funkce/pravidelne-vyzvy/).
 - **O hodinu později.** Přišlo zneplatnění Emina klíče podepsané tímtéž klíčem. Bylo vázané na tento plán, na ten klíč a na chvíli podpisu. Platí jen den od ní, takže zneplatnění podepsané dávno předem a zadržené by nic nespustilo.
 - **Za 23 hodin.** Přišla odpověď s tím klíčem. Plán ji odmítl a nezáleželo na tom, kterou cestou přišla. I kód z e-mailu by dopadl stejně. Okno si tu odmítnutou odpověď zapsalo.
 - **Po 7 dnech.** Okno skončilo bez platné odpovědi. Hlášení o všech třech cestách ukázala, že fungovaly celou dobu. Stačily by dvě.
 - **O hodinu později.** Dva ze tří serverů se shodly na stejném stavu a sestra dostala upozornění.
 
-Proč ticho stačilo? Protože cesty prokazatelně fungovaly. Kdyby to nešlo ověřit, platilo by [pravidlo o neznámém stavu](/grand-finale/pravidla/neznamy-stav/) a plán by se zastavil. Výpadek není ticho a ticho není důkaz, že se Emě něco stalo.
+Proč ticho stačilo? Protože cesty prokazatelně fungovaly. Kdyby to nešlo ověřit, platilo by [pravidlo o neznámém stavu](/pravidla/neznamy-stav/) a plán by se zastavil. Výpadek není ticho a ticho není důkaz, že se Emě něco stalo.
 
-Proč nic víc? Plán nemá dokument ani jiného příjemce. Umí poslat jedno upozornění a tím končí. [Ochranná lhůta](/grand-finale/slovnik/#hold) tu není, takže po [shodě serverů](/grand-finale/slovnik/#node-agreement) už nebylo na co čekat. Kdyby plán po tichu něco předával, zneplatněný klíč by ho zastavil. Projít smí jen upozornění, že kontakt chybí."""
+Proč nic víc? Plán nemá dokument ani jiného příjemce. Umí poslat jedno upozornění a tím končí. [Ochranná lhůta](/slovnik/#hold) tu není, takže po [shodě serverů](/slovnik/#node-agreement) už nebylo na co čekat. Kdyby plán po tichu něco předával, zneplatněný klíč by ho zastavil. Projít smí jen upozornění, že kontakt chybí."""
 id = "article-reasons"
 title = "Co plán věděl krok za krokem"
 
 [[extra.article.sections]]
 body = """
-Sestra dostala jedinou zprávu: kontakt se ztratil a příčina není známá. Nedozvěděla se o telefonu, o zneplatněném klíči ani o odmítnuté odpovědi. Nedostala polohu ani žádný soubor. Zpráva jí nedává pokyn, co má dělat. To si s Emou musí domluvit předem. Jak to udělat na cestách, rozebírá stránka pro [lidi, kteří cestují sami](/grand-finale/pro-koho/na-cestach-bez-doprovodu/).
+Sestra dostala jedinou zprávu: kontakt se ztratil a příčina není známá. Nedozvěděla se o telefonu, o zneplatněném klíči ani o odmítnuté odpovědi. Nedostala polohu ani žádný soubor. Zpráva jí nedává pokyn, co má dělat. To si s Emou musí domluvit předem. Jak to udělat na cestách, rozebírá stránka pro [lidi, kteří cestují sami](/pro-koho/na-cestach-bez-doprovodu/).
 
 Kdo držel telefon, poslal odpověď a dál nic. Ve stopě je jeho pokus zapsaný i s důvodem odmítnutí. Jestli si toho všiml, běh neříká. Plán mu nic nepředal a nic mu neprozradil o sestře.
 
@@ -154,7 +154,7 @@ Jedna změna obrátí celý běh. Stačí, aby Ema klíč nezneplatnila. Odpově
 
 Druhá změna vypadá podobně, ale končí jinak. Zneplatnění podepíše cizí klíč, třeba ten, kdo by rád Emu z plánu vyřadil. Plán ho odmítne, protože vlastní klíč smí zneplatnit jen ten klíč sám. Emin klíč pak platí dál a pozdější odpověď cyklus zavře. Právě tenhle běh stránka ukazuje jako odmítnutý. Stejně skončí zneplatnění, které někdo podepsal dávno předem a poslal až teď: je prošlé.
 
-Třetí změna je tichá. Kdyby o cestách nepřišla žádná hlášení, okno by skončilo jako [neznámé](/grand-finale/slovnik/#unknown). Plán by se zastavil a sestře by nic neposlal. Všechny varianty si můžeš [pustit v simulaci](/grand-finale/simulace/odcizeny-nebo-zabaveny-telefon/) a projít krok za krokem. Podobný souboj s podvrženými odpověďmi, jen bez zneplatněného klíče, popisuje [podvržené ujištění](/grand-finale/scenare/podvrzene-ujisteni/).
+Třetí změna je tichá. Kdyby o cestách nepřišla žádná hlášení, okno by skončilo jako [neznámé](/slovnik/#unknown). Plán by se zastavil a sestře by nic neposlal. Všechny varianty si můžeš [pustit v simulaci](/simulace/odcizeny-nebo-zabaveny-telefon/) a projít krok za krokem. Podobný souboj s podvrženými odpověďmi, jen bez zneplatněného klíče, popisuje [podvržené ujištění](/scenare/podvrzene-ujisteni/).
 
 Žádná z těch změn nevede k předání ani ke zveřejnění. Plán umí nanejvýš jedno upozornění sestře, nic víc."""
 id = "article-otherwise"
@@ -164,11 +164,11 @@ title = "Kdyby klíč nikdo nezneplatnil"
 body = """
 Bez kopie klíče mimo telefon tenhle plán nefunguje. Zneplatnění musí podepsat tentýž klíč, a ten po ztrátě telefonu nemáš. Ema ho měla na záložním tabletu. Kopii si dobře schovej, protože kdo ji najde, může tvým jménem odpovídat i zneplatňovat.
 
-Počítej i s cenou. Po zneplatnění tě plán neposlouchá. Odpověď, [odvolání](/grand-finale/slovnik/#stand-down) ani SOS s tím klíčem neprojdou. Cesta zpět v této verzi není. Plán dál řídí jen [autorizovaná revize](/grand-finale/pravidla/autorizovana-revize/) a [novou verzi plánu](/grand-finale/akce/upravit-plan/) musí podepsat dosavadní klíč, tedy ten zneplatněný. I kdybys [zaregistrovala nový klíč](/grand-finale/akce/zaregistrovat-klic/), plán ho bez takové [revize](/grand-finale/slovnik/#plan-revision) nepřijme. Záložní klíč pro obnovu je zatím jen v plánu vývoje. Zneplatnění je zámek, ne páka.
+Počítej i s cenou. Po zneplatnění tě plán neposlouchá. Odpověď, [odvolání](/slovnik/#stand-down) ani SOS s tím klíčem neprojdou. Cesta zpět v této verzi není. Plán dál řídí jen [autorizovaná revize](/pravidla/autorizovana-revize/) a [novou verzi plánu](/akce/upravit-plan/) musí podepsat dosavadní klíč, tedy ten zneplatněný. I kdybys [zaregistrovala nový klíč](/akce/zaregistrovat-klic/), plán ho bez takové [revize](/slovnik/#plan-revision) nepřijme. Záložní klíč pro obnovu je zatím jen v plánu vývoje. Zneplatnění je zámek, ne páka.
 
-Kdo drží telefon, drží i klíč. Mohl by ho zneplatnit taky a výsledek by byl stejný: upozornění sestře, nikdy předání. Proto plán nemá dokument ani veřejný krok. Odpovídat podpisem, třeba [podepsaným commitem](/grand-finale/konektory/detekce/podepsany-git-commit/), dává smysl, jen když klíč není jen v telefonu.
+Kdo drží telefon, drží i klíč. Mohl by ho zneplatnit taky a výsledek by byl stejný: upozornění sestře, nikdy předání. Proto plán nemá dokument ani veřejný krok. Odpovídat podpisem, třeba [podepsaným commitem](/konektory/detekce/podepsany-git-commit/), dává smysl, jen když klíč není jen v telefonu.
 
-Všechno tady je dnes simulace a žádný skutečný [kanál](/grand-finale/slovnik/#channel) nic neposílá. Co [ověřování důkazů](/grand-finale/funkce/overeni-dukazu/) zvládne, je [vazba odpovědi na plán a klíč](/grand-finale/pravidla/vazba-dukazu/). Nepozná, jestli tě někdo nutí odpovídat. Co plán proti komu zmůže, shrnuje [model hrozeb](/grand-finale/architektura/model-hrozeb/) a jak se plán zastavuje, téma [zastavení](/grand-finale/temata/kdy-jde-vse-zastavit/)."""
+Všechno tady je dnes simulace a žádný skutečný [kanál](/slovnik/#channel) nic neposílá. Co [ověřování důkazů](/funkce/overeni-dukazu/) zvládne, je [vazba odpovědi na plán a klíč](/pravidla/vazba-dukazu/). Nepozná, jestli tě někdo nutí odpovídat. Co plán proti komu zmůže, shrnuje [model hrozeb](/architektura/model-hrozeb/) a jak se plán zastavuje, téma [zastavení](/temata/kdy-jde-vse-zastavit/)."""
 id = "article-yours"
 title = "Záložní klíč a cena zneplatnění"
 

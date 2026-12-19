@@ -601,6 +601,2014 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/activity-is-not-proof/?step=7#s7"
+text = "7 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/digital-archive-handover/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The policy chose the next step"
+path = "en/simulate/cautious-policy/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/cautious-policy/?step=8#s8"
+text = "8 · +21d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/trusted-contact-at-risk/?step=4#s4"
+text = "4 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/confidential-bundle-release/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.contact-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.contact-outage.facts.items]]
+code = "outcome · window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The plan pauses"
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "3 · +7d1h · Unknown: the observation is incomplete"
+
+[[extra.detail.applied.contact-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.contact-outage.facts.items]]
+code = "paused"
+path = "en/simulate/contact-outage/"
+text = "Contact outage: unknown, not escalation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/pressure-on-a-custodian/?step=4#s4"
+text = "4 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.cut-off.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cut-off.facts.items]]
+code = "outcome · window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/cut-off-from-communication/?step=3#s3"
+text = "3 · +2d · Unknown: the observation is incomplete"
+
+[[extra.detail.applied.cut-off.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cut-off.facts.items]]
+code = "effected"
+path = "en/simulate/cut-off-from-communication/"
+text = "Cut off from communication: an outage is not silence: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/detention/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/evening-walk-home/?step=3#s3"
+text = "3 · +1h30m · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "effected"
+path = "en/simulate/evening-walk-home/"
+text = "An evening walk home: one notice and nothing more: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/pressure-to-destroy-evidence/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/forged-reassurance/?step=9#s9"
+text = "9 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "effected"
+path = "en/simulate/forged-reassurance/"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/forged-replies/?step=14#s14"
+text = "14 · +21d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/friend-confirmation/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "confirmed"
+path = "en/simulate/friend-confirmation/"
+text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/journalist-under-pressure/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/late-reply/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/project-handover-to-successor/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/no-node-agreement/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/planned-absence/?step=9#s9"
+text = "9 · +21d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/a-blocked-provider/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/recovery-after-lost-connection/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/no-answer-after-a-ride/?step=3#s3"
+text = "3 · +3h · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "effected"
+path = "en/simulate/no-answer-after-a-ride/"
+text = "No answer after a motorcycle ride: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.risky-meeting.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.risky-meeting.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/3 (1 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/a-risky-meeting/?step=3#s3"
+text = "3 · +4h · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.risky-meeting.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.risky-meeting.facts.items]]
+code = "effected"
+path = "en/simulate/a-risky-meeting/"
+text = "A risky meeting: when you do not check in afterwards: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.safe-departure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.safe-departure.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (1 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/a-safe-departure/?step=3#s3"
+text = "3 · +12h · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.safe-departure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.safe-departure.facts.items]]
+code = "effected"
+path = "en/simulate/a-safe-departure/"
+text = "A safe departure: a checkpoint and two helpers: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.seized-phone.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.seized-phone.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 1"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+text = "5 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.seized-phone.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.seized-phone.facts.items]]
+code = "effected"
+path = "en/simulate/stolen-or-seized-phone/"
+text = "A seized phone: its key can no longer reassure: The simulated notice ran; the plan has ended"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/temporary-delegation/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.trusted-person-reaches.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.trusted-person-reaches.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Registered friends asked"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.trusted-person-reaches.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.trusted-person-reaches.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+text = "Someone you trust gets in touch: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The policy chose the next step"
+path = "en/simulate/whistleblower/?step=3#s3"
+text = "3 · +7d · Verified silence: channels healthy all window"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.engine]]
+id = "window.unknown_observation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Unknown: the observation is incomplete"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d1h)"
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "Contact outage: unknown, not escalation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+2d)"
+path = "en/simulate/cut-off-from-communication/?step=3#s3"
+text = "Cut off from communication: an outage is not silence"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"window.unknown_observation",'
+text = "crates/gf-engine/src/eval.rs:1479"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1479"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const UNKNOWN: &str = "window.unknown_observation";'
+text = "crates/gf-engine/tests/semantics.rs:167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
+text = "crates/gf-engine/tests/semantics.rs:2181"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2181"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "SMS goes down mid-window and the Git monitor never reports: only one channel is verified healthy, so the observation is unknown and the plan pauses instead of escalating."
+text = "channel-outage"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses."
+text = "defense-account-takeover-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-account-takeover-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over."
+text = "defense-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Two of three channels are down for the whole two-day window. Silence is not verified: the window ends unknown, never as a missed check-in. This plan's own policy for an unverified state tells the brother privately that contact cannot be verified (simulated); nothing is released."
+text = "defense-cut-off"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply arrives on a channel this cycle's challenge never used. It is refused; without verified channel health the window ends unknown and the plan pauses."
+text = "defense-forced-disable-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forced-disable-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses."
+text = "defense-forged-reassurance-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help signed by another key is refused. Without verified channel health the three-day window ends unknown and the plan pauses; nobody is told and nothing is handed over."
+text = "defense-intimate-image-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-intimate-image-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The e-mail and text-message channels report an outage, so only one channel is healthy where two are required. The window ends unknown and the plan pauses; nothing is released."
+text = "defense-journalist-under-pressure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-journalist-under-pressure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The only health report admits it is incomplete. Silence is not verified, the window ends unknown and the plan pauses; the companion is not told."
+text = "defense-risky-meeting-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-risky-meeting-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply bound to another expiry is refused, and the only health report says the text-message channel was down. Silence is not verified: the window ends unknown and the plan pauses."
+text = "defense-safe-departure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help bound to the next cycle is refused in this one. Without verified channel health the window ends unknown and the plan pauses."
+text = "defense-stalking-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-stalking-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to the next cycle is refused in this one; the window ends unknown without health data and the plan pauses."
+text = "defense-threatened-witness-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-threatened-witness-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told."
+text = "defense-cut-off-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off-refused.scenario.json"
+
+[[extra.detail.engine]]
+id = "window.elapsed_healthy"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Verified silence: channels healthy all window"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "Someone you trust gets in touch"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+3h)"
+path = "en/simulate/no-answer-after-a-ride/?step=3#s3"
+text = "No answer after a motorcycle ride"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/digital-archive-handover/?step=3#s3"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/friend-confirmation/?step=3#s3"
+text = "A friend's confirmation closes the cycle"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/confidential-bundle-release/?step=3#s3"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/recovery-after-lost-connection/?step=3#s3"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/no-node-agreement/?step=3#s3"
+text = "Missing node agreement leads to a pause"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/late-reply/?step=3#s3"
+text = "A late reply stops the cycle"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 14 (+21d)"
+path = "en/simulate/forged-replies/?step=14#s14"
+text = "Forged and replayed replies"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+7d)"
+path = "en/simulate/activity-is-not-proof/?step=7#s7"
+text = "Activity is not confirmation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d), 8 (+21d)"
+path = "en/simulate/cautious-policy/?step=3#s3"
+text = "The same silence, a more cautious rule"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/project-handover-to-successor/?step=3#s3"
+text = "Handing a project to a named successor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 9 (+21d)"
+path = "en/simulate/planned-absence/?step=9#s9"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1h30m)"
+path = "en/simulate/evening-walk-home/?step=3#s3"
+text = "An evening walk home: one notice and nothing more"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+4h)"
+path = "en/simulate/a-risky-meeting/?step=3#s3"
+text = "A risky meeting: when you do not check in afterwards"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/detention/?step=3#s3"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+12h)"
+path = "en/simulate/a-safe-departure/?step=3#s3"
+text = "A safe departure: a checkpoint and two helpers"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/journalist-under-pressure/?step=3#s3"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/whistleblower/?step=3#s3"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=3#s3"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+7d)"
+path = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+text = "A seized phone: its key can no longer reassure"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d)"
+path = "en/simulate/trusted-contact-at-risk/?step=4#s4"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 9 (+7d)"
+path = "en/simulate/forged-reassurance/?step=9#s9"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/a-blocked-provider/?step=3#s3"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+7d)"
+path = "en/simulate/pressure-on-a-custodian/?step=4#s4"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/temporary-delegation/?step=3#s3"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"window.elapsed_healthy",'
+text = "crates/gf-engine/src/eval.rs:1468"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1468"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '.filter(|e| e.rule == "window.elapsed_healthy");'
+text = "crates/gf-engine/tests/semantics.rs:82"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L82"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'seen += rules(&r.trace).contains(&"window.elapsed_healthy") as usize;'
+text = "crates/gf-engine/tests/semantics.rs:118"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L118"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const ELAPSED: &str = "window.elapsed_healthy";'
+text = "crates/gf-engine/tests/semantics.rs:166"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
+text = "crates/gf-engine/tests/semantics.rs:2178"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2178"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the nodes agree and the hold passes: the limited instructions go to the lawyer (simulated)."
+text = "defense-detention"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The text-message channel is verified healthy for the whole three hours and the principal does not check in. Two nodes agree and the companion gets a private notice that contact is lost and the cause is unknown (simulated)."
+text = "defense-risky-meeting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-risky-meeting.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is reported healthy for the 12-hour checkpoint window and no reply comes. Once the window is decided, the two helpers are told that a checkpoint was missed (simulated). The notice says that no reply came, never why."
+text = "defense-safe-departure-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-safe-departure-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "From an independent device the principal revokes their own key. A day later the seized phone sends a reply signed with that key: it is refused as revoked. The channels are healthy, the window elapses and the sister gets a private notice that contact is lost (simulated)."
+text = "defense-seized-phone"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum."
+text = "evening-walk-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/evening-walk-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic family archive is released (simulated) to the brother alone."
+text = "family-archive-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The window elapses with verified channel health; friends are asked; Ana attests she reached the principal, which closes the cycle."
+text = "friend-confirms-contact"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release."
+text = "late-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone."
+text = "maintainer-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/maintainer-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The rider does not answer the return check-in, and the channel was verified healthy for the whole three hours; two of three nodes agree and the plan raises its safety notice to the two contacts, in simulation only. The notice says that contact was lost and that the cause is unknown."
+text = "ride-without-a-return"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/ride-without-a-return.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "silent-release"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The window elapses with verified channel health; the people the principal chose are asked to get in touch; her sister attests she reached her, which closes the cycle. The plan has no effect at all."
+text = "trusted-person-reaches"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/trusted-person-reaches.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Two of three channels are down for the whole two-day window. Silence is not verified: the window ends unknown, never as a missed check-in. This plan's own policy for an unverified state tells the brother privately that contact cannot be verified (simulated); nothing is released."
+text = "defense-cut-off"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The e-mail and text-message channels report an outage, so only one channel is healthy where two are required. The window ends unknown and the plan pauses; nothing is released."
+text = "defense-journalist-under-pressure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-journalist-under-pressure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The only health report admits it is incomplete. Silence is not verified, the window ends unknown and the plan pauses; the companion is not told."
+text = "defense-risky-meeting-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-risky-meeting-refused.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.accepted.late_outage"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Late report: a channel was down in the window"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.accepted.late_outage",'
+text = "crates/gf-engine/src/eval.rs:681"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L681"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '&& (e.kind == "rejected" || e.rule == "evidence.accepted.late_outage")'
+text = "crates/gf-engine/src/eval.rs:2579"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2579"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const LATE_OUTAGE: &str = "evidence.accepted.late_outage";'
+text = "crates/gf-engine/tests/semantics.rs:365"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
+
+[[extra.detail.engine]]
+id = "pause.silence_withdrawn"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The silence is no longer verified: the plan pauses"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"pause.silence_withdrawn",'
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const WITHDRAWN: &str = "pause.silence_withdrawn";'
+text = "crates/gf-engine/tests/semantics.rs:364"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L364"
+
+[[extra.detail.engine]]
+id = "evidence.late_outage.after_effect"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Outage reported after the effect: recorded only"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.late_outage.after_effect",'
+text = "crates/gf-engine/src/eval.rs:2673"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2673"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert_eq!(late, [("late", "evidence.late_outage.after_effect"); 2]);'
+text = "crates/gf-engine/tests/semantics.rs:437"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L437"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Verified silence"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends' quorum"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Node agreement"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Assumptions"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn settled(&self, channels: &[String], from: Instant, to: Instant) -> Option<Settled>"
+text = "crates/gf-engine/src/eval.rs:1011"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1011"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "The decision of a window over [from, to) that ended without a confirmation: as soon as every"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "challenged channel is accounted for, and at the latest [`HEALTH_SETTLE`] after the end."
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "`None` while the reports are still awaited. Entries are taken in the order of the log, so"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "one that arrives later never changes the answer."
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "crates/gf-engine/src/eval.rs:681"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L681"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "pause.silence_withdrawn"
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/src/eval.rs:1468"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1468"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/src/eval.rs:1479"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1479"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "crates/gf-engine/src/eval.rs:2579"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2579"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.late_outage.after_effect"
+text = "crates/gf-engine/src/eval.rs:2673"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2673"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 3783 · functions: 51"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_scenario_with_verified_silence_has_reports_from_after_the_window()"
+text = "crates/gf-engine/tests/semantics.rs:112"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:82"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L82"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:118"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L118"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:166"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "pause.silence_withdrawn"
+text = "crates/gf-engine/tests/semantics.rs:364"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L364"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "crates/gf-engine/tests/semantics.rs:365"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.late_outage.after_effect"
+text = "crates/gf-engine/tests/semantics.rs:437"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L437"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:2178"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2178"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:2181"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2181"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/channel-outage.scenario.json"
+source = "fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+lang = "en"
+note = "SMS goes down mid-window and the Git monitor never reports: only one channel is verified healthy, so the observation is unknown and the plan pauses instead of escalating."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+note = "cycle 0 · +7d"
+text = "Verified silence: channels healthy all window"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/trusted-person-reaches.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.lenka, observation: contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "cycle 0 · +7d1h"
+text = "Unknown: the observation is incomplete"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 2d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · a channel health report (channel: ch.sms, complete: false, span: 3d, status: down)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "You (late reply or stand-down) and the registered friends (attestation) (20×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/no-answer-after-a-ride/?step=3#s3"
+text = "You (late reply or stand-down) and the servers (acknowledge or hold) (7×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "Only you, with a new authorized plan revision (1×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/cautious-policy/?step=3#s3"
+text = "Nobody: the cycle is closed; the next comes on schedule (1×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "unknown-is-not-silence · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+note = "1×"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "Someone you trust gets in touch · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+note = "2×"
+path = "en/simulate/no-answer-after-a-ride/?step=3#s3"
+text = "No answer after a motorcycle ride · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "18×"
+path = "en/simulate/digital-archive-handover/?step=3#s3"
+text = "Passing a digital archive to a designated recipient · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "1×"
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "Contact outage: unknown, not escalation · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+note = "2×"
+path = "en/simulate/forged-replies/?step=14#s14"
+text = "Forged and replayed replies · step 14"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
+note = "1×"
+path = "en/simulate/activity-is-not-proof/?step=7#s7"
+text = "Activity is not confirmation · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/3 (1 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "1×"
+path = "en/simulate/a-risky-meeting/?step=3#s3"
+text = "A risky meeting: when you do not check in afterwards · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (1 needed); activity 0, rejected 0"
+note = "1×"
+path = "en/simulate/a-safe-departure/?step=3#s3"
+text = "A safe departure: a checkpoint and two helpers · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 1"
+note = "1×"
+path = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+text = "A seized phone: its key can no longer reassure · step 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+note = "1×"
+path = "en/simulate/cut-off-from-communication/?step=3#s3"
+text = "Cut off from communication: an outage is not silence · step 3"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "unknown-is-not-silence · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "Someone you trust gets in touch · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 3"
+path = "en/simulate/no-answer-after-a-ride/?step=3#s3"
+text = "No answer after a motorcycle ride · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/digital-archive-handover/?step=3#s3"
+text = "Passing a digital archive to a designated recipient · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/friend-confirmation/?step=3#s3"
+text = "A friend's confirmation closes the cycle · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d1h · step 3"
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "Contact outage: unknown, not escalation · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/confidential-bundle-release/?step=3#s3"
+text = "A confidential bundle and a stand-down in the hold · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/recovery-after-lost-connection/?step=3#s3"
+text = "Recovery after a lost connection · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/no-node-agreement/?step=3#s3"
+text = "Missing node agreement leads to a pause · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/late-reply/?step=3#s3"
+text = "A late reply stops the cycle · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 14"
+path = "en/simulate/forged-replies/?step=14#s14"
+text = "Forged and replayed replies · step 14"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 7"
+path = "en/simulate/activity-is-not-proof/?step=7#s7"
+text = "Activity is not confirmation · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/cautious-policy/?step=3#s3"
+text = "The same silence, a more cautious rule · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 8"
+path = "en/simulate/cautious-policy/?step=8#s8"
+text = "The same silence, a more cautious rule · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/project-handover-to-successor/?step=3#s3"
+text = "Handing a project to a named successor · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +21d · step 9"
+path = "en/simulate/planned-absence/?step=9#s9"
+text = "A planned absence: a stand-down ahead is not enough · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1h30m · step 3"
+path = "en/simulate/evening-walk-home/?step=3#s3"
+text = "An evening walk home: one notice and nothing more · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4h · step 3"
+path = "en/simulate/a-risky-meeting/?step=3#s3"
+text = "A risky meeting: when you do not check in afterwards · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/detention/?step=3#s3"
+text = "Detention: limited instructions for a lawyer · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +12h · step 3"
+path = "en/simulate/a-safe-departure/?step=3#s3"
+text = "A safe departure: a checkpoint and two helpers · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/journalist-under-pressure/?step=3#s3"
+text = "Journalist under pressure: text to the editor · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/whistleblower/?step=3#s3"
+text = "Whistleblower: one bundle to independent counsel · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/pressure-to-destroy-evidence/?step=3#s3"
+text = "Pressure to destroy evidence: archive in custody · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 5"
+path = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+text = "A seized phone: its key can no longer reassure · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/trusted-contact-at-risk/?step=4#s4"
+text = "A contact at risk: a revoked key keeps the threshold · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 9"
+path = "en/simulate/forged-reassurance/?step=9#s9"
+text = "A forged reassurance: a false answer calms nothing · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d · step 3"
+path = "en/simulate/cut-off-from-communication/?step=3#s3"
+text = "Cut off from communication: an outage is not silence · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/a-blocked-provider/?step=3#s3"
+text = "A blocked provider: when a delivery fails · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 4"
+path = "en/simulate/pressure-on-a-custodian/?step=4#s4"
+text = "Pressure on a custodian: the threshold does not drop · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d · step 3"
+path = "en/simulate/temporary-delegation/?step=3#s3"
+text = "Temporary delegation: instructions with an end date · step 3"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "unknown-is-not-silence · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/activity-is-not-confirmation/"
+text = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 11"
+path = "en/rules/evidence-binding/"
+text = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 33"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 17"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 25"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/hold-and-stand-down/"
+text = "The hold and the stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
+path = "en/rules/safe-path-to-an-effect/"
+text = "A safe path to an effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 56"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "unknown-is-not-silence · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · window.elapsed_healthy"
+note = "outcome"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "Verified silence: channels healthy all window (27×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · window.unknown_observation"
+note = "outcome"
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "Unknown: the observation is incomplete (2×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+text = "Someone you trust gets in touch: Contact confirmed; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/no-answer-after-a-ride/"
+text = "No answer after a motorcycle ride: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/friend-confirmation/"
+text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/contact-outage/"
+text = "Contact outage: unknown, not escalation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/evening-walk-home/"
+text = "An evening walk home: one notice and nothing more: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-risky-meeting/"
+text = "A risky meeting: when you do not check in afterwards: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-safe-departure/"
+text = "A safe departure: a checkpoint and two helpers: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/stolen-or-seized-phone/"
+text = "A seized phone: its key can no longer reassure: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/forged-reassurance/"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/cut-off-from-communication/"
+text = "Cut off from communication: an outage is not silence: The simulated notice ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A safe stop of the plan until the principal authorizes a new revision."
+text = "pause"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The window ended without a confirmation, and every required channel was shown to be healthy and complete for the whole window."
+text = "verified silence (`elapsed`)"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "unknown-is-not-silence · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "Time to reply (29×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The principal's deliberate signed answer to a fresh challenge, received within the window; neither activity nor an opened link is one."
+text = "confirmation"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "unknown-is-not-silence · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 1011
 name = "settled"
@@ -808,17 +2816,17 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of a [window](/grand-finale/en/glossary/#window) without [confirmation](/grand-finale/en/glossary/#confirmation)."
+text = "The end of a [window](/en/glossary/#window) without [confirmation](/en/glossary/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "At least `min_healthy_channels` [channels](/grand-finale/en/glossary/#channel) have continuous healthy-and-complete reports over the whole window and no outage report."
+text = "At least `min_healthy_channels` [channels](/en/glossary/#channel) have continuous healthy-and-complete reports over the whole window and no outage report."
 
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the [effect](/grand-finale/en/glossary/#action)."
+text = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the [effect](/en/glossary/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -828,7 +2836,7 @@ text = "The end of the window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`elapsed` ([verified silence](/grand-finale/en/glossary/#verified-silence)) or `unknown` ([pause](/grand-finale/en/glossary/#pause))."
+text = "`elapsed` ([verified silence](/en/glossary/#verified-silence)) or `unknown` ([pause](/en/glossary/#pause))."
 
 [[extra.table]]
 key = "exceptions"

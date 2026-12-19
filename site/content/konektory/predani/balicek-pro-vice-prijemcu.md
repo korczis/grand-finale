@@ -96,7 +96,7 @@ Rozdělit věci mezi lidi zní jako práce na chvilku. Zkus to v neděli s oprav
 
 Nejde o pořádek, jde o vztahy. Balíček pro více lidí je vlastně několik rozhovorů, které jednou proběhnou bez tebe. Každá obálka musí obstát sama, protože její čtenář nemusí mít koho se zeptat.
 
-Pak přijdou další týdny a obálky stárnou různě rychle. Vzpomínky v dopise dceři platí i za mnoho let, rady v něm ne. Pokyny k firmě jsou po změně účetního na nic. Nekontroluj je proto všechny stejně často. Tu, která mluví o penězích nebo o provozu, otevři po každé větší změně. A kdykoli se změní příjemce, potřebuje [plán nový podpis](/grand-finale/akce/upravit-plan/), i když ses ostatních částí ani nedotkl."""
+Pak přijdou další týdny a obálky stárnou různě rychle. Vzpomínky v dopise dceři platí i za mnoho let, rady v něm ne. Pokyny k firmě jsou po změně účetního na nic. Nekontroluj je proto všechny stejně často. Tu, která mluví o penězích nebo o provozu, otevři po každé větší změně. A kdykoli se změní příjemce, potřebuje [plán nový podpis](/akce/upravit-plan/), i když ses ostatních částí ani nedotkl."""
 id = "article-day"
 title = "Tři obálky na kuchyňském stole"
 
@@ -104,9 +104,9 @@ title = "Tři obálky na kuchyňském stole"
 body = """
 Počítej s tím, že si to řeknou. Šifrování zabrání tomu, aby si Lea otevřela cizí část. Nezabrání větě „a co jsi dostal ty?“ u nedělního oběda. Když si představíš všechny příjemce u jednoho stolu a nic tě nezamrazí, je balíček správná volba. Když ano, nepomůže lepší zámek, ale věta navíc v každé obálce, nebo rozhovor ještě dnes.
 
-Pro jednoho člověka balíček nepotřebuješ. Když má vše převzít nástupce, sedne líp [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/), kde hesla i návod zůstanou pohromadě. Dopisy, které nemají s ničím jiným spojitost, nech jako [samostatné osobní dopisy](/grand-finale/konektory/predani/osobni-dopisy/).
+Pro jednoho člověka balíček nepotřebuješ. Když má vše převzít nástupce, sedne líp [balíček pro obnovu](/konektory/predani/balicek-pro-obnovu/), kde hesla i návod zůstanou pohromadě. Dopisy, které nemají s ničím jiným spojitost, nech jako [samostatné osobní dopisy](/konektory/predani/osobni-dopisy/).
 
-A teď to, co dnešní verze neumí. Jeden [účinek](/grand-finale/slovnik/#action) předává jeden dokument. Když v [plánu](/grand-finale/slovnik/#plan) uvedeš dva příjemce, jako je redaktor a právník u [Petřina důvěrného balíku](/grand-finale/scenare/predani-duverneho-balicku/), dostanou v simulaci oba totéž. Návrh počítá s tím, že celý balíček dostanou všichni a každý otevře jen svou část, jenže šifrování ještě hotové není. Různé části by proto dnes znamenaly několik plánů, každý se svými výzvami a přáteli. To je cena, kterou si rozmysli dřív, než začneš krájet."""
+A teď to, co dnešní verze neumí. Jeden [účinek](/slovnik/#action) předává jeden dokument. Když v [plánu](/slovnik/#plan) uvedeš dva příjemce, jako je redaktor a právník u [Petřina důvěrného balíku](/scenare/predani-duverneho-balicku/), dostanou v simulaci oba totéž. Návrh počítá s tím, že celý balíček dostanou všichni a každý otevře jen svou část, jenže šifrování ještě hotové není. Různé části by proto dnes znamenaly několik plánů, každý se svými výzvami a přáteli. To je cena, kterou si rozmysli dřív, než začneš krájet."""
 id = "article-choose"
 title = "Co se stane, až si to řeknou?"
 
@@ -114,7 +114,7 @@ title = "Co se stane, až si to řeknou?"
 body = """
 Tomáš uložil fotky na disk a zamkl ho heslem. Disk patří k Leině části. Heslo si poznamenal mezi ostatní hesla, a ta jsou v Ondrově části, protože se týkají firmy. Každá obálka je v pořádku a zašifrovaná pro správného člověka. Lea má přesto v ruce krabičku, která nejde otevřít, a Ondra řádek, u kterého neví, k čemu je.
 
-Jestli spolu ti dva vycházejí, vyřeší to telefonát. Jestli ne, stala se z fotek záminka ke sporu. A jakmile je balíček předaný, autor už nic nedoplní. Plán v tu chvíli končí a pozdní [odvolání](/grand-finale/slovnik/#stand-down) [nic nevezme zpět](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+Jestli spolu ti dva vycházejí, vyřeší to telefonát. Jestli ne, stala se z fotek záminka ke sporu. A jakmile je balíček předaný, autor už nic nedoplní. Plán v tu chvíli končí a pozdní [odvolání](/slovnik/#stand-down) [nic nevezme zpět](/pravidla/ochranna-lhuta-a-odvolani/).
 
 Takovou vazbu uvidíš jen tak, že každou část dáš přečíst někomu, kdo ty ostatní nezná. Popros ho, ať ti řekne, co by s ní udělal. Kde se zeptá „a kde je heslo?“, máš nález. Stejným způsobem objevíš i člověka, na kterého jsi zapomněl. Syn, který nedostane nic, si z toho něco vyvodí, i když to byla jen nepozornost. Dát mu obálku s jedinou větou je lepší než ho nechat hádat."""
 id = "article-trouble"
@@ -126,7 +126,7 @@ Skutečné šifrované části dnes neodejdou nikam, všechno se jen simuluje. N
 
 K tomu, co zůstane, připiš první větu, kterou si dotyčný přečte. Nemá začínat heslem ani číslem účtu. Stačí: „Tohle je pro tebe, nespěchá to, a kdybys něčemu nerozuměl, zavolej Evě.“
 
-Pak si přehraj [cestu Janina archivu k bratrovi](/grand-finale/simulace/predani-digitalniho-archivu/). Všimni si dcery, která v plánu má dopis, a přesto nedostane nic. Přesně tak dopadne část, kterou jen napíšeš na seznam a nespojíš s žádným krokem. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou teprve návrh. Než začneš vybírat lidi, přečti si s nimi, co obnáší být [příjemcem](/grand-finale/lide/prijemce/). Někdo z nich možná řekne, že svou část nechce, a to je lepší vědět dnes."""
+Pak si přehraj [cestu Janina archivu k bratrovi](/simulace/predani-digitalniho-archivu/). Všimni si dcery, která v plánu má dopis, a přesto nedostane nic. Přesně tak dopadne část, kterou jen napíšeš na seznam a nespojíš s žádným krokem. [Vlastní podmínky pro každou věc](/funkce/samostatne-podminky-ucinku/) jsou teprve návrh. Než začneš vybírat lidi, přečti si s nimi, co obnáší být [příjemcem](/lide/prijemce/). Někdo z nich možná řekne, že svou část nechce, a to je lepší vědět dnes."""
 id = "article-today"
 title = "Zmenši balíček, než ho zabalíš"
 

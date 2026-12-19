@@ -82,16 +82,16 @@ a = "Sotva. U takového účtu drží klíč burza, ty máš jen přihlášení.
 q = "Může za mě odpovídat peněženka vedená u burzy?"
 
 [[extra.article.questions]]
-a = "Pak okno nepotvrdí, i když jsi ji odeslal včas. Až ji plán přijme, může [cyklus](/grand-finale/slovnik/#cycle) ještě zastavit, pokud neskončila [ochranná lhůta](/grand-finale/slovnik/#hold). Nespoléhej na to a nečekej na ni naprázdno: když zápis dlouho visí, odpověz druhou cestou."
+a = "Pak okno nepotvrdí, i když jsi ji odeslal včas. Až ji plán přijme, může [cyklus](/slovnik/#cycle) ještě zastavit, pokud neskončila [ochranná lhůta](/slovnik/#hold). Nespoléhej na to a nečekej na ni naprázdno: když zápis dlouho visí, odpověz druhou cestou."
 q = "Co když odpověď uvízne ve frontě až do konce okna?"
 
 [[extra.article.sections]]
 body = """
-Tomáš má hardwarovou peněženku v zásuvce pod tiskárnou. Když se [plán](/grand-finale/slovnik/#plan) zeptá, vytáhne ji, připojí, na malém displeji si přečte, co podepisuje, a potvrdí to tlačítkem. Pak zpráva čeká, až si ji síť vezme. Jednou je to za okamžik, jindy se mezitím stihne navečeřet. [Okno](/grand-finale/slovnik/#window) má ve vzorovém plánu 7 dní, takže i pomalý večer se do něj vejde.
+Tomáš má hardwarovou peněženku v zásuvce pod tiskárnou. Když se [plán](/slovnik/#plan) zeptá, vytáhne ji, připojí, na malém displeji si přečte, co podepisuje, a potvrdí to tlačítkem. Pak zpráva čeká, až si ji síť vezme. Jednou je to za okamžik, jindy se mezitím stihne navečeřet. [Okno](/slovnik/#window) má ve vzorovém plánu 7 dní, takže i pomalý večer se do něj vejde.
 
 Dvě drobnosti ho přesto můžou zaskočit. Na adrese musí ležet trochu peněz, jinak není z čeho zaplatit zápis. A poplatek se mění: co loni stačilo na deset odpovědí, nemusí letos stačit na tři. Prázdná adresa neumí odpovědět ani s tím nejlepším klíčem.
 
-Displej si přitom zaslouží víc pozornosti než cena. Podpis v peněžence může znamenat „jsem tu“, ale i souhlas s převodem peněz. Kdo odklepává bez čtení, osvojí si zvyk, na který podvodníci čekají. [Vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) je tady i obrana vlastního účtu."""
+Displej si přitom zaslouží víc pozornosti než cena. Podpis v peněžence může znamenat „jsem tu“, ale i souhlas s převodem peněz. Kdo odklepává bez čtení, osvojí si zvyk, na který podvodníci čekají. [Vědomá odpověď](/pravidla/vedome-potvrzeni/) je tady i obrana vlastního účtu."""
 id = "article-day"
 title = "Drobné na poplatek a pohled na displej"
 
@@ -99,7 +99,7 @@ title = "Drobné na poplatek a pohled na displej"
 body = """
 Zkus na to odpovědět konkrétně, jménem nebo aspoň funkcí. Jestli tě nikdo takový nenapadá, blockchain nepotřebuješ. Jeho jediná opravdová výhoda je, že nemá provozovatele, kterému by šlo zavolat a nechat tě odstřihnout. Všechno ostatní na něm je nevýhoda: poplatky, čekání a hlavně to, že se zápis nedá vzít zpátky.
 
-Stejně silný důkaz dá [podpis přes PGP](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/). Je zadarmo, pošleš ho kudykoli a nikde po něm nezůstane veřejná [stopa](/grand-finale/slovnik/#trace). Obyčejný [e-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) sice někdo provozuje, ale vypadne spíš na hodiny než navždy. A pozor na častý omyl: když ti doma nejde internet, nedostaneš se ani na blockchain. Chrání před vypnutím služby, ne před vypnutím tvého připojení.
+Stejně silný důkaz dá [podpis přes PGP](/konektory/detekce/vyzva-podepsana-pgp/). Je zadarmo, pošleš ho kudykoli a nikde po něm nezůstane veřejná [stopa](/slovnik/#trace). Obyčejný [e-mail](/konektory/detekce/potvrzeni-e-mailem/) sice někdo provozuje, ale vypadne spíš na hodiny než navždy. A pozor na častý omyl: když ti doma nejde internet, nedostaneš se ani na blockchain. Chrání před vypnutím služby, ne před vypnutím tvého připojení.
 
 Kdo tedy zbývá? Člověk, který peněženku používá každý týden, umí s poplatky a má důvod počítat s tím, že mu někdo zavře účty. Pro něj je to rozumná záloha. Pro všechny ostatní je to spíš zajímavá hračka než cesta, na které má stát plán."""
 id = "article-choose"
@@ -109,19 +109,19 @@ title = "Kdo by ti chtěl vypnout ostatní cesty?"
 body = """
 Tomáš chce být opatrný. Založí si novou adresu, kterou nikde nezveřejní, a bude z ní jen odpovídat. Potom na ni pošle trochu peněz na poplatky. Ze své hlavní peněženky, odkud taky. Tím obě adresy spojil převodem, který si může najít kdokoli, a žádným dalším krokem to neodčiní.
 
-Komu na tom záleží? Třeba někomu, kdo Tomášovi jednou zaplatil za práci, a zná proto jeho hlavní adresu. Odtud dojde k té druhé a najde na ní zápis za zápisem v pravidelném rytmu. Nemusí rozumět obsahu. Stačí mu vidět, že poslední zápis chybí. O Tomášově mlčení se tak může dozvědět cizí člověk dřív než [přátelé](/grand-finale/slovnik/#friend), kterých se plán teprve zeptá.
+Komu na tom záleží? Třeba někomu, kdo Tomášovi jednou zaplatil za práci, a zná proto jeho hlavní adresu. Odtud dojde k té druhé a najde na ní zápis za zápisem v pravidelném rytmu. Nemusí rozumět obsahu. Stačí mu vidět, že poslední zápis chybí. O Tomášově mlčení se tak může dozvědět cizí člověk dřív než [přátelé](/slovnik/#friend), kterých se plán teprve zeptá.
 
-Zjistíš to, jen když si cestu projdeš sám, od hlavní adresy ven. Pokud vede až k odpovědím, dá se už jen zmírnit škoda: vzít jinou cestu a [podepsat novou verzi plánu](/grand-finale/akce/upravit-plan/). Minulé zápisy zůstanou, kde jsou. Proto se tahle otázka řeší před prvním vkladem, ne po něm. Co z takových stop umí vyčíst protivník, shrnuje [model hrozeb](/grand-finale/architektura/model-hrozeb/)."""
+Zjistíš to, jen když si cestu projdeš sám, od hlavní adresy ven. Pokud vede až k odpovědím, dá se už jen zmírnit škoda: vzít jinou cestu a [podepsat novou verzi plánu](/akce/upravit-plan/). Minulé zápisy zůstanou, kde jsou. Proto se tahle otázka řeší před prvním vkladem, ne po něm. Co z takových stop umí vyčíst protivník, shrnuje [model hrozeb](/architektura/model-hrozeb/)."""
 id = "article-trouble"
 title = "Prozradí tě první vklad"
 
 [[extra.article.sections]]
 body = """
-Blockchain plán nesleduje a odpověď, která by po něm přišla, zatím ani nesimuluje. Nikam proto nic neposílej a nezakládej adresu kvůli plánu. Nejužitečnější pokus je zadarmo: otevři veřejný prohlížeč, zadej svou dosavadní adresu a zkus z ní poznat sám sebe. Kdy býváš vzhůru? Kdy chodí výplata? Kolikrát ses odmlčel? Pokud tě to znejistí, máš odpověď i na otázku, jestli tudy posílat [potvrzení](/grand-finale/slovnik/#confirmation). Provozovatel prohlížeče ale může vidět, odkud se kdo na kterou adresu ptá. Máš-li důvod se skrývat, adresu do něj nepiš.
+Blockchain plán nesleduje a odpověď, která by po něm přišla, zatím ani nesimuluje. Nikam proto nic neposílej a nezakládej adresu kvůli plánu. Nejužitečnější pokus je zadarmo: otevři veřejný prohlížeč, zadej svou dosavadní adresu a zkus z ní poznat sám sebe. Kdy býváš vzhůru? Kdy chodí výplata? Kolikrát ses odmlčel? Pokud tě to znejistí, máš odpověď i na otázku, jestli tudy posílat [potvrzení](/slovnik/#confirmation). Provozovatel prohlížeče ale může vidět, odkud se kdo na kterou adresu ptá. Máš-li důvod se skrývat, adresu do něj nepiš.
 
-Pak si pusť [týden, kdy za Tomáše běžely jen automaty](/grand-finale/simulace/aktivita-neni-potvrzeni/). Po 4 dnech v něm proběhne transakce, plán ji zapíše a nic z ní nevyvodí. Platba odešla, a přesto se nikdo neozval. Proč je to správně, říká pravidlo, že [aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/).
+Pak si pusť [týden, kdy za Tomáše běžely jen automaty](/simulace/aktivita-neni-potvrzeni/). Po 4 dnech v něm proběhne transakce, plán ji zapíše a nic z ní nevyvodí. Platba odešla, a přesto se nikdo neozval. Proč je to správně, říká pravidlo, že [aktivita není potvrzení](/pravidla/aktivita-neni-potvrzeni/).
 
-Jestli tě na blockchainu láká hlavně nezávislost na cizí firmě, nemusíš kvůli ní nic zveřejňovat. Podobnou otázku řeší [lidé, kteří si služby provozují sami](/grand-finale/pro-koho/integratori/), a jejich odpovědi se obejdou bez peněženky."""
+Jestli tě na blockchainu láká hlavně nezávislost na cizí firmě, nemusíš kvůli ní nic zveřejňovat. Podobnou otázku řeší [lidé, kteří si služby provozují sami](/pro-koho/integratori/), a jejich odpovědi se obejdou bez peněženky."""
 id = "article-today"
 title = "Podívej se na sebe zvenku"
 

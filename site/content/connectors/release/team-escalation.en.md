@@ -88,19 +88,19 @@ q = "Should the message say who could not reach me?"
 body = """
 In an office an empty chair can be seen. In a team where everyone works from somewhere else, a missing person looks just like one who is finally concentrating. On Monday he does not answer a question, on Tuesday somebody excuses him because he is probably on leave. On Thursday it turns out that a job has been lying untouched.
 
-Such a team does not lack concern, it lacks an agreement on who should ask. Everybody noticed something, and everybody assumed the manager knew. An alert from the [plan](/grand-finale/en/glossary/#plan) would turn this into one clear thing for one person.
+Such a team does not lack concern, it lacks an agreement on who should ask. Everybody noticed something, and everybody assumed the manager knew. An alert from the [plan](/en/glossary/#plan) would turn this into one clear thing for one person.
 
-It might read like this: "Do not pass this on. Vít has not answered his plan and his [friends](/grand-finale/en/glossary/#friend) could not reach him. We do not know why and draw no conclusion from it. Please take over his shift and ring Eva, who is in touch with the family." It should [hold](/grand-finale/en/glossary/#hold) nothing more. The [notice for Mai's sister](/grand-finale/en/use-cases/evening-walk-home/) rests on the same restraint, only it is meant for home and not for work. In an ordinary week the team sees neither, and Vít simply answers."""
+It might read like this: "Do not pass this on. Vít has not answered his plan and his [friends](/en/glossary/#friend) could not reach him. We do not know why and draw no conclusion from it. Please take over his shift and ring Eva, who is in touch with the family." It should [hold](/en/glossary/#hold) nothing more. The [notice for Mai's sister](/en/use-cases/evening-walk-home/) rests on the same restraint, only it is meant for home and not for work. In an ordinary week the team sees neither, and Vít simply answers."""
 id = "article-day"
 title = "In a remote team nobody notices the silence"
 
 [[extra.article.sections]]
 body = """
-Choose the recipients by that. A colleague who can take over a shift, ring the family or move a deadline belongs on the list. One who would only be frightened does not. If the whole [channel](/grand-finale/en/glossary/#channel) needs to know, there is [a message to a shared channel](/grand-finale/en/connectors/release/team-notification/). But that gets to everyone who happens to be in it, the contractor included. And if somebody should pick up the phone and look for you, that is not a job for the team but [a plea to your emergency contact](/grand-finale/en/connectors/release/emergency-escalation/).
+Choose the recipients by that. A colleague who can take over a shift, ring the family or move a deadline belongs on the list. One who would only be frightened does not. If the whole [channel](/en/glossary/#channel) needs to know, there is [a message to a shared channel](/en/connectors/release/team-notification/). But that gets to everyone who happens to be in it, the contractor included. And if somebody should pick up the phone and look for you, that is not a job for the team but [a plea to your emergency contact](/en/connectors/release/emergency-escalation/).
 
 Do not expect the team to be the first to know. In today's version the plan may send a text of your own only after the same road as a document. In the sample plan that means 7 days of silence, the signatures of two of the three friends and agreement of the servers. Then the hold still has to run. Only a private notice with fixed wording, like Mai's, does without friends.
 
-Besides, [one cycle does one thing at most](/grand-finale/en/features/separate-effect-conditions/). Alerting the team and later handing over operations cannot be done in a single plan today, you need two. For a service that fails at night this is no use at all, that is what monitoring is for."""
+Besides, [one cycle does one thing at most](/en/features/separate-effect-conditions/). Alerting the team and later handing over operations cannot be done in a single plan today, you need two. For a service that fails at night this is no use at all, that is what monitoring is for."""
 id = "article-choose"
 title = "Which of them can act straight away?"
 
@@ -108,9 +108,9 @@ title = "Which of them can act straight away?"
 body = """
 The message goes to three people. One of them is worried about you, so they send it to a group and ask whether anybody knows anything. From there somebody takes a photo of it. By evening a customer knows, and the next day your teenage daughter asks why a stranger is writing about it online.
 
-None of them meant any harm. And you may be sitting on a train with no signal, or dealing with something that is yours alone: a treatment, a separation, an interview elsewhere. When you return the whole company is talking about you, and it cannot be undone. You can stop the message until [the hold ends](/grand-finale/en/rules/hold-and-stand-down/). What people add to it in their own minds is beyond your reach.
+None of them meant any harm. And you may be sitting on a train with no signal, or dealing with something that is yours alone: a treatment, a separation, an interview elsewhere. When you return the whole company is talking about you, and it cannot be undone. You can stop the message until [the hold ends](/en/rules/hold-and-stand-down/). What people add to it in their own minds is beyond your reach.
 
-So test the text on the worst reader. Imagine it printed out next to the lift: does it give away where you are, whom you talk to or what is probably going on? Then shorten it. Anyone working in places where such a sentence might endanger somebody should also read the page about [areas where connections fail](/grand-finale/en/for/conflict-zones/). There every extra word is a risk for people who know nothing of the plan."""
+So test the text on the worst reader. Imagine it printed out next to the lift: does it give away where you are, whom you talk to or what is probably going on? Then shorten it. Anyone working in places where such a sentence might endanger somebody should also read the page about [areas where connections fail](/en/for/conflict-zones/). There every extra word is a risk for people who know nothing of the plan."""
 id = "article-trouble"
 title = "A colleague forwards it, meaning well"
 
@@ -120,7 +120,7 @@ Today the plan sends nothing to any team tool, it only simulates. But you can wr
 
 The same conversation settles ordinary illness too. Agree by when each of you shows up in the morning, who asks if somebody does not, and when you ring their home. That does not wait for a plan, and a plan could never do it fast enough.
 
-Finally go through [the run with the family archive](/grand-finale/en/simulate/digital-archive-handover/) together, and in place of the handover picture your message. Notice how long the road to it is. How much will the team find out by itself before that? If it is nearly everything, you need no alert, and the agreement about mornings is enough. How to prepare such a rehearsal properly is described in the lesson on [practising a plan](/grand-finale/en/academy/rehearse-and-review/)."""
+Finally go through [the run with the family archive](/en/simulate/digital-archive-handover/) together, and in place of the handover picture your message. Notice how long the road to it is. How much will the team find out by itself before that? If it is nearly everything, you need no alert, and the agreement about mornings is enough. How to prepare such a rehearsal properly is described in the lesson on [practising a plan](/en/academy/rehearse-and-review/)."""
 id = "article-today"
 title = "Send the message yourself, marked as a rehearsal"
 

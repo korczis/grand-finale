@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "duress-reply"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 1 day to answer", "The duress reply signed with his key, bound to this challenge", "Two of three nodes agreeing", "A [hold](/grand-finale/en/glossary/#hold) of 1 hour"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 1 day to answer", "The duress reply signed with his key, bound to this challenge", "Two of three nodes agreeing", "A [hold](/en/glossary/#hold) of 1 hour"]
 kind = "use_case"
 lang = "en"
 og_alt = "A reply under duress: the phone shows a confirmation – A Grand Finale card picturing the made-up people the page is for: Vašek signs the duress reply and his phone shows a confirmation. A later…"
 og_image = "social/en/use-case-duress-reply.jpg"
-outcome = "The ordinary reply is recorded as a [stand-down](/grand-finale/en/glossary/#stand-down) that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
+outcome = "The ordinary reply is recorded as a [stand-down](/en/glossary/#stand-down) that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
 path = "en/use-cases/a-reply-under-duress/"
 readers = ["human-rights-defenders"]
 recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben receive nothing; only their signatures would stop the notice. No document moves and nothing is published."
@@ -112,23 +112,23 @@ q = "What will my sister learn?"
 
 [[extra.article.sections]]
 body = """
-This run is decided by the first message, not the second. At eleven in the morning Vašek signs in Git the reply he agreed in advance for duress. His [cycle closes](/grand-finale/en/glossary/#complete) as confirmed, and his phone shows what it shows after an ordinary reply. Apart from it, outside what Vašek sees, a sealed track opens. That track leads to the notice.
+This run is decided by the first message, not the second. At eleven in the morning Vašek signs in Git the reply he agreed in advance for duress. His [cycle closes](/en/glossary/#complete) as confirmed, and his phone shows what it shows after an ordinary reply. Apart from it, outside what Vašek sees, a sealed track opens. That track leads to the notice.
 
-Half an hour on, Vašek signs the ordinary reply as well. It reads like "all is well". An ordinary [plan](/grand-finale/en/glossary/#plan) would react simply: Vašek has answered, the alarm is over. This plan does not see it that way. Whoever forced the first reply out of Vašek can just as easily force the second. So the plan records the second message as a stand-down. And on the sealed track, a stand-down counts only when two people Vašek chose in advance back it.
+Half an hour on, Vašek signs the ordinary reply as well. It reads like "all is well". An ordinary [plan](/en/glossary/#plan) would react simply: Vašek has answered, the alarm is over. This plan does not see it that way. Whoever forced the first reply out of Vašek can just as easily force the second. So the plan records the second message as a stand-down. And on the sealed track, a stand-down counts only when two people Vašek chose in advance back it.
 
-That is the whole point. The second message erases nothing. Both had to be signed. A code from SMS or e-mail would not count here at all, because anyone who holds the plan can compute it. Both messages also passed the same check: [being tied to one challenge](/grand-finale/en/rules/evidence-binding/), one [cycle](/grand-finale/en/glossary/#cycle) and one plan."""
+That is the whole point. The second message erases nothing. Both had to be signed. A code from SMS or e-mail would not count here at all, because anyone who holds the plan can compute it. Both messages also passed the same check: [being tied to one challenge](/en/rules/evidence-binding/), one [cycle](/en/glossary/#cycle) and one plan."""
 id = "article-point"
 title = "Two messages in half an hour"
 
 [[extra.article.sections]]
 body = """
-After the first message the plan knew one thing: a signed duress reply had come, and it belonged to this challenge. It did not know where Vašek was, who was with him or what was going on. It still does not know. So it claims none of that to anyone. For Vašek's own cycle the reply works as a [deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/), which is why the cycle closed. The sealed track reads it differently.
+After the first message the plan knew one thing: a signed duress reply had come, and it belonged to this challenge. It did not know where Vašek was, who was with him or what was going on. It still does not know. So it claims none of that to anyone. For Vašek's own cycle the reply works as a [deliberate confirmation](/en/rules/deliberate-confirmation/), which is why the cycle closed. The sealed track reads it differently.
 
-Right after accepting the reply, the plan noted that only a stand-down with Ana's and Ben's signatures would stop the notice. It asked three nodes, and two of them signed an hour after Vašek's reply. [The agreement of the nodes](/grand-finale/en/rules/node-agreement/) keeps a single attacked machine from starting or hiding anything.
+Right after accepting the reply, the plan noted that only a stand-down with Ana's and Ben's signatures would stop the notice. It asked three nodes, and two of them signed an hour after Vašek's reply. [The agreement of the nodes](/en/rules/node-agreement/) keeps a single attacked machine from starting or hiding anything.
 
-Then a hold of 1 hour ran. It is short on purpose: this is a message to two people close to him, not the handover of a document. Nor does it need a [friends' quorum](/grand-finale/en/glossary/#quorum) the way a bundle handover does, because the notice hands nothing over. During the hold neither Ana nor Ben came forward. It is worth comparing how [a hold and a stand-down](/grand-finale/en/rules/hold-and-stand-down/) behave elsewhere.
+Then a hold of 1 hour ran. It is short on purpose: this is a message to two people close to him, not the handover of a document. Nor does it need a [friends' quorum](/en/glossary/#quorum) the way a bundle handover does, because the notice hands nothing over. During the hold neither Ana nor Ben came forward. It is worth comparing how [a hold and a stand-down](/en/rules/hold-and-stand-down/) behave elsewhere.
 
-Ana and Ben are in the plan as [people Vašek trusts](/grand-finale/en/features/trusted-contacts/). Each has a key of their own. Their signature does not say that Vašek is safe. It says only that they spoke to him."""
+Ana and Ben are in the plan as [people Vašek trusts](/en/features/trusted-contacts/). Each has a key of their own. Their signature does not say that Vašek is safe. It says only that they spoke to him."""
 id = "article-reasons"
 title = "What the plan knew and what it did not presume"
 
@@ -140,9 +140,9 @@ The flatmate is in the plan on purpose. He lives with Vašek, knows his day and 
 
 Ana and Ben received no message. The plan does not write to them to call Vašek. All it knows of them is that their signatures could stop the notice.
 
-The man waiting for Vašek saw on the phone a confirmed cycle, the same as after an ordinary reply. That is no certainty, though. Anyone with Vašek's phone and a copy of the plan learns from the sent message which reply it was: they check its signature against both possible texts. Someone who watches his sister may notice that something happened. How such fear feels to people who help others is covered on the page for [human rights defenders](/grand-finale/en/for/human-rights-defenders/).
+The man waiting for Vašek saw on the phone a confirmed cycle, the same as after an ordinary reply. That is no certainty, though. Anyone with Vašek's phone and a copy of the plan learns from the sent message which reply it was: they check its signature against both possible texts. Someone who watches his sister may notice that something happened. How such fear feels to people who help others is covered on the page for [human rights defenders](/en/for/human-rights-defenders/).
 
-Vašek can read the sealed record of the track later. Why each thing was recorded is explained on the page about [a refusal explained](/grand-finale/en/feedback/refusal-explained/)."""
+Vašek can read the sealed record of the track later. Why each thing was recorded is explained on the page about [a refusal explained](/en/feedback/refusal-explained/)."""
 id = "article-seen"
 title = "What reached whose hands"
 
@@ -150,25 +150,25 @@ title = "What reached whose hands"
 body = """
 One change would have been enough. Had Ana and Ben both signed during the hold that they had spoken to Vašek, the notice would have stopped. Had only Ana signed, it would not have been enough. The plan wants both, because one person can be wrong, or can be under pressure too.
 
-A forged reply would also have ended it differently. Had the duress reply been signed for another challenge, the plan would have refused it. It would equally have refused a duress reply that came as an SMS code instead of a signature. Only the ordinary reply, which came in correctly, would then have counted, and the cycle would have closed quietly. What the plan checks in every message is described under [evidence verification](/grand-finale/en/features/evidence-verification/).
+A forged reply would also have ended it differently. Had the duress reply been signed for another challenge, the plan would have refused it. It would equally have refused a duress reply that came as an SMS code instead of a signature. Only the ordinary reply, which came in correctly, would then have counted, and the cycle would have closed quietly. What the plan checks in every message is described under [evidence verification](/en/features/evidence-verification/).
 
 Had Vašek not answered at all, and had no way been verifiable, the plan would have paused and told nobody anything. Nodes that disagree in both rounds would have paused the sealed track, and no notice would have been raised.
 
 And if Vašek had signed nothing but the ordinary reply? Then the cycle closes and nobody learns anything. That is good when Vašek is fine. But it is also exactly what whoever is pressing him would want. The plan cannot see the difference. It sees only which reply Vašek signed.
 
-How a valid late reply stops a plan with no duress in it is shown in [a late reply](/grand-finale/en/use-cases/late-reply/). How the same mechanism guards the protection itself, when someone forces you to switch it off, is shown in [a forced switch-off](/grand-finale/en/use-cases/forced-to-switch-protection-off/)."""
+How a valid late reply stops a plan with no duress in it is shown in [a late reply](/en/use-cases/late-reply/). How the same mechanism guards the protection itself, when someone forces you to switch it off, is shown in [a forced switch-off](/en/use-cases/forced-to-switch-protection-off/)."""
 id = "article-otherwise"
 title = "If both friends had come forward"
 
 [[extra.article.sections]]
 body = """
-Start with the reply for duress. Signing it must take no more effort than signing the ordinary one, or you will not send it in an emergency. But you must not mix them up, because a mistake starts a notice that can be stopped only with your [friends](/grand-finale/en/glossary/#friend)' help. The challenge comes [regularly](/grand-finale/en/features/regular-check-ins/), so you can practise both replies calmly.
+Start with the reply for duress. Signing it must take no more effort than signing the ordinary one, or you will not send it in an emergency. But you must not mix them up, because a mistake starts a notice that can be stopped only with your [friends](/en/glossary/#friend)' help. The challenge comes [regularly](/en/features/regular-check-ins/), so you can practise both replies calmly.
 
-Then choose the recipients and talk to them. The notice will not tell them what to do, nor where you are. They must know that in advance. Ana and Ben matter just as much. Without them you cannot stop the notice, even if it was a mistake. When and how a plan can be stopped is gathered under the topic of [stopping](/grand-finale/en/topics/when-you-can-stop-it/).
+Then choose the recipients and talk to them. The notice will not tell them what to do, nor where you are. They must know that in advance. Ana and Ben matter just as much. Without them you cannot stop the notice, even if it was a mistake. When and how a plan can be stopped is gathered under the topic of [stopping](/en/topics/when-you-can-stop-it/).
 
-Do not expect more of the plan than it can do. It does not detect pressure, keeps nobody safe and sends nobody to you. Nor does it hide which reply you sent from whoever holds your phone and knows the plan. Why no system can notice pressure, and what follows from that, is explained in the [threat model](/grand-finale/en/architecture/threat-model/).
+Do not expect more of the plan than it can do. It does not detect pressure, keeps nobody safe and sends nobody to you. Nor does it hide which reply you sent from whoever holds your phone and knows the plan. Why no system can notice pressure, and what follows from that, is explained in the [threat model](/en/architecture/threat-model/).
 
-In this version nothing is sent, and the real [adapters](/grand-finale/en/glossary/#adapter) do nothing. One run has at most one [effect](/grand-finale/en/glossary/#action). You can [replay Vašek's whole run](/grand-finale/en/simulate/a-reply-under-duress/) and try what one friend's signature does and what two do. What the [simulation](/grand-finale/en/features/simulator/) shows and what not is explained separately."""
+In this version nothing is sent, and the real [adapters](/en/glossary/#adapter) do nothing. One run has at most one [effect](/en/glossary/#action). You can [replay Vašek's whole run](/en/simulate/a-reply-under-duress/) and try what one friend's signature does and what two do. What the [simulation](/en/features/simulator/) shows and what not is explained separately."""
 id = "article-yours"
 title = "How to set it up for yourself"
 

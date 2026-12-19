@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "account-takeover"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days by e-mail, SMS and in a Git repository, 7 days to answer", "Two valid answers to the same challenge, each on a different way", "The e-mail code the next day, a Git signature an hour later"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days by e-mail, SMS and in a Git repository, 7 days to answer", "Two valid answers to the same challenge, each on a different way", "The e-mail code the next day, a Git signature an hour later"]
 kind = "use_case"
 lang = "en"
 og_alt = "A taken-over account: one way is not enough – A Grand Finale card picturing the made-up people the page is for: Leoš's plan wants answers on two different ways. Whoever controls only his e-mail…"
 og_image = "social/en/use-case-account-takeover.jpg"
-outcome = "Only the second answer, on another way, [closes the cycle](/grand-finale/en/glossary/#complete) as confirmed. Neither the [friends](/grand-finale/en/glossary/#friend), the nodes nor the lawyer hear anything, and the next challenge goes out on [schedule](/grand-finale/en/glossary/#schedule)."
+outcome = "Only the second answer, on another way, [closes the cycle](/en/glossary/#complete) as confirmed. Neither the [friends](/en/glossary/#friend), the nodes nor the lawyer hear anything, and the next challenge goes out on [schedule](/en/glossary/#schedule)."
 path = "en/use-cases/taken-over-account/"
 readers = ["maintainers-founders"]
 recipients = "When Leoš answers on two ways, nobody receives anything. Otherwise, only after the friends sign, the nodes agree and the hold ends, may the plan hand a limited bundle of material to the lawyer alone (made up, simulated). Nobody else receives anything and nothing is published."
@@ -107,16 +107,16 @@ a = "No. It sees only a code or a signature and which way it came by. A report t
 q = "Does the plan notice that someone else took over my account?"
 
 [[extra.article.questions]]
-a = "Only the lawyer named in the plan. Before that must come [verified silence](/grand-finale/en/glossary/#verified-silence), two friends' signatures, the nodes' consent and a finished hold. The bundle is limited and made up today. Nothing is published and nobody else receives anything."
+a = "Only the lawyer named in the plan. Before that must come [verified silence](/en/glossary/#verified-silence), two friends' signatures, the nodes' consent and a finished hold. The bundle is limited and made up today. Nothing is published and nobody else receives anything."
 q = "Who can receive the bundle of material?"
 
 [[extra.article.sections]]
 body = """
-The answer that decides it comes an hour after the first. On Tuesday morning Leoš copies the code from his e-mail. The [plan](/grand-finale/en/glossary/#plan) accepts it but does not close the [cycle](/grand-finale/en/glossary/#cycle). It waits for another way. An hour later Leoš signs an answer in Git, and only this second way closes the cycle.
+The answer that decides it comes an hour after the first. On Tuesday morning Leoš copies the code from his e-mail. The [plan](/en/glossary/#plan) accepts it but does not close the [cycle](/en/glossary/#cycle). It waits for another way. An hour later Leoš signs an answer in Git, and only this second way closes the cycle.
 
 Why does that matter? A taken-over mailbox is one of the most common things that happen to people who publish code. Whoever gets into it sees the check-in and its code, and can answer. In an ordinary plan that would close the cycle and nobody would notice. Here it gains them one way out of the two needed.
 
-The plan counts ways, not answers. A second answer from the same mailbox would not help. That is why Leoš chose ways that do not fall together: he reads his mail on a laptop and keeps his signing key elsewhere. What the plan checks in every answer is described in the rule on a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/)."""
+The plan counts ways, not answers. A second answer from the same mailbox would not help. That is why Leoš chose ways that do not fall together: he reads his mail on a laptop and keeps his signing key elsewhere. What the plan checks in every answer is described in the rule on a [deliberate answer](/en/rules/deliberate-confirmation/)."""
 id = "article-point"
 title = "A second way, not a second answer"
 
@@ -124,11 +124,11 @@ title = "A second way, not a second answer"
 body = """
 The plan went only by what came to it signed or with a code:
 
-1. **Monday morning.** The check-in went out on all three ways: e-mail, text message and Git. A new cycle starts every 14 days; see [regular check-ins](/grand-finale/en/features/regular-check-ins/).
+1. **Monday morning.** The check-in went out on all three ways: e-mail, text message and Git. A new cycle starts every 14 days; see [regular check-ins](/en/features/regular-check-ins/).
 2. **Tuesday morning.** The right code for this cycle came from the e-mail. The plan recorded it as the first valid way. But one way is not enough, so it kept waiting.
 3. **An hour later.** A signature in Git came with Leoš's key, bound to the same check-in. That was another way, so the plan held two of the two it needs and closed the cycle.
 
-Why did it need no reports on the ways? Because it got what it wanted. Reports decide only when the [window](/grand-finale/en/glossary/#window) ends without two ways. Only then does the [rule on unknown states](/grand-finale/en/rules/unknown-is-not-silence/) apply: without proof that the ways worked, the plan stops. With such proof, it takes it as silence.
+Why did it need no reports on the ways? Because it got what it wanted. Reports decide only when the [window](/en/glossary/#window) ends without two ways. Only then does the [rule on unknown states](/en/rules/unknown-is-not-silence/) apply: without proof that the ways worked, the plan stops. With such proof, it takes it as silence.
 
 Why nothing more? The friends, the nodes and the lawyer come in only after silence. There was no silence here. The plan asked nobody and handed nothing over. The next check-in goes out on schedule in 14 days.
 
@@ -144,31 +144,31 @@ Ana, Ben and Cyril got nothing. A request to confirm would have come to them onl
 
 Leoš would learn of an attempt from a taken-over account only from the record. If he found a code there that he had not sent, that would be a reason to change his password and the ways in the plan. The plan locks nothing and warns nobody by itself.
 
-And whoever might control Leoš's e-mail? They would see the check-in and the code. So they would learn that a plan exists and roughly when it asks again. That is the price of e-mail as a way: it gives away the rhythm. But they gain nothing that could calm the plan or hurry it. The e-mail tells them nothing about the signature in Git. Why this split makes sense for people who look after code is covered on the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+And whoever might control Leoš's e-mail? They would see the check-in and the code. So they would learn that a plan exists and roughly when it asks again. That is the price of e-mail as a way: it gives away the rhythm. But they gain nothing that could calm the plan or hurry it. The e-mail tells them nothing about the signature in Git. Why this split makes sense for people who look after code is covered on the page for [maintainers and founders](/en/for/maintainers-and-founders/)."""
 id = "article-seen"
 title = "What each person saw and what stayed hidden"
 
 [[extra.article.sections]]
 body = """
-A single change is enough: the signature in Git does not come. The plan then holds only the code from the e-mail. If it gets no reports on the ways, the window ends as [unknown](/grand-finale/en/glossary/#unknown) and the plan stops. That is the run the page shows as refused. What a [pause](/grand-finale/en/glossary/#pause) means and how to get out of it is described under [plan paused](/grand-finale/en/feedback/plan-paused/).
+A single change is enough: the signature in Git does not come. The plan then holds only the code from the e-mail. If it gets no reports on the ways, the window ends as [unknown](/en/glossary/#unknown) and the plan stops. That is the run the page shows as refused. What a [pause](/en/glossary/#pause) means and how to get out of it is described under [plan paused](/en/feedback/plan-paused/).
 
-If reports come and show that every way worked, it is different. One valid answer out of the two needed counts as silence. The plan asks Ana, Ben and Cyril and gives them 3 days. If nobody signs, it stops. If two of them sign that they could not reach Leoš, the [friends' quorum](/grand-finale/en/rules/friends-quorum/) holds. Once two of the three nodes agree, a [hold](/grand-finale/en/glossary/#hold) of 24 hours runs. Then the lawyer gets the limited bundle, only simulated today. Leoš's signed [stand-down](/grand-finale/en/glossary/#stand-down) stops it until the hold ends.
+If reports come and show that every way worked, it is different. One valid answer out of the two needed counts as silence. The plan asks Ana, Ben and Cyril and gives them 3 days. If nobody signs, it stops. If two of them sign that they could not reach Leoš, the [friends' quorum](/en/rules/friends-quorum/) holds. Once two of the three nodes agree, a [hold](/en/glossary/#hold) of 24 hours runs. Then the lawyer gets the limited bundle, only simulated today. Leoš's signed [stand-down](/en/glossary/#stand-down) stops it until the hold ends.
 
-The third variant is a forgery. The second answer in Git carries a stranger's signature. The plan refuses it and is left with one way. You can [walk through every variant in the simulation](/grand-finale/en/simulate/taken-over-account/). How things go with a phone lost together with its key is shown in [a stolen phone](/grand-finale/en/use-cases/stolen-or-seized-phone/)."""
+The third variant is a forgery. The second answer in Git carries a stranger's signature. The plan refuses it and is left with one way. You can [walk through every variant in the simulation](/en/simulate/taken-over-account/). How things go with a phone lost together with its key is shown in [a stolen phone](/en/use-cases/stolen-or-seized-phone/)."""
 id = "article-otherwise"
 title = "If only one way had answered"
 
 [[extra.article.sections]]
 body = """
-Two ways help only if nobody can take them over at once. E-mail and SMS on one phone fall together. A code from a [check-in by e-mail](/grand-finale/en/connectors/detection/email-check-in/) and a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) made with a key on another device do not fall together so easily. [SMS](/grand-finale/en/connectors/detection/sms-check-in/) is a third option, but it shares the phone's fate.
+Two ways help only if nobody can take them over at once. E-mail and SMS on one phone fall together. A code from a [check-in by e-mail](/en/connectors/detection/email-check-in/) and a [signed commit](/en/connectors/detection/signed-git-commit/) made with a key on another device do not fall together so easily. [SMS](/en/connectors/detection/sms-check-in/) is a third option, but it shares the phone's fate.
 
-Count the cost. Every cycle takes two answers from you. If you answer on one way only while the ways work, the plan takes it as silence and asks the friends. Tell them in advance what such a request means. How the plan works with the people close to you is described under [trusted contacts](/grand-finale/en/features/trusted-contacts/).
+Count the cost. Every cycle takes two answers from you. If you answer on one way only while the ways work, the plan takes it as silence and asks the friends. Tell them in advance what such a request means. How the plan works with the people close to you is described under [trusted contacts](/en/features/trusted-contacts/).
 
 If you suspect the account is no longer yours, do not rely on it. You sign a stand-down with your key, not with your mail password. After a pause the plan waits for you or for a new signed version, perhaps with other ways.
 
 Think about what is in the bundle too. The plan holds it under a digest, so once signed nobody can quietly change it. Other content or another recipient means a new signed version of the plan. Put in only what the lawyer should really get, and nothing that could harm anyone else. None of it is published, even if everything else fails.
 
-Everything is a simulation today, and no real message goes out. The plan cannot tell who reads the e-mail, and it cannot detect whether someone forces you to answer. The [threat model](/grand-finale/en/architecture/threat-model/) lists what the plan can and cannot do against whom. What an answer really is, the topic of [confirmation](/grand-finale/en/topics/confirmation/) explains."""
+Everything is a simulation today, and no real message goes out. The plan cannot tell who reads the e-mail, and it cannot detect whether someone forces you to answer. The [threat model](/en/architecture/threat-model/) lists what the plan can and cannot do against whom. What an answer really is, the topic of [confirmation](/en/topics/confirmation/) explains."""
 id = "article-yours"
 title = "Two ways that do not fall together"
 

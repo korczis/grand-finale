@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "account-takeover"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní e-mailem, SMS a do Git repozitáře, na odpověď 7 dní", "Dvě platné odpovědi na tutéž výzvu, každá jinou cestou", "Kód z e-mailu druhý den, podpis v Gitu o hodinu později"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní e-mailem, SMS a do Git repozitáře, na odpověď 7 dní", "Dvě platné odpovědi na tutéž výzvu, každá jinou cestou", "Kód z e-mailu druhý den, podpis v Gitu o hodinu později"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Převzatý účet: jedna cesta nestačí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Leošův plán chce odpovědi dvěma různými cestami. Kdo ovládne jen jeho e-mail, cyklus sám…"
 og_image = "social/cs/use-case-account-takeover.jpg"
-outcome = "Až druhá odpověď jinou cestou [cyklus](/grand-finale/slovnik/#cycle) zavře jako potvrzený. [Přátelé](/grand-finale/slovnik/#friend), servery ani právník se nic nedozví a další výzva odejde podle [plánu](/grand-finale/slovnik/#plan)."
+outcome = "Až druhá odpověď jinou cestou [cyklus](/slovnik/#cycle) zavře jako potvrzený. [Přátelé](/slovnik/#friend), servery ani právník se nic nedozví a další výzva odejde podle [plánu](/slovnik/#plan)."
 path = "scenare/prevzaty-ucet/"
 readers = ["maintainers-founders"]
 recipients = "Když Leoš odpoví dvěma cestami, nikdo nic nedostane. Jinak smí plán až po podpisech přátel, shodě serverů a ochranné lhůtě předat jen právníkovi omezený balík podkladů (vymyšlený, simulace). Nikdo jiný nic nedostane a nic se nezveřejní."
@@ -107,7 +107,7 @@ a = "Ne. Vidí jen kód nebo podpis a to, kterou cestou přišly. Hlášení o p
 q = "Pozná plán, že můj účet převzal někdo jiný?"
 
 [[extra.article.questions]]
-a = "Jen právník uvedený v plánu. Předcházet tomu musí [ověřené ticho](/grand-finale/slovnik/#verified-silence), dva podpisy přátel, [shoda serverů](/grand-finale/slovnik/#node-agreement) a uplynulá ochranná lhůta. Balík je omezený a dnes vymyšlený. Nic se nezveřejňuje a nikdo jiný nedostane nic."
+a = "Jen právník uvedený v plánu. Předcházet tomu musí [ověřené ticho](/slovnik/#verified-silence), dva podpisy přátel, [shoda serverů](/slovnik/#node-agreement) a uplynulá ochranná lhůta. Balík je omezený a dnes vymyšlený. Nic se nezveřejňuje a nikdo jiný nedostane nic."
 q = "Kdo může dostat balík podkladů?"
 
 [[extra.article.sections]]
@@ -116,7 +116,7 @@ Rozhoduje odpověď, která přijde hodinu po té první. Leoš v úterý ráno 
 
 Proč je to důležité? Převzatý e-mail je jedna z nejčastějších věcí, které se lidem s veřejným kódem stávají. Kdo se do schránky dostane, vidí výzvu i kód a může odpovědět. V běžném plánu by tím cyklus zavřel a nikdo by nic nepoznal. Tady získá jen jednu cestu ze dvou potřebných.
 
-Plán přitom nepočítá odpovědi, ale cesty. Druhá odpověď ze stejné schránky by mu nepomohla. Proto si Leoš vybral cesty, které nepadnou najednou: poštu čte na notebooku a klíč k podpisu drží jinde. Co plán ověřuje u každé odpovědi, popisuje pravidlo o [vědomé odpovědi](/grand-finale/pravidla/vedome-potvrzeni/)."""
+Plán přitom nepočítá odpovědi, ale cesty. Druhá odpověď ze stejné schránky by mu nepomohla. Proto si Leoš vybral cesty, které nepadnou najednou: poštu čte na notebooku a klíč k podpisu drží jinde. Co plán ověřuje u každé odpovědi, popisuje pravidlo o [vědomé odpovědi](/pravidla/vedome-potvrzeni/)."""
 id = "article-point"
 title = "Druhá cesta, ne druhá odpověď"
 
@@ -124,11 +124,11 @@ title = "Druhá cesta, ne druhá odpověď"
 body = """
 Plán postupoval jen podle toho, co mu přišlo podepsané nebo s kódem:
 
-1. **Pondělí ráno.** Výzva odešla všemi třemi cestami: e-mailem, zprávou SMS i do Gitu. Nový cyklus začíná každých 14 dní, viz [pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/).
+1. **Pondělí ráno.** Výzva odešla všemi třemi cestami: e-mailem, zprávou SMS i do Gitu. Nový cyklus začíná každých 14 dní, viz [pravidelné výzvy](/funkce/pravidelne-vyzvy/).
 2. **Úterý ráno.** Přišel správný kód z e-mailu pro tento cyklus. Plán ho zapsal jako první platnou cestu. Jedna cesta ale nestačí, a tak čekal dál.
 3. **Za hodinu.** Přišel podpis v Gitu Leošovým klíčem, vázaný na stejnou výzvu. Byla to jiná cesta, takže plán měl dvě ze dvou potřebných a cyklus zavřel.
 
-Proč nepotřeboval hlášení o cestách? Protože dostal, co chtěl. Hlášení rozhodují, až když [okno](/grand-finale/slovnik/#window) skončí bez dvou cest. Pak teprve platí [pravidlo o neznámém stavu](/grand-finale/pravidla/neznamy-stav/): bez důkazu, že cesty fungovaly, se plán zastaví. S takovým důkazem to bere jako ticho.
+Proč nepotřeboval hlášení o cestách? Protože dostal, co chtěl. Hlášení rozhodují, až když [okno](/slovnik/#window) skončí bez dvou cest. Pak teprve platí [pravidlo o neznámém stavu](/pravidla/neznamy-stav/): bez důkazu, že cesty fungovaly, se plán zastaví. S takovým důkazem to bere jako ticho.
 
 Proč nic víc? Přátelé, servery a právník přicházejí na řadu jen po tichu. Tady ticho nebylo. Plán nikoho neoslovil a nic nepředal. Další výzva odejde podle plánu za 14 dní.
 
@@ -140,35 +140,35 @@ title = "Co plán věděl a proč čekal"
 body = """
 Leoš viděl v záznamu obě své odpovědi a zavřený cyklus. Nic dalšího se mu neozvalo. Plán ho nevaroval, že by e-mail mohl být cizí, protože to nepozná. Pozná jen to, jestli kód a podpis sedí.
 
-Ana, Ben a Cyril nedostali nic. Žádost o [potvrzení](/grand-finale/slovnik/#confirmation) by jim přišla až po tichu, a to nenastalo. Stejně tak servery neměly o čem hlasovat. Právník o plánu neví vůbec nic. Omezený balík podkladů zůstal na svém místě a nikdo ho neotevřel.
+Ana, Ben a Cyril nedostali nic. Žádost o [potvrzení](/slovnik/#confirmation) by jim přišla až po tichu, a to nenastalo. Stejně tak servery neměly o čem hlasovat. Právník o plánu neví vůbec nic. Omezený balík podkladů zůstal na svém místě a nikdo ho neotevřel.
 
 Leoš by se o pokusu z převzatého účtu dozvěděl jen ze záznamu. Kdyby v něm našel kód, který sám neposlal, je to důvod změnit heslo i cesty v plánu. Plán sám nic nezamkne a nikoho nevaruje.
 
-A kdo by Leošův e-mail ovládal? Viděl by výzvu a kód. Dozvěděl by se tedy, že nějaký plán existuje a zhruba kdy se znovu zeptá. To je cena e-mailu jako cesty: prozrazuje rytmus. Nezíská ale nic, co by plán uklidnilo nebo popohnalo. O podpisu v Gitu se z e-mailu nedozví. Proč je tohle rozdělení pro správce kódu rozumné, rozebírá stránka pro [správce a zakladatele](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+A kdo by Leošův e-mail ovládal? Viděl by výzvu a kód. Dozvěděl by se tedy, že nějaký plán existuje a zhruba kdy se znovu zeptá. To je cena e-mailu jako cesty: prozrazuje rytmus. Nezíská ale nic, co by plán uklidnilo nebo popohnalo. O podpisu v Gitu se z e-mailu nedozví. Proč je tohle rozdělení pro správce kódu rozumné, rozebírá stránka pro [správce a zakladatele](/pro-koho/spravci-a-zakladatele/)."""
 id = "article-seen"
 title = "Co kdo viděl a co mu zůstalo skryté"
 
 [[extra.article.sections]]
 body = """
-Jediná změna stačí: podpis v Gitu nepřijde. Plán má pak jen kód z e-mailu. Když o cestách nedostane žádná hlášení, okno skončí jako [neznámé](/grand-finale/slovnik/#unknown) a plán se zastaví. To je běh, který stránka ukazuje jako odmítnutý. Co [pauza](/grand-finale/slovnik/#pause) znamená a jak z ní ven, popisuje [plán pozastaven](/grand-finale/zpetna-vazba/plan-pozastaven/).
+Jediná změna stačí: podpis v Gitu nepřijde. Plán má pak jen kód z e-mailu. Když o cestách nedostane žádná hlášení, okno skončí jako [neznámé](/slovnik/#unknown) a plán se zastaví. To je běh, který stránka ukazuje jako odmítnutý. Co [pauza](/slovnik/#pause) znamená a jak z ní ven, popisuje [plán pozastaven](/zpetna-vazba/plan-pozastaven/).
 
-Když hlášení přijdou a ukážou, že všechny cesty fungovaly, je to jiné. Jedna platná odpověď z dvou potřebných se počítá jako ticho. Plán se zeptá Any, Bena a Cyrila a dá jim 3 dny. Když nikdo nepodepíše, zastaví se. Když dva podepíšou, že Leoše nezastihli, platí [kvórum přátel](/grand-finale/pravidla/shoda-pratel/). Po shodě dvou ze tří serverů běží [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin. Pak dostane právník omezený balík, dnes jen v simulaci. Leošovo podepsané [odvolání](/grand-finale/slovnik/#stand-down) ho do konce lhůty zastaví.
+Když hlášení přijdou a ukážou, že všechny cesty fungovaly, je to jiné. Jedna platná odpověď z dvou potřebných se počítá jako ticho. Plán se zeptá Any, Bena a Cyrila a dá jim 3 dny. Když nikdo nepodepíše, zastaví se. Když dva podepíšou, že Leoše nezastihli, platí [kvórum přátel](/pravidla/shoda-pratel/). Po shodě dvou ze tří serverů běží [ochranná lhůta](/slovnik/#hold) 24 hodin. Pak dostane právník omezený balík, dnes jen v simulaci. Leošovo podepsané [odvolání](/slovnik/#stand-down) ho do konce lhůty zastaví.
 
-Třetí varianta je podvrh. Druhá odpověď v Gitu nese cizí podpis. Plán ji odmítne a zůstane mu jedna cesta. Všechny varianty si můžeš [projít v simulaci](/grand-finale/simulace/prevzaty-ucet/). Jak dopadne telefon, o který člověk přijde i s klíčem, ukazuje [odcizený telefon](/grand-finale/scenare/odcizeny-nebo-zabaveny-telefon/)."""
+Třetí varianta je podvrh. Druhá odpověď v Gitu nese cizí podpis. Plán ji odmítne a zůstane mu jedna cesta. Všechny varianty si můžeš [projít v simulaci](/simulace/prevzaty-ucet/). Jak dopadne telefon, o který člověk přijde i s klíčem, ukazuje [odcizený telefon](/scenare/odcizeny-nebo-zabaveny-telefon/)."""
 id = "article-otherwise"
 title = "Kdyby přišla jen jedna cesta"
 
 [[extra.article.sections]]
 body = """
-Dvě cesty pomohou, jen když je nejde převzít naráz. E-mail a SMS v jednom telefonu padnou spolu. Kód z [výzvy e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) a [podepsaný commit](/grand-finale/konektory/detekce/podepsany-git-commit/) s klíčem na jiném zařízení spolu nepadnou tak snadno. [SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) je třetí možnost, ale sdílí osud s telefonem.
+Dvě cesty pomohou, jen když je nejde převzít naráz. E-mail a SMS v jednom telefonu padnou spolu. Kód z [výzvy e-mailem](/konektory/detekce/potvrzeni-e-mailem/) a [podepsaný commit](/konektory/detekce/podepsany-git-commit/) s klíčem na jiném zařízení spolu nepadnou tak snadno. [SMS](/konektory/detekce/potvrzeni-sms/) je třetí možnost, ale sdílí osud s telefonem.
 
-Počítej s cenou. Každý cyklus tě stojí dvě odpovědi. Když odpovíš jen jednou cestou a cesty fungují, plán to bere jako ticho a ptá se přátel. Řekni jim předem, co taková žádost znamená. Jak plán s blízkými lidmi pracuje, popisují [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/).
+Počítej s cenou. Každý cyklus tě stojí dvě odpovědi. Když odpovíš jen jednou cestou a cesty fungují, plán to bere jako ticho a ptá se přátel. Řekni jim předem, co taková žádost znamená. Jak plán s blízkými lidmi pracuje, popisují [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/).
 
 Když tušíš, že účet už není tvůj, nespoléhej na něj. Odvolání podepisuješ klíčem, ne heslem k poště. Plán po pauze čeká na tebe nebo na novou podepsanou verzi, třeba s jinými cestami.
 
 Promysli i to, co je v balíku. Plán ho drží pod otiskem, takže po podpisu ho nikdo potichu nezmění. Jiný obsah nebo jiný příjemce znamená novou podepsanou verzi plánu. Dej do balíku jen to, co má právník opravdu dostat, a nic, co by mohlo ublížit někomu dalšímu. Nic z toho se nezveřejňuje, ani když všechno ostatní selže.
 
-Všechno je dnes simulace a žádná skutečná zpráva neodejde. Plán nepozná, kdo e-mail čte, a neodhalí, jestli tě někdo k odpovědi nutí. Proti komu plán obstojí a proti komu ne, ukazuje [model hrozeb](/grand-finale/architektura/model-hrozeb/). Co je vlastně odpověď, vysvětluje téma [potvrzení](/grand-finale/temata/potvrzeni/)."""
+Všechno je dnes simulace a žádná skutečná zpráva neodejde. Plán nepozná, kdo e-mail čte, a neodhalí, jestli tě někdo k odpovědi nutí. Proti komu plán obstojí a proti komu ne, ukazuje [model hrozeb](/architektura/model-hrozeb/). Co je vlastně odpověď, vysvětluje téma [potvrzení](/temata/potvrzeni/)."""
 id = "article-yours"
 title = "Dvě cesty, které nepadnou spolu"
 

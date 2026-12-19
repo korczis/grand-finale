@@ -13,7 +13,7 @@ cli = "grand-finale simulate fixtures/scenarios/defense-temporary-delegation.sce
 connectors_detection = []
 editor = "simulace/"
 id = "temporary-delegation"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní", "Důkaz, že všechny tři cesty celé [okno](/grand-finale/slovnik/#window) fungovaly", "Dva podpisy [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ji“ do 3 dnů", "Shoda dvou ze tří serverů a 24hodinová [ochranná lhůta](/grand-finale/slovnik/#hold)", "Text zprávy zapsaný v podepsaném [plánu](/grand-finale/slovnik/#plan), s koncem platnosti po 14 dnech"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní", "Důkaz, že všechny tři cesty celé [okno](/slovnik/#window) fungovaly", "Dva podpisy [přátel](/slovnik/#friend) „nezastihl/a jsem ji“ do 3 dnů", "Shoda dvou ze tří serverů a 24hodinová [ochranná lhůta](/slovnik/#hold)", "Text zprávy zapsaný v podepsaném [plánu](/slovnik/#plan), s koncem platnosti po 14 dnech"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Dočasné zastoupení: pokyny s koncem platnosti – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se Teodora prokazatelně neozve, kolegyně Iveta dostane jednu zprávu s…"
@@ -119,7 +119,7 @@ Rozhodující není samotná zpráva, ale jedna věta v ní. Po ochranné lhůt�
 
 Ta věta nevznikla ve chvíli, kdy plán běžel. Teodora ji napsala před odjezdem a podepsala ji se zbytkem plánu. Nikdo do ní nemůže přidat úkol ani posunout její konec, aniž by porušil ten podpis. Změněný plán se místo běhu zastaví.
 
-Co ta věta neumí, je hlídat sama sebe. Engine těch 14 dní nepočítá a po jejich konci nic nebere zpět. To je poctivá hranice této stránky. [Simulace tohoto běhu](/grand-finale/simulace/docasne-zastoupeni/) ukazuje přesně, kde končí role plánu. Proto má smysl číst tu zprávu pozorně: je to celý obsah toho, co plán kdy udělá."""
+Co ta věta neumí, je hlídat sama sebe. Engine těch 14 dní nepočítá a po jejich konci nic nebere zpět. To je poctivá hranice této stránky. [Simulace tohoto běhu](/simulace/docasne-zastoupeni/) ukazuje přesně, kde končí role plánu. Proto má smysl číst tu zprávu pozorně: je to celý obsah toho, co plán kdy udělá."""
 id = "article-point"
 title = "Zpráva, která má vlastní konec"
 
@@ -128,9 +128,9 @@ body = """
 Zpráva čekala za čtyřmi branami:
 
 - **Okno.** Teodora 7 dní neodpověděla a všechny tři cesty k ní fungovaly. Ticho tím bylo ověřené, ne jen pravděpodobné.
-- **Přátelé.** Pak přišli na řadu [důvěryhodní lidé](/grand-finale/funkce/duveryhodne-kontakty/). Jako první podepsala Ana, že Teodoru nezastihla, a Ben se přidal za 6 hodin. Cyril neodpověděl a nemusel, protože [kvórum přátel](/grand-finale/pravidla/shoda-pratel/) žádá dva ze tří.
-- **Servery.** Servery A a B do hodiny potvrdily stejný stav, jak žádá [shoda serverů](/grand-finale/pravidla/shoda-uzlu/).
-- **Lhůta.** Pak uběhlo 24 hodin bez [odvolání](/grand-finale/slovnik/#stand-down).
+- **Přátelé.** Pak přišli na řadu [důvěryhodní lidé](/funkce/duveryhodne-kontakty/). Jako první podepsala Ana, že Teodoru nezastihla, a Ben se přidal za 6 hodin. Cyril neodpověděl a nemusel, protože [kvórum přátel](/pravidla/shoda-pratel/) žádá dva ze tří.
+- **Servery.** Servery A a B do hodiny potvrdily stejný stav, jak žádá [shoda serverů](/pravidla/shoda-uzlu/).
+- **Lhůta.** Pak uběhlo 24 hodin bez [odvolání](/slovnik/#stand-down).
 
 Žádný z těch kroků o dílně nic nevěděl. Plán neposuzuje, jestli je Iveta potřeba nebo jestli zakázky počkají. Jen ověřuje, že platí podmínky, které Teodora nastavila, a v pořadí, které určila.
 
@@ -142,31 +142,31 @@ title = "Proč Iveta dostala zprávu až teď"
 body = """
 Iveta viděla jednu zprávu, po lhůtě a jen v simulaci. Říkala jí, co smí dokončit a dokdy. Neříkala, proč Teodora mlčí, protože to plán neví. Nedala jí žádné heslo ani účet. Cokoli tedy Iveta v dílně udělá, dělá pod svým jménem, jako Teodořina kolegyně.
 
-Přátelé viděli žádost o [potvrzení](/grand-finale/slovnik/#confirmation) a o dílně nic. Ana ani Cyril nevědí, že Iveta vůbec něco dostala. Teodořini zákazníci od plánu neviděli nic. Pokud se něco dozvědí, tak od Ivety a jejími slovy.
+Přátelé viděli žádost o [potvrzení](/slovnik/#confirmation) a o dílně nic. Ana ani Cyril nevědí, že Iveta vůbec něco dostala. Teodořini zákazníci od plánu neviděli nic. Pokud se něco dozvědí, tak od Ivety a jejími slovy.
 
 Za zmínku stojí i to, co Iveta neviděla. Neviděla odmítnuté pokusy ani záznam serverů. Neviděla ani text, který by jí dával víc, než Teodora podepsala, protože takový text plán nemá. Kdyby jí někdo poslal jiné pokyny jménem plánu, nemá je brát za pravé.
 
-Teodora neviděla nic, protože běh proběhl během její cesty. Až se vrátí, najde celý průběh v záznamu: kdy se zavřelo okno, kdo podepsal, kdy se shodly servery a kdy [začala ochranná lhůta](/grand-finale/zpetna-vazba/ochranna-lhuta-bezi/). Jak takové předání vypadá z pohledu dílny, popisuje stránka pro [rodinné firmy](/grand-finale/pro-koho/rodinna-firma/)."""
+Teodora neviděla nic, protože běh proběhl během její cesty. Až se vrátí, najde celý průběh v záznamu: kdy se zavřelo okno, kdo podepsal, kdy se shodly servery a kdy [začala ochranná lhůta](/zpetna-vazba/ochranna-lhuta-bezi/). Jak takové předání vypadá z pohledu dílny, popisuje stránka pro [rodinné firmy](/pro-koho/rodinna-firma/)."""
 id = "article-seen"
 title = "Co viděla Iveta, přátelé a zákazníci"
 
 [[extra.article.sections]]
 body = """
-Aby Iveta nedostala nic, stačí jediná změna: pozdní podepsaná odpověď. Kdyby Teodora jedenáctý den, ještě během lhůty, podepsala odpověď svým klíčem v Gitu, zpráva by se zrušila a Iveta by nedostala nic. Pozdní kód z SMS by nestačil, protože ho po konci okna spočítá každý, kdo má plán. Podepsané odvolání ve stejných hodinách by udělalo totéž. To poslední slovo jí dává pravidlo o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). V záznamu je pak vidět, kdy bylo [odvolání přijato](/grand-finale/udalosti/odvolani-prijato/).
+Aby Iveta nedostala nic, stačí jediná změna: pozdní podepsaná odpověď. Kdyby Teodora jedenáctý den, ještě během lhůty, podepsala odpověď svým klíčem v Gitu, zpráva by se zrušila a Iveta by nedostala nic. Pozdní kód z SMS by nestačil, protože ho po konci okna spočítá každý, kdo má plán. Podepsané odvolání ve stejných hodinách by udělalo totéž. To poslední slovo jí dává pravidlo o [ochranné lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/). V záznamu je pak vidět, kdy bylo [odvolání přijato](/udalosti/odvolani-prijato/).
 
 Odmítnutý běh této stránky mění místo toho servery. Všechny tři jsou v obou kolech nedostupné, žádné kolo se neshodne a plán se zastaví. Iveta nedostane nic, i když ticho bylo ověřené a přátelé podepsali. Neschopnost shodnout se plán nikdy nečte jako svolení.
 
-Odvolání podepsané cizím klíčem nezmění nic. Plán ho odmítne a zpráva po lhůtě odejde stejně jako v tomto běhu. Delší předání mezi lidmi, kteří spolu něco provozují, vypráví stránka o [předání správy projektu](/grand-finale/scenare/predani-projektu-nastupci/)."""
+Odvolání podepsané cizím klíčem nezmění nic. Plán ho odmítne a zpráva po lhůtě odejde stejně jako v tomto běhu. Delší předání mezi lidmi, kteří spolu něco provozují, vypráví stránka o [předání správy projektu](/scenare/predani-projektu-nastupci/)."""
 id = "article-otherwise"
 title = "Kdyby Teodora zavolala během lhůty"
 
 [[extra.article.sections]]
 body = """
-Piš pokyny, jako by je četl pečlivý cizí člověk. Jmenuj úkoly, které Iveta smí dokončit, lidi, kterým smí zavolat, a věci, na které nemá sahat. Drž to tak krátké, aby se to vešlo do jedné zprávy. Co takový text obvykle obsahuje, ukazuje [provozní předání](/grand-finale/konektory/predani/provozni-predani/).
+Piš pokyny, jako by je četl pečlivý cizí člověk. Jmenuj úkoly, které Iveta smí dokončit, lidi, kterým smí zavolat, a věci, na které nemá sahat. Drž to tak krátké, aby se to vešlo do jedné zprávy. Co takový text obvykle obsahuje, ukazuje [provozní předání](/konektory/predani/provozni-predani/).
 
-Pak napiš konec přímo do textu, s datem, které si čtenář ověří, a napiš, co bude potom. U Teodory se kontrola prostě vrací jí. Domluv se s Ivetou, co udělá, když bude Teodora mlčet i potom. Plán to za ni nerozhodne. Tyhle otázky prochází lekce o [plánu před nepřítomností](/grand-finale/akademie/plan-predem/).
+Pak napiš konec přímo do textu, s datem, které si čtenář ověří, a napiš, co bude potom. U Teodory se kontrola prostě vrací jí. Domluv se s Ivetou, co udělá, když bude Teodora mlčet i potom. Plán to za ni nerozhodne. Tyhle otázky prochází lekce o [plánu před nepřítomností](/akademie/plan-predem/).
 
-Nakonec nastav čekání tak, aby běžná cesta nic nespustila. V nastavení [eskalace a ochranných dob](/grand-finale/funkce/eskalace-a-ochranna-lhuta/) rozhodneš, jak dlouho mají přátelé a jak dlouho běží lhůta. Před odjezdem si v [simulátoru](/grand-finale/funkce/simulator/) vyzkoušej, jak funguje odvolání a pozdní podepsaná odpověď. Klidnější variantu najdeš na stránce o [plánované nepřítomnosti](/grand-finale/scenare/planovana-nepritomnost/).
+Nakonec nastav čekání tak, aby běžná cesta nic nespustila. V nastavení [eskalace a ochranných dob](/funkce/eskalace-a-ochranna-lhuta/) rozhodneš, jak dlouho mají přátelé a jak dlouho běží lhůta. Před odjezdem si v [simulátoru](/funkce/simulator/) vyzkoušej, jak funguje odvolání a pozdní podepsaná odpověď. Klidnější variantu najdeš na stránce o [plánované nepřítomnosti](/scenare/planovana-nepritomnost/).
 
 A ještě jedno: pokyny nepiš jen pro Ivetu, ale i pro sebe po návratu. Až se Teodora vrátí, bude potřebovat vědět, co Iveta dokončila a co nechala být. Krátký seznam, který si spolu projdou, ušetří dílně víc sporů než jakýkoli program."""
 id = "article-yours"

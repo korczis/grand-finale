@@ -150,20 +150,20 @@ a = "Se dvěma máš na výběr ze dvou špatných možností. Buď musí souhla
 q = "Nestačily by servery jen dva?"
 
 [[extra.article.questions]]
-a = "Ne. V ukázce, kde [opatrnější pravidlo chce podpis všech přátel](/grand-finale/scenare/opatrna-politika/), zastavil plán jediný chybějící podpis. Méně omylů znamená víc pauz a u každé musí být člověk, který ji přečte. Vyber si, co ti v praxi vadí méně."
+a = "Ne. V ukázce, kde [opatrnější pravidlo chce podpis všech přátel](/scenare/opatrna-politika/), zastavil plán jediný chybějící podpis. Méně omylů znamená víc pauz a u každé musí být člověk, který ji přečte. Vyber si, co ti v praxi vadí méně."
 q = "Je přísnější pravidlo vždycky lepší?"
 
 [[extra.article.questions]]
-a = "Hlavně běhy, ve kterých se nic stát nemá: podvrženou odpověď, pozdní odpověď a cestu, o které nepřišlo žádné hlášení. Pořadí, které dává smysl, nabízí lekce o tom, jak si [plán procvičit předem](/grand-finale/akademie/zkouska-a-revize/). U každého běhu čti důvod, nejen výsledek."
+a = "Hlavně běhy, ve kterých se nic stát nemá: podvrženou odpověď, pozdní odpověď a cestu, o které nepřišlo žádné hlášení. Pořadí, které dává smysl, nabízí lekce o tom, jak si [plán procvičit předem](/akademie/zkouska-a-revize/). U každého běhu čti důvod, nejen výsledek."
 q = "Co mám zkoušet kromě výpadku serverů?"
 
 [[extra.article.sections]]
 body = """
-Vít spravuje servery malé firmy a slovům v dokumentaci moc nevěří. „Odolné proti výpadku“ často znamená, že to ještě nikdo nezkusil vypnout. U webu se taková mezera pozná snadno: stránka neběží a někdo zavolá. U [plánu](/grand-finale/slovnik/#plan), který má jednou něco předat, hrozí horší věc. Všechno běží, jen padne špatné rozhodnutí a nejde vzít zpátky.
+Vít spravuje servery malé firmy a slovům v dokumentaci moc nevěří. „Odolné proti výpadku“ často znamená, že to ještě nikdo nezkusil vypnout. U webu se taková mezera pozná snadno: stránka neběží a někdo zavolá. U [plánu](/slovnik/#plan), který má jednou něco předat, hrozí horší věc. Všechno běží, jen padne špatné rozhodnutí a nejde vzít zpátky.
 
 Proto se Vít neptá jen na to, jestli plán poruchu přežije. Ptá se, co při ní udělá. Web má po pádu jednoho stroje obsloužit co nejvíc lidí. Tady platí opak: když chybí důvod pokračovat, má se všechno zastavit, i kdyby se kvůli tomu nepředalo nic. Kdo celý život ladí dostupnost, musí tenhle reflex otočit.
 
-Základem je [shoda serverů na stejném stavu](/grand-finale/pravidla/shoda-uzlu/). Každý podepíše, jakou verzi plánu vidí, který [cyklus](/grand-finale/slovnik/#cycle) a kolo běží a kolik důkazů zatím přišlo. O tom, co je s tebou, nepodepisuje nic. To je věc [přátel](/grand-finale/slovnik/#friend). Co přesně takový stroj dělá a co mu nepřísluší, popisuje stránka o [koordinátorovi](/grand-finale/lide/koordinator/)."""
+Základem je [shoda serverů na stejném stavu](/pravidla/shoda-uzlu/). Každý podepíše, jakou verzi plánu vidí, který [cyklus](/slovnik/#cycle) a kolo běží a kolik důkazů zatím přišlo. O tom, co je s tebou, nepodepisuje nic. To je věc [přátel](/slovnik/#friend). Co přesně takový stroj dělá a co mu nepřísluší, popisuje stránka o [koordinátorovi](/lide/koordinator/)."""
 id = "article-why"
 title = "Nejdřív zjisti, kam plán spadne"
 
@@ -176,51 +176,51 @@ Vzorový plán má tři servery a chce souhlas dvou. Ztrátu jednoho tedy snese,
 - **Klíče.** Každý server podepisuje svým. Když všechny leží v jedné záloze, stačí ukrást tu zálohu.
 - **Aktualizace.** Nikdy všechny tutéž noc. Společná chyba by je položila najednou.
 
-Druhá půlka nastavení jsou [vlastní pravidla](/grand-finale/funkce/rhai-politiky/). Můžeš jimi měnit, kdy se plán zeptá přátel a jak dlouho na ně počká. Platí ale, že [pravidlo navrhuje a plán hlídá meze](/grand-finale/pravidla/politika-navrhuje/). Ve vzoru smí čekání trvat od 1 dne do 7 dnů. Počet podpisů jde jen zvýšit. Pravidlo nevidí hodiny, síť ani soubory, a když selže, plán se zastaví.
+Druhá půlka nastavení jsou [vlastní pravidla](/funkce/rhai-politiky/). Můžeš jimi měnit, kdy se plán zeptá přátel a jak dlouho na ně počká. Platí ale, že [pravidlo navrhuje a plán hlídá meze](/pravidla/politika-navrhuje/). Ve vzoru smí čekání trvat od 1 dne do 7 dnů. Počet podpisů jde jen zvýšit. Pravidlo nevidí hodiny, síť ani soubory, a když selže, plán se zastaví.
 
-Text plánu si přečteš celý a upravíš ho i v [editoru](/grand-finale/funkce/vizualni-editor/). Je to formulář, nic v něm nenakreslíš. Každá změna obsahu zruší podpis, takže upravený plán čeká, až ho znovu schválíš."""
+Text plánu si přečteš celý a upravíš ho i v [editoru](/funkce/vizualni-editor/). Je to formulář, nic v něm nenakreslíš. Každá změna obsahu zruší podpis, takže upravený plán čeká, až ho znovu schválíš."""
 id = "article-setup"
 title = "Tři servery, které nespadnou spolu"
 
 [[extra.article.sections]]
 body = """
-Vít mění při zkoušce vždy jen jednu věc. Všechny ostatní podmínky proto nechal splnit: cesty k němu po celých 7 dní fungovaly, on neodpověděl a dva přátelé podepsali, že ho nezastihli. Kdyby plán měl někde slabinu, tady by se ukázala. Do předání chybí už jen shoda a [jeden server na ni zůstal sám](/grand-finale/simulace/nedosazena-shoda-uzlu/).
+Vít mění při zkoušce vždy jen jednu věc. Všechny ostatní podmínky proto nechal splnit: cesty k němu po celých 7 dní fungovaly, on neodpověděl a dva přátelé podepsali, že ho nezastihli. Kdyby plán měl někde slabinu, tady by se ukázala. Do předání chybí už jen shoda a [jeden server na ni zůstal sám](/simulace/nedosazena-shoda-uzlu/).
 
-První kolo trvá 1 den. Server A podepíše, B a C mlčí. Když kolo skončí, otevře se druhé a A musí podepsat znovu, protože souhlas patří vždy jen k jednomu kolu a mezi koly se nesčítá. Dopadne to stejně. Další kolo plán nemá, a tak se zastaví. [Ochranná lhůta](/grand-finale/slovnik/#hold) ani nezačne, takže není co odvolávat.
+První kolo trvá 1 den. Server A podepíše, B a C mlčí. Když kolo skončí, otevře se druhé a A musí podepsat znovu, protože souhlas patří vždy jen k jednomu kolu a mezi koly se nesčítá. Dopadne to stejně. Další kolo plán nemá, a tak se zastaví. [Ochranná lhůta](/slovnik/#hold) ani nezačne, takže není co odvolávat.
 
-Totéž se vyplatí projít s drobnou změnou. V jiném běhu se [síť po prvním kole vrátí](/grand-finale/scenare/obnova-po-ztrate-spojeni/) a plán pokračuje. Všimni si tam serveru, který odpověděl včas, ale se starším stavem důkazů. Jeho hlas se nejen nepočítal, celé kolo na něm skončilo. Stačí, aby jeden server ukázal jiný stav dřív, než se dva shodnou, a kolo propadne.
+Totéž se vyplatí projít s drobnou změnou. V jiném běhu se [síť po prvním kole vrátí](/scenare/obnova-po-ztrate-spojeni/) a plán pokračuje. Všimni si tam serveru, který odpověděl včas, ale se starším stavem důkazů. Jeho hlas se nejen nepočítal, celé kolo na něm skončilo. Stačí, aby jeden server ukázal jiný stav dřív, než se dva shodnou, a kolo propadne.
 
-A nakonec to, kvůli čemu Vít přišel. [Simulátor](/grand-finale/funkce/simulator/) přehraje stejný [scénář](/grand-finale/slovnik/#scenario) v prohlížeči i v příkazové řádce. Na konci obou běhů stojí otisk celého rozhodnutí. Porovnej je. Když se shodují, oba programy došly ke stejnému výsledku stejnou cestou."""
+A nakonec to, kvůli čemu Vít přišel. [Simulátor](/funkce/simulator/) přehraje stejný [scénář](/slovnik/#scenario) v prohlížeči i v příkazové řádce. Na konci obou běhů stojí otisk celého rozhodnutí. Porovnej je. Když se shodují, oba programy došly ke stejnému výsledku stejnou cestou."""
 id = "article-course"
 title = "Jak vypadá den, kdy zbyl jediný server"
 
 [[extra.article.sections]]
 body = """
-První slabina jsi ty. Když všechny servery spravuje Vít, chrání ho shoda před poruchou, ne před ztrátou vlastního notebooku s přístupy. Kdo se dostane k němu, dostane se všude. A kdo drží čitelný obsah i možnost ho odeslat, ten se plánu ptát nemusí. [Model hrozeb](/grand-finale/architektura/model-hrozeb/) to říká otevřeně a lék, tedy obsah šifrovaný pro příjemce a rozdělený klíč, je zatím jen návrh.
+První slabina jsi ty. Když všechny servery spravuje Vít, chrání ho shoda před poruchou, ne před ztrátou vlastního notebooku s přístupy. Kdo se dostane k němu, dostane se všude. A kdo drží čitelný obsah i možnost ho odeslat, ten se plánu ptát nemusí. [Model hrozeb](/architektura/model-hrozeb/) to říká otevřeně a lék, tedy obsah šifrovaný pro příjemce a rozdělený klíč, je zatím jen návrh.
 
 Druhá slabina se snadno přehlédne. Plán má fungovat, když se neozýváš, ale běží na strojích, které potřebují právě tebe. Disk se zaplní, certifikát vyprší, karta u poskytovatele přestane platit. Servery pak můžou skončit dřív než čekání. Nic se tím nepokazí, jen se také nic nepředá. Projdi proto výpisy z účtu a zapiš si, co se platí ručně a co sahá na tvoji osobní kartu.
 
-Třetí past je dohled. Vít má na všechno skript, a tak ho napadne nechat skript i odpovídat. Jenže [pravidelný signál ze skriptu](/grand-finale/konektory/detekce/pravidelny-heartbeat/) dokládá jen to, že běží skript. Kdyby dostal tvůj klíč, plán by to nepoznal a kontrola by ztratila smysl.
+Třetí past je dohled. Vít má na všechno skript, a tak ho napadne nechat skript i odpovídat. Jenže [pravidelný signál ze skriptu](/konektory/detekce/pravidelny-heartbeat/) dokládá jen to, že běží skript. Kdyby dostal tvůj klíč, plán by to nepoznal a kontrola by ztratila smysl.
 
-Naopak o zkratku kolem přátel se bát nemusíš. Plán, ve kterém k předání vede i jiná než [bezpečná cesta](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/), se vůbec nepřijme, a za běhu se totéž ověří znovu."""
+Naopak o zkratku kolem přátel se bát nemusíš. Plán, ve kterém k předání vede i jiná než [bezpečná cesta](/pravidla/bezpecna-cesta-k-ucinku/), se vůbec nepřijme, a za běhu se totéž ověří znovu."""
 id = "article-trouble"
 title = "Proti čemu tři servery nepomohou"
 
 [[extra.article.sections]]
 body = """
-Nezávislý server znamená jiného člověka. Dobrý kandidát je správce, se kterým si občas vypomůžete a který má vlastní stroje, vlastní zálohy a vlastní hlavu. Řekni mu předem, do čeho by šel. Z provozu se dá vyčíst, kdy [výzvy](/grand-finale/slovnik/#challenge) odcházejí a kdy chodí odpovědi, a to je citlivé. Co všechno vidí a nevidí [provozovatel plánu](/grand-finale/lide/provozovatel/), si přečtěte spolu. Pak se domluvte, jak dá vědět, až bude chtít stroj vypnout. Nabídni mu totéž na oplátku. A nesjednocujte si nastavení. Že má jiný systém a jiné zvyky, je pro tebe výhoda.
+Nezávislý server znamená jiného člověka. Dobrý kandidát je správce, se kterým si občas vypomůžete a který má vlastní stroje, vlastní zálohy a vlastní hlavu. Řekni mu předem, do čeho by šel. Z provozu se dá vyčíst, kdy [výzvy](/slovnik/#challenge) odcházejí a kdy chodí odpovědi, a to je citlivé. Co všechno vidí a nevidí [provozovatel plánu](/lide/provozovatel/), si přečtěte spolu. Pak se domluvte, jak dá vědět, až bude chtít stroj vypnout. Nabídni mu totéž na oplátku. A nesjednocujte si nastavení. Že má jiný systém a jiné zvyky, je pro tebe výhoda.
 
 S přáteli, kteří mají podepisovat, mluv jinak. Ana a Ben nemusí vědět, co je server. Jejich otázka zní, jestli tě zastihli, a odpověď „web mu jede“ na ni neodpovídá. Když jsou oba správci, řekni jim to dvakrát, protože právě oni se podívají do dohledu místo do telefonu.
 
-Zbývá domluvit, kdo se podívá, když se plán zastaví. [Pozastavený plán](/grand-finale/zpetna-vazba/plan-pozastaven/) sám nikoho nezburcuje a rozběhne ho až nová verze s tvým podpisem. To má tvrdý důsledek: když podepsat nemůžeš, zůstane stát. Co firma potřebuje k provozu, proto nesmí záviset jen na něm."""
+Zbývá domluvit, kdo se podívá, když se plán zastaví. [Pozastavený plán](/zpetna-vazba/plan-pozastaven/) sám nikoho nezburcuje a rozběhne ho až nová verze s tvým podpisem. To má tvrdý důsledek: když podepsat nemůžeš, zůstane stát. Co firma potřebuje k provozu, proto nesmí záviset jen na něm."""
 id = "article-people"
 title = "Koho požádat o třetí server"
 
 [[extra.article.sections]]
 body = """
-Dnes si můžeš plán na vlastním počítači zkontrolovat, podepsat a přehrát. [Místní spuštění](/grand-finale/architektura/samohostovane-kontroly/) ukládá záznam do složky, při dalším startu na něj naváže a hotový krok podruhé neprovede. Simulované jsou servery, cesty k tobě, hlášení o jejich stavu i samotné předání. Pouhý návrh je síť mezi servery, trvalý provoz bez obsluhy a správa skutečných klíčů. Cílem je [vlastní provoz bez centrálního serveru](/grand-finale/funkce/samohostovani/), ale ještě tu není. Kde přesně vede hranice, rozepisuje stránka o [domluvě více serverů](/grand-finale/architektura/distribuovana-koordinace/).
+Dnes si můžeš plán na vlastním počítači zkontrolovat, podepsat a přehrát. [Místní spuštění](/architektura/samohostovane-kontroly/) ukládá záznam do složky, při dalším startu na něj naváže a hotový krok podruhé neprovede. Simulované jsou servery, cesty k tobě, hlášení o jejich stavu i samotné předání. Pouhý návrh je síť mezi servery, trvalý provoz bez obsluhy a správa skutečných klíčů. Cílem je [vlastní provoz bez centrálního serveru](/funkce/samohostovani/), ale ještě tu není. Kde přesně vede hranice, rozepisuje stránka o [domluvě více serverů](/architektura/distribuovana-koordinace/).
 
-Firma na to čekat nemá. Sepiš už teď [provozní příručku](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/): co kde běží, kdo to platí a jak to bezpečně vypnout. Hesla do ní nepatří. Kolega ať má na serverech svůj účet a [vlastní přístupový klíč](/grand-finale/konektory/predani/predani-ssh-pristupu/), ne kopii tvého.
+Firma na to čekat nemá. Sepiš už teď [provozní příručku](/konektory/predani/provozni-prirucka-infrastruktury/): co kde běží, kdo to platí a jak to bezpečně vypnout. Hesla do ní nepatří. Kolega ať má na serverech svůj účet a [vlastní přístupový klíč](/konektory/predani/predani-ssh-pristupu/), ne kopii tvého.
 
 Na hesla se hodí [nouzový přístup v Bitwardenu](https://bitwarden.com/help/emergency-access/), který je v placené verzi. Vybraný člověk o něj požádá, běží čekání, které jsi nastavil, a ty můžeš žádost odmítnout. Musí ale mít účet na stejném serveru jako ty. Provozuješ-li ho sám, ověř, co z něj zbude, až stroj spadne. Pro repozitáře na osobním účtu pak [určíš nástupce přímo na GitHubu](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories)."""
 id = "article-elsewhere"

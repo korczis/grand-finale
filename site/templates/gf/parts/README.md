@@ -14,10 +14,20 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | File | What it is |
 |---|---|
 | [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
+| [box_adr.html](box_adr.html) | A rule's ADR opens to its title, status and decisions, `ex.detail.evidence.adr` (I0451). |
+| [box_applied.html](box_applied.html) | A use case a rule decided in (`u`) opens to every step with the engine's words, `ex.detail.applied[u.id]` (I0451). |
+| [box_engine.html](box_engine.html) | A rule's engine rule ids, each a box that opens to where it decided, where the code names it and which fixtures expect it, `ex.detail.engine` (I0451). |
+| [box_example.html](box_example.html) | An example of a rule (`e`) opens to its whole run, `ex.detail.examples[e.n]` (I0451). |
+| [box_function.html](box_function.html) | The function that enforces a rule opens to its line and doc comment, `ex.detail.evidence.function` (I0451). |
+| [box_row.html](box_row.html) | A row of a rule's table (`row`) opens to its derived detail, `ex.detail.rows[row.key]` (I0451). |
+| [box_source.html](box_source.html) | A rule's source file opens to the lines that name its engine rules, `ex.detail.evidence.source` (I0451). |
+| [box_test.html](box_test.html) | The test that exercises a rule opens to its line and doc comment, `ex.detail.evidence.test` (I0451). |
+| [box_tests.html](box_tests.html) | A rule's test files open to what each holds and expects, `ex.detail.evidence.tests` (I0451). |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
 | [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [defense.html](defense.html) | The defensive family's facts on a use case page (ADR 0019): what starts it, the evidence it needs, the one effect with its recipients and document, what is refused, what an outage does, how it stops, what is never disclosed, and the status derived from the engine (xtask defense::page). |
+| [detail.html](detail.html) | What a box opens to (I0451): the facts xtask/src/rule_detail.rs derived for it, each with its items and the file it was read from. |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
 | [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |

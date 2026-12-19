@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "risky-meeting"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) at nine in the morning, 3 hours to answer", "A complete report that the text-message way worked for the whole [window](/grand-finale/en/glossary/#window)", "Signatures of two of the three nodes"]
+inputs = ["A [challenge](/en/glossary/#challenge) at nine in the morning, 3 hours to answer", "A complete report that the text-message way worked for the whole [window](/en/glossary/#window)", "Signatures of two of the three nodes"]
 kind = "use_case"
 lang = "en"
 og_alt = "A risky meeting: when you do not check in afterwards – A Grand Finale card picturing the made-up people the page is for: Kristýna meets a stranger. If she does not check in within 3 hours and the way…"
 og_image = "social/en/use-case-risky-meeting.jpg"
-outcome = "The [plan](/grand-finale/en/glossary/#plan) waits for the reports on the ways, records [verified silence](/grand-finale/en/glossary/#verified-silence), and two of three nodes confirm it. Olga gets a simulated notice: contact could not be established and the cause is [unknown](/grand-finale/en/glossary/#unknown)."
+outcome = "The [plan](/en/glossary/#plan) waits for the reports on the ways, records [verified silence](/en/glossary/#verified-silence), and two of three nodes confirm it. Olga gets a simulated notice: contact could not be established and the cause is [unknown](/en/glossary/#unknown)."
 path = "en/use-cases/a-risky-meeting/"
 readers = ["walking-home"]
 recipients = "Only Olga, and only one sentence: contact could not be established and the cause is unknown. She gets no location, no name of the seller and nothing from Kristýna's phone. Today this is a simulation and nothing is sent."
@@ -99,7 +99,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.article.questions]]
-a = "No. It means only that the plan got no answer from you while at least one way to you verifiably worked. Nobody knows the cause. Your companion should read it as a reason to call you, not as a conclusion. The lesson on the [unknown state](/grand-finale/en/academy/silence-and-uncertainty/) explains the difference."
+a = "No. It means only that the plan got no answer from you while at least one way to you verifiably worked. Nobody knows the cause. Your companion should read it as a reason to call you, not as a conclusion. The lesson on the [unknown state](/en/academy/silence-and-uncertainty/) explains the difference."
 q = "Does the notice mean that something happened to me?"
 
 [[extra.article.questions]]
@@ -120,9 +120,9 @@ q = "Do all three ways have to be on?"
 
 [[extra.article.sections]]
 body = """
-This run is decided at noon. That is when the window of [a challenge with three hours to answer](/grand-finale/en/features/regular-check-ins/) closes, with nothing in it. Yet the plan does not act at that moment. Of its three ways to Kristýna it knows only one for sure: the report on the text-message gateway is complete and covers the whole window. About e-mail and Git it has heard nothing at all. So it gives the missing reports up to one more hour, and only then decides.
+This run is decided at noon. That is when the window of [a challenge with three hours to answer](/en/features/regular-check-ins/) closes, with nothing in it. Yet the plan does not act at that moment. Of its three ways to Kristýna it knows only one for sure: the report on the text-message gateway is complete and covers the whole window. About e-mail and Git it has heard nothing at all. So it gives the missing reports up to one more hour, and only then decides.
 
-That hour is worth knowing about. Silence alone says nothing. A phone with no signal, a flat battery or a broken gateway look exactly like a person who cannot answer. The plan counts silence only where it can show that a way worked. Here one way was enough, because Kristýna's plan asks for one. [Silence that cannot be shown is no silence](/grand-finale/en/rules/unknown-is-not-silence/). Had the text-message report been missing as well, the run would have stopped right there.
+That hour is worth knowing about. Silence alone says nothing. A phone with no signal, a flat battery or a broken gateway look exactly like a person who cannot answer. The plan counts silence only where it can show that a way worked. Here one way was enough, because Kristýna's plan asks for one. [Silence that cannot be shown is no silence](/en/rules/unknown-is-not-silence/). Had the text-message report been missing as well, the run would have stopped right there.
 
 For a reader this means something simple. If you want the plan to be able to act after a meeting, reports on your way must keep coming. Without them it waits and in the end stops, even if you really did not check in."""
 id = "article-point"
@@ -130,9 +130,9 @@ title = "The hour the plan waited"
 
 [[extra.article.sections]]
 body = """
-At nine the [cycle](/grand-finale/en/glossary/#cycle) opened and a challenge went out on all three ways. One [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/) with the code from the text message would have closed it. Nothing came. At one in the afternoon, 4 hours after the start, the plan read the reports. Text messages: complete for the whole window. E-mail and Git: not a word. Kristýna's plan needs one proven way out of three. So the plan wrote down verified silence, as the page about a [closed window](/grand-finale/en/activity/window-closed/) describes.
+At nine the [cycle](/en/glossary/#cycle) opened and a challenge went out on all three ways. One [deliberate answer](/en/rules/deliberate-confirmation/) with the code from the text message would have closed it. Nothing came. At one in the afternoon, 4 hours after the start, the plan read the reports. Text messages: complete for the whole window. E-mail and Git: not a word. Kristýna's plan needs one proven way out of three. So the plan wrote down verified silence, as the page about a [closed window](/en/activity/window-closed/) describes.
 
-Verified silence is still no reason. The plan does not know whether Kristýna is just talking longer, has lost her phone or is in trouble. And it does not guess. It asks the [three nodes of the plan](/grand-finale/en/rules/node-agreement/) whether they [hold](/grand-finale/en/glossary/#hold) the same evidence. Nodes A and B said yes at two in the afternoon, 5 hours after the start. A short notice hands nothing over, so Kristýna set no waiting time before it. The simulated notice was written at once.
+Verified silence is still no reason. The plan does not know whether Kristýna is just talking longer, has lost her phone or is in trouble. And it does not guess. It asks the [three nodes of the plan](/en/rules/node-agreement/) whether they [hold](/en/glossary/#hold) the same evidence. Nodes A and B said yes at two in the afternoon, 5 hours after the start. A short notice hands nothing over, so Kristýna set no waiting time before it. The simulated notice was written at once.
 
 Two things did not happen, and both matter. The plan never sent Kristýna a second question. And it asked nobody to look for her. Its whole job in this run was to tell Olga one sentence at the agreed time, and to claim nothing it cannot show."""
 id = "article-reasons"
@@ -140,29 +140,29 @@ title = "What the plan knew, step by step"
 
 [[extra.article.sections]]
 body = """
-Olga got one sentence: the plan could not get in touch with Kristýna, and nobody knows why. That is the whole [simulated notice](/grand-finale/en/feedback/effect-simulated/). She did not learn where the café is, whom Kristýna was meeting or what she wrote last. The plan holds none of it, so it cannot leak it either. If Olga wants to know more, she has to call Kristýna herself or do what the two of them agreed. The plan orders her nothing and calls nobody on her behalf. What she does, she settled with Kristýna before she went to the café.
+Olga got one sentence: the plan could not get in touch with Kristýna, and nobody knows why. That is the whole [simulated notice](/en/feedback/effect-simulated/). She did not learn where the café is, whom Kristýna was meeting or what she wrote last. The plan holds none of it, so it cannot leak it either. If Olga wants to know more, she has to call Kristýna herself or do what the two of them agreed. The plan orders her nothing and calls nobody on her behalf. What she does, she settled with Kristýna before she went to the café.
 
-Kristýna saw nothing at all. The plan sends her no word that it has started to act. Whether someone at the table could notice the plan anyway, the plan cannot say. The seller learned nothing from the plan. Only the record knows what happened: when the window closed, which report was complete and which nodes agreed. Mai, who walks home late on Fridays, has a similar deal with her people. The page about [walking home at night](/grand-finale/en/for/walking-home-at-night/) tells it from her side."""
+Kristýna saw nothing at all. The plan sends her no word that it has started to act. Whether someone at the table could notice the plan anyway, the plan cannot say. The seller learned nothing from the plan. Only the record knows what happened: when the window closed, which report was complete and which nodes agreed. Mai, who walks home late on Fridays, has a similar deal with her people. The page about [walking home at night](/en/for/walking-home-at-night/) tells it from her side."""
 id = "article-seen"
 title = "What Olga learned, and what she did not"
 
 [[extra.article.sections]]
 body = """
-The smallest change is a code. Had Kristýna typed it within the three hours, even standing at the café door, the cycle would have closed as confirmed and Olga would have heard nothing. After the window a code is no longer enough, because anyone holding the plan can compute it. Only an answer signed with Kristýna's key in Git counts, and only while the notice has not gone out: the plan then drops what it was preparing. You can [replay this run](/grand-finale/en/simulate/a-risky-meeting/) in the [simulator](/grand-finale/en/features/simulator/). Move the answer back and forth and you will see where that line lies.
+The smallest change is a code. Had Kristýna typed it within the three hours, even standing at the café door, the cycle would have closed as confirmed and Olga would have heard nothing. After the window a code is no longer enough, because anyone holding the plan can compute it. Only an answer signed with Kristýna's key in Git counts, and only while the notice has not gone out: the plan then drops what it was preparing. You can [replay this run](/en/simulate/a-risky-meeting/) in the [simulator](/en/features/simulator/). Move the answer back and forth and you will see where that line lies.
 
-The opposite change is a signed SOS. Kristýna could send it during the meeting if something felt wrong. Then nobody waits for the window: the nodes are asked at once, and the notice to Olga says that she asked for help. An SOS signed with someone else's key is refused and brings nothing forward. The same plan rides along with Jonas, and [his motorcycle ride](/grand-finale/en/use-cases/no-answer-after-a-ride/) shows the SOS [branch](/grand-finale/en/glossary/#branch) in more detail.
+The opposite change is a signed SOS. Kristýna could send it during the meeting if something felt wrong. Then nobody waits for the window: the nodes are asked at once, and the notice to Olga says that she asked for help. An SOS signed with someone else's key is refused and brings nothing forward. The same plan rides along with Jonas, and [his motorcycle ride](/en/use-cases/no-answer-after-a-ride/) shows the SOS [branch](/en/glossary/#branch) in more detail.
 
-The third change stops everything. If the only report on text messages admits that it is incomplete, the window ends in an [unknown state](/grand-finale/en/feedback/unknown-state/). The plan [pauses](/grand-finale/en/glossary/#pause) and Olga is told nothing. An outage is not evidence of an attack, and the plan does not treat it as one."""
+The third change stops everything. If the only report on text messages admits that it is incomplete, the window ends in an [unknown state](/en/feedback/unknown-state/). The plan [pauses](/en/glossary/#pause) and Olga is told nothing. An outage is not evidence of an attack, and the plan does not treat it as one."""
 id = "article-otherwise"
 title = "One change, another ending"
 
 [[extra.article.sections]]
 body = """
-Choose the window by the meeting, not by your fear. Three hours suit a coffee. A shorter window means a false alarm as soon as a talk runs long. A longer one means your companion learns late. Keep the [text-message check-in](/grand-finale/en/connectors/detection/sms-check-in/) among the ways the plan may count, since your phone goes with you. And make sure someone reports on that way, or [the silence stays unproven](/grand-finale/en/topics/silence-and-doubt/).
+Choose the window by the meeting, not by your fear. Three hours suit a coffee. A shorter window means a false alarm as soon as a talk runs long. A longer one means your companion learns late. Keep the [text-message check-in](/en/connectors/detection/sms-check-in/) among the ways the plan may count, since your phone goes with you. And make sure someone reports on that way, or [the silence stays unproven](/en/topics/silence-and-doubt/).
 
 Agree with your companion what the notice means and what it does not. It does not say that you are in danger. It says only that the plan could not get in touch with you. Agree what she does then: call you, call the café, or wait a little. If something feels really wrong at the table, the plan is not your way to help. Call the [emergency line](https://digital-strategy.ec.europa.eu/en/policies/112) yourself.
 
-Today the whole plan runs only as a simulation. Every [adapter](/grand-finale/en/glossary/#adapter) is inert, and one run ends with at most one [effect](/grand-finale/en/glossary/#action). Thanks to [separate conditions for each effect](/grand-finale/en/features/separate-effect-conditions/), a notice like the one for Olga can never turn into a handover of anything.
+Today the whole plan runs only as a simulation. Every [adapter](/en/glossary/#adapter) is inert, and one run ends with at most one [effect](/en/glossary/#action). Thanks to [separate conditions for each effect](/en/features/separate-effect-conditions/), a notice like the one for Olga can never turn into a handover of anything.
 
 One more thing about timing. The sample plan opens a new cycle every 14 days, which suits a regular check-in better than a single meeting. For a meeting only the first cycle matters. Once the notice has gone out, the plan is over, and for the next meeting you sign a new one with its own window."""
 id = "article-yours"

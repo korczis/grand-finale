@@ -972,4 +972,4 @@ step = "en/simulate/cut-off-from-communication/?step=3#s3"
 title = "Cut off from communication: an outage is not silence"
 watch = "Only one of the two ways needed worked. The window ends unknown, not as silence."
 +++
-Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).
+Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/en/glossary/#inert-adapter).

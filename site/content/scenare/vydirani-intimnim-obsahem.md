@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "intimate-image-blackmail"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 3 dny", "Žádost o pomoc podepsaná Dominikovým klíčem pro tento [cyklus](/grand-finale/slovnik/#cycle)", "Souhlas dvou ze tří serverů"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 3 dny", "Žádost o pomoc podepsaná Dominikovým klíčem pro tento [cyklus](/slovnik/#cycle)", "Souhlas dvou ze tří serverů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Vydírání intimním obsahem: jen žádost o pomoc – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen…"
 og_image = "social/cs/use-case-intimate-image-blackmail.jpg"
-outcome = "Dva ze tří serverů se do hodiny shodnou a soukromé upozornění dostane jen jeho poradkyně (simulace). Žádný obrázek ani jiný obsah [plán](/grand-finale/slovnik/#plan) nemá a nic nezveřejní."
+outcome = "Dva ze tří serverů se do hodiny shodnou a soukromé upozornění dostane jen jeho poradkyně (simulace). Žádný obrázek ani jiný obsah [plán](/slovnik/#plan) nemá a nic nezveřejní."
 path = "scenare/vydirani-intimnim-obsahem/"
 readers = ["walking-home"]
 recipients = "Podle plánu, který Dominik podepsal, dostane soukromé upozornění jen poradkyně, kterou si vybral předem, a to v simulaci. Dozví se jediné: Dominik podepsal žádost o pomoc a příčinu plán nezná. Plán nemá žádný dokument ani obrázek. Nikdo jiný nedostane nic a nic se nezveřejní."
@@ -112,25 +112,25 @@ q = "Musím v žádosti popsat, co se stalo?"
 
 [[extra.article.sections]]
 body = """
-Rozhodující chvíle přijde dvě hodiny po začátku cyklu. Dominik podepíše žádost o pomoc. Nic k ní nepřikládá a nic v ní nepopisuje. Je to jen jeho podpis pro tento plán a tento cyklus. Plán ověří, že sedí klíč i cyklus. Hlídá to [vazba na jeden plán a cyklus](/grand-finale/pravidla/vazba-dukazu/).
+Rozhodující chvíle přijde dvě hodiny po začátku cyklu. Dominik podepíše žádost o pomoc. Nic k ní nepřikládá a nic v ní nepopisuje. Je to jen jeho podpis pro tento plán a tento cyklus. Plán ověří, že sedí klíč i cyklus. Hlídá to [vazba na jeden plán a cyklus](/pravidla/vazba-dukazu/).
 
 Na téhle chvíli je důležité hlavně to, co v ní chybí. Plán nemá žádný dokument. Nemá fotografie, nemá zprávy od toho, kdo vydírá, a nemá ani jeho jméno. Dominik je tam nikdy nevložil a plán o ně nikdy nežádal. Proto nemůže nic předat ani zveřejnit. Žádná chyba, podvrh ani výpadek na tom nic nezmění.
 
 Dominik chvíli zvažoval, jestli do plánu nedat aspoň snímky zpráv jako důkaz. Nakonec to neudělal a měl dobrý důvod. Důkaz patří lidem, kteří s ním umí zacházet. Nepatří do plánu, který se jednou může ocitnout v cizích rukou.
 
-Žádost také nic nedokazuje. Říká jen, že ji Dominik podepsal. Neříká, co se stalo, ani kdo za tím stojí. Co přesně plán u podpisu kontroluje, popisuje [ověření důkazů](/grand-finale/funkce/overeni-dukazu/)."""
+Žádost také nic nedokazuje. Říká jen, že ji Dominik podepsal. Neříká, co se stalo, ani kdo za tím stojí. Co přesně plán u podpisu kontroluje, popisuje [ověření důkazů](/funkce/overeni-dukazu/)."""
 id = "article-point"
 title = "Žádost, která nic nenese"
 
 [[extra.article.sections]]
 body = """
-Na běžnou odpověď má Dominik 3 dny. Na žádost o pomoc plán konec [okna](/grand-finale/slovnik/#window) nečeká. Rovnou požádá tři servery, aby potvrdily stejný stav. Do hodiny ho podepíšou dva. Teprve [shoda serverů](/grand-finale/pravidla/shoda-uzlu/) pustí upozornění dál. Jediný stroj by se mohl mýlit.
+Na běžnou odpověď má Dominik 3 dny. Na žádost o pomoc plán konec [okna](/slovnik/#window) nečeká. Rovnou požádá tři servery, aby potvrdily stejný stav. Do hodiny ho podepíšou dva. Teprve [shoda serverů](/pravidla/shoda-uzlu/) pustí upozornění dál. Jediný stroj by se mohl mýlit.
 
-Po shodě plán nic dalšího nehlídá a upozornění zapíše hned. Odvolat ho jde jen do té chvíle. Když Dominik podepíše [odvolání](/grand-finale/slovnik/#stand-down) dřív, než se servery shodnou, upozornění nevznikne. Když přijde později, jen se zapíše jako pozdní. Jak plán s odvoláním zachází obecně, popisuje [pravidlo o odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+Po shodě plán nic dalšího nehlídá a upozornění zapíše hned. Odvolat ho jde jen do té chvíle. Když Dominik podepíše [odvolání](/slovnik/#stand-down) dřív, než se servery shodnou, upozornění nevznikne. Když přijde později, jen se zapíše jako pozdní. Jak plán s odvoláním zachází obecně, popisuje [pravidlo o odvolání](/pravidla/ochranna-lhuta-a-odvolani/).
 
 Proč tak rychle? Protože jde o jedinou soukromou zprávu jednomu člověku. Neobsahuje žádný obsah a nic nepředává. Kdyby plán měl předat dokument, dávalo by smysl čekat déle. Tady by čekání jen oddálilo pomoc.
 
-Poradkyně je jediná příjemkyně. Dominik si ji vybral předem a v plánu je pod svým klíčem. Kdo smí být [příjemce](/grand-finale/lide/prijemce/), co dostane a co ne, je popsané zvlášť."""
+Poradkyně je jediná příjemkyně. Dominik si ji vybral předem a v plánu je pod svým klíčem. Kdo smí být [příjemce](/lide/prijemce/), co dostane a co ne, je popsané zvlášť."""
 id = "article-reasons"
 title = "Proč plán nečekal na konec okna"
 
@@ -138,39 +138,39 @@ title = "Proč plán nečekal na konec okna"
 body = """
 Poradkyně dostala jednu větu: Dominik žádá o pomoc, a proč, to plán neví. Žádný obrázek, žádný popis, žádné jméno. Co dál, je na ní a na Dominikovi. Tato zpráva navíc proběhla jen v simulaci, takže dnes ji nikdo skutečně nedostane.
 
-Nikdo jiný se nedozvěděl nic. Plán nepíše rodině, [přátelům](/grand-finale/slovnik/#friend) ani zaměstnavateli. Nepíše ani tomu, kdo vydírá, a nikomu jeho jméno neposílá. To ale neznamená, že žádost zůstane navždy skrytá. Kdo má v ruce Dominikův telefon, může vidět, že něco podepsal. Diskrétní cesta se dá odhalit.
+Nikdo jiný se nedozvěděl nic. Plán nepíše rodině, [přátelům](/slovnik/#friend) ani zaměstnavateli. Nepíše ani tomu, kdo vydírá, a nikomu jeho jméno neposílá. To ale neznamená, že žádost zůstane navždy skrytá. Kdo má v ruce Dominikův telefon, může vidět, že něco podepsal. Diskrétní cesta se dá odhalit.
 
-Podobné rozhodnutí řeší lidé, kteří chtějí, aby o nich blízcí věděli, ale bez dohledu. Jak to vidí třeba ti, kdo chodí večer sami domů, popisuje stránka [cesta domů](/grand-finale/pro-koho/cesta-domu-v-noci/).
+Podobné rozhodnutí řeší lidé, kteří chtějí, aby o nich blízcí věděli, ale bez dohledu. Jak to vidí třeba ti, kdo chodí večer sami domů, popisuje stránka [cesta domů](/pro-koho/cesta-domu-v-noci/).
 
-A Dominik? Viděl v záznamu svou žádost, [shodu serverů](/grand-finale/slovnik/#node-agreement) a zapsané upozornění. Fotografie dál existují tam, kde byly. Plán na ně nemá žádný vliv.
+A Dominik? Viděl v záznamu svou žádost, [shodu serverů](/slovnik/#node-agreement) a zapsané upozornění. Fotografie dál existují tam, kde byly. Plán na ně nemá žádný vliv.
 
-Záznam plánu je stručný schválně. Nestojí v něm, proč Dominik o pomoc žádal, ani kdo mu hrozí. Kdyby se k záznamu někdo dostal, najde jen podpis, čas a to, že dva servery souhlasily. Nic z toho neprozradí obsah, kterého se Dominik bojí. Je to rozdíl proti [deníku](/grand-finale/slovnik/#evidence-log) nebo poznámce v telefonu, kde by mohl být popsaný celý příběh."""
+Záznam plánu je stručný schválně. Nestojí v něm, proč Dominik o pomoc žádal, ani kdo mu hrozí. Kdyby se k záznamu někdo dostal, najde jen podpis, čas a to, že dva servery souhlasily. Nic z toho neprozradí obsah, kterého se Dominik bojí. Je to rozdíl proti [deníku](/slovnik/#evidence-log) nebo poznámce v telefonu, kde by mohl být popsaný celý příběh."""
 id = "article-seen"
 title = "Kdo co uviděl a kdo nic"
 
 [[extra.article.sections]]
 body = """
-Kdyby žádost podepsal cizí klíč, plán by ji odmítl a upozornění by nevzniklo. Žádnou cestu k Dominikovi v simulaci ověřit nejde. Po 3 dnech by tedy okno nemělo jiný výsledek než [neznámý stav](/grand-finale/slovnik/#unknown) a plán by stál. Hlídá to pravidlo, že [neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/). Nikomu se nic neřekne.
+Kdyby žádost podepsal cizí klíč, plán by ji odmítl a upozornění by nevzniklo. Žádnou cestu k Dominikovi v simulaci ověřit nejde. Po 3 dnech by tedy okno nemělo jiný výsledek než [neznámý stav](/slovnik/#unknown) a plán by stál. Hlídá to pravidlo, že [neznámý stav není ticho](/pravidla/neznamy-stav/). Nikomu se nic neřekne.
 
-Ani [ověřené ticho](/grand-finale/slovnik/#verified-silence) tu nic nespustí. Kdyby Dominik 3 dny mlčel a dvě cesty k němu prokazatelně fungovaly, plán se zastaví a čeká na lidi. Tento plán si mlčení nevykládá jako žádost o pomoc. Co znamená [pozastavený plán](/grand-finale/zpetna-vazba/plan-pozastaven/) a jak se z něj vrátit, má vlastní stránku.
+Ani [ověřené ticho](/slovnik/#verified-silence) tu nic nespustí. Kdyby Dominik 3 dny mlčel a dvě cesty k němu prokazatelně fungovaly, plán se zastaví a čeká na lidi. Tento plán si mlčení nevykládá jako žádost o pomoc. Co znamená [pozastavený plán](/zpetna-vazba/plan-pozastaven/) a jak se z něj vrátit, má vlastní stránku.
 
 Když se dva ze tří serverů neozvou v žádném kole, upozornění také nevznikne. Pomoc by pak musela přijít jinou cestou.
 
-Jinak to dopadne v [příběhu o jízdě na motorce](/grand-finale/scenare/po-jizde-se-neozval/). Tam upozornění vznikne i po ověřeném tichu, protože to jezdec tak chtěl. Upozornění bez žádného obsahu dvěma blízkým lidem po odpovědi pro nátlak ukazuje [odpověď pod nátlakem](/grand-finale/scenare/odpoved-pod-natlakem/)."""
+Jinak to dopadne v [příběhu o jízdě na motorce](/scenare/po-jizde-se-neozval/). Tam upozornění vznikne i po ověřeném tichu, protože to jezdec tak chtěl. Upozornění bez žádného obsahu dvěma blízkým lidem po odpovědi pro nátlak ukazuje [odpověď pod nátlakem](/scenare/odpoved-pod-natlakem/)."""
 id = "article-otherwise"
 title = "Co by běh změnilo"
 
 [[extra.article.sections]]
 body = """
-Nejdůležitější rozhodnutí je, kdo upozornění dostane. Vyber jednoho člověka, který se takovým případům věnuje a ví, co dělat. Domluv se s ním předem. Upozornění mu nic nevysvětlí, jen řekne, že žádáš o pomoc. Výběr lidí, kterým svěříš takovou zprávu, rozebírá lekce [o lidech, kterým věříš](/grand-finale/akademie/duveryhodni-lide/).
+Nejdůležitější rozhodnutí je, kdo upozornění dostane. Vyber jednoho člověka, který se takovým případům věnuje a ví, co dělat. Domluv se s ním předem. Upozornění mu nic nevysvětlí, jen řekne, že žádáš o pomoc. Výběr lidí, kterým svěříš takovou zprávu, rozebírá lekce [o lidech, kterým věříš](/akademie/duveryhodni-lide/).
 
 Domluv se s ní i na tom, jak tě kontaktuje. Pokud má k tvému telefonu přístup někdo cizí, vyber cestu, kterou nesleduje.
 
 Druhé rozhodnutí je, co do plánu nedáš. Žádné fotografie, snímky obrazovky ani zprávy. Důkazy si schovej jinde, kde k nim nemá přístup nikdo cizí. Plán je nepotřebuje a nemá je mít. To, co plán nemá, nemůže nikomu předat ani omylem.
 
-Pamatuj, že plán nátlak ani vydírání nepozná. Kdo drží tvůj telefon i tebe, tě může donutit žádost nepodepsat nebo ji odvolat. To vysvětluje [model hrozeb](/grand-finale/architektura/model-hrozeb/). Plán tě neochrání a nenahradí pomoc lidí ani platformy, kde se obrázky šíří.
+Pamatuj, že plán nátlak ani vydírání nepozná. Kdo drží tvůj telefon i tebe, tě může donutit žádost nepodepsat nebo ji odvolat. To vysvětluje [model hrozeb](/architektura/model-hrozeb/). Plán tě neochrání a nenahradí pomoc lidí ani platformy, kde se obrázky šíří.
 
-Dnes je všechno jen simulace. Skutečné [adaptéry](/grand-finale/slovnik/#adapter) stojí a žádná zpráva nikam nejde. Každý běh skončí nanejvýš jedním [účinkem](/grand-finale/slovnik/#action). Běh si můžeš [přehrát krok po kroku](/grand-finale/simulace/vydirani-intimnim-obsahem/), včetně odmítnutého podpisu. Co umí [simulátor a co ne](/grand-finale/funkce/simulator/), stojí za přečtení."""
+Dnes je všechno jen simulace. Skutečné [adaptéry](/slovnik/#adapter) stojí a žádná zpráva nikam nejde. Každý běh skončí nanejvýš jedním [účinkem](/slovnik/#action). Běh si můžeš [přehrát krok po kroku](/simulace/vydirani-intimnim-obsahem/), včetně odmítnutého podpisu. Co umí [simulátor a co ne](/funkce/simulator/), stojí za přečtení."""
 id = "article-yours"
 title = "Komu dát upozornění a co v něm nechat"
 

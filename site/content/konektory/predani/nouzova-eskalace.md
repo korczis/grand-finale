@@ -94,17 +94,17 @@ Zpráva je jen začátek. Pro Marka ten večer vypadá takhle: přečte si, že 
 
 Odpovědi musí mít dřív, než zazvoní telefon. Lea mu je může říct za pár minut u kávy. „Klíč je u domovnice. Když neotevřu, odemkni a zavolej na mě ode dveří. Když tam budu a nebude mi dobře, volej rovnou 112.“ Tím mu dala to nejcennější: svolení nerozpakovat se.
 
-Špatně vybraný kontakt to zjistí až ve chvíli, kdy zprávu čte. Dcera na druhém konci republiky by se bála stejně, jen by neměla co dělat. Může být v [plánu](/grand-finale/slovnik/#plan) taky, zpráva odejde všem najednou, ale aspoň jeden z vybraných lidí má mít blízko ke dveřím. Jak to vypadá u někoho, kdo si hlídá i svůj klid, líčí stránka pro ty, kdo [žijí sami](/grand-finale/pro-koho/ziju-sam/)."""
+Špatně vybraný kontakt to zjistí až ve chvíli, kdy zprávu čte. Dcera na druhém konci republiky by se bála stejně, jen by neměla co dělat. Může být v [plánu](/slovnik/#plan) taky, zpráva odejde všem najednou, ale aspoň jeden z vybraných lidí má mít blízko ke dveřím. Jak to vypadá u někoho, kdo si hlídá i svůj klid, líčí stránka pro ty, kdo [žijí sami](/pro-koho/ziju-sam/)."""
 id = "article-day"
 title = "Marek stojí u dveří a zvoní podruhé"
 
 [[extra.article.sections]]
 body = """
-Simulace zná dvě podoby téhle prosby a snadno se spletou. V první se plán ptá [přátel](/grand-finale/slovnik/#friend). Ana má 3 dny na to, aby Janu sehnala, a její [podpis „zastihla jsem ji“](/grand-finale/akce/atestovat-kontakt/) [cyklus](/grand-finale/slovnik/#cycle) zavře. Plán na ni čeká a něco s její odpovědí udělá. Cena je příprava: Ana potřebuje vlastní klíč a musí vědět, co podepisuje.
+Simulace zná dvě podoby téhle prosby a snadno se spletou. V první se plán ptá [přátel](/slovnik/#friend). Ana má 3 dny na to, aby Janu sehnala, a její [podpis „zastihla jsem ji“](/akce/atestovat-kontakt/) [cyklus](/slovnik/#cycle) zavře. Plán na ni čeká a něco s její odpovědí udělá. Cena je příprava: Ana potřebuje vlastní klíč a musí vědět, co podepisuje.
 
-Ve druhé podobě jde jen o upozornění. Mai se na cestě domů do 90 minut neozve a [sestra se spolubydlící dostanou zprávu](/grand-finale/scenare/vecerni-cesta-domu/). Nic nepodepisují a plán po nich nic nechce. Je to rychlé, ale jednosměrné. Nemá ani [ochrannou lhůtu](/grand-finale/slovnik/#hold), protože ta patří k předání. Mai tu může na poslední chvíli odpovědět jen do doby, než se shodnou servery, a v jejím běhu to trvalo 2 minuty.
+Ve druhé podobě jde jen o upozornění. Mai se na cestě domů do 90 minut neozve a [sestra se spolubydlící dostanou zprávu](/scenare/vecerni-cesta-domu/). Nic nepodepisují a plán po nich nic nechce. Je to rychlé, ale jednosměrné. Nemá ani [ochrannou lhůtu](/slovnik/#hold), protože ta patří k předání. Mai tu může na poslední chvíli odpovědět jen do doby, než se shodnou servery, a v jejím běhu to trvalo 2 minuty.
 
-Ptej se tedy, co má být potom. Když na odpovědi závisí další krok, třeba předání archivu, patří ten člověk mezi [přátele, kteří podepisují](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). Když má prostě zvednout telefon a jít, stačí upozornění. Text si u něj zatím nenapíšeš: simulované upozornění říká jen to, že se kontakt nepodařilo navázat a důvod není známý."""
+Ptej se tedy, co má být potom. Když na odpovědi závisí další krok, třeba předání archivu, patří ten člověk mezi [přátele, kteří podepisují](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). Když má prostě zvednout telefon a jít, stačí upozornění. Text si u něj zatím nenapíšeš: simulované upozornění říká jen to, že se kontakt nepodařilo navázat a důvod není známý."""
 id = "article-choose"
 title = "Má ti odpovědět, nebo jen vyběhnout?"
 
@@ -112,7 +112,7 @@ title = "Má ti odpovědět, nebo jen vyběhnout?"
 body = """
 Před dvěma lety byl nouzovým kontaktem partner a dávalo to smysl. Dnes je to bývalý partner, který nechce slyšet ne. V plánu ale pořád stojí jeho jméno. Jednou večer se ti vybije telefon a on dostane zprávu, že se s tebou nedaří spojit. Někdo, komu se vyhýbáš, má najednou důvod stát u tvých dveří a pocit, že je to jeho povinnost. Tady nehrozí planý poplach. Hrozí skutečné setkání, a zpráva, která ho spustila, zpátky vzít nejde.
 
-Plán to nemůže poznat. Nic neví o rozchodech, hádkách ani o soudních zákazech. Poznáš to ty, a to v den, kdy se vztah změní. Jméno v plánu patří na stejný seznam jako výměna zámku. [Novou verzi podepiš](/grand-finale/akce/upravit-plan/) ten samý den. A jestli se někoho bojíš, obrať se na [Bílý kruh bezpečí](https://www.bkb.cz/pomoc-obetem/), který v Česku pomáhá obětem trestných činů, ne na plán.
+Plán to nemůže poznat. Nic neví o rozchodech, hádkách ani o soudních zákazech. Poznáš to ty, a to v den, kdy se vztah změní. Jméno v plánu patří na stejný seznam jako výměna zámku. [Novou verzi podepiš](/akce/upravit-plan/) ten samý den. A jestli se někoho bojíš, obrať se na [Bílý kruh bezpečí](https://www.bkb.cz/pomoc-obetem/), který v Česku pomáhá obětem trestných činů, ne na plán.
 
 Mírnější varianta téhož se stává každé léto: Marek je u moře. Zprávu si přečte na pláži a může leda volat. U upozornění plán na jeho odpověď nečeká, náhradníka nehledá a po odeslání končí. Proto měj v plánu dva lidi, kteří nejezdí na dovolenou spolu."""
 id = "article-trouble"
@@ -124,7 +124,7 @@ Tahle verze nikomu nezavolá ani nenapíše, upozornění jen simuluje. Nejlepš
 
 Pak zajdi za svým Markem s náhradním klíčem a vyzkoušejte si to naostro: zavolej mu, ať se přijde podívat. Zjistíte, že klíč jde ztuha, že nezná kód od domu nebo že zvonek už rok nefunguje. Nic z toho by nevyřešil sebelepší plán.
 
-Potom si vedle sebe pusť dva běhy. V prvním [Ana Janu zastihne](/grand-finale/simulace/potvrzeni-pritelem/) a stačí jeden podpis. Ve druhém spadne SMS brána, plán nemá dost ověřených cest a [nikoho neosloví](/grand-finale/scenare/vypadek-kontaktu/). Právě ten druhý ukaž svému kontaktu. Ať ví, že když od plánu nic nepřišlo, [neznamená to, že je všechno v pořádku](/grand-finale/pravidla/neznamy-stav/)."""
+Potom si vedle sebe pusť dva běhy. V prvním [Ana Janu zastihne](/simulace/potvrzeni-pritelem/) a stačí jeden podpis. Ve druhém spadne SMS brána, plán nemá dost ověřených cest a [nikoho neosloví](/scenare/vypadek-kontaktu/). Právě ten druhý ukaž svému kontaktu. Ať ví, že když od plánu nic nepřišlo, [neznamená to, že je všechno v pořádku](/pravidla/neznamy-stav/)."""
 id = "article-today"
 title = "Co funguje ještě dnes večer"
 

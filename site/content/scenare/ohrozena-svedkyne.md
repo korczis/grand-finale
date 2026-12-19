@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "threatened-witness"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná Ireniným klíčem", "Dva ze tří [přátel](/grand-finale/slovnik/#friend) podepíšou do 3 dnů, že ji nezastihli", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/grand-finale/slovnik/#hold) 12 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná Ireniným klíčem", "Dva ze tří [přátel](/slovnik/#friend) podepíšou do 3 dnů, že ji nezastihli", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/slovnik/#hold) 12 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Ohrožená svědkyně: výpověď advokátovi – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Irena si domluví odpověď pro nátlak. Když ji pošle, telefon ukáže potvrzení. Po shodě…"
 og_image = "social/cs/use-case-threatened-witness.jpg"
-outcome = "[Plán](/grand-finale/slovnik/#plan) z odpovědi bere jen to, že domluvený signál přišel. Ana a Ben do dvou hodin podepíšou, že Irenu nezastihli. Po 3 dnech je [shoda přátel](/grand-finale/slovnik/#quorum) splněná, dva ze tří serverů se shodnou a po lhůtě 12 hodin dostane advokát její podepsanou výpověď. Doručení se za 10 minut potvrdí, zatím jen v simulaci."
+outcome = "[Plán](/slovnik/#plan) z odpovědi bere jen to, že domluvený signál přišel. Ana a Ben do dvou hodin podepíšou, že Irenu nezastihli. Po 3 dnech je [shoda přátel](/slovnik/#quorum) splněná, dva ze tří serverů se shodnou a po lhůtě 12 hodin dostane advokát její podepsanou výpověď. Doručení se za 10 minut potvrdí, zatím jen v simulaci."
 path = "scenare/ohrozena-svedkyne/"
 readers = ["living-alone"]
 recipients = "Podepsanou výpověď (vymyšlenou) dostane v simulaci jen Irenin advokát. Ana, Ben a Cyril dostanou jen žádost, aby potvrdili, zda Irenu zastihli. Policie, soud ani rodina řidiče z plánu nedostanou nic. Plán nic nezveřejní."
@@ -112,27 +112,27 @@ q = "Co když Irena pošle odpověď pro nátlak omylem?"
 
 [[extra.article.sections]]
 body = """
-Celý běh rozhodla jediná zpráva. Den po výzvě Irena v Gitu podepsala tu druhou odpověď, kterou si předem domluvila pro nátlak. Příbuzní řidiče u dveří viděli, že odpovídá, a na telefonu pak potvrzený [cyklus](/grand-finale/slovnik/#cycle), stejný jako po běžné odpovědi. Stranou se otevřela skrytá větev, kterou Irenin telefon neukazuje.
+Celý běh rozhodla jediná zpráva. Den po výzvě Irena v Gitu podepsala tu druhou odpověď, kterou si předem domluvila pro nátlak. Příbuzní řidiče u dveří viděli, že odpovídá, a na telefonu pak potvrzený [cyklus](/slovnik/#cycle), stejný jako po běžné odpovědi. Stranou se otevřela skrytá větev, kterou Irenin telefon neukazuje.
 
 Neznamená to, že rozdíl nejde poznat. Kdo zná Irenin plán a vidí odeslanou zprávu, může si ověřit, ke kterému ze dvou znění podpis patří. Odpověď pro nátlak tedy není neviditelná. Je jen stejně snadná jako běžná a po ní vypadá Irenin telefon stejně.
 
 Co z té zprávy plán vyvodil? Jen to, že přišel domluvený signál k této výzvě. Nevyvodil obvinění, nevyvodil čin a nevyvodil, že Irena je v nebezpečí. Nátlak plán nepozná. Pozná jen signál, který Irena poslala sama, protože se tak rozhodla.
 
-A kam ten signál smí vést? Nanejvýš k předání jmenovanému příjemci, a to až po shodě přátel. Nikdy ke zveřejnění. Tak to žádá [bezpečná cesta k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/): z odpovědi pro nátlak nevede žádná cesta k tomu, aby se něco objevilo veřejně."""
+A kam ten signál smí vést? Nanejvýš k předání jmenovanému příjemci, a to až po shodě přátel. Nikdy ke zveřejnění. Tak to žádá [bezpečná cesta k účinku](/pravidla/bezpecna-cesta-k-ucinku/): z odpovědi pro nátlak nevede žádná cesta k tomu, aby se něco objevilo veřejně."""
 id = "article-point"
 title = "Odpověď, která vypadá jako každá jiná"
 
 [[extra.article.sections]]
 body = """
-Výzva odchází každých 14 dní, jak určují [pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/), a Irena má 7 dní na odpověď. Tentokrát odpověděla hned druhý den. Plán nejdřív ověřil, že odpověď patří k tomuto plánu, cyklu a výzvě a že ji podepsal Irenin klíč. Bez toho by ji odmítl, protože [doklad platí jen pro svůj plán a cyklus](/grand-finale/pravidla/vazba-dukazu/).
+Výzva odchází každých 14 dní, jak určují [pravidelné výzvy](/funkce/pravidelne-vyzvy/), a Irena má 7 dní na odpověď. Tentokrát odpověděla hned druhý den. Plán nejdřív ověřil, že odpověď patří k tomuto plánu, cyklu a výzvě a že ji podepsal Irenin klíč. Bez toho by ji odmítl, protože [doklad platí jen pro svůj plán a cyklus](/pravidla/vazba-dukazu/).
 
-Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](/grand-finale/pravidla/shoda-pratel/), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal.
+Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](/pravidla/shoda-pratel/), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal.
 
-Potom se plán zeptal serverů. Do hodiny se shodly dva ze tří, jak žádá [shoda serverů](/grand-finale/pravidla/shoda-uzlu/). Teprve potom začala lhůta 12 hodin.
+Potom se plán zeptal serverů. Do hodiny se shodly dva ze tří, jak žádá [shoda serverů](/pravidla/shoda-uzlu/). Teprve potom začala lhůta 12 hodin.
 
 Proč vůbec nějaká lhůta? Protože i Irena se může splést, třeba sáhnout po špatné odpovědi. Dává jí čas to napravit, ale jen spolu s Cyrilem. Shoda přátel pak přidává čekání, ale bez ní by z jediné odpovědi rovnou vedla cesta k předání dokumentu.
 
-Lhůta uplynula a advokát v simulaci dostal výpověď. Za 10 minut přišlo simulované [potvrzení](/grand-finale/slovnik/#confirmation), že ji převzal. Plán mezitím jen odpočítává čas a nic víc nedělá. Irena může kdykoli zavolat sousedce nebo jinému člověku, kterému věří."""
+Lhůta uplynula a advokát v simulaci dostal výpověď. Za 10 minut přišlo simulované [potvrzení](/slovnik/#confirmation), že ji převzal. Plán mezitím jen odpočítává čas a nic víc nedělá. Irena může kdykoli zavolat sousedce nebo jinému člověku, kterému věří."""
 id = "article-reasons"
 title = "Co plán udělal a proč tak rychle"
 
@@ -140,11 +140,11 @@ title = "Co plán udělal a proč tak rychle"
 body = """
 Příbuzní řidiče viděli, že Irena odpověděla a že jí telefon ukázal potvrzení. Plán jim nic neposlal. Jistotu, že nic nepoznají, ale Irena nemá. Kdo zná plán, rozliší odpovědi podle podpisu. A kdo sleduje její přátele, může vidět, že je plán o něco žádá.
 
-Advokát dostal jediný dokument, Ireninu podepsanou výpověď. Žádný další [účinek](/grand-finale/slovnik/#action) nenásledoval, protože jeden běh má nanejvýš jeden. Nikdo jiný z plánu nedostal nic, ani policie, ani soud, ani rodina řidiče. Co advokát s výpovědí udělá, je jeho rozhodnutí a jeho práce. Plán za něj nerozhoduje a ani nevidí, co se stalo potom.
+Advokát dostal jediný dokument, Ireninu podepsanou výpověď. Žádný další [účinek](/slovnik/#action) nenásledoval, protože jeden běh má nanejvýš jeden. Nikdo jiný z plánu nedostal nic, ani policie, ani soud, ani rodina řidiče. Co advokát s výpovědí udělá, je jeho rozhodnutí a jeho práce. Plán za něj nerozhoduje a ani nevidí, co se stalo potom.
 
 Ani advokát se z plánu nedozvěděl, proč výpověď přišla právě teď. Plán mu nepošle žádné vysvětlení. Irena proto s advokátem předem mluvila o tom, co má udělat, až výpověď jednou dostane.
 
-Ana, Ben a Cyril dostali jen žádost, aby podepsali, jestli Irenu zastihli. Výpověď neviděli. Cyril má v plánu jako [důvěryhodný kontakt](/grand-finale/funkce/duveryhodne-kontakty/) ještě jednu roli: jen jeho podpis může podpořit Irenino [odvolání](/grand-finale/slovnik/#stand-down). Co přesně takový podpis znamená, popisuje návod pro [důvěryhodného přítele](/grand-finale/lide/duveryhodny-pritel/).
+Ana, Ben a Cyril dostali jen žádost, aby podepsali, jestli Irenu zastihli. Výpověď neviděli. Cyril má v plánu jako [důvěryhodný kontakt](/funkce/duveryhodne-kontakty/) ještě jednu roli: jen jeho podpis může podpořit Irenino [odvolání](/slovnik/#stand-down). Co přesně takový podpis znamená, popisuje návod pro [důvěryhodného přítele](/lide/duveryhodny-pritel/).
 
 A nikdo se nedozvěděl, co se u dveří dělo. Plán to neví a nic o tom netvrdí. Irena si zapečetěný záznam skryté větve může přečíst později, až bude v klidu."""
 id = "article-seen"
@@ -152,13 +152,13 @@ title = "Kdo co viděl u dveří i jinde"
 
 [[extra.article.sections]]
 body = """
-Kdyby odpověď pro nátlak patřila k jinému cyklu, plán by ji odmítl. [Okno](/grand-finale/slovnik/#window) by pak skončilo bez dokladu o cestách, tedy jako [neznámé](/grand-finale/slovnik/#unknown), a plán by se zastavil. Že neznámý stav je stav, a ne ticho, vysvětluje lekce [o neznámém stavu](/grand-finale/akademie/ticho-a-nejistota/). Hlavní běh si můžeš [projít krok za krokem](/grand-finale/simulace/ohrozena-svedkyne/).
+Kdyby odpověď pro nátlak patřila k jinému cyklu, plán by ji odmítl. [Okno](/slovnik/#window) by pak skončilo bez dokladu o cestách, tedy jako [neznámé](/slovnik/#unknown), a plán by se zastavil. Že neznámý stav je stav, a ne ticho, vysvětluje lekce [o neznámém stavu](/akademie/ticho-a-nejistota/). Hlavní běh si můžeš [projít krok za krokem](/simulace/ohrozena-svedkyne/).
 
-Stejně by dopadla odpověď pro nátlak s cizím klíčem. Kdo Ireně ukradne telefon bez jejího klíče, nemůže tím spustit předání. Proč plán počítá i s takovým útočníkem, vysvětluje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Stejně by dopadla odpověď pro nátlak s cizím klíčem. Kdo Ireně ukradne telefon bez jejího klíče, nemůže tím spustit předání. Proč plán počítá i s takovým útočníkem, vysvětluje [model hrozeb](/architektura/model-hrozeb/).
 
-Kdyby žádný z přátel nepodepsal, že Irenu nezastihl, shoda by se nesešla a skrytá větev by se zastavila. A kdyby Irena celé okno mlčela? Ani pak by se nic nepředalo. V tomhle plánu vede ticho jen k [pauze](/grand-finale/slovnik/#pause) a k člověku, který ji posoudí.
+Kdyby žádný z přátel nepodepsal, že Irenu nezastihl, shoda by se nesešla a skrytá větev by se zastavila. A kdyby Irena celé okno mlčela? Ani pak by se nic nepředalo. V tomhle plánu vede ticho jen k [pauze](/slovnik/#pause) a k člověku, který ji posoudí.
 
-Každá z těch cest končí stejně: plán nic nepředá a čeká na člověka. Je to [záměr](/grand-finale/slovnik/#intent). Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
+Každá z těch cest končí stejně: plán nic nepředá a čeká na člověka. Je to [záměr](/slovnik/#intent). Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
 
 Jiný konec by měl i Cyril. Kdyby v lhůtě podepsal, že s Irenou mluvil, a ona podepsala odvolání, předání by se zastavilo. Samotné Irenino odvolání nestačí, protože i k němu ji mohou u dveří donutit."""
 id = "article-otherwise"
@@ -166,15 +166,15 @@ title = "Kdy by se nestalo nic"
 
 [[extra.article.sections]]
 body = """
-Nejdřív odpovědi. Obě musí být tak jednoduché, abys je poslal i pod tlakem a nespletl si je. Nacvič si je doma, v klidu, několikrát. Jak plán čte běžnou odpověď a proč ji bere jako doklad, shrnuje téma [o potvrzení](/grand-finale/temata/potvrzeni/).
+Nejdřív odpovědi. Obě musí být tak jednoduché, abys je poslal i pod tlakem a nespletl si je. Nacvič si je doma, v klidu, několikrát. Jak plán čte běžnou odpověď a proč ji bere jako doklad, shrnuje téma [o potvrzení](/temata/potvrzeni/).
 
-Pak lhůta. Irena zvolila 12 hodin. Delší by výpověď zdržela, kratší by jí s Cyrilem nedala čas na nápravu. Pravidlo o [lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) platí i tady, jen s podmínkou navíc: odvolání musí podepsat i Cyril.
+Pak lhůta. Irena zvolila 12 hodin. Delší by výpověď zdržela, kratší by jí s Cyrilem nedala čas na nápravu. Pravidlo o [lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/) platí i tady, jen s podmínkou navíc: odvolání musí podepsat i Cyril.
 
 Cyrila vyber dobře. Musí tě umět zastihnout a musí poznat, že mluví opravdu s tebou a v klidu. Řekni mu předem, co jeho potvrzení znamená a co ne.
 
 Mysli i na to, že se situace změní. Když tlak skončí nebo se Irena odstěhuje, podepíše novou verzi plánu.
 
-Nakonec si celý plán vyzkoušej v [simulátoru s virtuálním časem](/grand-finale/funkce/simulator/). Další situace lidí, kteří žijí sami, najdeš na stránce [pro lidi žijící o samotě](/grand-finale/pro-koho/ziju-sam/). Dnes plán jen simuluje a skutečné [adaptéry](/grand-finale/slovnik/#adapter) jsou nečinné. Když ti někdo hrozí, plán tě nechrání: volej pomoc, jakmile to jde.
+Nakonec si celý plán vyzkoušej v [simulátoru s virtuálním časem](/funkce/simulator/). Další situace lidí, kteří žijí sami, najdeš na stránce [pro lidi žijící o samotě](/pro-koho/ziju-sam/). Dnes plán jen simuluje a skutečné [adaptéry](/slovnik/#adapter) jsou nečinné. Když ti někdo hrozí, plán tě nechrání: volej pomoc, jakmile to jde.
 
 Plán také nenahradí nikoho, kdo může skutečně přijít. Irena má vedle plánu sousedku s klíčem od bytu a číslo, na které zavolá."""
 id = "article-yours"

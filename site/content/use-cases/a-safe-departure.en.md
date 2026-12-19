@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "safe-departure"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) at nine in the morning, 12 hours to answer", "Complete reports that all three ways worked for the whole [window](/grand-finale/en/glossary/#window)", "Signatures of two of the three nodes"]
+inputs = ["A [challenge](/en/glossary/#challenge) at nine in the morning, 12 hours to answer", "Complete reports that all three ways worked for the whole [window](/en/glossary/#window)", "Signatures of two of the three nodes"]
 kind = "use_case"
 lang = "en"
 og_alt = "A safe departure: a checkpoint and two helpers – A Grand Finale card picturing the made-up people the page is for: Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the…"
 og_image = "social/en/use-case-safe-departure.jpg"
-outcome = "At 21:00 the [plan](/grand-finale/en/glossary/#plan) records [verified silence](/grand-finale/en/glossary/#verified-silence), and two of three nodes confirm it at 22:00. Dana and Luboš get a simulated notice: contact could not be established and the cause is [unknown](/grand-finale/en/glossary/#unknown)."
+outcome = "At 21:00 the [plan](/en/glossary/#plan) records [verified silence](/en/glossary/#verified-silence), and two of three nodes confirm it at 22:00. Dana and Luboš get a simulated notice: contact could not be established and the cause is [unknown](/en/glossary/#unknown)."
 path = "en/use-cases/a-safe-departure/"
 readers = ["family-friends"]
 recipients = "Only her sister Dana and her brother Luboš, and only one sentence: contact could not be established and the cause is unknown. Nobody gets her location, her route or anything from her phone. Today this is a simulation and nothing is sent."
@@ -103,7 +103,7 @@ a = "No. The plan holds no location and no route, and a notice carries neither. 
 q = "Will my helpers see where I am?"
 
 [[extra.article.questions]]
-a = "The answer is simply missing. What follows depends on the reports about the ways: if the ways report as working for the whole window, Dana and Luboš get one sentence once it ends and the nodes agree, as in this run. If no way can be shown to have worked, the plan [pauses](/grand-finale/en/glossary/#pause) and stays quiet. Neither ending explains what became of you."
+a = "The answer is simply missing. What follows depends on the reports about the ways: if the ways report as working for the whole window, Dana and Luboš get one sentence once it ends and the nodes agree, as in this run. If no way can be shown to have worked, the plan [pauses](/en/glossary/#pause) and stays quiet. Neither ending explains what became of you."
 q = "What if my phone is taken away on the way?"
 
 [[extra.article.questions]]
@@ -111,14 +111,14 @@ a = "Within the window only with your code or your key, after it only with your 
 q = "Can the person I am leaving stop the plan?"
 
 [[extra.article.questions]]
-a = "No. Today all of it is simulated, and every real [adapter](/grand-finale/en/glossary/#adapter) is inert. One run has at most one effect, and the notice to Dana and Luboš in this run went nowhere."
+a = "No. Today all of it is simulated, and every real [adapter](/en/glossary/#adapter) is inert. One run has at most one effect, and the notice to Dana and Luboš in this run went nowhere."
 q = "Does any real message go out today?"
 
 [[extra.article.sections]]
 body = """
 This run is decided at nine in the evening. That is when the twelve-hour window Pavla had to confirm the agreed checkpoint closes, with no answer in it. The plan knows one more thing: the reports on all three ways to Pavla are complete and cover the whole window. E-mail, text messages and Git all worked through the day. Had Pavla answered, her answer would have reached the plan.
 
-Only that turns silence into verified silence. The plan does not count silence where it cannot show that a way worked. From the outside, a phone with a flat battery or a failed gateway cannot be told apart from someone who does not answer. [Silence that cannot be shown is no silence](/grand-finale/en/rules/unknown-is-not-silence/). Pavla's plan needs one proven way out of three, and it got all three.
+Only that turns silence into verified silence. The plan does not count silence where it cannot show that a way worked. From the outside, a phone with a flat battery or a failed gateway cannot be told apart from someone who does not answer. [Silence that cannot be shown is no silence](/en/rules/unknown-is-not-silence/). Pavla's plan needs one proven way out of three, and it got all three.
 
 Even so, verified silence explains nothing. It does not say that something happened to Pavla. It says only that the plan got no answer from her while the ways to her worked. That is why the notice to Dana and Luboš says so little: no contact, and no known cause."""
 id = "article-point"
@@ -126,19 +126,19 @@ title = "One sentence at ten in the evening"
 
 [[extra.article.sections]]
 body = """
-At nine in the morning the [cycle](/grand-finale/en/glossary/#cycle) opened and the challenge left on three ways. Pavla had 12 hours. The plan did not watch where she went, by which route or with whom, and asked nothing in between. It waited for one [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/), such as the code from a text message. It would have [verified](/grand-finale/en/features/evidence-verification/) any answer: the right code, the right cycle, a validity that had not run out. Why each of these matters is explained on the page about [tying an answer to one challenge](/grand-finale/en/rules/evidence-binding/). Nothing came.
+At nine in the morning the [cycle](/en/glossary/#cycle) opened and the challenge left on three ways. Pavla had 12 hours. The plan did not watch where she went, by which route or with whom, and asked nothing in between. It waited for one [deliberate answer](/en/rules/deliberate-confirmation/), such as the code from a text message. It would have [verified](/en/features/evidence-verification/) any answer: the right code, the right cycle, a validity that had not run out. Why each of these matters is explained on the page about [tying an answer to one challenge](/en/rules/evidence-binding/). Nothing came.
 
-At 21:00 the plan read the reports. All three ways had a complete report for the whole window, so it recorded verified silence. What such a record means is set out on the page about a [closed window](/grand-finale/en/activity/window-closed/). Even then it did not act alone. It had the plan's three nodes compare their evidence. At 22:00 nodes A and B agreed, and the third was no longer needed. The [hold](/grand-finale/en/glossary/#hold) is zero, because the notice hands nothing over, so the notice was made in the same minute.
+At 21:00 the plan read the reports. All three ways had a complete report for the whole window, so it recorded verified silence. What such a record means is set out on the page about a [closed window](/en/activity/window-closed/). Even then it did not act alone. It had the plan's three nodes compare their evidence. At 22:00 nodes A and B agreed, and the third was no longer needed. The [hold](/en/glossary/#hold) is zero, because the notice hands nothing over, so the notice was made in the same minute.
 
-It is worth saying what the plan left undone. It sent Pavla no further question, and it put nobody on her trail. Otherwise the next challenge would have come in 14 days, as with any [regular check-in](/grand-finale/en/features/regular-check-ins/). A notice that went out ends the plan, though."""
+It is worth saying what the plan left undone. It sent Pavla no further question, and it put nobody on her trail. Otherwise the next challenge would have come in 14 days, as with any [regular check-in](/en/features/regular-check-ins/). A notice that went out ends the plan, though."""
 id = "article-reasons"
 title = "What the plan knew, step by step"
 
 [[extra.article.sections]]
 body = """
-Dana and Luboš got a single sentence saying the plan had lost touch with Pavla, with no reason given. The [simulated notice](/grand-finale/en/feedback/effect-simulated/) holds nothing else. They knew the day and the time window, because Pavla told them herself. They did not know the route, the place she was going, or the moment she left. None of that is in the plan, so none of it can slip out. What they do next, they agreed with Pavla beforehand. The plan orders them nothing and calls nobody on their behalf.
+Dana and Luboš got a single sentence saying the plan had lost touch with Pavla, with no reason given. The [simulated notice](/en/feedback/effect-simulated/) holds nothing else. They knew the day and the time window, because Pavla told them herself. They did not know the route, the place she was going, or the moment she left. None of that is in the plan, so none of it can slip out. What they do next, they agreed with Pavla beforehand. The plan orders them nothing and calls nobody on their behalf.
 
-Ana, whom a plan asks for a [confirmation](/grand-finale/en/glossary/#confirmation) in another story, sees her side of such a request on the page for [family and friends](/grand-finale/en/for/family-and-friends/). Dana and Luboš did not have to confirm anything. Their part is only to read the sentence and do what they agreed.
+Ana, whom a plan asks for a [confirmation](/en/glossary/#confirmation) in another story, sees her side of such a request on the page for [family and friends](/en/for/family-and-friends/). Dana and Luboš did not have to confirm anything. Their part is only to read the sentence and do what they agreed.
 
 Pavla herself got nothing from the plan. It does not tell her that it is acting. The person she left saw nothing from the plan: it sends nobody else anything and publishes nothing. Whether someone at home had noticed earlier that Pavla keeps a plan, the plan cannot say. What remains is a record: the end of the window, the complete reports on the ways and the consent of two nodes."""
 id = "article-seen"
@@ -146,25 +146,25 @@ title = "What the helpers learned, and what they did not"
 
 [[extra.article.sections]]
 body = """
-The most common ending is the most ordinary one. Pavla types in the code from the text message in the afternoon, the plan accepts the answer and the [cycle closes](/grand-finale/en/glossary/#complete) as confirmed. Dana and Luboš learn nothing, because there is nothing to tell. That run is pinned on the page on its own, right beside the refused one.
+The most common ending is the most ordinary one. Pavla types in the code from the text message in the afternoon, the plan accepts the answer and the [cycle closes](/en/glossary/#complete) as confirmed. Dana and Luboš learn nothing, because there is nothing to tell. That run is pinned on the page on its own, right beside the refused one.
 
-Once the window has closed, the text-message code no longer helps, since anyone with a copy of the plan can work it out. Had Pavla signed an answer with her key in Git at half past nine in the evening, before the notice went out, the plan would have dropped what it was preparing. A late code from a text message does not stop the notice. The story of a [late reply](/grand-finale/en/use-cases/late-reply/) tells how a late answer works elsewhere.
+Once the window has closed, the text-message code no longer helps, since anyone with a copy of the plan can work it out. Had Pavla signed an answer with her key in Git at half past nine in the evening, before the notice went out, the plan would have dropped what it was preparing. A late code from a text message does not stop the notice. The story of a [late reply](/en/use-cases/late-reply/) tells how a late answer works elsewhere.
 
-The refused run is harder. An answer comes that is bound to another expiry, so the plan refuses it. On top of that, the only report on text messages says that the gateway was down all day, and there is no report on e-mail or Git. The plan can show neither silence nor an answer. At ten in the evening the window ends in an unknown state and the plan [pauses](/grand-finale/en/feedback/plan-paused/). Dana and Luboš are told nothing. An outage is no evidence that something happened.
+The refused run is harder. An answer comes that is bound to another expiry, so the plan refuses it. On top of that, the only report on text messages says that the gateway was down all day, and there is no report on e-mail or Git. The plan can show neither silence nor an answer. At ten in the evening the window ends in an unknown state and the plan [pauses](/en/feedback/plan-paused/). Dana and Luboš are told nothing. An outage is no evidence that something happened.
 
-That leaves the SOS. Had Pavla sent a signed SOS on the way, the plan would not have waited for the end of the window. Dana and Luboš would soon have got a different sentence: Pavla asked for help. You can play all of these endings in the [simulation of this run](/grand-finale/en/simulate/a-safe-departure/) inside the [simulator](/grand-finale/en/features/simulator/)."""
+That leaves the SOS. Had Pavla sent a signed SOS on the way, the plan would not have waited for the end of the window. Dana and Luboš would soon have got a different sentence: Pavla asked for help. You can play all of these endings in the [simulation of this run](/en/simulate/a-safe-departure/) inside the [simulator](/en/features/simulator/)."""
 id = "article-otherwise"
 title = "If the checkpoint had gone another way"
 
 [[extra.article.sections]]
 body = """
-Start the plan yourself, on a device the other person does not use. Choose a window that covers the whole day with room to spare: 12 hours suit a departure that may stall at a bus stop or in a queue. Use a code you can type quickly, and keep the [text-message check-in](/grand-finale/en/connectors/detection/sms-check-in/) among the ways, since the phone goes with you. If you are delayed past the end of the window, only a signed answer counts.
+Start the plan yourself, on a device the other person does not use. Choose a window that covers the whole day with room to spare: 12 hours suit a departure that may stall at a bus stop or in a queue. Use a code you can type quickly, and keep the [text-message check-in](/en/connectors/detection/sms-check-in/) among the ways, since the phone goes with you. If you are delayed past the end of the window, only a signed answer counts.
 
 Tell your helpers what a notice would mean and what it would not. It would not say where you are, nor that you are in danger, nor who might be behind it. It would only tell them that the plan lost contact with you. Agree what each of them does then, and who calls whom. When you feel threatened at this very moment, the [emergency line](https://digital-strategy.ec.europa.eu/en/policies/112) is the number to call; the plan calls nobody.
 
 Choose helpers by who will be reachable on the day you leave, not by who is closest to you. Two people are better than one: if one is away from the phone, the other reads the notice. Tell them how long the window lasts, so that they know when a notice could come, and that its absence proves nothing.
 
-Rehearse once before the day. What counts as an answer is explained under [confirmation](/grand-finale/en/topics/confirmation/). Today all of this is only simulated. No real message leaves, and one run never has more than one [effect](/grand-finale/en/glossary/#action)."""
+Rehearse once before the day. What counts as an answer is explained under [confirmation](/en/topics/confirmation/). Today all of this is only simulated. No real message leaves, and one run never has more than one [effect](/en/glossary/#action)."""
 id = "article-yours"
 title = "Planning your own departure"
 

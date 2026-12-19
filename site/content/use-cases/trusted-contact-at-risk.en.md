@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "compromised-contact"
-inputs = ["A revocation of Ana's key, signed by Miroslav", "A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer, and proof that the ways worked", 'Two signed "I could not reach him" from Ben and Cyril', "Two of three nodes agreeing and a [hold](/grand-finale/en/glossary/#hold) of 24 hours"]
+inputs = ["A revocation of Ana's key, signed by Miroslav", "A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer, and proof that the ways worked", 'Two signed "I could not reach him" from Ben and Cyril', "Two of three nodes agreeing and a [hold](/en/glossary/#hold) of 24 hours"]
 kind = "use_case"
 lang = "en"
 og_alt = "A contact at risk: a revoked key keeps the threshold – A Grand Finale card picturing the made-up people the page is for: Miroslav revokes the key of a friend who may have lost it. Ana can then…"
@@ -112,13 +112,13 @@ q = "What if the revocation later turns out to be unnecessary?"
 
 [[extra.article.sections]]
 body = """
-The moment that decides it is when the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window) closes. The [plan](/grand-finale/en/glossary/#plan) counts who may sign. Ana is revoked, so Ben and Cyril remain. The plan wants two signatures saying that they could not reach Miroslav. It does not lower that number just because one person dropped out. Ben and Cyril both signed, so the [friends' quorum](/grand-finale/en/rules/friends-quorum/) holds.
+The moment that decides it is when the [friends](/en/glossary/#friend)' [window](/en/glossary/#window) closes. The [plan](/en/glossary/#plan) counts who may sign. Ana is revoked, so Ben and Cyril remain. The plan wants two signatures saying that they could not reach Miroslav. It does not lower that number just because one person dropped out. Ben and Cyril both signed, so the [friends' quorum](/en/rules/friends-quorum/) holds.
 
 Why does that matter? The comfortable answer would be to lower the threshold. You planned on two of three, now you only have two, so one should do. But then a single person would decide on handing over the dossier. That is exactly what the threshold was there to prevent. So the plan keeps it and would rather stop.
 
 The other half matters just as much. From the revocation on, Ana's signature does not count at all. Whether she signs that she reached Miroslav or that she did not, the plan refuses it. Whoever might hold Ana's stolen key can neither calm the plan nor hurry it.
 
-Had Ana signed that she reached Miroslav while the plan still counted her, the [cycle](/grand-finale/en/glossary/#cycle) would have closed and the dossier would have gone nowhere. Had she signed that she could not reach him, only one more signature would have been needed for a handover. The revocation closes both doors."""
+Had Ana signed that she reached Miroslav while the plan still counted her, the [cycle](/en/glossary/#cycle) would have closed and the dossier would have gone nowhere. Had she signed that she could not reach him, only one more signature would have been needed for a handover. The revocation closes both doors."""
 id = "article-point"
 title = "A threshold that is never lowered"
 
@@ -127,13 +127,13 @@ body = """
 Each step rested only on what someone had signed or reported:
 
 - **An hour after the cycle opened.** A revocation of Ana's key came in, signed with Miroslav's key and bound to this plan. That took Ana out for the rest of the plan.
-- **After 7 days.** The window ended without an answer, and reports showed that all three ways had worked. So this was [verified silence](/grand-finale/en/glossary/#verified-silence).
-- **Right after.** The rule chose to ask the friends and gave them 3 days. The request went only to Ben and Cyril. How that time is set is described under [escalation and grace periods](/grand-finale/en/features/escalation-and-grace/).
+- **After 7 days.** The window ended without an answer, and reports showed that all three ways had worked. So this was [verified silence](/en/glossary/#verified-silence).
+- **Right after.** The rule chose to ask the friends and gave them 3 days. The request went only to Ben and Cyril. How that time is set is described under [escalation and grace periods](/en/features/escalation-and-grace/).
 - **The second day of the friends' window.** Ben signed that he could not reach Miroslav. 6 hours later Cyril signed the same.
 - **At the end of the friends' window.** The plan counted two valid signatures out of the two it needs. The nodes agreed within the hour.
 - **After a hold of 24 hours.** Nobody stood anything down, and the editor received a made-up dossier, only simulated.
 
-Why so many steps? Each one guards something else. Silence without ways that verifiably worked would mean nothing. Nor would friends' signatures without valid keys. And the hold gives Miroslav the last word, as the [hold and stand-down rule](/grand-finale/en/rules/hold-and-stand-down/) sets out.
+Why so many steps? Each one guards something else. Silence without ways that verifiably worked would mean nothing. Nor would friends' signatures without valid keys. And the hold gives Miroslav the last word, as the [hold and stand-down rule](/en/rules/hold-and-stand-down/) sets out.
 
 Notice what the plan did not know. It does not know why Miroslav revoked Ana's key. A revocation carries no reason, and the plan does not ask for one. Nor does it know whether Ana is safe. It knows only that the signature with Miroslav's key fits and is bound to this plan. It needs no more to decide, and it concludes no more from it."""
 id = "article-reasons"
@@ -143,33 +143,33 @@ title = "What the plan knew at each step"
 body = """
 Here is one thing worth knowing in advance. The request to confirm went only to Ben and Cyril. The plan sent the revoked Ana nothing more. So whoever had her stolen device did not learn from the plan that Miroslav was silent. Ana herself knows only if somebody tells her outside the plan.
 
-Ben and Cyril got the request to confirm. Each signed with their own key that they could not reach Miroslav, as the rule on [a friend's attestation](/grand-finale/en/rules/friend-attestation/) wants. The plan kept only a digest of their reasons, not the text. What exactly a friend signs is described under [attesting no contact](/grand-finale/en/actions/attest-no-contact/).
+Ben and Cyril got the request to confirm. Each signed with their own key that they could not reach Miroslav, as the rule on [a friend's attestation](/en/rules/friend-attestation/) wants. The plan kept only a digest of their reasons, not the text. What exactly a friend signs is described under [attesting no contact](/en/actions/attest-no-contact/).
 
-The editor got the dossier, and only after the hold. It says nothing about Ana, the revocation or the friends' signatures. Miroslav saw nothing, because he was silent. The plan does not know why and does not claim to. How to prepare for situations like this is covered on the page for [human rights defenders](/grand-finale/en/for/human-rights-defenders/)."""
+The editor got the dossier, and only after the hold. It says nothing about Ana, the revocation or the friends' signatures. Miroslav saw nothing, because he was silent. The plan does not know why and does not claim to. How to prepare for situations like this is covered on the page for [human rights defenders](/en/for/human-rights-defenders/)."""
 id = "article-seen"
 title = "What Ana saw, and what the others saw"
 
 [[extra.article.sections]]
 body = """
-A single change is enough to stop the plan. Miroslav revokes both Ana and Ben. Cyril is left, and he alone cannot meet the threshold of two, even if he signs. The [quorum](/grand-finale/en/glossary/#quorum) is [unknown](/grand-finale/en/glossary/#unknown) and the plan stops. The page shows exactly this as the refused run. Nobody receives anything, and the plan waits for Miroslav or for a new version.
+A single change is enough to stop the plan. Miroslav revokes both Ana and Ben. Cyril is left, and he alone cannot meet the threshold of two, even if he signs. The [quorum](/en/glossary/#quorum) is [unknown](/en/glossary/#unknown) and the plan stops. The page shows exactly this as the refused run. Nobody receives anything, and the plan waits for Miroslav or for a new version.
 
-Other changes show what a revocation does. When the revoked Ana still signs that she reached Miroslav, the plan refuses the signature and does not close the cycle. Ben and Cyril decide. But when a stranger's key signs Ana's revocation, the plan refuses that instead. Ana then stays in the plan, and her "I reached him" [closes the cycle](/grand-finale/en/glossary/#complete).
+Other changes show what a revocation does. When the revoked Ana still signs that she reached Miroslav, the plan refuses the signature and does not close the cycle. Ben and Cyril decide. But when a stranger's key signs Ana's revocation, the plan refuses that instead. Ana then stays in the plan, and her "I reached him" [closes the cycle](/en/glossary/#complete).
 
-The last change is a [stand-down](/grand-finale/en/glossary/#stand-down). When Miroslav signs one during the hold, the handover stops and the cycle ends as cancelled. You can [walk through every variant in the simulation](/grand-finale/en/simulate/trusted-contact-at-risk/). The same path, only without a revocation, is shown in [passing on a digital archive](/grand-finale/en/use-cases/digital-archive-handover/).
+The last change is a [stand-down](/en/glossary/#stand-down). When Miroslav signs one during the hold, the handover stops and the cycle ends as cancelled. You can [walk through every variant in the simulation](/en/simulate/trusted-contact-at-risk/). The same path, only without a revocation, is shown in [passing on a digital archive](/en/use-cases/digital-archive-handover/).
 
-Notice that none of these changes leads to a publication. The most that can happen is a handover to one editor after every signature and the hold. A [pause](/grand-finale/en/glossary/#pause) is more common, and a pause gives nobody anything."""
+Notice that none of these changes leads to a publication. The most that can happen is a handover to one editor after every signature and the hold. A [pause](/en/glossary/#pause) is more common, and a pause gives nobody anything."""
 id = "article-otherwise"
 title = "If two friends had dropped out"
 
 [[extra.article.sections]]
 body = """
-If you want one revocation not to mean a pause, you need spare people. Choose more friends than the number of signatures the plan wants. Lowering the threshold is not possible, and that is a good thing. How to choose friends and what to expect of them is described under [trusted contacts](/grand-finale/en/features/trusted-contacts/) and in the topic of [people you trust](/grand-finale/en/topics/people-you-trust/).
+If you want one revocation not to mean a pause, you need spare people. Choose more friends than the number of signatures the plan wants. Lowering the threshold is not possible, and that is a good thing. How to choose friends and what to expect of them is described under [trusted contacts](/en/features/trusted-contacts/) and in the topic of [people you trust](/en/topics/people-you-trust/).
 
-You sign a revocation yourself, with your own key. Do it as soon as you learn that a friend lost their key. Do not wait until the plan is under way. If it is your own key you lost, your case is in the story of [a stolen phone](/grand-finale/en/use-cases/stolen-or-seized-phone/).
+You sign a revocation yourself, with your own key. Do it as soon as you learn that a friend lost their key. Do not wait until the plan is under way. If it is your own key you lost, your case is in the story of [a stolen phone](/en/use-cases/stolen-or-seized-phone/).
 
-The plan asks a revoked friend nothing more, but nobody else takes their place. If you want to replace them, [revise the plan](/grand-finale/en/actions/revise-a-plan/) and sign a new version with someone else. Tell your friends what exactly they sign: [a friend's signature](/grand-finale/en/connectors/detection/trusted-friend-attestation/) says only whether they reached you.
+The plan asks a revoked friend nothing more, but nobody else takes their place. If you want to replace them, [revise the plan](/en/actions/revise-a-plan/) and sign a new version with someone else. Tell your friends what exactly they sign: [a friend's signature](/en/connectors/detection/trusted-friend-attestation/) says only whether they reached you.
 
-Everything is a simulation today, and nothing goes out to anyone. The plan cannot tell whether a friend is in danger, nor whether someone forces them to sign. Where the plan's protection ends is set out in the [threat model](/grand-finale/en/architecture/threat-model/).
+Everything is a simulation today, and nothing goes out to anyone. The plan cannot tell whether a friend is in danger, nor whether someone forces them to sign. Where the plan's protection ends is set out in the [threat model](/en/architecture/threat-model/).
 
 Talk about it with your friends before anything happens. Whoever loses a key should tell you at once, even if they feel embarrassed. A revocation is neither a reproach nor an accusation. It is only a way to make sure that no stranger signs in their name."""
 id = "article-yours"

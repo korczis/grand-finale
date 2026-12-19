@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "provider-blocked"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní", "Důkaz, že všechny tři cesty celé [okno](/grand-finale/slovnik/#window) fungovaly", "Dva podpisy [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ji“ do 3 dnů", "Shoda dvou ze tří serverů a 24hodinová [ochranná lhůta](/grand-finale/slovnik/#hold)", "Hlášení dopravce do jednoho dne od předání: předání selhalo"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní", "Důkaz, že všechny tři cesty celé [okno](/slovnik/#window) fungovaly", "Dva podpisy [přátel](/slovnik/#friend) „nezastihl/a jsem ji“ do 3 dnů", "Shoda dvou ze tří serverů a 24hodinová [ochranná lhůta](/slovnik/#hold)", "Hlášení dopravce do jednoho dne od předání: předání selhalo"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Blokace poskytovatele: když předání selže – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když dopravce nahlásí, že předání selhalo, plán nic neopakuje naslepo. Pošle jen to…"
 og_image = "social/cs/use-case-provider-blocked.jpg"
-outcome = "Hned po hlášení [plán](/grand-finale/slovnik/#plan) použije zálohu, kterou Radmila podepsala: tutéž složku dostane jen právnička a za 10 minut je předání potvrzené. Redaktor z tohoto běhu nedostane nic. Všechno je jen simulace."
+outcome = "Hned po hlášení [plán](/slovnik/#plan) použije zálohu, kterou Radmila podepsala: tutéž složku dostane jen právnička a za 10 minut je předání potvrzené. Redaktor z tohoto běhu nedostane nic. Všechno je jen simulace."
 path = "scenare/blokace-poskytovatele/"
 readers = ["journalists"]
 recipients = "Primární předání míří na právničku a redaktora: jediná vymyšlená složka bez skutečného obsahu, jejíž otisk je zapsaný v podepsaném plánu. Záloha smí poslat jen tutéž složku a jen části příjemců, tady právničce. Nikdo nedostane přístup, heslo ani pravomoc. Když dopravce neumí říct, jestli předání prošlo, nic se znovu neposílá. Dnes je to simulace a nic se neposílá."
@@ -103,7 +103,7 @@ a = "Samo o sobě ne. Dopravce selže z mnoha obyčejných důvodů a plán selh
 q = "Znamená zablokovaný poskytovatel, že mě někdo napadl?"
 
 [[extra.article.questions]]
-a = "Ne. Z této verze neodchází nic: dopravce, složka i oba příjemci existují jen v simulaci a každý skutečný [adaptér](/grand-finale/slovnik/#adapter) je vypnutý. Prověřit si můžeš pořadí rozhodnutí a přesné příjemce dřív, než bude existovat jakýkoli skutečný [kanál](/grand-finale/slovnik/#channel)."
+a = "Ne. Z této verze neodchází nic: dopravce, složka i oba příjemci existují jen v simulaci a každý skutečný [adaptér](/slovnik/#adapter) je vypnutý. Prověřit si můžeš pořadí rozhodnutí a přesné příjemce dřív, než bude existovat jakýkoli skutečný [kanál](/slovnik/#channel)."
 q = "Posílá se dnes doopravdy něco?"
 
 [[extra.article.sections]]
@@ -112,7 +112,7 @@ Rozhodující řádek přijde 10 minut po začátku předání. Simulovaný dopr
 
 Záloha, kterou najde, je úmyslně úzká. Jmenuje tutéž složku se stejným otiskem obsahu a jen jednoho ze dvou příjemců, právničku. Plán nesmí nikoho přidat, změnit dokument ani si vybrat jinou cestu po svém. Záloha navíc platí jen pro selhání nahlášené do jednoho dne od předání. Právě to dělá ze zálohy bezpečný krok, a ne další hádání.
 
-Běh tak končí jedním předáním, které dopravce potvrdil, a jedním člověkem, který nedostal nic. Minuty mezi oběma hlášeními uvidíš v [simulaci tohoto běhu](/grand-finale/simulace/blokace-poskytovatele/)."""
+Běh tak končí jedním předáním, které dopravce potvrdil, a jedním člověkem, který nedostal nic. Minuty mezi oběma hlášeními uvidíš v [simulaci tohoto běhu](/simulace/blokace-poskytovatele/)."""
 id = "article-point"
 title = "Selhání, které se neopakovalo"
 
@@ -120,12 +120,12 @@ title = "Selhání, které se neopakovalo"
 body = """
 Dřív než se plán zeptal dopravce, musel projít stejnými branami jako každé předání:
 
-- **[Ověřené ticho](/grand-finale/slovnik/#verified-silence).** Všechny tři cesty k Radmile fungovaly celé okno 7 dnů a odpověď nepřišla.
-- **Přátelé.** [Eskalace s ochrannou dobou](/grand-finale/funkce/eskalace-a-ochranna-lhuta/) oslovila Anu, Bena a Cyrila. Ana podepsala po dni, Ben za 6 hodin po ní.
-- **Servery.** Dva ze tří serverů se shodly do hodiny, jak žádá [shoda serverů](/grand-finale/pravidla/shoda-uzlu/).
+- **[Ověřené ticho](/slovnik/#verified-silence).** Všechny tři cesty k Radmile fungovaly celé okno 7 dnů a odpověď nepřišla.
+- **Přátelé.** [Eskalace s ochrannou dobou](/funkce/eskalace-a-ochranna-lhuta/) oslovila Anu, Bena a Cyrila. Ana podepsala po dni, Ben za 6 hodin po ní.
+- **Servery.** Dva ze tří serverů se shodly do hodiny, jak žádá [shoda serverů](/pravidla/shoda-uzlu/).
 - **Lhůta.** Pak běželo 24 hodin, ve kterých by jediný Radmilin podpis všechno zastavil.
 
-Každá z těch bran patří k [bezpečné cestě k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/). [Validátor](/grand-finale/slovnik/#validator) ji zkontroluje před spuštěním plánu a engine znovu ověří cestu, kterou běh opravdu prošel. Záloha žádnou vlastní cestu nemá. Visí na stejné akci, za stejnými branami, takže chyba dopravce nikdy neotevře zkratku.
+Každá z těch bran patří k [bezpečné cestě k účinku](/pravidla/bezpecna-cesta-k-ucinku/). [Validátor](/slovnik/#validator) ji zkontroluje před spuštěním plánu a engine znovu ověří cestu, kterou běh opravdu prošel. Záloha žádnou vlastní cestu nemá. Visí na stejné akci, za stejnými branami, takže chyba dopravce nikdy neotevře zkratku.
 
 Proč jen právnička? Protože to Radmila podepsala. Plán neposuzuje, který příjemce je důležitější. Kdyby Radmila zálohu neurčila, plán by po selhání neposlal nic dalšího."""
 id = "article-reasons"
@@ -137,7 +137,7 @@ Právnička dostala jednu složku přes zálohu a záznam ukazuje, že ji za 10 
 
 Redaktor z tohoto běhu nedostal nic. To je cena zálohy, kterou Radmila zvolila. Jestli se k jeho poskytovateli první pokus aspoň zčásti dostal, nikdo neví. Dopravce řekl, že selhal, a plán mu nevěří víc, než řekl. Když je redaktor pro Radmilu stejně důležitý jako právnička, patří to do plánu, ne do rukou dopravce.
 
-Radmila neviděla nic, protože běh proběhl, zatímco mlčela. Ana, Ben a Cyril viděli jen žádost o [potvrzení](/grand-finale/slovnik/#confirmation) a o složce nevěděli nic. Podobný příběh z druhé strany vypráví stránka pro [novináře](/grand-finale/pro-koho/novinari/). Samotný [simulovaný účinek](/grand-finale/zpetna-vazba/simulovany-ucinek/) má vlastní stránku."""
+Radmila neviděla nic, protože běh proběhl, zatímco mlčela. Ana, Ben a Cyril viděli jen žádost o [potvrzení](/slovnik/#confirmation) a o složce nevěděli nic. Podobný příběh z druhé strany vypráví stránka pro [novináře](/pro-koho/novinari/). Samotný [simulovaný účinek](/zpetna-vazba/simulovany-ucinek/) má vlastní stránku."""
 id = "article-seen"
 title = "Co viděla právnička, redaktor a Radmila"
 
@@ -145,21 +145,21 @@ title = "Co viděla právnička, redaktor a Radmila"
 body = """
 Jedna změna ukončí běh jinak už na konci. Dopravce neumí říct, jestli složka prošla. Engine pak zapíše nejasné doručení a tím skončí. Nic nepošle znovu a zálohy se nedotkne. Poslat tutéž složku podruhé někomu, kdo ji možná už má, není oprava. Engine čeká na doklad, který přinese člověk. Tenhle běh má na stránce vlastní řádek, hned vedle odmítnutého.
 
-Odmítnutý běh této stránky začne dřív. Podpisy Any a Bena v něm nesedí, protože je udělal cizí klíč. Plán je odmítne, [shoda přátel](/grand-finale/slovnik/#quorum) nevznikne a plán se zastaví. Nic se nepředá, takže není ani co zálohovat. Záloha nikdy nenahradí brány před předáním.
+Odmítnutý běh této stránky začne dřív. Podpisy Any a Bena v něm nesedí, protože je udělal cizí klíč. Plán je odmítne, [shoda přátel](/slovnik/#quorum) nevznikne a plán se zastaví. Nic se nepředá, takže není ani co zálohovat. Záloha nikdy nenahradí brány před předáním.
 
-Jiná změna je sama Radmila. Kdyby během lhůty podepsala [odvolání](/grand-finale/akce/odvolat/), předání by se zrušilo a záloha by se nepoužila. Kdyby ho podepsala až po předání, ještě než přišlo hlášení o selhání, předání by platilo, ale záloha by se už nepoužila. [Odvolání](/grand-finale/slovnik/#stand-down) podepsané cizím klíčem by se odmítlo. Pravidlo o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) jí dává poslední slovo jen s jejím vlastním klíčem.
+Jiná změna je sama Radmila. Kdyby během lhůty podepsala [odvolání](/akce/odvolat/), předání by se zrušilo a záloha by se nepoužila. Kdyby ho podepsala až po předání, ještě než přišlo hlášení o selhání, předání by platilo, ale záloha by se už nepoužila. [Odvolání](/slovnik/#stand-down) podepsané cizím klíčem by se odmítlo. Pravidlo o [ochranné lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/) jí dává poslední slovo jen s jejím vlastním klíčem.
 
-Ještě před tím vším stojí cesty. Kdyby u dvou ze tří cest chybělo hlášení o stavu, okno by skončilo jako [neznámé](/grand-finale/slovnik/#unknown) a nikoho by se plán neptal. Stejnou opatrnost u důvěrného dokumentu ukazuje příběh o [důvěrném balíku](/grand-finale/scenare/predani-duverneho-balicku/)."""
+Ještě před tím vším stojí cesty. Kdyby u dvou ze tří cest chybělo hlášení o stavu, okno by skončilo jako [neznámé](/slovnik/#unknown) a nikoho by se plán neptal. Stejnou opatrnost u důvěrného dokumentu ukazuje příběh o [důvěrném balíku](/scenare/predani-duverneho-balicku/)."""
 id = "article-otherwise"
 title = "Kdyby dopravce neřekl nic jasného"
 
 [[extra.article.sections]]
 body = """
-Nejdřív se zeptej, kdo musí balík dostat, i když se něco rozbije. To je tvoje záloha. Může to být jen část původních příjemců a jen tentýž dokument. Nového člověka ani zkrácenou verzi tak neoslovíš. Když potřebuješ jedno nebo druhé, je to jiná akce s vlastními podmínkami. [Oddělené podmínky pro každý účinek](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím jen návrh a jeden běh dnes končí prvním [účinkem](/grand-finale/slovnik/#action).
+Nejdřív se zeptej, kdo musí balík dostat, i když se něco rozbije. To je tvoje záloha. Může to být jen část původních příjemců a jen tentýž dokument. Nového člověka ani zkrácenou verzi tak neoslovíš. Když potřebuješ jedno nebo druhé, je to jiná akce s vlastními podmínkami. [Oddělené podmínky pro každý účinek](/funkce/samostatne-podminky-ucinku/) jsou zatím jen návrh a jeden běh dnes končí prvním [účinkem](/slovnik/#action).
 
-Pak mysli na dopravce. Selhání, které dopravce nahlásí jasně a včas, zálohu pustí. Když ho nahlásí později než den po předání, záloha se už nespustí. Nejasný výsledek všechno zastaví, dokud to někdo neprověří. Když tvůj poskytovatel odpovídá často mlhavě nebo pozdě, záloha ti pomůže málokdy. Pak raději vyber příjemce, u kterých jde [předání soukromého dokumentu](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) spolehlivě potvrdit.
+Pak mysli na dopravce. Selhání, které dopravce nahlásí jasně a včas, zálohu pustí. Když ho nahlásí později než den po předání, záloha se už nespustí. Nejasný výsledek všechno zastaví, dokud to někdo neprověří. Když tvůj poskytovatel odpovídá často mlhavě nebo pozdě, záloha ti pomůže málokdy. Pak raději vyber příjemce, u kterých jde [předání soukromého dokumentu](/konektory/predani/predani-soukromych-dokumentu/) spolehlivě potvrdit.
 
-Nakonec vysvětli příjemcům, co záloha znamená. Právnička může dostat složku sama a má vědět, co s ní. Redaktor nemusí dostat nic a má vědět proč. Obojí rozebírá lekce o [příjemci a kontrole](/grand-finale/akademie/prijemce-a-kontrola/). Svou vlastní verzi si vyzkoušej v [simulátoru](/grand-finale/funkce/simulator/), než se na ni spolehneš.
+Nakonec vysvětli příjemcům, co záloha znamená. Právnička může dostat složku sama a má vědět, co s ní. Redaktor nemusí dostat nic a má vědět proč. Obojí rozebírá lekce o [příjemci a kontrole](/akademie/prijemce-a-kontrola/). Svou vlastní verzi si vyzkoušej v [simulátoru](/funkce/simulator/), než se na ni spolehneš.
 
 A ještě jedna věc: záloha nenahrazuje rozhovor. Když se Radmila vrátí a zjistí, že redaktor nedostal nic, může mu napsat sama. Plán za ni nikomu nic nevysvětluje a o selhání nikoho neinformuje. Co se stalo, si každý přečte jen v záznamu, pokud ho má."""
 id = "article-yours"

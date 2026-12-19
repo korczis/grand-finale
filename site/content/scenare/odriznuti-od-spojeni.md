@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "cut-off"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní e-mailem, SMS a do Git repozitáře, na odpověď 2 dny", "Hlášení: e-mail a SMS mimo provoz celé [okno](/grand-finale/slovnik/#window), Git v provozu", "Žádná platná odpověď", "Shoda dvou ze tří serverů"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní e-mailem, SMS a do Git repozitáře, na odpověď 2 dny", "Hlášení: e-mail a SMS mimo provoz celé [okno](/slovnik/#window), Git v provozu", "Žádná platná odpověď", "Shoda dvou ze tří serverů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Odříznutí od spojení: výpadek není ticho – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé…"
 og_image = "social/cs/use-case-cut-off.jpg"
-outcome = "Prokazatelně fungovala jen jedna cesta ze dvou potřebných, a tak okno skončí jako [neznámé](/grand-finale/slovnik/#unknown), ne jako ticho. Do hodiny se shodnou dva ze tří serverů a bratr Pavel dostane jedno simulované upozornění: kontakt nejde ověřit a příčina není známá. Nic se nepředá."
+outcome = "Prokazatelně fungovala jen jedna cesta ze dvou potřebných, a tak okno skončí jako [neznámé](/slovnik/#unknown), ne jako ticho. Do hodiny se shodnou dva ze tří serverů a bratr Pavel dostane jedno simulované upozornění: kontakt nejde ověřit a příčina není známá. Nic se nepředá."
 path = "scenare/odriznuti-od-spojeni/"
 readers = ["researchers"]
 recipients = "Jediný příjemce je Igorův bratr Pavel. Dostane jen soukromé upozornění, že kontakt s Igorem nejde ověřit a příčina není známá. Upozornění neříká, že Igor nereagoval, ani kde je. Plán nemá žádný dokument a nikomu nedává přístup ani pravomoc. Dnes je to simulace a nic se neposílá."
@@ -115,7 +115,7 @@ a = "Ne. Plán neví, kde jsi, a neptá se na to. Upozornění smí říct jen t
 q = "Řekne upozornění, kde jsem?"
 
 [[extra.article.questions]]
-a = "Nic. Každý kanál i každý [účinek](/grand-finale/slovnik/#action) je v této verzi jen simulace a skutečné [adaptéry](/grand-finale/slovnik/#adapter) jsou vypnuté. Běh ukazuje, co engine rozhodne a v jakém pořadí. Záznam simulace je stejný v prohlížeči i na příkazové řádce."
+a = "Nic. Každý kanál i každý [účinek](/slovnik/#action) je v této verzi jen simulace a skutečné [adaptéry](/slovnik/#adapter) jsou vypnuté. Běh ukazuje, co engine rozhodne a v jakém pořadí. Záznam simulace je stejný v prohlížeči i na příkazové řádce."
 q = "Co tahle verze doopravdy pošle?"
 
 [[extra.article.questions]]
@@ -124,11 +124,11 @@ q = "Proč upozornění nemá ochrannou lhůtu?"
 
 [[extra.article.sections]]
 body = """
-Celý běh se láme na konci okna. Odpověď od Igora nepřišla, ale hlídání [kanálů](/grand-finale/slovnik/#channel) celou dobu hlásilo, že e-mail ani textové zprávy nejdou. Neopatrný [plán](/grand-finale/slovnik/#plan) by sečetl jen to první: žádná odpověď, tedy ticho. Tenhle plán se nejdřív zeptá, jestli Igor vůbec mohl odpovědět tak, aby to plán viděl.
+Celý běh se láme na konci okna. Odpověď od Igora nepřišla, ale hlídání [kanálů](/slovnik/#channel) celou dobu hlásilo, že e-mail ani textové zprávy nejdou. Neopatrný [plán](/slovnik/#plan) by sečetl jen to první: žádná odpověď, tedy ticho. Tenhle plán se nejdřív zeptá, jestli Igor vůbec mohl odpovědět tak, aby to plán viděl.
 
-Podle pravidla, že [neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/), je okno [ověřeným tichem](/grand-finale/slovnik/#verified-silence) jen tehdy, když aspoň dvě ze tří cest prokazatelně fungovaly celou dobu. U Igora fungovala jedna. Konec okna proto nezní „zmeškal“, ale „nevíme“. To je jiná věta a plán ji tak i drží.
+Podle pravidla, že [neznámý stav není ticho](/pravidla/neznamy-stav/), je okno [ověřeným tichem](/slovnik/#verified-silence) jen tehdy, když aspoň dvě ze tří cest prokazatelně fungovaly celou dobu. U Igora fungovala jedna. Konec okna proto nezní „zmeškal“, ale „nevíme“. To je jiná věta a plán ji tak i drží.
 
-Co s takovým koncem udělat, si Igor určil předem. Nechtěl, aby Pavel nevěděl nic, ani aby se lekl zbytečně. Zvolil proto jediné upozornění, které smí říct jen to, co plán opravdu ví: kontakt nejde ověřit. Celý průběh si projdeš v [simulaci tohoto běhu](/grand-finale/simulace/odriznuti-od-spojeni/)."""
+Co s takovým koncem udělat, si Igor určil předem. Nechtěl, aby Pavel nevěděl nic, ani aby se lekl zbytečně. Zvolil proto jediné upozornění, které smí říct jen to, co plán opravdu ví: kontakt nejde ověřit. Celý průběh si projdeš v [simulaci tohoto běhu](/simulace/odriznuti-od-spojeni/)."""
 id = "article-point"
 title = "Výpadek, který se nikdy nestal tichem"
 
@@ -136,12 +136,12 @@ title = "Výpadek, který se nikdy nestal tichem"
 body = """
 Projdi si, co měl plán v každé chvíli v ruce. Uvidíš, že nikde nehádal:
 
-- **Na začátku.** Výzva odešla třemi cestami a Igor měl 2 dny. Tak fungují [pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/), vždy po 14 dnech.
-- **Během okna.** Hlášení říkala, že e-mail a SMS nejdou a Git ano. Plán je uložil jako [záznam o stavu kanálu](/grand-finale/udalosti/stav-kanalu/), ne jako znamení čehokoli.
+- **Na začátku.** Výzva odešla třemi cestami a Igor měl 2 dny. Tak fungují [pravidelné výzvy](/funkce/pravidelne-vyzvy/), vždy po 14 dnech.
+- **Během okna.** Hlášení říkala, že e-mail a SMS nejdou a Git ano. Plán je uložil jako [záznam o stavu kanálu](/udalosti/stav-kanalu/), ne jako znamení čehokoli.
 - **Na konci okna.** Žádná platná odpověď. Funkční cesta jen jedna, potřebné dvě. Výsledek: neznámý stav.
 - **Hodinu nato.** Dva ze tří serverů potvrdily stejný stav a upozornění odešlo.
 
-Proč by stačila jediná odpověď? [Cyklus](/grand-finale/slovnik/#cycle) zavře každá [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) na čerstvou výzvu, s podpisem registrovaného klíče nebo správným kódem. Kdyby Igor podepsal odpověď v repozitáři, který fungoval, [ověření důkazů](/grand-finale/funkce/overeni-dukazu/) by ji přijalo a výpadek by nehrál roli.
+Proč by stačila jediná odpověď? [Cyklus](/slovnik/#cycle) zavře každá [vědomá odpověď](/pravidla/vedome-potvrzeni/) na čerstvou výzvu, s podpisem registrovaného klíče nebo správným kódem. Kdyby Igor podepsal odpověď v repozitáři, který fungoval, [ověření důkazů](/funkce/overeni-dukazu/) by ji přijalo a výpadek by nehrál roli.
 
 Proč plán neřekl, že se Igor neozval? Protože to neví. Igor možná výzvu vůbec neviděl. Proto má neznámý stav vlastní upozornění s vlastní větou. Upozornění, že se kontakt ztratil, smí přijít jen po ověřeném tichu."""
 id = "article-reasons"
@@ -151,9 +151,9 @@ title = "Co plán věděl a proč nevyvodil víc"
 body = """
 Bratr Pavel dostal jedinou zprávu. Říká, že kontakt s Igorem nejde ověřit, že příčina není známá a že nejde o zmeškanou výzvu. Nedozvěděl se, které cesty padly, ani kde Igor je. Plán si hlášení o výpadcích nechává ve vlastním záznamu a nikomu je nepředává.
 
-Tři servery dělaly jednu věc: potvrdily, že vidí stejný stav. [Shoda serverů](/grand-finale/pravidla/shoda-uzlu/) je poslední brána před upozorněním. [Ochranná lhůta](/grand-finale/slovnik/#hold) tu není, protože zpráva nic nepředává. Kdyby se servery neshodly ani ve druhém kole, plán by se zastavil a Pavel by nedostal nic.
+Tři servery dělaly jednu věc: potvrdily, že vidí stejný stav. [Shoda serverů](/pravidla/shoda-uzlu/) je poslední brána před upozorněním. [Ochranná lhůta](/slovnik/#hold) tu není, protože zpráva nic nepředává. Kdyby se servery neshodly ani ve druhém kole, plán by se zastavil a Pavel by nedostal nic.
 
-Igor sám neviděl nic. Žádné varování mu neřeklo, že dvě cesty nejdou, a o upozornění bratrovi se dozví, až si otevře záznam. Jak si takovou domluvu nastavit v terénu, popisuje od začátku stránka pro [výzkumníky v terénu](/grand-finale/pro-koho/vyzkumnici-v-terenu/)."""
+Igor sám neviděl nic. Žádné varování mu neřeklo, že dvě cesty nejdou, a o upozornění bratrovi se dozví, až si otevře záznam. Jak si takovou domluvu nastavit v terénu, popisuje od začátku stránka pro [výzkumníky v terénu](/pro-koho/vyzkumnici-v-terenu/)."""
 id = "article-seen"
 title = "Co viděl Pavel a co servery"
 
@@ -161,21 +161,21 @@ title = "Co viděl Pavel a co servery"
 body = """
 Nejjednodušší změna je Igorova odpověď. Stačí, aby během okna podepsal odpověď v repozitáři, který fungoval. Cyklus se zavře a Pavel se nedozví nic. Odmítnutý běh téže stránky ukazuje podobný den. Výpadek tam trvá jen první den a někdo za Igora pošle podpis cizím klíčem, který plán odmítne. Pak přijde Igorův vlastní podpis, cyklus se zavře a nikdo nic nedostane.
 
-Opačná změna je, že všechny tři cesty fungují celé okno a odpověď přesto nepřijde. Pak je ticho ověřené a po [shodě serverů](/grand-finale/slovnik/#node-agreement) dostane Pavel jiné upozornění: kontakt se ztratil. Ani to neříká proč. Rozdíl mezi oběma zprávami je přesně rozdíl mezi „nevíme“ a „nepřišla odpověď, i když cesta byla volná“.
+Opačná změna je, že všechny tři cesty fungují celé okno a odpověď přesto nepřijde. Pak je ticho ověřené a po [shodě serverů](/slovnik/#node-agreement) dostane Pavel jiné upozornění: kontakt se ztratil. Ani to neříká proč. Rozdíl mezi oběma zprávami je přesně rozdíl mezi „nevíme“ a „nepřišla odpověď, i když cesta byla volná“.
 
-Tichá změna je, když o cestách nepřijde žádné hlášení. Plán pak počká ještě hodinu po konci okna, aby stihla dorazit pozdní hlášení. Pak okno skončí jako [neznámý stav](/grand-finale/zpetna-vazba/neznamy-stav/) a Pavel dostane totéž upozornění o neověřitelném kontaktu. Podvržená odpověď na tom nic nezmění, protože se odmítne a okno zůstane neznámé.
+Tichá změna je, když o cestách nepřijde žádné hlášení. Plán pak počká ještě hodinu po konci okna, aby stihla dorazit pozdní hlášení. Pak okno skončí jako [neznámý stav](/zpetna-vazba/neznamy-stav/) a Pavel dostane totéž upozornění o neověřitelném kontaktu. Podvržená odpověď na tom nic nezmění, protože se odmítne a okno zůstane neznámé.
 
-A kdyby žádný server nebyl dostupný ani v jednom ze dvou kol, shoda by nevznikla a plán by skončil [pozastavený](/grand-finale/zpetna-vazba/plan-pozastaven/). Stejný klid při výpadcích rozebírá stránka o [výpadku kontaktu](/grand-finale/scenare/vypadek-kontaktu/)."""
+A kdyby žádný server nebyl dostupný ani v jednom ze dvou kol, shoda by nevznikla a plán by skončil [pozastavený](/zpetna-vazba/plan-pozastaven/). Stejný klid při výpadcích rozebírá stránka o [výpadku kontaktu](/scenare/vypadek-kontaktu/)."""
 id = "article-otherwise"
 title = "Kdyby Igor odpověděl, nebo cesty fungovaly"
 
 [[extra.article.sections]]
 body = """
-Začni u cest, ne u lidí. Sepiš každou cestu, kterou odtamtud umíš odpovědět, a zeptej se, které z nich padají spolu. E-mail a SMS v jednom telefonu často selžou ve stejnou chvíli. U Igora fungoval [podepsaný commit](/grand-finale/konektory/detekce/podepsany-git-commit/) přes samostatnou datovou linku, nezávisle na ostatních. Když dvě tvoje cesty sdílejí jedno slabé místo, plán bude často končit neznámým stavem. A to je poctivý výsledek.
+Začni u cest, ne u lidí. Sepiš každou cestu, kterou odtamtud umíš odpovědět, a zeptej se, které z nich padají spolu. E-mail a SMS v jednom telefonu často selžou ve stejnou chvíli. U Igora fungoval [podepsaný commit](/konektory/detekce/podepsany-git-commit/) přes samostatnou datovou linku, nezávisle na ostatních. Když dvě tvoje cesty sdílejí jedno slabé místo, plán bude často končit neznámým stavem. A to je poctivý výsledek.
 
-Pak rozhodni, kdo hlásí stav každé cesty. Bez hlášení plán ticho nikdy neověří. Jedním zdrojem je [hlídání stavu u poskytovatele](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/), druhým [vlastní hlášení](/grand-finale/akce/nahlasit-stav-kanalu/). Obojí v této verzi jen simuluje, stejně jako každý kanál.
+Pak rozhodni, kdo hlásí stav každé cesty. Bez hlášení plán ticho nikdy neověří. Jedním zdrojem je [hlídání stavu u poskytovatele](/konektory/detekce/pozorovatel-zdravi-poskytovatele/), druhým [vlastní hlášení](/akce/nahlasit-stav-kanalu/). Obojí v této verzi jen simuluje, stejně jako každý kanál.
 
-Nakonec rozhodni, co má neznámý stav udělat. Může jen zastavit plán, nebo může jako u Igora soukromě říct jednomu člověku, že kontakt nejde ověřit. Víc než tohle upozornění po neznámém stavu nikdy nepřijde, žádné předání ani zveřejnění. Pavel by měl vědět, co ta věta znamená a co ne, a komu zavolá. Celé nastavení si vyzkoušej v [simulátoru](/grand-finale/funkce/simulator/). Jak se plán vrací do běhu po [pauze](/grand-finale/slovnik/#pause), popisuje stránka o [obnově po výpadku](/grand-finale/scenare/obnova-po-ztrate-spojeni/)."""
+Nakonec rozhodni, co má neznámý stav udělat. Může jen zastavit plán, nebo může jako u Igora soukromě říct jednomu člověku, že kontakt nejde ověřit. Víc než tohle upozornění po neznámém stavu nikdy nepřijde, žádné předání ani zveřejnění. Pavel by měl vědět, co ta věta znamená a co ne, a komu zavolá. Celé nastavení si vyzkoušej v [simulátoru](/funkce/simulator/). Jak se plán vrací do běhu po [pauze](/slovnik/#pause), popisuje stránka o [obnově po výpadku](/scenare/obnova-po-ztrate-spojeni/)."""
 id = "article-yours"
 title = "Jak si nastavit vlastní cesty do terénu"
 

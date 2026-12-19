@@ -97,11 +97,11 @@ q = "Můžu kód nadiktovat někomu, kdo ho pošle za mě?"
 
 [[extra.article.sections]]
 body = """
-Mai chodí v pátek z práce pěšky. [Výzva](/grand-finale/slovnik/#challenge) odejde ve 22:30 a na odpověď má 90 minut, tedy přesně do půlnoci. Kód může opsat na rohu ulice, v tramvaji nebo až doma v předsíni. Když to stihne, sestra ani spolubydlící se nedozvědí, že se jí někdo ptal. V příběhu na tomhle webu to nestihne a obě dostanou [jedno simulované upozornění](/grand-finale/scenare/vecerni-cesta-domu/).
+Mai chodí v pátek z práce pěšky. [Výzva](/slovnik/#challenge) odejde ve 22:30 a na odpověď má 90 minut, tedy přesně do půlnoci. Kód může opsat na rohu ulice, v tramvaji nebo až doma v předsíni. Když to stihne, sestra ani spolubydlící se nedozvědí, že se jí někdo ptal. V příběhu na tomhle webu to nestihne a obě dostanou [jedno simulované upozornění](/scenare/vecerni-cesta-domu/).
 
 Klára používá tutéž cestu úplně jinak. Ptají se jí jednou za 14 dní a času má 7 dní. Esemeska u ní může ležet přes víkend mezi vzkazem od zubaře a kódem k balíku. Nic tím nepokazí.
 
-Rozdíl není v technice, ale v tom, co si můžeš dovolit. S [oknem](/grand-finale/slovnik/#window) na jeden večer nejde mít vypnutý telefon v kině. S oknem na celý týden to jde, jen se na zprávu snáz zapomene. Nejdřív si proto ujasni, na co se tě má [plán](/grand-finale/slovnik/#plan) ptát: jestli jsi došel domů, nebo jestli ses za poslední dny vůbec ozval. Míchat obojí do jednoho plánu se nevyplatí."""
+Rozdíl není v technice, ale v tom, co si můžeš dovolit. S [oknem](/slovnik/#window) na jeden večer nejde mít vypnutý telefon v kině. S oknem na celý týden to jde, jen se na zprávu snáz zapomene. Nejdřív si proto ujasni, na co se tě má [plán](/slovnik/#plan) ptát: jestli jsi došel domů, nebo jestli ses za poslední dny vůbec ozval. Míchat obojí do jednoho plánu se nevyplatí."""
 id = "article-day"
 title = "Stejná esemeska, dva různé životy"
 
@@ -109,7 +109,7 @@ title = "Stejná esemeska, dva různé životy"
 body = """
 SMS vyhrává tam, kde selhávají chytřejší věci: na chalupě bez dat nebo ve starém telefonu s tlačítky. Platíš za to tím, že číslo patří operátorovi a někdy i zaměstnavateli. Až ho vrátíš spolu se služebním mobilem, přijdeš o cestu a kódy může číst další majitel.
 
-[Potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) funguje z kteréhokoli počítače, jen si ho nemusíš všimnout. [Oznámení v aplikaci](/grand-finale/konektory/detekce/oznameni-v-telefonu/) by podepisovalo klíčem, takže by k odpovědi nestačilo přečíst displej přes rameno. Je to ale zatím návrh, kdežto SMS si aspoň vyzkoušíš v simulaci.
+[Potvrzení e-mailem](/konektory/detekce/potvrzeni-e-mailem/) funguje z kteréhokoli počítače, jen si ho nemusíš všimnout. [Oznámení v aplikaci](/konektory/detekce/oznameni-v-telefonu/) by podepisovalo klíčem, takže by k odpovědi nestačilo přečíst displej přes rameno. Je to ale zatím návrh, kdežto SMS si aspoň vyzkoušíš v simulaci.
 
 Snadno se stane, že máš SMS i e-mail v jednom telefonu a považuješ to za dvě cesty. Plán je opravdu počítá jako dvě, protože se dívá na bránu a na poštovní server. Když ale mobil zapomeneš ve vlaku, nemáš ani jednu. Plán přitom uvidí dvě zdravé cesty a ticho začne počítat. Druhá cesta má smysl teprve tehdy, když se k ní dostaneš odjinud."""
 id = "article-choose"
@@ -119,19 +119,19 @@ title = "Číslo, které není tak úplně tvoje"
 body = """
 Čekal bys, že když jsi bez signálu, plán to pochopí jako výpadek. Nepochopí. Vidí, že brána zprávy odbavuje, a o tvém telefonu pod skálou neví nic. Pro něj je to stejné, jako kdybys mobil držel v ruce a mlčel. Takové ticho se počítá.
 
-Opačný případ ukazuje Tomáš. Jemu po 2 dnech spadla sama brána a o cestě přes Git nepřišlo žádné hlášení. Ověřený zůstal jen e-mail, plán chtěl dvě cesty ze tří, a tak [skončil v neznámém stavu](/grand-finale/zpetna-vazba/neznamy-stav/). Nikoho neoslovil a sám se znovu nerozběhne. Mai má v plánu cestu jedinou. Kdyby nešlo ověřit SMS, nedozví se sestra ani spolubydlící vůbec nic, ani to, že plán stojí.
+Opačný případ ukazuje Tomáš. Jemu po 2 dnech spadla sama brána a o cestě přes Git nepřišlo žádné hlášení. Ověřený zůstal jen e-mail, plán chtěl dvě cesty ze tří, a tak [skončil v neznámém stavu](/zpetna-vazba/neznamy-stav/). Nikoho neoslovil a sám se znovu nerozběhne. Mai má v plánu cestu jedinou. Kdyby nešlo ověřit SMS, nedozví se sestra ani spolubydlící vůbec nic, ani to, že plán stojí.
 
-Včas si toho všimneš jen předem, nad mapou. Víš-li o místě bez signálu, prodluž okno a novou verzi podepiš ještě doma. [Odvolání poslané před začátkem cyklu](/grand-finale/scenare/planovana-nepritomnost/) se totiž nepočítá. A když se vrátíš pozdě, pošli kód i tak. U plánu, který něco předává, [platí až do konce ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Upozornění pro Mainu sestru žádnou takovou lhůtu nemá a vzít zpátky nejde."""
+Včas si toho všimneš jen předem, nad mapou. Víš-li o místě bez signálu, prodluž okno a novou verzi podepiš ještě doma. [Odvolání poslané před začátkem cyklu](/scenare/planovana-nepritomnost/) se totiž nepočítá. A když se vrátíš pozdě, pošli kód i tak. U plánu, který něco předává, [platí až do konce ochranné lhůty](/pravidla/ochranna-lhuta-a-odvolani/). Upozornění pro Mainu sestru žádnou takovou lhůtu nemá a vzít zpátky nejde."""
 id = "article-trouble"
 title = "Brána běží, signál nemáš ty"
 
 [[extra.article.sections]]
 body = """
-Tahle verze žádnou esemesku nepošle ani nepřijme, všechno je jen simulace. Pusť si v ní [výpadek SMS brány](/grand-finale/simulace/vypadek-kontaktu/) a po něm krátkou [lekci o tichu a výpadku](/grand-finale/akademie/ticho-a-nejistota/). Společně ti ukážou, proč se plán raději zastaví, než aby hádal.
+Tahle verze žádnou esemesku nepošle ani nepřijme, všechno je jen simulace. Pusť si v ní [výpadek SMS brány](/simulace/vypadek-kontaktu/) a po něm krátkou [lekci o tichu a výpadku](/akademie/ticho-a-nejistota/). Společně ti ukážou, proč se plán raději zastaví, než aby hádal.
 
 Na telefonu ale můžeš udělat kus práce hned. Podívej se na zamčenou obrazovku, až ti přijde příští zpráva. Jestli je vidět celý text, uvidí ho i kolega u vedlejšího stolu a jednou by tam stál i kód. Pak zavolej operátorovi a zjisti, co by musel říct někdo, kdo by si chtěl tvoje číslo převést na sebe.
 
-Pro cestu domů stačí dnes dohoda se sestrou nebo spolubydlícím. Řekněte si, do kdy se ozveš, a hlavně co udělá ten druhý, když to nepřijde: nejdřív ti zavolá, potom zavolá tomu, s kým jsi byl. Bez téhle druhé půlky je to jen slib. A když jde o vážnou věc, volá se [linka 112](https://digital-strategy.ec.europa.eu/en/policies/112), ne plán. Jak vypadá celý takový večer, popisuje stránka o [noční cestě domů](/grand-finale/pro-koho/cesta-domu-v-noci/)."""
+Pro cestu domů stačí dnes dohoda se sestrou nebo spolubydlícím. Řekněte si, do kdy se ozveš, a hlavně co udělá ten druhý, když to nepřijde: nejdřív ti zavolá, potom zavolá tomu, s kým jsi byl. Bez téhle druhé půlky je to jen slib. A když jde o vážnou věc, volá se [linka 112](https://digital-strategy.ec.europa.eu/en/policies/112), ne plán. Jak vypadá celý takový večer, popisuje stránka o [noční cestě domů](/pro-koho/cesta-domu-v-noci/)."""
 id = "article-today"
 title = "Než bude existovat brána"
 

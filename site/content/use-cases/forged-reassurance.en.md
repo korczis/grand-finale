@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "forged-reassurance"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days on three ways, 7 days to answer", "Five answers that do not fit: a wrong code, another challenge, a stranger's key, another [cycle](/grand-finale/en/glossary/#cycle), an altered expiry", "Proof that all three ways worked for the whole [window](/grand-finale/en/glossary/#window)", "Two of three nodes agreeing"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days on three ways, 7 days to answer", "Five answers that do not fit: a wrong code, another challenge, a stranger's key, another [cycle](/en/glossary/#cycle), an altered expiry", "Proof that all three ways worked for the whole [window](/en/glossary/#window)", "Two of three nodes agreeing"]
 kind = "use_case"
 lang = "en"
 og_alt = "A forged reassurance: a false answer calms nothing – A Grand Finale card picturing the made-up people the page is for: Five answers that do not fit come in Věra's name. The plan refuses them, the…"
 og_image = "social/en/use-case-forged-reassurance.jpg"
-outcome = "The [plan](/grand-finale/en/glossary/#plan) refuses each answer and records why; the e-mail sent twice counts once. The window ends as [verified silence](/grand-finale/en/glossary/#verified-silence) with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is [unknown](/grand-finale/en/glossary/#unknown)."
+outcome = "The [plan](/en/glossary/#plan) refuses each answer and records why; the e-mail sent twice counts once. The window ends as [verified silence](/en/glossary/#verified-silence) with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is [unknown](/en/glossary/#unknown)."
 path = "en/use-cases/forged-reassurance/"
 readers = ["family-friends"]
 recipients = "Only Věra's flatmate, and only one notice with no position and no document: contact is lost and the cause is unknown (simulated). Whoever sent the forgeries gets nothing."
@@ -110,7 +110,7 @@ q = "Will my flatmate learn that forgeries came in?"
 body = """
 The end of the window decides it. The plan adds up the valid answers and gets zero. Five were refused, but they count neither as an answer nor as an alarm. Meanwhile the reports show that all three ways to Věra worked the whole time. For the plan this is the same silence as if nothing had come at all.
 
-Why is that worth understanding? Whoever sends a false reassurance wants the plan to stay quiet. Had it worked, her flatmate would have learned nothing, and nobody would have seen Věra's silence. It did not work here. None of the forgeries met what [tying an answer to its check-in](/grand-finale/en/rules/evidence-binding/) asks for.
+Why is that worth understanding? Whoever sends a false reassurance wants the plan to stay quiet. Had it worked, her flatmate would have learned nothing, and nobody would have seen Věra's silence. It did not work here. None of the forgeries met what [tying an answer to its check-in](/en/rules/evidence-binding/) asks for.
 
 What the plan did not do matters just as much. It did not conclude from the forgeries that Věra is in danger. It did not rush and it warned nobody. The five attempts triggered nothing, published nothing and hurried nothing. The notice came because of verified silence, not because of them.
 
@@ -128,23 +128,23 @@ Each forgery failed somewhere else, and the plan recorded the reason:
 - **The fifth day, e-mail.** The answer pointed at another cycle. It would belong to a check-in that did not even exist yet.
 - **The sixth day, SMS.** Someone had changed how long the answer was valid. Neither a signature nor a code survives such a change.
 
-All of this is what [evidence verification](/grand-finale/en/features/evidence-verification/) does. It says why something does not count. It does not say who sent it or with what [intent](/grand-finale/en/glossary/#intent). A typo of Věra's own would produce the same reason.
+All of this is what [evidence verification](/en/features/evidence-verification/) does. It says why something does not count. It does not say who sent it or with what [intent](/en/glossary/#intent). A typo of Věra's own would produce the same reason.
 
 In this plan the reasons for refusal are kept for the record, not for the decision. At the end of the window one number decides: how many valid answers came. The window does note that it refused five, but the result does not change.
 
-After 7 days the plan looked at the reports on the ways. All three had worked, and two would have been enough. So the silence counted. Without the reports, the plan would have stopped under the [rule on unknown states](/grand-finale/en/rules/unknown-is-not-silence/).
+After 7 days the plan looked at the reports on the ways. All three had worked, and two would have been enough. So the silence counted. Without the reports, the plan would have stopped under the [rule on unknown states](/en/rules/unknown-is-not-silence/).
 
-Then the nodes had to agree. Within the hour two of the three nodes confirmed the same state, as [node agreement](/grand-finale/en/rules/node-agreement/) requires. There is no [hold](/grand-finale/en/glossary/#hold) here, so one simulated notice followed right away."""
+Then the nodes had to agree. Within the hour two of the three nodes confirmed the same state, as [node agreement](/en/rules/node-agreement/) requires. There is no [hold](/en/glossary/#hold) here, so one simulated notice followed right away."""
 id = "article-reasons"
 title = "Why the plan refused each answer"
 
 [[extra.article.sections]]
 body = """
-The flatmate got one message, and it said just this: contact is lost and the cause is unknown. The forgeries are not mentioned in it. She got no position, no file and no name of whoever sent them. The plan does not know that anyway. What to do with the message is something she and Věra must agree on beforehand. How to prepare for it from the side of those close to someone is covered on the page for [family and friends](/grand-finale/en/for/family-and-friends/).
+The flatmate got one message, and it said just this: contact is lost and the cause is unknown. The forgeries are not mentioned in it. She got no position, no file and no name of whoever sent them. The plan does not know that anyway. What to do with the message is something she and Věra must agree on beforehand. How to prepare for it from the side of those close to someone is covered on the page for [family and friends](/en/for/family-and-friends/).
 
 Věra saw nothing, because she was silent. Had she opened the plan's record, she would have found five refused answers with their reasons. The plan did not point them out to her. Why she did not answer herself is not in the run, and the plan makes no guess.
 
-Whoever sent the forgeries gained nothing. The plan handed them nothing. Whether they noticed that they had failed, the run does not say. Nor did they find out whom the plan writes to. A similarly modest notice to one close person is described in the story of [an evening walk home](/grand-finale/en/use-cases/evening-walk-home/), where there was no forgery at all.
+Whoever sent the forgeries gained nothing. The plan handed them nothing. Whether they noticed that they had failed, the run does not say. Nor did they find out whom the plan writes to. A similarly modest notice to one close person is described in the story of [an evening walk home](/en/use-cases/evening-walk-home/), where there was no forgery at all.
 
 The flatmate may wonder whether to trust the notice when someone else tells her that Věra is fine. The notice came from verified silence and signed reports. But it means only that Věra's answer is missing. A message from a third person has nothing to do with it, and the plan does not see it."""
 id = "article-seen"
@@ -152,11 +152,11 @@ title = "The flatmate knows only what matters"
 
 [[extra.article.sections]]
 body = """
-One change stops it all. No reports on the ways come in. The forgeries are refused just the same, but the silence is no longer verified. The window ends as unknown, an hour after it closes, so that late reports can still arrive. The plan stops and sends the flatmate nothing. That is the run the page shows as refused. How the plan records reports on the ways is described under [channel health recorded](/grand-finale/en/activity/channel-health-recorded/).
+One change stops it all. No reports on the ways come in. The forgeries are refused just the same, but the silence is no longer verified. The window ends as unknown, an hour after it closes, so that late reports can still arrive. The plan stops and sends the flatmate nothing. That is the run the page shows as refused. How the plan records reports on the ways is described under [channel health recorded](/en/activity/channel-health-recorded/).
 
-The second change is good news. Věra answers herself, with her own signature, at any time during the window. The [cycle closes](/grand-finale/en/glossary/#complete) and the forgeries around it change nothing. Even her late signature after the window is enough, if it comes before the nodes agree. The notice is then cancelled.
+The second change is good news. Věra answers herself, with her own signature, at any time during the window. The [cycle closes](/en/glossary/#complete) and the forgeries around it change nothing. Even her late signature after the window is enough, if it comes before the nodes agree. The notice is then cancelled.
 
-The third change looks similar but ends differently. After the window the right code comes by SMS. But anyone who holds the plan can compute a code, so after the window it stops nothing. The plan records it as refused, and the notice goes out. You can [walk through every variant in the simulation](/grand-finale/en/simulate/forged-reassurance/). Six forgeries in a plan with [friends](/grand-finale/en/glossary/#friend) are examined in the story of [forged replies](/grand-finale/en/use-cases/forged-replies/).
+The third change looks similar but ends differently. After the window the right code comes by SMS. But anyone who holds the plan can compute a code, so after the window it stops nothing. The plan records it as refused, and the notice goes out. You can [walk through every variant in the simulation](/en/simulate/forged-reassurance/). Six forgeries in a plan with [friends](/en/glossary/#friend) are examined in the story of [forged replies](/en/use-cases/forged-replies/).
 
 Notice that no variant leads to anything bigger than one notice. The plan holds no document and has no public step. So the forgeries have nothing to trigger, even if one of them got through."""
 id = "article-otherwise"
@@ -164,15 +164,15 @@ title = "If the reports on the ways had been missing"
 
 [[extra.article.sections]]
 body = """
-The plan spots a wrong code, a stranger's key and an answer for another check-in. But it does not spot a person who has the right code. Whoever reads your messages can calm the plan within the window, and the plan cannot tell them from you. If that worries you, answer with a signature rather than a [code by SMS](/grand-finale/en/connectors/detection/sms-check-in/), and keep the key out of other people's reach.
+The plan spots a wrong code, a stranger's key and an answer for another check-in. But it does not spot a person who has the right code. Whoever reads your messages can calm the plan within the window, and the plan cannot tell them from you. If that worries you, answer with a signature rather than a [code by SMS](/en/connectors/detection/sms-check-in/), and keep the key out of other people's reach.
 
 A signature has its cost too. If you lose the key, you cannot answer either. A code is more convenient, but anyone who can see into your messages can read it. After the window, a code stops nothing at all. Choose by what you fear more.
 
 Tell your flatmate two things. The notice means only that an answer is missing. And the plan will never calm her with a message that all is well. Whoever sends her such a message in your name is not the plan.
 
-Open the record now and then. Refused answers stay there with their reason, and the [explanation of a refusal](/grand-finale/en/feedback/refusal-explained/) tells you what did not fit. A mistyped code is common. A stranger's signature that keeps coming back is a reason to change your key and find out who got near the plan.
+Open the record now and then. Refused answers stay there with their reason, and the [explanation of a refusal](/en/feedback/refusal-explained/) tells you what did not fit. A mistyped code is common. A stranger's signature that keeps coming back is a reason to change your key and find out who got near the plan.
 
-This version only simulates: no real message leaves it. Nor can it see whether someone is pressing you to answer. The limits of all this are mapped in the [threat model](/grand-finale/en/architecture/threat-model/), and what the plan accepts as proof in the topic of [evidence](/grand-finale/en/topics/evidence-and-signatures/)."""
+This version only simulates: no real message leaves it. Nor can it see whether someone is pressing you to answer. The limits of all this are mapped in the [threat model](/en/architecture/threat-model/), and what the plan accepts as proof in the topic of [evidence](/en/topics/evidence-and-signatures/)."""
 id = "article-yours"
 title = "A code, a signature and an agreement at home"
 

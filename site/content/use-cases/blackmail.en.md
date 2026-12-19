@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "blackmail"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "The duress reply signed with her key, bound to this challenge", "Two of three [friends](/grand-finale/en/glossary/#friend) sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A [hold](/grand-finale/en/glossary/#hold) of 24 hours"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "The duress reply signed with her key, bound to this challenge", "Two of three [friends](/en/glossary/#friend) sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A [hold](/en/glossary/#hold) of 24 hours"]
 kind = "use_case"
 lang = "en"
 og_alt = "Blackmail: a duress reply and a bundle for a lawyer – A Grand Finale card picturing the made-up people the page is for: Ivana signs the reply agreed for duress and her phone shows a confirmation…"
 og_image = "social/en/use-case-blackmail.jpg"
-outcome = "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the [friends' quorum](/grand-finale/en/glossary/#quorum) is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published."
+outcome = "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the [friends' quorum](/en/glossary/#quorum) is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published."
 path = "en/use-cases/blackmail/"
 readers = ["journalists"]
 recipients = "Under the plan Ivana signed, only her lawyer receives the limited bundle, and only in a simulation. Its content is fixed in advance and its fingerprint is in the signed plan, so nobody can change it on the way. Ana, Ben and Cyril receive only a request to confirm whether they reached Ivana. They never see the bundle's content. Nothing is published."
@@ -112,23 +112,23 @@ q = "What if a forged duress reply comes in?"
 
 [[extra.article.sections]]
 body = """
-The whole run is decided at one moment. A day after the challenge, Ivana signs in Git the reply she agreed with her [plan](/grand-finale/en/glossary/#plan) for duress. It has to be signed. A code from e-mail or SMS would not do, because anyone who holds the plan can compute it. The reply first goes through the same check as any other. It must belong to this challenge, this [cycle](/grand-finale/en/glossary/#cycle) and this plan, and carry Ivana's key. That is the job of [tying a reply to one challenge](/grand-finale/en/rules/evidence-binding/).
+The whole run is decided at one moment. A day after the challenge, Ivana signs in Git the reply she agreed with her [plan](/en/glossary/#plan) for duress. It has to be signed. A code from e-mail or SMS would not do, because anyone who holds the plan can compute it. The reply first goes through the same check as any other. It must belong to this challenge, this [cycle](/en/glossary/#cycle) and this plan, and carry Ivana's key. That is the job of [tying a reply to one challenge](/en/rules/evidence-binding/).
 
-Then the main thing happens. Ivana's own [cycle closes](/grand-finale/en/glossary/#complete) as confirmed. Her phone shows what it shows after an ordinary reply: a [confirmation](/grand-finale/en/glossary/#confirmation), and in 14 days the next challenge. Apart from it, a sealed track opens. Every step of it is sealed in the record and never comes back to Ivana.
+Then the main thing happens. Ivana's own [cycle closes](/en/glossary/#complete) as confirmed. Her phone shows what it shows after an ordinary reply: a [confirmation](/en/glossary/#confirmation), and in 14 days the next challenge. Apart from it, a sealed track opens. Every step of it is sealed in the record and never comes back to Ivana.
 
-That does not make the reply invisible. Whoever holds her phone and knows the plan can tell the two replies apart in the message itself, because the signature fits only one of them. What they cannot see is any difference afterwards, in what the plan shows Ivana. The reply itself proves only that the agreed signal came for this challenge. It proves no blackmail and accuses nobody. What the plan checks in a reply is described under [evidence verification](/grand-finale/en/features/evidence-verification/)."""
+That does not make the reply invisible. Whoever holds her phone and knows the plan can tell the two replies apart in the message itself, because the signature fits only one of them. What they cannot see is any difference afterwards, in what the plan shows Ivana. The reply itself proves only that the agreed signal came for this challenge. It proves no blackmail and accuses nobody. What the plan checks in a reply is described under [evidence verification](/en/features/evidence-verification/)."""
 id = "article-point"
 title = "A reply after which the phone shows the same"
 
 [[extra.article.sections]]
 body = """
-The duress reply alone hands no bundle over. The sealed track first asked Ana, Ben and Cyril whether they had reached Ivana. They had 3 days to sign. Within two hours Ana and Ben signed that they had not. When the friends' [window](/grand-finale/en/glossary/#window) ended, the [friends' quorum](/grand-finale/en/rules/friends-quorum/) was met: two of three. Had any of them signed that they spoke to Ivana, the track would have closed and nothing would have been handed over.
+The duress reply alone hands no bundle over. The sealed track first asked Ana, Ben and Cyril whether they had reached Ivana. They had 3 days to sign. Within two hours Ana and Ben signed that they had not. When the friends' [window](/en/glossary/#window) ended, the [friends' quorum](/en/rules/friends-quorum/) was met: two of three. Had any of them signed that they spoke to Ivana, the track would have closed and nothing would have been handed over.
 
-Even the friends' quorum was not enough. Next the plan put the same evidence to its three nodes, and two of them signed within an hour. Without that [agreement of the nodes](/grand-finale/en/rules/node-agreement/) nothing would have happened, because a single machine can be wrong or attacked.
+Even the friends' quorum was not enough. Next the plan put the same evidence to its three nodes, and two of them signed within an hour. Without that [agreement of the nodes](/en/rules/node-agreement/) nothing would have happened, because a single machine can be wrong or attacked.
 
-Then a hold of 24 hours ran. A [stand-down](/grand-finale/en/glossary/#stand-down) alone does not do in it. Whoever is blackmailing Ivana can force one out of her. So it counts only together with Ana's and Ben's signatures that they spoke to her. It is worth comparing with how [a hold and a stand-down](/grand-finale/en/rules/hold-and-stand-down/) behave in ordinary plans.
+Then a hold of 24 hours ran. A [stand-down](/en/glossary/#stand-down) alone does not do in it. Whoever is blackmailing Ivana can force one out of her. So it counts only together with Ana's and Ben's signatures that they spoke to her. It is worth comparing with how [a hold and a stand-down](/en/rules/hold-and-stand-down/) behave in ordinary plans.
 
-Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](/grand-finale/en/features/trusted-contacts/). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. One run has no more than one [effect](/grand-finale/en/glossary/#action)."""
+Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](/en/features/trusted-contacts/). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. One run has no more than one [effect](/en/glossary/#action)."""
 id = "article-reasons"
 title = "Why the sealed track waited, and for whom"
 
@@ -136,23 +136,23 @@ title = "Why the sealed track waited, and for whom"
 body = """
 The lawyer received one thing: the limited bundle that Ivana put together in advance. The fingerprint of its content is in the signed plan, so nobody could swap it on the way. Even that does not say the content is true. It is just the bundle Ivana approved. Today it is also made up, and the handover was only simulated.
 
-Ana, Ben and Cyril saw nothing of the bundle. They only got a request to sign whether they had reached Ivana. That request can be seen, though. Whoever watches her friends can tell that the plan is asking them something. A discreet path can give itself away in other ways too, for instance once the lawyer starts to act. How such a handover looks to people who work with sensitive sources is covered on the page for [journalists](/grand-finale/en/for/journalists/).
+Ana, Ben and Cyril saw nothing of the bundle. They only got a request to sign whether they had reached Ivana. That request can be seen, though. Whoever watches her friends can tell that the plan is asking them something. A discreet path can give itself away in other ways too, for instance once the lawyer starts to act. How such a handover looks to people who work with sensitive sources is covered on the page for [journalists](/en/for/journalists/).
 
 Whoever is blackmailing got nothing from the plan. The plan sent them nothing and published nothing.
 
-On her phone Ivana saw only a confirmed cycle. She can read the sealed record of the track later, once she is somewhere calm. More on when and to whom anything is handed over is gathered under the topic of [handover](/grand-finale/en/topics/safe-handover/)."""
+On her phone Ivana saw only a confirmed cycle. She can read the sealed record of the track later, once she is somewhere calm. More on when and to whom anything is handed over is gathered under the topic of [handover](/en/topics/safe-handover/)."""
 id = "article-seen"
 title = "Who learned what"
 
 [[extra.article.sections]]
 body = """
-Had another key signed the agreed reply, the plan would have refused it, and no sealed track would have opened. In the simulation there is then no verified way to Ivana, so the window ends [unknown](/grand-finale/en/glossary/#unknown) after 7 days and the plan [pauses](/grand-finale/en/glossary/#pause). [Unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/), and it hands nothing over.
+Had another key signed the agreed reply, the plan would have refused it, and no sealed track would have opened. In the simulation there is then no verified way to Ivana, so the window ends [unknown](/en/glossary/#unknown) after 7 days and the plan [pauses](/en/glossary/#pause). [Unknown is not silence](/en/rules/unknown-is-not-silence/), and it hands nothing over.
 
 Had none of the friends signed that they could not reach her, the quorum would not have come together and the track would have paused. Had Cyril signed that he spoke to her, the track would have closed. Nodes that disagree in both rounds pause it as well. In all three cases nothing is handed over.
 
 Had Ivana signed a stand-down in the hold and had Ana and Ben backed it, the handover would have stopped. Without their signatures a stand-down only waits, and the bundle goes after the hold all the same.
 
-And what if Ivana is simply silent for 7 days? The plan asks the friends after [verified silence](/grand-finale/en/glossary/#verified-silence) too. Even if two of three sign that they could not reach her, the plan only pauses. Silence alone hands no bundle over; only the signed duress reply can. Another path to a handover, after silence, is shown by the story of a [confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/). A plan without any bundle, with only a notice for two people close to someone, is shown in [a reply under duress](/grand-finale/en/use-cases/a-reply-under-duress/)."""
+And what if Ivana is simply silent for 7 days? The plan asks the friends after [verified silence](/en/glossary/#verified-silence) too. Even if two of three sign that they could not reach her, the plan only pauses. Silence alone hands no bundle over; only the signed duress reply can. Another path to a handover, after silence, is shown by the story of a [confidential bundle](/en/use-cases/confidential-bundle-release/). A plan without any bundle, with only a notice for two people close to someone, is shown in [a reply under duress](/en/use-cases/a-reply-under-duress/)."""
 id = "article-otherwise"
 title = "One change and another ending"
 
@@ -160,13 +160,13 @@ title = "One change and another ending"
 body = """
 Decide first what the plan should do, not what you fear. This plan does one thing: it hands one bundle, fixed in advance, to one person. It publishes nothing, warns no public and accuses nobody. A public statement would have to be a separate plan with its own approval, and none is offered here.
 
-Then choose the reply for duress. It must be as easy to sign as the ordinary one, and you must not mix them up. Whoever forces you to answer can also force the ordinary reply out of you. So the agreed reply helps only when you are the one who sends it. The plan does not detect pressure by itself. The [threat model](/grand-finale/en/architecture/threat-model/) explains why.
+Then choose the reply for duress. It must be as easy to sign as the ordinary one, and you must not mix them up. Whoever forces you to answer can also force the ordinary reply out of you. So the agreed reply helps only when you are the one who sends it. The plan does not detect pressure by itself. The [threat model](/en/architecture/threat-model/) explains why.
 
 The bundle should hold just what Ivana's lawyer truly needs: the messages, the dates and a brief account. Leave out anything that would harm you or other people if a stranger read it. The bundle does not change once the plan is signed, so prepare it calmly.
 
 Ivana pays two prices. Without two friends who sign that they could not reach her, the bundle is not handed over. And without Ana's and Ben's signatures, not even she can stop it. Think about whether you want to pay them.
 
-This version only simulates, and the real [adapters](/grand-finale/en/glossary/#adapter) are inert. Nothing is sent anywhere. You can [walk through the whole run step by step](/grand-finale/en/simulate/blackmail/) and try the refused signature and the stand-down. How the [simulator](/grand-finale/en/features/simulator/) works is described on its own page."""
+This version only simulates, and the real [adapters](/en/glossary/#adapter) are inert. Nothing is sent anywhere. You can [walk through the whole run step by step](/en/simulate/blackmail/) and try the refused signature and the stand-down. How the [simulator](/en/features/simulator/) works is described on its own page."""
 id = "article-yours"
 title = "How to set up such a plan"
 

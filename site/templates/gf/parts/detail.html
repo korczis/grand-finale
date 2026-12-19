@@ -1,0 +1,34 @@
+{#- What a box opens to (I0451): the facts xtask/src/rule_detail.rs derived for it, each with its
+    items and the file it was read from. A native disclosure, so it opens with a click, Enter or
+    Space and without JavaScript. `d` is the detail ({facts: [{id, label, source, items}]}); `dsum`
+    replaces the word "Details" in the summary, shown as code when `dsum_code` is true. -#}
+{%- if d is defined and d and d.facts | length > 0 %}
+<details class="group mt-3 rounded-base border border-default bg-neutral-secondary-soft open:bg-neutral-primary" data-box-detail>
+  <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-base px-3 py-1 text-base font-medium text-fg-brand hover:bg-neutral-secondary-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium [&::-webkit-details-marker]:hidden" data-box-summary>
+    {%- if dsum is defined and dsum %}{% if dsum_code is defined and dsum_code %}<code class="wrap-anywhere rounded-base bg-neutral-secondary-medium px-2 py-1 text-heading">{{ dsum }}</code>{% else %}<span>{{ dsum }}</span>{% endif %}{% else %}<span>{{ trans(key="detail_open", lang=lang) }}</span>{% endif %}
+    <svg class="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+  </summary>
+  <dl class="space-y-4 border-t border-default px-3 py-3">
+    {%- for f in d.facts %}
+    <div data-box-fact="{{ f.id }}">
+      <dt class="text-base font-semibold text-heading">{{ f.label }}</dt>
+      <dd class="mt-1">
+        <ul class="space-y-1">
+          {%- for i in f.items %}
+          {%- if i.lang is defined %}{% set la = ' lang="' ~ i.lang ~ '"' %}{% else %}{% set la = "" %}{% endif %}
+          <li class="break-words text-base sm:text-sm text-body">
+            {%- if i.path is defined %}<a href="{{ base }}{{ i.path }}" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline"{{ la | safe }} data-box-link>{{ i.text }}</a>
+            {%- elif i.url is defined %}<a href="{{ i.url }}" class="inline-flex min-h-11 items-center wrap-anywhere font-mono text-fg-brand underline hover:no-underline"{{ la | safe }} data-box-file>{{ i.text }}</a>
+            {%- else %}<span class="text-heading"{{ la | safe }}>{{ i.text }}</span>{% endif %}
+            {%- if i.code is defined %} <code class="wrap-anywhere rounded-base bg-neutral-secondary-medium px-1.5 py-0.5 text-sm text-heading" lang="en" data-box-code>{{ i.code }}</code>{% endif %}
+            {%- if i.note is defined %}<span class="mt-0.5 block text-sm text-body-subtle"{{ la | safe }}>{{ i.note }}</span>{% endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="mt-1 text-sm text-body-subtle" data-box-source>{{ trans(key="detail_source", lang=lang) }}: <code class="wrap-anywhere" lang="en">{{ f.source }}</code></p>
+      </dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</details>
+{%- endif %}

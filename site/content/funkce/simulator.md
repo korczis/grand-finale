@@ -1000,4 +1000,4 @@ step = "simulace/docasne-zastoupeni/?step=15#s15"
 title = "Dočasné zastoupení: pokyny s koncem platnosti"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
-Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/grand-finale/slovnik/#challenge), [eskalace](/grand-finale/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/grand-finale/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.
+Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/slovnik/#challenge), [eskalace](/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.

@@ -95,11 +95,11 @@ q = "Má smysl odpovědět, když okno skončilo jako neznámé?"
 
 [[extra.article.sections]]
 body = """
-Tomáš si [výzvy](/grand-finale/slovnik/#challenge) všimne ve čtvrtek a řekne si, že má na odpověď 7 dní. Nemá. [Okno](/grand-finale/slovnik/#window) se otevřelo v pondělí, když výzva odešla, a čtvrtek z něj už kus ukrojil. Pozorovatel neměří, jak dlouho o výzvě víš. Měří, jak dlouho jsi mohl odpovědět.
+Tomáš si [výzvy](/slovnik/#challenge) všimne ve čtvrtek a řekne si, že má na odpověď 7 dní. Nemá. [Okno](/slovnik/#window) se otevřelo v pondělí, když výzva odešla, a čtvrtek z něj už kus ukrojil. Pozorovatel neměří, jak dlouho o výzvě víš. Měří, jak dlouho jsi mohl odpovědět.
 
-Ve vzorovém [plánu](/grand-finale/slovnik/#plan) se okno zavírá zase v pondělí ráno. To je zrádnější, než to vypadá. Kdo úkoly přes víkend odkládá na začátek týdne, usedne k počítači a zjistí, že termín byl před chvílí. Páteční odpoledne je skutečný konec pro každého, kdo o víkendu na zprávy nekouká.
+Ve vzorovém [plánu](/slovnik/#plan) se okno zavírá zase v pondělí ráno. To je zrádnější, než to vypadá. Kdo úkoly přes víkend odkládá na začátek týdne, usedne k počítači a zjistí, že termín byl před chvílí. Páteční odpoledne je skutečný konec pro každého, kdo o víkendu na zprávy nekouká.
 
-Přesný okamžik konce už do okna nepatří. Odpověď přijatá chvilku před ním ho zavře jako potvrzené, odpověď přijatá přesně v něm je pozdní. Záznam proto [uzavřené okno](/grand-finale/udalosti/okno-skoncilo/) popisuje jedním ze tří slov a ke každému připíše důvod. Když se výsledek Tomášovi nezdá, nehledá pocit, hledá řádek s časem přijetí."""
+Přesný okamžik konce už do okna nepatří. Odpověď přijatá chvilku před ním ho zavře jako potvrzené, odpověď přijatá přesně v něm je pozdní. Záznam proto [uzavřené okno](/udalosti/okno-skoncilo/) popisuje jedním ze tří slov a ke každému připíše důvod. Když se výsledek Tomášovi nezdá, nehledá pocit, hledá řádek s časem přijetí."""
 id = "article-day"
 title = "Okno se otevře, i když o něm nevíš"
 
@@ -107,9 +107,9 @@ title = "Okno se otevře, i když o něm nevíš"
 body = """
 Proti planému poplachu máš dvě páky a každá pomáhá na jiný průšvih. Delší okno omluví tebe: zapomněl jsi, spal jsi, byl jsi v údolí bez signálu. Přísnější důkaz o cestách omluví svět kolem: spadla brána, pošta stála. Jedno druhé nenahradí. Kdo je často mimo signál a místo okna vylepšuje hlídání, bude mít krásný záznam o tom, že cesty fungovaly, a přátele na telefonu.
 
-Každá páka má cenu. O kolik okno prodloužíš, o tolik později se plán zeptá lidí, kteří by ti mohli pomoct. Za přísnější důkaz platíš častějším zastavením. [Pozorovatel poskytovatele](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/) ti k němu dodá podklady, ale kolik cest musí být ověřených, určuješ ty.
+Každá páka má cenu. O kolik okno prodloužíš, o tolik později se plán zeptá lidí, kteří by ti mohli pomoct. Za přísnější důkaz platíš častějším zastavením. [Pozorovatel poskytovatele](/konektory/detekce/pozorovatel-zdravi-poskytovatele/) ti k němu dodá podklady, ale kolik cest musí být ověřených, určuješ ty.
 
-S oknem se plete ještě [shoda nezávislých serverů](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/). Ta přichází na řadu mnohem později, když jde o předání, a na délku okna nemá vliv. Když tedy plán zbytečně budí přátele, nepřidávej servery. Uprav okno a [podepiš novou verzi](/grand-finale/akce/upravit-plan/)."""
+S oknem se plete ještě [shoda nezávislých serverů](/konektory/detekce/shoda-nezavislych-uzlu/). Ta přichází na řadu mnohem později, když jde o předání, a na délku okna nemá vliv. Když tedy plán zbytečně budí přátele, nepřidávej servery. Uprav okno a [podepiš novou verzi](/akce/upravit-plan/)."""
 id = "article-choose"
 title = "Co tě má omluvit: čas, nebo důkaz?"
 
@@ -119,17 +119,17 @@ Vzorový plán začíná v pondělí v 9:00 světového času. V Praze je v zim�
 
 Na cestách je to ostřejší. V New Yorku končí totéž okno ještě v noci, v Tokiu až večer. Telefon přitom hodiny přepne sám a poznámka „do desáti“ v kalendáři bez pásma se stane nesmyslem. Plánu je jedno, kde zrovna jsi, protože o tom nic neví.
 
-Zjistíš to předem, když si konec okna necháš ukázat v místním čase cíle. Pokud ti tam vychází uprostřed spánku, odpověz už den předtím. A když to přesto nevyjde, odpověz stejně: [do konce ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) to [cyklus](/grand-finale/slovnik/#cycle) zastaví. Delší cesty si ale zaslouží víc než rychlé prsty, poradí stránka pro ty, kdo [cestují sami](/grand-finale/pro-koho/na-cestach-bez-doprovodu/)."""
+Zjistíš to předem, když si konec okna necháš ukázat v místním čase cíle. Pokud ti tam vychází uprostřed spánku, odpověz už den předtím. A když to přesto nevyjde, odpověz stejně: [do konce ochranné lhůty](/pravidla/ochranna-lhuta-a-odvolani/) to [cyklus](/slovnik/#cycle) zastaví. Delší cesty si ale zaslouží víc než rychlé prsty, poradí stránka pro ty, kdo [cestují sami](/pro-koho/na-cestach-bez-doprovodu/)."""
 id = "article-trouble"
 title = "Termín, který se na jaře posune"
 
 [[extra.article.sections]]
 body = """
-Pozorovatel už v simulaci pracuje celý, jen cesty, které hlídá, jsou simulované a nikomu nic nepošlou. Nejvíc se od něj naučíš na [odpovědi, která přišla pozdě](/grand-finale/simulace/pozdni-odpoved/). Okno v ní skončí po 7 dnech jako zmeškané a 1 den nato se Klára ozve. Najdi oba řádky v záznamu a všimni si, že ten druhý první neopravil. Jen po něm dostal celý cyklus jiný konec.
+Pozorovatel už v simulaci pracuje celý, jen cesty, které hlídá, jsou simulované a nikomu nic nepošlou. Nejvíc se od něj naučíš na [odpovědi, která přišla pozdě](/simulace/pozdni-odpoved/). Okno v ní skončí po 7 dnech jako zmeškané a 1 den nato se Klára ozve. Najdi oba řádky v záznamu a všimni si, že ten druhý první neopravil. Jen po něm dostal celý cyklus jiný konec.
 
 Potom vezmi papír a nakresli čáru od pondělí do pondělí. Vyznač na ní, kdy obvykle otevíráš poštu, a vyškrtni hodiny, kdy býváš bez signálu nebo spíš. Co z vyznačených míst zbude, je tvoje skutečné okno. Jestli je to jediné nedělní odpoledne, plán sis nastavil na někoho jiného. Stačí pak jedna návštěva nebo výlet a budeš odpovídat pozdě, i když jsi na nic nezapomněl.
 
-Stejný obrázek udělej pro nejhorší týden roku: svátky, stěhování, uzávěrku. Lekce o [plánu před odjezdem](/grand-finale/akademie/plan-predem/) tě provede tím, co s tím. A porovnej si k tomu ještě [výpadek kontaktu](/grand-finale/scenare/vypadek-kontaktu/), kde bylo odpovědí stejně málo, ale okno skončilo slovem „neznámo“ a [přátel](/grand-finale/slovnik/#friend) se nikdo neptal."""
+Stejný obrázek udělej pro nejhorší týden roku: svátky, stěhování, uzávěrku. Lekce o [plánu před odjezdem](/akademie/plan-predem/) tě provede tím, co s tím. A porovnej si k tomu ještě [výpadek kontaktu](/scenare/vypadek-kontaktu/), kde bylo odpovědí stejně málo, ale okno skončilo slovem „neznámo“ a [přátel](/slovnik/#friend) se nikdo neptal."""
 id = "article-today"
 title = "Nakresli si vlastní okno"
 

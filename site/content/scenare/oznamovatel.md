@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "whistleblower"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé [okno](/grand-finale/slovnik/#window) fungovaly", "Podpisy dvou ze tří [přátel](/grand-finale/slovnik/#friend) do 3 dnů", "Úplná data o odvolaných klíčích pro každý podpis", "Souhlas dvou ze tří serverů a lhůta 48 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé [okno](/slovnik/#window) fungovaly", "Podpisy dvou ze tří [přátel](/slovnik/#friend) do 3 dnů", "Úplná data o odvolaných klíčích pro každý podpis", "Souhlas dvou ze tří serverů a lhůta 48 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Oznamovatel: jeden balík nezávislému advokátovi – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen…"
@@ -99,7 +99,7 @@ a = "Jen to, že advokát dostal přesně ten balík, který Bohdana v plánu po
 q = "Co dokazuje otisk balíku?"
 
 [[extra.article.questions]]
-a = "Čeká, a to dlouho. Než se něco předá, uběhne okno, okno přátel, [shoda serverů](/grand-finale/slovnik/#node-agreement) a ještě lhůta 48 hodin. Bohdana může v každé té chvíli odpovědět nebo podepsat odvolání. Plán je naopak navržený tak, aby nečekal donekonečna."
+a = "Čeká, a to dlouho. Než se něco předá, uběhne okno, okno přátel, [shoda serverů](/slovnik/#node-agreement) a ještě lhůta 48 hodin. Bohdana může v každé té chvíli odpovědět nebo podepsat odvolání. Plán je naopak navržený tak, aby nečekal donekonečna."
 q = "Proč plán nečeká, až se Bohdana ozve?"
 
 [[extra.article.questions]]
@@ -108,9 +108,9 @@ q = "Může Bohdana balík předat i bez plánu?"
 
 [[extra.article.sections]]
 body = """
-Ana a Ben podepsali, že Bohdanu nezastihli. U běžného [plánu](/grand-finale/slovnik/#plan) by to stačilo. Tady ne. Bohdana si předem zapnula pravidlo, že každý podpis se počítá, jen když úplná data ukážou, že klíč v tu chvíli nikdo neodvolal. Rozhodujícím okamžikem tedy nebyl druhý podpis, ale zpráva, která oba pokryla.
+Ana a Ben podepsali, že Bohdanu nezastihli. U běžného [plánu](/slovnik/#plan) by to stačilo. Tady ne. Bohdana si předem zapnula pravidlo, že každý podpis se počítá, jen když úplná data ukážou, že klíč v tu chvíli nikdo neodvolal. Rozhodujícím okamžikem tedy nebyl druhý podpis, ale zpráva, která oba pokryla.
 
-Proč tolik opatrnosti? Kdo chce doklady umlčet, nemusí rozbíjet plán. Stačí mu vzít příteli telefon a podepsat jeho klíčem cokoli. Pravidlo o tom, že [přítel potvrzuje pod vlastní identitou](/grand-finale/pravidla/atestace-pritele/), pak samo nestačí. Identita musí být také platná, a to v tu chvíli.
+Proč tolik opatrnosti? Kdo chce doklady umlčet, nemusí rozbíjet plán. Stačí mu vzít příteli telefon a podepsat jeho klíčem cokoli. Pravidlo o tom, že [přítel potvrzuje pod vlastní identitou](/pravidla/atestace-pritele/), pak samo nestačí. Identita musí být také platná, a to v tu chvíli.
 
 Data o klíčích tak pro Bohdanu znamenají jistotu, že nikdo nepodepsal za její přátele. Platí za ni tím, že bez dat plán nic nerozhodne.
 
@@ -122,13 +122,13 @@ title = "Podpis platí, jen když klíč platil"
 
 [[extra.article.sections]]
 body = """
-Výzva odešla třemi cestami a Bohdana měla 7 dní na odpověď. Neodpověděla, ačkoli všechny cesty fungovaly. Plán se proto obrátil na Anu, Bena a Cyrila. Ti jsou v plánu jako [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) a měli na odpověď 3 dny.
+Výzva odešla třemi cestami a Bohdana měla 7 dní na odpověď. Neodpověděla, ačkoli všechny cesty fungovaly. Plán se proto obrátil na Anu, Bena a Cyrila. Ti jsou v plánu jako [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) a měli na odpověď 3 dny.
 
-Ana podepsala osmý den, Ben o 6 hodin později. Zpráva o klíčích pokryla dobu od sedmého do desátého dne. Oba podpisy v ní ležely, a tak platily. Dva ze tří stačí, jak říká [kvórum přátel](/grand-finale/pravidla/shoda-pratel/).
+Ana podepsala osmý den, Ben o 6 hodin později. Zpráva o klíčích pokryla dobu od sedmého do desátého dne. Oba podpisy v ní ležely, a tak platily. Dva ze tří stačí, jak říká [kvórum přátel](/pravidla/shoda-pratel/).
 
-Pak přišly na řadu servery. Odpověděly hodinu po začátku kola, jenže na tu hodinu ještě žádná data nebyla. Plán jejich podpisy nezahodil, ale nechal je čekat. Další zpráva pokryla i je a servery se shodly. Bez té shody by se nic nestalo, protože platí [shoda serverů na stejném stavu](/grand-finale/pravidla/shoda-uzlu/).
+Pak přišly na řadu servery. Odpověděly hodinu po začátku kola, jenže na tu hodinu ještě žádná data nebyla. Plán jejich podpisy nezahodil, ale nechal je čekat. Další zpráva pokryla i je a servery se shodly. Bez té shody by se nic nestalo, protože platí [shoda serverů na stejném stavu](/pravidla/shoda-uzlu/).
 
-Každý z těch kroků prověřilo [ověřování dokladů](/grand-finale/funkce/overeni-dukazu/). Po shodě běžela lhůta 48 hodin a teprve po ní dostal balík advokát, v simulaci.
+Každý z těch kroků prověřilo [ověřování dokladů](/funkce/overeni-dukazu/). Po shodě běžela lhůta 48 hodin a teprve po ní dostal balík advokát, v simulaci.
 
 Pořadí kroků není náhodné. Každý další krok smí začít, až ten předchozí skončí s doloženým výsledkem. Kdyby kterýkoli z nich skončil nejistě, plán by se zastavil a čekal na lidi."""
 id = "article-reasons"
@@ -136,11 +136,11 @@ title = "Co plán věděl a kdy"
 
 [[extra.article.sections]]
 body = """
-Přátelé se o fakturách nedozvěděli nic. Dostali jen prosbu, aby se Bohdaně ozvali. Ani nevědí, že nějaký balík existuje. Návod [jak potvrdit kontakt](/grand-finale/akce/atestovat-kontakt/) jim stačí, nic víc od nich plán nechce.
+Přátelé se o fakturách nedozvěděli nic. Dostali jen prosbu, aby se Bohdaně ozvali. Ani nevědí, že nějaký balík existuje. Návod [jak potvrdit kontakt](/akce/atestovat-kontakt/) jim stačí, nic víc od nich plán nechce.
 
-Advokát dostal jediný balík, vybraný předem. Jeho obsah je v plánu zapsaný otiskem a Bohdanin podpis plánu ho spojuje s tímto jediným příjemcem. Kdyby někdo balík nebo příjemce po podpisu změnil, plán by neběžel. Firma, úřady ani média nedostali nic. Tím jediným předáním plán skončil, víc [účinků](/grand-finale/slovnik/#action) jeden běh mít nemůže.
+Advokát dostal jediný balík, vybraný předem. Jeho obsah je v plánu zapsaný otiskem a Bohdanin podpis plánu ho spojuje s tímto jediným příjemcem. Kdyby někdo balík nebo příjemce po podpisu změnil, plán by neběžel. Firma, úřady ani média nedostali nic. Tím jediným předáním plán skončil, víc [účinků](/slovnik/#action) jeden běh mít nemůže.
 
-Cyril nepodepsal nic a nic se nedozvěděl. Jeho mlčení plán nepočítá jako souhlas ani jako nesouhlas, jen ho nezapočítá do [kvóra](/grand-finale/slovnik/#quorum). Kdyby Cyril v okně přátel podepsal, že Bohdanu viděl, [cyklus](/grand-finale/slovnik/#cycle) by se zavřel.
+Cyril nepodepsal nic a nic se nedozvěděl. Jeho mlčení plán nepočítá jako souhlas ani jako nesouhlas, jen ho nezapočítá do [kvóra](/slovnik/#quorum). Kdyby Cyril v okně přátel podepsal, že Bohdanu viděl, [cyklus](/slovnik/#cycle) by se zavřel.
 
 A ještě jedna věc chybí: právní ochrana. Předání advokátovi samo o sobě Bohdaně žádnou nezakládá. O ochraně oznamovatele rozhoduje zákon a jeho vlastní cesty, ne tento plán. Plán také nezná důvod Bohdanina ticha a nic o něm netvrdí.
 
@@ -150,27 +150,27 @@ title = "Kdo se co dozvěděl"
 
 [[extra.article.sections]]
 body = """
-Stačí, aby zpráva o klíčích nepřišla vůbec. Podpisy Any a Bena jsou pak stejné, ale plán je nemůže ověřit. Kvórum je [neznámé](/grand-finale/slovnik/#unknown) a plán se zastaví. Hlavní běh si můžeš [projít krok za krokem](/grand-finale/simulace/oznamovatel/) a sledovat, kde data o klíčích rozhodla. Stejně skončí i zpráva, která přijde neúplná.
+Stačí, aby zpráva o klíčích nepřišla vůbec. Podpisy Any a Bena jsou pak stejné, ale plán je nemůže ověřit. Kvórum je [neznámé](/slovnik/#unknown) a plán se zastaví. Hlavní běh si můžeš [projít krok za krokem](/simulace/oznamovatel/) a sledovat, kde data o klíčích rozhodla. Stejně skončí i zpráva, která přijde neúplná.
 
 Jiný konec má i ztracený telefon. Když Ben přijde o mobil, Bohdana jeho klíč odvolá. Benův pozdější podpis se pak nepočítá. Zůstane jen Anin a jeden ze tří nestačí. Plán práh nesníží, aby se vešel do toho, co zbylo. Raději se zastaví.
 
-Podvrh dopadne stejně. Podpis, který se tváří jako Benův, ale nese cizí klíč, plán odmítne. Proč je ta přísnost na místě, vysvětluje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Podvrh dopadne stejně. Podpis, který se tváří jako Benův, ale nese cizí klíč, plán odmítne. Proč je ta přísnost na místě, vysvětluje [model hrozeb](/architektura/model-hrozeb/).
 
-A co kdyby Bohdana odpověděla? Jedna platná odpověď v okně cyklus zavře a nikdo se nic nedozví. Ani přátelé by nedostali prosbu. Podepsané [odvolání](/grand-finale/slovnik/#stand-down) v lhůtě 48 hodin by předání zastavilo také. Plán tedy nabízí víc bodů, kde může Bohdana rozhodnutí vzít zpátky, a žádný z nich nechce vysvětlení."""
+A co kdyby Bohdana odpověděla? Jedna platná odpověď v okně cyklus zavře a nikdo se nic nedozví. Ani přátelé by nedostali prosbu. Podepsané [odvolání](/slovnik/#stand-down) v lhůtě 48 hodin by předání zastavilo také. Plán tedy nabízí víc bodů, kde může Bohdana rozhodnutí vzít zpátky, a žádný z nich nechce vysvětlení."""
 id = "article-otherwise"
 title = "Bez dat se nic nepředá"
 
 [[extra.article.sections]]
 body = """
-Začni výběrem. Do balíku patří jen to, co nezávislý člověk potřebuje, aby pochopil, o co jde. Čím méně v něm je, tím méně může uniknout. [Šifrovaný balík](/grand-finale/funkce/sifrovany-balik/) je zatím jen návrh, takže v simulaci se předává vymyšlený dokument.
+Začni výběrem. Do balíku patří jen to, co nezávislý člověk potřebuje, aby pochopil, o co jde. Čím méně v něm je, tím méně může uniknout. [Šifrovaný balík](/funkce/sifrovany-balik/) je zatím jen návrh, takže v simulaci se předává vymyšlený dokument.
 
-Pak lhůta. Bohdana zvolila 48 hodin, protože advokát nic nespěchá a ona potřebuje čas dostat se ke klíči. V lhůtě stačí jeden její podpis a předání se zastaví, jak říká pravidlo o [lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+Pak lhůta. Bohdana zvolila 48 hodin, protože advokát nic nespěchá a ona potřebuje čas dostat se ke klíči. V lhůtě stačí jeden její podpis a předání se zastaví, jak říká pravidlo o [lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/).
 
-S přáteli si promluv o telefonech. Když jeden z nich o svůj přijde, musíš to vědět, abys jeho klíč odvolal. Jak vybírat lidi, kteří tuhle roli unesou, ukazuje lekce [o důvěryhodných lidech](/grand-finale/akademie/duveryhodni-lide/).
+S přáteli si promluv o telefonech. Když jeden z nich o svůj přijde, musíš to vědět, abys jeho klíč odvolal. Jak vybírat lidi, kteří tuhle roli unesou, ukazuje lekce [o důvěryhodných lidech](/akademie/duveryhodni-lide/).
 
 Rozmysli si také, co uděláš, když tlak zesílí. Tenhle plán nemá odpověď pro nátlak. Jedinou brzdou je tu tvoje odvolání v lhůtě a tvoje odpověď v okně. Obojí musíš umět podepsat sám, i bez svého počítače.
 
-Nakonec si přečti, co řeší ostatní [oznamovatelé](/grand-finale/pro-koho/whistlebloweri/), a nezapomeň: dnes všechno běží jen v simulaci a skutečné [adaptéry](/grand-finale/slovnik/#adapter) jsou nečinné. Jak se s doklady zachází, shrnuje téma [důkazů](/grand-finale/temata/dukazy-a-podpisy/)."""
+Nakonec si přečti, co řeší ostatní [oznamovatelé](/pro-koho/whistlebloweri/), a nezapomeň: dnes všechno běží jen v simulaci a skutečné [adaptéry](/slovnik/#adapter) jsou nečinné. Jak se s doklady zachází, shrnuje téma [důkazů](/temata/dukazy-a-podpisy/)."""
 id = "article-yours"
 title = "Jak si plán postavit"
 

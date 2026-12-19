@@ -28,12 +28,233 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title = "A deliberate confirmation closes the cycle"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.accepted.deliberate_confirmation"
+text = "Deliberate confirmation accepted"
+
+[[extra.items.detail.facts.items]]
+code = "window.confirmed"
+text = "The window ends confirmed"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "check_response"
+text = "crates/gf-engine/src/eval.rs:839"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L839"
+
+[[extra.items.detail.facts.items]]
+code = "no_release_without_the_full_path"
+text = "crates/gf-engine/tests/semantics.rs:2167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2167"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d)"
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Forged and replayed replies"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+2d), 4 (+2d), 8 (+15d), 9 (+15d)"
+path = "en/simulate/regular-check-in/?step=3#s3"
+text = "A regular check-in: you answer and nothing happens"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d)"
+path = "en/simulate/planned-absence/?step=3#s3"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+1d), 8 (+1d)"
+path = "en/simulate/blackmail/?step=7#s7"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+2h), 8 (+2h)"
+path = "en/simulate/a-reply-under-duress/?step=7#s7"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+3h), 8 (+3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=7#s7"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+1d), 8 (+1d)"
+path = "en/simulate/threatened-witness/?step=7#s7"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d1h), 5 (+1d1h)"
+path = "en/simulate/taken-over-account/?step=3#s3"
+text = "A taken-over account: one way is not enough"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "timely-confirmation"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-002 · A missed check-in never yields a death assertion"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "documented"
+path = "en/about/paper/#proofs"
+text = "INV-006 · An invalid or revoked proof is never accepted"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-blackmail"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-duress-reply"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-017 · A duress reply never publishes and hands over only after a quorum, an SOS only warns, unknown only says so"
+
+[[extra.items.detail.facts.items]]
+code = "defense-duress-reply, defense-forced-disable"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-021 · A corroborated stand-down needs its friends"
+
 [[extra.items]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation"
+text = "Activity recorded, confirms nothing"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.automated_link_fetch"
+text = "Evidence rejected"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "run_cycle"
+text = "crates/gf-engine/src/eval.rs:1047"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1047"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+3h), 4 (+1d), 5 (+2d), 6 (+4d)"
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "Activity is not confirmation"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-002 · A missed check-in never yields a death assertion"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
 
 [[extra.items]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
@@ -42,12 +263,434 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.wrong_nonce"
+text = "Evidence rejected"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.wrong_cycle"
+text = "Evidence rejected"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.signature_mismatch"
+text = "Evidence rejected"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.bad_code"
+text = "Evidence rejected"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.duplicate"
+text = "Duplicate entry counted once"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-model/src/evidence.rs"
+
+[[extra.items.detail.facts.items]]
+code = "response_statement"
+text = "crates/gf-model/src/evidence.rs:318"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L318"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+15d), 9 (+15d1h), 10 (+16d), 11 (+17d), 12 (+18d), 13 (+19d)"
+path = "en/simulate/forged-replies/?step=8#s8"
+text = "Forged and replayed replies"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1d), 4 (+1d), 5 (+2d), 6 (+3d), 7 (+4d)"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "documented"
+path = "en/about/paper/#proofs"
+text = "INV-006 · An invalid or revoked proof is never accepted"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forged-reassurance"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-018 · A reply for a wrong context is refused"
+
 [[extra.items]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title = "Unknown is not silence"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "window.unknown_observation"
+text = "Unknown: the observation is incomplete"
+
+[[extra.items.detail.facts.items]]
+code = "window.elapsed_healthy"
+text = "Verified silence: channels healthy all window"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "Late report: a channel was down in the window"
+
+[[extra.items.detail.facts.items]]
+code = "pause.silence_withdrawn"
+text = "The silence is no longer verified: the plan pauses"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.late_outage.after_effect"
+text = "Outage reported after the effect: recorded only"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "settled"
+text = "crates/gf-engine/src/eval.rs:1011"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1011"
+
+[[extra.items.detail.facts.items]]
+code = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
+text = "crates/gf-engine/tests/semantics.rs:112"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=3#s3"
+text = "Someone you trust gets in touch"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+3h)"
+path = "en/simulate/no-answer-after-a-ride/?step=3#s3"
+text = "No answer after a motorcycle ride"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/digital-archive-handover/?step=3#s3"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/friend-confirmation/?step=3#s3"
+text = "A friend's confirmation closes the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d1h)"
+path = "en/simulate/contact-outage/?step=3#s3"
+text = "Contact outage: unknown, not escalation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/confidential-bundle-release/?step=3#s3"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/recovery-after-lost-connection/?step=3#s3"
+text = "Recovery after a lost connection"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/no-node-agreement/?step=3#s3"
+text = "Missing node agreement leads to a pause"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/late-reply/?step=3#s3"
+text = "A late reply stops the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+21d)"
+path = "en/simulate/forged-replies/?step=14#s14"
+text = "Forged and replayed replies"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+7d)"
+path = "en/simulate/activity-is-not-proof/?step=7#s7"
+text = "Activity is not confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d), 8 (+21d)"
+path = "en/simulate/cautious-policy/?step=3#s3"
+text = "The same silence, a more cautious rule"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/project-handover-to-successor/?step=3#s3"
+text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 9 (+21d)"
+path = "en/simulate/planned-absence/?step=9#s9"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+1h30m)"
+path = "en/simulate/evening-walk-home/?step=3#s3"
+text = "An evening walk home: one notice and nothing more"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+4h)"
+path = "en/simulate/a-risky-meeting/?step=3#s3"
+text = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/detention/?step=3#s3"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+12h)"
+path = "en/simulate/a-safe-departure/?step=3#s3"
+text = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/journalist-under-pressure/?step=3#s3"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/whistleblower/?step=3#s3"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=3#s3"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+7d)"
+path = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+text = "A seized phone: its key can no longer reassure"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d)"
+path = "en/simulate/trusted-contact-at-risk/?step=4#s4"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 9 (+7d)"
+path = "en/simulate/forged-reassurance/?step=9#s9"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+2d)"
+path = "en/simulate/cut-off-from-communication/?step=3#s3"
+text = "Cut off from communication: an outage is not silence"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/a-blocked-provider/?step=3#s3"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d)"
+path = "en/simulate/pressure-on-a-custodian/?step=4#s4"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 3 (+7d)"
+path = "en/simulate/temporary-delegation/?step=3#s3"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-001 · No effect without authorization (runtime invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-002 · A missed check-in never yields a death assertion"
+
+[[extra.items.detail.facts.items]]
+code = "channel-outage"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-003 · Unknown completeness never satisfies verified completeness; unknown pauses"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "documented"
+path = "en/about/paper/#proofs"
+text = "INV-006 · An invalid or revoked proof is never accepted"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-007 · Friend attestation is not node agreement"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity, channel-outage"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-013 · Idempotent effect intent"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-detention"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-cut-off"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-017 · A duress reply never publishes and hands over only after a quorum, an SOS only warns, unknown only says so"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forged-reassurance"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-018 · A reply for a wrong context is refused"
+
+[[extra.items.detail.facts.items]]
+code = "defense-evidence-destruction"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-020 · A valid plain stand-down before the decisive moment wins"
+
+[[extra.items.detail.facts.items]]
+code = "defense-seized-phone, defense-custodian-pressure"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-022 · A revoked key signs nothing after its revocation"
+
+[[extra.items.detail.facts.items]]
+code = "defense-provider-blocked"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-023 · No blind retry: a fallback follows only a failed delivery"
 
 [[extra.items]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -56,12 +699,495 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title = "A friend attests under their own identity"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "attestation.contact_confirmed"
+text = "A friend confirmed contact; the cycle closes"
+
+[[extra.items.detail.facts.items]]
+code = "attestation.no_contact"
+text = "A friend attests: no contact"
+
+[[extra.items.detail.facts.items]]
+code = "attestation.conflicting"
+text = "Conflicting attestations: abstention"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.not_registered_friend"
+text = "Evidence rejected"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "run_cycle"
+text = "crates/gf-engine/src/eval.rs:1047"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1047"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 6 (+8d)"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "Someone you trust gets in touch"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+8d)"
+path = "en/simulate/friend-confirmation/?step=8#s8"
+text = "A friend's confirmation closes the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/confidential-bundle-release/?step=7#s7"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/recovery-after-lost-connection/?step=7#s7"
+text = "Recovery after a lost connection"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/no-node-agreement/?step=7#s7"
+text = "Missing node agreement leads to a pause"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+7d2h)"
+path = "en/simulate/late-reply/?step=7#s7"
+text = "A late reply stops the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+22d), 13 (+22d6h)"
+path = "en/simulate/cautious-policy/?step=12#s12"
+text = "The same silence, a more cautious rule"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/project-handover-to-successor/?step=7#s7"
+text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 13 (+22d), 14 (+22d6h)"
+path = "en/simulate/planned-absence/?step=13#s13"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+1d1h), 11 (+1d2h)"
+path = "en/simulate/blackmail/?step=10#s10"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+6h), 13 (+7h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=12#s12"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/detention/?step=7#s7"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/journalist-under-pressure/?step=7#s7"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/whistleblower/?step=7#s7"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=7#s7"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+1d1h), 11 (+1d2h)"
+path = "en/simulate/threatened-witness/?step=10#s10"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+8d), 9 (+8d6h)"
+path = "en/simulate/trusted-contact-at-risk/?step=8#s8"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/a-blocked-provider/?step=7#s7"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+8d), 9 (+8d6h)"
+path = "en/simulate/pressure-on-a-custodian/?step=8#s8"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/temporary-delegation/?step=7#s7"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-001 · No effect without authorization (runtime invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-007 · Friend attestation is not node agreement"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-013 · Idempotent effect intent"
+
+[[extra.items.detail.facts.items]]
+code = "early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-blackmail, defense-detention"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-evidence-destruction"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-020 · A valid plain stand-down before the decisive moment wins"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forced-disable"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-021 · A corroborated stand-down needs its friends"
+
+[[extra.items.detail.facts.items]]
+code = "defense-custodian-pressure"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-022 · A revoked key signs nothing after its revocation"
+
+[[extra.items.detail.facts.items]]
+code = "defense-provider-blocked"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-023 · No blind retry: a fallback follows only a failed delivery"
+
 [[extra.items]]
 description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 path = "en/rules/friends-quorum/"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "quorum.met"
+text = "The friends' quorum is met"
+
+[[extra.items.detail.facts.items]]
+code = "quorum.unmet"
+text = "The friends' quorum is not met"
+
+[[extra.items.detail.facts.items]]
+code = "quorum.conflict"
+text = "The attestations conflict; the quorum cannot be decided"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "run_cycle"
+text = "crates/gf-engine/src/eval.rs:1047"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1047"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/confidential-bundle-release/?step=11#s11"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/recovery-after-lost-connection/?step=11#s11"
+text = "Recovery after a lost connection"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/no-node-agreement/?step=11#s11"
+text = "Missing node agreement leads to a pause"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 20 (+24d)"
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "Forged and replayed replies"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 13 (+10d)"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+text = "Activity is not confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+26d)"
+path = "en/simulate/cautious-policy/?step=16#s16"
+text = "The same silence, a more cautious rule"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/project-handover-to-successor/?step=11#s11"
+text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+24d)"
+path = "en/simulate/planned-absence/?step=17#s17"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+4d)"
+path = "en/simulate/blackmail/?step=14#s14"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+3d3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=16#s16"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/detention/?step=11#s11"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/journalist-under-pressure/?step=11#s11"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/whistleblower/?step=11#s11"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=11#s11"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+4d)"
+path = "en/simulate/threatened-witness/?step=14#s14"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+10d)"
+path = "en/simulate/trusted-contact-at-risk/?step=12#s12"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/a-blocked-provider/?step=11#s11"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 12 (+10d)"
+path = "en/simulate/pressure-on-a-custodian/?step=12#s12"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/temporary-delegation/?step=11#s11"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-001 · No effect without authorization (runtime invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-002 · A missed check-in never yields a death assertion"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "documented"
+path = "en/about/paper/#proofs"
+text = "INV-006 · An invalid or revoked proof is never accepted"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-007 · Friend attestation is not node agreement"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-013 · Idempotent effect intent"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-blackmail, defense-detention"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-evidence-destruction"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-020 · A valid plain stand-down before the decisive moment wins"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forced-disable"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-021 · A corroborated stand-down needs its friends"
+
+[[extra.items.detail.facts.items]]
+code = "defense-custodian-pressure"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-022 · A revoked key signs nothing after its revocation"
+
+[[extra.items.detail.facts.items]]
+code = "defense-provider-blocked"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-023 · No blind retry: a fallback follows only a failed delivery"
 
 [[extra.items]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -70,12 +1196,389 @@ status = "simulated"
 status_label = "simulated"
 title = "Node agreement on the same state"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Driven by the Grand Finale engine on made-up data. No real effect is possible."
+text = "simulated"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.agreed"
+text = "The plan's nodes agree; the hold runs"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.disagreement"
+text = "A node sees a different state"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.round_failed"
+text = "The round fails"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.pause"
+text = "No node agreement: pause"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "action"
+text = "crates/gf-engine/src/eval.rs:2081"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2081"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+3h12m)"
+path = "en/simulate/no-answer-after-a-ride/?step=7#s7"
+text = "No answer after a motorcycle ride"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/digital-archive-handover/?step=15#s15"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/confidential-bundle-release/?step=15#s15"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+10d1h), 15 (+11d), 19 (+11d1h)"
+path = "en/simulate/recovery-after-lost-connection/?step=14#s14"
+text = "Recovery after a lost connection"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 14 (+11d), 17 (+12d), 18 (+12d)"
+path = "en/simulate/no-node-agreement/?step=14#s14"
+text = "Missing node agreement leads to a pause"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/project-handover-to-successor/?step=15#s15"
+text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+24d1h)"
+path = "en/simulate/planned-absence/?step=21#s21"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+1h32m)"
+path = "en/simulate/evening-walk-home/?step=7#s7"
+text = "An evening walk home: one notice and nothing more"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+4d1h)"
+path = "en/simulate/blackmail/?step=19#s19"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+3h)"
+path = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+text = "Blackmail with intimate images: a call for help only"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 13 (+3h)"
+path = "en/simulate/a-reply-under-duress/?step=13#s13"
+text = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+3d4h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+5h)"
+path = "en/simulate/a-risky-meeting/?step=7#s7"
+text = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/detention/?step=15#s15"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+1d1h)"
+path = "en/simulate/stalking/?step=8#s8"
+text = "Stalking: a call for help, a diary that stays"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+13h)"
+path = "en/simulate/a-safe-departure/?step=7#s7"
+text = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/journalist-under-pressure/?step=15#s15"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+10d2h)"
+path = "en/simulate/whistleblower/?step=19#s19"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+4d1h)"
+path = "en/simulate/threatened-witness/?step=19#s19"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 9 (+7d1h)"
+path = "en/simulate/stolen-or-seized-phone/?step=9#s9"
+text = "A seized phone: its key can no longer reassure"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+10d1h)"
+path = "en/simulate/trusted-contact-at-risk/?step=16#s16"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 13 (+7d1h)"
+path = "en/simulate/forged-reassurance/?step=13#s13"
+text = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 7 (+2d1h)"
+path = "en/simulate/cut-off-from-communication/?step=7#s7"
+text = "Cut off from communication: an outage is not silence"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/a-blocked-provider/?step=15#s15"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 19 (+10d2h)"
+path = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+10d1h)"
+path = "en/simulate/temporary-delegation/?step=15#s15"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-001 · No effect without authorization (runtime invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-007 · Friend attestation is not node agreement"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-013 · Idempotent effect intent"
+
+[[extra.items.detail.facts.items]]
+code = "early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-blackmail, defense-detention"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-duress-reply, defense-intimate-image-blackmail, defense-cut-off"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-017 · A duress reply never publishes and hands over only after a quorum, an SOS only warns, unknown only says so"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forged-reassurance"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-018 · A reply for a wrong context is refused"
+
+[[extra.items.detail.facts.items]]
+code = "defense-evidence-destruction"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-020 · A valid plain stand-down before the decisive moment wins"
+
+[[extra.items.detail.facts.items]]
+code = "defense-duress-reply, defense-forced-disable"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-021 · A corroborated stand-down needs its friends"
+
+[[extra.items.detail.facts.items]]
+code = "defense-seized-phone, defense-custodian-pressure"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-022 · A revoked key signs nothing after its revocation"
+
+[[extra.items.detail.facts.items]]
+code = "defense-provider-blocked"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-023 · No blind retry: a fallback follows only a failed delivery"
+
 [[extra.items]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title = "The hold and the stand-down"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "cancel.stand_down"
+text = "You stand down: nothing happens"
+
+[[extra.items.detail.facts.items]]
+code = "cancel.cycle_not_open"
+text = "Stand-down for a cycle that is not running: it stops nothing"
+
+[[extra.items.detail.facts.items]]
+code = "cancel.after_effect"
+text = "Stand-down after the effect: recorded only"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "Valid late reply: stand-down"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "stand_down"
+text = "crates/gf-engine/src/eval.rs:621"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L621"
+
+[[extra.items.detail.facts.items]]
+code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
+text = "crates/gf-engine/tests/semantics.rs:1561"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+10d12h)"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+8d)"
+path = "en/simulate/late-reply/?step=8#s8"
+text = "A late reply stops the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 6 (+2d), 22 (+24d12h)"
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+5h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=10#s10"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
+
+[[extra.items.detail.facts.items]]
+code = "early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forced-disable"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-021 · A corroborated stand-down needs its friends"
 
 [[extra.items]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
@@ -84,6 +1587,160 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title = "A safe path to an effect"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "invariant.r1"
+text = "Invariant R1 refused the action"
+
+[[extra.items.detail.facts.items]]
+code = "effect.simulated_release"
+text = "Simulated effect (nothing is sent)"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.items.detail.facts.items]]
+code = "path_refusal"
+text = "crates/gf-model/src/validate.rs:1311"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1311"
+
+[[extra.items.detail.facts.items]]
+code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
+text = "crates/gf-engine/tests/semantics.rs:1220"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1220"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+11d1h)"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 20 (+12d1h)"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+text = "Recovery after a lost connection"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 16 (+13d1h)"
+path = "en/simulate/project-handover-to-successor/?step=16#s16"
+text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+5d1h)"
+path = "en/simulate/blackmail/?step=21#s21"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/detention/?step=17#s17"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/journalist-under-pressure/?step=17#s17"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+12d2h)"
+path = "en/simulate/whistleblower/?step=21#s21"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+13d1h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+4d13h)"
+path = "en/simulate/threatened-witness/?step=21#s21"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 18 (+11d1h)"
+path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/a-blocked-provider/?step=17#s17"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 21 (+11d2h)"
+path = "en/simulate/pressure-on-a-custodian/?step=21#s21"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-001 · No effect without authorization (runtime invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-013 · Idempotent effect intent"
+
+[[extra.items.detail.facts.items]]
+code = "defense-blackmail, defense-detention"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-evidence-destruction"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-020 · A valid plain stand-down before the decisive moment wins"
+
+[[extra.items.detail.facts.items]]
+code = "defense-custodian-pressure"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-022 · A revoked key signs nothing after its revocation"
+
+[[extra.items.detail.facts.items]]
+code = "defense-provider-blocked"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-023 · No blind retry: a fallback follows only a failed delivery"
+
 [[extra.items]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 path = "en/rules/policy-proposes-host-enforces/"
@@ -91,12 +1748,310 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title = "The policy proposes, the host enforces"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "rhai."
+text = "The policy proposes, the host checked bounds"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.items.detail.facts.items]]
+code = "sandboxed_engine"
+text = "crates/gf-engine/src/policy.rs:74"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+
+[[extra.items.detail.facts.items]]
+code = "policies_only_propose_and_the_host_enforces_bounds"
+text = "crates/gf-engine/tests/semantics.rs:1253"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1253"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0005 · Rhai for changeable policy, no native dynamic libraries"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/digital-archive-handover/?step=4#s4"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d)"
+path = "en/simulate/friend-confirmation/?step=4#s4"
+text = "A friend's confirmation closes the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/confidential-bundle-release/?step=4#s4"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/recovery-after-lost-connection/?step=4#s4"
+text = "Recovery after a lost connection"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/no-node-agreement/?step=4#s4"
+text = "Missing node agreement leads to a pause"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d)"
+path = "en/simulate/late-reply/?step=4#s4"
+text = "A late reply stops the cycle"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 15 (+21d), 16 (+21d), 19 (+24d)"
+path = "en/simulate/forged-replies/?step=15#s15"
+text = "Forged and replayed replies"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 8 (+7d), 9 (+7d), 12 (+10d)"
+path = "en/simulate/activity-is-not-proof/?step=8#s8"
+text = "Activity is not confirmation"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 9 (+21d), 10 (+21d), 15 (+26d)"
+path = "en/simulate/cautious-policy/?step=4#s4"
+text = "The same silence, a more cautious rule"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/project-handover-to-successor/?step=4#s4"
+text = "Handing a project to a named successor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 10 (+21d), 11 (+21d), 16 (+24d)"
+path = "en/simulate/planned-absence/?step=10#s10"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+1d), 13 (+4d)"
+path = "en/simulate/blackmail/?step=5#s5"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+3h), 15 (+3d3h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=5#s5"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/detention/?step=4#s4"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/journalist-under-pressure/?step=4#s4"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/whistleblower/?step=4#s4"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=4#s4"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+1d), 13 (+4d)"
+path = "en/simulate/threatened-witness/?step=5#s5"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "en/simulate/trusted-contact-at-risk/?step=5#s5"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/a-blocked-provider/?step=4#s4"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 5 (+7d), 6 (+7d), 11 (+10d)"
+path = "en/simulate/pressure-on-a-custodian/?step=5#s5"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items.detail.facts.items]]
+note = "steps: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "en/simulate/temporary-delegation/?step=4#s4"
+text = "Temporary delegation: instructions with an end date"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invariants the same scenarios exercise"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-001 · No effect without authorization (runtime invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-002 · A missed check-in never yields a death assertion"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "documented"
+path = "en/about/paper/#proofs"
+text = "INV-006 · An invalid or revoked proof is never accepted"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-007 · Friend attestation is not node agreement"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-013 · Idempotent effect intent"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-014 · Well-formed state is preserved"
+
+[[extra.items.detail.facts.items]]
+code = "defense-blackmail, defense-detention"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-016 · No defensive effect without its authorization, its path and its hold"
+
+[[extra.items.detail.facts.items]]
+code = "defense-evidence-destruction"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-020 · A valid plain stand-down before the decisive moment wins"
+
+[[extra.items.detail.facts.items]]
+code = "defense-forced-disable"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-021 · A corroborated stand-down needs its friends"
+
+[[extra.items.detail.facts.items]]
+code = "defense-custodian-pressure"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-022 · A revoked key signs nothing after its revocation"
+
+[[extra.items.detail.facts.items]]
+code = "defense-provider-blocked"
+note = "simulated"
+path = "en/about/paper/#proofs"
+text = "INV-023 · No blind retry: a fallback follows only a failed delivery"
+
 [[extra.items]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."
 path = "en/rules/authorized-revision/"
 status = "implemented"
 status_label = "implemented in the simulated core"
 title = "Only an authorized plan revision runs"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Status and what it means"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Real code in the simulated core exists and is tested, but it has not run in production yet."
+text = "implemented in the simulated core"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Engine rules it writes into the trace"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "plan.unauthorized"
+text = "Unauthorized revision: pause"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Where it is enforced"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.items.detail.facts.items]]
+code = "validate"
+text = "crates/gf-model/src/validate.rs:189"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L189"
+
+[[extra.items.detail.facts.items]]
+code = "unauthorized_or_stale_revisions_pause"
+text = "crates/gf-engine/tests/semantics.rs:981"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L981"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.more]]
 description = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0009)."

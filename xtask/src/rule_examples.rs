@@ -95,6 +95,14 @@ pub struct Derived {
     ran: Vec<Ran>,
 }
 
+/// Whether a line of Rust source declares a function, the way [`locate`] reads one.
+pub fn is_fn(line: &str) -> bool {
+    let rest = line.trim_start();
+    let rest = rest.strip_prefix("pub ").unwrap_or(rest);
+    let rest = rest.strip_prefix("pub(crate) ").unwrap_or(rest);
+    rest.starts_with("fn ")
+}
+
 /// The 1-based line of `fn <name>` in `text`, and for a test, only one that `#[test]` marks and
 /// no `#[ignore]` keeps from running: CI never runs an ignored test, so it proves nothing.
 pub fn locate(text: &str, name: &str, test: bool) -> Option<usize> {
@@ -443,6 +451,17 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
         extra.insert("examples".into(), json!(examples));
         extra.insert("examples_data".into(), json!(data_path(&r.id)));
     }
+}
+
+/// Each example's run as its box's detail reads it (I0451, `rule_detail.rs`): the trace the engine
+/// wrote for it, in the order of the page's examples.
+pub fn traces(ctx: &Ctx, r: &Rule) -> Vec<Trace> {
+    derive(ctx, r)
+        .0
+        .ran
+        .into_iter()
+        .map(|x| x.out.trace)
+        .collect()
 }
 
 /// The data each rule page's engine control runs: per example the plan and the scenario the

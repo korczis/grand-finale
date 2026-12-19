@@ -81,7 +81,7 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.article.questions]]
-a = "Ring him on the number you already have, ask something only he knows, and only then give him back his access. A message from his account is not enough, and a voice can be imitated. Ondra should tell the channel himself that he is back, because the plan takes nothing back and no longer runs after the [effect](/grand-finale/en/glossary/#action)."
+a = "Ring him on the number you already have, ask something only he knows, and only then give him back his access. A message from his account is not enough, and a voice can be imitated. Ondra should tell the channel himself that he is back, because the plan takes nothing back and no longer runs after the [effect](/en/glossary/#action)."
 q = "What should the team do when Ondra gets in touch after the message?"
 
 [[extra.article.questions]]
@@ -90,29 +90,29 @@ q = "Should the message say why I cannot be reached?"
 
 [[extra.article.sections]]
 body = """
-The #ops [channel](/grand-finale/en/glossary/#channel) is written mostly by machines. Backup done, disk half full, test passed, test failed. People have learned to skim such lines, and half the team has muted the channel. And this is where a sentence would one day appear saying that Ondra is not answering. From yet another robot, with the same icon and the same dry tone.
+The #ops [channel](/en/glossary/#channel) is written mostly by machines. Backup done, disk half full, test passed, test failed. People have learned to skim such lines, and half the team has muted the channel. And this is where a sentence would one day appear saying that Ondra is not answering. From yet another robot, with the same icon and the same dry tone.
 
 For anyone to notice it, it has to start differently from the rest. Not "Alert: user unavailable", but "Eva, certificates and backups are yours from now on". A name at the start does more than three exclamation marks. A good text also has a second half: what can wait. Without it somebody keen will start restarting servers that were running fine.
 
-Nor does the message come at once. Ondra's team would know of a few quiet days sooner than the [plan](/grand-finale/en/glossary/#plan), because he would be missing from a meeting. The sample plan [sends a check-in once every 14 days](/grand-finale/en/features/regular-check-ins/) and leaves 7 days for the answer. So it suits what the team overlooks, not a website that has gone down. For that you have the phone."""
+Nor does the message come at once. Ondra's team would know of a few quiet days sooner than the [plan](/en/glossary/#plan), because he would be missing from a meeting. The sample plan [sends a check-in once every 14 days](/en/features/regular-check-ins/) and leaves 7 days for the answer. So it suits what the team overlooks, not a website that has gone down. For that you have the phone."""
 id = "article-day"
 title = "One robot among others"
 
 [[extra.article.sections]]
 body = """
-A channel is excellent for the first and weak at the second. When eight people see a message, each reasonably assumes that somebody better placed is dealing with it. An hour later there are five sad faces under it and no certificate renewed. If you need one person to do something, write [straight to chosen colleagues](/grand-finale/en/connectors/release/team-escalation/) and leave the channel alone.
+A channel is excellent for the first and weak at the second. When eight people see a message, each reasonably assumes that somebody better placed is dealing with it. An hour later there are five sad faces under it and no certificate renewed. If you need one person to do something, write [straight to chosen colleagues](/en/connectors/release/team-escalation/) and leave the channel alone.
 
 Choose the shared channel when the confusion has several sources: clients are asking, a colleague is waiting for approval, and another is already writing Ondra a third message. There it helps that everyone knows the same thing at the same moment. You pay for it in privacy. People whose business it is not also learn of Ondra's silence, and asking them to forget it will not help.
 
-If all you want is for the work not to stop, you need not announce anything about yourself. An [operations runbook](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) that Eva gets in advance solves most outages without a single message. And somebody who works alone for several customers has no channel at all. For them an [e-mail to each one separately](/grand-finale/en/connectors/release/email-message/) is better."""
+If all you want is for the work not to stop, you need not announce anything about yourself. An [operations runbook](/en/connectors/release/infrastructure-runbook-handover/) that Eva gets in advance solves most outages without a single message. And somebody who works alone for several customers has no channel at all. For them an [e-mail to each one separately](/en/connectors/release/email-message/) is better."""
 id = "article-choose"
 title = "Should they know, or should somebody act?"
 
 [[extra.article.sections]]
 body = """
-Ondra leaves for an island without signal and the whole team wishes him good weather. He did not tell the plan. His [friends](/grand-finale/en/glossary/#friend) truthfully sign that they could not reach him, the servers agree, and a notice appears in the channel that Eva is taking over operations. Eva is conscientious. She changes the passwords, removes Ondra's access and revokes his keys, exactly by the procedure. Ondra comes back tanned and has nowhere to sign in. Nobody made a mistake, and still it will take days to put right.
+Ondra leaves for an island without signal and the whole team wishes him good weather. He did not tell the plan. His [friends](/en/glossary/#friend) truthfully sign that they could not reach him, the servers agree, and a notice appears in the channel that Eva is taking over operations. Eva is conscientious. She changes the passwords, removes Ondra's access and revokes his keys, exactly by the procedure. Ondra comes back tanned and has nowhere to sign in. Nobody made a mistake, and still it will take days to put right.
 
-It can be prevented before leaving. A [stand-down](/grand-finale/en/glossary/#stand-down) signed before the [cycle](/grand-finale/en/glossary/#cycle) begins [is not counted by the plan](/grand-finale/en/use-cases/planned-absence/). If the check-in is due before you leave, answer from home. If it falls into the holiday, sign a version with a longer [window](/grand-finale/en/glossary/#window) beforehand. A slower rule helps as well: Tomáš's asks nobody after the first miss and [turns to the friends only after the second](/grand-finale/en/use-cases/cautious-policy/).
+It can be prevented before leaving. A [stand-down](/en/glossary/#stand-down) signed before the [cycle](/en/glossary/#cycle) begins [is not counted by the plan](/en/use-cases/planned-absence/). If the check-in is due before you leave, answer from home. If it falls into the holiday, sign a version with a longer [window](/en/glossary/#window) beforehand. A slower rule helps as well: Tomáš's asks nobody after the first miss and [turns to the friends only after the second](/en/use-cases/cautious-policy/).
 
 The other catch is in the list of members. Team channels often have guests: a customer, a freelance designer, a supplier. They would learn of a small charity's troubles in the same second as Eva. Then the damage is not Ondra's alone, but also the organisation's, which somebody might stop trusting over one sentence. A message can be deleted, but not once it has been read."""
 id = "article-trouble"
@@ -124,7 +124,7 @@ Today the plan writes to no channel, everything is only a simulation. But the be
 
 That list turns into a post, and you can pin it in the channel right away: who does what when somebody is missing, and where the procedure is. You need no plan for that, and it gives nobody away. Add a date, so that everyone can see when somebody last went through it.
 
-Finally, play the [archive handover](/grand-finale/en/simulate/digital-archive-handover/) with the team and look at who learns anything at the end: one person. A post in the channel would go the same road of [signatures and waiting](/grand-finale/en/features/escalation-and-grace/), only then everybody would know at once. Decide whether you want that, or whether telling Eva is enough. If a whole project rests on one of you, read on at the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+Finally, play the [archive handover](/en/simulate/digital-archive-handover/) with the team and look at who learns anything at the end: one person. A post in the channel would go the same road of [signatures and waiting](/en/features/escalation-and-grace/), only then everybody would know at once. Decide whether you want that, or whether telling Eva is enough. If a whole project rests on one of you, read on at the page for [maintainers and founders](/en/for/maintainers-and-founders/)."""
 id = "article-today"
 title = "A rehearsal Monday, with Ondra in the kitchen"
 

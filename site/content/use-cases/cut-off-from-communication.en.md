@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "cut-off"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days by e-mail, SMS and in a Git repository, 2 days to answer", "Reports: e-mail and SMS down for the whole [window](/grand-finale/en/glossary/#window), Git working", "No valid answer", "Two of three nodes agreeing"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days by e-mail, SMS and in a Git repository, 2 days to answer", "Reports: e-mail and SMS down for the whole [window](/en/glossary/#window), Git working", "No valid answer", "Two of three nodes agreeing"]
 kind = "use_case"
 lang = "en"
 og_alt = "Cut off from communication: an outage is not silence – A Grand Finale card picturing the made-up people the page is for: When e-mail and SMS are down, the plan does not count it as silence. The…"
 og_image = "social/en/use-case-cut-off.jpg"
-outcome = "Only one of the two ways needed verifiably worked, so the window ends [unknown](/grand-finale/en/glossary/#unknown), not as silence. Within an hour two of three nodes agree, and his brother Pavel gets one simulated notice: contact cannot be verified and the cause is unknown. Nothing is handed over."
+outcome = "Only one of the two ways needed verifiably worked, so the window ends [unknown](/en/glossary/#unknown), not as silence. Within an hour two of three nodes agree, and his brother Pavel gets one simulated notice: contact cannot be verified and the cause is unknown. Nothing is handed over."
 path = "en/use-cases/cut-off-from-communication/"
 readers = ["researchers"]
 recipients = "The only recipient is Igor's brother Pavel. He gets only a private notice that contact with Igor cannot be verified and the cause is unknown. The notice does not say that Igor failed to answer, nor where he is. The plan has no document and gives nobody access or authority. Today this is a simulation and nothing is sent."
@@ -115,7 +115,7 @@ a = "No. The plan does not know where you are and does not ask. The notice may s
 q = "Does the notice say where I am?"
 
 [[extra.article.questions]]
-a = "Nothing. Every channel and every [effect](/grand-finale/en/glossary/#action) in this version is simulated, and the real [adapters](/grand-finale/en/glossary/#adapter) are inert. The run shows what the engine decides and in which order. The record of the simulation is the same in the browser and on the command line."
+a = "Nothing. Every channel and every [effect](/en/glossary/#action) in this version is simulated, and the real [adapters](/en/glossary/#adapter) are inert. The run shows what the engine decides and in which order. The record of the simulation is the same in the browser and on the command line."
 q = "What does this version really send?"
 
 [[extra.article.questions]]
@@ -124,11 +124,11 @@ q = "Why does the notice have no hold?"
 
 [[extra.article.sections]]
 body = """
-The whole run turns at the end of the window. No answer came from Igor, but the [channel](/grand-finale/en/glossary/#channel) monitors had reported all along that e-mail and text messages were down. A careless [plan](/grand-finale/en/glossary/#plan) would count only the first fact: no answer, so silence. This plan first asks whether Igor could have answered in a way the plan would see at all.
+The whole run turns at the end of the window. No answer came from Igor, but the [channel](/en/glossary/#channel) monitors had reported all along that e-mail and text messages were down. A careless [plan](/en/glossary/#plan) would count only the first fact: no answer, so silence. This plan first asks whether Igor could have answered in a way the plan would see at all.
 
-Under the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/), a window counts as [verified silence](/grand-finale/en/glossary/#verified-silence) only when at least two of the three ways were shown to work all the way through. For Igor one did. So the end of the window does not read "he missed it" but "we do not know". That is a different sentence, and the plan keeps it so.
+Under the rule that [unknown is not silence](/en/rules/unknown-is-not-silence/), a window counts as [verified silence](/en/glossary/#verified-silence) only when at least two of the three ways were shown to work all the way through. For Igor one did. So the end of the window does not read "he missed it" but "we do not know". That is a different sentence, and the plan keeps it so.
 
-What to do with such an end, Igor decided beforehand. He wanted Pavel neither left in the dark nor alarmed for nothing. So he chose one notice that may say only what the plan really knows: contact cannot be verified. You can walk through the whole course in the [simulation of this run](/grand-finale/en/simulate/cut-off-from-communication/)."""
+What to do with such an end, Igor decided beforehand. He wanted Pavel neither left in the dark nor alarmed for nothing. So he chose one notice that may say only what the plan really knows: contact cannot be verified. You can walk through the whole course in the [simulation of this run](/en/simulate/cut-off-from-communication/)."""
 id = "article-point"
 title = "An outage that never became silence"
 
@@ -136,12 +136,12 @@ title = "An outage that never became silence"
 body = """
 Go through what the plan held at each moment, and you will see that it never guessed:
 
-- **At the start.** A challenge went out on three ways, and Igor had 2 days. That is how [regular check-ins](/grand-finale/en/features/regular-check-ins/) work, every 14 days.
-- **During the window.** Reports said that e-mail and SMS were down and Git was up. The plan kept them as a [record of channel health](/grand-finale/en/activity/channel-health-recorded/), not as a sign of anything.
+- **At the start.** A challenge went out on three ways, and Igor had 2 days. That is how [regular check-ins](/en/features/regular-check-ins/) work, every 14 days.
+- **During the window.** Reports said that e-mail and SMS were down and Git was up. The plan kept them as a [record of channel health](/en/activity/channel-health-recorded/), not as a sign of anything.
 - **At the end of the window.** No valid answer. One working way where two were needed. The result: an unknown state.
 - **An hour later.** Two of three nodes confirmed the same state, and the notice went out.
 
-Why would one answer have been enough? Any [deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/) of a fresh challenge [closes the cycle](/grand-finale/en/glossary/#complete), signed with the registered key or carrying the right code. Had Igor signed an answer in the repository that worked, [evidence verification](/grand-finale/en/features/evidence-verification/) would have accepted it and the outage would not have mattered.
+Why would one answer have been enough? Any [deliberate confirmation](/en/rules/deliberate-confirmation/) of a fresh challenge [closes the cycle](/en/glossary/#complete), signed with the registered key or carrying the right code. Had Igor signed an answer in the repository that worked, [evidence verification](/en/features/evidence-verification/) would have accepted it and the outage would not have mattered.
 
 Why did the plan not say that Igor failed to answer? Because it does not know that. Igor may never have seen the challenge. That is why an unknown state has a notice of its own, with a sentence of its own. The notice that contact was lost may come only after verified silence."""
 id = "article-reasons"
@@ -151,9 +151,9 @@ title = "What the plan knew and why it concluded no more"
 body = """
 His brother Pavel got a single message. It says that contact with Igor cannot be verified, that the cause is unknown and that this is not a missed check-in. He did not learn which ways failed, nor where Igor is. The plan keeps the outage reports in its own record and passes them to nobody.
 
-The three nodes did one thing: they confirmed that they saw the same state. [Node agreement](/grand-finale/en/rules/node-agreement/) is the last gate before the notice. There is no [hold](/grand-finale/en/glossary/#hold), because the message hands nothing over. Had the nodes failed to agree in the second round too, the plan would have paused and Pavel would have got nothing.
+The three nodes did one thing: they confirmed that they saw the same state. [Node agreement](/en/rules/node-agreement/) is the last gate before the notice. There is no [hold](/en/glossary/#hold), because the message hands nothing over. Had the nodes failed to agree in the second round too, the plan would have paused and Pavel would have got nothing.
 
-Igor himself saw nothing. No warning told him that two ways were down, and he learns about the notice to his brother only when he opens the record. How to set up such an arrangement in the field is described from the start on the page for [researchers in the field](/grand-finale/en/for/field-researchers/)."""
+Igor himself saw nothing. No warning told him that two ways were down, and he learns about the notice to his brother only when he opens the record. How to set up such an arrangement in the field is described from the start on the page for [researchers in the field](/en/for/field-researchers/)."""
 id = "article-seen"
 title = "What Pavel saw, and what the nodes saw"
 
@@ -163,19 +163,19 @@ The simplest change is an answer from Igor. It is enough for him to sign an answ
 
 The opposite change is that all three ways work for the whole window and still no answer comes. Then the silence is verified, and once the nodes agree Pavel gets a different notice: contact was lost. That one does not say why either. The difference between the two messages is exactly the difference between "we do not know" and "no answer came, although the way was open".
 
-A quiet change is when no report on the ways comes in at all. The plan then waits one more hour after the window closes, so that late reports can still arrive. Then the window ends in an [unknown state](/grand-finale/en/feedback/unknown-state/), and Pavel gets the same notice about unverifiable contact. A forged answer changes nothing here, because it is refused and the window stays unknown.
+A quiet change is when no report on the ways comes in at all. The plan then waits one more hour after the window closes, so that late reports can still arrive. Then the window ends in an [unknown state](/en/feedback/unknown-state/), and Pavel gets the same notice about unverifiable contact. A forged answer changes nothing here, because it is refused and the window stays unknown.
 
-And had no node been reachable in either of the two rounds, there would have been no agreement, and the plan would have ended [paused](/grand-finale/en/feedback/plan-paused/). The same calm about outages is examined on the page about a [contact outage](/grand-finale/en/use-cases/contact-outage/)."""
+And had no node been reachable in either of the two rounds, there would have been no agreement, and the plan would have ended [paused](/en/feedback/plan-paused/). The same calm about outages is examined on the page about a [contact outage](/en/use-cases/contact-outage/)."""
 id = "article-otherwise"
 title = "If Igor had answered, or the ways had worked"
 
 [[extra.article.sections]]
 body = """
-Start from the ways, not from the people. List every way you can answer from where you will be, and ask which of them fail together. E-mail and SMS on one phone often fail at the same moment. For Igor, a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) over a separate data link kept working on its own. If two of your ways share one weak point, the plan will often end in an unknown state. That is the honest result.
+Start from the ways, not from the people. List every way you can answer from where you will be, and ask which of them fail together. E-mail and SMS on one phone often fail at the same moment. For Igor, a [signed commit](/en/connectors/detection/signed-git-commit/) over a separate data link kept working on its own. If two of your ways share one weak point, the plan will often end in an unknown state. That is the honest result.
 
-Then decide who reports the state of each way. Without reports the plan can never verify silence. A [provider health observer](/grand-finale/en/connectors/detection/provider-health-observer/) is one source, and [reporting it yourself](/grand-finale/en/actions/report-channel-health/) is another. Both only simulate in this version, like every channel.
+Then decide who reports the state of each way. Without reports the plan can never verify silence. A [provider health observer](/en/connectors/detection/provider-health-observer/) is one source, and [reporting it yourself](/en/actions/report-channel-health/) is another. Both only simulate in this version, like every channel.
 
-Finally, decide what an unknown state should do. It may only [pause](/grand-finale/en/glossary/#pause) the plan, or, as for Igor, it may privately tell one person that contact cannot be verified. Nothing more than that notice ever follows an unknown state, no handover and no publication. Pavel should know what that sentence means and what it does not, and whom he calls. Try the whole set-up in the [simulator](/grand-finale/en/features/simulator/). How a plan comes back after a pause is described on the page about [recovery after an outage](/grand-finale/en/use-cases/recovery-after-lost-connection/)."""
+Finally, decide what an unknown state should do. It may only [pause](/en/glossary/#pause) the plan, or, as for Igor, it may privately tell one person that contact cannot be verified. Nothing more than that notice ever follows an unknown state, no handover and no publication. Pavel should know what that sentence means and what it does not, and whom he calls. Try the whole set-up in the [simulator](/en/features/simulator/). How a plan comes back after a pause is described on the page about [recovery after an outage](/en/use-cases/recovery-after-lost-connection/)."""
 id = "article-yours"
 title = "How to set up your own ways into the field"
 

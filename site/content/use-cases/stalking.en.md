@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "stalking"
-inputs = ["A signed SOS bound to the [plan](/grand-finale/en/glossary/#plan) and this [cycle](/grand-finale/en/glossary/#cycle)", "Two of three nodes agreeing", "A [hold](/grand-finale/en/glossary/#hold) of zero, because the notice hands nothing over"]
+inputs = ["A signed SOS bound to the [plan](/en/glossary/#plan) and this [cycle](/en/glossary/#cycle)", "Two of three nodes agreeing", "A [hold](/en/glossary/#hold) of zero, because the notice hands nothing over"]
 kind = "use_case"
 lang = "en"
 og_alt = "Stalking: a call for help, a diary that stays – A Grand Finale card picturing the made-up people the page is for: Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells…"
 og_image = "social/en/use-case-stalking.jpg"
-outcome = "Two of three nodes agree, and her sister Iva gets a simulated notice: Nikola asked for help and the cause is [unknown](/grand-finale/en/glossary/#unknown). The plan does not have the diary and sends it nowhere."
+outcome = "Two of three nodes agree, and her sister Iva gets a simulated notice: Nikola asked for help and the cause is [unknown](/en/glossary/#unknown). The plan does not have the diary and sends it nowhere."
 path = "en/use-cases/stalking/"
 readers = ["living-alone"]
 recipients = "Only her sister Iva. After an SOS she gets one message: Nikola asked for help and the cause is unknown. Nobody receives the diary or anything from it, because the plan does not have it. Today this is a simulation and nothing is sent."
@@ -108,9 +108,9 @@ q = "What if the nodes cannot agree?"
 
 [[extra.article.sections]]
 body = """
-This run is decided at the moment the plan checks Nikola's SOS. It is a short statement signed with her key. The plan checks two things: that the key is hers, and that the statement is [bound to this plan and this cycle](/grand-finale/en/rules/evidence-binding/). Both hold, so the SOS counts. The plan does not wait for the end of a [window](/grand-finale/en/glossary/#window) that would last 7 days. It asks the nodes at once.
+This run is decided at the moment the plan checks Nikola's SOS. It is a short statement signed with her key. The plan checks two things: that the key is hers, and that the statement is [bound to this plan and this cycle](/en/rules/evidence-binding/). Both hold, so the SOS counts. The plan does not wait for the end of a [window](/en/glossary/#window) that would last 7 days. It asks the nodes at once.
 
-Why does the cycle matter so much? Because a signed request for help is easy to copy. Whoever saw an old SOS of Nikola's, or one meant for a later cycle, could otherwise send it again whenever they liked and raise an alarm in her name. Tying it to one cycle makes an old SOS worthless. The refused run shows exactly that: an SOS bound to the next cycle is rejected, and nothing happens. Mai uses the same kind of SOS on her [evening walk home](/grand-finale/en/use-cases/evening-walk-home/).
+Why does the cycle matter so much? Because a signed request for help is easy to copy. Whoever saw an old SOS of Nikola's, or one meant for a later cycle, could otherwise send it again whenever they liked and raise an alarm in her name. Tying it to one cycle makes an old SOS worthless. The refused run shows exactly that: an SOS bound to the next cycle is rejected, and nothing happens. Mai uses the same kind of SOS on her [evening walk home](/en/use-cases/evening-walk-home/).
 
 One more thing decides this run: it was Nikola's own decision. The plan noticed nothing, and it does not watch who stands by the theatre door. It cannot tell that someone follows her. It acts only once Nikola says so, with her key, in this cycle. Until then it waits as quietly as on any other day."""
 id = "article-point"
@@ -118,9 +118,9 @@ title = "A signature that belongs to this cycle"
 
 [[extra.article.sections]]
 body = """
-The plan opened the cycle on Monday morning. The next day Nikola wrote another encounter into her diary and sent the SOS. The plan [verified the signature](/grand-finale/en/features/evidence-verification/), recorded it and opened a round for the [three nodes](/grand-finale/en/rules/node-agreement/). Within the hour nodes A and B acknowledged the same evidence. The notice to Iva has no waiting time, because it hands nothing over, so it was written at once.
+The plan opened the cycle on Monday morning. The next day Nikola wrote another encounter into her diary and sent the SOS. The plan [verified the signature](/en/features/evidence-verification/), recorded it and opened a round for the [three nodes](/en/rules/node-agreement/). Within the hour nodes A and B acknowledged the same evidence. The notice to Iva has no waiting time, because it hands nothing over, so it was written at once.
 
-Note what the plan did not do. It did not open the diary, because it cannot: the diary lives with Nikola, and the plan has nothing of it, neither a summary nor a digest. The SOS leads to a notice, and a notice is a [separate effect with its own conditions](/grand-finale/en/features/separate-effect-conditions/). A request for help never turns into a handover of evidence.
+Note what the plan did not do. It did not open the diary, because it cannot: the diary lives with Nikola, and the plan has nothing of it, neither a summary nor a digest. The SOS leads to a notice, and a notice is a [separate effect with its own conditions](/en/features/separate-effect-conditions/). A request for help never turns into a handover of evidence.
 
 The notice itself has fixed words. It says that Nikola sent a verified request for help and that the cause is unknown. It names no place, no time of the encounter and no person. Nikola cannot add a line to it at the last moment, because the plan she signed decides what the notice may say. Iva would get the same words even if the SOS came in the middle of the night or from another town."""
 id = "article-reasons"
@@ -128,9 +128,9 @@ title = "What the plan did with the SOS"
 
 [[extra.article.sections]]
 body = """
-Iva got one message: Nikola asked for help through the plan, and the cause is unknown. Nothing more. She did not learn what happened, where, or who the person is. Iva is Nikola's [chosen safe contact](/grand-finale/en/features/trusted-contacts/), not an investigator, and the plan treats her that way. What she does next, whether she calls Nikola, comes over or goes with her to the police, the two of them agreed between themselves.
+Iva got one message: Nikola asked for help through the plan, and the cause is unknown. Nothing more. She did not learn what happened, where, or who the person is. Iva is Nikola's [chosen safe contact](/en/features/trusted-contacts/), not an investigator, and the plan treats her that way. What she does next, whether she calls Nikola, comes over or goes with her to the police, the two of them agreed between themselves.
 
-Ana, Ben and Cyril saw nothing in this run. They are in the plan for another path, the one for silence, and that path never started. Even if it had, their signatures would only have paused the plan. The person following Nikola learned nothing from the plan either: the notice goes to nobody else, and nothing is published. Karel, who lives alone, uses the plan for something calmer, a short question now and then. The page for [people living alone](/grand-finale/en/for/living-alone/) shows how.
+Ana, Ben and Cyril saw nothing in this run. They are in the plan for another path, the one for silence, and that path never started. Even if it had, their signatures would only have paused the plan. The person following Nikola learned nothing from the plan either: the notice goes to nobody else, and nothing is published. Karel, who lives alone, uses the plan for something calmer, a short question now and then. The page for [people living alone](/en/for/living-alone/) shows how.
 
 Nikola herself can read in the record that the plan accepted her SOS. It sent her no further question and asked for no explanation. She does not have to justify a request for help to a program. Whom she tells more, and when, stays with her."""
 id = "article-seen"
@@ -138,23 +138,23 @@ title = "What Iva learned"
 
 [[extra.article.sections]]
 body = """
-Silence plays a deliberately weak part in this plan. Had Nikola stayed silent for 7 days while at least two of the three ways to her verifiably worked, the plan would have asked Ana, Ben and Cyril. Had two of them signed that they could not get hold of her, the plan would only have paused and waited for Nikola. Iva would have got nothing, and the diary would have stayed with Nikola. Had one [friend](/grand-finale/en/glossary/#friend) reached her instead, the cycle would have closed. The plan acts only on a signed SOS.
+Silence plays a deliberately weak part in this plan. Had Nikola stayed silent for 7 days while at least two of the three ways to her verifiably worked, the plan would have asked Ana, Ben and Cyril. Had two of them signed that they could not get hold of her, the plan would only have paused and waited for Nikola. Iva would have got nothing, and the diary would have stayed with Nikola. Had one [friend](/en/glossary/#friend) reached her instead, the cycle would have closed. The plan acts only on a signed SOS.
 
-The opposite change is a forged SOS. Whether a foreign key signed it or it belongs to a different cycle, the plan refuses it, and the [reason for the refusal](/grand-finale/en/feedback/refusal-explained/) is recorded. In the refused run there are also no reports on the ways. So at the end of the window the plan cannot show silence and stops in an [unknown state](/grand-finale/en/rules/unknown-is-not-silence/). Iva hears nothing. You can play both runs in the [simulation](/grand-finale/en/simulate/stalking/).
+The opposite change is a forged SOS. Whether a foreign key signed it or it belongs to a different cycle, the plan refuses it, and the [reason for the refusal](/en/feedback/refusal-explained/) is recorded. In the refused run there are also no reports on the ways. So at the end of the window the plan cannot show silence and stops in an [unknown state](/en/rules/unknown-is-not-silence/). Iva hears nothing. You can play both runs in the [simulation](/en/simulate/stalking/).
 
-A third change is quieter. Had Nikola simply answered the [challenge](/grand-finale/en/glossary/#challenge) during the week and sent no SOS, the cycle would have closed as confirmed. Iva would have learned nothing. An ordinary answer is not a request for help, and the plan never reads one as the other."""
+A third change is quieter. Had Nikola simply answered the [challenge](/en/glossary/#challenge) during the week and sent no SOS, the cycle would have closed as confirmed. Iva would have learned nothing. An ordinary answer is not a request for help, and the plan never reads one as the other."""
 id = "article-otherwise"
 title = "What does not happen even after a week of silence"
 
 [[extra.article.sections]]
 body = """
-Keep the diary where you keep it now, and write it the way the police or a lawyer will need it later: date, time, what happened, who saw it. The plan replaces none of that. It only gives you a way to say "I need help now" that cannot be faked with an old message. What a signature proves, and what it never proves, is explained under [evidence](/grand-finale/en/topics/evidence-and-signatures/).
+Keep the diary where you keep it now, and write it the way the police or a lawyer will need it later: date, time, what happened, who saw it. The plan replaces none of that. It only gives you a way to say "I need help now" that cannot be faked with an old message. What a signature proves, and what it never proves, is explained under [evidence](/en/topics/evidence-and-signatures/).
 
-Do not send the diary to Iva through the plan; the plan does not have it. If she is to read it one day, you decide that, in person. Agree with Iva what the notice means: not that something happened, only that you asked for help. And agree what she does then. The lesson on [the recipient and who keeps control](/grand-finale/en/academy/recipient-and-control/) helps with that conversation.
+Do not send the diary to Iva through the plan; the plan does not have it. If she is to read it one day, you decide that, in person. Agree with Iva what the notice means: not that something happened, only that you asked for help. And agree what she does then. The lesson on [the recipient and who keeps control](/en/academy/recipient-and-control/) helps with that conversation.
 
 Think also about who else should know. A safe contact is one person by design, so that a notice goes to someone who already knows the story. If you want friends to vouch for you as well, name them in the plan and tell them what they may be asked. Nobody learns the name of the person following you from the plan.
 
-Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. If you are in danger right now, call the [emergency line](https://digital-strategy.ec.europa.eu/en/policies/112). Today the plan runs only as a simulation. Its [adapters](/grand-finale/en/glossary/#adapter) are inert, and a run ends with its first [effect](/grand-finale/en/glossary/#action)."""
+Remember the limits. The plan cannot tell who follows you, stops nobody and calls nobody. If you are in danger right now, call the [emergency line](https://digital-strategy.ec.europa.eu/en/policies/112). Today the plan runs only as a simulation. Its [adapters](/en/glossary/#adapter) are inert, and a run ends with its first [effect](/en/glossary/#action)."""
 id = "article-yours"
 title = "Keeping your own record"
 

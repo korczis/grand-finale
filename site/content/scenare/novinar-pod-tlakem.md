@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "journalist-under-pressure"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé [okno](/grand-finale/slovnik/#window) fungovaly", "Podpisy dvou ze tří [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Souhlas dvou ze tří serverů a [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé [okno](/slovnik/#window) fungovaly", "Podpisy dvou ze tří [přátel](/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Souhlas dvou ze tří serverů a [ochranná lhůta](/slovnik/#hold) 24 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Novinář pod tlakem: text pro editorku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text…"
@@ -108,11 +108,11 @@ q = "Co když editorka mezitím z redakce odejde?"
 
 [[extra.article.sections]]
 body = """
-V tomhle běhu nerozhodla Radkova nepřítomnost. Rozhodl záznam, že všechny tři cesty k němu po celé okno fungovaly. E-mail, SMS i Git repozitář hlásily, že jsou v pořádku. Teprve díky tomu mohl [plán](/grand-finale/slovnik/#plan) říct, že Radek mlčí, a ne že ho nikdo neslyší.
+V tomhle běhu nerozhodla Radkova nepřítomnost. Rozhodl záznam, že všechny tři cesty k němu po celé okno fungovaly. E-mail, SMS i Git repozitář hlásily, že jsou v pořádku. Teprve díky tomu mohl [plán](/slovnik/#plan) říct, že Radek mlčí, a ne že ho nikdo neslyší.
 
-To je rozdíl, na kterém stojí pravidlo, že [neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/). Kdyby e-mail a SMS celý týden nefungovaly, plán by se zastavil a nikoho by neoslovil. Výpadek sítě totiž není doklad o útoku ani o tom, že by se Radkovi něco stalo. Stejně opatrně si plán vedl v běhu o [výpadku kontaktu](/grand-finale/scenare/vypadek-kontaktu/).
+To je rozdíl, na kterém stojí pravidlo, že [neznámý stav není ticho](/pravidla/neznamy-stav/). Kdyby e-mail a SMS celý týden nefungovaly, plán by se zastavil a nikoho by neoslovil. Výpadek sítě totiž není doklad o útoku ani o tom, že by se Radkovi něco stalo. Stejně opatrně si plán vedl v běhu o [výpadku kontaktu](/scenare/vypadek-kontaktu/).
 
-Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Tady by tím nezískal nic: místo předání by přišla [pauza](/grand-finale/slovnik/#pause).
+Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Tady by tím nezískal nic: místo předání by přišla [pauza](/slovnik/#pause).
 
 Pro Radka z toho plyne praktická rada. Nestačí mít plán. Každá cesta musí také zanechat záznam, že funguje. Bez něj plán nic nerozhodne, a to ani tehdy, kdyby předání bylo na místě."""
 id = "article-point"
@@ -120,13 +120,13 @@ title = "Ticho na cestách, které fungovaly"
 
 [[extra.article.sections]]
 body = """
-Plán posílá výzvu každých 14 dní, jak určují [pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/). Radek měl 7 dní na odpověď a nedal žádnou. Plán tedy věděl jen jedno: odpověď nepřišla a cesty fungovaly. Proč, to nevěděl.
+Plán posílá výzvu každých 14 dní, jak určují [pravidelné výzvy](/funkce/pravidelne-vyzvy/). Radek měl 7 dní na odpověď a nedal žádnou. Plán tedy věděl jen jedno: odpověď nepřišla a cesty fungovaly. Proč, to nevěděl.
 
-Proto se zeptal lidí. Ana, Ben a Cyril dostali prosbu, aby se mu ozvali, a měli na to 3 dny. Tak to určuje [eskalace s ochranou dobou](/grand-finale/funkce/eskalace-a-ochranna-lhuta/). Ana podepsala den po konci okna, že Radka nezastihla. Ben to podepsal o 6 hodin později. Cyril nepodepsal nic.
+Proto se zeptal lidí. Ana, Ben a Cyril dostali prosbu, aby se mu ozvali, a měli na to 3 dny. Tak to určuje [eskalace s ochranou dobou](/funkce/eskalace-a-ochranna-lhuta/). Ana podepsala den po konci okna, že Radka nezastihla. Ben to podepsal o 6 hodin později. Cyril nepodepsal nic.
 
-Každý z těch kroků byl doklad, ne dojem. Výzva nesla jednorázový kód, podpisy přátel byly vázané na tento [cyklus](/grand-finale/slovnik/#cycle) a servery podepsaly stejné pořadí dokladů. Kdyby jeden z nich chyběl, plán by se zastavil, místo aby hádal.
+Každý z těch kroků byl doklad, ne dojem. Výzva nesla jednorázový kód, podpisy přátel byly vázané na tento [cyklus](/slovnik/#cycle) a servery podepsaly stejné pořadí dokladů. Kdyby jeden z nich chyběl, plán by se zastavil, místo aby hádal.
 
-Dva podpisy ze tří stačí, říká [kvórum přátel](/grand-finale/pravidla/shoda-pratel/). Plán ale nerozhodl hned po Benovi. Čekal, až se okno přátel zavře, protože do té doby mohl kdokoli z nich napsat, že Radka zastihl. Pak se dva servery do hodiny shodly na stejném stavu.
+Dva podpisy ze tří stačí, říká [kvórum přátel](/pravidla/shoda-pratel/). Plán ale nerozhodl hned po Benovi. Čekal, až se okno přátel zavře, protože do té doby mohl kdokoli z nich napsat, že Radka zastihl. Pak se dva servery do hodiny shodly na stejném stavu.
 
 Následovala lhůta 24 hodin. Teprve po ní dostala text editorka a právník. Simulovaný doručovatel to potvrdil za 10 minut."""
 id = "article-reasons"
@@ -134,29 +134,29 @@ title = "Co plán věděl krok za krokem"
 
 [[extra.article.sections]]
 body = """
-Ana, Ben a Cyril se o článku nedozvěděli nic. Dostali jen prosbu, aby se Radkovi ozvali. Nevědí, komu text odejde ani o čem je. To je [záměr](/grand-finale/slovnik/#intent): přítel, který nic neví, nemá co prozradit.
+Ana, Ben a Cyril se o článku nedozvěděli nic. Dostali jen prosbu, aby se Radkovi ozvali. Nevědí, komu text odejde ani o čem je. To je [záměr](/slovnik/#intent): přítel, který nic neví, nemá co prozradit.
 
-Editorka a právník dostali jediný dokument, text k vydání. Plán ho zná podle otisku obsahu a podpis plánu ho váže k těm dvěma příjemcům. Kdyby někdo text po podpisu změnil, plán by neběžel. Běh měl jen jeden [účinek](/grand-finale/slovnik/#action), toto předání, a jím skončil. Kdo je [příjemce a co smí čekat](/grand-finale/lide/prijemce/), popisuje zvláštní návod.
+Editorka a právník dostali jediný dokument, text k vydání. Plán ho zná podle otisku obsahu a podpis plánu ho váže k těm dvěma příjemcům. Kdyby někdo text po podpisu změnil, plán by neběžel. Běh měl jen jeden [účinek](/slovnik/#action), toto předání, a jím skončil. Kdo je [příjemce a co smí čekat](/lide/prijemce/), popisuje zvláštní návod.
 
 Zdroje nedostal nikdo. Nebyly v plánu, takže je plán nemohl předat ani omylem. Totéž platí o poznámkách a nahrávkách. Radek je měl mimo plán a tam také zůstaly.
 
 Ještě jeden člověk viděl víc, než se zdá: ten, kdo plán provozuje. Vidí čas každého podpisu a ví, kdy se servery shodly. Obsah textu z toho nepozná, ale pozná, že se něco děje. Kdo provozovatele vybírá, měl by s tím počítat. Provozovatel s klíčem by navíc mohl jednat i mimo plán a žádná jeho podmínka by tomu nezabránila.
 
-A nikdo se nedozvěděl, proč Radek mlčí. Plán to neví a nic o tom netvrdí. Nepotvrzené ticho neznamená únos ani zranění. [Potvrzení](/grand-finale/slovnik/#confirmation) od doručovatele také jen říká, že text převzal. Že ho editorka četla, neříká. A už vůbec neříká, co s ním udělá. To je její rozhodnutí, za které plán neodpovídá a které ani nevidí."""
+A nikdo se nedozvěděl, proč Radek mlčí. Plán to neví a nic o tom netvrdí. Nepotvrzené ticho neznamená únos ani zranění. [Potvrzení](/slovnik/#confirmation) od doručovatele také jen říká, že text převzal. Že ho editorka četla, neříká. A už vůbec neříká, co s ním udělá. To je její rozhodnutí, za které plán neodpovídá a které ani nevidí."""
 id = "article-seen"
 title = "Kdo co uviděl a co ne"
 
 [[extra.article.sections]]
 body = """
-Stačí, aby e-mail a SMS po celé okno hlásily výpadek. Fungoval by jen Git a plán chce dvě cesty. Okno by skončilo jako [neznámé](/grand-finale/slovnik/#unknown) a plán by se zastavil. Přátelé by žádnou prosbu nedostali a text by zůstal u Radka. Hlavní běh si můžeš [projít krok za krokem](/grand-finale/simulace/novinar-pod-tlakem/) a najít místo, kde by se oba rozešly.
+Stačí, aby e-mail a SMS po celé okno hlásily výpadek. Fungoval by jen Git a plán chce dvě cesty. Okno by skončilo jako [neznámé](/slovnik/#unknown) a plán by se zastavil. Přátelé by žádnou prosbu nedostali a text by zůstal u Radka. Hlavní běh si můžeš [projít krok za krokem](/simulace/novinar-pod-tlakem/) a najít místo, kde by se oba rozešly.
 
 Jiný konec má i odpověď domluvená pro nátlak. Kdyby Radka někdo nutil odpovědět, podepíše ji v Gitu místo běžné. Jeho telefon pak ukáže totéž co po běžné odpovědi: cyklus je potvrzený a přijde další výzva.
 
-Plán se ale zvlášť obrátí na jeho tři přátele, jestli ho zastihnou. Když dva z nich do 3 dnů podepíšou, že ho nezastihli, a servery se shodnou, běží lhůta 24 hodin. Po ní dostane text jen editorka. Zastavit to může jeho [odvolání](/grand-finale/slovnik/#stand-down), ale jen když Ana i Ben potvrdí, že s ním mluvili. Samotné odvolání nestačí, protože ho mohl podepsat pod tlakem.
+Plán se ale zvlášť obrátí na jeho tři přátele, jestli ho zastihnou. Když dva z nich do 3 dnů podepíšou, že ho nezastihli, a servery se shodnou, běží lhůta 24 hodin. Po ní dostane text jen editorka. Zastavit to může jeho [odvolání](/slovnik/#stand-down), ale jen když Ana i Ben potvrdí, že s ním mluvili. Samotné odvolání nestačí, protože ho mohl podepsat pod tlakem.
 
 Ani tahle cesta není neviditelná. Kdo drží jeho telefon a zná plán, rozezná na podpisu, kterou odpověď poslal. A kdo sleduje přátele, uvidí, že je plán žádá o podpis. Plán neslibuje víc, než že telefon sám nic dalšího neukáže.
 
-Podvrh nic z toho nespustí. Odpověď pro nátlak s cizím klíčem plán odmítne, protože [každý doklad je vázaný na plán a cyklus](/grand-finale/pravidla/vazba-dukazu/). Odpověď pro nátlak poslaná jen kódem ze SMS se odmítne také: kód si spočítá každý, kdo má plán. Cyklus pak běží dál, jako by nepřišla."""
+Podvrh nic z toho nespustí. Odpověď pro nátlak s cizím klíčem plán odmítne, protože [každý doklad je vázaný na plán a cyklus](/pravidla/vazba-dukazu/). Odpověď pro nátlak poslaná jen kódem ze SMS se odmítne také: kód si spočítá každý, kdo má plán. Cyklus pak běží dál, jako by nepřišla."""
 id = "article-otherwise"
 title = "Jedna změna, jiný konec"
 
@@ -164,11 +164,11 @@ title = "Jedna změna, jiný konec"
 body = """
 Začni tím, co do plánu nedáš. Zdroje, kontakty a pracovní poznámky patří jinam. Plán, který je nemá, je nemůže předat, ani když se v něm někdo splete. Co do něj dáš, dostane jednou jiný člověk celé, a to bez vysvětlení.
 
-Pak lhůta. Neměř ji tím, jak rychle chceš, aby se text dostal ven. Měř ji tím, za jak dlouho by ses dostal ke klíči. Pravidlo o [lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) ti dává poslední chvíli na zastavení, ne první.
+Pak lhůta. Neměř ji tím, jak rychle chceš, aby se text dostal ven. Měř ji tím, za jak dlouho by ses dostal ke klíči. Pravidlo o [lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/) ti dává poslední chvíli na zastavení, ne první.
 
-Odpověď pro nátlak má cenu, kterou je dobré znát. Když ji pošleš, sám ji už nezastavíš: potřebuješ Anu i Bena. Domluv se s nimi dřív, než ji budeš potřebovat. Napiš si, co jste si řekli, a ukaž to i editorce. A řekni si, kdy zastavit vůbec jde, jak to shrnuje téma [kdy jde vše zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/).
+Odpověď pro nátlak má cenu, kterou je dobré znát. Když ji pošleš, sám ji už nezastavíš: potřebuješ Anu i Bena. Domluv se s nimi dřív, než ji budeš potřebovat. Napiš si, co jste si řekli, a ukaž to i editorce. A řekni si, kdy zastavit vůbec jde, jak to shrnuje téma [kdy jde vše zastavit](/temata/kdy-jde-vse-zastavit/).
 
-Nakonec všechno zkus. [Simulátor s virtuálním časem](/grand-finale/funkce/simulator/) projde stejný plán za pár vteřin. Další situace novinářů najdeš na stránce [pro novináře](/grand-finale/pro-koho/novinari/). Pamatuj, že dnes je vše jen simulace a skutečné [adaptéry](/grand-finale/slovnik/#adapter) nic neposílají."""
+Nakonec všechno zkus. [Simulátor s virtuálním časem](/funkce/simulator/) projde stejný plán za pár vteřin. Další situace novinářů najdeš na stránce [pro novináře](/pro-koho/novinari/). Pamatuj, že dnes je vše jen simulace a skutečné [adaptéry](/slovnik/#adapter) nic neposílají."""
 id = "article-yours"
 title = "Jak si to nastavit sám"
 

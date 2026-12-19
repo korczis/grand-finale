@@ -17,7 +17,7 @@ kind = "use_case"
 lang = "en"
 og_alt = "Missing node agreement leads to a pause – A Grand Finale card picturing the made-up people the page is for: Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no…"
 og_image = "social/en/use-case-no-node-agreement.jpg"
-outcome = "Both rounds fail at their deadlines; the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
+outcome = "Both rounds fail at their deadlines; the [plan](/en/glossary/#plan) [pauses](/en/glossary/#pause)."
 path = "en/use-cases/no-node-agreement/"
 readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 recipients = "Recipients receive nothing."
@@ -95,11 +95,11 @@ a = "This run would then pass, but at a price Vít does not want to pay. Any mac
 q = "Would it help to lower the number to one node?"
 
 [[extra.article.questions]]
-a = "In the simulation that no longer changes anything. The plan asks the nodes once, and as soon as two confirm the same state, only the hold for your [stand-down](/grand-finale/en/glossary/#stand-down) is running. How a real deployment on several machines would behave is a question for the [design of distributed coordination](/grand-finale/en/architecture/distributed-coordination/), not for today's version."
+a = "In the simulation that no longer changes anything. The plan asks the nodes once, and as soon as two confirm the same state, only the hold for your [stand-down](/en/glossary/#stand-down) is running. How a real deployment on several machines would behave is a question for the [design of distributed coordination](/en/architecture/distributed-coordination/), not for today's version."
 q = "What if the nodes go down after they agreed, during the hold?"
 
 [[extra.article.questions]]
-a = "You need none. The [simulator](/grand-finale/en/features/simulator/) plays all three by itself right in the browser and sends nothing anywhere. If you want to change which node is silent in which round, download the project and edit a copy of the [scenario](/grand-finale/en/glossary/#scenario) for the command line. Bring the nodes back one by one until the plan goes on."
+a = "You need none. The [simulator](/en/features/simulator/) plays all three by itself right in the browser and sends nothing anywhere. If you want to change which node is silent in which round, download the project and edit a copy of the [scenario](/en/glossary/#scenario) for the command line. Bring the nodes back one by one until the plan goes on."
 q = "How do I try this run when I have no nodes?"
 
 [[extra.article.questions]]
@@ -110,9 +110,9 @@ q = "What should Ana and Ben do when nothing comes for a long time after they si
 body = """
 Node A did everything right. It has a complete record, a valid key, and it signed as soon as it could. Yet nothing rests on its signature, because it lacks the answer to a simple question. Did B and C go down, or has somebody cut off A? From its side both look exactly the same: it asks and nobody replies.
 
-Vít knows the answer, because he turned those two machines off himself. The plan has nobody to learn it from. So what counts here is not how trustworthy node A is but how many nodes [confirmed the same state](/grand-finale/en/rules/node-agreement/).
+Vít knows the answer, because he turned those two machines off himself. The plan has nobody to learn it from. So what counts here is not how trustworthy node A is but how many nodes [confirmed the same state](/en/rules/node-agreement/).
 
-The decisive moment is the end of the second round. Until then, switching on a single machine could have saved the run. After that, no longer. And it is a treacherous moment, because everything else adds up: the silence is proven, the [friends](/grand-finale/en/glossary/#friend) have signed, and one vote is missing before a handover. This is where many a person would say "oh, just let it through". The plan offers that option to nobody.
+The decisive moment is the end of the second round. Until then, switching on a single machine could have saved the run. After that, no longer. And it is a treacherous moment, because everything else adds up: the silence is proven, the [friends](/en/glossary/#friend) have signed, and one vote is missing before a handover. This is where many a person would say "oh, just let it through". The plan offers that option to nobody.
 
 This is exactly what Vít wanted to find out. Whoever cuts off two of his nodes can delay the handover or even prevent it. They cannot force one that way. Both kinds of harm are real, but only one of them can be put right later."""
 id = "article-point"
@@ -122,7 +122,7 @@ title = "The last node does not know why it is alone"
 body = """
 Vít set the run up so that everything before the nodes would pass. The 7 days went by, the ways worked, Ana and Ben signed. Only then did the first round open. Node A answered within 1 hour and the plan noted one vote of the two it needed. It waited out the rest of the day, because a node that merely has a slow connection should get the same chance.
 
-The second round started from nothing. A signed again, but two signatures of one machine are not two machines. Besides, a vote carries the number of its round, so it [cannot be moved elsewhere](/grand-finale/en/rules/evidence-binding/). If it could, a lonely node would only have to keep signing long enough to reach agreement with itself.
+The second round started from nothing. A signed again, but two signatures of one machine are not two machines. Besides, a vote carries the number of its round, so it [cannot be moved elsewhere](/en/rules/evidence-binding/). If it could, a lonely node would only have to keep signing long enough to reach agreement with itself.
 
 So why does the plan not try a third round, a tenth, a hundredth? Because the handover could then go off at any time in the future, whenever the machines happened to meet, and it would rest on friends' signatures that may long have ceased to be true. Vít's plan has two rounds and then it stops. The end is known beforehand, and people know when it is their turn."""
 id = "article-reasons"
@@ -130,35 +130,35 @@ title = "From conditions met to a stop"
 
 [[extra.article.sections]]
 body = """
-Ana and Ben did their job. They tried to get [hold](/grand-finale/en/glossary/#hold) of Vít, failed and signed that. Since then they have had no news. They may think that the handover has taken place. They may also think that Vít got in touch and it was all over. The truth is a third possibility: [the plan has stopped](/grand-finale/en/feedback/plan-paused/) and told nobody.
+Ana and Ben did their job. They tried to get [hold](/en/glossary/#hold) of Vít, failed and signed that. Since then they have had no news. They may think that the handover has taken place. They may also think that Vít got in touch and it was all over. The truth is a third possibility: [the plan has stopped](/en/feedback/plan-paused/) and told nobody.
 
 The recipients know nothing. In their case that does no harm: they were to receive nothing until every condition had passed. It is worse for Vít. Had this not been a test and had he really been out of touch, he would not have learned that his plan ended because of two machines that were off. And he of all people is the only one who may start it again.
 
-The record shows which node confirmed and how many votes were missing at the deadline. Do not look there for the reason. A machine switched off, a torn cable and an attacker who cut two lines all leave the same [trace](/grand-finale/en/glossary/#trace): nothing. Finding out which it was is the administrator's work; the plan does not even try."""
+The record shows which node confirmed and how many votes were missing at the deadline. Do not look there for the reason. A machine switched off, a torn cable and an attacker who cut two lines all leave the same [trace](/en/glossary/#trace): nothing. Finding out which it was is the administrator's work; the plan does not even try."""
 id = "article-seen"
 title = "What looked finished and was not"
 
 [[extra.article.sections]]
 body = """
-Let node B come up before the second round. A and B agree, a hold of 24 hours begins, and after it the simulated handover takes place. C can stay off to the very end. Amira shows a similar turn: her plan [got its agreement once the network was back](/grand-finale/en/use-cases/recovery-after-lost-connection/). What sets her apart from Vít is above all that the second node returned in time.
+Let node B come up before the second round. A and B agree, a hold of 24 hours begins, and after it the simulated handover takes place. C can stay off to the very end. Amira shows a similar turn: her plan [got its agreement once the network was back](/en/use-cases/recovery-after-lost-connection/). What sets her apart from Vít is above all that the second node returned in time.
 
-It is even more instructive to turn off just one from the start. Nothing happens at all. The two nodes that are left agree in the first round, and the run ends like [the handover in which everything worked](/grand-finale/en/use-cases/digital-archive-handover/). That is good news and bad news. The plan can bear the loss of one machine, but it does not tell you about it. From then on you are running without a reserve. Vít's bad day could well have begun long before, with a first quiet fault that nobody was looking for.
+It is even more instructive to turn off just one from the start. Nothing happens at all. The two nodes that are left agree in the first round, and the run ends like [the handover in which everything worked](/en/use-cases/digital-archive-handover/). That is good news and bad news. The plan can bear the loss of one machine, but it does not tell you about it. From then on you are running without a reserve. Vít's bad day could well have begun long before, with a first quiet fault that nobody was looking for.
 
-And what if Vít himself had got in touch? Until the end of the second round the code from the check-in would have done, and the [cycle](/grand-finale/en/glossary/#cycle) would have closed quietly, as when [Klára answered late](/grand-finale/en/use-cases/late-reply/). A moment after it the same answer mends nothing. Play [Vít's run in the simulation](/grand-finale/en/simulate/no-node-agreement/) and find the spot where this option disappears."""
+And what if Vít himself had got in touch? Until the end of the second round the code from the check-in would have done, and the [cycle](/en/glossary/#cycle) would have closed quietly, as when [Klára answered late](/en/use-cases/late-reply/). A moment after it the same answer mends nothing. Play [Vít's run in the simulation](/en/simulate/no-node-agreement/) and find the spot where this option disappears."""
 id = "article-otherwise"
 title = "One machine switched on would have been enough"
 
 [[extra.article.sections]]
 body = """
-As long as you answer, the plan asks the nodes nothing. It needs their signatures only after the friends. So a machine can be down for months and no ordinary cycle will give it away. You find out at the worst moment, when you are not answering and nobody is there to repair it. So test the nodes separately and regularly. The plan will not do it for you, and the [agreement of independent nodes](/grand-finale/en/connectors/detection/distributed-node-agreement/) is only simulated today anyway.
+As long as you answer, the plan asks the nodes nothing. It needs their signatures only after the friends. So a machine can be down for months and no ordinary cycle will give it away. You find out at the worst moment, when you are not answering and nobody is there to repair it. So test the nodes separately and regularly. The plan will not do it for you, and the [agreement of independent nodes](/en/connectors/detection/distributed-node-agreement/) is only simulated today anyway.
 
 The easiest way not to forget is to tie the test to your own answer. Confirm the check-in and then go through three questions. Is each machine running? Is its record as long as the others'? Can it still sign with its key? The third question is the one that will matter one day, and it is the one that ordinary monitoring does not ask.
 
-Bear in mind too that a pause at this spot is expensive. Only a new version with your signature starts the plan again, and that version has another fingerprint. The signatures of Ana and Ben belong to the old one, so they do not carry over. [Signing a changed plan](/grand-finale/en/actions/revise-a-plan/) means a new cycle, a new [window](/grand-finale/en/glossary/#window) to answer and, if it comes to that, new signatures from the friends.
+Bear in mind too that a pause at this spot is expensive. Only a new version with your signature starts the plan again, and that version has another fingerprint. The signatures of Ana and Ben belong to the old one, so they do not carry over. [Signing a changed plan](/en/actions/revise-a-plan/) means a new cycle, a new [window](/en/glossary/#window) to answer and, if it comes to that, new signatures from the friends.
 
 When Vít comes back to the stopped plan, the order of work matters. First find out why the nodes were silent, then repair them, and only then sign. Whoever signs at once gets the same plan on the same broken machines. They would find out at the next silence, which is too late again, and the friends would have signed in vain for a second time.
 
-[Running it on independent machines](/grand-finale/en/features/self-hosting/) of your own is still a design. For today this gives you a rule more than a setting: the plan may be one way to hand something over, but it should not be the only one. What the company needs at once when Vít is away must be in somebody's hands regardless of three nodes."""
+[Running it on independent machines](/en/features/self-hosting/) of your own is still a design. For today this gives you a rule more than a setting: the plan may be one way to hand something over, but it should not be the only one. What the company needs at once when Vít is away must be in somebody's hands regardless of three nodes."""
 id = "article-yours"
 title = "The blind spot you will not see on ordinary days"
 

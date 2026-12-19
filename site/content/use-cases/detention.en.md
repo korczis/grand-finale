@@ -14,7 +14,7 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "detention"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two of the three ways worked for the whole [window](/grand-finale/en/glossary/#window)", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach him" within 3 days""", "Two of three nodes agreeing, and a [hold](/grand-finale/en/glossary/#hold) of 24 hours"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that at least two of the three ways worked for the whole [window](/en/glossary/#window)", """Two [friends](/en/glossary/#friend)' signed "I could not reach him" within 3 days""", "Two of three nodes agreeing, and a [hold](/en/glossary/#hold) of 24 hours"]
 kind = "use_case"
 lang = "en"
 og_alt = "Detention: limited instructions for a lawyer – A Grand Finale card picturing the made-up people the page is for: Hynek is silent for 7 days on ways that work, and two friends sign that they could not…"
@@ -108,35 +108,35 @@ q = "Is this legal protection?"
 
 [[extra.article.sections]]
 body = """
-Hynek's silence alone decides nothing in this run. After 7 days without an answer the [plan](/grand-finale/en/glossary/#plan) knew only that all three ways to him had worked. That is a fact about the ways, not about a person. The run is decided on the tenth day, when the friends' window closes and the plan counts two valid signatures: Ana's and Ben's. Only then does the [quorum of friends](/grand-finale/en/rules/friends-quorum/) stand.
+Hynek's silence alone decides nothing in this run. After 7 days without an answer the [plan](/en/glossary/#plan) knew only that all three ways to him had worked. That is a fact about the ways, not about a person. The run is decided on the tenth day, when the friends' window closes and the plan counts two valid signatures: Ana's and Ben's. Only then does the [quorum of friends](/en/rules/friends-quorum/) stand.
 
-Why insist on people? Because a missed check-in proves no detention. Hynek may be ill, travelling, or simply fed up with his phone. Ana and Ben know him and can try ways the plan does not have: a call to a neighbour, a visit, a question where he volunteers. Each of them signs with [their own key](/grand-finale/en/rules/friend-attestation/), and the plan keeps the reason they give only as a digest. The plan learns that they could not get hold of him, not what they found out.
+Why insist on people? Because a missed check-in proves no detention. Hynek may be ill, travelling, or simply fed up with his phone. Ana and Ben know him and can try ways the plan does not have: a call to a neighbour, a visit, a question where he volunteers. Each of them signs with [their own key](/en/rules/friend-attestation/), and the plan keeps the reason they give only as a digest. The plan learns that they could not get hold of him, not what they found out.
 
-It matters the other way round too. Had one friend signed that they had reached Hynek, the [cycle](/grand-finale/en/glossary/#cycle) would have closed at once. One signature is enough to calm the plan, but a handover needs two. This lopsidedness is on purpose. A mistake that hands nothing over is cheaper than one that does."""
+It matters the other way round too. Had one friend signed that they had reached Hynek, the [cycle](/en/glossary/#cycle) would have closed at once. One signature is enough to calm the plan, but a handover needs two. This lopsidedness is on purpose. A mistake that hands nothing over is cheaper than one that does."""
 id = "article-point"
 title = "Two signatures, not the silence"
 
 [[extra.article.sections]]
 body = """
-The challenge went out on Monday at nine by e-mail, text message and Git. Hynek's plan wants at least two of the three ways proven to work throughout the window. That way one broken gateway [cannot turn into silence](/grand-finale/en/rules/unknown-is-not-silence/). All three reported as working for 7 days. On the next Monday the plan wrote down [verified silence](/grand-finale/en/glossary/#verified-silence) and let his own rule decide the next step. The rule said: ask the friends. It gave them 3 days, as the page on [escalation to friends](/grand-finale/en/features/escalation-and-grace/) explains.
+The challenge went out on Monday at nine by e-mail, text message and Git. Hynek's plan wants at least two of the three ways proven to work throughout the window. That way one broken gateway [cannot turn into silence](/en/rules/unknown-is-not-silence/). All three reported as working for 7 days. On the next Monday the plan wrote down [verified silence](/en/glossary/#verified-silence) and let his own rule decide the next step. The rule said: ask the friends. It gave them 3 days, as the page on [escalation to friends](/en/features/escalation-and-grace/) explains.
 
-Ana signed the next day that she could not get hold of Hynek. Ben signed the same 6 hours later. Cyril did not answer, and nobody needed him to. When the 3 days were up, the plan counted two valid signatures against a threshold of two. An hour later nodes A and B agreed on the same evidence. Then the plan started a [hold of 24 hours](/grand-finale/en/rules/hold-and-stand-down/). The lawyer got the instructions only when it ran out with no [stand-down](/grand-finale/en/glossary/#stand-down). All of it was simulated."""
+Ana signed the next day that she could not get hold of Hynek. Ben signed the same 6 hours later. Cyril did not answer, and nobody needed him to. When the 3 days were up, the plan counted two valid signatures against a threshold of two. An hour later nodes A and B agreed on the same evidence. Then the plan started a [hold of 24 hours](/en/rules/hold-and-stand-down/). The lawyer got the instructions only when it ran out with no [stand-down](/en/glossary/#stand-down). All of it was simulated."""
 id = "article-reasons"
 title = "What the plan knew, day by day"
 
 [[extra.article.sections]]
 body = """
-Ana, Ben and Cyril got a request to get in touch with Hynek, and nothing more. They never saw the instructions. They did not learn who the lawyer is or what the document says. This is on purpose: the people who confirm the silence are not the people who receive anything, and a [confirmation](/grand-finale/en/glossary/#confirmation) never carries content. The page on [trusted contacts](/grand-finale/en/features/trusted-contacts/) describes what a friend is asked and what their signature means. How a plan refuses an answer that a stranger wrote in a lawyer's name is shown by the made-up Lucía on the page for [human rights defenders](/grand-finale/en/for/human-rights-defenders/).
+Ana, Ben and Cyril got a request to get in touch with Hynek, and nothing more. They never saw the instructions. They did not learn who the lawyer is or what the document says. This is on purpose: the people who confirm the silence are not the people who receive anything, and a [confirmation](/en/glossary/#confirmation) never carries content. The page on [trusted contacts](/en/features/trusted-contacts/) describes what a friend is asked and what their signature means. How a plan refuses an answer that a stranger wrote in a lawyer's name is shown by the made-up Lucía on the page for [human rights defenders](/en/for/human-rights-defenders/).
 
-The lawyer got one document, prepared and signed in advance. In a real plan Hynek would put in it only what the lawyer needs: that he agrees to be represented, whom the lawyer may tell, and that he takes a medicine every day. Here the document is made up. The plan locked its digest when Hynek signed the plan, so a changed document would not go out. What the lawyer does with them is up to him and to what he agreed with Hynek; the plan orders him nothing. Nobody else got anything, and nothing was published. The [separate conditions for each effect](/grand-finale/en/features/separate-effect-conditions/) keep it that way."""
+The lawyer got one document, prepared and signed in advance. In a real plan Hynek would put in it only what the lawyer needs: that he agrees to be represented, whom the lawyer may tell, and that he takes a medicine every day. Here the document is made up. The plan locked its digest when Hynek signed the plan, so a changed document would not go out. What the lawyer does with them is up to him and to what he agreed with Hynek; the plan orders him nothing. Nobody else got anything, and nothing was published. The [separate conditions for each effect](/en/features/separate-effect-conditions/) keep it that way."""
 id = "article-seen"
 title = "Who saw what"
 
 [[extra.article.sections]]
 body = """
-The most ordinary change is an answer. Had Hynek answered at any time in the 7 days, the cycle would have closed and nobody would have been asked anything. Even during the hold a signed stand-down from him wins, and the instructions stay where they are. You can try both in the [simulation of this run](/grand-finale/en/simulate/detention/). The same hold appears in the story of a [confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/).
+The most ordinary change is an answer. Had Hynek answered at any time in the 7 days, the cycle would have closed and nobody would have been asked anything. Even during the hold a signed stand-down from him wins, and the instructions stay where they are. You can try both in the [simulation of this run](/en/simulate/detention/). The same hold appears in the story of a [confidential bundle](/en/use-cases/confidential-bundle-release/).
 
-The change that tests the plan is a forgery. In the refused run both statements are signed with a key that is neither Ana's nor Ben's. The plan [refuses them as evidence](/grand-finale/en/activity/evidence-rejected/), counts zero valid signatures and stops. The lawyer gets nothing. A [quorum](/grand-finale/en/glossary/#quorum) never lowers its bar to fit whatever came in.
+The change that tests the plan is a forgery. In the refused run both statements are signed with a key that is neither Ana's nor Ben's. The plan [refuses them as evidence](/en/activity/evidence-rejected/), counts zero valid signatures and stops. The lawyer gets nothing. A [quorum](/en/glossary/#quorum) never lowers its bar to fit whatever came in.
 
 The last change is the reply agreed for duress. Hynek must sign it with his key in Git; a text-message code would be refused, because anyone holding the plan can compute it. It proves only that this signal came for this challenge, not that anyone forced him. Afterwards the plan shows Hynek the same as after an ordinary answer: a confirmed cycle and the next challenge. But whoever holds his device and the plan can tell the two replies apart. And whoever watches the friends the plan asks will see that it asks.
 
@@ -146,13 +146,13 @@ title = "Where the run could have turned"
 
 [[extra.article.sections]]
 body = """
-Pick friends who will really try to reach you, and tell them what the plan will ask of them. A friend who signs, without trying, that they could not reach you turns the quorum into a formality. A friend who never answers the plan makes the quorum harder to meet. Name three, and set the plan to need two. The page on [confirming contact](/grand-finale/en/actions/attest-contact/) shows what such a request looks like.
+Pick friends who will really try to reach you, and tell them what the plan will ask of them. A friend who signs, without trying, that they could not reach you turns the quorum into a formality. A friend who never answers the plan makes the quorum harder to meet. Name three, and set the plan to need two. The page on [confirming contact](/en/actions/attest-contact/) shows what such a request looks like.
 
-Write the instructions for the lawyer short and limited. No passwords, no keys, no list of contacts, no public statement. If you ever want a public statement, it is a separate plan with its own approval, and no sample plan publishes anything. Think about the hold as well: 24 hours give you a chance to stop a mistake, and cost the lawyer a day. Who may stop what, and when, is explained under [stopping a plan](/grand-finale/en/topics/when-you-can-stop-it/).
+Write the instructions for the lawyer short and limited. No passwords, no keys, no list of contacts, no public statement. If you ever want a public statement, it is a separate plan with its own approval, and no sample plan publishes anything. Think about the hold as well: 24 hours give you a chance to stop a mistake, and cost the lawyer a day. Who may stop what, and when, is explained under [stopping a plan](/en/topics/when-you-can-stop-it/).
 
 Agree the duress reply only with yourself and the plan. It must not be so close to the ordinary answer that you mix them up. Try it in the simulation, so that you know what follows it: a request to your friends and, after their quorum, the same instructions for the lawyer, and nothing for the public.
 
-Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its [adapters](/grand-finale/en/glossary/#adapter) do nothing real, and a run stops after its first [effect](/grand-finale/en/glossary/#action)."""
+Remember what the plan cannot do. It does not know where you are. It cannot tell detention from a lost phone. It gives no legal protection and is no power of attorney. Today it runs only as a simulation; its [adapters](/en/glossary/#adapter) do nothing real, and a run stops after its first [effect](/en/glossary/#action)."""
 id = "article-yours"
 title = "Before you go out to observe"
 

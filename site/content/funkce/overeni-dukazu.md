@@ -42,7 +42,7 @@ graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-wi
 id = "evidence-verification"
 kind = "feature"
 lang = "cs"
-limits = "Hlídání zdraví skutečných [kanálů](/grand-finale/slovnik/#channel) je zatím jen návrh."
+limits = "Hlídání zdraví skutečných [kanálů](/slovnik/#channel) je zatím jen návrh."
 og_alt = "Ověření důkazů – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód…"
 og_image = "social/cs/feature-evidence-verification.jpg"
 path = "funkce/overeni-dukazu/"
@@ -942,4 +942,4 @@ step = "simulace/odriznuti-od-spojeni/?step=3#s3"
 title = "Odříznutí od spojení: výpadek není ticho"
 watch = "Fungovala jen jedna cesta ze dvou potřebných. Okno skončí jako neznámé, ne jako ticho."
 +++
-Každá odpověď patří k jedné konkrétní [výzvě](/grand-finale/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/grand-finale/slovnik/#cycle) ani do cizího [plánu](/grand-finale/slovnik/#plan). Přes Git ji podepíšeš svým klíčem. U e-mailu a SMS odpovídáš kódem odvozeným z výzvy, a ten může opsat každý, kdo zprávu čte. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.
+Každá odpověď patří k jedné konkrétní [výzvě](/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/slovnik/#cycle) ani do cizího [plánu](/slovnik/#plan). Přes Git ji podepíšeš svým klíčem. U e-mailu a SMS odpovídáš kódem odvozeným z výzvy, a ten může opsat každý, kdo zprávu čte. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.

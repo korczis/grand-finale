@@ -8,7 +8,8 @@
 # by its name, its parameters or its operations (rule project.public-data-has-an-api).
 #
 # A parameter's `fill` takes its allowed values from the site: kinds, langs or scenarios.
-# `output` is the JSON Schema of the result.
+# `output` is the JSON Schema of the result. scripts/tool-outputs.mjs compiles it into
+# site/static/js/gen/tool-outputs.js, and gf-tools.js refuses a result outside it (I0471).
 
 [[tool]]
 name = "list_entities"
@@ -428,8 +429,8 @@ cs.example = "Ukázka"
 en.example = "Example"
 cs.console = "Vyzkoušej nástroje"
 en.console = "Try the tools"
-cs.console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči."
-en.console_text = "Each form calls exactly the tool an assistant gets. Everything runs in your browser."
+cs.console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči a každý výsledek se kontroluje proti schématu, které jeho nástroj slibuje; vadný se ukáže jako chyba nástroje, ne jako odpověď."
+en.console_text = "Each form calls exactly the tool an assistant gets. Everything runs in your browser, and every result is checked against the schema its tool promises; a broken one shows as a defect of the tool, not as an answer."
 cs.no_script = "Bez JavaScriptu nástroje nespustíš; soubory JSON výše fungují dál."
 en.no_script = "The tools need JavaScript; the JSON files above work without it."
 cs.webmcp_on = "Tvůj prohlížeč podporuje WebMCP. Nabídnutých nástrojů:"
@@ -454,8 +455,8 @@ cs.raw = "Celá odpověď (JSON)"
 en.raw = "The whole reply (JSON)"
 cs.call = "Volání (JSON)"
 en.call = "The call (JSON)"
-cs.failed = "Nástroj odmítl:"
-en.failed = "The tool refused:"
+cs.failed = "Nástroj nedal výsledek:"
+en.failed = "The tool gave no result:"
 cs.none = "Nic neodpovídá."
 en.none = "Nothing matches."
 cs.valid = "Plán je v pořádku."

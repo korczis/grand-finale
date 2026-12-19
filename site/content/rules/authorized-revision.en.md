@@ -60,6 +60,355 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.detail.applied]
+
+[[extra.detail.engine]]
+id = "plan.unauthorized"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Unauthorized revision: pause"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&r.trace).contains(&"plan.unauthorized"));'
+text = "crates/gf-engine/tests/semantics.rs:987"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L987"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "One versioned document"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Declared, inferred, derived, enforced"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "GF-CJ1"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Authorization"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "S1 (static)"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "pub fn validate(plan: &Plan) -> Report"
+text = "crates/gf-model/src/validate.rs:189"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L189"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "Validate a parsed plan."
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 1446 · functions: 13"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn unauthorized_or_stale_revisions_pause()"
+text = "crates/gf-engine/tests/semantics.rs:981"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L981"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "plan.unauthorized"
+text = "crates/gf-engine/tests/semantics.rs:987"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L987"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "request · challenge.issued · fresh nonce bound to plan, cycle 0 and purpose liveness"
+note = "cycle 0 · +0m"
+text = "Challenge issued (simulated)"
+
+[[extra.detail.examples.facts.items]]
+code = "request · challenge.issued · fresh nonce bound to plan, cycle 1 and purpose liveness"
+note = "cycle 1 · +0m"
+text = "Challenge issued (simulated)"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/regular-check-in/?step=2#s2"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "status · plan.unauthorized · revision 1 is not authorized by the principal (missing): paused"
+text = "Unauthorized revision: pause"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/use-cases/regular-check-in/"
+text = "the plan without the principal's signature"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a514bfcd8448b3e91367fe252bb8638b05216c0e4d24f5c4857c3430ebbe366f"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+text = "principal"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "authorized-revision · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+text = "principal"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "SHA-256 of the canonical plan without its authorization and without the editor layout, which is exactly what the principal signed."
+text = "plan digest"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "authorized-revision · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "One repetition of the plan from the challenge to its close; the `schedule` node carries the repetition, never an edge of the graph."
+text = "cycle"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "authorized-revision · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Scenario changes the examples try"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "the plan without the principal's signature"
+path = "en/use-cases/regular-check-in/"
+text = "Refuses: Unauthorized revision: pause"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "authorized-revision · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The principal's signature over the plan digest; any change of the content voids it and the plan pauses."
+text = "authorization"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A safe stop of the plan until the principal authorizes a new revision."
+text = "pause"
+
+[[extra.detail.rows.result.facts.items]]
+note = "An effect the evaluation would start; the engine only creates intents and sends nothing itself."
+text = "intent"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "authorized-revision · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "authorized-revision · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 189
 name = "validate"
@@ -268,7 +617,7 @@ text = "Every evaluation."
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "`authorization.digest` = the [plan digest](/grand-finale/en/glossary/#plan-digest) and the [principal](/grand-finale/en/glossary/#principal) key's signature verifies."
+text = "`authorization.digest` = the [plan digest](/en/glossary/#plan-digest) and the [principal](/en/glossary/#principal) key's signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -278,17 +627,17 @@ text = "Only the principal."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "Before the first [cycle](/grand-finale/en/glossary/#cycle)."
+text = "Before the first [cycle](/en/glossary/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "An [unauthorized revision](/grand-finale/en/glossary/#authorization) = a [pause](/grand-finale/en/glossary/#pause) without a single [intent](/grand-finale/en/glossary/#intent)."
+text = "An [unauthorized revision](/en/glossary/#authorization) = a [pause](/en/glossary/#pause) without a single [intent](/en/glossary/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "Riskier changes (a shorter [window](/grand-finale/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/grand-finale/en/glossary/#channel): design."
+text = "Riskier changes (a shorter [window](/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/en/glossary/#channel): design."
 
 [[extra.tags]]
 id = "own-rules"

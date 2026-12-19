@@ -607,4 +607,4 @@ step = "en/simulate/pressure-on-a-custodian/?step=19#s19"
 title = "Pressure on a custodian: the threshold does not drop"
 watch = "The plan's nodes agree; the hold runs"
 +++
-The `grand-finale` CLI validates, signs and replays a [plan](/grand-finale/en/glossary/#plan) locally and stores the log, [trace](/grand-finale/en/glossary/#trace) and [effect](/grand-finale/en/glossary/#action) outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones.
+The `grand-finale` CLI validates, signs and replays a [plan](/en/glossary/#plan) locally and stores the log, [trace](/en/glossary/#trace) and [effect](/en/glossary/#action) outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones.

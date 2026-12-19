@@ -77,7 +77,7 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.article.questions]]
-a = "They cannot read what is in the room, but they see that your account regularly exchanges messages with another one, and when. From the name of the bot they might guess the rest. If that matters to you, choose your own server or a way that leaves no such [trace](/grand-finale/en/glossary/#trace)."
+a = "They cannot read what is in the room, but they see that your account regularly exchanges messages with another one, and when. From the name of the bot they might guess the rest. If that matters to you, choose your own server or a way that leaves no such [trace](/en/glossary/#trace)."
 q = "Will the admin of a public server see that I have a plan?"
 
 [[extra.article.questions]]
@@ -88,7 +88,7 @@ q = "What if I lose all my verified devices?"
 body = """
 Eva keeps a server in a cupboard and looks after it as others look after a garden. On Monday the check-in goes out to the private room, Eva sees it on her laptop, copies the code, and that is that. If she then updates and restarts the server on Saturday, nobody minds. She has already answered.
 
-But imagine a week in which she forgets. The [window](/grand-finale/en/glossary/#window) is 7 days long and Saturday's restart falls into it. An honest observer writes it down as an outage. The [plan](/grand-finale/en/glossary/#plan) wants a way that worked [for the whole window without a gap](/grand-finale/en/activity/channel-health-recorded/), so this time Matrix drops out of the count. It makes no difference that the server was gone only briefly.
+But imagine a week in which she forgets. The [window](/en/glossary/#window) is 7 days long and Saturday's restart falls into it. An honest observer writes it down as an outage. The [plan](/en/glossary/#plan) wants a way that worked [for the whole window without a gap](/en/activity/channel-health-recorded/), so this time Matrix drops out of the count. It makes no difference that the server was gone only briefly.
 
 For the owner of a home server this leads to unusual advice. Treat Matrix as a way to answer, not as a way that should prove your silence means something. For that the sample plan needs two others, ones you do not restart yourself. Then leave maintenance for the days when you have already answered. It is no regulation, just the cheapest way not to run into your plan halfway through an update."""
 id = "article-day"
@@ -98,17 +98,17 @@ title = "A Saturday restart counts"
 body = """
 An account on your own server gives you control and takes away your peace. You decide who sees the traffic, and you are also the one who gets up when the disk is full. An account on a big public server is the opposite bargain: somebody else looks after it, but that somebody sees whom you write to and when. In neither case can the content of the room be read from the server.
 
-By comparison, [Telegram](/grand-finale/en/connectors/detection/telegram-bot-check-in/) is hardly any work, but its operator can read the chat with the bot. [E-mail](/grand-finale/en/connectors/detection/email-check-in/) works everywhere and you need not talk anyone into it. Matrix makes sense above all for those who use it daily already. Setting it up only for the plan means adding an app that you open a few times a year, and by then you will not know the password.
+By comparison, [Telegram](/en/connectors/detection/telegram-bot-check-in/) is hardly any work, but its operator can read the chat with the bot. [E-mail](/en/connectors/detection/email-check-in/) works everywhere and you need not talk anyone into it. Matrix makes sense above all for those who use it daily already. Setting it up only for the plan means adding an app that you open a few times a year, and by then you will not know the password.
 
-If you look for certainty rather than privacy, you will find it in a signature. A [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) does not depend on who runs the servers along the way, and in the simulation the plan can already verify it. Matrix and a signature do not exclude each other. Just do not pay for both if one is enough."""
+If you look for certainty rather than privacy, you will find it in a signature. A [signed commit](/en/connectors/detection/signed-git-commit/) does not depend on who runs the servers along the way, and in the simulation the plan can already verify it. Matrix and a signature do not exclude each other. Just do not pay for both if one is enough."""
 id = "article-choose"
 title = "Your own server, someone else's, or none"
 
 [[extra.article.sections]]
 body = """
-When Eva's power fails and there are no reports about Matrix, it depends on what is left in the plan. If fewer ways are verified than the plan asks for, the window ends in the [unknown state](/grand-finale/en/rules/unknown-is-not-silence/) and the plan stops. Here comes the surprise. The electricity returns, the server starts, but the plan does not begin again by itself. It stands still until Eva [signs a new version](/grand-finale/en/actions/revise-a-plan/). Whoever does not know this goes on believing that somebody will ask again.
+When Eva's power fails and there are no reports about Matrix, it depends on what is left in the plan. If fewer ways are verified than the plan asks for, the window ends in the [unknown state](/en/rules/unknown-is-not-silence/) and the plan stops. Here comes the surprise. The electricity returns, the server starts, but the plan does not begin again by itself. It stands still until Eva [signs a new version](/en/actions/revise-a-plan/). Whoever does not know this goes on believing that somebody will ask again.
 
-The other possibility is the reverse. E-mail and SMS ran the whole time, so the plan has its two ways and the silence counts. Eva's answer is meanwhile stuck in a queue between servers. She wrote it in time, but what decides is when it is received. Once the connection is back it counts as late, and it stops the [cycle](/grand-finale/en/glossary/#cycle) if the [hold](/grand-finale/en/glossary/#hold) has not ended yet.
+The other possibility is the reverse. E-mail and SMS ran the whole time, so the plan has its two ways and the silence counts. Eva's answer is meanwhile stuck in a queue between servers. She wrote it in time, but what decides is when it is received. Once the connection is back it counts as late, and it stops the [cycle](/en/glossary/#cycle) if the [hold](/en/glossary/#hold) has not ended yet.
 
 The worst set-up is everything in one cupboard: Matrix, its monitoring and the plan itself. Then there is nobody to write down that something is going on. It is easy to tell. Ask where a message saying that the server is down would come from. If from that server, it will not come."""
 id = "article-trouble"
@@ -116,11 +116,11 @@ title = "The server comes back, the plan does not"
 
 [[extra.article.sections]]
 body = """
-There is no Matrix connection yet, not even in the form that this version only simulates. The closest thing is [recovery after a lost connection](/grand-finale/en/simulate/recovery-after-lost-connection/). But mind the word server, the ones in that story are not like yours. They carry no messages, they decide about the plan: one was silent, another saw an older state and the round failed. Only in the second round did two of the three servers agree. Why one is not enough is explained by the topic of [servers that must agree](/grand-finale/en/topics/server-agreement/).
+There is no Matrix connection yet, not even in the form that this version only simulates. The closest thing is [recovery after a lost connection](/en/simulate/recovery-after-lost-connection/). But mind the word server, the ones in that story are not like yours. They carry no messages, they decide about the plan: one was silent, another saw an older state and the round failed. Only in the second round did two of the three servers agree. Why one is not enough is explained by the topic of [servers that must agree](/en/topics/server-agreement/).
 
-At home you can hold a rehearsal with real equipment. Pick a quiet evening, switch the server off and ask a [friend](/grand-finale/en/glossary/#friend) to get hold of you. A little work will teach you more than the manual: what ran on the same machine, who misses it, and whether anyone has your number.
+At home you can hold a rehearsal with real equipment. Pick a quiet evening, switch the server off and ask a [friend](/en/glossary/#friend) to get hold of you. A little work will teach you more than the manual: what ran on the same machine, who misses it, and whether anyone has your number.
 
-Then go through your verified devices. The old tablet in the drawer is still yours, and perhaps nobody has verified the new laptop yet. Once there is a bot, it will ask about exactly this. The whole view of an administrator, including what to keep running elsewhere, is on the page for people who [run the system themselves](/grand-finale/en/for/self-hosters/)."""
+Then go through your verified devices. The old tablet in the drawer is still yours, and perhaps nobody has verified the new laptop yet. Once there is a bot, it will ask about exactly this. The whole view of an administrator, including what to keep running elsewhere, is on the page for people who [run the system themselves](/en/for/self-hosters/)."""
 id = "article-today"
 title = "Switch it off before something else does"
 

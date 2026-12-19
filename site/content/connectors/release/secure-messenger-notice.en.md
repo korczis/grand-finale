@@ -86,9 +86,9 @@ q = "Should the bot write something now and then as a test?"
 
 [[extra.article.sections]]
 body = """
-In Tomáš's room they settle headlines, deadlines and who is buying the coffee. Among the members is a bot that has not said a word in all that time. That is how it should be. As long as Tomáš [answers his check-ins](/grand-finale/en/use-cases/regular-check-in/), the bot has nothing to talk about.
+In Tomáš's room they settle headlines, deadlines and who is buying the coffee. Among the members is a bot that has not said a word in all that time. That is how it should be. As long as Tomáš [answers his check-ins](/en/use-cases/regular-check-in/), the bot has nothing to talk about.
 
-But a silent account that nobody remembers inviting looks suspicious. One day the younger editor is tidying up, goes through the list of members and removes the bot. She does the right thing, only nobody told her. On Telegram the same happens even more easily: the recipient finds an empty chat with a robot and blocks it. The [plan](/grand-finale/en/glossary/#plan) does not learn of it until it wants to send something.
+But a silent account that nobody remembers inviting looks suspicious. One day the younger editor is tidying up, goes through the list of members and removes the bot. She does the right thing, only nobody told her. On Telegram the same happens even more easily: the recipient finds an empty chat with a robot and blocks it. The [plan](/en/glossary/#plan) does not learn of it until it wants to send something.
 
 The remedy takes a minute. Pin one sentence in the room: who invited the bot, and that it should stay. Do not say exactly what it is waiting for. If you use the room every day, put the notice in another, quieter one. Otherwise the message that matters slides away under twenty replies about lunch."""
 id = "article-day"
@@ -98,19 +98,19 @@ title = "The fourth member who never speaks"
 body = """
 A shared room does something that separate e-mails do not: it shows everybody who is inside. With two editors from one newsroom that does no harm, quite the opposite. Each sees at once that the other knows too, and they can settle things on the spot. Encryption has nothing to do with it. It protects the text from strangers, not the members' names from one another.
 
-If the recipients include a source, a lawyer or a [friend](/grand-finale/en/glossary/#friend) from another life, a shared room is a mistake. Give each of them a chat of their own. You pay in work: everyone has to start with the bot themselves, and you then have to try it out with each one.
+If the recipients include a source, a lawyer or a [friend](/en/glossary/#friend) from another life, a shared room is a mistake. Give each of them a chat of their own. You pay in work: everyone has to start with the bot themselves, and you then have to try it out with each one.
 
-If, on the other hand, they all know each other and it is about work, use a [notice in the team's channel](/grand-finale/en/connectors/release/team-notification/). Starting a new app for it makes no sense. Keep sensitive content out of the message in either case. It should point to an [archive encrypted for its recipients](/grand-finale/en/connectors/release/encrypted-archive/), though that is still only a proposal. And to somebody who is not at home in a messenger, send a [text naming the agreed place](/grand-finale/en/connectors/release/sms-retrieval-notice/)."""
+If, on the other hand, they all know each other and it is about work, use a [notice in the team's channel](/en/connectors/release/team-notification/). Starting a new app for it makes no sense. Keep sensitive content out of the message in either case. It should point to an [archive encrypted for its recipients](/en/connectors/release/encrypted-archive/), though that is still only a proposal. And to somebody who is not at home in a messenger, send a [text naming the agreed place](/en/connectors/release/sms-retrieval-notice/)."""
 id = "article-choose"
 title = "May the recipients know each other?"
 
 [[extra.article.sections]]
 body = """
-An editor bought a new phone and signed out of the old one. When he signs in to Matrix again, he may find a line in the room for which he has no key. He sees that the bot sent something, but not what. Meanwhile the plan has recorded that the [effect](/grand-finale/en/glossary/#action) took place, and does nothing more. This is how strong protection turns against the person it was meant to protect. A backup of the keys helps, and above all a test after every change of phone, not after the summer holidays.
+An editor bought a new phone and signed out of the old one. When he signs in to Matrix again, he may find a line in the room for which he has no key. He sees that the bot sent something, but not what. Meanwhile the plan has recorded that the [effect](/en/glossary/#action) took place, and does nothing more. This is how strong protection turns against the person it was meant to protect. A backup of the keys helps, and above all a test after every change of phone, not after the summer holidays.
 
 The other danger is not in the cipher but on the table. A phone lies face up at a meeting and "Tomáš's backup plan" lights up. Whoever catches sight of it knows that Tomáš is preparing something, and with whom. If a source is among the recipients and their phone is seized, the very name of the chat ties them to Tomáš. No deleting undoes such a link, and the one who pays for it is somebody who had no say.
 
-Bear in mind too that an [adversary](/grand-finale/en/people/adversary/) does not have to break anything. Anyone who would like the notice never to go out only needs to read Tomáš's mail and copy the code for him in time. A [valid answer stops the cycle](/grand-finale/en/rules/hold-and-stand-down/) right up to the end of the [hold](/grand-finale/en/glossary/#hold), whoever copied the code. It leaves a [trace](/grand-finale/en/glossary/#trace) in the record. So take an odd answer that you do not recognise seriously."""
+Bear in mind too that an [adversary](/en/people/adversary/) does not have to break anything. Anyone who would like the notice never to go out only needs to read Tomáš's mail and copy the code for him in time. A [valid answer stops the cycle](/en/rules/hold-and-stand-down/) right up to the end of the [hold](/en/glossary/#hold), whoever copied the code. It leaves a [trace](/en/glossary/#trace) in the record. So take an odd answer that you do not recognise seriously."""
 id = "article-trouble"
 title = "The message is there, but cannot be unlocked"
 
@@ -118,9 +118,9 @@ title = "The message is there, but cannot be unlocked"
 body = """
 This version sends nothing, neither to Matrix nor to Telegram. It only simulates the notice. But the room does not have to wait for a bot. Open it, verify each other's devices and agree who picks up the phone first when Tomáš does not answer. Two editors who have that clear are worth more today than any robot. How to secure a phone and choose an app is well explained in the [Surveillance Self-Defense guide](https://ssd.eff.org/).
 
-Then play [Petra's run with the stand-down](/grand-finale/en/simulate/confidential-bundle-release/). Everything was met and part of the 24 hours of the hold was left when Petra signed the stop after 11 hours. Try to answer where you would sign from at such a moment. If your key is only in a laptop that stayed in the newsroom, at least answer the last check-in with its code. That counts too.
+Then play [Petra's run with the stand-down](/en/simulate/confidential-bundle-release/). Everything was met and part of the 24 hours of the hold was left when Petra signed the stop after 11 hours. Try to answer where you would sign from at such a moment. If your key is only in a laptop that stayed in the newsroom, at least answer the last check-in with its code. That counts too.
 
-And finally some tidying: go through who is in the rooms you already have. You will probably find somebody who has long worked elsewhere. More advice on working with confidential material is on the page for [whistleblowers](/grand-finale/en/for/whistleblowers/)."""
+And finally some tidying: go through who is in the rooms you already have. You will probably find somebody who has long worked elsewhere. More advice on working with confidential material is on the page for [whistleblowers](/en/for/whistleblowers/)."""
 id = "article-today"
 title = "Open the room now and leave the bot for later"
 

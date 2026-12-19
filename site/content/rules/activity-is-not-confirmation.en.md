@@ -146,6 +146,571 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "rejected · evidence.rejected.automated_link_fetch · a link fetch on ch.email is automated, not deliberate"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Activity recorded, confirms nothing"
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "3 · +3h · Evidence rejected"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (git_commit) does not answer a challenge"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Activity recorded, confirms nothing"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+text = "4 · +1d · Activity recorded, confirms nothing"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (scheduled_social_post) does not answer a challenge"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Activity recorded, confirms nothing"
+path = "en/simulate/activity-is-not-proof/?step=5#s5"
+text = "5 · +2d · Activity recorded, confirms nothing"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (chain_transaction) does not answer a challenge"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Verified silence: channels healthy all window"
+path = "en/simulate/activity-is-not-proof/?step=6#s6"
+text = "6 · +4d · Activity recorded, confirms nothing"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.engine]]
+id = "evidence.ignored.activity_is_not_confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Activity recorded, confirms nothing"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+1d), 5 (+2d), 6 (+4d)"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+text = "Activity is not confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.ignored.activity_is_not_confirmation",'
+text = "crates/gf-engine/src/eval.rs:1349"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1349"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.automated_link_fetch"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Evidence rejected"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+3h)"
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "Activity is not confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.rejected.automated_link_fetch",'
+text = "crates/gf-engine/src/eval.rs:1335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1335"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
+text = "crates/gf-engine/src/eval.rs:1047"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1047"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.rejected.automated_link_fetch"
+text = "crates/gf-engine/src/eval.rs:1335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1335"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation"
+text = "crates/gf-engine/src/eval.rs:1349"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1349"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 3783 · functions: 51"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/automated-activity.scenario.json"
+source = "fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation, evidence.rejected.automated_link_fetch, quorum.unmet"
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cycle 0 · +2d"
+text = "Deliberate confirmation accepted"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "cycle 1 · +1d"
+text = "Deliberate confirmation accepted"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/regular-check-in/?step=3#s3"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.automated_link_fetch · a link fetch on ch.email is automated, not deliberate"
+note = "cycle 0 · +3h"
+text = "Evidence rejected"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (git_commit) does not answer a challenge"
+note = "cycle 0 · +1d"
+text = "Activity recorded, confirms nothing"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (scheduled_social_post) does not answer a challenge"
+note = "cycle 0 · +2d"
+text = "Activity recorded, confirms nothing"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (chain_transaction) does not answer a challenge"
+note = "cycle 0 · +4d"
+text = "Activity recorded, confirms nothing"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +1d · routine activity (source: git_commit)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · routine activity (source: scheduled_social_post)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +3h · a bot fetched the challenge link (channel: ch.email)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +4d · routine activity (source: chain_transaction)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "You (with a code, a signature or a stand-down until the window ends) (4×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "activity-is-not-confirmation · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.automated_link_fetch · a link fetch on ch.email is automated, not deliberate"
+note = "1×"
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "Activity is not confirmation · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation · activity (git_commit) does not answer a challenge"
+note = "1×"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+text = "Activity is not confirmation · step 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation · activity (scheduled_social_post) does not answer a challenge"
+note = "1×"
+path = "en/simulate/activity-is-not-proof/?step=5#s5"
+text = "Activity is not confirmation · step 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation · activity (chain_transaction) does not answer a challenge"
+note = "1×"
+path = "en/simulate/activity-is-not-proof/?step=6#s6"
+text = "Activity is not confirmation · step 6"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "activity-is-not-confirmation · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3h · step 3"
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "Activity is not confirmation · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 4"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+text = "Activity is not confirmation · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d · step 5"
+path = "en/simulate/activity-is-not-proof/?step=5#s5"
+text = "Activity is not confirmation · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d · step 6"
+path = "en/simulate/activity-is-not-proof/?step=6#s6"
+text = "Activity is not confirmation · step 6"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "activity-is-not-confirmation · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 1"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 1"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "activity-is-not-confirmation · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · evidence.rejected.automated_link_fetch"
+note = "rejected"
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "Evidence rejected (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation"
+note = "ignored"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+text = "Activity recorded, confirms nothing (3×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A script in the Rhai language that proposes a route or a value within the bounds of its node; the Rust host always decides and enforces."
+text = "policy"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "activity-is-not-confirmation · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
+path = "en/simulate/activity-is-not-proof/?step=3#s3"
+text = "Time to reply (4×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "activity-is-not-confirmation · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 1047
 name = "run_cycle"
@@ -352,7 +917,7 @@ text = "Any time."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "Activity `ignored`, link fetch `rejected`; the count is a [policy](/grand-finale/en/glossary/#policy) input (the cautious policy sends the contradiction to human review)."
+text = "Activity `ignored`, link fetch `rejected`; the count is a [policy](/en/glossary/#policy) input (the cautious policy sends the contradiction to human review)."
 
 [[extra.table]]
 key = "exceptions"

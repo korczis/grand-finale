@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "forced-disable"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná jejím klíčem, vázaná na tuto výzvu a cestu", "Dva ze tří [přátel](/grand-finale/slovnik/#friend) podepíšou do 3 dnů, že ji nezastihli", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/grand-finale/slovnik/#hold) 6 hodin"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná jejím klíčem, vázaná na tuto výzvu a cestu", "Dva ze tří [přátel](/slovnik/#friend) podepíšou do 3 dnů, že ji nezastihli", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/slovnik/#hold) 6 hodin"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Vynucené vypnutí: odvolání nezastaví ověření – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Vanda pošle odpověď pro nátlak, pak vynucené odvolání. To samo nestačí: po shodě…"
 og_image = "social/cs/use-case-forced-disable.jpg"
-outcome = "[Odvolání](/grand-finale/slovnik/#stand-down) se na skryté větvi zapíše, ale čeká na [potvrzení](/grand-finale/slovnik/#confirmation) dvou přátel. Ana a Ben mezitím podepíšou, že Vandu nezastihli. Po 3 dnech je [shoda přátel](/grand-finale/slovnik/#quorum) splněná, dva ze tří serverů se do hodiny shodnou a po lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření změny (simulace)."
+outcome = "[Odvolání](/slovnik/#stand-down) se na skryté větvi zapíše, ale čeká na [potvrzení](/slovnik/#confirmation) dvou přátel. Ana a Ben mezitím podepíšou, že Vandu nezastihli. Po 3 dnech je [shoda přátel](/slovnik/#quorum) splněná, dva ze tří serverů se do hodiny shodnou a po lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření změny (simulace)."
 path = "scenare/vynucene-vypnuti-ochrany/"
 readers = ["whistleblowers"]
 recipients = "Podle plánu, který Vanda podepsala, dostane jednu větu jen důvěryhodná kolegyně, a to v simulaci: ověř nezávisle změnu, o kterou se u tohoto plánu žádá, než se použije. Nedozví se, kdo Vandu nutí ani kde je. Ana, Ben a Cyril dostanou jen žádost, aby potvrdili, zda ji zastihli. Žádný dokument se nepředá a nic se nezveřejní."
@@ -120,9 +120,9 @@ q = "Proč musí odvolání potvrdit dva přátelé, a ne jen jeden?"
 
 [[extra.article.sections]]
 body = """
-O všem rozhodne pořadí. Muž, který na Vandu tlačí, chce jedinou věc: aby podepsala odvolání a [plán](/grand-finale/slovnik/#plan) ztichl. Vanda mu vyhoví. Ale tři hodiny po výzvě, ještě předtím, pošle do Git repozitáře podepsanou odpověď pro nátlak, na které se s plánem dohodla. Na obrazovce pak vidí uzavřený [cyklus](/grand-finale/slovnik/#cycle), přesně jako kdyby odpověděla obyčejně. Stranou se otevře skrytá větev. Teprve o dvě hodiny později Vanda podepíše odvolání, ke kterému ji nutí.
+O všem rozhodne pořadí. Muž, který na Vandu tlačí, chce jedinou věc: aby podepsala odvolání a [plán](/slovnik/#plan) ztichl. Vanda mu vyhoví. Ale tři hodiny po výzvě, ještě předtím, pošle do Git repozitáře podepsanou odpověď pro nátlak, na které se s plánem dohodla. Na obrazovce pak vidí uzavřený [cyklus](/slovnik/#cycle), přesně jako kdyby odpověděla obyčejně. Stranou se otevře skrytá větev. Teprve o dvě hodiny později Vanda podepíše odvolání, ke kterému ji nutí.
 
-Obojí nese její klíč a patří k této výzvě a tomuto plánu. To prověřuje [vazba na jednu výzvu](/grand-finale/pravidla/vazba-dukazu/). Rozdíl dělá jen to, co přišlo dřív. Na skryté větvi už plán samotnému odvolání nevěří. Zapíše ho a čeká, jestli ho podpisem podpoří dva Vandini přátelé.
+Obojí nese její klíč a patří k této výzvě a tomuto plánu. To prověřuje [vazba na jednu výzvu](/pravidla/vazba-dukazu/). Rozdíl dělá jen to, co přišlo dřív. Na skryté větvi už plán samotnému odvolání nevěří. Zapíše ho a čeká, jestli ho podpisem podpoří dva Vandini přátelé.
 
 Kdyby Vanda pořadí otočila nebo odpověď pro nátlak vůbec neposlala, odvolání by platilo hned. Plán by se zastavil a nikdo by se nic nedozvěděl. Celá ochrana tak stojí na jednom kroku, který musí Vanda udělat sama a včas."""
 id = "article-point"
@@ -130,13 +130,13 @@ title = "Pořadí dvou podpisů"
 
 [[extra.article.sections]]
 body = """
-Samotná odpověď pro nátlak nic nespustí. Skrytá větev nejdřív požádala Anu, Bena a Cyrila, aby do 3 dnů podepsali, jestli Vandu zastihli. Ana s Benem během pár hodin odpověděli, že se jim to nepovedlo. Po třech dnech se tak sešla [shoda přátel](/grand-finale/pravidla/shoda-pratel/), dva hlasy ze tří. Stačilo by přitom jediné podepsané „mluvil jsem s ní“ a větev by skončila.
+Samotná odpověď pro nátlak nic nespustí. Skrytá větev nejdřív požádala Anu, Bena a Cyrila, aby do 3 dnů podepsali, jestli Vandu zastihli. Ana s Benem během pár hodin odpověděli, že se jim to nepovedlo. Po třech dnech se tak sešla [shoda přátel](/pravidla/shoda-pratel/), dva hlasy ze tří. Stačilo by přitom jediné podepsané „mluvil jsem s ní“ a větev by skončila.
 
-Vynucené odvolání přišlo mezitím. Plán ho neodmítl, je přece podepsané Vandou. Zapsal ho jako čekající. Obyčejný plán by ho přijal hned, jak to popisuje [pravidlo o lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Na skryté větvi na odvolání čekají ještě podpisy dvou přátel, že s Vandou mluvili.
+Vynucené odvolání přišlo mezitím. Plán ho neodmítl, je přece podepsané Vandou. Zapsal ho jako čekající. Obyčejný plán by ho přijal hned, jak to popisuje [pravidlo o lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/). Na skryté větvi na odvolání čekají ještě podpisy dvou přátel, že s Vandou mluvili.
 
-Pak plán požádal tři servery o potvrzení a za hodinu se shodly dva. Bez [shody serverů](/grand-finale/pravidla/shoda-uzlu/) by nevznikla ani tahle jediná zpráva. Potom začala ochranná lhůta 6 hodin. Přátelé jsou v plánu jako [blízcí lidé s vlastním klíčem](/grand-finale/funkce/duveryhodne-kontakty/). Odvolání nikdo z nich nepodpořil.
+Pak plán požádal tři servery o potvrzení a za hodinu se shodly dva. Bez [shody serverů](/pravidla/shoda-uzlu/) by nevznikla ani tahle jediná zpráva. Potom začala ochranná lhůta 6 hodin. Přátelé jsou v plánu jako [blízcí lidé s vlastním klíčem](/funkce/duveryhodne-kontakty/). Odvolání nikdo z nich nepodpořil.
 
-Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Jeden běh má jeden [účinek](/grand-finale/slovnik/#action) a tady je to jediná věta: ověř změnu, než se použije."""
+Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Jeden běh má jeden [účinek](/slovnik/#action) a tady je to jediná věta: ověř změnu, než se použije."""
 id = "article-reasons"
 title = "Co plán udělal a proč nic víc"
 
@@ -148,9 +148,9 @@ Proč zrovna kolegyně? Vanda s ní léta pracuje. Ví, jak Vanda píše, kdy b�
 
 Muž, který Vandu nutil, viděl potvrzený cyklus a podepsané odvolání. Mohl odejít s pocitem, že je plán vypnutý. Jistota to ale není. Kdo zná plán, pozná z odeslané zprávy, kterou odpověď Vanda podepsala, protože podpis odpovídá jen jednomu znění. Všimnout si může i toho, že plán žádá přátele nebo že se kolegyně začala ptát. Plán neslibuje, že ho nic neprozradí.
 
-Takový strach dobře znají lidé, kteří upozorňují na nekalé jednání. O jejich situaci a o tom, jak plán chrání jejich podklady, píše stránka pro [oznamovatele](/grand-finale/pro-koho/whistlebloweri/).
+Takový strach dobře znají lidé, kteří upozorňují na nekalé jednání. O jejich situaci a o tom, jak plán chrání jejich podklady, píše stránka pro [oznamovatele](/pro-koho/whistlebloweri/).
 
-Vanda sama si později přečte zapečetěný záznam skryté větve: obě své zprávy i čekající odvolání. Po nátlaku může podepsat [novou verzi plánu](/grand-finale/akce/upravit-plan/) a nastavit si všechno znovu."""
+Vanda sama si později přečte zapečetěný záznam skryté větve: obě své zprávy i čekající odvolání. Po nátlaku může podepsat [novou verzi plánu](/akce/upravit-plan/) a nastavit si všechno znovu."""
 id = "article-seen"
 title = "Co viděla kolegyně a co ten druhý"
 
@@ -158,25 +158,25 @@ title = "Co viděla kolegyně a co ten druhý"
 body = """
 Kdyby Cyril a Ana během lhůty podepsali, že s Vandou mluvili, odvolání by platilo a kolegyně by nic nedostala. Je to cesta pro případ, kdy je nátlak pryč a Vanda chce plán opravdu zastavit.
 
-Kdyby odpověď pro nátlak přišla cestou, kterou výzva vůbec nepoužila, plán by ji odmítl. Vynucené odvolání by pak platilo hned. Bez odvolání by [okno](/grand-finale/slovnik/#window) po 7 dnech skončilo jako [neznámé](/grand-finale/slovnik/#unknown), protože v simulaci nejde ověřit žádnou cestu, a plán by se zastavil. Platí totiž, že [neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/), takže se nic nespustí. Proč se co odmítá, popisuje [ověření důkazů](/grand-finale/funkce/overeni-dukazu/).
+Kdyby odpověď pro nátlak přišla cestou, kterou výzva vůbec nepoužila, plán by ji odmítl. Vynucené odvolání by pak platilo hned. Bez odvolání by [okno](/slovnik/#window) po 7 dnech skončilo jako [neznámé](/slovnik/#unknown), protože v simulaci nejde ověřit žádnou cestu, a plán by se zastavil. Platí totiž, že [neznámý stav není ticho](/pravidla/neznamy-stav/), takže se nic nespustí. Proč se co odmítá, popisuje [ověření důkazů](/funkce/overeni-dukazu/).
 
 Kdyby se nikdo z přátel neozval s tím, že se k Vandě nedostal, shoda by chyběla a skrytá větev by se zastavila. Kdyby se dva servery v obou kolech neozvaly, stalo by se totéž. Ani v jednom případě by žádost nevznikla.
 
 A nejobyčejnější změna? Kdyby Vanda odpověděla jen běžnou odpovědí, cyklus by se zavřel a kolegyně by o ničem nevěděla. Plán by neměl důvod cokoli hlídat. Kdyby pak Vandu někdo donutil podepsat odvolání, platilo by bez potíží. Odpověď pro nátlak je jediné místo, kde plán zjistí, že má být opatrnější.
 
-Stejný princip, kdy běžná zpráva po odpovědi pro nátlak nic nesmaže, ukazuje [odpověď pod nátlakem](/grand-finale/scenare/odpoved-pod-natlakem/). Obyčejné odvolání, které v lhůtě vyhraje bez dalších podmínek, ukazuje příběh o [důvěrném balíku](/grand-finale/scenare/predani-duverneho-balicku/)."""
+Stejný princip, kdy běžná zpráva po odpovědi pro nátlak nic nesmaže, ukazuje [odpověď pod nátlakem](/scenare/odpoved-pod-natlakem/). Obyčejné odvolání, které v lhůtě vyhraje bez dalších podmínek, ukazuje příběh o [důvěrném balíku](/scenare/predani-duverneho-balicku/)."""
 id = "article-otherwise"
 title = "Kde by to dopadlo jinak"
 
 [[extra.article.sections]]
 body = """
-Buď k sobě poctivá v tom, co plán neumí. Nátlak nepozná. Odpověď pro nátlak funguje, jen když ji pošleš ty a včas. Kdo drží tvůj klíč i tebe, může podepsat novou verzi plánu, ve které žádná odpověď pro nátlak není. Plán to nepozná. Proč to žádný podpis nerozliší, vysvětluje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Buď k sobě poctivá v tom, co plán neumí. Nátlak nepozná. Odpověď pro nátlak funguje, jen když ji pošleš ty a včas. Kdo drží tvůj klíč i tebe, může podepsat novou verzi plánu, ve které žádná odpověď pro nátlak není. Plán to nepozná. Proč to žádný podpis nerozliší, vysvětluje [model hrozeb](/architektura/model-hrozeb/).
 
-Proto je kolegyně tak důležitá. Ověření změny je lidský krok a plán ho za ni neudělá. Vyber člověka, který tě zná a kterého nikdo snadno neobejde. Jak rozdělit, kdo co dostane a kdo co smí, rozebírá lekce [o příjemci a kontrole](/grand-finale/akademie/prijemce-a-kontrola/).
+Proto je kolegyně tak důležitá. Ověření změny je lidský krok a plán ho za ni neudělá. Vyber člověka, který tě zná a kterého nikdo snadno neobejde. Jak rozdělit, kdo co dostane a kdo co smí, rozebírá lekce [o příjemci a kontrole](/akademie/prijemce-a-kontrola/).
 
-Měj také cestu zpátky. Záložní klíč ulož jinde než u sebe a po nátlaku si v nové podepsané verzi plánu [zaregistruj nový klíč](/grand-finale/akce/zaregistrovat-klic/).
+Měj také cestu zpátky. Záložní klíč ulož jinde než u sebe a po nátlaku si v nové podepsané verzi plánu [zaregistruj nový klíč](/akce/zaregistrovat-klic/).
 
-Dnes nic z toho neopustí simulaci. Skutečné [adaptéry](/grand-finale/slovnik/#adapter) jsou nečinné a žádná zpráva nikomu nepřijde. Vandin běh si můžeš [projít od výzvy po žádost](/grand-finale/simulace/vynucene-vypnuti-ochrany/) a vyzkoušet, co udělají podpisy dvou přátel. Jak [simulátor](/grand-finale/funkce/simulator/) běhy přehrává, je popsané samostatně."""
+Dnes nic z toho neopustí simulaci. Skutečné [adaptéry](/slovnik/#adapter) jsou nečinné a žádná zpráva nikomu nepřijde. Vandin běh si můžeš [projít od výzvy po žádost](/simulace/vynucene-vypnuti-ochrany/) a vyzkoušet, co udělají podpisy dvou přátel. Jak [simulátor](/funkce/simulator/) běhy přehrává, je popsané samostatně."""
 id = "article-yours"
 title = "Čemu plán nezabrání"
 

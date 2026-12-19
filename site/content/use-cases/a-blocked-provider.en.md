@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "provider-blocked"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days in three ways, 7 days to answer", "Proof that all three ways worked for the whole [window](/grand-finale/en/glossary/#window)", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach her" within 3 days""", "Two of three nodes agreeing, and a 24-hour [hold](/grand-finale/en/glossary/#hold)", "The carrier's report within one day of the release: the delivery failed"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days in three ways, 7 days to answer", "Proof that all three ways worked for the whole [window](/en/glossary/#window)", """Two [friends](/en/glossary/#friend)' signed "I could not reach her" within 3 days""", "Two of three nodes agreeing, and a 24-hour [hold](/en/glossary/#hold)", "The carrier's report within one day of the release: the delivery failed"]
 kind = "use_case"
 lang = "en"
 og_alt = "A blocked provider: when a delivery fails – A Grand Finale card picturing the made-up people the page is for: When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends…"
 og_image = "social/en/use-case-provider-blocked.jpg"
-outcome = "Right after the report the [plan](/grand-finale/en/glossary/#plan) uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated."
+outcome = "Right after the report the [plan](/en/glossary/#plan) uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated."
 path = "en/use-cases/a-blocked-provider/"
 readers = ["journalists"]
 recipients = "The primary release is addressed to her lawyer and her editor: one made-up dossier with no real content, whose digest is written into the signed plan. The fallback may send only the same dossier and only to part of the recipients, here her lawyer. Nobody gets access, a password or authority. When the carrier cannot say whether a delivery went through, nothing is sent again. Today this is a simulation and nothing is sent."
@@ -103,7 +103,7 @@ a = "Not by itself. A carrier fails for many ordinary reasons, and the plan reco
 q = "Does a blocked provider mean that someone is attacking me?"
 
 [[extra.article.questions]]
-a = "No. Nothing leaves this version: the carrier, the dossier and both recipients exist only in the simulation, and every real [adapter](/grand-finale/en/glossary/#adapter) is switched off. What you can check is the order of the decisions and the exact recipients, before any real [channel](/grand-finale/en/glossary/#channel) exists."
+a = "No. Nothing leaves this version: the carrier, the dossier and both recipients exist only in the simulation, and every real [adapter](/en/glossary/#adapter) is switched off. What you can check is the order of the decisions and the exact recipients, before any real [channel](/en/glossary/#channel) exists."
 q = "Is anything really sent today?"
 
 [[extra.article.sections]]
@@ -112,7 +112,7 @@ The decisive line comes 10 minutes after the release starts. The simulated carri
 
 The fallback it finds is narrow on purpose. It names the same dossier with the same content digest, and only one of the two recipients, her lawyer. The plan may not add anyone, change the document or pick another route of its own. The fallback also holds only for a failure reported within one day of the release. That is what makes a fallback a safe step rather than one more guess.
 
-So the run ends with one delivery the carrier acknowledged and one person who got nothing. You can see the minutes between the two reports in the [simulation of this run](/grand-finale/en/simulate/a-blocked-provider/)."""
+So the run ends with one delivery the carrier acknowledged and one person who got nothing. You can see the minutes between the two reports in the [simulation of this run](/en/simulate/a-blocked-provider/)."""
 id = "article-point"
 title = "A failure that was not repeated"
 
@@ -120,12 +120,12 @@ title = "A failure that was not repeated"
 body = """
 Before the plan asked any carrier, it had to pass the same gates as every release:
 
-- **[Verified silence](/grand-finale/en/glossary/#verified-silence).** All three ways to Radmila worked for the whole 7-day window, and no answer came.
-- **The friends.** [Escalation with a grace period](/grand-finale/en/features/escalation-and-grace/) asked Ana, Ben and Cyril. Ana signed after a day, and Ben 6 hours after her.
-- **The nodes.** Two of three nodes agreed within the hour, as [node agreement](/grand-finale/en/rules/node-agreement/) requires.
+- **[Verified silence](/en/glossary/#verified-silence).** All three ways to Radmila worked for the whole 7-day window, and no answer came.
+- **The friends.** [Escalation with a grace period](/en/features/escalation-and-grace/) asked Ana, Ben and Cyril. Ana signed after a day, and Ben 6 hours after her.
+- **The nodes.** Two of three nodes agreed within the hour, as [node agreement](/en/rules/node-agreement/) requires.
 - **The hold.** Then 24 hours ran, in which one signature from Radmila would have stopped everything.
 
-Each of those gates belongs to a [safe path to an effect](/grand-finale/en/rules/safe-path-to-an-effect/). The [validator](/grand-finale/en/glossary/#validator) checks it before the plan runs, and the engine checks again the path the run really took. The fallback has no path of its own. It hangs on the same [action](/grand-finale/en/glossary/#action), behind the same gates, so a carrier error never opens a shortcut.
+Each of those gates belongs to a [safe path to an effect](/en/rules/safe-path-to-an-effect/). The [validator](/en/glossary/#validator) checks it before the plan runs, and the engine checks again the path the run really took. The fallback has no path of its own. It hangs on the same [action](/en/glossary/#action), behind the same gates, so a carrier error never opens a shortcut.
 
 Why the lawyer alone? Because that is what Radmila signed. The plan does not judge which recipient matters more. Had Radmila named no fallback, the plan would have sent nothing more after the failure."""
 id = "article-reasons"
@@ -137,7 +137,7 @@ Her lawyer got one dossier through the fallback, and the record shows that she a
 
 Her editor got nothing from this run. That is the price of the fallback Radmila chose. Whether the first attempt got even partly into the editor's mailbox, nobody knows. The carrier said it failed, and the plan believes no more than it was told. If the editor matters to Radmila as much as the lawyer, the place to say so is the plan, not the carrier.
 
-Radmila saw nothing, because the run took place while she was silent. Ana, Ben and Cyril saw only the request to confirm and knew nothing of the dossier. The page for [journalists](/grand-finale/en/for/journalists/) tells a related story from the other side. The [simulated effect](/grand-finale/en/feedback/effect-simulated/) itself has a page of its own."""
+Radmila saw nothing, because the run took place while she was silent. Ana, Ben and Cyril saw only the request to confirm and knew nothing of the dossier. The page for [journalists](/en/for/journalists/) tells a related story from the other side. The [simulated effect](/en/feedback/effect-simulated/) itself has a page of its own."""
 id = "article-seen"
 title = "What the lawyer, the editor and Radmila saw"
 
@@ -145,21 +145,21 @@ title = "What the lawyer, the editor and Radmila saw"
 body = """
 One change ends the run differently at its very end. The carrier cannot say whether the dossier got through. The engine then records an unclear delivery and stops there. It sends nothing again and does not touch the fallback. Sending the same dossier a second time to someone who may already have it is no repair. The engine waits for evidence that a person brings. That run has its own row on this page, next to the refused one.
 
-The refused run of this page turns earlier. In it, the signatures of Ana and Ben do not fit, because a stranger's key made them. The plan refuses them, the [friends' quorum](/grand-finale/en/glossary/#quorum) is not met and the plan [pauses](/grand-finale/en/glossary/#pause). Nothing is released, so there is nothing for a fallback to follow. A fallback never replaces the gates before a release.
+The refused run of this page turns earlier. In it, the signatures of Ana and Ben do not fit, because a stranger's key made them. The plan refuses them, the [friends' quorum](/en/glossary/#quorum) is not met and the plan [pauses](/en/glossary/#pause). Nothing is released, so there is nothing for a fallback to follow. A fallback never replaces the gates before a release.
 
-Another change is Radmila herself. Had she signed a [stand-down](/grand-finale/en/actions/stand-down/) during the hold, the release would have been cancelled and the fallback never used. Had she signed it only after the release, before the failure was reported, the release would stand, but no fallback would follow. A [stand-down](/grand-finale/en/glossary/#stand-down) signed with a stranger's key would have been refused. The rule of the [hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) gives her the last word only with her own key.
+Another change is Radmila herself. Had she signed a [stand-down](/en/actions/stand-down/) during the hold, the release would have been cancelled and the fallback never used. Had she signed it only after the release, before the failure was reported, the release would stand, but no fallback would follow. A [stand-down](/en/glossary/#stand-down) signed with a stranger's key would have been refused. The rule of the [hold and the stand-down](/en/rules/hold-and-stand-down/) gives her the last word only with her own key.
 
-Before all of that come the ways. Had two of the three ways had no [health reports](/grand-finale/en/glossary/#channel-health), the window would have ended [unknown](/grand-finale/en/glossary/#unknown) and the plan would have asked nobody. The same care with a confidential document is shown in the story of a [confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/)."""
+Before all of that come the ways. Had two of the three ways had no [health reports](/en/glossary/#channel-health), the window would have ended [unknown](/en/glossary/#unknown) and the plan would have asked nobody. The same care with a confidential document is shown in the story of a [confidential bundle](/en/use-cases/confidential-bundle-release/)."""
 id = "article-otherwise"
 title = "If the carrier had said nothing clear"
 
 [[extra.article.sections]]
 body = """
-First ask who must get the bundle even when something breaks. That is your fallback. It can only be a part of the original recipients, and only the same document. You cannot use it to add a new person or to send a shorter version. If you need either, it is a different action with its own conditions. [Separate conditions for each effect](/grand-finale/en/features/separate-effect-conditions/) are only a design so far, and today one run ends at its first effect.
+First ask who must get the bundle even when something breaks. That is your fallback. It can only be a part of the original recipients, and only the same document. You cannot use it to add a new person or to send a shorter version. If you need either, it is a different action with its own conditions. [Separate conditions for each effect](/en/features/separate-effect-conditions/) are only a design so far, and today one run ends at its first effect.
 
-Then think about the carrier. A failure the carrier reports clearly and in time lets the fallback run. If it reports the failure more than a day after the release, the fallback no longer starts. An unclear result stops everything until someone checks. If your provider often answers vaguely or late, the fallback will rarely help you. Then rather choose recipients for whom the [handover of a private document](/grand-finale/en/connectors/release/private-document-handover/) can be confirmed reliably.
+Then think about the carrier. A failure the carrier reports clearly and in time lets the fallback run. If it reports the failure more than a day after the release, the fallback no longer starts. An unclear result stops everything until someone checks. If your provider often answers vaguely or late, the fallback will rarely help you. Then rather choose recipients for whom the [handover of a private document](/en/connectors/release/private-document-handover/) can be confirmed reliably.
 
-Last, explain to your recipients what a fallback means. Your lawyer may get the dossier alone and should know what to do with it. Your editor may get nothing and should know why. Both are discussed in the lesson on the [recipient and control](/grand-finale/en/academy/recipient-and-control/). Try your own version in the [simulator](/grand-finale/en/features/simulator/) before you rely on it.
+Last, explain to your recipients what a fallback means. Your lawyer may get the dossier alone and should know what to do with it. Your editor may get nothing and should know why. Both are discussed in the lesson on the [recipient and control](/en/academy/recipient-and-control/). Try your own version in the [simulator](/en/features/simulator/) before you rely on it.
 
 One more thing: a fallback does not replace a conversation. If Radmila comes back and finds that her editor got nothing, she can write to him herself. The plan explains nothing to anyone on her behalf and informs nobody of the failure. What happened can be read only in the record, by whoever has it."""
 id = "article-yours"

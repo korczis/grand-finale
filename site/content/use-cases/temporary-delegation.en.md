@@ -13,7 +13,7 @@ cli = "grand-finale simulate fixtures/scenarios/defense-temporary-delegation.sce
 connectors_detection = []
 editor = "en/simulate/"
 id = "temporary-delegation"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days in three ways, 7 days to answer", "Proof that all three ways worked for the whole [window](/grand-finale/en/glossary/#window)", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach her" within 3 days""", "Two of three nodes agreeing, and a 24-hour [hold](/grand-finale/en/glossary/#hold)", "The text of the message, written into the signed [plan](/grand-finale/en/glossary/#plan), ending after 14 days"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days in three ways, 7 days to answer", "Proof that all three ways worked for the whole [window](/en/glossary/#window)", """Two [friends](/en/glossary/#friend)' signed "I could not reach her" within 3 days""", "Two of three nodes agreeing, and a 24-hour [hold](/en/glossary/#hold)", "The text of the message, written into the signed [plan](/en/glossary/#plan), ending after 14 days"]
 kind = "use_case"
 lang = "en"
 og_alt = "Temporary delegation: instructions with an end date – A Grand Finale card picturing the made-up people the page is for: When Teodora verifiably does not answer, her colleague Iveta gets one message…"
@@ -110,7 +110,7 @@ a = "No. One signature is not enough. Two of the three friends must sign, the no
 q = "Can one friend start the message alone?"
 
 [[extra.article.questions]]
-a = "Because this version can start the message only after [verified silence](/grand-finale/en/glossary/#verified-silence). A plan that Teodora switches on herself for a fixed time does not exist yet. If you want Iveta to have the instructions from the day you leave, hand them to her in person, and keep the plan only as a safeguard in case you go silent."
+a = "Because this version can start the message only after [verified silence](/en/glossary/#verified-silence). A plan that Teodora switches on herself for a fixed time does not exist yet. If you want Iveta to have the instructions from the day you leave, hand them to her in person, and keep the plan only as a safeguard in case you go silent."
 q = "Why is there no direct switch saying I am away, take over?"
 
 [[extra.article.sections]]
@@ -119,7 +119,7 @@ What decides this run is not the message itself but one sentence in it. After th
 
 That sentence was not written while the plan ran. Teodora wrote it before she left and signed it together with the rest of the plan. Nobody can add a task to it or move its end without breaking that signature. A changed plan stops instead of running.
 
-What the sentence cannot do is keep itself. The engine does not count those 14 days and takes nothing back when they are over. That is the honest limit of this page. The [simulation of this run](/grand-finale/en/simulate/temporary-delegation/) shows exactly where the part of the plan ends. That is why the message is worth reading closely: it is all the plan will ever do."""
+What the sentence cannot do is keep itself. The engine does not count those 14 days and takes nothing back when they are over. That is the honest limit of this page. The [simulation of this run](/en/simulate/temporary-delegation/) shows exactly where the part of the plan ends. That is why the message is worth reading closely: it is all the plan will ever do."""
 id = "article-point"
 title = "A message with an end of its own"
 
@@ -128,9 +128,9 @@ body = """
 The message waited behind four gates:
 
 - **The window.** For 7 days no answer came from Teodora, while all three ways to her worked. That made the silence verified, not merely likely.
-- **The friends.** Next came the [trusted contacts](/grand-finale/en/features/trusted-contacts/). Ana signed first that Teodora was beyond her reach, and Ben followed 6 hours later. Cyril did not answer and did not need to, because the [friends' quorum](/grand-finale/en/rules/friends-quorum/) asks for two of three.
-- **The nodes.** Two of the three nodes, A and B, confirmed one and the same state inside an hour. That is what [node agreement](/grand-finale/en/rules/node-agreement/) asks for.
-- **The hold.** After that a full 24 hours passed without a [stand-down](/grand-finale/en/glossary/#stand-down).
+- **The friends.** Next came the [trusted contacts](/en/features/trusted-contacts/). Ana signed first that Teodora was beyond her reach, and Ben followed 6 hours later. Cyril did not answer and did not need to, because the [friends' quorum](/en/rules/friends-quorum/) asks for two of three.
+- **The nodes.** Two of the three nodes, A and B, confirmed one and the same state inside an hour. That is what [node agreement](/en/rules/node-agreement/) asks for.
+- **The hold.** After that a full 24 hours passed without a [stand-down](/en/glossary/#stand-down).
 
 None of these steps knew anything about the workshop. The plan does not judge whether Iveta is needed or whether the orders can wait. It only checks that the conditions Teodora set are met, in the order she set them.
 
@@ -146,27 +146,27 @@ The friends saw a request to confirm and nothing about the workshop. Neither Ana
 
 What Iveta did not see is worth a word too. She saw no refused attempts and no record of the nodes. Nor did she see any text giving her more than Teodora signed, because the plan has no such text. If someone sent her other instructions in the plan's name, she should not take them as genuine.
 
-Teodora saw nothing, because the run took place during her trip. When she is back, she finds the whole course in the record: when the window closed, who signed, when the nodes agreed and when the [hold started](/grand-finale/en/feedback/hold-started/). How such a handover looks from the workshop's side is described on the page for [family businesses](/grand-finale/en/for/family-business/)."""
+Teodora saw nothing, because the run took place during her trip. When she is back, she finds the whole course in the record: when the window closed, who signed, when the nodes agreed and when the [hold started](/en/feedback/hold-started/). How such a handover looks from the workshop's side is described on the page for [family businesses](/en/for/family-business/)."""
 id = "article-seen"
 title = "What Iveta, the friends and the customers saw"
 
 [[extra.article.sections]]
 body = """
-Only one thing has to change for Iveta to get nothing: a late signed answer. Had Teodora signed an answer with her key in Git on the eleventh day, while the hold was still running, the message would have been cancelled and Iveta would have got nothing. A late code from a text message would not have been enough, because after the window anyone holding the plan can compute it. A signed stand-down in the same hours would have done the same. That last word is hers under the rule of the [hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/). The record then shows when the [stand-down was received](/grand-finale/en/activity/stand-down-received/).
+Only one thing has to change for Iveta to get nothing: a late signed answer. Had Teodora signed an answer with her key in Git on the eleventh day, while the hold was still running, the message would have been cancelled and Iveta would have got nothing. A late code from a text message would not have been enough, because after the window anyone holding the plan can compute it. A signed stand-down in the same hours would have done the same. That last word is hers under the rule of the [hold and the stand-down](/en/rules/hold-and-stand-down/). The record then shows when the [stand-down was received](/en/activity/stand-down-received/).
 
-The refused run of this page changes the nodes instead. All three are out of reach in both rounds, no round agrees, and the plan [pauses](/grand-finale/en/glossary/#pause). Iveta gets nothing, even though the silence was verified and the friends had signed. The plan never reads a failure to agree as permission.
+The refused run of this page changes the nodes instead. All three are out of reach in both rounds, no round agrees, and the plan [pauses](/en/glossary/#pause). Iveta gets nothing, even though the silence was verified and the friends had signed. The plan never reads a failure to agree as permission.
 
-A stand-down signed with a stranger's key changes nothing. The plan refuses it, and the message goes out after the hold just as in this run. A longer handover between people who run something together is told on the page about a [maintainer handover](/grand-finale/en/use-cases/project-handover-to-successor/)."""
+A stand-down signed with a stranger's key changes nothing. The plan refuses it, and the message goes out after the hold just as in this run. A longer handover between people who run something together is told on the page about a [maintainer handover](/en/use-cases/project-handover-to-successor/)."""
 id = "article-otherwise"
 title = "If Teodora had called during the hold"
 
 [[extra.article.sections]]
 body = """
-Write the instructions as if a careful stranger were reading them. Name the tasks Iveta may finish, the people she may call and the things she must leave alone. Keep it short enough to fit into one message. An [operational handover](/grand-finale/en/connectors/release/operational-handover/) shows what such a text usually contains.
+Write the instructions as if a careful stranger were reading them. Name the tasks Iveta may finish, the people she may call and the things she must leave alone. Keep it short enough to fit into one message. An [operational handover](/en/connectors/release/operational-handover/) shows what such a text usually contains.
 
-Then write the end into the text itself, with a date the reader can check, and say what happens after it. For Teodora, control simply returns to her. Agree with Iveta what she does if Teodora is still silent then. The plan will not decide that for her. The lesson on [a plan before an absence](/grand-finale/en/academy/plan-ahead/) walks through these questions.
+Then write the end into the text itself, with a date the reader can check, and say what happens after it. For Teodora, control simply returns to her. Agree with Iveta what she does if Teodora is still silent then. The plan will not decide that for her. The lesson on [a plan before an absence](/en/academy/plan-ahead/) walks through these questions.
 
-Last, set the waiting so that an ordinary trip starts nothing. In [escalation and grace periods](/grand-finale/en/features/escalation-and-grace/) you decide how long the friends have and how long the hold runs. Before you leave, try out in the [simulator](/grand-finale/en/features/simulator/) how a stand-down and a signed late answer work. A calmer variant is on the page about a [planned absence](/grand-finale/en/use-cases/planned-absence/).
+Last, set the waiting so that an ordinary trip starts nothing. In [escalation and grace periods](/en/features/escalation-and-grace/) you decide how long the friends have and how long the hold runs. Before you leave, try out in the [simulator](/en/features/simulator/) how a stand-down and a signed late answer work. A calmer variant is on the page about a [planned absence](/en/use-cases/planned-absence/).
 
 One more thing: write the instructions not only for Iveta but also for yourself after your return. When Teodora is back, she needs to know what Iveta finished and what she left alone. A short list they go through together saves the workshop more quarrels than any program."""
 id = "article-yours"

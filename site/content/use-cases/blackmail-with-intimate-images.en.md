@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "en/simulate/"
 id = "intimate-image-blackmail"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 3 days to answer", "A request for help signed with Dominik's key for this [cycle](/grand-finale/en/glossary/#cycle)", "Two of three nodes agreeing"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 3 days to answer", "A request for help signed with Dominik's key for this [cycle](/en/glossary/#cycle)", "Two of three nodes agreeing"]
 kind = "use_case"
 lang = "en"
 og_alt = "Blackmail with intimate images: a call for help only – A Grand Finale card picturing the made-up people the page is for: Dominik signs a request for help. Once the nodes agree, only the counsel he…"
 og_image = "social/en/use-case-intimate-image-blackmail.jpg"
-outcome = "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The [plan](/grand-finale/en/glossary/#plan) holds no image or other content and publishes nothing."
+outcome = "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The [plan](/en/glossary/#plan) holds no image or other content and publishes nothing."
 path = "en/use-cases/blackmail-with-intimate-images/"
 readers = ["walking-home"]
 recipients = "Under the plan Dominik signed, only the counsel he chose in advance receives a private notice, and only in a simulation. She learns one thing: Dominik signed a request for help, and the plan does not know the cause. The plan holds no document and no image. Nobody else receives anything, and nothing is published."
@@ -112,25 +112,25 @@ q = "Do I have to describe in the request what happened?"
 
 [[extra.article.sections]]
 body = """
-The deciding moment comes two hours after the cycle begins. Dominik signs a request for help. He attaches nothing to it and describes nothing in it. It is only his signature for this plan and this cycle. The plan checks that the key and the cycle fit. That is the work of [tying evidence to one plan and cycle](/grand-finale/en/rules/evidence-binding/).
+The deciding moment comes two hours after the cycle begins. Dominik signs a request for help. He attaches nothing to it and describes nothing in it. It is only his signature for this plan and this cycle. The plan checks that the key and the cycle fit. That is the work of [tying evidence to one plan and cycle](/en/rules/evidence-binding/).
 
 What matters most about this moment is what it lacks. The plan holds no document. It has no photographs, no messages from whoever is blackmailing, and not even their name. Dominik never put them in, and the plan never asked for them. So it cannot hand over or publish anything. No error, forgery or outage changes that.
 
 For a while Dominik wondered whether to put at least screenshots of the messages into the plan as evidence. In the end he did not, and he had good reason. Evidence belongs with people who know how to handle it. It does not belong in a plan that may one day end up in a stranger's hands.
 
-Nor does the request prove anything. It says only that Dominik signed it. It says neither what happened nor who is behind it. What exactly the plan checks in a signature is described under [evidence verification](/grand-finale/en/features/evidence-verification/)."""
+Nor does the request prove anything. It says only that Dominik signed it. It says neither what happened nor who is behind it. What exactly the plan checks in a signature is described under [evidence verification](/en/features/evidence-verification/)."""
 id = "article-point"
 title = "A request that carries nothing"
 
 [[extra.article.sections]]
 body = """
-Dominik has 3 days for the ordinary reply. For a request for help the plan does not wait for the [window](/grand-finale/en/glossary/#window) to end. It asks three nodes at once whether they saw the same. Two of them sign within an hour. Only [the agreement of the nodes](/grand-finale/en/rules/node-agreement/) lets the notice through. A single machine could be wrong.
+Dominik has 3 days for the ordinary reply. For a request for help the plan does not wait for the [window](/en/glossary/#window) to end. It asks three nodes at once whether they saw the same. Two of them sign within an hour. Only [the agreement of the nodes](/en/rules/node-agreement/) lets the notice through. A single machine could be wrong.
 
-Once they agree, the plan guards nothing more and records the notice at once. It can be stopped only until that moment. If Dominik signs a [stand-down](/grand-finale/en/glossary/#stand-down) before the nodes agree, no notice is raised. If it comes later, it is only recorded as late. How the plan treats a stand-down in general is set out in [the rule on stand-downs](/grand-finale/en/rules/hold-and-stand-down/).
+Once they agree, the plan guards nothing more and records the notice at once. It can be stopped only until that moment. If Dominik signs a [stand-down](/en/glossary/#stand-down) before the nodes agree, no notice is raised. If it comes later, it is only recorded as late. How the plan treats a stand-down in general is set out in [the rule on stand-downs](/en/rules/hold-and-stand-down/).
 
 Why so fast? Because this is a single private message to one person. It holds no content and hands nothing over. If the plan had a document to hand over, waiting longer would make sense. Here, waiting would only delay help.
 
-The counsel is the only recipient. Dominik chose her in advance, and she is in the plan under her own entry. Who may be a [recipient](/grand-finale/en/people/recipient/), and what they get and what not, is described separately."""
+The counsel is the only recipient. Dominik chose her in advance, and she is in the plan under her own entry. Who may be a [recipient](/en/people/recipient/), and what they get and what not, is described separately."""
 id = "article-reasons"
 title = "Why the plan did not wait for the window to end"
 
@@ -138,9 +138,9 @@ title = "Why the plan did not wait for the window to end"
 body = """
 The counsel received one sentence: Dominik asks for help; why, the plan cannot say. No image, no description, no name. What comes next is up to her and Dominik. This message, too, was only simulated, so today nobody actually receives it.
 
-Nobody else learned anything. The plan does not write to his family, his [friends](/grand-finale/en/glossary/#friend) or his employer. It does not write to whoever is blackmailing either, and it sends their name to nobody. That does not mean the request stays hidden for ever. Whoever holds Dominik's phone may see that he signed something. A discreet path can be uncovered.
+Nobody else learned anything. The plan does not write to his family, his [friends](/en/glossary/#friend) or his employer. It does not write to whoever is blackmailing either, and it sends their name to nobody. That does not mean the request stays hidden for ever. Whoever holds Dominik's phone may see that he signed something. A discreet path can be uncovered.
 
-People who want those close to them to know, without being watched, face a similar choice. How it looks to those who walk home alone in the evening is covered on the page about [walking home](/grand-finale/en/for/walking-home-at-night/).
+People who want those close to them to know, without being watched, face a similar choice. How it looks to those who walk home alone in the evening is covered on the page about [walking home](/en/for/walking-home-at-night/).
 
 And Dominik? He saw his request, the nodes agreeing and the recorded notice in the record. The photographs still exist wherever they were. The plan has no power over them.
 
@@ -150,27 +150,27 @@ title = "Who saw what, and who saw nothing"
 
 [[extra.article.sections]]
 body = """
-Had another key signed the request, the plan would have refused it and raised no notice. No way to Dominik can be verified in the simulation. After 3 days the window could therefore end in nothing but an [unknown](/grand-finale/en/glossary/#unknown) state, and the plan would stand still. The rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/) sees to it. Nobody is told anything.
+Had another key signed the request, the plan would have refused it and raised no notice. No way to Dominik can be verified in the simulation. After 3 days the window could therefore end in nothing but an [unknown](/en/glossary/#unknown) state, and the plan would stand still. The rule that [unknown is not silence](/en/rules/unknown-is-not-silence/) sees to it. Nobody is told anything.
 
-Even [verified silence](/grand-finale/en/glossary/#verified-silence) starts nothing here. Had Dominik been silent for 3 days while two ways to him verifiably worked, the plan would stop and wait for people. This plan does not read silence as a request for help. What a [paused plan](/grand-finale/en/feedback/plan-paused/) means, and the way back from it, has its own page.
+Even [verified silence](/en/glossary/#verified-silence) starts nothing here. Had Dominik been silent for 3 days while two ways to him verifiably worked, the plan would stop and wait for people. This plan does not read silence as a request for help. What a [paused plan](/en/feedback/plan-paused/) means, and the way back from it, has its own page.
 
 If two of three nodes answer in no round, no notice is raised either. Help would then have to come another way.
 
-It ends differently in the [story of the motorcycle ride](/grand-finale/en/use-cases/no-answer-after-a-ride/). There a notice is raised after verified silence too, because the rider wanted it so. A notice with no content to two people close to someone, after a duress reply, is shown in [a reply under duress](/grand-finale/en/use-cases/a-reply-under-duress/)."""
+It ends differently in the [story of the motorcycle ride](/en/use-cases/no-answer-after-a-ride/). There a notice is raised after verified silence too, because the rider wanted it so. A notice with no content to two people close to someone, after a duress reply, is shown in [a reply under duress](/en/use-cases/a-reply-under-duress/)."""
 id = "article-otherwise"
 title = "What would have changed the run"
 
 [[extra.article.sections]]
 body = """
-The most important decision is who receives the notice. Choose one person who deals with such cases and knows what to do. Agree it with them in advance. The notice explains nothing to them; it only says that you ask for help. Choosing the people you trust with such a message is covered by the lesson [on people you trust](/grand-finale/en/academy/trusted-people/).
+The most important decision is who receives the notice. Choose one person who deals with such cases and knows what to do. Agree it with them in advance. The notice explains nothing to them; it only says that you ask for help. Choosing the people you trust with such a message is covered by the lesson [on people you trust](/en/academy/trusted-people/).
 
 Agree with her, too, how she will contact you. If a stranger has access to your phone, pick a way they do not watch.
 
-The second decision is what you keep out of the plan. No photographs, no screenshots, no messages. Keep your evidence elsewhere, where no stranger can get at it. The plan does not need it and should not have it. What the plan does not [hold](/grand-finale/en/glossary/#hold), it cannot hand to anyone, not even by mistake.
+The second decision is what you keep out of the plan. No photographs, no screenshots, no messages. Keep your evidence elsewhere, where no stranger can get at it. The plan does not need it and should not have it. What the plan does not [hold](/en/glossary/#hold), it cannot hand to anyone, not even by mistake.
 
-Remember that the plan detects neither pressure nor blackmail. Whoever holds your phone and you can make you not sign the request, or stand it down. The [threat model](/grand-finale/en/architecture/threat-model/) explains this. The plan does not keep you safe, and it replaces neither help from people nor the tools of the platform where the images spread.
+Remember that the plan detects neither pressure nor blackmail. Whoever holds your phone and you can make you not sign the request, or stand it down. The [threat model](/en/architecture/threat-model/) explains this. The plan does not keep you safe, and it replaces neither help from people nor the tools of the platform where the images spread.
 
-Today everything is a simulation. The real [adapters](/grand-finale/en/glossary/#adapter) do nothing, and no message goes anywhere. Each run ends in one [effect](/grand-finale/en/glossary/#action) at most. You can [replay the run step by step](/grand-finale/en/simulate/blackmail-with-intimate-images/), the refused signature included. What the [simulator can and cannot do](/grand-finale/en/features/simulator/) is worth reading."""
+Today everything is a simulation. The real [adapters](/en/glossary/#adapter) do nothing, and no message goes anywhere. Each run ends in one [effect](/en/glossary/#action) at most. You can [replay the run step by step](/en/simulate/blackmail-with-intimate-images/), the refused signature included. What the [simulator can and cannot do](/en/features/simulator/) is worth reading."""
 id = "article-yours"
 title = "Whom to tell, and what to leave out"
 

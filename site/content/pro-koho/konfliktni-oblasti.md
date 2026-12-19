@@ -121,14 +121,14 @@ a = "Ne. O konvoji nic neví, nesleduje polohu a jeho okna jsou mnohem delší n
 q = "Může plán upozornit základnu, že konvoj nedojel?"
 
 [[extra.article.questions]]
-a = "Zůstane stát. Rozběhne ho jen nová verze s tvým podpisem, takže na dálku ho za tebe nikdo neobnoví. Je to [záměr](/grand-finale/slovnik/#intent): nikdo si nemůže tvoje rozhodnutí vyložit po svém. Naléhavé věci proto svěř lidem, kteří jednají i bez něj."
+a = "Zůstane stát. Rozběhne ho jen nová verze s tvým podpisem, takže na dálku ho za tebe nikdo neobnoví. Je to [záměr](/slovnik/#intent): nikdo si nemůže tvoje rozhodnutí vyložit po svém. Naléhavé věci proto svěř lidem, kteří jednají i bez něj."
 q = "Co bude s plánem, když se zastaví a já budu bez spojení?"
 
 [[extra.article.sections]]
 body = """
-Když v kraji spadne síť, z dálky to působí jako jedna věc: nikdo nic neví. Ve skutečnosti se mohly přetrhnout dvě různé nitky. Jedna vede od [plánu](/grand-finale/slovnik/#plan) k Amiře. Druhá spojuje servery, na kterých plán běží. Každá znamená něco jiného a plete se to i zkušeným lidem.
+Když v kraji spadne síť, z dálky to působí jako jedna věc: nikdo nic neví. Ve skutečnosti se mohly přetrhnout dvě různé nitky. Jedna vede od [plánu](/slovnik/#plan) k Amiře. Druhá spojuje servery, na kterých plán běží. Každá znamená něco jiného a plete se to i zkušeným lidem.
 
-Když se přetrhne první, nedá se doložit, že Amira měla kudy odpovědět. Tady platí, že [neznámo se nepočítá jako ticho](/grand-finale/pravidla/neznamy-stav/), a plán se zastaví. Jak takový den vypadá, ukazuje [příběh novináře Tomáše](/grand-finale/pro-koho/novinari/). Když se přetrhne druhá, může být všechno ostatní jasné, ale stroje si o tom nerozumějí. Jeden má novější zápisy, druhý starší a třetí se neozývá vůbec.
+Když se přetrhne první, nedá se doložit, že Amira měla kudy odpovědět. Tady platí, že [neznámo se nepočítá jako ticho](/pravidla/neznamy-stav/), a plán se zastaví. Jak takový den vypadá, ukazuje [příběh novináře Tomáše](/pro-koho/novinari/). Když se přetrhne druhá, může být všechno ostatní jasné, ale stroje si o tom nerozumějí. Jeden má novější zápisy, druhý starší a třetí se neozývá vůbec.
 
 Amira jezdí s humanitárním konvojem a její plán potká právě tento druhý případ. Láká tu jednoduché řešení: ať rozhodne ten server, který zrovna běží. Jenže osamocený stroj neví, co mu chybí. Třeba někde leží podpis, který všechno ruší, a on ho jen nevidí. Proto je v plánu pravidlo, že sám nerozhodne žádný."""
 id = "article-why"
@@ -136,11 +136,11 @@ title = "Dva různé výpadky, které vypadají stejně"
 
 [[extra.article.sections]]
 body = """
-Amiřin plán má tři servery a potřebuje [shodu na stejném stavu](/grand-finale/pravidla/shoda-uzlu/) aspoň od dvou. Číslo samo nic nezaručí. Tři počítače na základně zmizí při jedné evakuaci. Tři servery v jednom městě odřízne jeden přetržený kabel. Když o rozmístění přemýšlíš, ptej se u každé dvojice: co by je mohlo vypnout obě zároveň? A nestav žádný v místě, kde pracuješ, protože právě tam spojení padá nejspíš.
+Amiřin plán má tři servery a potřebuje [shodu na stejném stavu](/pravidla/shoda-uzlu/) aspoň od dvou. Číslo samo nic nezaručí. Tři počítače na základně zmizí při jedné evakuaci. Tři servery v jednom městě odřízne jeden přetržený kabel. Když o rozmístění přemýšlíš, ptej se u každé dvojice: co by je mohlo vypnout obě zároveň? A nestav žádný v místě, kde pracuješ, protože právě tam spojení padá nejspíš.
 
-Servery se také mají lišit tím, kdo se o ně stará. Jestli má ke všem klíče jeden správce, rozhoduje ve skutečnosti on. Provoz [vlastních nezávislých serverů](/grand-finale/funkce/samohostovani/) je zatím návrh, dnes jsou všechny tři jen simulované. Úvaha o nich se ale vyplatí už teď, protože je to spíš otázka lidí než techniky.
+Servery se také mají lišit tím, kdo se o ně stará. Jestli má ke všem klíče jeden správce, rozhoduje ve skutečnosti on. Provoz [vlastních nezávislých serverů](/funkce/samohostovani/) je zatím návrh, dnes jsou všechny tři jen simulované. Úvaha o nich se ale vyplatí už teď, protože je to spíš otázka lidí než techniky.
 
-Pak jsou tu časy. Vzorová [výzva](/grand-finale/slovnik/#challenge) vychází jednou za 14 dní a [okno](/grand-finale/slovnik/#window) na odpověď je 7 dní. Na to, aby někdo poznal, že konvoj nedorazil na místo, je to nesmyslně pomalé. Takový plán se hodí na jiný úkol: komu připadnou tvoje zprávy a podklady, když budeš mimo dosah opravdu dlouho. Pravidelná hlášení z cesty musí běžet vedle něj, u lidí s vysílačkou."""
+Pak jsou tu časy. Vzorová [výzva](/slovnik/#challenge) vychází jednou za 14 dní a [okno](/slovnik/#window) na odpověď je 7 dní. Na to, aby někdo poznal, že konvoj nedorazil na místo, je to nesmyslně pomalé. Takový plán se hodí na jiný úkol: komu připadnou tvoje zprávy a podklady, když budeš mimo dosah opravdu dlouho. Pravidelná hlášení z cesty musí běžet vedle něj, u lidí s vysílačkou."""
 id = "article-setup"
 title = "Tři servery nejsou tři, když visí na jednom drátu"
 
@@ -148,29 +148,29 @@ title = "Tři servery nejsou tři, když visí na jednom drátu"
 body = """
 Amira 7 dní neodpověděla, i když cesty k ní podle hlášení fungovaly. Ana a Ben podepsali, že ji nezastihli. Na řadě jsou servery a zrovna teď se mezi nimi rozpadne síť. Server A vidí všechno. Server B podepíše starší stav, jako kdyby četl včerejší noviny. Server C mlčí. Zbývá jediný použitelný hlas.
 
-[Kolo shody](/grand-finale/udalosti/kolo-shody-uzlu/) má svůj termín, 1 den. Když uplyne bez výsledku, nic se nepředá a otevře se druhé, poslední kolo. Mezitím se spojení obnoví. Servery si doplní, co jim chybělo, a do 1 hodiny dva z nich podepíšou totéž. Teprve teď začne [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin. [Odvolání](/grand-finale/slovnik/#stand-down) nepřijde a proběhne simulované předání vymyšleného dokumentu editorovi a právníkovi.
+[Kolo shody](/udalosti/kolo-shody-uzlu/) má svůj termín, 1 den. Když uplyne bez výsledku, nic se nepředá a otevře se druhé, poslední kolo. Mezitím se spojení obnoví. Servery si doplní, co jim chybělo, a do 1 hodiny dva z nich podepíšou totéž. Teprve teď začne [ochranná lhůta](/slovnik/#hold) 24 hodin. [Odvolání](/slovnik/#stand-down) nepřijde a proběhne simulované předání vymyšleného dokumentu editorovi a právníkovi.
 
-Všimni si, co zdržení Amiře přineslo. Po celou dobu obou kol i lhůty mohla všechno zastavit jedním podpisem. Porucha jí čas na rozhodnutí nevzala, spíš přidala. [Pusť si to v simulaci](/grand-finale/simulace/obnova-po-ztrate-spojeni/) a sleduj, kdy se který server vrátí. [Simulátor](/grand-finale/funkce/simulator/) dá při každém přehrání stejný výsledek, takže se o něm dá v týmu mluvit jako o mapě, ne jako o dojmu."""
+Všimni si, co zdržení Amiře přineslo. Po celou dobu obou kol i lhůty mohla všechno zastavit jedním podpisem. Porucha jí čas na rozhodnutí nevzala, spíš přidala. [Pusť si to v simulaci](/simulace/obnova-po-ztrate-spojeni/) a sleduj, kdy se který server vrátí. [Simulátor](/funkce/simulator/) dá při každém přehrání stejný výsledek, takže se o něm dá v týmu mluvit jako o mapě, ne jako o dojmu."""
 id = "article-course"
 title = "Jeden hlas nestačí, a tak se čeká"
 
 [[extra.article.sections]]
 body = """
-Síť se nemusí obnovit včas. Když se servery neshodnou ani ve druhém kole, plán se zastaví a sám už nepokračuje. V oblasti, kde spojení chybí dlouho, je to pravděpodobný konec, ne výjimka. Materiál pak nedostane nikdo, ani když by měl. Podobný případ, kdy dva servery zůstanou vypnuté úplně, rozebírá [scénář](/grand-finale/slovnik/#scenario) o [shodě, které nejde dosáhnout](/grand-finale/scenare/nedosazena-shoda-uzlu/). S oběma konci počítej předem a urči člověka, který v tu chvíli převezme rozhodování.
+Síť se nemusí obnovit včas. Když se servery neshodnou ani ve druhém kole, plán se zastaví a sám už nepokračuje. V oblasti, kde spojení chybí dlouho, je to pravděpodobný konec, ne výjimka. Materiál pak nedostane nikdo, ani když by měl. Podobný případ, kdy dva servery zůstanou vypnuté úplně, rozebírá [scénář](/slovnik/#scenario) o [shodě, které nejde dosáhnout](/scenare/nedosazena-shoda-uzlu/). S oběma konci počítej předem a urči člověka, který v tu chvíli převezme rozhodování.
 
-Druhá slabina je v měření cest. Hlídání může ohlásit, že SMS brána běží, přestože v celém údolí někdo vypnul mobilní síť. Plán takové ticho započítá, protože o údolí neví. Co se dá o cestě zjistit a co ne, popisuje [hlídání poskytovatelů](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/). Zbytek musí vědět [přátelé](/grand-finale/slovnik/#friend). Kdo ví o vypnuté síti, nemusí s podpisem spěchat. Když se dva podpisy nesejdou, plán se zastaví.
+Druhá slabina je v měření cest. Hlídání může ohlásit, že SMS brána běží, přestože v celém údolí někdo vypnul mobilní síť. Plán takové ticho započítá, protože o údolí neví. Co se dá o cestě zjistit a co ne, popisuje [hlídání poskytovatelů](/konektory/detekce/pozorovatel-zdravi-poskytovatele/). Zbytek musí vědět [přátelé](/slovnik/#friend). Kdo ví o vypnuté síti, nemusí s podpisem spěchat. Když se dva podpisy nesejdou, plán se zastaví.
 
-Nejčastější potíž ale není porucha, je to nedorozumění. [Shoda serverů](/grand-finale/slovnik/#node-agreement) zní důležitě, a tak ji lidé čtou jako zprávu o Amiře. Je to jen zpráva o tom, že dva stroje mají stejné zápisy. Co se s ní děje, z nich nevyčteš."""
+Nejčastější potíž ale není porucha, je to nedorozumění. [Shoda serverů](/slovnik/#node-agreement) zní důležitě, a tak ji lidé čtou jako zprávu o Amiře. Je to jen zpráva o tom, že dva stroje mají stejné zápisy. Co se s ní děje, z nich nevyčteš."""
 id = "article-trouble"
 title = "Kde plán v terénu selže"
 
 [[extra.article.sections]]
 body = """
-Nejčastější chyba při výběru přátel je vzít ty nejbližší, tedy lidi ze stejného auta. Když konvoj ztratí signál, ztratí ho i oni a podepsat nemohou nic. Amira potřebuje někoho na základně, někoho v ústředí a někoho úplně mimo organizaci. Každý uvidí jiný kousek. Co od nich plán čeká a co ne, si s nimi projdi podle [lekce o lidech, kterým věříš](/grand-finale/akademie/duveryhodni-lide/).
+Nejčastější chyba při výběru přátel je vzít ty nejbližší, tedy lidi ze stejného auta. Když konvoj ztratí signál, ztratí ho i oni a podepsat nemohou nic. Amira potřebuje někoho na základně, někoho v ústředí a někoho úplně mimo organizaci. Každý uvidí jiný kousek. Co od nich plán čeká a co ne, si s nimi projdi podle [lekce o lidech, kterým věříš](/akademie/duveryhodni-lide/).
 
 Se základnou vyjasni pořadí. Když konvoj zmešká hlášení, platí bezpečnostní postup organizace, a to hned. Na plán se nečeká a nikdo se na něj nevymlouvá. Řekni to i opačně: když je plán v klidu, neznamená to, že je v klidu Amira. Mezi dvěma výzvami se plán na nic neptá.
 
-S rodinou mluv o tom, co nebude vědět. Síť v oblasti padá běžně a zastavený plán je v takovém týdnu normální stav. Domluvte se, který člověk z organizace jim zavolá a jak často, i když nebude co oznámit. Plán jim nic nepošle, ani když se zastaví. Pravidelné „nic nového nevíme“ unese rodina lépe než ticho. A pověz jim ještě jedno: i [pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/) plán zastaví, dokud se nic nepředalo."""
+S rodinou mluv o tom, co nebude vědět. Síť v oblasti padá běžně a zastavený plán je v takovém týdnu normální stav. Domluvte se, který člověk z organizace jim zavolá a jak často, i když nebude co oznámit. Plán jim nic nepošle, ani když se zastaví. Pravidelné „nic nového nevíme“ unese rodina lépe než ticho. A pověz jim ještě jedno: i [pozdní odpověď](/scenare/pozdni-odpoved/) plán zastaví, dokud se nic nepředalo."""
 id = "article-people"
 title = "Základna, kolegové a rodina"
 
@@ -180,7 +180,7 @@ Dnes je všechno jen simulace: smyšlená Amira, smyšlený konvoj a servery, me
 
 Jestli taková pravidla teprve vznikají, pomůže síť neziskových organizací [GISF](https://gisf.ngo/), která zveřejňuje příručky k bezpečnosti humanitární práce. Občané Česka mohou cestu nahlásit v systému ministerstva zahraničí [DROZD](https://drozd.mzv.gov.cz/), ať ví, koho má v zemi při mimořádné události kontaktovat. Dohodni se nejdřív s organizací, co se má do registrace napsat. Když se v konfliktu ztratí spojení mezi příbuznými, hledá je a znovu spojuje [služba Červeného kříže pro rodiny](https://www.icrc.org/en/what-we-do/reconnecting-families). Dej ten odkaz rodině, ne jen sobě.
 
-Plánu zůstává úzký úkol: aby o předání tvých zpráv nerozhodl jeden odříznutý počítač. Jak na tom dnes jsme a co je teprve návrh, říká stránka o [spolupráci serverů](/grand-finale/architektura/distribuovana-koordinace/). Další případy neshody a obnovy sbírá téma [servery se musí shodnout](/grand-finale/temata/shoda-serveru/)."""
+Plánu zůstává úzký úkol: aby o předání tvých zpráv nerozhodl jeden odříznutý počítač. Jak na tom dnes jsme a co je teprve návrh, říká stránka o [spolupráci serverů](/architektura/distribuovana-koordinace/). Další případy neshody a obnovy sbírá téma [servery se musí shodnout](/temata/shoda-serveru/)."""
 id = "article-elsewhere"
 title = "Na koho se obrátit, když nejde o servery"
 

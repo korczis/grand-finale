@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "stalking"
-inputs = ["Podepsané SOS vázané na [plán](/grand-finale/slovnik/#plan) a tento [cyklus](/grand-finale/slovnik/#cycle)", "Souhlas dvou ze tří serverů", "Nulová [ochranná lhůta](/grand-finale/slovnik/#hold), protože upozornění nic nepředává"]
+inputs = ["Podepsané SOS vázané na [plán](/slovnik/#plan) a tento [cyklus](/slovnik/#cycle)", "Souhlas dvou ze tří serverů", "Nulová [ochranná lhůta](/slovnik/#hold), protože upozornění nic nepředává"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Pronásledování: žádost o pomoc a deník u tebe – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá…"
 og_image = "social/cs/use-case-stalking.jpg"
-outcome = "Dva ze tří serverů se shodnou a sestra Iva dostane simulované upozornění: Nikola požádala o pomoc a příčina není známá. [Deník](/grand-finale/slovnik/#evidence-log) plán nemá a nikam ho neposílá."
+outcome = "Dva ze tří serverů se shodnou a sestra Iva dostane simulované upozornění: Nikola požádala o pomoc a příčina není známá. [Deník](/slovnik/#evidence-log) plán nemá a nikam ho neposílá."
 path = "scenare/pronasledovani/"
 readers = ["living-alone"]
 recipients = "Jen sestra Iva. Po SOS dostane jedinou zprávu: Nikola požádala o pomoc a příčina není známá. Deník ani nic z něj nedostane nikdo, protože ho plán nemá. Dnes je to simulace a nic se neposílá."
@@ -108,9 +108,9 @@ q = "Co když se servery neshodnou?"
 
 [[extra.article.sections]]
 body = """
-O tomhle běhu se rozhodne ve chvíli, kdy plán kontroluje Nikolino SOS. Je to krátké prohlášení podepsané jejím klíčem. Plán ověří dvě věci: že klíč je její a že prohlášení je [vázané na tento plán a tento cyklus](/grand-finale/pravidla/vazba-dukazu/). Obojí platí, takže SOS se počítá. Plán nečeká na konec [okna](/grand-finale/slovnik/#window), které by trvalo 7 dní. Hned se zeptá serverů.
+O tomhle běhu se rozhodne ve chvíli, kdy plán kontroluje Nikolino SOS. Je to krátké prohlášení podepsané jejím klíčem. Plán ověří dvě věci: že klíč je její a že prohlášení je [vázané na tento plán a tento cyklus](/pravidla/vazba-dukazu/). Obojí platí, takže SOS se počítá. Plán nečeká na konec [okna](/slovnik/#window), které by trvalo 7 dní. Hned se zeptá serverů.
 
-Proč na cyklu tolik záleží? Protože podepsanou žádost o pomoc jde snadno zkopírovat. Kdo viděl staré Nikolino SOS nebo SOS pro pozdější cyklus, mohl by ho jinak poslat znovu, kdy by chtěl, a spustit poplach jejím jménem. Vazba na jeden cyklus starému SOS bere cenu. Odmítnutý běh ukazuje právě tohle: SOS vázané na další cyklus se odmítne a nestane se nic. Stejný druh SOS používá Mai na [večerní cestě domů](/grand-finale/scenare/vecerni-cesta-domu/).
+Proč na cyklu tolik záleží? Protože podepsanou žádost o pomoc jde snadno zkopírovat. Kdo viděl staré Nikolino SOS nebo SOS pro pozdější cyklus, mohl by ho jinak poslat znovu, kdy by chtěl, a spustit poplach jejím jménem. Vazba na jeden cyklus starému SOS bere cenu. Odmítnutý běh ukazuje právě tohle: SOS vázané na další cyklus se odmítne a nestane se nic. Stejný druh SOS používá Mai na [večerní cestě domů](/scenare/vecerni-cesta-domu/).
 
 Tenhle běh rozhoduje ještě jedna věc: bylo to Nikolino vlastní rozhodnutí. Plán si ničeho nevšiml a nehlídá, kdo stojí u dveří divadla. Nepozná, že ji někdo sleduje. Jedná, až když to Nikola řekne, svým klíčem a v tomto cyklu. Do té doby čeká stejně tiše jako kterýkoli jiný den."""
 id = "article-point"
@@ -118,9 +118,9 @@ title = "Podpis, který patří tomuto cyklu"
 
 [[extra.article.sections]]
 body = """
-Plán otevřel cyklus v pondělí ráno. Další den Nikola zapsala do deníku další setkání a poslala SOS. Plán [ověřil podpis](/grand-finale/funkce/overeni-dukazu/), zapsal ho a otevřel kolo pro [tři servery](/grand-finale/pravidla/shoda-uzlu/). Do hodiny servery A a B potvrdily stejné důkazy. Zpráva pro Ivu nemá žádné čekání, protože nic nepředává, a tak vznikla hned.
+Plán otevřel cyklus v pondělí ráno. Další den Nikola zapsala do deníku další setkání a poslala SOS. Plán [ověřil podpis](/funkce/overeni-dukazu/), zapsal ho a otevřel kolo pro [tři servery](/pravidla/shoda-uzlu/). Do hodiny servery A a B potvrdily stejné důkazy. Zpráva pro Ivu nemá žádné čekání, protože nic nepředává, a tak vznikla hned.
 
-Všimni si, co plán neudělal. Neotevřel deník, protože to neumí: deník je u Nikoly a plán z něj nemá nic, ani shrnutí, ani otisk. SOS vede ke zprávě a zpráva je [samostatný účinek s vlastními podmínkami](/grand-finale/funkce/samostatne-podminky-ucinku/). Žádost o pomoc se nikdy nezmění v předání důkazů.
+Všimni si, co plán neudělal. Neotevřel deník, protože to neumí: deník je u Nikoly a plán z něj nemá nic, ani shrnutí, ani otisk. SOS vede ke zprávě a zpráva je [samostatný účinek s vlastními podmínkami](/funkce/samostatne-podminky-ucinku/). Žádost o pomoc se nikdy nezmění v předání důkazů.
 
 Samotná zpráva má pevná slova. Říká, že Nikola poslala ověřenou žádost o pomoc a že příčina není známá. Neuvádí místo, čas setkání ani žádného člověka. Nikola do ní na poslední chvíli nic nepřipíše, protože co smí zpráva říct, určuje plán, který podepsala. Stejná slova by Iva dostala, i kdyby SOS přišlo uprostřed noci nebo z jiného města."""
 id = "article-reasons"
@@ -128,9 +128,9 @@ title = "Co plán s SOS udělal"
 
 [[extra.article.sections]]
 body = """
-Iva dostala jedinou zprávu: Nikola přes plán požádala o pomoc a příčina není známá. Nic víc. Nedozvěděla se, co se stalo, kde, ani kdo ten člověk je. Iva je Nikolin [vybraný bezpečný kontakt](/grand-finale/funkce/duveryhodne-kontakty/), ne vyšetřovatelka, a plán s ní tak jedná. Co udělá dál, jestli Nikole zavolá, přijede, nebo s ní půjde na policii, si domluvily mezi sebou.
+Iva dostala jedinou zprávu: Nikola přes plán požádala o pomoc a příčina není známá. Nic víc. Nedozvěděla se, co se stalo, kde, ani kdo ten člověk je. Iva je Nikolin [vybraný bezpečný kontakt](/funkce/duveryhodne-kontakty/), ne vyšetřovatelka, a plán s ní tak jedná. Co udělá dál, jestli Nikole zavolá, přijede, nebo s ní půjde na policii, si domluvily mezi sebou.
 
-Ana, Ben a Cyril v tomhle běhu neviděli nic. V plánu jsou kvůli jiné cestě, té pro ticho, a ta se vůbec nerozběhla. I kdyby se rozběhla, jejich podpisy by plán jen zastavily. Ani člověk, který Nikolu sleduje, se z plánu nic nedozvěděl: zpráva nejde nikomu dalšímu a nic se nezveřejní. Karel, který bydlí sám, používá plán na klidnější věc, na krátkou otázku jednou za čas. Jak, ukazuje stránka pro [lidi, kteří žijí sami](/grand-finale/pro-koho/ziju-sam/).
+Ana, Ben a Cyril v tomhle běhu neviděli nic. V plánu jsou kvůli jiné cestě, té pro ticho, a ta se vůbec nerozběhla. I kdyby se rozběhla, jejich podpisy by plán jen zastavily. Ani člověk, který Nikolu sleduje, se z plánu nic nedozvěděl: zpráva nejde nikomu dalšímu a nic se nezveřejní. Karel, který bydlí sám, používá plán na klidnější věc, na krátkou otázku jednou za čas. Jak, ukazuje stránka pro [lidi, kteří žijí sami](/pro-koho/ziju-sam/).
 
 Sama Nikola si může v záznamu přečíst, že plán její SOS přijal. Neposlal jí další otázku a nechtěl vysvětlení. Žádost o pomoc nemusí programu zdůvodňovat. Komu řekne víc a kdy, zůstává na ní."""
 id = "article-seen"
@@ -138,23 +138,23 @@ title = "Co se dozvěděla Iva"
 
 [[extra.article.sections]]
 body = """
-Ticho má v tomhle plánu schválně jen slabou roli. Kdyby Nikola 7 dní mlčela, zatímco aspoň dvě ze tří cest k ní prokazatelně fungovaly, plán by se zeptal Any, Bena a Cyrila. Kdyby dva z nich podepsali, že ji nezastihli, plán by se jen zastavil a čekal na Nikolu. Iva by nedostala nic a deník by zůstal u Nikoly. Kdyby ji naopak jeden z [přátel](/grand-finale/slovnik/#friend) zastihl, cyklus by se zavřel. Plán jedná jen na podepsané SOS.
+Ticho má v tomhle plánu schválně jen slabou roli. Kdyby Nikola 7 dní mlčela, zatímco aspoň dvě ze tří cest k ní prokazatelně fungovaly, plán by se zeptal Any, Bena a Cyrila. Kdyby dva z nich podepsali, že ji nezastihli, plán by se jen zastavil a čekal na Nikolu. Iva by nedostala nic a deník by zůstal u Nikoly. Kdyby ji naopak jeden z [přátel](/slovnik/#friend) zastihl, cyklus by se zavřel. Plán jedná jen na podepsané SOS.
 
-Opačná změna je padělané SOS. Když ho podepíše cizí klíč nebo je vázané na jiný cyklus, odmítne se a [důvod odmítnutí](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/) se zapíše. V odmítnutém běhu navíc chybí zprávy o cestách. Na konci okna proto plán ticho neprokáže a zastaví se v [neznámém stavu](/grand-finale/pravidla/neznamy-stav/). Iva se nic nedozví. Oba běhy si můžeš přehrát v [simulaci](/grand-finale/simulace/pronasledovani/).
+Opačná změna je padělané SOS. Když ho podepíše cizí klíč nebo je vázané na jiný cyklus, odmítne se a [důvod odmítnutí](/zpetna-vazba/vysvetlene-odmitnuti/) se zapíše. V odmítnutém běhu navíc chybí zprávy o cestách. Na konci okna proto plán ticho neprokáže a zastaví se v [neznámém stavu](/pravidla/neznamy-stav/). Iva se nic nedozví. Oba běhy si můžeš přehrát v [simulaci](/simulace/pronasledovani/).
 
-Třetí změna je tišší. Kdyby Nikola během týdne jen odpověděla na [výzvu](/grand-finale/slovnik/#challenge) a SOS neposlala, cyklus by se zavřel jako potvrzený. Iva by se nic nedozvěděla. Běžná odpověď není žádost o pomoc a plán jednu nikdy nečte jako druhou."""
+Třetí změna je tišší. Kdyby Nikola během týdne jen odpověděla na [výzvu](/slovnik/#challenge) a SOS neposlala, cyklus by se zavřel jako potvrzený. Iva by se nic nedozvěděla. Běžná odpověď není žádost o pomoc a plán jednu nikdy nečte jako druhou."""
 id = "article-otherwise"
 title = "Co se nestane ani po týdnu ticha"
 
 [[extra.article.sections]]
 body = """
-Deník si veď tam, kde ho vedeš teď, a piš ho tak, jak ho později bude potřebovat policie nebo advokát: datum, čas, co se stalo, kdo to viděl. Plán nic z toho nenahradí. Dává ti jen způsob, jak říct „teď potřebuju pomoc“, který nejde napodobit starou zprávou. Co podpis dokazuje a co nikdy, vysvětluje téma [důkazy](/grand-finale/temata/dukazy-a-podpisy/).
+Deník si veď tam, kde ho vedeš teď, a piš ho tak, jak ho později bude potřebovat policie nebo advokát: datum, čas, co se stalo, kdo to viděl. Plán nic z toho nenahradí. Dává ti jen způsob, jak říct „teď potřebuju pomoc“, který nejde napodobit starou zprávou. Co podpis dokazuje a co nikdy, vysvětluje téma [důkazy](/temata/dukazy-a-podpisy/).
 
-Deník Ivě neposílej přes plán; plán ho nemá. Jestli ho jednou má číst, rozhodneš o tom ty, osobně. Domluv se s Ivou, co zpráva znamená: ne že se něco stalo, jen že jsi požádal o pomoc. A domluvte se, co pak udělá. S tím rozhovorem pomůže lekce o [příjemci a o tom, kdo má kontrolu](/grand-finale/akademie/prijemce-a-kontrola/).
+Deník Ivě neposílej přes plán; plán ho nemá. Jestli ho jednou má číst, rozhodneš o tom ty, osobně. Domluv se s Ivou, co zpráva znamená: ne že se něco stalo, jen že jsi požádal o pomoc. A domluvte se, co pak udělá. S tím rozhovorem pomůže lekce o [příjemci a o tom, kdo má kontrolu](/akademie/prijemce-a-kontrola/).
 
 Promysli i to, kdo další by měl vědět. Bezpečný kontakt je schválně jeden člověk, aby zpráva šla někomu, kdo už příběh zná. Jestli chceš, aby se za tebe zaručili i přátelé, uveď je v plánu a řekni jim, o co je plán může požádat. Jméno člověka, který tě sleduje, se z plánu nedozví nikdo.
 
-Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](https://digital-strategy.ec.europa.eu/en/policies/112). Dnes plán běží jen jako simulace. Jeho [adaptéry](/grand-finale/slovnik/#adapter) jsou nečinné a běh skončí prvním [účinkem](/grand-finale/slovnik/#action)."""
+Pamatuj na hranice. Plán nepozná, kdo tě sleduje, nikoho nezastaví a nikomu nezavolá. Když jsi v nebezpečí právě teď, zavolej na [linku tísňového volání](https://digital-strategy.ec.europa.eu/en/policies/112). Dnes plán běží jen jako simulace. Jeho [adaptéry](/slovnik/#adapter) jsou nečinné a běh skončí prvním [účinkem](/slovnik/#action)."""
 id = "article-yours"
 title = "Jak si vést vlastní záznam"
 

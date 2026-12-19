@@ -83,9 +83,9 @@ q = "Mám svědkovi říct, kdo jsou ostatní?"
 body = """
 Ondra a Lea spolu chodili do školy. Dnes žijí každý v jiném městě a nemají společné známé, peníze ani práci. Proto je Lea dobrá svědkyně. A ze stejného důvodu o Ondrovi skoro nic neví. Nepozná, že je na dovolené, že má nové číslo nebo že se přestěhoval.
 
-Kdyby přišla žádost [plánu](/grand-finale/slovnik/#plan), začínala by od nuly. Vytočila by číslo, nikdo by to nevzal, a tím by její možnosti skončily. Podpis „nezastihla jsem ho“ by byl pravdivý, a přitom by neříkal skoro nic. Nezávislost bez kontaktu je jen razítko.
+Kdyby přišla žádost [plánu](/slovnik/#plan), začínala by od nuly. Vytočila by číslo, nikdo by to nevzal, a tím by její možnosti skončily. Podpis „nezastihla jsem ho“ by byl pravdivý, a přitom by neříkal skoro nic. Nezávislost bez kontaktu je jen razítko.
 
-Pomůže obyčejný zvyk. Ti dva si můžou volat třeba každou první neděli v měsíci a mluvit o čemkoli kromě plánu. Lea pak ví, kdy je pro Ondru ticho normální, zná jeho hlas a má v ruce víc než jedno číslo. V běžném týdnu ji to nestojí nic. Plán se jí nezeptá, dokud Ondra odpovídá, a co přesně po ní jednou bude chtít, popisuje [role nezávislého svědka](/grand-finale/lide/nezavisly-svedek/)."""
+Pomůže obyčejný zvyk. Ti dva si můžou volat třeba každou první neděli v měsíci a mluvit o čemkoli kromě plánu. Lea pak ví, kdy je pro Ondru ticho normální, zná jeho hlas a má v ruce víc než jedno číslo. V běžném týdnu ji to nestojí nic. Plán se jí nezeptá, dokud Ondra odpovídá, a co přesně po ní jednou bude chtít, popisuje [role nezávislého svědka](/lide/nezavisly-svedek/)."""
 id = "article-day"
 title = "Kdo stojí stranou, vidí méně"
 
@@ -93,19 +93,19 @@ title = "Kdo stojí stranou, vidí méně"
 body = """
 Téhle otázce se lidé vyhýbají, protože zní ošklivě. Nejde ale o to, že by tvůj bratr lhal. Jde o to, že mu jednou někdo může nevěřit. Podepíše, že tě nezastihl, dostane archiv a zbytek rodiny si spojí dvě a dvě. Svědek chrání i jeho, protože pak nestojí všechno na slově člověka, který z toho něco má.
 
-Ptej se na obě strany. Někdo získá, když se věci předají. Jiný získá, když se nepředají: bývalý šéf, konkurent, příbuzný, o kterém se v dopisech nepíše hezky. Dobrý svědek nemá důvod pospíchat ani zdržovat. [Blízký přítel](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) tě pozná líp, [listina od úřadu](/grand-finale/konektory/detekce/overeni-pravniho-dokumentu/) zase nezávisí na ničí náladě, ale neřekne nic o dnešku. Svědek je mezi nimi.
+Ptej se na obě strany. Někdo získá, když se věci předají. Jiný získá, když se nepředají: bývalý šéf, konkurent, příbuzný, o kterém se v dopisech nepíše hezky. Dobrý svědek nemá důvod pospíchat ani zdržovat. [Blízký přítel](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) tě pozná líp, [listina od úřadu](/konektory/detekce/overeni-pravniho-dokumentu/) zase nezávisí na ničí náladě, ale neřekne nic o dnešku. Svědek je mezi nimi.
 
-A teď důležitý háček. V dnešní simulaci je svědek jeden z [přátel](/grand-finale/slovnik/#friend). Když stačí dva podpisy ze tří, můžou dva ostatní rozhodnout bez něj a jeho hlas nikdo nepostrádá. Nutný je jen tehdy, když [pravidlo plánu chce podpisy všech](/grand-finale/scenare/opatrna-politika/). Zaplatíš za to tím, že jediné opomenutí kohokoli z nich všechno zastaví."""
+A teď důležitý háček. V dnešní simulaci je svědek jeden z [přátel](/slovnik/#friend). Když stačí dva podpisy ze tří, můžou dva ostatní rozhodnout bez něj a jeho hlas nikdo nepostrádá. Nutný je jen tehdy, když [pravidlo plánu chce podpisy všech](/scenare/opatrna-politika/). Zaplatíš za to tím, že jediné opomenutí kohokoli z nich všechno zastaví."""
 id = "article-choose"
 title = "Komu by tvoje ticho něco přineslo?"
 
 [[extra.article.sections]]
 body = """
-V jednom vzorovém plánu na tomhle webu dostane podklady redaktor a právník. Komu by sis při skládání takového plánu řekl o [svědectví](/grand-finale/slovnik/#attestation)? Nejspíš tomu právníkovi. Je pečlivý, mlčí a věříš mu. Jenže pak svým podpisem pomáhá k předání něčeho, co sám dostane. Nikdo mu nemusí nic vyčítat, a stejně už nezávislý není.
+V jednom vzorovém plánu na tomhle webu dostane podklady redaktor a právník. Komu by sis při skládání takového plánu řekl o [svědectví](/slovnik/#attestation)? Nejspíš tomu právníkovi. Je pečlivý, mlčí a věříš mu. Jenže pak svým podpisem pomáhá k předání něčeho, co sám dostane. Nikdo mu nemusí nic vyčítat, a stejně už nezávislý není.
 
-Plán na to neupozorní. Přátele a [příjemce](/grand-finale/lide/prijemce/) vede zvlášť a nepozná, že je to tentýž člověk. Nezeptá se ani za rok, když se věci změní samy. Bývalá kolegyně nastoupí do redakce, která má balík dostat. Svědek si začne něco s tvým bratrem. V den podpisu bylo všechno v pořádku, dnes není, a v plánu se přitom nezměnilo ani písmeno.
+Plán na to neupozorní. Přátele a [příjemce](/lide/prijemce/) vede zvlášť a nepozná, že je to tentýž člověk. Nezeptá se ani za rok, když se věci změní samy. Bývalá kolegyně nastoupí do redakce, která má balík dostat. Svědek si začne něco s tvým bratrem. V den podpisu bylo všechno v pořádku, dnes není, a v plánu se přitom nezměnilo ani písmeno.
 
-Všimneš si toho jedině porovnáním jmen. Dělej to ve chvíli, kdy plán stejně otevíráš, a [novou verzi podepiš](/grand-finale/pravidla/autorizovana-revize/) až po něm. Svědka popros, ať ti podobnou změnu ohlásí sám. Když to udělá, je to nejlepší důkaz, že jsi vybral dobře. A kdyby se to ukázalo uprostřed běhu, nic neopravuj potají: odpověz na [výzvu](/grand-finale/slovnik/#challenge) sám a jména vyměň v klidu potom."""
+Všimneš si toho jedině porovnáním jmen. Dělej to ve chvíli, kdy plán stejně otevíráš, a [novou verzi podepiš](/pravidla/autorizovana-revize/) až po něm. Svědka popros, ať ti podobnou změnu ohlásí sám. Když to udělá, je to nejlepší důkaz, že jsi vybral dobře. A kdyby se to ukázalo uprostřed běhu, nic neopravuj potají: odpověz na [výzvu](/slovnik/#challenge) sám a jména vyměň v klidu potom."""
 id = "article-trouble"
 title = "Právník na dvou seznamech"
 
@@ -115,7 +115,7 @@ Skutečný svědek dnes nic nepodepíše, celý plán je simulace. Papír a tuž
 
 Pak ho pozvi na oběd. Neříkej mu, co v plánu je, ale řekni mu, že je to citlivé a že se ho jednou někdo může vyptávat. Má právo vědět, do čeho jde, a má právo odmítnout.
 
-Nakonec si pusť [předání Janina archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a všímej si jen jmen. Ana, Ben a Cyril podepisují, bratr dostává. Nikdo není na obou stranách. Zkus do toho děje dosadit svoje lidi. U které scény by se ostatní začali dívat divně? Tam chybí svědek. O věcech, které potřebují opatrnost i potom, mluví stránka pro [lidi s důvěrnými materiály](/grand-finale/pro-koho/whistlebloweri/)."""
+Nakonec si pusť [předání Janina archivu](/simulace/predani-digitalniho-archivu/) a všímej si jen jmen. Ana, Ben a Cyril podepisují, bratr dostává. Nikdo není na obou stranách. Zkus do toho děje dosadit svoje lidi. U které scény by se ostatní začali dívat divně? Tam chybí svědek. O věcech, které potřebují opatrnost i potom, mluví stránka pro [lidi s důvěrnými materiály](/pro-koho/whistlebloweri/)."""
 id = "article-today"
 title = "Dva sloupce na jednom papíře"
 

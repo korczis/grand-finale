@@ -110,7 +110,7 @@ path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.article.questions]]
-a = "Od plánu ne, dokud se nic nepředává. Řekni mu to ale sám. Kdo nic neví, může zprávu považovat za podvod nebo se polekat. Co k němu přijde a co ne, si můžete spolu přečíst na stránce o [roli příjemce](/grand-finale/lide/prijemce/)."
+a = "Od plánu ne, dokud se nic nepředává. Řekni mu to ale sám. Kdo nic neví, může zprávu považovat za podvod nebo se polekat. Co k němu přijde a co ne, si můžete spolu přečíst na stránce o [roli příjemce](/lide/prijemce/)."
 q = "Dozví se příjemce, že ho mám v plánu?"
 
 [[extra.article.questions]]
@@ -118,7 +118,7 @@ a = "Dnes nikde, protože žádné skutečné věci plán nepřijímá. Simulace
 q = "Kde moje věci leží, než se předají?"
 
 [[extra.article.questions]]
-a = "V simulaci ne. Každý účinek má stálé označení, a i když se servery rozpadnou a zase spojí, [zapíše se právě jednou](/grand-finale/scenare/obnova-po-ztrate-spojeni/). U skutečných služeb to bude těžší slib: zprávu, kterou pošta doručí dvakrát, plán nevidí."
+a = "V simulaci ne. Každý účinek má stálé označení, a i když se servery rozpadnou a zase spojí, [zapíše se právě jednou](/scenare/obnova-po-ztrate-spojeni/). U skutečných služeb to bude těžší slib: zprávu, kterou pošta doručí dvakrát, plán nevidí."
 q = "Může se předání spustit dvakrát?"
 
 [[extra.article.questions]]
@@ -131,7 +131,7 @@ U předání se snadno přemýšlí o sobě: co chci vzkázat, co mám kde ulož
 
 Z té otázky vyrostou tři jednodušší. Kdo všechno to uvidí: jeden člověk, tým, nebo každý? Dá se to později odebrat? A má příjemce dost na to, aby s tím něco svedl? Podle nich se tu vybírá líp než podle toho, jestli jde o soubor, nebo o účet.
 
-Řekněme rovnou i to nepříjemné. V celém seznamu není nic, co by šlo vrátit úplně. Některé přístupy se dají později zrušit, ale co si někdo mezitím přečetl, to už ví. Proto před předáním běží [ochranná lhůta, ve které můžeš všechno zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/). Poslední pohodlná chvíle na změnu názoru je před ní a během ní, ne po ní. Pouhé upozornění ale takovou pojistku nemá. [Zpráva o tom, že se Mai neozvala](/grand-finale/scenare/vecerni-cesta-domu/), odejde v simulaci hned po [shodě serverů](/grand-finale/slovnik/#node-agreement), a proto v ní nesmí být nic, co bys chtěl brát zpátky.
+Řekněme rovnou i to nepříjemné. V celém seznamu není nic, co by šlo vrátit úplně. Některé přístupy se dají později zrušit, ale co si někdo mezitím přečetl, to už ví. Proto před předáním běží [ochranná lhůta, ve které můžeš všechno zastavit](/temata/kdy-jde-vse-zastavit/). Poslední pohodlná chvíle na změnu názoru je před ní a během ní, ne po ní. Pouhé upozornění ale takovou pojistku nemá. [Zpráva o tom, že se Mai neozvala](/scenare/vecerni-cesta-domu/), odejde v simulaci hned po [shodě serverů](/slovnik/#node-agreement), a proto v ní nesmí být nic, co bys chtěl brát zpátky.
 
 Dnes je to celé jen nanečisto. Simulace zapíše vymyšlený dokument do vlastního šuplíku a nikomu nepošle nic."""
 id = "article-why"
@@ -139,45 +139,45 @@ title = "Představ si den poté"
 
 [[extra.article.sections]]
 body = """
-**Něco říct.** Zpráva jen informuje a neotvírá žádné dveře. [E-mail blízkým](/grand-finale/konektory/predani/e-mailova-zprava/) unese souvislosti. [SMS o vyzvednutí](/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/) má jen říct, že něco čeká na známém místě. Pozor na dvě týmové varianty: [zpráva do společného kanálu](/grand-finale/konektory/predani/oznameni-tymu/) jde všem, kdo v něm zrovna jsou, kdežto [upozornění vybraným kolegům](/grand-finale/konektory/predani/upozorneni-tymu/) jen jmenovaným. Simulace zná základ všech zpráv, skutečné odesílání neexistuje.
+**Něco říct.** Zpráva jen informuje a neotvírá žádné dveře. [E-mail blízkým](/konektory/predani/e-mailova-zprava/) unese souvislosti. [SMS o vyzvednutí](/konektory/predani/sms-oznameni-o-vyzvednuti/) má jen říct, že něco čeká na známém místě. Pozor na dvě týmové varianty: [zpráva do společného kanálu](/konektory/predani/oznameni-tymu/) jde všem, kdo v něm zrovna jsou, kdežto [upozornění vybraným kolegům](/konektory/predani/upozorneni-tymu/) jen jmenovaným. Simulace zná základ všech zpráv, skutečné odesílání neexistuje.
 
-**Něco dát.** Příjemce má vlastní kopii a ta je jeho. [Soukromé dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) poslouží doma, [osobní dopisy](/grand-finale/konektory/predani/osobni-dopisy/) patří jednomu čtenáři, [šifrovaný archiv](/grand-finale/konektory/predani/sifrovany-archiv/) se má hodit na citlivý materiál. V simulaci si přehraješ jen předání vymyšleného dokumentu. Dopisy a archiv jsou popsané, ale žádný příklad je nepoužívá, a šifrování hotové není. Nic citlivého sem tedy nepatří.
+**Něco dát.** Příjemce má vlastní kopii a ta je jeho. [Soukromé dokumenty](/konektory/predani/predani-soukromych-dokumentu/) poslouží doma, [osobní dopisy](/konektory/predani/osobni-dopisy/) patří jednomu čtenáři, [šifrovaný archiv](/konektory/predani/sifrovany-archiv/) se má hodit na citlivý materiál. V simulaci si přehraješ jen předání vymyšleného dokumentu. Dopisy a archiv jsou popsané, ale žádný příklad je nepoužívá, a šifrování hotové není. Nic citlivého sem tedy nepatří.
 
-**Někoho pustit dovnitř.** Věc zůstane u tebe a příjemce k ní dostane přístup. Tak mají fungovat [sdílená složka na disku](/grand-finale/konektory/predani/delegace-cloudoveho-disku/) nebo [pozvánka do repozitáře](/grand-finale/konektory/predani/pristup-spolupracovnika/). Přístup půjde odebrat, stažené soubory ne. Obojí je zatím jen návrh a v simulaci to nenajdeš.
+**Někoho pustit dovnitř.** Věc zůstane u tebe a příjemce k ní dostane přístup. Tak mají fungovat [sdílená složka na disku](/konektory/predani/delegace-cloudoveho-disku/) nebo [pozvánka do repozitáře](/konektory/predani/pristup-spolupracovnika/). Přístup půjde odebrat, stažené soubory ne. Obojí je zatím jen návrh a v simulaci to nenajdeš.
 
-**Předat klíče.** Nejcitlivější skupina. Hesla, kódy i tokeny jsou pouhé návrhy a jediná věc se základem v simulaci je [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/).
+**Předat klíče.** Nejcitlivější skupina. Hesla, kódy i tokeny jsou pouhé návrhy a jediná věc se základem v simulaci je [balíček pro obnovu](/konektory/predani/balicek-pro-obnovu/).
 
-**Zveřejnit nebo spustit.** Web, článek, příspěvek, otevřený repozitář, převod domény i automatický postup: samé návrhy. Zveřejnění uvidí kdokoli a [uložení do sítě, odkud nejde mazat](/grand-finale/konektory/predani/obsahove-adresovane-uloziste/), je jeho nejtvrdší podoba."""
+**Zveřejnit nebo spustit.** Web, článek, příspěvek, otevřený repozitář, převod domény i automatický postup: samé návrhy. Zveřejnění uvidí kdokoli a [uložení do sítě, odkud nejde mazat](/konektory/predani/obsahove-adresovane-uloziste/), je jeho nejtvrdší podoba."""
 id = "article-choose"
 title = "Říct, dát, pustit dovnitř, zveřejnit"
 
 [[extra.article.sections]]
 body = """
-Nejlepší kombinace je nenápadná: zpráva řekne, že něco čeká, a obsah leží jinde. Kdo zachytí SMS, dozví se, že existuje dopis, ne co v něm stojí. Podobně spolu drží [příručka k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/) a přístupy. Příručka popisuje, co běží, a na hesla jen odkáže. Když unikne jedna část, druhá tím nepadne.
+Nejlepší kombinace je nenápadná: zpráva řekne, že něco čeká, a obsah leží jinde. Kdo zachytí SMS, dozví se, že existuje dopis, ne co v něm stojí. Podobně spolu drží [příručka k provozu](/konektory/predani/provozni-prirucka-infrastruktury/) a přístupy. Příručka popisuje, co běží, a na hesla jen odkáže. Když unikne jedna část, druhá tím nepadne.
 
 Tři kombinace naopak jen vypadají bezpečně:
 
 - **Archiv a klíč stejnou cestou.** Zámek, ke kterému přiložíš klíč do téže obálky, nic nezamyká.
-- **Dva příjemci pro jistotu.** Zvýšíš šanci, že se to k někomu dostane, a stejně tak i šanci, že to unikne. Pokud má každý vědět něco jiného, je na to [balíček rozdělený podle lidí](/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/).
+- **Dva příjemci pro jistotu.** Zvýšíš šanci, že se to k někomu dostane, a stejně tak i šanci, že to unikne. Pokud má každý vědět něco jiného, je na to [balíček rozdělený podle lidí](/konektory/predani/balicek-pro-vice-prijemcu/).
 - **Zveřejnění jako záloha předání.** Když soukromé předání selže, je potřeba druhý příjemce, ne celý svět.
 
-Počítej také s tím, že dnešní [cyklus](/grand-finale/slovnik/#cycle) končí nejvýš jedním [účinkem](/grand-finale/slovnik/#action). Zpráva hned a dokument později, každý za jiných podmínek, to je zatím jen [záměr](/grand-finale/slovnik/#intent).
+Počítej také s tím, že dnešní [cyklus](/slovnik/#cycle) končí nejvýš jedním [účinkem](/slovnik/#action). Zpráva hned a dokument později, každý za jiných podmínek, to je zatím jen [záměr](/slovnik/#intent).
 
-K té volbě patří i délka lhůty. U Janina archivu, který čeká na jednoho bratra, je [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin. Marek má 72 hodin, protože by se předání dotklo mnoha projektů. Čím víc lidí to zasáhne, tím víc času si nech. U prosté prosby o zavolání by ale dlouhé čekání jen škodilo."""
+K té volbě patří i délka lhůty. U Janina archivu, který čeká na jednoho bratra, je [ochranná lhůta](/slovnik/#hold) 24 hodin. Marek má 72 hodin, protože by se předání dotklo mnoha projektů. Čím víc lidí to zasáhne, tím víc času si nech. U prosté prosby o zavolání by ale dlouhé čekání jen škodilo."""
 id = "article-together"
 title = "Zpráva, obsah a přístup zvlášť"
 
 [[extra.article.sections]]
 body = """
-Nejčastější omyl není únik, ale neporozumění. Otec dostane soubor, který jeho tablet neotevře. Kolegyně dostane popis serverů a netuší, co je naléhavé. Sestra uvidí zprávu od neznámého odesílatele a rozumně ji smaže, protože vypadá jako podvod. [Plán](/grand-finale/slovnik/#plan) v tu chvíli zapíše, že účinek proběhl. O tom, jestli pomohl, neví nic.
+Nejčastější omyl není únik, ale neporozumění. Otec dostane soubor, který jeho tablet neotevře. Kolegyně dostane popis serverů a netuší, co je naléhavé. Sestra uvidí zprávu od neznámého odesílatele a rozumně ji smaže, protože vypadá jako podvod. [Plán](/slovnik/#plan) v tu chvíli zapíše, že účinek proběhl. O tom, jestli pomohl, neví nic.
 
 S tím souvisí stáří. Návod, který platil při podpisu plánu, může za rok posílat nástupce na server, který už neběží. Starý popis je horší než žádný, protože mu člověk věří. Napiš do něj datum a jméno někoho, kdo se v tom vyzná a komu se dá zavolat. Takový řádek často pomůže víc než dalších deset stránek.
 
 Druhý omyl se skrývá v obsahu. Na fotkách jsou cizí děti, v archivu smlouvy třetích lidí, ve starém kódu heslo, na které všichni zapomněli. Ty jsi s předáním souhlasil, oni ne. U soukromého předání to poškodí pár lidí, u zveřejnění to už nikdo neuhlídá. Projdi to předem, dokud stačí mazat.
 
-A pak je tu slovo „odvolatelné“. Svádí k tomu, dát přístup velkoryse a spoléhat, že se pak zase vezme. Jenže kdo to udělá, když právě ty nejsi k zastižení? Ber [odvolání](/grand-finale/slovnik/#stand-down) přístupu jako úklid, ne jako brzdu. Brzda je [tvoje slovo před koncem lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), a tím může být odvolání i obyčejná pozdní odpověď.
+A pak je tu slovo „odvolatelné“. Svádí k tomu, dát přístup velkoryse a spoléhat, že se pak zase vezme. Jenže kdo to udělá, když právě ty nejsi k zastižení? Ber [odvolání](/slovnik/#stand-down) přístupu jako úklid, ne jako brzdu. Brzda je [tvoje slovo před koncem lhůty](/pravidla/ochranna-lhuta-a-odvolani/), a tím může být odvolání i obyčejná pozdní odpověď.
 
-Ještě jedna věc pro ty, kdo předávají citlivé věci. Dokud není hotové [šifrování balíku pro příjemce](/grand-finale/funkce/sifrovany-balik/), mohl by si ho přečíst i ten, kdo by plán provozoval. Skutečný materiál sem proto zatím nedávej."""
+Ještě jedna věc pro ty, kdo předávají citlivé věci. Dokud není hotové [šifrování balíku pro příjemce](/funkce/sifrovany-balik/), mohl by si ho přečíst i ten, kdo by plán provozoval. Skutečný materiál sem proto zatím nedávej."""
 id = "article-trouble"
 title = "Předat neznamená, že to umí použít"
 
@@ -185,9 +185,9 @@ title = "Předat neznamená, že to umí použít"
 body = """
 Začni tím, co nemusí počkat na nás. Pokud jde o účet Google, nastav si [správce neaktivního účtu](https://support.google.com/accounts/answer/3036546). Na zařízeních Apple je to [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). Hesla často vyřeší [nouzový přístup přímo ve správci hesel](https://bitwarden.com/help/emergency-access/). Tyhle cesty fungují dnes a heslo přitom nikomu nediktuješ. Na seznamu ti pak zbude jen to, co žádná služba nepokryje.
 
-Z toho zbytku vezmi jedinou věc a sepiš k ní dvě věty: co to je a co s tím. Když se ti do dvou vět nevejde, je to nejspíš víc předání najednou. Rozhodnout, co je soukromé a co už veřejné, ti pomůže lekce o [příjemci a kontrole](/grand-finale/akademie/prijemce-a-kontrola/).
+Z toho zbytku vezmi jedinou věc a sepiš k ní dvě věty: co to je a co s tím. Když se ti do dvou vět nevejde, je to nejspíš víc předání najednou. Rozhodnout, co je soukromé a co už veřejné, ti pomůže lekce o [příjemci a kontrole](/akademie/prijemce-a-kontrola/).
 
-Pak se podívej, jak předání vypadá v běhu. Dobře to ukazuje [předání projektu Markovu nástupci](/grand-finale/simulace/predani-projektu-nastupci/), kde si všimni hlavně toho, co nástupce nedostal. Porovnej si s tím svůj seznam: kolik z něj je obsah a kolik jsou práva, která musí převést někdo jiný?
+Pak se podívej, jak předání vypadá v běhu. Dobře to ukazuje [předání projektu Markovu nástupci](/simulace/predani-projektu-nastupci/), kde si všimni hlavně toho, co nástupce nedostal. Porovnej si s tím svůj seznam: kolik z něj je obsah a kolik jsou práva, která musí převést někdo jiný?
 
 Nakonec pozvi příjemce na kávu a ukaž mu, jak bude zpráva vypadat. Je to možná divný hovor, ale lepší než překvapení. A pokud odmítne, víš to včas a můžeš vybrat někoho dalšího."""
 id = "article-start"

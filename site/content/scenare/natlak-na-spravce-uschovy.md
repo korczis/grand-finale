@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "custodian-pressure"
-inputs = ["Zdeňkovo podepsané [odvolání](/grand-finale/slovnik/#stand-down) klíče serveru A, hodinu po začátku [cyklu](/grand-finale/slovnik/#cycle)", "[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní, a důkaz, že cesty fungovaly", "Dva podpisy [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Úplná data o odvoláních, podepsaná serverem C, která pokrývají každý podpis", "Shoda dvou ze tří serverů s platným klíčem a 24hodinová [ochranná lhůta](/grand-finale/slovnik/#hold)"]
+inputs = ["Zdeňkovo podepsané [odvolání](/slovnik/#stand-down) klíče serveru A, hodinu po začátku [cyklu](/slovnik/#cycle)", "[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na odpověď 7 dní, a důkaz, že cesty fungovaly", "Dva podpisy [přátel](/slovnik/#friend) „nezastihl/a jsem ho“ do 3 dnů", "Úplná data o odvoláních, podepsaná serverem C, která pokrývají každý podpis", "Shoda dvou ze tří serverů s platným klíčem a 24hodinová [ochranná lhůta](/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Nátlak na správce úschovy: práh se nesnižuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce…"
 og_image = "social/cs/use-case-custodian-pressure.jpg"
-outcome = "[Potvrzení](/grand-finale/slovnik/#confirmation) serveru A se odmítne. Potvrzení serverů B a C počkají, až je pokryjí data o odvoláních, a pak se shodnou. Po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně Jitka, jen v simulaci. Práh dvou ze tří se nesnížil."
+outcome = "[Potvrzení](/slovnik/#confirmation) serveru A se odmítne. Potvrzení serverů B a C počkají, až je pokryjí data o odvoláních, a pak se shodnou. Po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně Jitka, jen v simulaci. Práh dvou ze tří se nesnížil."
 path = "scenare/natlak-na-spravce-uschovy/"
 readers = ["self-hosters"]
 recipients = "Jediná příjemkyně je kolegyně Jitka: vymyšlený archiv bez skutečného obsahu, jehož otisk je zapsaný v podepsaném plánu. Správci serverů v simulaci nemají archiv ani klíč, jen potvrzují stejný stav. Odvolaný správce nemá v plánu žádnou pravomoc. Dnes je to simulace a nic se nepředává."
@@ -103,7 +103,7 @@ a = "Protože pak by o všem rozhodl jediný zbylý správce, a to právě ve ch
 q = "Proč práh prostě nesnížit na jednoho?"
 
 [[extra.article.questions]]
-a = "Zatím ne. Servery, správci, data o odvoláních, archiv i předání jsou simulované a skutečné [adaptéry](/grand-finale/slovnik/#adapter) nic nedělají. Vidíš ale krok za krokem, jak engine zachází s odvolaným klíčem, ve stejném záznamu, jaký vytvoří příkazová řádka."
+a = "Zatím ne. Servery, správci, data o odvoláních, archiv i předání jsou simulované a skutečné [adaptéry](/slovnik/#adapter) nic nedělají. Vidíš ale krok za krokem, jak engine zachází s odvolaným klíčem, ve stejném záznamu, jaký vytvoří příkazová řádka."
 q = "Je z toho dnes něco skutečné?"
 
 [[extra.article.questions]]
@@ -112,11 +112,11 @@ q = "Dozví se správce serveru A, že jsem ho odvolal?"
 
 [[extra.article.sections]]
 body = """
-Rozhodující chvíle přijde, když se mají servery shodnout. Server A odpoví spolu s ostatními. Jeho podpis je pravý a klíč je ten, který [plán](/grand-finale/slovnik/#plan) zná. Ještě před týdnem by se počítal. Teď ho plán odmítne, protože Zdeněk ten klíč hodinu po začátku cyklu odvolal.
+Rozhodující chvíle přijde, když se mají servery shodnout. Server A odpoví spolu s ostatními. Jeho podpis je pravý a klíč je ten, který [plán](/slovnik/#plan) zná. Ještě před týdnem by se počítal. Teď ho plán odmítne, protože Zdeněk ten klíč hodinu po začátku cyklu odvolal.
 
 Za zapamatování stojí hlavně to, co plán udělá potom. Shodu kvůli tomu nezmenší. Pořád chce dva ze tří serverů a mluvit smějí už jen dva. Oba se tedy musí shodnout, jinak se nestane nic. Ani jejich slovo ale neplatí hned. Tenhle plán počítá každý podpis, až když ho pokryjí úplná data o odvoláních. Servery B a C tak hodinu čekaly, než data dorazila, pak se shodly a teprve potom začala ochranná lhůta.
 
-Pro správce serveru A je to svým způsobem úleva, protože jeho podpis už v plánu nic neváží. Obě potvrzení, čekání i odmítnutí mezi nimi si projdeš v [simulaci tohoto běhu](/grand-finale/simulace/natlak-na-spravce-uschovy/)."""
+Pro správce serveru A je to svým způsobem úleva, protože jeho podpis už v plánu nic neváží. Obě potvrzení, čekání i odmítnutí mezi nimi si projdeš v [simulaci tohoto běhu](/simulace/natlak-na-spravce-uschovy/)."""
 id = "article-point"
 title = "Podpis, který se už nepočítal"
 
@@ -127,45 +127,45 @@ Plán postupoval jen podle toho, co měl podepsané:
 - **Po hodině.** Přišlo odvolání klíče serveru A, podepsané Zdeňkovým vlastním klíčem. Plán podpis ověřil a odvolání přijal na celý zbytek plánu.
 - **Po 7 dnech.** Žádná odpověď, a všechny tři cesty fungovaly. Ticho bylo ověřené.
 - **Po přátelích.** Během 3 dnů podepsali dva přátelé, Ana a Ben, že Zdeňka nezastihli. Jejich podpisy pokryla data o odvoláních, která podepsal server C, a proto platily.
-- **Při shodě.** Potvrzení serveru A se odmítlo jako odvolané. Potvrzení serverů B a C čekala, dokud je nepokryla další data o odvoláních. Pak splnila [shodu serverů](/grand-finale/pravidla/shoda-uzlu/).
+- **Při shodě.** Potvrzení serveru A se odmítlo jako odvolané. Potvrzení serverů B a C čekala, dokud je nepokryla další data o odvoláních. Pak splnila [shodu serverů](/pravidla/shoda-uzlu/).
 
 Proč odvolání vůbec platilo? Plán ví, čí podpis smí koho odvolat. Klíč správce může odvolat sám správce nebo Zdeněk, nikdy cizí člověk. Proč plán neskončil? Odvolání ubere jeden hlas, o Zdeňkovi nerozhoduje nic. Předání nespustí, ani nezastaví.
 
-Proč ta data o odvoláních? Bez nich by plán nevěděl, jestli klíč, který právě podepsal, mezitím někdo neodvolal. Proto tenhle plán každý podpis drží, dokud ho úplná data nepokryjí. Když nepřijdou, [stav je neznámý](/grand-finale/slovnik/#unknown) a plán se zastaví.
+Proč ta data o odvoláních? Bez nich by plán nevěděl, jestli klíč, který právě podepsal, mezitím někdo neodvolal. Proto tenhle plán každý podpis drží, dokud ho úplná data nepokryjí. Když nepřijdou, [stav je neznámý](/slovnik/#unknown) a plán se zastaví.
 
-Proč práh zůstal na dvou? Snížit ho by znamenalo dát rozhodnutí méně lidem právě ve chvíli, kdy na ně někdo tlačí. Kdo jsou správci, změní jen [nová podepsaná verze plánu](/grand-finale/pravidla/autorizovana-revize/)."""
+Proč práh zůstal na dvou? Snížit ho by znamenalo dát rozhodnutí méně lidem právě ve chvíli, kdy na ně někdo tlačí. Kdo jsou správci, změní jen [nová podepsaná verze plánu](/pravidla/autorizovana-revize/)."""
 id = "article-reasons"
 title = "Co plán věděl před každým krokem"
 
 [[extra.article.sections]]
 body = """
-Správce serveru A viděl, že jeho potvrzení bylo odmítnuto, a nic dalšího. O Zdeňkovi se nedozvěděl víc než předtím. Pokud na něj někdo tlačí, je to podstatné. Cokoli teď podepíše, v plánu nic nezmění, takže silnější tlak nikomu nic nepřinese. I proto po něm [role koordinátora](/grand-finale/lide/koordinator/) žádá tak málo.
+Správce serveru A viděl, že jeho potvrzení bylo odmítnuto, a nic dalšího. O Zdeňkovi se nedozvěděl víc než předtím. Pokud na něj někdo tlačí, je to podstatné. Cokoli teď podepíše, v plánu nic nezmění, takže silnější tlak nikomu nic nepřinese. I proto po něm [role koordinátora](/lide/koordinator/) žádá tak málo.
 
-Správci serverů B a C viděli stejný stav a potvrdili ho. Správce serveru C navíc podepsal data o odvoláních. V této simulaci servery nedrží archiv ani klíč. Ve skutečném světě je ale právě tohle slabé místo. Kdo má čitelnou kopii, může jednat mimo jakýkoli plán. [Šifrovaný balík](/grand-finale/funkce/sifrovany-balik/), jehož klíč se uvolní jen po shodě, je zatím jen návrh.
+Správci serverů B a C viděli stejný stav a potvrdili ho. Správce serveru C navíc podepsal data o odvoláních. V této simulaci servery nedrží archiv ani klíč. Ve skutečném světě je ale právě tohle slabé místo. Kdo má čitelnou kopii, může jednat mimo jakýkoli plán. [Šifrovaný balík](/funkce/sifrovany-balik/), jehož klíč se uvolní jen po shodě, je zatím jen návrh.
 
-Jitka dostala vymyšlený archiv po ochranné lhůtě, v simulaci. O odvolání se nedozvěděla. Tři přátelé věděli jen to, že je plán požádal o potvrzení. Jaké je to být jedním ze správců, vypráví stránka pro [lidi, kteří provozují vlastní servery](/grand-finale/pro-koho/integratori/). Zdeněk sám v té chvíli mlčel a nic z toho neviděl."""
+Jitka dostala vymyšlený archiv po ochranné lhůtě, v simulaci. O odvolání se nedozvěděla. Tři přátelé věděli jen to, že je plán požádal o potvrzení. Jaké je to být jedním ze správců, vypráví stránka pro [lidi, kteří provozují vlastní servery](/pro-koho/integratori/). Zdeněk sám v té chvíli mlčel a nic z toho neviděl."""
 id = "article-seen"
 title = "Co viděli správci, Jitka a přátelé"
 
 [[extra.article.sections]]
 body = """
-Jediná změna, která běh obrátí, je druhé odvolání. V odmítnutém běhu této stránky Zdeněk odvolá servery A i B. Potvrdí jen server C, jedno potvrzení tam, kde jsou potřeba dvě. První kolo selže, druhé selže také a plán se zastaví. Nic se nepředá. Tak vypadá [kolo koordinace](/grand-finale/udalosti/kolo-shody-uzlu/), které se nedokončí. A je to správný konec, protože jediný správce nesmí rozhodnout sám.
+Jediná změna, která běh obrátí, je druhé odvolání. V odmítnutém běhu této stránky Zdeněk odvolá servery A i B. Potvrdí jen server C, jedno potvrzení tam, kde jsou potřeba dvě. První kolo selže, druhé selže také a plán se zastaví. Nic se nepředá. Tak vypadá [kolo koordinace](/udalosti/kolo-shody-uzlu/), které se nedokončí. A je to správný konec, protože jediný správce nesmí rozhodnout sám.
 
 Podvržené odvolání nezmění nic. V běhu, kde odvolání serveru B podepíše cizí klíč, podpis nesedí a odvolání se odmítne. Server B si svůj hlas ponechá a se serverem C se shodne. Kdo chce správce vyřadit, musí mít Zdeňkův klíč nebo klíč toho správce.
 
 Tichá změna je chybějící data o odvoláních. Přátelé podepíšou, ale jejich podpisy nic nepokryje, a tak se nepočítají. Stav je neznámý, plán se zastaví a archiv nikam nejde.
 
-A kdyby Zdeněk odpověděl v [okně](/grand-finale/slovnik/#window) nebo předání zastavil vlastním podpisem dřív, než lhůta doběhla, Jitka by nedostala nic. Tak to říká pravidlo o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Jak zvenku vypadají servery, které se neshodnou, ukazuje stránka o [chybějící shodě serverů](/grand-finale/scenare/nedosazena-shoda-uzlu/)."""
+A kdyby Zdeněk odpověděl v [okně](/slovnik/#window) nebo předání zastavil vlastním podpisem dřív, než lhůta doběhla, Jitka by nedostala nic. Tak to říká pravidlo o [ochranné lhůtě a odvolání](/pravidla/ochranna-lhuta-a-odvolani/). Jak zvenku vypadají servery, které se neshodnou, ukazuje stránka o [chybějící shodě serverů](/scenare/nedosazena-shoda-uzlu/)."""
 id = "article-otherwise"
 title = "Kdyby padl i druhý správce"
 
 [[extra.article.sections]]
 body = """
-Vyber správce, kteří na sobě nezávisí. Tři servery tří lidí z jedné kanceláře mají jedno slabé místo, tři lidé na různých místech ne. Myšlenka [nezávislých vlastních serverů](/grand-finale/funkce/samohostovani/) je zatím hlavně návrh a dnes je každý server simulovaný.
+Vyber správce, kteří na sobě nezávisí. Tři servery tří lidí z jedné kanceláře mají jedno slabé místo, tři lidé na různých místech ne. Myšlenka [nezávislých vlastních serverů](/funkce/samohostovani/) je zatím hlavně návrh a dnes je každý server simulovaný.
 
-Domluv se s každým správcem, jak ti řekne, že je pod tlakem, a domluv to dřív, než se to stane. Stačí krátký telefonát nebo slovo, které znamená stop. Pak si vyzkoušej podepsat odvolání a drž svůj klíč tam, kde na něj dosáhneš i ve stresu. Co od tebe plán potřebuje, popisuje stránka o [registraci klíče](/grand-finale/akce/zaregistrovat-klic/).
+Domluv se s každým správcem, jak ti řekne, že je pod tlakem, a domluv to dřív, než se to stane. Stačí krátký telefonát nebo slovo, které znamená stop. Pak si vyzkoušej podepsat odvolání a drž svůj klíč tam, kde na něj dosáhneš i ve stresu. Co od tebe plán potřebuje, popisuje stránka o [registraci klíče](/akce/zaregistrovat-klic/).
 
-Mysli i na práh. Se třemi servery a prahem dva můžeš ztratit jednoho správce a předání pořád proběhne. Ztratíš-li dva, plán se zastaví. Když je to na tebe moc křehké, přidej správce v nové podepsané verzi, místo abys snižoval laťku. Oba případy si vyzkoušej v [simulátoru](/grand-finale/funkce/simulator/). Než se spolehneš na skutečné servery, přečti si, jak spolu [servery koordinují](/grand-finale/architektura/distribuovana-koordinace/).
+Mysli i na práh. Se třemi servery a prahem dva můžeš ztratit jednoho správce a předání pořád proběhne. Ztratíš-li dva, plán se zastaví. Když je to na tebe moc křehké, přidej správce v nové podepsané verzi, místo abys snižoval laťku. Oba případy si vyzkoušej v [simulátoru](/funkce/simulator/). Než se spolehneš na skutečné servery, přečti si, jak spolu [servery koordinují](/architektura/distribuovana-koordinace/).
 
 Nezapomeň ani na Jitku. Měla by vědět, že archiv může přijít, i když jeden ze správců vypadl, a že to není chyba. A měla by vědět, co s ním dělat. Plán jí kromě archivu nedá nic, ani přístup, ani pravomoc."""
 id = "article-yours"

@@ -82,24 +82,24 @@ a = "Samo od sebe nemusí. Registr je jiné místo s vlastními právy a vydán�
 q = "Dostane se vydání i k lidem, kteří instalují z registru balíčků?"
 
 [[extra.article.questions]]
-a = "Ne. Až to budeš psát, důvod znát nebudeš, a čtenáři by tvůj odhad vzali jako zprávu. Ani plán důvod nezná, ví jen, že [tě dost lidí nezastihlo](/grand-finale/zpetna-vazba/shoda-pratel/). Napiš to, co bude platit v každém případě: co od projektu čekat a co už ne."
+a = "Ne. Až to budeš psát, důvod znát nebudeš, a čtenáři by tvůj odhad vzali jako zprávu. Ani plán důvod nezná, ví jen, že [tě dost lidí nezastihlo](/zpetna-vazba/shoda-pratel/). Napiš to, co bude platit v každém případě: co od projektu čekat a co už ne."
 q = "Mám v poznámkách vysvětlit, proč se neozývám?"
 
 [[extra.article.sections]]
 body = """
 Když Eva vydá novou verzi, nikam ten večer nejde. Ví, že první hlášení chodí brzy. Jednou se převod map zasekne na starém systému, jindy v balíčku chybí soubor. Opraví to, nebo vydání stáhne, a většina lidí si ničeho nevšimne. Tahle hlídka k vydání patří, i když ji nikdo nikde nepopisuje.
 
-Vydání z [plánu](/grand-finale/slovnik/#plan) by vyšlo bez ní. Program by se dostal ke stovkám lidí přesně ve chvíli, kdy na hlášení nemá kdo odpovědět. Někomu přepíše pracovní soubory a on napíše do prázdna. Kdo má instalaci zautomatizovanou, pozná novou verzi až podle toho, že něco přestalo fungovat. Smazat vydání nepomůže, u něj už nainstalované je.
+Vydání z [plánu](/slovnik/#plan) by vyšlo bez ní. Program by se dostal ke stovkám lidí přesně ve chvíli, kdy na hlášení nemá kdo odpovědět. Někomu přepíše pracovní soubory a on napíše do prázdna. Kdo má instalaci zautomatizovanou, pozná novou verzi až podle toho, že něco přestalo fungovat. Smazat vydání nepomůže, u něj už nainstalované je.
 
-Do plánu proto patří jen to, co už hlídku přežilo. Nejlepší kandidát je verze, kterou lidé nějakou dobu používají, s novým vzkazem. Nejhorší je ta, do které Eva na poslední chvíli přidala všechno, co nestihla. Jak vypadá zkouška, kterou má smysl opakovat, popisuje lekce o [procvičení plánu předem](/grand-finale/akademie/zkouska-a-revize/)."""
+Do plánu proto patří jen to, co už hlídku přežilo. Nejlepší kandidát je verze, kterou lidé nějakou dobu používají, s novým vzkazem. Nejhorší je ta, do které Eva na poslední chvíli přidala všechno, co nestihla. Jak vypadá zkouška, kterou má smysl opakovat, popisuje lekce o [procvičení plánu předem](/akademie/zkouska-a-revize/)."""
 id = "article-day"
 title = "Večer, kdy Eva zůstává u počítače"
 
 [[extra.article.sections]]
 body = """
-Vydání umí dvě věci najednou a často je potřeba jen jedna. Chceš-li uživatelům říct, že projekt převzal Marek, nepotřebuješ k tomu nové soubory ke stažení. Postačí [stránka projektu](/grand-finale/konektory/predani/zverejneni-github-pages/) nebo věta v popisu repozitáře. Tu si přečte i člověk, který o vydáních nic neví, a nikomu se kvůli ní nic nespustí.
+Vydání umí dvě věci najednou a často je potřeba jen jedna. Chceš-li uživatelům říct, že projekt převzal Marek, nepotřebuješ k tomu nové soubory ke stažení. Postačí [stránka projektu](/konektory/predani/zverejneni-github-pages/) nebo věta v popisu repozitáře. Tu si přečte i člověk, který o vydáních nic neví, a nikomu se kvůli ní nic nespustí.
 
-Program vydávej, jen když je v něm oprava, bez které se lidé neobejdou. I pak si polož otázku, proč by to měl dělat plán. Marek může dostat [přístup k repozitáři](/grand-finale/konektory/predani/pristup-spolupracovnika/), opravy vydat sám a zůstat u toho, když se něco pokazí. Má oči, plán ne.
+Program vydávej, jen když je v něm oprava, bez které se lidé neobejdou. I pak si polož otázku, proč by to měl dělat plán. Marek může dostat [přístup k repozitáři](/konektory/predani/pristup-spolupracovnika/), opravy vydat sám a zůstat u toho, když se něco pokazí. Má oči, plán ne.
 
 Pro plán mluví jediný případ: nikdo další není a hotová verze by jinak nikdy nevyšla. Jenže pak je nejlevnější vydat ji hned. Oprava, která leží v plánu, zatím nikomu nepomáhá. A dokud je Eva na příjmu, může ještě sama opravit to, co se při vydání pokazí."""
 id = "article-choose"
@@ -111,17 +111,17 @@ Eva uloží verzi 3.0 do plánu. Ozývá se dál, projekt žije a na jaře vydá
 
 Kontrola otisku tomu nezabrání. Ta hlídá, že se soubory od podpisu nezměnily, ne že jsou pořád dobré. Stejně potichu zestárne i použitá knihovna, ve které se mezitím našla díra. Připravené vydání je přesně tak bezpečné jako v den, kdy vzniklo.
 
-Pomůže jediný zvyk: plán otevři vždy ve stejný den jako nové vydání. Starou verzi z něj buď vyhoď, nebo ji vyměň a [plán znovu podepiš](/grand-finale/pravidla/autorizovana-revize/). Když na to zapomeneš, zbývá už jen [odvolání v ochranné lhůtě](/grand-finale/akce/odvolat/)."""
+Pomůže jediný zvyk: plán otevři vždy ve stejný den jako nové vydání. Starou verzi z něj buď vyhoď, nebo ji vyměň a [plán znovu podepiš](/pravidla/autorizovana-revize/). Když na to zapomeneš, zbývá už jen [odvolání v ochranné lhůtě](/akce/odvolat/)."""
 id = "article-trouble"
 title = "Verze 3.0 vyjde až po verzi 3.1"
 
 [[extra.article.sections]]
 body = """
-Tahle verze žádné vydání nezveřejní a ani ho nesimuluje. V ukázce [Petra zastaví předání během lhůty](/grand-finale/simulace/predani-duverneho-balicku/), a to je pohyb, který by se Evě hodil: zastavit něco, co už je připravené odejít ven.
+Tahle verze žádné vydání nezveřejní a ani ho nesimuluje. V ukázce [Petra zastaví předání během lhůty](/simulace/predani-duverneho-balicku/), a to je pohyb, který by se Evě hodil: zastavit něco, co už je připravené odejít ven.
 
 Samotné vydání si připrav už dnes. GitHub umí uložit vydání jako koncept. Veřejnost ho nevidí, lidé s právem zápisu do repozitáře ano. Nahraj tam soubory. Pak je i s poznámkami pošli někomu, kdo projekt nezná, ať je nainstaluje jen podle nich. Koncept sám neuvidí a právo zápisu mu kvůli zkoušce nedávej. Nic mu neříkej. Místo, kde se poprvé zeptá, je věta, která v poznámkách chybí.
 
-Pak poznámky přečti očima člověka, který na tom nástroji stojí. Potřebuje vědět, co funguje, co už opravovat nikdo neslíbil a kde se ptát. O Markovi napiš jen to, na co kývl. Převzetí projektu, o kterém se Marek dozví z vydání, není předání. Co všechno s ním probrat, rozebírá stránka pro [správce projektů](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+Pak poznámky přečti očima člověka, který na tom nástroji stojí. Potřebuje vědět, co funguje, co už opravovat nikdo neslíbil a kde se ptát. O Markovi napiš jen to, na co kývl. Převzetí projektu, o kterém se Marek dozví z vydání, není předání. Co všechno s ním probrat, rozebírá stránka pro [správce projektů](/pro-koho/spravci-a-zakladatele/)."""
 id = "article-today"
 title = "Koncept, který si nainstaluje někdo cizí"
 

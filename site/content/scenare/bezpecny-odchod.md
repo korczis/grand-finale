@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "safe-departure"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) v devět ráno, na odpověď 12 hodin", "Úplné zprávy, že všechny tři cesty fungovaly celé [okno](/grand-finale/slovnik/#window)", "Podpisy dvou ze tří serverů"]
+inputs = ["[Výzva](/slovnik/#challenge) v devět ráno, na odpověď 12 hodin", "Úplné zprávy, že všechny tři cesty fungovaly celé [okno](/slovnik/#window)", "Podpisy dvou ze tří serverů"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Bezpečný odchod: smluvený bod a dva pomocníci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak…"
 og_image = "social/cs/use-case-safe-departure.jpg"
-outcome = "Ve 21:00 [plán](/grand-finale/slovnik/#plan) zapíše [ověřené ticho](/grand-finale/slovnik/#verified-silence) a dva ze tří serverů to ve 22:00 potvrdí. Dana a Luboš dostanou simulovanou zprávu: kontakt se nepodařilo navázat a příčina není známá."
+outcome = "Ve 21:00 [plán](/slovnik/#plan) zapíše [ověřené ticho](/slovnik/#verified-silence) a dva ze tří serverů to ve 22:00 potvrdí. Dana a Luboš dostanou simulovanou zprávu: kontakt se nepodařilo navázat a příčina není známá."
 path = "scenare/bezpecny-odchod/"
 readers = ["family-friends"]
 recipients = "Jen sestra Dana a bratr Luboš, a jen jednou větou: kontakt se nepodařilo navázat a příčina není známá. Polohu, trasu ani nic z Pavlina telefonu nedostane nikdo. Dnes je to simulace a nic se neposílá."
@@ -103,7 +103,7 @@ a = "Ne. Plán nedrží polohu ani trasu a zpráva nenese ani jedno. Pomocníci 
 q = "Uvidí pomocníci, kde jsem?"
 
 [[extra.article.questions]]
-a = "Odpověď v tu chvíli chybí. Záleží na zprávách o cestách: hlásí-li cesty celé okno provoz, Dana a Luboš po jeho konci a [shodě serverů](/grand-finale/slovnik/#node-agreement) dostanou jednu větu, jako v tomhle běhu. Pokud provoz žádné cesty doložit nejde, plán se zastaví a mlčí. Žádný z obou konců nevysvětluje, co se s tebou stalo."
+a = "Odpověď v tu chvíli chybí. Záleží na zprávách o cestách: hlásí-li cesty celé okno provoz, Dana a Luboš po jeho konci a [shodě serverů](/slovnik/#node-agreement) dostanou jednu větu, jako v tomhle běhu. Pokud provoz žádné cesty doložit nejde, plán se zastaví a mlčí. Žádný z obou konců nevysvětluje, co se s tebou stalo."
 q = "Co když mi cestou vezmou telefon?"
 
 [[extra.article.questions]]
@@ -111,14 +111,14 @@ a = "V okně jen tvým kódem nebo klíčem, po jeho konci jen tvým klíčem. K
 q = "Může plán zastavit člověk, od kterého odcházím?"
 
 [[extra.article.questions]]
-a = "Ne. Dnes je všechno jen simulované a každý skutečný [adaptér](/grand-finale/slovnik/#adapter) je nečinný. Jeden běh má nanejvýš jeden účinek a zpráva pro Danu a Luboše v tomhle běhu nikam neodešla."
+a = "Ne. Dnes je všechno jen simulované a každý skutečný [adaptér](/slovnik/#adapter) je nečinný. Jeden běh má nanejvýš jeden účinek a zpráva pro Danu a Luboše v tomhle běhu nikam neodešla."
 q = "Odejde dnes skutečně nějaká zpráva?"
 
 [[extra.article.sections]]
 body = """
-O tomhle běhu se rozhodne v devět večer. Tehdy skončí dvanáctihodinové okno, které Pavla dostala na [potvrzení](/grand-finale/slovnik/#confirmation) smluveného bodu, a odpověď v něm není. Plán ví ještě jednu věc: zprávy o všech třech cestách k Pavle jsou úplné a pokrývají celé okno. E-mail, SMS i Git po celý den fungovaly. Kdyby Pavla odpověděla, odpověď by k plánu došla.
+O tomhle běhu se rozhodne v devět večer. Tehdy skončí dvanáctihodinové okno, které Pavla dostala na [potvrzení](/slovnik/#confirmation) smluveného bodu, a odpověď v něm není. Plán ví ještě jednu věc: zprávy o všech třech cestách k Pavle jsou úplné a pokrývají celé okno. E-mail, SMS i Git po celý den fungovaly. Kdyby Pavla odpověděla, odpověď by k plánu došla.
 
-Teprve tohle z ticha dělá ověřené ticho. Plán nepočítá ticho tam, kde nejde ukázat, že cesta fungovala. Zvenku nejde vybitý telefon nebo rozbitou bránu odlišit od člověka, který neodpovídá. [Ticho, které nejde ukázat, není ticho](/grand-finale/pravidla/neznamy-stav/). Pavlin plán potřebuje jednu prokázanou cestu ze tří a dostal všechny tři.
+Teprve tohle z ticha dělá ověřené ticho. Plán nepočítá ticho tam, kde nejde ukázat, že cesta fungovala. Zvenku nejde vybitý telefon nebo rozbitou bránu odlišit od člověka, který neodpovídá. [Ticho, které nejde ukázat, není ticho](/pravidla/neznamy-stav/). Pavlin plán potřebuje jednu prokázanou cestu ze tří a dostal všechny tři.
 
 Ověřené ticho přesto nic nevysvětluje. Neříká, že se Pavle něco stalo. Říká jen, že plán od ní nedostal odpověď, ačkoli k ní cesty vedly. Proto zpráva pro Danu a Luboše říká tak málo: spojení se nenavázalo a důvod nikdo nezná."""
 id = "article-point"
@@ -126,19 +126,19 @@ title = "Jedna věta v deset večer"
 
 [[extra.article.sections]]
 body = """
-V devět ráno se otevřel [cyklus](/grand-finale/slovnik/#cycle) a výzva odešla třemi cestami. Pavla měla 12 hodin. Plán nesledoval, kam jde, kudy jede ani s kým, a mezitím se na nic neptal. Čekal na jednu [vědomou odpověď](/grand-finale/pravidla/vedome-potvrzeni/), třeba kód z SMS. Každou odpověď by [ověřil](/grand-finale/funkce/overeni-dukazu/): správný kód, správný cyklus, platnost, která nevypršela. Proč na každé z těch věcí záleží, vysvětluje stránka o [vazbě odpovědi na jednu výzvu](/grand-finale/pravidla/vazba-dukazu/). Nepřišlo nic.
+V devět ráno se otevřel [cyklus](/slovnik/#cycle) a výzva odešla třemi cestami. Pavla měla 12 hodin. Plán nesledoval, kam jde, kudy jede ani s kým, a mezitím se na nic neptal. Čekal na jednu [vědomou odpověď](/pravidla/vedome-potvrzeni/), třeba kód z SMS. Každou odpověď by [ověřil](/funkce/overeni-dukazu/): správný kód, správný cyklus, platnost, která nevypršela. Proč na každé z těch věcí záleží, vysvětluje stránka o [vazbě odpovědi na jednu výzvu](/pravidla/vazba-dukazu/). Nepřišlo nic.
 
-Ve 21:00 plán zprávy přečetl. Všechny tři cesty měly úplnou zprávu za celé okno, a tak zapsal ověřené ticho. Co takový zápis znamená, ukazuje stránka o [zavřeném okně](/grand-finale/udalosti/okno-skoncilo/). Ani pak nejednal sám. Nechal tři servery plánu porovnat důkazy. Ve 22:00 se shodly servery A a B a třetí už potřeba nebyl. [Ochranná lhůta](/grand-finale/slovnik/#hold) je nulová, protože zpráva nic nepředává, a tak upozornění vzniklo ve stejnou chvíli.
+Ve 21:00 plán zprávy přečetl. Všechny tři cesty měly úplnou zprávu za celé okno, a tak zapsal ověřené ticho. Co takový zápis znamená, ukazuje stránka o [zavřeném okně](/udalosti/okno-skoncilo/). Ani pak nejednal sám. Nechal tři servery plánu porovnat důkazy. Ve 22:00 se shodly servery A a B a třetí už potřeba nebyl. [Ochranná lhůta](/slovnik/#hold) je nulová, protože zpráva nic nepředává, a tak upozornění vzniklo ve stejnou chvíli.
 
-Stojí za to říct, co plán neudělal. Pavle už žádnou další otázku neposlal a nikoho nepověřil, aby po ní pátral. Další výzva by jinak přišla za 14 dní, jako u každého [pravidelného potvrzování](/grand-finale/funkce/pravidelne-vyzvy/). Odeslaná zpráva ale plán ukončí."""
+Stojí za to říct, co plán neudělal. Pavle už žádnou další otázku neposlal a nikoho nepověřil, aby po ní pátral. Další výzva by jinak přišla za 14 dní, jako u každého [pravidelného potvrzování](/funkce/pravidelne-vyzvy/). Odeslaná zpráva ale plán ukončí."""
 id = "article-reasons"
 title = "Co plán věděl krok za krokem"
 
 [[extra.article.sections]]
 body = """
-Dana a Luboš dostali jedinou větu o tom, že se plán s Pavlou nespojil, a bez důvodu. Víc [simulované upozornění](/grand-finale/zpetna-vazba/simulovany-ucinek/) neobsahuje. Věděli den a časové okno, protože jim to Pavla řekla sama. Neznali trasu, místo, kam jde, ani chvíli, kdy odešla. Nic z toho v plánu není, a proto to z něj nemůže uniknout. Co udělají dál, si s Pavlou domluvili předem. Plán jim nic nenařizuje a nikoho za ně nevolá.
+Dana a Luboš dostali jedinou větu o tom, že se plán s Pavlou nespojil, a bez důvodu. Víc [simulované upozornění](/zpetna-vazba/simulovany-ucinek/) neobsahuje. Věděli den a časové okno, protože jim to Pavla řekla sama. Neznali trasu, místo, kam jde, ani chvíli, kdy odešla. Nic z toho v plánu není, a proto to z něj nemůže uniknout. Co udělají dál, si s Pavlou domluvili předem. Plán jim nic nenařizuje a nikoho za ně nevolá.
 
-Ana, kterou v jiném příběhu plán prosí o potvrzení, vidí svou stranu takové prosby na stránce pro [rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/). Dana a Luboš o nic potvrzovat nemuseli. Jejich role je jen přečíst větu a udělat, na čem se dohodli.
+Ana, kterou v jiném příběhu plán prosí o potvrzení, vidí svou stranu takové prosby na stránce pro [rodinu a přátele](/pro-koho/rodina-a-pratele/). Dana a Luboš o nic potvrzovat nemuseli. Jejich role je jen přečíst větu a udělat, na čem se dohodli.
 
 Sama Pavla od plánu nedostala nic. O tom, že jedná, jí nedá vědět. Člověk, od kterého odešla, z plánu neviděl nic: plán nikomu dalšímu nic neposílá a nic nezveřejňuje. Jestli si doma někdo dřív všiml, že Pavla má plán, to plán říct neumí. Zůstane po tom jen záznam: konec okna, úplné zprávy o cestách a souhlas dvou serverů."""
 id = "article-seen"
@@ -148,23 +148,23 @@ title = "Co se pomocníci dozvěděli a co ne"
 body = """
 Nejčastější konec je ten nejobyčejnější. Pavla odpoledne opíše kód z SMS, plán odpověď přijme a cyklus se zavře jako potvrzený. Dana a Luboš se nic nedozvědí, protože nebylo co. Tenhle běh je na stránce připnutý zvlášť, hned vedle odmítnutého.
 
-Jakmile okno skončí, kód z SMS nepomůže, neboť ho dokáže spočítat i ten, kdo drží kopii plánu. Kdyby Pavla v půl desáté večer, ještě než zpráva odešla, podepsala odpověď svým klíčem v Gitu, plán by chystanou zprávu zahodil. Pozdní kód z SMS zprávu nezastaví. Jak pozdní odpověď funguje jinde, ukazuje příběh o [pozdní odpovědi](/grand-finale/scenare/pozdni-odpoved/).
+Jakmile okno skončí, kód z SMS nepomůže, neboť ho dokáže spočítat i ten, kdo drží kopii plánu. Kdyby Pavla v půl desáté večer, ještě než zpráva odešla, podepsala odpověď svým klíčem v Gitu, plán by chystanou zprávu zahodil. Pozdní kód z SMS zprávu nezastaví. Jak pozdní odpověď funguje jinde, ukazuje příběh o [pozdní odpovědi](/scenare/pozdni-odpoved/).
 
-Odmítnutý běh je těžší. Přijde odpověď vázaná na jinou platnost, a tak ji plán odmítne. Navíc jediná zpráva o SMS říká, že brána celý den nefungovala, a o e-mailu a Gitu zpráva není. Plán neumí ukázat ticho ani odpověď. V deset večer okno skončí v neznámém stavu a plán se [zastaví](/grand-finale/zpetna-vazba/plan-pozastaven/). Dana a Luboš se nic nedozvědí. Výpadek není důkaz, že se něco stalo.
+Odmítnutý běh je těžší. Přijde odpověď vázaná na jinou platnost, a tak ji plán odmítne. Navíc jediná zpráva o SMS říká, že brána celý den nefungovala, a o e-mailu a Gitu zpráva není. Plán neumí ukázat ticho ani odpověď. V deset večer okno skončí v neznámém stavu a plán se [zastaví](/zpetna-vazba/plan-pozastaven/). Dana a Luboš se nic nedozvědí. Výpadek není důkaz, že se něco stalo.
 
-Zbývá SOS. Kdyby Pavla cestou poslala podepsané SOS, plán by nečekal na konec okna. Dana s Lubošem by brzy dostali jinou větu: Pavla požádala o pomoc. Všechny tyto konce si můžeš přehrát v [simulaci tohoto běhu](/grand-finale/simulace/bezpecny-odchod/) v [simulátoru](/grand-finale/funkce/simulator/)."""
+Zbývá SOS. Kdyby Pavla cestou poslala podepsané SOS, plán by nečekal na konec okna. Dana s Lubošem by brzy dostali jinou větu: Pavla požádala o pomoc. Všechny tyto konce si můžeš přehrát v [simulaci tohoto běhu](/simulace/bezpecny-odchod/) v [simulátoru](/funkce/simulator/)."""
 id = "article-otherwise"
 title = "Kdyby smluvený bod dopadl jinak"
 
 [[extra.article.sections]]
 body = """
-Plán spusť sama nebo sám, na zařízení, které druhý člověk nepoužívá. Vyber okno, které pokryje celý den s rezervou: 12 hodin se hodí na odchod, který se může zdržet na zastávce nebo ve frontě. Použij kód, který opíšeš rychle, a mezi cestami nech [potvrzení přes SMS](/grand-finale/konektory/detekce/potvrzeni-sms/), protože telefon máš u sebe. Když se zdržíš přes konec okna, počítá se už jen podepsaná odpověď.
+Plán spusť sama nebo sám, na zařízení, které druhý člověk nepoužívá. Vyber okno, které pokryje celý den s rezervou: 12 hodin se hodí na odchod, který se může zdržet na zastávce nebo ve frontě. Použij kód, který opíšeš rychle, a mezi cestami nech [potvrzení přes SMS](/konektory/detekce/potvrzeni-sms/), protože telefon máš u sebe. Když se zdržíš přes konec okna, počítá se už jen podepsaná odpověď.
 
 Řekni pomocníkům, co by zpráva znamenala a co ne. Neříkala by, kde jsi, ani že jsi v nebezpečí, ani kdo by za tím mohl stát. Říkala by jen, že plán s tebou ztratil spojení. Domluvte se, co pak kdo udělá a kdo komu zavolá. Když ti hrozí nebezpečí v tu chvíli, volej [linku tísňového volání](https://digital-strategy.ec.europa.eu/en/policies/112); plán nikomu nevolá.
 
 Pomocníky vyber podle toho, kdo bude v den odchodu na příjmu, ne podle toho, kdo je ti nejbližší. Dva lidé jsou víc než jeden: když jeden nebude u telefonu, druhý zprávu přečte. Řekni jim, jak dlouho okno trvá, aby věděli, kdy by mohla zpráva přijít, a že její nepřítomnost nic nedokazuje.
 
-Vyzkoušej si to jednou před tím dnem. Co se počítá jako odpověď, vysvětluje téma [potvrzení](/grand-finale/temata/potvrzeni/). Dnes je tohle všechno jen simulované. Žádná skutečná zpráva neodejde a jeden běh nemá víc než jeden [účinek](/grand-finale/slovnik/#action)."""
+Vyzkoušej si to jednou před tím dnem. Co se počítá jako odpověď, vysvětluje téma [potvrzení](/temata/potvrzeni/). Dnes je tohle všechno jen simulované. Žádná skutečná zpráva neodejde a jeden běh nemá víc než jeden [účinek](/slovnik/#action)."""
 id = "article-yours"
 title = "Jak naplánovat vlastní odchod"
 

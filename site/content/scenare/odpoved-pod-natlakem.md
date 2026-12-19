@@ -14,12 +14,12 @@ connectors_detection = []
 connectors_release = []
 editor = "simulace/"
 id = "duress-reply"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 1 den", "Odpověď pro nátlak podepsaná jeho klíčem, vázaná na tuto výzvu", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/grand-finale/slovnik/#hold) 1 hodina"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 1 den", "Odpověď pro nátlak podepsaná jeho klíčem, vázaná na tuto výzvu", "Souhlas dvou ze tří serverů", "[Ochranná lhůta](/slovnik/#hold) 1 hodina"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Odpověď pod nátlakem: telefon ukáže potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná…"
 og_image = "social/cs/use-case-duress-reply.jpg"
-outcome = "Běžná odpověď se zapíše jako [odvolání](/grand-finale/slovnik/#stand-down), které čeká na Anu a Bena. Ti se neozvou. Dva ze tří serverů se do hodiny shodnou a po lhůtě 1 hodiny dostanou sestra a spolubydlící soukromé upozornění (simulace)."
+outcome = "Běžná odpověď se zapíše jako [odvolání](/slovnik/#stand-down), které čeká na Anu a Bena. Ti se neozvou. Dva ze tří serverů se do hodiny shodnou a po lhůtě 1 hodiny dostanou sestra a spolubydlící soukromé upozornění (simulace)."
 path = "scenare/odpoved-pod-natlakem/"
 readers = ["human-rights-defenders"]
 recipients = "Podle plánu, který Vašek podepsal, dostanou soukromé upozornění jen jeho sestra a spolubydlící, a to v simulaci. Dozví se jediné: Vašek poslal odpověď domluvenou pro nátlak a víc to nedokazuje. Ana a Ben nedostanou nic, jen jejich podpisy by upozornění zastavily. Žádný dokument se nepředá a nic se nezveřejní."
@@ -112,23 +112,23 @@ q = "Co se dozví moje sestra?"
 
 [[extra.article.sections]]
 body = """
-Tenhle běh rozhodne první zpráva, ne druhá. V jedenáct dopoledne Vašek v Gitu podepíše odpověď, kterou si předem domluvil pro nátlak. Jeho [cyklus se uzavře](/grand-finale/slovnik/#complete) jako potvrzený a telefon ukáže totéž, co po běžné odpovědi. Stranou, mimo to, co Vašek vidí, se otevře skrytá větev. Ta vede k upozornění.
+Tenhle běh rozhodne první zpráva, ne druhá. V jedenáct dopoledne Vašek v Gitu podepíše odpověď, kterou si předem domluvil pro nátlak. Jeho [cyklus se uzavře](/slovnik/#complete) jako potvrzený a telefon ukáže totéž, co po běžné odpovědi. Stranou, mimo to, co Vašek vidí, se otevře skrytá větev. Ta vede k upozornění.
 
-Půl hodiny nato Vašek podepíše i obyčejnou odpověď. Zní jako „všechno je v pořádku“. Obyčejný [plán](/grand-finale/slovnik/#plan) by na ni zareagoval jednoduše: Vašek se ozval, poplach končí. Tento plán to tak nebere. Kdo Vaška donutil k první odpovědi, ho klidně donutí i ke druhé. Proto druhou zprávu zapíše jako odvolání. A odvolání na skryté větvi platí jen tehdy, když ho podpoří dva lidé, které si Vašek vybral předem.
+Půl hodiny nato Vašek podepíše i obyčejnou odpověď. Zní jako „všechno je v pořádku“. Obyčejný [plán](/slovnik/#plan) by na ni zareagoval jednoduše: Vašek se ozval, poplach končí. Tento plán to tak nebere. Kdo Vaška donutil k první odpovědi, ho klidně donutí i ke druhé. Proto druhou zprávu zapíše jako odvolání. A odvolání na skryté větvi platí jen tehdy, když ho podpoří dva lidé, které si Vašek vybral předem.
 
-To je celá pointa. Druhá zpráva nic nesmaže. Obě musely být podepsané. Kód z SMS nebo e-mailu by tu neplatil vůbec, protože ho spočítá každý, kdo má plán. Obě zprávy navíc prošly stejnou kontrolou: [vazbou na jednu výzvu](/grand-finale/pravidla/vazba-dukazu/), [cyklus](/grand-finale/slovnik/#cycle) a plán."""
+To je celá pointa. Druhá zpráva nic nesmaže. Obě musely být podepsané. Kód z SMS nebo e-mailu by tu neplatil vůbec, protože ho spočítá každý, kdo má plán. Obě zprávy navíc prošly stejnou kontrolou: [vazbou na jednu výzvu](/pravidla/vazba-dukazu/), [cyklus](/slovnik/#cycle) a plán."""
 id = "article-point"
 title = "Dvě zprávy za půl hodiny"
 
 [[extra.article.sections]]
 body = """
-Po první zprávě plán věděl jedno: přišla podepsaná odpověď pro nátlak a patří k této výzvě. Nevěděl, kde Vašek je, kdo je s ním ani co se děje. Neví to dodnes. Proto nic z toho nikomu netvrdí. Pro Vaškův vlastní cyklus funguje odpověď jako [vědomé potvrzení](/grand-finale/pravidla/vedome-potvrzeni/), a proto se cyklus uzavřel. Skrytá větev ji ale čte jinak.
+Po první zprávě plán věděl jedno: přišla podepsaná odpověď pro nátlak a patří k této výzvě. Nevěděl, kde Vašek je, kdo je s ním ani co se děje. Neví to dodnes. Proto nic z toho nikomu netvrdí. Pro Vaškův vlastní cyklus funguje odpověď jako [vědomé potvrzení](/pravidla/vedome-potvrzeni/), a proto se cyklus uzavřel. Skrytá větev ji ale čte jinak.
 
-Hned po přijetí zapsal, že upozornění zastaví jen odvolání s podpisy Any a Bena. Zeptal se tří serverů a dva to podepsaly hodinu po Vaškově odpovědi. [Shoda serverů](/grand-finale/pravidla/shoda-uzlu/) chrání před tím, aby jediný napadený stroj něco spustil nebo zamlčel.
+Hned po přijetí zapsal, že upozornění zastaví jen odvolání s podpisy Any a Bena. Zeptal se tří serverů a dva to podepsaly hodinu po Vaškově odpovědi. [Shoda serverů](/pravidla/shoda-uzlu/) chrání před tím, aby jediný napadený stroj něco spustil nebo zamlčel.
 
-Pak běžela ochranná lhůta 1 hodina. Je krátká schválně: jde o zprávu dvěma blízkým lidem, ne o předání dokumentu. Tady ani není potřeba [shoda přátel](/grand-finale/slovnik/#quorum) jako u předání balíku, protože upozornění nic nepředává. Během lhůty se Ana ani Ben neozvali. Jak se jinak chovají [ochranná lhůta a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), stojí za porovnání.
+Pak běžela ochranná lhůta 1 hodina. Je krátká schválně: jde o zprávu dvěma blízkým lidem, ne o předání dokumentu. Tady ani není potřeba [shoda přátel](/slovnik/#quorum) jako u předání balíku, protože upozornění nic nepředává. Během lhůty se Ana ani Ben neozvali. Jak se jinak chovají [ochranná lhůta a odvolání](/pravidla/ochranna-lhuta-a-odvolani/), stojí za porovnání.
 
-Ana a Ben jsou v plánu jako [lidé, kterým Vašek věří](/grand-finale/funkce/duveryhodne-kontakty/). Každý má vlastní klíč. Jejich podpis neříká, že je Vašek v bezpečí. Říká jen, že s ním mluvili."""
+Ana a Ben jsou v plánu jako [lidé, kterým Vašek věří](/funkce/duveryhodne-kontakty/). Každý má vlastní klíč. Jejich podpis neříká, že je Vašek v bezpečí. Říká jen, že s ním mluvili."""
 id = "article-reasons"
 title = "Co plán věděl a co si nedovolil"
 
@@ -140,9 +140,9 @@ Spolubydlící je v plánu záměrně. Bydlí s Vaškem, zná jeho den a pozná,
 
 Ana a Ben nedostali žádnou zprávu. Plán jim nepíše, že mají Vaškovi zavolat. Ví o nich jen to, že jejich podpisy by upozornění mohly zastavit.
 
-Muž, který na Vaška čeká, uviděl na telefonu potvrzený cyklus, stejný jako po běžné odpovědi. Jistota to ale není. Kdo má Vaškův telefon i kopii plánu, pozná z odeslané zprávy, o kterou odpověď šlo: ověří její podpis proti oběma možným zněním. Kdo sleduje sestru, může poznat, že se něco stalo. Jak takový strach prožívají lidé, kteří pomáhají druhým, popisuje stránka o [obráncích lidských práv](/grand-finale/pro-koho/obhajci-lidskych-prav/).
+Muž, který na Vaška čeká, uviděl na telefonu potvrzený cyklus, stejný jako po běžné odpovědi. Jistota to ale není. Kdo má Vaškův telefon i kopii plánu, pozná z odeslané zprávy, o kterou odpověď šlo: ověří její podpis proti oběma možným zněním. Kdo sleduje sestru, může poznat, že se něco stalo. Jak takový strach prožívají lidé, kteří pomáhají druhým, popisuje stránka o [obráncích lidských práv](/pro-koho/obhajci-lidskych-prav/).
 
-Zapečetěný záznam skryté větve si Vašek může přečíst později. Proč se co zapsalo, vysvětlí stránka o [vysvětlení odmítnutí](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/)."""
+Zapečetěný záznam skryté větve si Vašek může přečíst později. Proč se co zapsalo, vysvětlí stránka o [vysvětlení odmítnutí](/zpetna-vazba/vysvetlene-odmitnuti/)."""
 id = "article-seen"
 title = "Komu se co dostalo do ruky"
 
@@ -150,25 +150,25 @@ title = "Komu se co dostalo do ruky"
 body = """
 Stačila by jedna změna. Kdyby Ana i Ben během lhůty podepsali, že s Vaškem mluvili, upozornění by se zastavilo. Kdyby podepsala jen Ana, nestačilo by to. Plán chce oba, protože jeden člověk se může mýlit nebo může být pod tlakem taky.
 
-Jiný konec by měla i podvržená odpověď. Kdyby odpověď pro nátlak byla podepsaná k jiné výzvě, plán by ji odmítl. Stejně by odmítl odpověď pro nátlak poslanou jen jako kód v SMS. Pak by platila jen běžná odpověď, která přišla správně, a cyklus by se tiše uzavřel. Co plán u každé zprávy prověřuje, popisuje [ověření důkazů](/grand-finale/funkce/overeni-dukazu/).
+Jiný konec by měla i podvržená odpověď. Kdyby odpověď pro nátlak byla podepsaná k jiné výzvě, plán by ji odmítl. Stejně by odmítl odpověď pro nátlak poslanou jen jako kód v SMS. Pak by platila jen běžná odpověď, která přišla správně, a cyklus by se tiše uzavřel. Co plán u každé zprávy prověřuje, popisuje [ověření důkazů](/funkce/overeni-dukazu/).
 
 Kdyby Vašek neodpověděl vůbec a žádnou cestu by nešlo ověřit, plán by se zastavil a nikomu nic neřekl. Neshoda serverů v obou kolech by zastavila skrytou větev a upozornění by nevzniklo.
 
 A co kdyby Vašek poslal jen běžnou odpověď? Cyklus by se uzavřel a nikdo by se nic nedozvěděl. To je dobře, když je Vašek v pořádku. Je to ale také přesně to, co by chtěl ten, kdo ho nutí. Plán ten rozdíl nevidí. Vidí jen, kterou odpověď Vašek podepsal.
 
-Jak platná pozdní odpověď zastaví plán bez nátlaku, ukazuje [pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/). Jak stejný mechanismus chrání ochranu samotnou, když tě někdo nutí ji vypnout, ukazuje [vynucené vypnutí ochrany](/grand-finale/scenare/vynucene-vypnuti-ochrany/)."""
+Jak platná pozdní odpověď zastaví plán bez nátlaku, ukazuje [pozdní odpověď](/scenare/pozdni-odpoved/). Jak stejný mechanismus chrání ochranu samotnou, když tě někdo nutí ji vypnout, ukazuje [vynucené vypnutí ochrany](/scenare/vynucene-vypnuti-ochrany/)."""
 id = "article-otherwise"
 title = "Kdyby se ozvali oba přátelé"
 
 [[extra.article.sections]]
 body = """
-Začni odpovědí pro nátlak. Musí jít podepsat stejně snadno jako běžná, jinak ji v nouzi nepošleš. Nesmí se ti ale plést, protože omyl spustí upozornění, které jde zastavit jen s pomocí [přátel](/grand-finale/slovnik/#friend). Výzvu dostáváš [pravidelně](/grand-finale/funkce/pravidelne-vyzvy/), takže si obě odpovědi můžeš v klidu nacvičit.
+Začni odpovědí pro nátlak. Musí jít podepsat stejně snadno jako běžná, jinak ji v nouzi nepošleš. Nesmí se ti ale plést, protože omyl spustí upozornění, které jde zastavit jen s pomocí [přátel](/slovnik/#friend). Výzvu dostáváš [pravidelně](/funkce/pravidelne-vyzvy/), takže si obě odpovědi můžeš v klidu nacvičit.
 
-Pak vyber příjemce a domluv se s nimi. Upozornění jim neřekne, co dělat, a neřekne ani, kde jsi. Musí to vědět předem. Stejně důležití jsou Ana a Ben. Bez nich upozornění nezastavíš, ani kdyby šlo o omyl. Kdy a jak jde plán zastavit, shrnuje téma [zastavení](/grand-finale/temata/kdy-jde-vse-zastavit/).
+Pak vyber příjemce a domluv se s nimi. Upozornění jim neřekne, co dělat, a neřekne ani, kde jsi. Musí to vědět předem. Stejně důležití jsou Ana a Ben. Bez nich upozornění nezastavíš, ani kdyby šlo o omyl. Kdy a jak jde plán zastavit, shrnuje téma [zastavení](/temata/kdy-jde-vse-zastavit/).
 
-Nečekej od plánu víc, než umí. Nátlak nepozná, nikoho neochrání a nikoho k tobě nepošle. Neskryje ani to, kterou odpověď jsi poslal, před tím, kdo drží tvůj telefon a zná plán. Proč to žádný systém nepozná a co z toho plyne, vysvětluje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Nečekej od plánu víc, než umí. Nátlak nepozná, nikoho neochrání a nikoho k tobě nepošle. Neskryje ani to, kterou odpověď jsi poslal, před tím, kdo drží tvůj telefon a zná plán. Proč to žádný systém nepozná a co z toho plyne, vysvětluje [model hrozeb](/architektura/model-hrozeb/).
 
-V této verzi se nic neodesílá a skutečné [adaptéry](/grand-finale/slovnik/#adapter) nic nedělají. Jeden běh má nanejvýš jeden [účinek](/grand-finale/slovnik/#action). Vaškův běh si můžeš [přehrát celý](/grand-finale/simulace/odpoved-pod-natlakem/) a zkusit, co udělá jeden podpis přátel a co dva. Co [simulace](/grand-finale/funkce/simulator/) ukazuje a co ne, je vysvětlené zvlášť."""
+V této verzi se nic neodesílá a skutečné [adaptéry](/slovnik/#adapter) nic nedělají. Jeden běh má nanejvýš jeden [účinek](/slovnik/#action). Vaškův běh si můžeš [přehrát celý](/simulace/odpoved-pod-natlakem/) a zkusit, co udělá jeden podpis přátel a co dva. Co [simulace](/funkce/simulator/) ukazuje a co ne, je vysvětlené zvlášť."""
 id = "article-yours"
 title = "Jak to nastavit pro sebe"
 

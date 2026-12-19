@@ -82,16 +82,16 @@ a = "She does not need it for reading contracts. Whoever may write can delete or
 q = "Should Lea be allowed to write as well?"
 
 [[extra.article.questions]]
-a = "Do not count on it. Services differ in how closely they show who opened what, and a photographed screen leaves no [trace](/grand-finale/en/glossary/#trace) anywhere. Assume that what the other person saw, they have. So decide about the contents of the folder, not about watching the person."
+a = "Do not count on it. Services differ in how closely they show who opened what, and a photographed screen leaves no [trace](/en/glossary/#trace) anywhere. Assume that what the other person saw, they have. So decide about the contents of the folder, not about watching the person."
 q = "Will I see what Lea downloaded from the folder?"
 
 [[extra.article.sections]]
 body = """
-Marek is in the mountains, Lea is at home and the boiler has stopped heating. The manual and the plumber's number are in the Household folder. If she had to wait for the [plan](/grand-finale/en/glossary/#plan), she would be sitting in her coat for a long time: first the [window](/grand-finale/en/glossary/#window) to answer must pass, 7 days in the sample plan, then the plan asks [the people Marek trusts](/grand-finale/en/topics/people-you-trust/) and then the servers. For a cold flat that makes no sense. Lea should have been able to see the boiler manual long ago.
+Marek is in the mountains, Lea is at home and the boiler has stopped heating. The manual and the plumber's number are in the Household folder. If she had to wait for the [plan](/en/glossary/#plan), she would be sitting in her coat for a long time: first the [window](/en/glossary/#window) to answer must pass, 7 days in the sample plan, then the plan asks [the people Marek trusts](/en/topics/people-you-trust/) and then the servers. For a cold flat that makes no sense. Lea should have been able to see the boiler manual long ago.
 
 Delegation suits slower things. A bill comes, the gas contract is ending, a warranty has to be found. All of that can wait a few weeks, and one day Lea will want the exact wording and not Marek's account of it.
 
-From her side the whole thing would hardly be noticeable. In her inbox she finds an invitation to a folder, of the kind that scammers send too. If she has never heard of it, she throws it away. If she knows whom it is from and what it is for, she can sign in to her own account and find the folder there, without clicking the link in the message. Tell [whoever is to be given access](/grand-finale/en/people/recipient/) beforehand."""
+From her side the whole thing would hardly be noticeable. In her inbox she finds an invitation to a folder, of the kind that scammers send too. If she has never heard of it, she throws it away. If she knows whom it is from and what it is for, she can sign in to her own account and find the folder there, without clicking the link in the message. Tell [whoever is to be given access](/en/people/recipient/) beforehand."""
 id = "article-day"
 title = "The boiler goes out on a Friday evening"
 
@@ -99,33 +99,33 @@ title = "The boiler goes out on a Friday evening"
 body = """
 **On yours.** That is delegation. Nothing is copied, and the recipient sees the state of today and not of last year. But everything hangs on the account of a person who is not answering right now. If the account ends, so does the folder.
 
-**On theirs.** That is a copy, the kind a [document handover](/grand-finale/en/connectors/release/private-document-handover/) gives. Nobody can cancel it, and it does not matter whether anyone pays for your storage. But you cannot take it back either, and whoever leaves it in a drawer for a year is holding an old version.
+**On theirs.** That is a copy, the kind a [document handover](/en/connectors/release/private-document-handover/) gives. Nobody can cancel it, and it does not matter whether anyone pays for your storage. But you cannot take it back either, and whoever leaves it in a drawer for a year is holding an old version.
 
 **On a shared one.** This option gets forgotten. A folder that both of you look into every day needs no handing over. It costs you privacy: whatever you put there, the other person sees today. With manuals and contracts nobody minds, and you save yourself the whole plan.
 
-Keep delegation for what the other person should not see now but will one day need in its current form. If you do not want it opened after the first silence, a [more cautious rule](/grand-finale/en/use-cases/cautious-policy/) waits for a second missed [cycle](/grand-finale/en/glossary/#cycle). For somebody without an account at the same service, a [link into storage](/grand-finale/en/connectors/release/object-storage-delivery/) fits better, except that it opens for anyone who gets [hold](/grand-finale/en/glossary/#hold) of it."""
+Keep delegation for what the other person should not see now but will one day need in its current form. If you do not want it opened after the first silence, a [more cautious rule](/en/use-cases/cautious-policy/) waits for a second missed [cycle](/en/glossary/#cycle). For somebody without an account at the same service, a [link into storage](/en/connectors/release/object-storage-delivery/) fits better, except that it opens for anyone who gets [hold](/en/glossary/#hold) of it."""
 id = "article-choose"
 title = "Whose account should it stand on?"
 
 [[extra.article.sections]]
 body = """
-Marek once set things up so that scanned papers were saved straight into Household. They were receipts. One day he scans a medical report that way and does not notice where it landed. Access is given to a place, not to its contents. So Lea will see everything that is in the folder, including what was added after she was invited. It can also hurt people who know nothing about it, such as a [friend](/grand-finale/en/glossary/#friend) whose tenancy agreement Marek once put there.
+Marek once set things up so that scanned papers were saved straight into Household. They were receipts. One day he scans a medical report that way and does not notice where it landed. Access is given to a place, not to its contents. So Lea will see everything that is in the folder, including what was added after she was invited. It can also hurt people who know nothing about it, such as a [friend](/en/glossary/#friend) whose tenancy agreement Marek once put there.
 
 You can catch it by looking twice. Open the folder from an account other than your own. And after a month, see what is new in it and who put it there.
 
 The second surprise comes from the bank. The drive is paid for by card, the card expires, and the service starts limiting the account. It sends the warnings to Marek, the only person who is not reading them. Whatever Lea needs for long, she should download straight away.
 
-And who cancels the access once Marek is back in touch? It should not be Lea alone. Somebody who uses a folder easily forgets to tidy it away. The downloaded files stay with her anyway, so revoking is tidying up and not a rescue. Stopping everything without consequences is possible only earlier, [during the hold at the latest](/grand-finale/en/topics/when-you-can-stop-it/)."""
+And who cancels the access once Marek is back in touch? It should not be Lea alone. Somebody who uses a folder easily forgets to tidy it away. The downloaded files stay with her anyway, so revoking is tidying up and not a rescue. Stopping everything without consequences is possible only earlier, [during the hold at the latest](/en/topics/when-you-can-stop-it/)."""
 id = "article-trouble"
 title = "The folder that keeps filling up"
 
 [[extra.article.sections]]
 body = """
-This connector does not exist even in the simulation. All that can do is hand over a made-up document, so the [archive handover](/grand-finale/en/simulate/digital-archive-handover/) shows you the conditions that access would have to pass, not the access itself. It sets up nothing real.
+This connector does not exist even in the simulation. All that can do is hand over a made-up document, so the [archive handover](/en/simulate/digital-archive-handover/) shows you the conditions that access would have to pass, not the access itself. It sets up nothing real.
 
 Most of the benefit, though, you can have without a plan. Take the folder and ask of each file: why should the other person not see it today? Where nothing comes to mind, share it now, read-only. You may find that almost nothing is left. Write the plumber's number on the boiler itself, where even a neighbour can find it.
 
-For the rest, use what the service itself offers. With Google you can set [who gets to your data after a long inactivity](https://support.google.com/accounts/answer/3036546), and Apple has a [Legacy Contact](https://support.apple.com/en-us/102631). That one, however, needs an access key and an official document, and silence alone opens nothing. Both deal with whole kinds of data and not with one folder, so first look at everything that would go out that way. How to separate what should wait from what should not is covered on the page about a [digital legacy](/grand-finale/en/for/digital-legacy/)."""
+For the rest, use what the service itself offers. With Google you can set [who gets to your data after a long inactivity](https://support.google.com/accounts/answer/3036546), and Apple has a [Legacy Contact](https://support.apple.com/en-us/102631). That one, however, needs an access key and an official document, and silence alone opens nothing. Both deal with whole kinds of data and not with one folder, so first look at everything that would go out that way. How to separate what should wait from what should not is covered on the page about a [digital legacy](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "Share one half and sort the other"
 
