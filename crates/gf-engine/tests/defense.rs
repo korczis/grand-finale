@@ -1753,6 +1753,13 @@ fn review_b1_the_principal_sees_a_duress_reply_as_a_confirmation() {
             run(&p, &s)
         };
         let (a, b) = (play(true), play(false));
+        let cancels = |r: &gf_engine::sim::SimResult| {
+            (r.log.iter())
+                .filter(|e| matches!(e.evidence, Evidence::Cancel { .. }))
+                .count()
+        };
+        assert_eq!(cancels(&a), extra.len(), "{:?}", a.unmaterialized);
+        assert_eq!(cancels(&b), extra.len(), "{:?}", b.unmaterialized);
         assert!(has(&a.trace, "evidence.accepted.duress_reply"));
         assert!(!has(&b.trace, "evidence.accepted.duress_reply"));
         assert_eq!(
@@ -2703,6 +2710,14 @@ fn review_b3_a_revision_keeps_its_plan_its_parent_and_its_number() {
     ] {
         assert!(codes.contains(&code.to_string()), "{code}: {codes:?}");
     }
+    // an unsigned revision is not signed by its parent's key
+    let mut bare = prev.clone();
+    bare.revision += 1;
+    bare.parent_digest = validate(&prev).digest;
+    bare.authorization = None;
+    assert!(validate_revision(&prev, &bare)
+        .iter()
+        .any(|i| i.code == "revision_not_signed_by_parent"));
     // under semantics 1 a later revision without its parent is only warned about
     let mut old = fixture("journalist");
     old.revision = 2;
@@ -2782,6 +2797,18 @@ fn review_m3_a_corroboration_waits_for_revocation_data_and_never_counts_a_revoke
     );
     // the same corroboration sent twice is one piece of evidence
     assert!(has(&r.trace, "evidence.duplicate"));
+    // a device that holds the friend's key signs the statement the engine verifies
+    let (ev, friend, signature) = (r.log.iter())
+        .find_map(|e| match &e.evidence {
+            Evidence::Corroboration {
+                friend, signature, ..
+            } => Some((e.evidence.clone(), friend.clone(), signature.clone())),
+            _ => None,
+        })
+        .unwrap();
+    let (signer, st) = ev.statement(&p, &validate(&p).digest.unwrap()).unwrap();
+    assert_eq!(signer, friend);
+    assert!(gf_model::crypto::verify_statement(&test_public_key(&signer), &st, &signature).is_ok());
     assert!(r
         .trace
         .events
