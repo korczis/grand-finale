@@ -12,6 +12,10 @@ export class ToolError extends Error {}
 // fault and never a result; MCP answers it as an internal error, the console and WebMCP show it.
 export class ContractError extends Error {}
 
+/** The request the engine gets: the operation that was checked against the tool's `engine`, never
+ *  one a handler's request carries under the same key. */
+export const engineRequest = (op, request) => ({ ...request, op });
+
 // The output checks, compiled from registry/tools.toml by scripts/tool-outputs.mjs, loaded with the
 // first call so that a page that offers the tools carries none of their weight.
 let compiled = null;
@@ -175,7 +179,7 @@ export function toolbox({ registry, read, engine }) {
       },
       ask: async (op, request) => {
         if (!tool.engine.includes(op)) throw new Error(`gf-tools: ${name} may not ask the engine to ${op}`);
-        return (await engine())({ op, ...request });
+        return (await engine())(engineRequest(op, request));
       },
     });
     signal?.throwIfAborted();
