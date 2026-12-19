@@ -393,6 +393,7 @@ dependencies = [
 name = "gf-cli"
 version = "0.1.0"
 dependencies = [
+ "gf-connect",
  "gf-engine",
  "gf-model",
  "serde_json",
@@ -442,6 +443,7 @@ name = "gf-wasm"
 version = "0.1.0"
 dependencies = [
  "ed25519-dalek",
+ "gf-connect",
  "gf-engine",
  "gf-model",
  "serde_json",

@@ -25,6 +25,7 @@ pub mod error;
 pub mod gateway;
 pub mod journal;
 pub mod registry;
+pub mod surface;
 pub mod transport;
 
 pub use binding::Binding;

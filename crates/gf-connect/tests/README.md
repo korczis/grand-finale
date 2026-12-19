@@ -29,5 +29,6 @@ The connector contract's tests: the registry against the catalog, every built co
 | [registry.rs](registry.rs) | The registry against the catalog: every connector of `registry/connectors/` once, with the same role and direction, and every pending one with the issue that builds it. |
 | [sending.rs](sending.rs) | The outbound connectors through the gateway: private messages, the friends' escalation and publication to everyone, each in its provider's format, each only for the intents it declares, with the idempotency its provider really keeps. |
 | [suite.rs](suite.rs) | The contract suite, derived from the registry: every built inbound connector, bound from its own descriptor, refuses a body that is not JSON, an event its host cannot verify for lack of a secret, and an unsigned one; none of them crashes on garbage. |
+| [surface.rs](surface.rs) | What the CLI and the browser show of the contract (`surface`): the list with every connector's state, one connector by id or alias, and a binding judged before any call. |
 
 <!-- readme-index:end -->

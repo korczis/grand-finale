@@ -49,6 +49,7 @@ Every effect is simulated. Product story:
   - [Rychlý start (česky)](docs-cs)
   - [wiki](docs-wiki)
 - [fixtures](fixtures)
+  - [bindings](fixtures-bindings)
   - [plans](fixtures-plans)
   - [policies](fixtures-policies)
   - [safety](fixtures-safety)

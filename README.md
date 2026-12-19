@@ -265,7 +265,7 @@ MIT.
 | [.github/](.github) | GitHub configuration: the Actions workflows. |
 | [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
 | [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
-| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, Rhai policies and scenarios. |
+| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, connector bindings, Rhai policies and scenarios. |
 | [formal/](formal/README.md) | A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 10 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement. |
 | [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages, site settings and the connector atlas; cargo xtask gen generates the bilingual pages from it. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
