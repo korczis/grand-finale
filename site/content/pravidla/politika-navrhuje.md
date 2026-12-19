@@ -1947,7 +1947,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Uzel [větvení](/grand-finale/slovnik/#branch), [eskalace](/grand-finale/slovnik/#escalation) nebo shody s voláním [politiky](/grand-finale/slovnik/#policy)."
+text = "Uzel [větvení](/slovnik/#branch), [eskalace](/slovnik/#escalation) nebo shody s voláním [politiky](/slovnik/#policy)."
 
 [[extra.table]]
 key = "conditions"
@@ -1957,7 +1957,7 @@ text = "Odpověď je deklarovaná cesta, hodnota v mezích uzlu nebo vyšší pr
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Zdroj politiky je připnutý [otiskem plánu](/grand-finale/slovnik/#plan-digest); změna vyžaduje novou [autorizovanou revizi](/grand-finale/slovnik/#authorization)."
+text = "Zdroj politiky je připnutý [otiskem plánu](/slovnik/#plan-digest); změna vyžaduje novou [autorizovanou revizi](/slovnik/#authorization)."
 
 [[extra.table]]
 key = "deadline"
@@ -1967,7 +1967,7 @@ text = "Při vyhodnocení uzlu."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Platný návrh se použije; jinak `unknown` a [pauza](/grand-finale/slovnik/#pause)."
+text = "Platný návrh se použije; jinak `unknown` a [pauza](/slovnik/#pause)."
 
 [[extra.table]]
 key = "exceptions"

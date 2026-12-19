@@ -43,7 +43,7 @@ graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
-limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cycle) je návrh."
+limits = "Rotace klíčů přátel uprostřed [cyklu](/slovnik/#cycle) je návrh."
 og_alt = "Důvěryhodné kontakty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
 og_image = "social/cs/feature-trusted-contacts.jpg"
 path = "funkce/duveryhodne-kontakty/"
@@ -686,4 +686,4 @@ step = "simulace/predani-projektu-nastupci/?step=7#s7"
 title = "Předání projektu jmenovanému nástupci"
 watch = "Přítel potvrzuje: nezastihl/a (Eva)"
 +++
-Každý [přítel](/grand-finale/slovnik/#friend) je [ověřovatel](/grand-finale/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/grand-finale/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/grand-finale/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/grand-finale/slovnik/#attestation) lidí je oddělené od [shody serverů](/grand-finale/slovnik/#node-agreement).
+Každý [přítel](/slovnik/#friend) je [ověřovatel](/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/slovnik/#attestation) lidí je oddělené od [shody serverů](/slovnik/#node-agreement).

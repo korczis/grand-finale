@@ -2016,17 +2016,17 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of a [window](/grand-finale/en/glossary/#window) without [confirmation](/grand-finale/en/glossary/#confirmation)."
+text = "The end of a [window](/en/glossary/#window) without [confirmation](/en/glossary/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "At least `min_healthy_channels` [channels](/grand-finale/en/glossary/#channel) have continuous healthy-and-complete reports over the whole window and no outage report."
+text = "At least `min_healthy_channels` [channels](/en/glossary/#channel) have continuous healthy-and-complete reports over the whole window and no outage report."
 
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the [effect](/grand-finale/en/glossary/#action)."
+text = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the [effect](/en/glossary/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -2036,7 +2036,7 @@ text = "The end of the window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`elapsed` ([verified silence](/grand-finale/en/glossary/#verified-silence)) or `unknown` ([pause](/grand-finale/en/glossary/#pause))."
+text = "`elapsed` ([verified silence](/en/glossary/#verified-silence)) or `unknown` ([pause](/en/glossary/#pause))."
 
 [[extra.table]]
 key = "exceptions"

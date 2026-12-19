@@ -82,7 +82,7 @@ a = "Ano, ale ne na ploše domácího počítače. Otisk začerněné kopie na o
 q = "Mám si nechat originály, když jsou jména začerněná?"
 
 [[extra.article.questions]]
-a = "Neřeš to plánem. Řekni to hned právničce a zvaž i policii, a nikomu nepotvrzuj, kolik kopií máš a kde. Plán jde zablokovat a před vyhrožováním tě neochrání. Otevřeně to přiznává stránka o [roli protivníka](/grand-finale/lide/protivnik/)."
+a = "Neřeš to plánem. Řekni to hned právničce a zvaž i policii, a nikomu nepotvrzuj, kolik kopií máš a kde. Plán jde zablokovat a před vyhrožováním tě neochrání. Otevřeně to přiznává stránka o [roli protivníka](/lide/protivnik/)."
 q = "Co když mi někdo vyhrožuje, že archiv nesmí vyjít?"
 
 [[extra.article.sections]]
@@ -91,13 +91,13 @@ Ondra má složku s kopiemi faktur a láká ho vystavit ji celou, ať si každý
 
 Zkus to obráceně. Polož na stůl jediný list a řekni nahlas, co dokazuje. Další přidej, jen když bez něj ta věta nestojí. Obvykle skončíš u tenkého svazku, ve kterém dokážeš odpovědět za každé jméno. Zbytek nemusí zmizet. Jen nemá co dělat na internetu.
 
-S tenkým svazkem se i s právničkou Leou mluví jinak. Může říct: tenhle list chce úřad, tenhle soud a tenhle veřejnosti nic nepoví. Možná z toho vyjde, že k nápravě není potřeba zveřejnit vůbec nic. Pro lidi, jejichž jména ve fakturách stojí, je to ta nejmírnější cesta, a proto má dostat přednost. Jak takové [soukromé předání dokumentů](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) má fungovat, je popsané zvlášť."""
+S tenkým svazkem se i s právničkou Leou mluví jinak. Může říct: tenhle list chce úřad, tenhle soud a tenhle veřejnosti nic nepoví. Možná z toho vyjde, že k nápravě není potřeba zveřejnit vůbec nic. Pro lidi, jejichž jména ve fakturách stojí, je to ta nejmírnější cesta, a proto má dostat přednost. Jak takové [soukromé předání dokumentů](/konektory/predani/predani-soukromych-dokumentu/) má fungovat, je popsané zvlášť."""
 id = "article-day"
 title = "Nejdřív jeden list, potom možná druhý"
 
 [[extra.article.sections]]
 body = """
-Na tuhle otázku má odpovědět Lea a záleží na ní skoro vše. Když ano, stačí [krátké prohlášení](/grand-finale/konektory/predani/zverejneni-dokumentu/) a věta, že podklady leží u právničky. Veřejnost ví dost, vyšetřovatel ví, kde se ptát, a žádná kolegyně nehledá svoje jméno ve vyhledávači.
+Na tuhle otázku má odpovědět Lea a záleží na ní skoro vše. Když ano, stačí [krátké prohlášení](/konektory/predani/zverejneni-dokumentu/) a věta, že podklady leží u právničky. Veřejnost ví dost, vyšetřovatel ví, kde se ptát, a žádná kolegyně nehledá svoje jméno ve vyhledávači.
 
 O penězích z dotací má navíc někdo rozhodovat z úřední povinnosti a listiny patří nejdřív jemu. V Česku přijímá podněty [ministerstvo spravedlnosti na webu pro oznamovatele](https://oznamovatel.justice.cz/). S úvahou, kam se obrátit, můžeš začít i u [Transparency International](https://www.transparency.cz/). Bude to trvat a výsledek ti nikdo neslíbí, ale nevystavíš tím nikoho davu.
 
@@ -111,17 +111,17 @@ Dvě jména jsou začerněná a archiv vypadá čistě. Zbývá něco, co na ž�
 
 Posuzuj proto celek, ne jen jednotlivé listy: kdo mohl mít právě tuhle sbírku? Někdy stačí jeden soubor vynechat. Když nepomůže ani to, archiv vyjít nemá.
 
-Zrádné je i samo černění. Obdélník nakreslený přes jméno ho v mnoha souborech jen zakryje a text pod ním jde dál zkopírovat. Otisky takovou chybu věrně potvrdí: každý má zaručeně tu verzi, ve které jméno zůstalo. A [odvolání, které přijde až po účinku](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), už nikomu nepomůže."""
+Zrádné je i samo černění. Obdélník nakreslený přes jméno ho v mnoha souborech jen zakryje a text pod ním jde dál zkopírovat. Otisky takovou chybu věrně potvrdí: každý má zaručeně tu verzi, ve které jméno zůstalo. A [odvolání, které přijde až po účinku](/pravidla/ochranna-lhuta-a-odvolani/), už nikomu nepomůže."""
 id = "article-trouble"
 title = "Seznam souborů je seznam podezřelých"
 
 [[extra.article.sections]]
 body = """
-Veřejný archiv je pouhý návrh a nezná ho ani simulace. Podpis právničky jako poslední podmínka neexistuje a na stavbu čeká i [předání šifrovaného balíku](/grand-finale/funkce/sifrovany-balik/). Skutečné důkazy sem proto nedávej. Přehrát si můžeš, co následuje, když [se servery neshodnou](/grand-finale/simulace/nedosazena-shoda-uzlu/): ticho sedí, [přátelé](/grand-finale/slovnik/#friend) podepsali, a přesto neodejde nic. Všimni si i druhé strany. Kdyby na těch listinách závisel něčí osud, zastavený [plán](/grand-finale/slovnik/#plan) ho nezachrání. Potřebuješ k nim tedy i cestu, která vede přes člověka.
+Veřejný archiv je pouhý návrh a nezná ho ani simulace. Podpis právničky jako poslední podmínka neexistuje a na stavbu čeká i [předání šifrovaného balíku](/funkce/sifrovany-balik/). Skutečné důkazy sem proto nedávej. Přehrát si můžeš, co následuje, když [se servery neshodnou](/simulace/nedosazena-shoda-uzlu/): ticho sedí, [přátelé](/slovnik/#friend) podepsali, a přesto neodejde nic. Všimni si i druhé strany. Kdyby na těch listinách závisel něčí osud, zastavený [plán](/slovnik/#plan) ho nezachrání. Potřebuješ k nim tedy i cestu, která vede přes člověka.
 
 Na čištění se dá cvičit bez rizika. Vezmi starý účet za elektřinu, začerni adresu a pošli ho kamarádovi s úkolem zjistit ji. Ať zkusí kopírování, vlastnosti souboru i starší verze. Budete o tom vědět víc než po přečtení návodu.
 
-S opravdovou složkou pak zajdi za právníkem osobně. Ujasni si také, [kdo by obsah mohl číst po cestě](/grand-finale/lide/provozovatel/), a srovnej svou situaci s [Petřiným důvěrným balíkem](/grand-finale/pro-koho/whistlebloweri/). Ten měl jmenované příjemce a veřejnost mezi nimi nebyla."""
+S opravdovou složkou pak zajdi za právníkem osobně. Ujasni si také, [kdo by obsah mohl číst po cestě](/lide/provozovatel/), a srovnej svou situaci s [Petřiným důvěrným balíkem](/pro-koho/whistlebloweri/). Ten měl jmenované příjemce a veřejnost mezi nimi nebyla."""
 id = "article-today"
 title = "Cvič na starém účtu za elektřinu"
 

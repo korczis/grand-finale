@@ -1,12 +1,12 @@
 {
-  "site": "https://korczis.github.io/grand-finale/",
+  "site": "https://ifever.dev/",
   "name": "Grand Finale",
   "description": "Your decisions, even when you can't make them: a programmable, verifiable safeguard for continuity, safety and digital legacy, simulated end to end.",
   "lang": "en",
   "locale": "en_US",
   "types": [{ "match": "**", "type": "TechArticle" }],
   "exclude": [],
-  "llms": { "intro": "The text of every page in one file, in Czech and English: [llms-full.txt](https://korczis.github.io/grand-finale/llms-full.txt)" },
+  "llms": { "intro": "The text of every page in one file, in Czech and English: [llms-full.txt](https://ifever.dev/llms-full.txt)" },
   "og": { "format": "auto", "dir": "og", "accent": "#1d4ed8" },
   "notFound": { "stylesheet": "css/app.css" }
 }

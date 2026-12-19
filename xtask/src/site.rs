@@ -108,6 +108,11 @@ impl<T> Lang<T> {
 #[serde(deny_unknown_fields)]
 struct SiteFile {
     base_url: String,
+    /// Where the site was served before; production checks that each sends a reader to
+    /// `base_url` (scripts/pages-address.mjs), and the author's snapshot may still list one.
+    #[serde(default)]
+    #[allow(dead_code)]
+    former: Vec<String>,
     repo: String,
     home: Lang<HomeText>,
     how: Lang<HowText>,
@@ -4698,7 +4703,15 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
         .filter(|p| root.join("site/static").join(&p.file).exists());
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, &shown, photo.as_ref()),
+            svg::card_with(
+                &reg.site.base_url,
+                kicker,
+                title,
+                sub,
+                lang,
+                &shown,
+                photo.as_ref(),
+            ),
         )
         .map_err(|e| e.to_string())?;
         n += 1;

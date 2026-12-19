@@ -8,7 +8,7 @@ the WASM build and the site all read this one model. Every type refuses unknown 
 > **Source.** `crates/gf-model/src/plan.rs`. A generated JSON
 > Schema is not written yet: the types derive `schemars::JsonSchema` behind the crate feature
 > `schema`, but no generator emits a schema file (proposed).
-> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://ifever.dev/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -187,4 +187,4 @@ keys from the test keys, derives the `journalist-cautious` variant and signs bot
 
 [[Glossary]] · [[Cycle Evaluation]] · [[Rhai Policy Sandbox]] ·
 [ADR 0006](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md) ·
-[Only an authorized plan revision runs](https://korczis.github.io/grand-finale/en/rules/authorized-revision/)
+[Only an authorized plan revision runs](https://ifever.dev/en/rules/authorized-revision/)

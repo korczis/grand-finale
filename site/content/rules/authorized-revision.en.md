@@ -617,7 +617,7 @@ text = "Every evaluation."
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "`authorization.digest` = the [plan digest](/grand-finale/en/glossary/#plan-digest) and the [principal](/grand-finale/en/glossary/#principal) key's signature verifies."
+text = "`authorization.digest` = the [plan digest](/en/glossary/#plan-digest) and the [principal](/en/glossary/#principal) key's signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -627,17 +627,17 @@ text = "Only the principal."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "Before the first [cycle](/grand-finale/en/glossary/#cycle)."
+text = "Before the first [cycle](/en/glossary/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "An [unauthorized revision](/grand-finale/en/glossary/#authorization) = a [pause](/grand-finale/en/glossary/#pause) without a single [intent](/grand-finale/en/glossary/#intent)."
+text = "An [unauthorized revision](/en/glossary/#authorization) = a [pause](/en/glossary/#pause) without a single [intent](/en/glossary/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "Riskier changes (a shorter [window](/grand-finale/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/grand-finale/en/glossary/#channel): design."
+text = "Riskier changes (a shorter [window](/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/en/glossary/#channel): design."
 
 [[extra.tags]]
 id = "own-rules"

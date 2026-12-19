@@ -917,7 +917,7 @@ text = "Kdykoli."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [politiky](/grand-finale/slovnik/#policy) (opatrná politika pošle rozpor na lidskou kontrolu)."
+text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [politiky](/slovnik/#policy) (opatrná politika pošle rozpor na lidskou kontrolu)."
 
 [[extra.table]]
 key = "exceptions"

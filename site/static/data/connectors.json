@@ -44,8 +44,8 @@
         "en": "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-e-mailem/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/email-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/potvrzeni-e-mailem/",
+        "en": "https://ifever.dev/en/connectors/detection/email-check-in/"
       },
       "use_cases": [
         "regular-check-in",
@@ -101,8 +101,8 @@
         "en": "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-sms/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sms-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/potvrzeni-sms/",
+        "en": "https://ifever.dev/en/connectors/detection/sms-check-in/"
       },
       "use_cases": [
         "contact-outage",
@@ -150,8 +150,8 @@
         "en": "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/oznameni-v-telefonu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/mobile-push-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/oznameni-v-telefonu/",
+        "en": "https://ifever.dev/en/connectors/detection/mobile-push-check-in/"
       },
       "use_cases": [
         "regular-check-in",
@@ -195,8 +195,8 @@
         "en": "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/telegram-bot/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/telegram-bot-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/telegram-bot/",
+        "en": "https://ifever.dev/en/connectors/detection/telegram-bot-check-in/"
       },
       "use_cases": [
         "regular-check-in",
@@ -240,8 +240,8 @@
         "en": "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-pres-matrix/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/matrix-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/potvrzeni-pres-matrix/",
+        "en": "https://ifever.dev/en/connectors/detection/matrix-check-in/"
       },
       "use_cases": [
         "regular-check-in",
@@ -286,8 +286,8 @@
         "en": "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-pres-slack-a-discord/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/slack-discord-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/potvrzeni-pres-slack-a-discord/",
+        "en": "https://ifever.dev/en/connectors/detection/slack-discord-check-in/"
       },
       "use_cases": [
         "regular-check-in",
@@ -338,8 +338,8 @@
         "en": "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/podepsany-git-commit/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/signed-git-commit/"
+        "cs": "https://ifever.dev/konektory/detekce/podepsany-git-commit/",
+        "en": "https://ifever.dev/en/connectors/detection/signed-git-commit/"
       },
       "use_cases": [
         "regular-check-in",
@@ -385,8 +385,8 @@
         "en": "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pristupovy-klic/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/passkey-check-in/"
+        "cs": "https://ifever.dev/konektory/detekce/pristupovy-klic/",
+        "en": "https://ifever.dev/en/connectors/detection/passkey-check-in/"
       },
       "use_cases": [
         "regular-check-in",
@@ -434,8 +434,8 @@
         "en": "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/vyzva-podepsana-pgp/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/pgp-signed-challenge/"
+        "cs": "https://ifever.dev/konektory/detekce/vyzva-podepsana-pgp/",
+        "en": "https://ifever.dev/en/connectors/detection/pgp-signed-challenge/"
       },
       "use_cases": [
         "forged-replies",
@@ -484,8 +484,8 @@
         "en": "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/podepsana-zprava-na-blockchainu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/blockchain-signed-message/"
+        "cs": "https://ifever.dev/konektory/detekce/podepsana-zprava-na-blockchainu/",
+        "en": "https://ifever.dev/en/connectors/detection/blockchain-signed-message/"
       },
       "use_cases": [
         "activity-not-proof",
@@ -528,8 +528,8 @@
         "en": "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/podepsany-webhook/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/signed-webhook/"
+        "cs": "https://ifever.dev/konektory/detekce/podepsany-webhook/",
+        "en": "https://ifever.dev/en/connectors/detection/signed-webhook/"
       },
       "use_cases": [
         "forged-replies",
@@ -572,8 +572,8 @@
         "en": "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/obecny-webhook-udalosti/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/generic-event-webhook/"
+        "cs": "https://ifever.dev/konektory/detekce/obecny-webhook-udalosti/",
+        "en": "https://ifever.dev/en/connectors/detection/generic-event-webhook/"
       },
       "use_cases": [
         "activity-not-proof",
@@ -617,8 +617,8 @@
         "en": "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pravidelny-heartbeat/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/scheduled-heartbeat/"
+        "cs": "https://ifever.dev/konektory/detekce/pravidelny-heartbeat/",
+        "en": "https://ifever.dev/en/connectors/detection/scheduled-heartbeat/"
       },
       "use_cases": [
         "activity-not-proof",
@@ -664,8 +664,8 @@
         "en": "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pozorovatel-okna/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/check-in-window-observer/"
+        "cs": "https://ifever.dev/konektory/detekce/pozorovatel-okna/",
+        "en": "https://ifever.dev/en/connectors/detection/check-in-window-observer/"
       },
       "use_cases": [
         "late-reply",
@@ -711,8 +711,8 @@
         "en": "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/provider-health-observer/"
+        "cs": "https://ifever.dev/konektory/detekce/pozorovatel-zdravi-poskytovatele/",
+        "en": "https://ifever.dev/en/connectors/detection/provider-health-observer/"
       },
       "use_cases": [
         "contact-outage",
@@ -758,8 +758,8 @@
         "en": "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/distributed-node-agreement/"
+        "cs": "https://ifever.dev/konektory/detekce/shoda-nezavislych-uzlu/",
+        "en": "https://ifever.dev/en/connectors/detection/distributed-node-agreement/"
       },
       "use_cases": [
         "no-node-agreement",
@@ -813,8 +813,8 @@
         "en": "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/trusted-friend-attestation/"
+        "cs": "https://ifever.dev/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
+        "en": "https://ifever.dev/en/connectors/detection/trusted-friend-attestation/"
       },
       "use_cases": [
         "friend-confirmation",
@@ -864,8 +864,8 @@
         "en": "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/nouzovy-kontakt/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/emergency-contact/"
+        "cs": "https://ifever.dev/konektory/detekce/nouzovy-kontakt/",
+        "en": "https://ifever.dev/en/connectors/detection/emergency-contact/"
       },
       "use_cases": [
         "friend-confirmation",
@@ -910,8 +910,8 @@
         "en": "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/nezavisly-svedek/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/independent-witness/"
+        "cs": "https://ifever.dev/konektory/detekce/nezavisly-svedek/",
+        "en": "https://ifever.dev/en/connectors/detection/independent-witness/"
       },
       "use_cases": [
         "archive-handover",
@@ -955,8 +955,8 @@
         "en": "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/overeni-pravniho-dokumentu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/legal-document-verification/"
+        "cs": "https://ifever.dev/konektory/detekce/overeni-pravniho-dokumentu/",
+        "en": "https://ifever.dev/en/connectors/detection/legal-document-verification/"
       },
       "use_cases": [
         "cautious-policy",
@@ -1000,8 +1000,8 @@
         "en": "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/doklad-o-umrti/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/death-record-evidence/"
+        "cs": "https://ifever.dev/konektory/detekce/doklad-o-umrti/",
+        "en": "https://ifever.dev/en/connectors/detection/death-record-evidence/"
       },
       "use_cases": [
         "cautious-policy",
@@ -1045,8 +1045,8 @@
         "en": "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-repozitare/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/repository-visibility-change/"
+        "cs": "https://ifever.dev/konektory/predani/zverejneni-repozitare/",
+        "en": "https://ifever.dev/en/connectors/release/repository-visibility-change/"
       },
       "use_cases": [
         "archive-handover",
@@ -1092,8 +1092,8 @@
         "en": "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-repozitare-nastupci/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/repository-transfer-to-successor/"
+        "cs": "https://ifever.dev/konektory/predani/predani-repozitare-nastupci/",
+        "en": "https://ifever.dev/en/connectors/release/repository-transfer-to-successor/"
       },
       "use_cases": [
         "archive-handover",
@@ -1140,8 +1140,8 @@
         "en": "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/pristup-spolupracovnika/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/collaborator-access-grant/"
+        "cs": "https://ifever.dev/konektory/predani/pristup-spolupracovnika/",
+        "en": "https://ifever.dev/en/connectors/release/collaborator-access-grant/"
       },
       "use_cases": [
         "archive-handover",
@@ -1184,8 +1184,8 @@
         "en": "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/vydani-na-githubu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/github-release-publication/"
+        "cs": "https://ifever.dev/konektory/predani/vydani-na-githubu/",
+        "en": "https://ifever.dev/en/connectors/release/github-release-publication/"
       },
       "use_cases": [
         "archive-handover",
@@ -1238,8 +1238,8 @@
         "en": "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/source-code-archive/"
+        "cs": "https://ifever.dev/konektory/predani/archiv-zdrojoveho-kodu/",
+        "en": "https://ifever.dev/en/connectors/release/source-code-archive/"
       },
       "use_cases": [
         "archive-handover",
@@ -1283,8 +1283,8 @@
         "en": "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-github-pages/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/github-pages-publication/"
+        "cs": "https://ifever.dev/konektory/predani/zverejneni-github-pages/",
+        "en": "https://ifever.dev/en/connectors/release/github-pages-publication/"
       },
       "use_cases": [
         "archive-handover",
@@ -1329,8 +1329,8 @@
         "en": "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-domeny-a-dns/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/domain-and-dns-handover/"
+        "cs": "https://ifever.dev/konektory/predani/predani-domeny-a-dns/",
+        "en": "https://ifever.dev/en/connectors/release/domain-and-dns-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -1382,8 +1382,8 @@
         "en": "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/infrastructure-runbook-handover/"
+        "cs": "https://ifever.dev/konektory/predani/provozni-prirucka-infrastruktury/",
+        "en": "https://ifever.dev/en/connectors/release/infrastructure-runbook-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -1431,8 +1431,8 @@
         "en": "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/provozni-predani/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/operational-handover/"
+        "cs": "https://ifever.dev/konektory/predani/provozni-predani/",
+        "en": "https://ifever.dev/en/connectors/release/operational-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -1478,8 +1478,8 @@
         "en": "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/upozorneni-tymu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/team-escalation/"
+        "cs": "https://ifever.dev/konektory/predani/upozorneni-tymu/",
+        "en": "https://ifever.dev/en/connectors/release/team-escalation/"
       },
       "use_cases": [
         "archive-handover",
@@ -1524,8 +1524,8 @@
         "en": "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/spusteni-schvaleneho-postupu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/authorized-workflow-execution/"
+        "cs": "https://ifever.dev/konektory/predani/spusteni-schvaleneho-postupu/",
+        "en": "https://ifever.dev/en/connectors/release/authorized-workflow-execution/"
       },
       "use_cases": [
         "cautious-policy",
@@ -1570,8 +1570,8 @@
         "en": "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/spusteni-postupu-obnovy/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/recovery-procedure-activation/"
+        "cs": "https://ifever.dev/konektory/predani/spusteni-postupu-obnovy/",
+        "en": "https://ifever.dev/en/connectors/release/recovery-procedure-activation/"
       },
       "use_cases": [
         "cautious-policy",
@@ -1621,8 +1621,8 @@
         "en": "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/multi-recipient-package/"
+        "cs": "https://ifever.dev/konektory/predani/balicek-pro-vice-prijemcu/",
+        "en": "https://ifever.dev/en/connectors/release/multi-recipient-package/"
       },
       "use_cases": [
         "archive-handover",
@@ -1672,8 +1672,8 @@
         "en": "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-soukromych-dokumentu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/private-document-handover/"
+        "cs": "https://ifever.dev/konektory/predani/predani-soukromych-dokumentu/",
+        "en": "https://ifever.dev/en/connectors/release/private-document-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -1726,8 +1726,8 @@
         "en": "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/sifrovany-archiv/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/encrypted-archive/"
+        "cs": "https://ifever.dev/konektory/predani/sifrovany-archiv/",
+        "en": "https://ifever.dev/en/connectors/release/encrypted-archive/"
       },
       "use_cases": [
         "confidential-bundle",
@@ -1775,8 +1775,8 @@
         "en": "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-fotek-a-videi/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/photo-and-video-delivery/"
+        "cs": "https://ifever.dev/konektory/predani/predani-fotek-a-videi/",
+        "en": "https://ifever.dev/en/connectors/release/photo-and-video-delivery/"
       },
       "use_cases": [
         "archive-handover",
@@ -1824,8 +1824,8 @@
         "en": "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/osobni-nahravka/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/personal-recording/"
+        "cs": "https://ifever.dev/konektory/predani/osobni-nahravka/",
+        "en": "https://ifever.dev/en/connectors/release/personal-recording/"
       },
       "use_cases": [
         "archive-handover",
@@ -1870,8 +1870,8 @@
         "en": "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/delegace-cloudoveho-disku/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/cloud-drive-delegation/"
+        "cs": "https://ifever.dev/konektory/predani/delegace-cloudoveho-disku/",
+        "en": "https://ifever.dev/en/connectors/release/cloud-drive-delegation/"
       },
       "use_cases": [
         "archive-handover",
@@ -1917,8 +1917,8 @@
         "en": "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/object-storage-delivery/"
+        "cs": "https://ifever.dev/konektory/predani/pristup-k-objektovemu-ulozisti/",
+        "en": "https://ifever.dev/en/connectors/release/object-storage-delivery/"
       },
       "use_cases": [
         "archive-handover",
@@ -1967,8 +1967,8 @@
         "en": "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/e-mailova-zprava/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/email-message/"
+        "cs": "https://ifever.dev/konektory/predani/e-mailova-zprava/",
+        "en": "https://ifever.dev/en/connectors/release/email-message/"
       },
       "use_cases": [
         "archive-handover",
@@ -2018,8 +2018,8 @@
         "en": "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/sms-retrieval-notice/"
+        "cs": "https://ifever.dev/konektory/predani/sms-oznameni-o-vyzvednuti/",
+        "en": "https://ifever.dev/en/connectors/release/sms-retrieval-notice/"
       },
       "use_cases": [
         "archive-handover",
@@ -2066,8 +2066,8 @@
         "en": "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/oznameni-v-messengeru/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/secure-messenger-notice/"
+        "cs": "https://ifever.dev/konektory/predani/oznameni-v-messengeru/",
+        "en": "https://ifever.dev/en/connectors/release/secure-messenger-notice/"
       },
       "use_cases": [
         "archive-handover",
@@ -2111,8 +2111,8 @@
         "en": "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/oznameni-tymu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/team-notification/"
+        "cs": "https://ifever.dev/konektory/predani/oznameni-tymu/",
+        "en": "https://ifever.dev/en/connectors/release/team-notification/"
       },
       "use_cases": [
         "archive-handover",
@@ -2161,8 +2161,8 @@
         "en": "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/nouzova-eskalace/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/emergency-escalation/"
+        "cs": "https://ifever.dev/konektory/predani/nouzova-eskalace/",
+        "en": "https://ifever.dev/en/connectors/release/emergency-escalation/"
       },
       "use_cases": [
         "friend-confirmation",
@@ -2211,8 +2211,8 @@
         "en": "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/osobni-dopisy/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/personal-letters/"
+        "cs": "https://ifever.dev/konektory/predani/osobni-dopisy/",
+        "en": "https://ifever.dev/en/connectors/release/personal-letters/"
       },
       "use_cases": [
         "archive-handover",
@@ -2255,8 +2255,8 @@
         "en": "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-webove-stranky/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/static-website-publication/"
+        "cs": "https://ifever.dev/konektory/predani/zverejneni-webove-stranky/",
+        "en": "https://ifever.dev/en/connectors/release/static-website-publication/"
       },
       "use_cases": [
         "archive-handover",
@@ -2298,8 +2298,8 @@
         "en": "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/clanek-na-blogu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/blog-post-publication/"
+        "cs": "https://ifever.dev/konektory/predani/clanek-na-blogu/",
+        "en": "https://ifever.dev/en/connectors/release/blog-post-publication/"
       },
       "use_cases": [
         "archive-handover",
@@ -2341,8 +2341,8 @@
         "en": "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/prispevek-na-socialni-siti/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/social-media-post/"
+        "cs": "https://ifever.dev/konektory/predani/prispevek-na-socialni-siti/",
+        "en": "https://ifever.dev/en/connectors/release/social-media-post/"
       },
       "use_cases": [
         "archive-handover",
@@ -2386,8 +2386,8 @@
         "en": "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-dokumentu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/public-document-release/"
+        "cs": "https://ifever.dev/konektory/predani/zverejneni-dokumentu/",
+        "en": "https://ifever.dev/en/connectors/release/public-document-release/"
       },
       "use_cases": [
         "archive-handover",
@@ -2430,8 +2430,8 @@
         "en": "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/verejny-archiv-dukazu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/public-evidence-archive/"
+        "cs": "https://ifever.dev/konektory/predani/verejny-archiv-dukazu/",
+        "en": "https://ifever.dev/en/connectors/release/public-evidence-archive/"
       },
       "use_cases": [
         "archive-handover",
@@ -2474,8 +2474,8 @@
         "en": "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/obsahove-adresovane-uloziste/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/content-addressed-storage/"
+        "cs": "https://ifever.dev/konektory/predani/obsahove-adresovane-uloziste/",
+        "en": "https://ifever.dev/en/connectors/release/content-addressed-storage/"
       },
       "use_cases": [
         "archive-handover",
@@ -2516,8 +2516,8 @@
         "en": "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/webhook-externiho-workflow/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/external-workflow-webhook/"
+        "cs": "https://ifever.dev/konektory/predani/webhook-externiho-workflow/",
+        "en": "https://ifever.dev/en/connectors/release/external-workflow-webhook/"
       },
       "use_cases": [
         "archive-handover",
@@ -2564,8 +2564,8 @@
         "en": "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-prihlasovacich-udaju/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/credential-handover/"
+        "cs": "https://ifever.dev/konektory/predani/predani-prihlasovacich-udaju/",
+        "en": "https://ifever.dev/en/connectors/release/credential-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -2609,8 +2609,8 @@
         "en": "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-api-tokenu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/api-token-handover/"
+        "cs": "https://ifever.dev/konektory/predani/predani-api-tokenu/",
+        "en": "https://ifever.dev/en/connectors/release/api-token-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -2654,8 +2654,8 @@
         "en": "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-ssh-pristupu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/ssh-key-handover/"
+        "cs": "https://ifever.dev/konektory/predani/predani-ssh-pristupu/",
+        "en": "https://ifever.dev/en/connectors/release/ssh-key-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -2700,8 +2700,8 @@
         "en": "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-kryptografickych-klicu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/cryptographic-key-handover/"
+        "cs": "https://ifever.dev/konektory/predani/predani-kryptografickych-klicu/",
+        "en": "https://ifever.dev/en/connectors/release/cryptographic-key-handover/"
       },
       "use_cases": [
         "archive-handover",
@@ -2747,8 +2747,8 @@
         "en": "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/kody-pro-obnovu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/recovery-codes/"
+        "cs": "https://ifever.dev/konektory/predani/kody-pro-obnovu/",
+        "en": "https://ifever.dev/en/connectors/release/recovery-codes/"
       },
       "use_cases": [
         "archive-handover",
@@ -2795,8 +2795,8 @@
         "en": "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/password-manager-emergency-access/"
+        "cs": "https://ifever.dev/konektory/predani/nouzovy-pristup-spravce-hesel/",
+        "en": "https://ifever.dev/en/connectors/release/password-manager-emergency-access/"
       },
       "use_cases": [
         "archive-handover",
@@ -2849,8 +2849,8 @@
         "en": "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
       },
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/balicek-pro-obnovu/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/recovery-package/"
+        "cs": "https://ifever.dev/konektory/predani/balicek-pro-obnovu/",
+        "en": "https://ifever.dev/en/connectors/release/recovery-package/"
       },
       "use_cases": [
         "confidential-bundle",
@@ -2866,39 +2866,39 @@
       "facet": "group",
       "family": "detection",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/"
+        "cs": "https://ifever.dev/konektory/detekce/skupina/",
+        "en": "https://ifever.dev/en/connectors/detection/group/"
       },
       "values": [
         {
           "count": 6,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/komunikacni-kanaly/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/channels/"
+            "cs": "https://ifever.dev/konektory/detekce/skupina/komunikacni-kanaly/",
+            "en": "https://ifever.dev/en/connectors/detection/group/channels/"
           },
           "value": "channels"
         },
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/kryptograficke-potvrzeni/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/crypto/"
+            "cs": "https://ifever.dev/konektory/detekce/skupina/kryptograficke-potvrzeni/",
+            "en": "https://ifever.dev/en/connectors/detection/group/crypto/"
           },
           "value": "crypto"
         },
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/lide-a-dukazy/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/people/"
+            "cs": "https://ifever.dev/konektory/detekce/skupina/lide-a-dukazy/",
+            "en": "https://ifever.dev/en/connectors/detection/group/people/"
           },
           "value": "people"
         },
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/technicke-pozorovani/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/observation/"
+            "cs": "https://ifever.dev/konektory/detekce/skupina/technicke-pozorovani/",
+            "en": "https://ifever.dev/en/connectors/detection/group/observation/"
           },
           "value": "observation"
         }
@@ -2908,55 +2908,55 @@
       "facet": "role",
       "family": "detection",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/"
+        "cs": "https://ifever.dev/konektory/detekce/co-dela/",
+        "en": "https://ifever.dev/en/connectors/detection/role/"
       },
       "values": [
         {
           "count": 7,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/prenos/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/transport/"
+            "cs": "https://ifever.dev/konektory/detekce/co-dela/prenos/",
+            "en": "https://ifever.dev/en/connectors/detection/role/transport/"
           },
           "value": "transport"
         },
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/overeni-identity/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/authenticator/"
+            "cs": "https://ifever.dev/konektory/detekce/co-dela/overeni-identity/",
+            "en": "https://ifever.dev/en/connectors/detection/role/authenticator/"
           },
           "value": "authenticator"
         },
         {
           "count": 3,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/svedectvi-cloveka/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/attestation/"
+            "cs": "https://ifever.dev/konektory/detekce/co-dela/svedectvi-cloveka/",
+            "en": "https://ifever.dev/en/connectors/detection/role/attestation/"
           },
           "value": "attestation"
         },
         {
           "count": 3,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/vnejsi-dukaz/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/evidence/"
+            "cs": "https://ifever.dev/konektory/detekce/co-dela/vnejsi-dukaz/",
+            "en": "https://ifever.dev/en/connectors/detection/role/evidence/"
           },
           "value": "evidence"
         },
         {
           "count": 2,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/pozorovani/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/observer/"
+            "cs": "https://ifever.dev/konektory/detekce/co-dela/pozorovani/",
+            "en": "https://ifever.dev/en/connectors/detection/role/observer/"
           },
           "value": "observer"
         },
         {
           "count": 1,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/shoda-serveru/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/agreement/"
+            "cs": "https://ifever.dev/konektory/detekce/co-dela/shoda-serveru/",
+            "en": "https://ifever.dev/en/connectors/detection/role/agreement/"
           },
           "value": "agreement"
         }
@@ -2966,23 +2966,23 @@
       "facet": "status",
       "family": "detection",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/"
+        "cs": "https://ifever.dev/konektory/detekce/stav/",
+        "en": "https://ifever.dev/en/connectors/detection/status/"
       },
       "values": [
         {
           "count": 10,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/navrzeno/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/proposed/"
+            "cs": "https://ifever.dev/konektory/detekce/stav/navrzeno/",
+            "en": "https://ifever.dev/en/connectors/detection/status/proposed/"
           },
           "value": "proposed"
         },
         {
           "count": 4,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/popsano/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/documented/"
+            "cs": "https://ifever.dev/konektory/detekce/stav/popsano/",
+            "en": "https://ifever.dev/en/connectors/detection/status/documented/"
           },
           "value": "documented"
         },
@@ -2993,8 +2993,8 @@
         {
           "count": 7,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/simulovano/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/simulated/"
+            "cs": "https://ifever.dev/konektory/detekce/stav/simulovano/",
+            "en": "https://ifever.dev/en/connectors/detection/status/simulated/"
           },
           "value": "simulated"
         },
@@ -3016,39 +3016,39 @@
       "facet": "sensitivity",
       "family": "detection",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/"
+        "cs": "https://ifever.dev/konektory/detekce/citlivost/",
+        "en": "https://ifever.dev/en/connectors/detection/sensitivity/"
       },
       "values": [
         {
           "count": 9,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/nizka-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/low/"
+            "cs": "https://ifever.dev/konektory/detekce/citlivost/nizka-citlivost/",
+            "en": "https://ifever.dev/en/connectors/detection/sensitivity/low/"
           },
           "value": "low"
         },
         {
           "count": 6,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/stredni-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/medium/"
+            "cs": "https://ifever.dev/konektory/detekce/citlivost/stredni-citlivost/",
+            "en": "https://ifever.dev/en/connectors/detection/sensitivity/medium/"
           },
           "value": "medium"
         },
         {
           "count": 4,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/vysoka-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/high/"
+            "cs": "https://ifever.dev/konektory/detekce/citlivost/vysoka-citlivost/",
+            "en": "https://ifever.dev/en/connectors/detection/sensitivity/high/"
           },
           "value": "high"
         },
         {
           "count": 2,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/kriticka-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/critical/"
+            "cs": "https://ifever.dev/konektory/detekce/citlivost/kriticka-citlivost/",
+            "en": "https://ifever.dev/en/connectors/detection/sensitivity/critical/"
           },
           "value": "critical"
         }
@@ -3058,55 +3058,55 @@
       "facet": "group",
       "family": "release",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/"
+        "cs": "https://ifever.dev/konektory/predani/skupina/",
+        "en": "https://ifever.dev/en/connectors/release/group/"
       },
       "values": [
         {
           "count": 6,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/zpravy-a-upozorneni/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/messages/"
+            "cs": "https://ifever.dev/konektory/predani/skupina/zpravy-a-upozorneni/",
+            "en": "https://ifever.dev/en/connectors/release/group/messages/"
           },
           "value": "messages"
         },
         {
           "count": 6,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/dokumenty-a-media/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/documents/"
+            "cs": "https://ifever.dev/konektory/predani/skupina/dokumenty-a-media/",
+            "en": "https://ifever.dev/en/connectors/release/group/documents/"
           },
           "value": "documents"
         },
         {
           "count": 7,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/klice-a-pristupy/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/secrets/"
+            "cs": "https://ifever.dev/konektory/predani/skupina/klice-a-pristupy/",
+            "en": "https://ifever.dev/en/connectors/release/group/secrets/"
           },
           "value": "secrets"
         },
         {
           "count": 8,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/kod-repozitare-a-infrastruktura/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/code/"
+            "cs": "https://ifever.dev/konektory/predani/skupina/kod-repozitare-a-infrastruktura/",
+            "en": "https://ifever.dev/en/connectors/release/group/code/"
           },
           "value": "code"
         },
         {
           "count": 7,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/zverejneni/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/publication/"
+            "cs": "https://ifever.dev/konektory/predani/skupina/zverejneni/",
+            "en": "https://ifever.dev/en/connectors/release/group/publication/"
           },
           "value": "publication"
         },
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/kontinuita-a-provoz/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/continuity/"
+            "cs": "https://ifever.dev/konektory/predani/skupina/kontinuita-a-provoz/",
+            "en": "https://ifever.dev/en/connectors/release/group/continuity/"
           },
           "value": "continuity"
         }
@@ -3116,55 +3116,55 @@
       "facet": "role",
       "family": "release",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/"
+        "cs": "https://ifever.dev/konektory/predani/co-dela/",
+        "en": "https://ifever.dev/en/connectors/release/role/"
       },
       "values": [
         {
           "count": 7,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/upozorneni/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/notification/"
+            "cs": "https://ifever.dev/konektory/predani/co-dela/upozorneni/",
+            "en": "https://ifever.dev/en/connectors/release/role/notification/"
           },
           "value": "notification"
         },
         {
           "count": 12,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/soukrome-doruceni/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/private-delivery/"
+            "cs": "https://ifever.dev/konektory/predani/co-dela/soukrome-doruceni/",
+            "en": "https://ifever.dev/en/connectors/release/role/private-delivery/"
           },
           "value": "private-delivery"
         },
         {
           "count": 3,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/rizeny-pristup/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/controlled-access/"
+            "cs": "https://ifever.dev/konektory/predani/co-dela/rizeny-pristup/",
+            "en": "https://ifever.dev/en/connectors/release/role/controlled-access/"
           },
           "value": "controlled-access"
         },
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/delegovani/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/delegation/"
+            "cs": "https://ifever.dev/konektory/predani/co-dela/delegovani/",
+            "en": "https://ifever.dev/en/connectors/release/role/delegation/"
           },
           "value": "delegation"
         },
         {
           "count": 4,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/zmena-stavu/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/state-change/"
+            "cs": "https://ifever.dev/konektory/predani/co-dela/zmena-stavu/",
+            "en": "https://ifever.dev/en/connectors/release/role/state-change/"
           },
           "value": "state-change"
         },
         {
           "count": 8,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/zverejneni/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/public-disclosure/"
+            "cs": "https://ifever.dev/konektory/predani/co-dela/zverejneni/",
+            "en": "https://ifever.dev/en/connectors/release/role/public-disclosure/"
           },
           "value": "public-disclosure"
         }
@@ -3174,23 +3174,23 @@
       "facet": "status",
       "family": "release",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/"
+        "cs": "https://ifever.dev/konektory/predani/stav/",
+        "en": "https://ifever.dev/en/connectors/release/status/"
       },
       "values": [
         {
           "count": 24,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/navrzeno/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/proposed/"
+            "cs": "https://ifever.dev/konektory/predani/stav/navrzeno/",
+            "en": "https://ifever.dev/en/connectors/release/status/proposed/"
           },
           "value": "proposed"
         },
         {
           "count": 12,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/popsano/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/documented/"
+            "cs": "https://ifever.dev/konektory/predani/stav/popsano/",
+            "en": "https://ifever.dev/en/connectors/release/status/documented/"
           },
           "value": "documented"
         },
@@ -3201,8 +3201,8 @@
         {
           "count": 3,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/simulovano/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/simulated/"
+            "cs": "https://ifever.dev/konektory/predani/stav/simulovano/",
+            "en": "https://ifever.dev/en/connectors/release/status/simulated/"
           },
           "value": "simulated"
         },
@@ -3224,8 +3224,8 @@
       "facet": "sensitivity",
       "family": "release",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/"
+        "cs": "https://ifever.dev/konektory/predani/citlivost/",
+        "en": "https://ifever.dev/en/connectors/release/sensitivity/"
       },
       "values": [
         {
@@ -3235,24 +3235,24 @@
         {
           "count": 5,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/stredni-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/medium/"
+            "cs": "https://ifever.dev/konektory/predani/citlivost/stredni-citlivost/",
+            "en": "https://ifever.dev/en/connectors/release/sensitivity/medium/"
           },
           "value": "medium"
         },
         {
           "count": 21,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/vysoka-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/high/"
+            "cs": "https://ifever.dev/konektory/predani/citlivost/vysoka-citlivost/",
+            "en": "https://ifever.dev/en/connectors/release/sensitivity/high/"
           },
           "value": "high"
         },
         {
           "count": 13,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/kriticka-citlivost/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/critical/"
+            "cs": "https://ifever.dev/konektory/predani/citlivost/kriticka-citlivost/",
+            "en": "https://ifever.dev/en/connectors/release/sensitivity/critical/"
           },
           "value": "critical"
         }
@@ -3262,31 +3262,31 @@
       "facet": "visibility",
       "family": "release",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/"
+        "cs": "https://ifever.dev/konektory/predani/kdo-uvidi/",
+        "en": "https://ifever.dev/en/connectors/release/visibility/"
       },
       "values": [
         {
           "count": 16,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/jen-prijemci/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/recipients/"
+            "cs": "https://ifever.dev/konektory/predani/kdo-uvidi/jen-prijemci/",
+            "en": "https://ifever.dev/en/connectors/release/visibility/recipients/"
           },
           "value": "recipients"
         },
         {
           "count": 14,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/omezeny-okruh/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/restricted/"
+            "cs": "https://ifever.dev/konektory/predani/kdo-uvidi/omezeny-okruh/",
+            "en": "https://ifever.dev/en/connectors/release/visibility/restricted/"
           },
           "value": "restricted"
         },
         {
           "count": 9,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/verejne/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/public/"
+            "cs": "https://ifever.dev/konektory/predani/kdo-uvidi/verejne/",
+            "en": "https://ifever.dev/en/connectors/release/visibility/public/"
           },
           "value": "public"
         }
@@ -3296,8 +3296,8 @@
       "facet": "reversibility",
       "family": "release",
       "url": {
-        "cs": "https://korczis.github.io/grand-finale/konektory/predani/vratnost/",
-        "en": "https://korczis.github.io/grand-finale/en/connectors/release/reversibility/"
+        "cs": "https://ifever.dev/konektory/predani/vratnost/",
+        "en": "https://ifever.dev/en/connectors/release/reversibility/"
       },
       "values": [
         {
@@ -3307,16 +3307,16 @@
         {
           "count": 9,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/vratnost/odvolatelne/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/reversibility/revocable/"
+            "cs": "https://ifever.dev/konektory/predani/vratnost/odvolatelne/",
+            "en": "https://ifever.dev/en/connectors/release/reversibility/revocable/"
           },
           "value": "revocable"
         },
         {
           "count": 30,
           "url": {
-            "cs": "https://korczis.github.io/grand-finale/konektory/predani/vratnost/nevratne/",
-            "en": "https://korczis.github.io/grand-finale/en/connectors/release/reversibility/irreversible/"
+            "cs": "https://ifever.dev/konektory/predani/vratnost/nevratne/",
+            "en": "https://ifever.dev/en/connectors/release/reversibility/irreversible/"
           },
           "value": "irreversible"
         }

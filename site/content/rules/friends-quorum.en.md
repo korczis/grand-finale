@@ -1545,7 +1545,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window)."
+text = "The end of the [friends](/en/glossary/#friend)' [window](/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
@@ -1555,7 +1555,7 @@ text = "Distinct keys with `no_contact` ≥ threshold; no conflict."
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "The friends; the [plan](/grand-finale/en/glossary/#plan) sets the threshold, a [policy](/grand-finale/en/glossary/#policy) may raise it."
+text = "The friends; the [plan](/en/glossary/#plan) sets the threshold, a [policy](/en/glossary/#policy) may raise it."
 
 [[extra.table]]
 key = "deadline"
@@ -1565,12 +1565,12 @@ text = "The end of the friends' window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`met`, `unmet` ([pause](/grand-finale/en/glossary/#pause)) or `unknown` (pause)."
+text = "`met`, `unmet` ([pause](/en/glossary/#pause)) or `unknown` (pause)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A missing [quorum](/grand-finale/en/glossary/#quorum) never authorizes an [effect](/grand-finale/en/glossary/#action)."
+text = "A missing [quorum](/en/glossary/#quorum) never authorizes an [effect](/en/glossary/#action)."
 
 [[extra.tags]]
 id = "trusted-people"

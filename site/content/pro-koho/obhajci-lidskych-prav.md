@@ -104,7 +104,7 @@ path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.article.questions]]
-a = "Ne. Podvrh nic nepotvrdí a nic nespustí. K předání by musela vést celá cesta: [ověřené ticho](/grand-finale/slovnik/#verified-silence), podpisy dvou ze tří přátel, [shoda serverů](/grand-finale/slovnik/#node-agreement) a [ochranná lhůta](/grand-finale/slovnik/#hold). V Lucíině běhu nepodepsal žádný přítel, takže se plán zastavil dávno předtím."
+a = "Ne. Podvrh nic nepotvrdí a nic nespustí. K předání by musela vést celá cesta: [ověřené ticho](/slovnik/#verified-silence), podpisy dvou ze tří přátel, [shoda serverů](/slovnik/#node-agreement) a [ochranná lhůta](/slovnik/#hold). V Lucíině běhu nepodepsal žádný přítel, takže se plán zastavil dávno předtím."
 q = "Může podvržená odpověď spustit předání?"
 
 [[extra.article.questions]]
@@ -116,7 +116,7 @@ a = "Platí tvoje odpověď. Jeden správný podpis cyklus zavře bez ohledu na 
 q = "Co když na výzvu odpovím já i podvodník?"
 
 [[extra.article.questions]]
-a = "Ne. Plán potřebuje vědět, koho se má zeptat, ne proč by tě někdo chtěl umlčet. Názvy případů, jména klientů i poznámky k nim nech tam, kde je chrání mlčenlivost. Pokud váháš nad svou konkrétní situací, začni u [příběhu Petry](/grand-finale/pro-koho/whistlebloweri/), která řeší předání podkladů."
+a = "Ne. Plán potřebuje vědět, koho se má zeptat, ne proč by tě někdo chtěl umlčet. Názvy případů, jména klientů i poznámky k nim nech tam, kde je chrání mlčenlivost. Pokud váháš nad svou konkrétní situací, začni u [příběhu Petry](/pro-koho/whistlebloweri/), která řeší předání podkladů."
 q = "Mám v plánu uvést, na jakých případech pracuji?"
 
 [[extra.article.sections]]
@@ -125,27 +125,27 @@ Ticho aspoň vyvolá otázku. Zpráva „jsem v pořádku, ozvu se po víkendu�
 
 Lucía má malou kancelář a zastupuje lidi, kterým se často nevěří. Ví tedy, jak málo stojí věta bez důkazu. U soudu by se nespokojila s tím, že dopis má správné jméno v hlavičce. U vlastních zpráv to ale všichni kolem ní dělají každý den: přijde to z jejího čísla, zní to jako ona, tak to bude ona. Styl se dá napodobit ze starých e-mailů a číslo je jen číslo.
 
-[Plán](/grand-finale/slovnik/#plan) proto klade jinou otázku. Neptá se, kdo zprávu poslal, ale jestli je to [vědomá odpověď na tuto výzvu](/grand-finale/pravidla/vedome-potvrzeni/), kterou mohl dát jen držitel klíče nebo kódu. Laskavý tón nepomůže a spěch také ne. Proč nestačí ani to, že je někdo zjevně online, vykládá [lekce o odpovědi a aktivitě](/grand-finale/akademie/vedome-potvrzeni/)."""
+[Plán](/slovnik/#plan) proto klade jinou otázku. Neptá se, kdo zprávu poslal, ale jestli je to [vědomá odpověď na tuto výzvu](/pravidla/vedome-potvrzeni/), kterou mohl dát jen držitel klíče nebo kódu. Laskavý tón nepomůže a spěch také ne. Proč nestačí ani to, že je někdo zjevně online, vykládá [lekce o odpovědi a aktivitě](/akademie/vedome-potvrzeni/)."""
 id = "article-why"
 title = "Falešný klid je horší než ticho"
 
 [[extra.article.sections]]
 body = """
-Vzorový plán přijímá odpověď třemi cestami: e-mailem, SMS a podpisem v Git repozitáři. Stačí jedna. To je pohodlné, ale má to háček. U e-mailu a SMS se odpovídá kódem, takže kdo čte tvou schránku, může odpovědět taky. Silný klíč pak nepomůže, protože podvodník si vybere snazší dveře. Porovnej si, co dokazuje [odpověď e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) a co [podpis PGP klíčem](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/).
+Vzorový plán přijímá odpověď třemi cestami: e-mailem, SMS a podpisem v Git repozitáři. Stačí jedna. To je pohodlné, ale má to háček. U e-mailu a SMS se odpovídá kódem, takže kdo čte tvou schránku, může odpovědět taky. Silný klíč pak nepomůže, protože podvodník si vybere snazší dveře. Porovnej si, co dokazuje [odpověď e-mailem](/konektory/detekce/potvrzeni-e-mailem/) a co [podpis PGP klíčem](/konektory/detekce/vyzva-podepsana-pgp/).
 
 Jestli má kancelář společnou poštu nebo asistentku s přístupem, je to důvod kód nepoužívat. Cena je zřejmá: podepsat neumíš z půjčeného telefonu. Musíš si tedy vybrat, jestli se víc bojíš cizí odpovědi, nebo toho, že nestihneš včas odpovědět. Obojí najednou na minimum nedostaneš.
 
-Druhá volba se týká lidí. [Důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) podepisují vlastním klíčem, jestli tě zastihli. Lucíi se nehodí tři kolegové ze stejné chodby, protože stejný tlak nebo stejný výpadek by je postihl najednou. Lepší je směs: někdo z oboru, někdo z rodiny, někdo z jiného města. Každý z nich potřebuje svůj klíč a musí ho umět použít i za půl roku, až si na celou věc skoro nevzpomene."""
+Druhá volba se týká lidí. [Důvěryhodné kontakty](/funkce/duveryhodne-kontakty/) podepisují vlastním klíčem, jestli tě zastihli. Lucíi se nehodí tři kolegové ze stejné chodby, protože stejný tlak nebo stejný výpadek by je postihl najednou. Lepší je směs: někdo z oboru, někdo z rodiny, někdo z jiného města. Každý z nich potřebuje svůj klíč a musí ho umět použít i za půl roku, až si na celou věc skoro nevzpomene."""
 id = "article-setup"
 title = "Nejslabší cesta určuje sílu celé odpovědi"
 
 [[extra.article.sections]]
 body = """
-První [výzvu](/grand-finale/slovnik/#challenge) Lucía podepíše už po 1 dni a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Za 14 dní od začátku prvního cyklu přijde na řadu další a tentokrát píše někdo jiný. Nejdřív vezme její starou, pravou odpověď a pošle ji znovu. Plán ji pozná jako opakování. Pak zkusí podpis cizím klíčem, uhodnutý kód, jinou výzvu, jiný cyklus a nakonec jinou verzi plánu. Všechno během prvních 5 dnů [okna](/grand-finale/slovnik/#window).
+První [výzvu](/slovnik/#challenge) Lucía podepíše už po 1 dni a [cyklus](/slovnik/#cycle) se zavře. Za 14 dní od začátku prvního cyklu přijde na řadu další a tentokrát píše někdo jiný. Nejdřív vezme její starou, pravou odpověď a pošle ji znovu. Plán ji pozná jako opakování. Pak zkusí podpis cizím klíčem, uhodnutý kód, jinou výzvu, jiný cyklus a nakonec jinou verzi plánu. Všechno během prvních 5 dnů [okna](/slovnik/#window).
 
-Nic z toho neprojde, protože [důkaz platí jen tam, kam patří](/grand-finale/pravidla/vazba-dukazu/). Zajímavější je, co se stane se zápisy. U každého pokusu zůstane čas a důvod, takže po kanceláři nikdo nechce, aby hádala, co je pravé. Jak takové [odmítnutí s vysvětlením](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/) vypadá, stojí za přečtení dřív, než ho poprvé uvidíš doopravdy.
+Nic z toho neprojde, protože [důkaz platí jen tam, kam patří](/pravidla/vazba-dukazu/). Zajímavější je, co se stane se zápisy. U každého pokusu zůstane čas a důvod, takže po kanceláři nikdo nechce, aby hádala, co je pravé. Jak takové [odmítnutí s vysvětlením](/zpetna-vazba/vysvetlene-odmitnuti/) vypadá, stojí za přečtení dřív, než ho poprvé uvidíš doopravdy.
 
-Okno skončí po 7 dnech bez platné odpovědi. Plán osloví přátele a ti mají 3 dny. V tomhle běhu nepodepíše nikdo, takže chybí [shoda přátel](/grand-finale/pravidla/shoda-pratel/) a plán se zastaví. Nikdo nic nedostane. [Projdi si podvrhy jeden po druhém v simulaci](/grand-finale/simulace/podvrzene-odpovedi/) a představ si mezi nimi jediný pravý podpis od Lucíe. Cyklus by se zavřel a [přátel](/grand-finale/slovnik/#friend) by se plán vůbec neptal."""
+Okno skončí po 7 dnech bez platné odpovědi. Plán osloví přátele a ti mají 3 dny. V tomhle běhu nepodepíše nikdo, takže chybí [shoda přátel](/pravidla/shoda-pratel/) a plán se zastaví. Nikdo nic nedostane. [Projdi si podvrhy jeden po druhém v simulaci](/simulace/podvrzene-odpovedi/) a představ si mezi nimi jediný pravý podpis od Lucíe. Cyklus by se zavřel a [přátel](/slovnik/#friend) by se plán vůbec neptal."""
 id = "article-course"
 title = "Šest pokusů a šest zápisů"
 
@@ -153,7 +153,7 @@ title = "Šest pokusů a šest zápisů"
 body = """
 Program se nedá ukecat, člověk ano. Kdo ovládne Lucíin účet, může napsat Aně: „Nic se neděje, klidně potvrď, že jsme spolu mluvily.“ Ana to myslí dobře a podepíše. Její podpis je pravý, klíč taky, a plán cyklus zavře. Jediná taková chyba stačí. Proto musí být předem jasné, co slovo „zastihla“ znamená: živý hovor, videohovor nebo osobní setkání, a při pochybnosti otázka, na kterou se odpověď v poště nenajde.
 
-Druhá potíž je krádež. Když někdo získá tvůj klíč, jeho podpis je pro plán tvůj podpis. Žádné [ověření důkazů](/grand-finale/funkce/overeni-dukazu/) to nerozliší. Stejně tak nepozná, že tě k vlastnímu podpisu někdo donutil. Obrana je mimo plán: dávat na klíč pozor a při podezření [vydat novou verzi plánu](/grand-finale/akce/upravit-plan/) s novým klíčem. Jak rychle to dokážeš, si vyzkoušej v klidném týdnu.
+Druhá potíž je krádež. Když někdo získá tvůj klíč, jeho podpis je pro plán tvůj podpis. Žádné [ověření důkazů](/funkce/overeni-dukazu/) to nerozliší. Stejně tak nepozná, že tě k vlastnímu podpisu někdo donutil. Obrana je mimo plán: dávat na klíč pozor a při podezření [vydat novou verzi plánu](/akce/upravit-plan/) s novým klíčem. Jak rychle to dokážeš, si vyzkoušej v klidném týdnu.
 
 A třetí věc se týká samotného zastavení. Šest podvrhů Lucíin plán nezastavilo, zastavilo ho až chybějící slovo přátel. Plán sám nikoho nevaruje, že se někdo snaží odpovídat místo ní. Že je v záznamu najednou tolik odmítnutých pokusů, si musí všimnout člověk. Když se tam nikdo nedívá, zůstane nejcennější informace ležet."""
 id = "article-trouble"
@@ -161,7 +161,7 @@ title = "Co když podvodník nepíše plánu, ale přátelům"
 
 [[extra.article.sections]]
 body = """
-Kanceláři řekni hlavně to, co má udělat, když plán stojí. [Pozastavený plán](/grand-finale/zpetna-vazba/plan-pozastaven/) se sám nerozběhne, čeká na novou verzi s tvým podpisem. Někdo proto musí mít za úkol záznam otevřít, přečíst odmítnuté pokusy a zkusit tě najít jinou cestou. Lucía na to určí jednoho člověka a jednoho zástupce. „Podívá se na to někdo z nás“ v praxi znamená nikdo.
+Kanceláři řekni hlavně to, co má udělat, když plán stojí. [Pozastavený plán](/zpetna-vazba/plan-pozastaven/) se sám nerozběhne, čeká na novou verzi s tvým podpisem. Někdo proto musí mít za úkol záznam otevřít, přečíst odmítnuté pokusy a zkusit tě najít jinou cestou. Lucía na to určí jednoho člověka a jednoho zástupce. „Podívá se na to někdo z nás“ v praxi znamená nikdo.
 
 Klienti o plánu slyšet nemusí, ale musí vědět, co bude s jejich věcí, když jejich právnička nebude k zastižení. To je otázka zastupování a mlčenlivosti, ne programu. Kdo smí převzít spis a co z něj smí vidět, si ověř u své advokátní komory. Teprve podle toho vybírej příjemce. Přítel, který je na seznamu jen proto, že umí podepisovat, nemá mít ke spisům žádný přístup.
 
@@ -175,7 +175,7 @@ Tahle verze nic neposílá ani nehlídá. Lucía i její podvodník jsou smyšle
 
 [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders) pomáhají obhájcům lidských práv, kteří jsou v ohrožení, a na stránce mají chráněný formulář pro první kontakt. Pro napadené účty a zařízení je tu [linka digitální bezpečnosti Access Now](https://www.accessnow.org/help/). Pracuje ve dne v noci, zdarma a v několika jazycích včetně španělštiny. Nejdřív si ověří, že jí tvůj případ přísluší. Přečti si předem, co od tebe bude potřebovat, a pro první zprávu zvol zařízení, kterému věříš.
 
-Plán se hodí až na to, co zbude potom: aby tvoje „ano“ nešlo napsat bez tebe. Jestli předáváš i důvěrné podklady, podívej se, jak funguje [odvolání před předáním balíku](/grand-finale/scenare/predani-duverneho-balicku/). Co všechno se počítá jako důkaz a co ne, má na jednom místě téma [důkazy a podpisy](/grand-finale/temata/dukazy-a-podpisy/)."""
+Plán se hodí až na to, co zbude potom: aby tvoje „ano“ nešlo napsat bez tebe. Jestli předáváš i důvěrné podklady, podívej se, jak funguje [odvolání před předáním balíku](/scenare/predani-duverneho-balicku/). Co všechno se počítá jako důkaz a co ne, má na jednom místě téma [důkazy a podpisy](/temata/dukazy-a-podpisy/)."""
 id = "article-elsewhere"
 title = "Kdo pomáhá obhájcům, když jde o ně samé"
 
