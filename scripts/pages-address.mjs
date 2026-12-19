@@ -59,8 +59,9 @@ export function read(root) {
   return { declared: slashed(site.base_url), former: (site.former ?? []).map(slashed), kit };
 }
 
-/** The pages asked at each former address: the home pages of both languages. */
-export const PROBES = ['', 'en/'];
+/** The pages asked at each former address: both home pages and a deep page, so an old link to
+ *  any page lands on the same path here. */
+export const PROBES = ['', 'en/', 'pravidla/aktivita-neni-potvrzeni/'];
 
 /** Whether `location`, the answer of `old + probe`, leads to the same page at `declared`. The
  *  scheme may be http:// while Pages holds no certificate for the domain. */

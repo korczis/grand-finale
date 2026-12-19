@@ -14,7 +14,7 @@ const KIT = { site: ADDR, llms: { intro: `All of it: [llms-full.txt](${ADDR}llms
 const answer = (status, location) => ({ status, headers: new Headers(location ? { location } : {}) });
 
 test('a former address must send each probe to the same page here', async () => {
-  assert.deepEqual(PROBES, ['', 'en/']);
+  assert.deepEqual(PROBES, ['', 'en/', 'pravidla/aktivita-neni-potvrzeni/']);
   assert.ok(leadsHere('http://example.test/en/', ADDR, 'en/'));
   assert.ok(!leadsHere('https://example.test/', ADDR, 'en/'));
   assert.ok(!leadsHere('https://other.test/en/', ADDR, 'en/'));
@@ -23,7 +23,7 @@ test('a former address must send each probe to the same page here', async () => 
   const moved = await former(ADDR, ['https://old.test/'], async (u) => answer(301, u.replace('old', 'example')));
   assert.deepEqual(moved, []);
   const wrong = await former(ADDR, ['https://old.test/'], async () => answer(302, 'https://other.test/'));
-  assert.equal(wrong.length, 2);
+  assert.equal(wrong.length, 3);
   const server = await former(ADDR, ['https://old.test/'], async () => answer(500));
   assert.match(server[0], /answers 500/);
 });
@@ -69,7 +69,7 @@ test('the command prints the declared address, or the refusals and exit 1', asyn
   const asked = [];
   const ok = await main(['--former'], root, async (url) => { asked.push(url); return answer(301, url.replace('https://old.test/site/', 'http://example.test/')); });
   assert.deepEqual(ok, { lines: [`base_url=${ADDR}`], code: 0 });
-  assert.deepEqual(asked, ['https://old.test/site/', 'https://old.test/site/en/']);
+  assert.deepEqual(asked, PROBES.map((p) => `https://old.test/site/${p}`));
   const stale = await main(['--former'], root, async () => answer(200));
   assert.equal(stale.code, 1);
   assert.match(stale.lines[0], /answers 200 '', not a redirect/);
