@@ -1,0 +1,174 @@
+# A journalist under pressure (D09): the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Odděl text k vydání od zdrojů a poznámek. Do plánu patří jen ten první.",
+  "Domluv se s editorkou předem, že může jednou dostat text, o kterém nic neví.",
+  "Vyber přátele, kteří tě opravdu umějí zastihnout, a řekni jim, co jejich podpis znamená.",
+  "Zkus si, za jak dlouho bys bez telefonu podepsal odvolání. Lhůta musí být delší.",
+  "Odpověď pro nátlak si nacvič tak, aby ses při ní nespletl ani ve stresu. Platí jen podepsaná.",
+]
+en.checklist = [
+  "Keep the text for print apart from your sources and notes. Only the text goes into the plan.",
+  "Agree with the editor beforehand that one day she may get a text she knows nothing about.",
+  "Choose friends who really can find you, and tell them what their signature means.",
+  "Time yourself: without your phone, when could you sign a stand-down? Make the hold longer than that.",
+  "Rehearse the reply for duress until you cannot get it wrong, even under stress. Only a signed one counts.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Ticho na cestách, které fungovaly"
+en.title = "Silence on ways that worked"
+cs.body = """
+V tomhle běhu nerozhodla Radkova nepřítomnost. Rozhodl záznam, že všechny tři cesty k němu po celé okno fungovaly. E-mail, SMS i Git repozitář hlásily, že jsou v pořádku. Teprve díky tomu mohl plán říct, že Radek mlčí, a ne že ho nikdo neslyší.
+
+To je rozdíl, na kterém stojí pravidlo, že [neznámý stav není ticho](rule:unknown-is-not-silence). Kdyby e-mail a SMS celý týden nefungovaly, plán by se zastavil a nikoho by neoslovil. Výpadek sítě totiž není doklad o útoku ani o tom, že by se Radkovi něco stalo. Stejně opatrně si plán vedl v běhu o [výpadku kontaktu](use_case:contact-outage).
+
+Proč na tom tolik záleží právě u novináře? Kdo na něj tlačí, může zkusit vyřadit jeho cesty, aby to vypadalo jako ticho. Tady by tím nezískal nic: místo předání by přišla pauza.
+
+Pro Radka z toho plyne praktická rada. Nestačí mít plán. Každá cesta musí také zanechat záznam, že funguje. Bez něj plán nic nerozhodne, a to ani tehdy, kdyby předání bylo na místě.
+"""
+en.body = """
+In this run it was not Radek's absence that decided. It was the record that all three ways to him worked for the whole window. E-mail, SMS and the Git repository all reported that they were fine. Only because of that could the plan say that Radek was silent, and not that nobody could hear him.
+
+That difference is what the rule that [an unknown state is not silence](rule:unknown-is-not-silence) rests on. Had e-mail and SMS been down all week, the plan would have stopped and asked nobody. An outage is not proof of an attack, nor of anything having happened to Radek. The plan was just as careful in the run about a [contact outage](use_case:contact-outage).
+
+Why does this matter so much for a reporter? Whoever is pushing him might try to knock out his ways, so that it looks like silence. Here they would gain nothing by it: instead of a handover there would be a pause.
+
+For Radek this leads to practical advice. Having a plan is not enough. Each way must also leave a record that it works. Without that record the plan decides nothing, not even when a handover would be right.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl krok za krokem"
+en.title = "What the plan knew at each step"
+cs.body = """
+Plán posílá výzvu každých 14 dní, jak určují [pravidelné výzvy](feature:regular-challenges). Radek měl 7 dní na odpověď a nedal žádnou. Plán tedy věděl jen jedno: odpověď nepřišla a cesty fungovaly. Proč, to nevěděl.
+
+Proto se zeptal lidí. Ana, Ben a Cyril dostali prosbu, aby se mu ozvali, a měli na to 3 dny. Tak to určuje [eskalace s ochranou dobou](feature:escalation-grace). Ana podepsala den po konci okna, že Radka nezastihla. Ben to podepsal o 6 hodin později. Cyril nepodepsal nic.
+
+Každý z těch kroků byl doklad, ne dojem. Výzva nesla jednorázový kód, podpisy přátel byly vázané na tento cyklus a servery podepsaly stejné pořadí dokladů. Kdyby jeden z nich chyběl, plán by se zastavil, místo aby hádal.
+
+Dva podpisy ze tří stačí, říká [kvórum přátel](rule:quorum-of-friends). Plán ale nerozhodl hned po Benovi. Čekal, až se okno přátel zavře, protože do té doby mohl kdokoli z nich napsat, že Radka zastihl. Pak se dva servery do hodiny shodly na stejném stavu.
+
+Následovala lhůta 24 hodin. Teprve po ní dostala text editorka a právník. Simulovaný doručovatel to potvrdil za 10 minut.
+"""
+en.body = """
+The plan sends a challenge every 14 days, as [regular check-ins](feature:regular-challenges) set out. Radek had 7 days to answer and gave no answer. So the plan knew one thing only: no answer came and the ways worked. Why, it did not know.
+
+That is why it asked people. Ana, Ben and Cyril were asked to get in touch with him, and they had 3 days for it. That is what [escalation with a grace period](feature:escalation-grace) sets. Ana signed a day after the window closed that she had failed to reach Radek. Ben signed the same 6 hours later. Cyril signed nothing.
+
+Each of those steps was evidence, not an impression. The challenge carried a one-time code, the friends' signatures were bound to this cycle, and the nodes signed the same order of evidence. Had one of them been missing, the plan would have stopped rather than guess.
+
+Two signatures of three are enough, says [the friends' quorum](rule:quorum-of-friends). Yet the plan did not decide right after Ben. It waited until the friends' window closed, because until then any of them could still write that they had found Radek. Then two nodes agreed on the same state within the hour.
+
+The hold of 24 hours followed. Only after it did the editor and the lawyer get the text. The simulated carrier confirmed it within 10 minutes.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo co uviděl a co ne"
+en.title = "Who saw what, and what not"
+cs.body = """
+Ana, Ben a Cyril se o článku nedozvěděli nic. Dostali jen prosbu, aby se Radkovi ozvali. Nevědí, komu text odejde ani o čem je. To je záměr: přítel, který nic neví, nemá co prozradit.
+
+Editorka a právník dostali jediný dokument, text k vydání. Plán ho zná podle otisku obsahu a podpis plánu ho váže k těm dvěma příjemcům. Kdyby někdo text po podpisu změnil, plán by neběžel. Běh měl jen jeden účinek, toto předání, a jím skončil. Kdo je [příjemce a co smí čekat](guide:recipient), popisuje zvláštní návod.
+
+Zdroje nedostal nikdo. Nebyly v plánu, takže je plán nemohl předat ani omylem. Totéž platí o poznámkách a nahrávkách. Radek je měl mimo plán a tam také zůstaly.
+
+Ještě jeden člověk viděl víc, než se zdá: ten, kdo plán provozuje. Vidí čas každého podpisu a ví, kdy se servery shodly. Obsah textu z toho nepozná, ale pozná, že se něco děje. Kdo provozovatele vybírá, měl by s tím počítat. Provozovatel s klíčem by navíc mohl jednat i mimo plán a žádná jeho podmínka by tomu nezabránila.
+
+A nikdo se nedozvěděl, proč Radek mlčí. Plán to neví a nic o tom netvrdí. Nepotvrzené ticho neznamená únos ani zranění. Potvrzení od doručovatele také jen říká, že text převzal. Že ho editorka četla, neříká. A už vůbec neříká, co s ním udělá. To je její rozhodnutí, za které plán neodpovídá a které ani nevidí.
+"""
+en.body = """
+Ana, Ben and Cyril learned nothing about the story. They were only asked to get in touch with Radek. They do not know who the text goes to, nor what it is about. That is on purpose: a friend who knows nothing has nothing to give away.
+
+The editor and the lawyer got one document, the text for print. The plan knows it by a digest of its content, and the plan's signature binds it to those two recipients. Had anybody changed the text after signing, the plan would not run. The run had a single effect, this handover, and it ended there. Who a [recipient is and what they can expect](guide:recipient) is described in its own guide.
+
+Nobody got the sources. They were not in the plan, so the plan could not hand them over even by mistake. The same goes for the notes and the recordings. Radek kept them outside the plan, and that is where they stayed.
+
+One more person saw more than it seems: whoever runs the plan. They see the time of each signature and know when the nodes agreed. They cannot tell the content of the text from that, but they can tell that something is going on. Anyone choosing an operator should count on it. An operator with a key could also act outside the plan, and no condition in it would prevent that.
+
+And nobody learned why Radek was silent. The plan does not know and claims nothing about it. Unconfirmed silence does not mean a kidnapping or an injury. The carrier's confirmation, too, says only that the text was taken over. It does not say that the editor read it. Still less does it say what she will do with it. That is her decision, which the plan does not answer for and does not even see.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Jedna změna, jiný konec"
+en.title = "One change, another ending"
+cs.body = """
+Stačí, aby e-mail a SMS po celé okno hlásily výpadek. Fungoval by jen Git a plán chce dvě cesty. Okno by skončilo jako neznámé a plán by se zastavil. Přátelé by žádnou prosbu nedostali a text by zůstal u Radka. Hlavní běh si můžeš [projít krok za krokem](simulation:journalist-under-pressure) a najít místo, kde by se oba rozešly.
+
+Jiný konec má i odpověď domluvená pro nátlak. Kdyby Radka někdo nutil odpovědět, podepíše ji v Gitu místo běžné. Jeho telefon pak ukáže totéž co po běžné odpovědi: cyklus je potvrzený a přijde další výzva.
+
+Plán se ale zvlášť obrátí na jeho tři přátele, jestli ho zastihnou. Když dva z nich do 3 dnů podepíšou, že ho nezastihli, a servery se shodnou, běží lhůta 24 hodin. Po ní dostane text jen editorka. Zastavit to může jeho odvolání, ale jen když Ana i Ben potvrdí, že s ním mluvili. Samotné odvolání nestačí, protože ho mohl podepsat pod tlakem.
+
+Ani tahle cesta není neviditelná. Kdo drží jeho telefon a zná plán, rozezná na podpisu, kterou odpověď poslal. A kdo sleduje přátele, uvidí, že je plán žádá o podpis. Plán neslibuje víc, než že telefon sám nic dalšího neukáže.
+
+Podvrh nic z toho nespustí. Odpověď pro nátlak s cizím klíčem plán odmítne, protože [každý doklad je vázaný na plán a cyklus](rule:evidence-binding). Odpověď pro nátlak poslaná jen kódem ze SMS se odmítne také: kód si spočítá každý, kdo má plán. Cyklus pak běží dál, jako by nepřišla.
+"""
+en.body = """
+It is enough for e-mail and SMS to report an outage for the whole window. Only Git would work, and the plan wants two ways. The window would end as unknown and the plan would stop. The friends would get no request, and the text would stay with Radek. You can [go through the main run step by step](simulation:journalist-under-pressure) and find the point where the two would part.
+
+The reply agreed for duress has another ending too. If someone forced Radek to answer, he would sign it in Git instead of the ordinary one. His phone then shows the same as after an ordinary reply: the cycle is confirmed and the next challenge comes.
+
+Separately, though, the plan turns to his three friends and asks whether they can find him. If two of them sign within 3 days that they could not reach him, and the nodes agree, a 24-hour hold runs. After it, the editor alone gets the text. His stand-down can stop it, but only if both Ana and Ben confirm that they spoke to him. A stand-down alone is not enough, since he might have signed it under pressure.
+
+Nor is this path invisible. Whoever holds his phone and knows the plan can tell from the signature which reply he sent. And whoever watches the friends will see the plan asking them to sign. The plan promises no more than that the phone itself shows nothing else.
+
+A forgery starts none of this. The plan refuses a duress reply signed with a stranger's key, because [every piece of evidence is bound to the plan and the cycle](rule:evidence-binding). A duress reply sent only as a code by SMS is refused too: anyone holding the plan can compute the code. The cycle then runs on as if it had never come.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si to nastavit sám"
+en.title = "How to set it up for yourself"
+cs.body = """
+Začni tím, co do plánu nedáš. Zdroje, kontakty a pracovní poznámky patří jinam. Plán, který je nemá, je nemůže předat, ani když se v něm někdo splete. Co do něj dáš, dostane jednou jiný člověk celé, a to bez vysvětlení.
+
+Pak lhůta. Neměř ji tím, jak rychle chceš, aby se text dostal ven. Měř ji tím, za jak dlouho by ses dostal ke klíči. Pravidlo o [lhůtě a odvolání](rule:hold-and-stand-down) ti dává poslední chvíli na zastavení, ne první.
+
+Odpověď pro nátlak má cenu, kterou je dobré znát. Když ji pošleš, sám ji už nezastavíš: potřebuješ Anu i Bena. Domluv se s nimi dřív, než ji budeš potřebovat. Napiš si, co jste si řekli, a ukaž to i editorce. A řekni si, kdy zastavit vůbec jde, jak to shrnuje téma [kdy jde vše zastavit](topic:stopping).
+
+Nakonec všechno zkus. [Simulátor s virtuálním časem](feature:simulator) projde stejný plán za pár vteřin. Další situace novinářů najdeš na stránce [pro novináře](audience:journalists). Pamatuj, že dnes je vše jen simulace a skutečné adaptéry nic neposílají.
+"""
+en.body = """
+Begin with what you leave out of the plan. Sources, contacts and working notes belong elsewhere. A plan that does not hold them cannot hand them over, even if somebody makes a mistake in it. Whatever you put in, one day another person will get it whole, with no explanation.
+
+Then the hold. Do not measure it by how fast you want the text to get out. Measure it by the road from wherever you are to your key. The rule about [the hold and the stand-down](rule:hold-and-stand-down) gives you the last moment to stop, not the first.
+
+The reply for duress has a price worth knowing. Once you send it, you cannot stop it alone: you need both Ana and Ben. Agree with them before you need it. Write down what you agreed, and show it to the editor as well. And be clear about when stopping is possible at all, as the topic of [when you can stop it](topic:stopping) sums it up.
+
+Finally, try it all out. The [simulator with virtual time](feature:simulator) goes through the same plan in a few seconds. More situations of reporters are on the page [for journalists](audience:journalists). Bear in mind that today everything is simulated and real adapters send nothing.
+"""
+
+[[question]]
+cs.q = "Zveřejní plán Radkův článek?"
+en.q = "Does the plan publish Radek's story?"
+cs.a = "Ne. Plán text předá dvěma lidem a tím končí. Zda a kdy se něco otiskne, rozhoduje editorka podle svého úsudku a mimo plán. Žádná výchozí šablona nic nezveřejňuje a tahle také ne."
+en.a = "No. The plan hands the text to two people and that is where it ends. Whether and when anything is printed is the editor's call, made by her own judgement and outside the plan. No default template publishes anything, and this one does not either."
+
+[[question]]
+cs.q = "Pozná plán, že je Radek pod nátlakem?"
+en.q = "Can the plan tell that Radek is under pressure?"
+cs.a = "Nepozná. Odpověď pro nátlak je signál, který Radek pošle sám, když se tak rozhodne. Plán z ní ví jen to, že přišel domluvený signál k této výzvě. Nic dalšího nedokazuje, ani obvinění, ani čin."
+en.a = "It cannot. The reply for duress is a signal Radek sends himself, when he decides to. All the plan learns from it is that the agreed signal came for this check-in. It proves nothing more, neither an accusation nor a deed."
+
+[[question]]
+cs.q = "Co když přátelé Radka znají jen z redakce?"
+en.q = "What if the friends know Radek only from the newsroom?"
+cs.a = "Pak jejich podpis znamená méně. Podepsat mají jen to, co sami zjistili: že se mu nedovolali. Kdo ho běžně nevídá, snadno podepíše ticho, které nic neznamená. Vyber lidi, kteří tě opravdu umějí najít."
+en.a = "Then their signature means less. They should sign only what they found out themselves: that they could not reach him. Someone who rarely sees him may easily sign a silence that means nothing. Choose people who really know how to find you."
+
+[[question]]
+cs.q = "Proč nestačí, když Radek po odpovědi pro nátlak sám odvolá?"
+en.q = "Why is Radek's own stand-down not enough after a duress reply?"
+cs.a = "Protože kdo ho donutil k první odpovědi, může ho donutit i k odvolání. Ana a Ben musí potvrdit, že s ním mluvili. Je to cena, kterou si Radek zvolil předem a vidí ji v editoru plánu."
+en.a = "Because whoever forced the first reply can also force the stand-down. Ana and Ben must confirm that they spoke to him. It is a price Radek chose beforehand, and he sees it in the plan editor."
+
+[[question]]
+cs.q = "Co když editorka mezitím z redakce odejde?"
+en.q = "What if the editor leaves the newsroom in the meantime?"
+cs.a = "Plán předá text tomu, koho jmenuje, i kdyby tam už nepracovala. Plán to nezjistí. Příjemce si proto občas ověř a při změně podepiš novou verzi plánu. Do té doby platí ta stará."
+en.a = "The plan hands the text to whoever it names, even if she no longer works there. The plan cannot find that out. So check your recipients now and then, and sign a new revision of the plan when they change. Until then the old one holds."

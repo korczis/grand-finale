@@ -432,3 +432,894 @@ use_case = "evening-walk"
 row = "asks-for-help"
 with = [{ cycle = 0, after = "20m", do = "sos" }]
 expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["window.sos"], absent_rules = ["window.elapsed_healthy"] }
+
+# --- defensive scenarios D01-D20 (I0402), merged from their staging files: begin ---
+
+[[run]]
+use_case = "blackmail"
+row = "forged-duress"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [{ cycle = 0, after = "1d", do = "duress", channel = "ch.git", tamper = "wrong_key" }]
+until = "8d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.unknown_observation"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "blackmail"
+row = "ordinary-reply"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "blackmail"
+row = "friend-reaches"
+with = [{ cycle = 0, after = "1d3h", do = "attest", friend = "friend.cyril", observation = "contact" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "confirmed", intents = { simulated_release = 0 }, rules = ["window.duress", "attestation.contact_confirmed"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "blackmail"
+row = "no-quorum"
+without = [{ do = "attest" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_release = 0 }, rules = ["window.duress", "quorum.unmet"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "blackmail"
+row = "stand-down-alone"
+with = [{ cycle = 0, after = "1d3h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_release = 1 }, rules = ["cancel.awaiting_corroboration", "effect.simulated_release"], absent_rules = ["cancel.corroborated"] }
+
+[[run]]
+use_case = "blackmail"
+row = "stand-down-backed"
+with = [
+  { cycle = 0, after = "1d3h", do = "cancel" },
+  { cycle = 0, after = "4d2h", do = "corroborate", friend = "friend.ana" },
+  { cycle = 0, after = "4d3h", do = "corroborate", friend = "friend.ben" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "cancelled", intents = { simulated_release = 0 }, rules = ["cancel.awaiting_corroboration", "cancel.corroborated"] }
+
+[[run]]
+use_case = "blackmail"
+row = "nodes-unreachable"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_release = 0 }, rules = ["window.duress", "coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "blackmail"
+row = "verified-silence"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "8d6h", do = "attest", friend = "friend.ben", observation = "no_contact" },
+]
+until = "14d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.elapsed_healthy", "quorum.met", "pause.declared"], absent_rules = ["window.duress", "effect.simulated_release"] }
+
+[[run]]
+use_case = "intimate-image-blackmail"
+row = "forged-request"
+without = [{ do = "sos" }]
+with = [{ cycle = 0, after = "2h", do = "sos", tamper = "wrong_key" }]
+until = "4d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.unknown_observation"], absent_rules = ["window.sos"] }
+
+[[run]]
+use_case = "intimate-image-blackmail"
+row = "stand-down-in-time"
+with = [{ cycle = 0, after = "2h30m", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_safety_notice = 0 }, rules = ["window.sos", "cancel.stand_down"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "intimate-image-blackmail"
+row = "stand-down-too-late"
+with = [{ cycle = 0, after = "3h30m", do = "cancel" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["effect.simulated_safety_notice", "cancel.after_effect"] }
+
+[[run]]
+use_case = "intimate-image-blackmail"
+row = "silence"
+without = [{ do = "sos" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "3d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "3d", status = "healthy" },
+]
+until = "4d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy"], absent_rules = ["window.sos"] }
+
+[[run]]
+use_case = "intimate-image-blackmail"
+row = "nodes-unreachable"
+until = "4d"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.sos", "coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "wrong-nonce"
+without = [{ do = "duress" }]
+with = [{ cycle = 0, after = "2h", do = "duress", channel = "ch.git", tamper = "wrong_nonce" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.wrong_nonce", "window.confirmed"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "duress-by-code"
+without = [{ do = "duress" }]
+with = [{ cycle = 0, after = "2h", do = "duress", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.bad_code", "window.confirmed"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "stand-down-backed"
+with = [
+  { cycle = 0, after = "3h", do = "corroborate", friend = "friend.ana" },
+  { cycle = 0, after = "3h30m", do = "corroborate", friend = "friend.ben" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "cancelled", intents = { simulated_safety_notice = 0 }, rules = ["cancel.awaiting_corroboration", "cancel.corroborated"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "one-friend"
+with = [{ cycle = 0, after = "3h", do = "corroborate", friend = "friend.ana" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_safety_notice = 1 }, rules = ["attestation.corroborates", "effect.simulated_safety_notice"], absent_rules = ["cancel.corroborated"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "check-in-only"
+without = [{ do = "duress" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["window.confirmed"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "nodes-unreachable"
+until = "4d"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_safety_notice = 0 }, rules = ["window.duress", "coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "duress-reply"
+row = "no-answer"
+without = [{ do = "duress" }, { do = "confirm" }]
+until = "2d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "forced-disable"
+row = "other-channel"
+without = [{ do = "duress" }]
+with = [{ cycle = 0, after = "3h", do = "duress", channel = "ch.fax" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_notify = 0 }, rules = ["evidence.rejected.channel_not_challenged", "cancel.stand_down"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "forced-disable"
+row = "no-quorum"
+without = [{ do = "attest" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_notify = 0 }, rules = ["window.duress", "quorum.unmet"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "forced-disable"
+row = "stand-down-backed"
+with = [
+  { cycle = 0, after = "3d5h", do = "corroborate", friend = "friend.cyril" },
+  { cycle = 0, after = "3d6h", do = "corroborate", friend = "friend.ana" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "cancelled", intents = { simulated_notify = 0 }, rules = ["cancel.awaiting_corroboration", "cancel.corroborated"] }
+
+[[run]]
+use_case = "forced-disable"
+row = "stand-down-without-duress"
+without = [{ do = "duress" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_notify = 0 }, rules = ["cancel.stand_down"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "forced-disable"
+row = "ordinary-reply"
+without = [{ do = "duress" }, { do = "cancel" }]
+with = [{ cycle = 0, after = "3h", do = "confirm", channel = "ch.email" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_notify = 0 }, rules = ["window.confirmed"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "forced-disable"
+row = "nodes-unreachable"
+until = "6d"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_notify = 0 }, rules = ["window.duress", "coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "back-in-time"
+with = [{ cycle = 0, after = "2h", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "answers-late"
+with = [{ cycle = 0, after = "4h30m", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "late-code"
+with = [{ cycle = 0, after = "4h30m", do = "confirm", channel = "ch.sms" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["window.elapsed_healthy", "evidence.rejected.code_is_not_a_stand_down"], absent_rules = ["evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "sos"
+with = [{ cycle = 0, after = "1h", do = "sos" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["sos.verified", "window.sos"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "forged-sos"
+with = [{ cycle = 0, after = "1h", do = "sos", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["evidence.rejected.signature_mismatch", "window.elapsed_healthy"], absent_rules = ["sos.verified"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "report-incomplete"
+without = [{ do = "health" }]
+with = [{ cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "3h", status = "healthy", complete = false }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "risky-meeting"
+row = "nodes-disagree"
+until = "4d"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["coordination.round_failed"] }
+
+[[run]]
+use_case = "detention"
+row = "answers-in-time"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "detention"
+row = "channels-unverified"
+without = [{ do = "health", channel = "ch.sms" }, { do = "health", channel = "ch.git" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0, simulated_escalation_notice = 0 }, rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "detention"
+row = "forged-attestations"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact", tamper = "wrong_key" }, { cycle = 0, after = "8d6h", do = "attest", friend = "friend.ben", observation = "no_contact", tamper = "wrong_key" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch", "quorum.unmet"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "detention"
+row = "stand-down-in-hold"
+with = [{ cycle = 0, after = "10d12h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["coordination.agreed", "cancel.stand_down"] }
+
+[[run]]
+use_case = "detention"
+row = "duress-reply"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "duress", channel = "ch.git" }, { cycle = 0, after = "2d1h", do = "attest", friend = "friend.ana", observation = "no_contact" }, { cycle = 0, after = "2d2h", do = "attest", friend = "friend.ben", observation = "no_contact" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_release = 1 }, rules = ["evidence.accepted.duress_reply", "window.duress", "quorum.met", "effect.simulated_release", "duress.track_effected"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "detention"
+row = "duress-without-quorum"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "duress", channel = "ch.git" }, { cycle = 0, after = "2d1h", do = "attest", friend = "friend.ana", observation = "no_contact" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_release = 0 }, rules = ["evidence.accepted.duress_reply", "window.duress", "quorum.unmet"], absent_rules = ["effect.simulated_release"] }
+
+[[run]]
+use_case = "detention"
+row = "stand-down-alone"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "duress", channel = "ch.git" }, { cycle = 0, after = "2d1h", do = "attest", friend = "friend.ana", observation = "no_contact" }, { cycle = 0, after = "2d2h", do = "attest", friend = "friend.ben", observation = "no_contact" }, { cycle = 0, after = "5d6h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_release = 1 }, rules = ["cancel.awaiting_corroboration", "effect.simulated_release"], absent_rules = ["cancel.corroborated"] }
+
+[[run]]
+use_case = "detention"
+row = "stand-down-corroborated"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "duress", channel = "ch.git" }, { cycle = 0, after = "2d1h", do = "attest", friend = "friend.ana", observation = "no_contact" }, { cycle = 0, after = "2d2h", do = "attest", friend = "friend.ben", observation = "no_contact" }, { cycle = 0, after = "5d6h", do = "cancel" }, { cycle = 0, after = "5d7h", do = "corroborate", friend = "friend.ana" }, { cycle = 0, after = "5d8h", do = "corroborate", friend = "friend.ben" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "cancelled", intents = { simulated_release = 0 }, rules = ["cancel.awaiting_corroboration", "cancel.corroborated"] }
+
+[[run]]
+use_case = "stalking"
+row = "answers-in-time"
+without = [{ do = "sos" }]
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0, simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "stalking"
+row = "sos-other-cycle"
+until = "8d"
+without = [{ do = "sos" }]
+with = [{ cycle = 0, after = "1d", do = "sos", tamper = "wrong_cycle" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.unknown_observation"], absent_rules = ["window.sos"] }
+
+[[run]]
+use_case = "stalking"
+row = "sos-other-key"
+until = "8d"
+without = [{ do = "sos" }]
+with = [{ cycle = 0, after = "1d", do = "sos", tamper = "wrong_key" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.unknown_observation"], absent_rules = ["sos.verified"] }
+
+[[run]]
+use_case = "stalking"
+row = "nodes-disagree"
+until = "5d"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.sos", "coordination.round_failed"] }
+
+[[run]]
+use_case = "stalking"
+row = "silence-and-friends"
+until = "12d"
+without = [{ do = "sos" }]
+with = [{ cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy", complete = true }, { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy", complete = true }, { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy", complete = true }, { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" }, { cycle = 0, after = "8d6h", do = "attest", friend = "friend.ben", observation = "no_contact" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy", "quorum.met", "pause.declared"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "stalking"
+row = "friend-reached"
+until = "12d"
+without = [{ do = "sos" }]
+with = [{ cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy", complete = true }, { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy", complete = true }, { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy", complete = true }, { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "contact" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy", "attestation.contact"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "answered-in-time"
+with = [{ cycle = 0, after = "6h", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "sos"
+with = [{ cycle = 0, after = "2h", do = "sos" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["sos.verified", "window.sos"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "answers-late"
+with = [{ cycle = 0, after = "12h30m", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "late-code"
+with = [{ cycle = 0, after = "12h30m", do = "confirm", channel = "ch.sms" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["window.elapsed_healthy", "evidence.rejected.code_is_not_a_stand_down"], absent_rules = ["evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "reply-expired-outage"
+without = [{ do = "health" }]
+with = [{ cycle = 0, after = "6h", do = "confirm", channel = "ch.sms", tamper = "wrong_expiry" }, { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "12h", status = "down", complete = true }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.wrong_expiry", "window.unknown_observation"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "ways-down"
+without = [{ do = "health" }]
+with = [{ cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "12h", status = "down", complete = true }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "safe-departure"
+row = "nodes-disagree"
+until = "4d"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy", "coordination.round_failed"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "answers-in-time"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "duress-reply"
+without = [{ do = "attest" }]
+with = [
+  { cycle = 0, after = "1d", do = "duress", channel = "ch.git" },
+  { cycle = 0, after = "1d2h", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "1d5h", do = "attest", friend = "friend.ben", observation = "no_contact" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_release = 1 }, rules = ["window.duress", "quorum.met", "corroboration.requested", "effect.acknowledged", "duress.track_effected"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "duress-by-code"
+with = [{ cycle = 0, after = "1d", do = "duress", channel = "ch.sms" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.bad_code", "window.elapsed_healthy"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "duress-stand-down-alone"
+without = [{ do = "attest" }]
+with = [
+  { cycle = 0, after = "1d", do = "duress", channel = "ch.git" },
+  { cycle = 0, after = "1d2h", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "1d5h", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "1d6h", do = "cancel" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_release = 1 }, rules = ["window.duress", "cancel.awaiting_corroboration", "duress.track_effected"], absent_rules = ["cancel.corroborated"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "duress-stand-down-vouched"
+without = [{ do = "attest" }]
+with = [
+  { cycle = 0, after = "1d", do = "duress", channel = "ch.git" },
+  { cycle = 0, after = "1d2h", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "1d5h", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "1d6h", do = "cancel" },
+  { cycle = 0, after = "4d2h", do = "corroborate", friend = "friend.ana" },
+  { cycle = 0, after = "4d3h", do = "corroborate", friend = "friend.ben" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "cancelled", intents = { simulated_release = 0 }, rules = ["cancel.awaiting_corroboration", "cancel.corroborated", "duress.track_cancelled"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "forged-duress"
+with = [{ cycle = 0, after = "1d", do = "duress", channel = "ch.git", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.signature_mismatch", "quorum.met"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "two-channels-down"
+without = [{ do = "health", channel = "ch.email" }, { do = "health", channel = "ch.sms" }, { do = "attest" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "down" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "down" },
+]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "journalist-under-pressure"
+row = "stand-down-in-hold"
+with = [{ cycle = 0, after = "10d12h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["cancel.stand_down"] }
+
+[[run]]
+use_case = "whistleblower"
+row = "answers-in-time"
+with = [{ cycle = 0, after = "3d", do = "confirm", channel = "ch.email" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "whistleblower"
+row = "no-revocation-data"
+without = [{ do = "revocation_status" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.revocation_unverified"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "whistleblower"
+row = "incomplete-revocation-data"
+without = [{ do = "revocation_status", span = "3d" }]
+with = [{ cycle = 0, after = "7d", do = "revocation_status", span = "3d", complete = false }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.revocation_unverified"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "whistleblower"
+row = "friend-key-revoked"
+with = [{ cycle = 0, after = "7d12h", do = "revoke", verifier = "friend.ben", by = "principal" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["revocation.accepted", "evidence.rejected.revoked", "quorum.unmet"] }
+
+[[run]]
+use_case = "whistleblower"
+row = "forged-attestation"
+without = [{ do = "attest", friend = "friend.ben" }]
+with = [{ cycle = 0, after = "8d6h", do = "attest", friend = "friend.ben", observation = "no_contact", tamper = "wrong_key" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch", "quorum.unmet"] }
+
+[[run]]
+use_case = "whistleblower"
+row = "stand-down-in-hold"
+with = [{ cycle = 0, after = "11d", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["cancel.stand_down"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "answers-in-time"
+with = [{ cycle = 0, after = "4d", do = "confirm", channel = "ch.git" }]
+until = "13d"
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "forged-reply"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.email", tamper = "bad_proof" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.bad_code", "quorum.unmet"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "channels-unverified"
+without = [{ do = "health", channel = "ch.sms" }, { do = "health", channel = "ch.git" }, { do = "attest" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "stand-down-in-hold"
+with = [{ cycle = 0, after = "12d", do = "cancel" }]
+until = "13d"
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["coordination.agreed", "cancel.stand_down"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "forged-stand-down"
+with = [{ cycle = 0, after = "12d", do = "cancel", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.signature_mismatch", "effect.simulated_release"], absent_rules = ["cancel.stand_down"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "late-reply-in-hold"
+with = [{ cycle = 0, after = "12d", do = "confirm", channel = "ch.git" }]
+until = "13d"
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["coordination.agreed", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "evidence-destruction"
+row = "late-code-in-hold"
+with = [{ cycle = 0, after = "12d", do = "confirm", channel = "ch.sms" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.code_is_not_a_stand_down", "effect.simulated_release"], absent_rules = ["cancel.stand_down"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "answers-in-time"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "silence-only"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy" },
+]
+until = "8d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "no-quorum"
+without = [{ do = "attest" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "paused", intents = { simulated_release = 0 }, rules = ["window.duress", "quorum.unmet"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "stand-down-alone"
+with = [{ cycle = 0, after = "1d6h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "effected", intents = { simulated_release = 1 }, rules = ["window.duress", "cancel.awaiting_corroboration", "effect.simulated_release"], absent_rules = ["cancel.corroborated"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "stand-down-vouched"
+with = [
+  { cycle = 0, after = "1d6h", do = "cancel" },
+  { cycle = 0, after = "4d3h", do = "corroborate", friend = "friend.cyril" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], duress = "cancelled", intents = { simulated_release = 0 }, rules = ["cancel.corroborated"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "wrong-cycle"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [{ cycle = 0, after = "1d", do = "duress", channel = "ch.git", tamper = "wrong_cycle" }]
+until = "8d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.wrong_cycle", "window.unknown_observation"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "threatened-witness"
+row = "stranger-key"
+without = [{ do = "duress" }, { do = "attest" }]
+with = [{ cycle = 0, after = "1d", do = "duress", channel = "ch.git", tamper = "wrong_key" }]
+until = "8d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch"], absent_rules = ["window.duress"] }
+
+[[run]]
+use_case = "seized-phone"
+row = "revocation-forged"
+without = [{ do = "revoke" }]
+with = [{ cycle = 0, after = "1h", do = "revoke", verifier = "key.principal", tamper = "wrong_key" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.confirmed"], absent_rules = ["revocation.accepted"] }
+
+[[run]]
+use_case = "seized-phone"
+row = "stale-revocation"
+without = [{ do = "revoke" }]
+with = [{ cycle = 0, after = "1h", do = "revoke", verifier = "key.principal", tamper = "stale" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.expired", "window.confirmed"], absent_rules = ["revocation.accepted"] }
+
+[[run]]
+use_case = "seized-phone"
+row = "no-revocation"
+without = [{ do = "revoke" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["window.confirmed"], absent_rules = ["evidence.rejected.revoked"] }
+
+[[run]]
+use_case = "seized-phone"
+row = "code-after-revocation"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.email" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["evidence.rejected.revoked", "window.elapsed_healthy"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "seized-phone"
+row = "channels-unverified"
+without = [{ do = "health" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.revoked", "window.unknown_observation"] }
+
+[[run]]
+use_case = "account-takeover"
+row = "one-account-only"
+without = [{ do = "confirm", channel = "ch.git" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.accepted.deliberate_confirmation", "window.unknown_observation"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "account-takeover"
+row = "second-reply-forged"
+without = [{ do = "confirm", channel = "ch.git" }]
+with = [{ cycle = 0, after = "1d1h", do = "confirm", channel = "ch.git", tamper = "wrong_key" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.unknown_observation"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "account-takeover"
+row = "one-account-healthy"
+without = [{ do = "confirm", channel = "ch.git" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy", complete = true },
+]
+until = "13d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 1, simulated_release = 0 }, rules = ["window.elapsed_healthy", "quorum.unmet"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "account-takeover"
+row = "friends-no-contact"
+without = [{ do = "confirm", channel = "ch.git" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "8d6h", do = "attest", friend = "friend.cyril", observation = "no_contact" },
+]
+until = "13d"
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["window.elapsed_healthy", "quorum.met", "effect.simulated_release"] }
+
+[[run]]
+use_case = "account-takeover"
+row = "stand-down-in-hold"
+without = [{ do = "confirm", channel = "ch.git" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy", complete = true },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "8d6h", do = "attest", friend = "friend.cyril", observation = "no_contact" },
+  { cycle = 0, after = "10d12h", do = "cancel" },
+]
+until = "13d"
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["quorum.met", "cancel.stand_down"] }
+
+[[run]]
+use_case = "compromised-contact"
+row = "two-revoked"
+without = [{ do = "attest", friend = "friend.ben" }]
+with = [{ cycle = 0, after = "1h", do = "revoke", verifier = "friend.ben", by = "principal" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["revocation.accepted", "quorum.too_few_eligible"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "compromised-contact"
+row = "revoked-says-reached"
+with = [{ cycle = 0, after = "7d12h", do = "attest", friend = "friend.ana", observation = "contact" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.revoked", "quorum.met"], absent_rules = ["attestation.contact_confirmed"] }
+
+[[run]]
+use_case = "compromised-contact"
+row = "revocation-forged"
+without = [{ do = "revoke" }]
+with = [
+  { cycle = 0, after = "1h", do = "revoke", verifier = "friend.ana", by = "principal", tamper = "wrong_key" },
+  { cycle = 0, after = "7d12h", do = "attest", friend = "friend.ana", observation = "contact" },
+]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch", "attestation.contact_confirmed"], absent_rules = ["revocation.accepted"] }
+
+[[run]]
+use_case = "compromised-contact"
+row = "stand-down-in-hold"
+with = [{ cycle = 0, after = "10d12h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["quorum.met", "cancel.stand_down"] }
+
+[[run]]
+use_case = "forged-reassurance"
+row = "channels-unverified"
+without = [{ do = "health" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.bad_code", "evidence.rejected.signature_mismatch", "window.unknown_observation"] }
+
+[[run]]
+use_case = "forged-reassurance"
+row = "genuine-reply"
+with = [{ cycle = 0, after = "4d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.signature_mismatch", "window.confirmed"] }
+
+[[run]]
+use_case = "forged-reassurance"
+row = "late-code"
+with = [{ cycle = 0, after = "7d30m", do = "confirm", channel = "ch.sms" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["window.elapsed_healthy", "evidence.rejected.code_is_not_a_stand_down", "effect.simulated_safety_notice"], absent_rules = ["window.confirmed", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "forged-reassurance"
+row = "late-genuine"
+with = [{ cycle = 0, after = "7d30m", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_safety_notice = 0 }, rules = ["window.elapsed_healthy", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "cut-off"
+row = "answers-on-git"
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["window.confirmed"], absent_rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "cut-off"
+row = "forged-reply"
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.git", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["evidence.rejected.signature_mismatch", "window.unknown_observation", "effect.simulated_safety_notice"], absent_rules = ["window.confirmed", "window.elapsed_healthy"] }
+
+[[run]]
+use_case = "cut-off"
+row = "verified-silence"
+without = [{ do = "health", channel = "ch.email" }, { do = "health", channel = "ch.sms" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "2d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "2d", status = "healthy" },
+]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["window.elapsed_healthy", "coordination.agreed", "effect.simulated_safety_notice"], absent_rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "cut-off"
+row = "reports-missing"
+without = [{ do = "health" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["window.unknown_observation", "effect.simulated_safety_notice"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "cut-off"
+row = "nodes-unreachable"
+until = "4d"
+coordinators = { "coord.a" = { offline_rounds = [0, 1] }, "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.unknown_observation", "coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "answers-in-time"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0, simulated_fallback = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "stands-down-in-hold"
+with = [{ cycle = 0, after = "10d12h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0, simulated_fallback = 0 }, rules = ["coordination.agreed", "cancel.stand_down"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "forged-stand-down"
+with = [{ cycle = 0, after = "10d12h", do = "cancel", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1, simulated_fallback = 1 }, rules = ["evidence.rejected.signature_mismatch", "effect.delivery_failed", "effect.fallback"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "one-friend"
+without = [{ do = "attest", friend = "friend.ben" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0, simulated_fallback = 0 }, rules = ["quorum.unmet"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "ways-unverified"
+without = [{ do = "health", channel = "ch.sms" }, { do = "health", channel = "ch.git" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 0, simulated_release = 0, simulated_fallback = 0 }, rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "unclear-delivery"
+delivery = "unclear"
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1, simulated_fallback = 0 }, rules = ["effect.delivery_unclear"], absent_rules = ["effect.fallback", "effect.acknowledged"] }
+
+[[run]]
+use_case = "provider-blocked"
+row = "stand-down-after-start"
+with = [{ cycle = 0, after = "11d1h5m", do = "cancel" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1, simulated_fallback = 0 }, rules = ["cancel.after_effect", "effect.delivery_failed", "effect.fallback_withheld"], absent_rules = ["effect.fallback"] }
+
+[[run]]
+use_case = "custodian-pressure"
+row = "two-revoked"
+with = [{ cycle = 0, after = "1h", do = "revoke", verifier = "coord.b", by = "principal" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.revoked", "coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "custodian-pressure"
+row = "forged-revocation"
+with = [{ cycle = 0, after = "2h", do = "revoke", verifier = "coord.b", by = "principal", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.signature_mismatch", "coordination.agreed", "effect.simulated_release"] }
+
+[[run]]
+use_case = "custodian-pressure"
+row = "answers-in-time"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "custodian-pressure"
+row = "one-friend"
+without = [{ do = "attest", friend = "friend.ben" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["quorum.unmet"] }
+
+[[run]]
+use_case = "custodian-pressure"
+row = "stands-down-in-hold"
+with = [{ cycle = 0, after = "10d12h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["coordination.agreed", "cancel.stand_down"] }
+
+[[run]]
+use_case = "custodian-pressure"
+row = "revocation-data-missing"
+without = [{ do = "revocation_status" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.revocation_unverified"], absent_rules = ["quorum.met", "coordination.agreed"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "answers-in-time"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_notify = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "late-answer"
+with = [{ cycle = 0, after = "11d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_notify = 0 }, rules = ["coordination.agreed", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "late-code"
+with = [{ cycle = 0, after = "11d", do = "confirm", channel = "ch.sms" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_notify = 1 }, rules = ["evidence.rejected.code_is_not_a_stand_down", "effect.simulated_notify"], absent_rules = ["evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "stands-down-in-hold"
+with = [{ cycle = 0, after = "10d12h", do = "cancel" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_notify = 0 }, rules = ["coordination.agreed", "cancel.stand_down"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "forged-stand-down"
+with = [{ cycle = 0, after = "10d12h", do = "cancel", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_notify = 1 }, rules = ["evidence.rejected.signature_mismatch", "effect.simulated_notify"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "one-friend"
+without = [{ do = "attest", friend = "friend.ben" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_notify = 0 }, rules = ["quorum.unmet"] }
+
+[[run]]
+use_case = "temporary-delegation"
+row = "nodes-unreachable"
+coordinators = { "coord.a" = { offline_rounds = [0, 1] }, "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_notify = 0 }, rules = ["coordination.pause"], absent_rules = ["coordination.agreed"] }
+
+# --- defensive scenarios D01-D20 (I0402): end ---

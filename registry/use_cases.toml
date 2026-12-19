@@ -385,3 +385,1045 @@ cs.exceptions = [["confirms-in-time", "Mai odpoví kódem během cesty", "Cyklus
 en.exceptions = [["confirms-in-time", "Mai answers with the code on the way", "The cycle closes and nobody hears a thing"], ["sms-unverified", "It cannot be shown that SMS worked", "The plan stops and tells nobody"], ["asks-for-help", "Mai sends a call for help herself", "The notice goes out at once, without waiting for the window to end"]]
 cs.recipients = "Jen Maina sestra a spolubydlící, a to jedno upozornění bez polohy a bez dokumentu (simulace)."
 en.recipients = "Only Mai's sister and her flatmate, and only one notice with no position and no document (simulated)."
+
+# --- defensive scenarios D01-D20 (I0402), merged from their staging files: begin ---
+
+[[use_case]]
+id = "blackmail"
+slug_cs = "vydirani"
+slug_en = "blackmail"
+scenario = "defense-blackmail"
+rules = ["evidence-binding", "quorum-of-friends", "hold-and-stand-down", "node-agreement", "unknown-is-not-silence"]
+features = ["evidence-verification", "trusted-contacts", "simulator"]
+defense.code = "D01"
+defense.group = "personal_protection"
+defense.purpose = "bundle_handover"
+defense.trigger = "duress_reply"
+defense.photo = "defense-blackmail"
+defense.refused = "defense-blackmail-refused"
+cs.title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+en.title = "Blackmail: a duress reply and a bundle for a lawyer"
+cs.description = "Ivana odpoví podepsanou odpovědí pro nátlak a telefon ukáže běžné potvrzení. Po shodě přátel, serverů a lhůtě 24 hodin dostane balík jen právník (simulace)."
+en.description = "Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated)."
+cs.situation = "Ivanu někdo vydírá. Den po výzvě podepíše v Git repozitáři odpověď, kterou si s plánem předem domluvila pro nátlak. Její cyklus se uzavře jako potvrzený, stejně jako po běžné odpovědi."
+en.situation = "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply."
+cs.outcome = "Skrytá větev požádá Anu, Bena a Cyrila. Ana a Ben do dvou hodin podepíšou, že Ivanu nezastihli. Po 3 dnech je shoda přátel splněná, dva ze tří serverů se do hodiny shodnou a po lhůtě 24 hodin dostane omezený balík její právník (simulace). Nic se nezveřejní."
+en.outcome = "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published."
+cs.actors = ["Ivana (vymyšlená postava)", "Její právník, jediný příjemce (vymyšlený)", "Přátelé Ana, Ben a Cyril, kteří potvrzují, zda ji zastihli", "Tři servery plánu (simulované)"]
+en.actors = ["Ivana (a made-up character)", "Her lawyer, the only recipient (made up)", "Her friends Ana, Ben and Cyril, who confirm whether they reached her", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná jejím klíčem, vázaná na tuto výzvu", "Dva ze tří přátel podepíšou, že ji nezastihli, a to do 3 dnů", "Souhlas dvou ze tří serverů", "Ochranná lhůta 24 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "The duress reply signed with her key, bound to this challenge", "Two of three friends sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A hold of 24 hours"]
+cs.exceptions = [
+  ["forged-duress", "Odpověď pro nátlak podepíše cizí klíč", "Odmítne se; bez ověřených cest skončí okno jako neznámé a plán se zastaví"],
+  ["ordinary-reply", "Ivana odpoví běžnou odpovědí, ne tou domluvenou", "Cyklus se uzavře a skrytá větev nevznikne"],
+  ["friend-reaches", "Cyril podepíše, že Ivanu zastihl", "Skrytá větev se uzavře a nic se nepředá"],
+  ["no-quorum", "Žádný z přátel nepodepíše, že ji nezastihl", "Bez shody přátel se skrytá větev zastaví a nic se nepředá"],
+  ["stand-down-alone", "Ivana podepíše odvolání, ale Ana a Ben ho nepotvrdí", "Odvolání čeká; po lhůtě dostane balík právník (simulace)"],
+  ["stand-down-backed", "Ana i Ben během lhůty podepíšou, že s Ivanou mluvili", "Předání se zastaví a nic se nepředá"],
+  ["nodes-unreachable", "Dva ze tří serverů se v obou kolech neozvou", "Skrytá větev se zastaví a nic se nepředá"],
+  ["verified-silence", "Ivana 7 dní mlčí, dvě cesty prokazatelně fungují a dva přátelé ji nezastihnou", "Plán se zastaví; samotné mlčení balík nepředá"],
+]
+en.exceptions = [
+  ["forged-duress", "The duress reply is signed with another key", "Refused; with no verified ways the window ends unknown and the plan pauses"],
+  ["ordinary-reply", "Ivana answers with the ordinary reply, not the agreed one", "The cycle closes and no sealed track opens"],
+  ["friend-reaches", "Cyril signs that he reached Ivana", "The sealed track closes and nothing is handed over"],
+  ["no-quorum", "None of the friends signs that they could not reach her", "Without the friends' quorum the sealed track pauses and nothing is handed over"],
+  ["stand-down-alone", "Ivana signs a stand-down, but Ana and Ben do not back it", "The stand-down waits; after the hold the lawyer receives the bundle (simulated)"],
+  ["stand-down-backed", "Ana and Ben both sign in the hold that they spoke to Ivana", "The handover stops and nothing is handed over"],
+  ["nodes-unreachable", "Two of three nodes do not answer in either round", "The sealed track pauses and nothing is handed over"],
+  ["verified-silence", "Ivana is silent for 7 days, two ways verifiably work and two friends cannot reach her", "The plan pauses; silence alone hands no bundle over"],
+]
+cs.recipients = "Podle plánu, který Ivana podepsala, dostane omezený balík jen její právník, a to v simulaci. Obsah balíku je daný předem a jeho otisk je v podepsaném plánu, takže ho nikdo cestou nezmění. Ana, Ben a Cyril dostanou jen žádost, aby potvrdili, zda Ivanu zastihli. Obsah balíku neuvidí. Nic se nezveřejní."
+en.recipients = "Under the plan Ivana signed, only her lawyer receives the limited bundle, and only in a simulation. Its content is fixed in advance and its fingerprint is in the signed plan, so nobody can change it on the way. Ana, Ben and Cyril receive only a request to confirm whether they reached Ivana. They never see the bundle's content. Nothing is published."
+cs.defense.trigger = "Ivana podepíše odpověď, kterou si s plánem předem domluvila pro nátlak. Je to její vědomý signál. Plán sám nátlak nepozná."
+cs.defense.evidence = ["Odpověď podepsaná Ivaniným klíčem, nikdy jen kód", "Vazba odpovědi na tuto výzvu, cyklus, plán a cestu", "Dva ze tří přátel podepíšou, že ji nezastihli", "Souhlas dvou ze tří serverů", "Ochranná lhůta 24 hodin bez potvrzeného odvolání"]
+cs.defense.refused = "Odpověď s cizím podpisem, k jiné výzvě nebo jinému cyklu se odmítne a skrytou větev neotevře. Bez ověřených cest pak okno skončí jako neznámé a plán se zastaví."
+cs.defense.unknown = "Neznámý stav nic nepředá: plán se zastaví a čeká na Ivanu nebo novou podepsanou verzi. Výpadek cesty není důkaz útoku. Když se nesejde shoda přátel nebo serverů, zastaví se i skrytá větev."
+cs.defense.recovery = "Ivanino podepsané odvolání zastaví předání jen spolu s podpisy Any a Bena, že s ní mluvili. Samotné odvolání se zapíše a čeká. Jeden přítel, který ji zastihne dřív, než se shoda přátel uzavře, skrytou větev ukončí. Její vlastní cyklus běží dál podle plánu."
+cs.defense.withheld = ["Obsah balíku nedostane nikdo kromě právníka", "Nic se nezveřejní; plán žádné zveřejnění nemá", "Plán nikomu neposílá obvinění ani jméno toho, kdo vydírá"]
+en.defense.trigger = "Ivana signs the reply she agreed with her plan in advance for duress. It is her deliberate signal. The plan does not detect pressure by itself."
+en.defense.evidence = ["A reply signed with Ivana's key, never a code alone", "The reply bound to this challenge, cycle, plan and way", "Two of three friends sign that they could not reach her", "Two of three nodes agreeing", "A hold of 24 hours with no backed stand-down"]
+en.defense.refused = "A reply with another signature, for another challenge or another cycle, is refused and opens no sealed track. With no verified ways the window then ends unknown and the plan pauses."
+en.defense.unknown = "An unknown state hands nothing over: the plan pauses and waits for Ivana or a new signed revision. An outage of a way is no evidence of an attack. If the friends' quorum or the nodes' agreement does not come, the sealed track pauses too."
+en.defense.recovery = "Ivana's signed stand-down stops the handover only together with Ana's and Ben's signatures that they spoke to her. A stand-down alone is recorded and waits. One friend who reaches her before the friends' quorum closes ends the sealed track. Her own cycle goes on as planned."
+en.defense.withheld = ["Nobody but the lawyer receives the bundle's content", "Nothing is published; the plan has no publication", "The plan sends nobody an accusation or the name of whoever is blackmailing"]
+
+[[use_case]]
+id = "intimate-image-blackmail"
+slug_cs = "vydirani-intimnim-obsahem"
+slug_en = "blackmail-with-intimate-images"
+scenario = "defense-intimate-image-blackmail"
+rules = ["evidence-binding", "unknown-is-not-silence", "node-agreement", "hold-and-stand-down"]
+features = ["evidence-verification", "simulator"]
+defense.code = "D02"
+defense.group = "personal_protection"
+defense.purpose = "private_help"
+defense.trigger = "own_signal"
+defense.photo = "defense-intimate-image-blackmail"
+defense.refused = "defense-intimate-image-blackmail-refused"
+cs.title = "Vydírání intimním obsahem: jen žádost o pomoc"
+en.title = "Blackmail with intimate images: a call for help only"
+cs.description = "Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. Plán nemá dokument, takže nic nepředá ani nezveřejní."
+en.description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+cs.situation = "Někdo Dominikovi hrozí, že rozešle jeho intimní fotografie. Dvě hodiny po výzvě Dominik podepíše žádost o pomoc."
+en.situation = "Someone threatens to send out Dominik's intimate photographs. Two hours after the challenge Dominik signs a request for help."
+cs.outcome = "Dva ze tří serverů se do hodiny shodnou a soukromé upozornění dostane jen jeho poradkyně (simulace). Žádný obrázek ani jiný obsah plán nemá a nic nezveřejní."
+en.outcome = "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The plan holds no image or other content and publishes nothing."
+cs.actors = ["Dominik (vymyšlená postava)", "Poradkyně pro tento druh vydírání, jediná příjemkyně (vymyšlená)", "Tři servery plánu (simulované)"]
+en.actors = ["Dominik (a made-up character)", "A counsel for this kind of blackmail, the only recipient (made up)", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 3 dny", "Žádost o pomoc podepsaná Dominikovým klíčem pro tento cyklus", "Souhlas dvou ze tří serverů"]
+en.inputs = ["A challenge every 14 days, 3 days to answer", "A request for help signed with Dominik's key for this cycle", "Two of three nodes agreeing"]
+cs.exceptions = [
+  ["forged-request", "Žádost o pomoc podepíše cizí klíč", "Odmítne se; bez ověřených cest skončí okno jako neznámé a plán se zastaví"],
+  ["stand-down-in-time", "Dominik podepíše odvolání dřív, než se servery shodnou", "Upozornění nevznikne a cyklus se uzavře"],
+  ["stand-down-too-late", "Odvolání přijde, až když je upozornění zapsané", "Zapíše se jako pozdní; upozornění platí"],
+  ["silence", "Dominik 3 dny mlčí a dvě cesty k němu prokazatelně fungují", "Plán se zastaví a nikomu nic neřekne"],
+  ["nodes-unreachable", "Dva ze tří serverů se v obou kolech neozvou", "Plán se zastaví a upozornění nevznikne"],
+]
+en.exceptions = [
+  ["forged-request", "The request for help is signed with another key", "Refused; with no verified ways the window ends unknown and the plan pauses"],
+  ["stand-down-in-time", "Dominik signs a stand-down before the nodes agree", "No notice is raised and the cycle closes"],
+  ["stand-down-too-late", "The stand-down comes after the notice is recorded", "Recorded as late; the notice stands"],
+  ["silence", "Dominik is silent for 3 days and two ways to him verifiably work", "The plan pauses and tells nobody anything"],
+  ["nodes-unreachable", "Two of three nodes do not answer in either round", "The plan pauses and no notice is raised"],
+]
+cs.recipients = "Podle plánu, který Dominik podepsal, dostane soukromé upozornění jen poradkyně, kterou si vybral předem, a to v simulaci. Dozví se jediné: Dominik podepsal žádost o pomoc a příčinu plán nezná. Plán nemá žádný dokument ani obrázek. Nikdo jiný nedostane nic a nic se nezveřejní."
+en.recipients = "Under the plan Dominik signed, only the counsel he chose in advance receives a private notice, and only in a simulation. She learns one thing: Dominik signed a request for help, and the plan does not know the cause. The plan holds no document and no image. Nobody else receives anything, and nothing is published."
+cs.defense.trigger = "Dominik sám podepíše žádost o pomoc. Hrozbu, kvůli které ji posílá, vyjádřil předem tím, komu upozornění patří: poradkyni pro tento druh vydírání."
+cs.defense.evidence = ["Žádost o pomoc podepsaná Dominikovým klíčem", "Vazba žádosti na tento plán a cyklus", "Souhlas dvou ze tří serverů"]
+cs.defense.refused = "Žádost s cizím podpisem, pro jiný cyklus nebo jiný plán se odmítne a upozornění nespustí. Bez ověřených cest pak okno skončí jako neznámé a plán se zastaví."
+cs.defense.unknown = "Neznámý stav ani ověřené ticho nikomu nic neřeknou: plán se zastaví a čeká na Dominika nebo novou podepsanou verzi. Výpadek cesty není důkaz útoku. Neshoda serverů plán také zastaví."
+cs.defense.recovery = "Podepsané odvolání zastaví upozornění, dokud se servery neshodnou. Potom už se jen zapíše jako pozdní. Po zastavení běží další cyklus podle plánu."
+cs.defense.withheld = ["Žádné fotografie ani jiný intimní obsah; plán žádný dokument nemá", "Nic se nezveřejní a nikomu jinému než poradkyni se nic neřekne", "Upozornění neobsahuje jméno ani kontakt toho, kdo vydírá"]
+en.defense.trigger = "Dominik signs a request for help himself. The threat he sends it for was named in advance by who receives the notice: a counsel for this kind of blackmail."
+en.defense.evidence = ["A request for help signed with Dominik's key", "The request bound to this plan and cycle", "Two of three nodes agreeing"]
+en.defense.refused = "A request with another signature, for another cycle or another plan, is refused and raises no notice. With no verified ways the window then ends unknown and the plan pauses."
+en.defense.unknown = "Neither an unknown state nor verified silence tells anyone anything: the plan pauses and waits for Dominik or a new signed revision. An outage of a way is no evidence of an attack. Nodes that disagree pause the plan too."
+en.defense.recovery = "A signed stand-down stops the notice until the nodes agree. After that it is only recorded as late. Once it is stopped, the next cycle runs as planned."
+en.defense.withheld = ["No photographs or other intimate content; the plan holds no document", "Nothing is published, and nobody but the counsel is told anything", "The notice carries no name or contact of whoever is blackmailing"]
+
+[[use_case]]
+id = "duress-reply"
+slug_cs = "odpoved-pod-natlakem"
+slug_en = "a-reply-under-duress"
+scenario = "defense-duress-reply"
+rules = ["evidence-binding", "deliberate-confirmation", "hold-and-stand-down", "node-agreement"]
+features = ["regular-challenges", "trusted-contacts", "evidence-verification", "simulator"]
+defense.code = "D03"
+defense.group = "personal_protection"
+defense.purpose = "private_help"
+defense.trigger = "duress_reply"
+defense.photo = "defense-duress-reply"
+defense.refused = "defense-duress-reply-refused"
+cs.title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+en.title = "A reply under duress: the phone shows a confirmation"
+cs.description = "Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná odpověď upozornění nezastaví. Po shodě serverů a lhůtě se to dozví sestra a spolubydlící."
+en.description = "Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told."
+cs.situation = "Dvě hodiny po výzvě podepíše Vašek v Git repozitáři odpověď domluvenou pro nátlak. Jeho cyklus se uzavře jako potvrzený. O 30 minut později podepíše i běžnou odpověď."
+en.situation = "Two hours after the challenge Vašek signs, in a Git repository, the reply agreed for duress. His cycle closes as confirmed. 30 minutes later he signs the ordinary reply too."
+cs.outcome = "Běžná odpověď se zapíše jako odvolání, které čeká na Anu a Bena. Ti se neozvou. Dva ze tří serverů se do hodiny shodnou a po lhůtě 1 hodiny dostanou sestra a spolubydlící soukromé upozornění (simulace)."
+en.outcome = "The ordinary reply is recorded as a stand-down that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
+cs.actors = ["Vašek (vymyšlená postava)", "Jeho sestra a spolubydlící, příjemci upozornění", "Přátelé Ana a Ben, bez kterých se upozornění nezastaví", "Tři servery plánu (simulované)"]
+en.actors = ["Vašek (a made-up character)", "His sister and his flatmate, who receive the notice", "His friends Ana and Ben, without whom the notice is not stopped", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 1 den", "Odpověď pro nátlak podepsaná jeho klíčem, vázaná na tuto výzvu", "Souhlas dvou ze tří serverů", "Ochranná lhůta 1 hodina"]
+en.inputs = ["A challenge every 14 days, 1 day to answer", "The duress reply signed with his key, bound to this challenge", "Two of three nodes agreeing", "A hold of 1 hour"]
+cs.exceptions = [
+  ["wrong-nonce", "Odpověď pro nátlak je podepsaná k jiné výzvě", "Odmítne se; běžná odpověď pak cyklus uzavře a nikdo se nic nedozví"],
+  ["duress-by-code", "Odpověď pro nátlak přijde jen jako kód v SMS", "Odmítne se, protože kód spočítá každý, kdo má plán; běžná odpověď cyklus uzavře"],
+  ["stand-down-backed", "Ana i Ben během lhůty podepíšou, že s Vaškem mluvili", "Upozornění se zastaví a nikdo se nic nedozví"],
+  ["one-friend", "Podepíše jen Ana", "Jeden podpis nestačí; upozornění po lhůtě odejde (simulace)"],
+  ["check-in-only", "Vašek podepíše jen běžnou odpověď", "Cyklus se uzavře a nikdo se nic nedozví"],
+  ["nodes-unreachable", "Dva ze tří serverů se v obou kolech neozvou", "Upozornění nevznikne; Vaškův cyklus zůstane potvrzený"],
+  ["no-answer", "Vašek neodpoví vůbec a žádnou cestu nejde ověřit", "Neznámý stav: plán se zastaví a nikomu nic neřekne"],
+]
+en.exceptions = [
+  ["wrong-nonce", "The duress reply is signed for another challenge", "Refused; the ordinary reply then closes the cycle and nobody is told anything"],
+  ["duress-by-code", "The duress reply comes only as a code by SMS", "Refused, because anyone who holds the plan can compute a code; the ordinary reply closes the cycle"],
+  ["stand-down-backed", "Ana and Ben both sign in the hold that they spoke to Vašek", "The notice stops and nobody is told anything"],
+  ["one-friend", "Only Ana signs", "One signature is not enough; the notice goes after the hold (simulated)"],
+  ["check-in-only", "Vašek signs only the ordinary reply", "The cycle closes and nobody is told anything"],
+  ["nodes-unreachable", "Two of three nodes do not answer in either round", "No notice is raised; Vašek's cycle stays confirmed"],
+  ["no-answer", "Vašek does not answer at all and no way can be verified", "Unknown: the plan pauses and tells nobody anything"],
+]
+cs.recipients = "Podle plánu, který Vašek podepsal, dostanou soukromé upozornění jen jeho sestra a spolubydlící, a to v simulaci. Dozví se jediné: Vašek poslal odpověď domluvenou pro nátlak a víc to nedokazuje. Ana a Ben nedostanou nic, jen jejich podpisy by upozornění zastavily. Žádný dokument se nepředá a nic se nezveřejní."
+en.recipients = "Under the plan Vašek signed, only his sister and his flatmate receive a private notice, and only in a simulation. They learn one thing: Vašek sent the reply agreed for duress, and it proves nothing more. Ana and Ben receive nothing; only their signatures would stop the notice. No document moves and nothing is published."
+cs.defense.trigger = "Vašek podepíše na jednorázovou výzvu odpověď, kterou si předem domluvil pro nátlak. Je to jeho vědomý signál. Plán nátlak sám nepozná."
+cs.defense.evidence = ["Odpověď podepsaná Vaškovým klíčem, nikdy jen kód", "Vazba odpovědi na tuto výzvu, cyklus, plán a cestu", "Souhlas dvou ze tří serverů", "Ochranná lhůta 1 hodina bez potvrzeného odvolání"]
+cs.defense.refused = "Odpověď k jiné výzvě, z jiného cyklu, s cizím podpisem nebo jen jako kód se odmítne a skrytou větev neotevře. Platí pak jen to, co přijde správně."
+cs.defense.unknown = "Neznámý stav nikomu nic neřekne: plán se zastaví a čeká na Vaška nebo novou podepsanou verzi. Výpadek cesty není důkaz útoku. Když se servery neshodnou, upozornění nevznikne."
+cs.defense.recovery = "Podepsaná běžná odpověď nebo odvolání po odpovědi pro nátlak zastaví upozornění jen spolu s podpisy Any a Bena, že s Vaškem mluvili. Do té doby se jen zapíše a čeká. Vaškův vlastní cyklus běží dál podle plánu."
+cs.defense.withheld = ["Upozornění neříká, kde Vašek je ani co se děje", "Ana a Ben nedostanou žádnou zprávu", "Nic se nezveřejní a žádný dokument se nepředá"]
+en.defense.trigger = "Vašek signs, to a one-time challenge, the reply he agreed in advance for duress. It is his deliberate signal. The plan does not detect pressure by itself."
+en.defense.evidence = ["A reply signed with Vašek's key, never a code alone", "The reply bound to this challenge, cycle, plan and way", "Two of three nodes agreeing", "A hold of 1 hour with no backed stand-down"]
+en.defense.refused = "A reply for another challenge, from another cycle, with another signature or as a code alone is refused and opens no sealed track. Only what comes in correctly then counts."
+en.defense.unknown = "An unknown state tells nobody anything: the plan pauses and waits for Vašek or a new signed revision. An outage of a way is no evidence of an attack. If the nodes do not agree, no notice is raised."
+en.defense.recovery = "After the duress reply, a signed ordinary reply or stand-down stops the notice only together with Ana's and Ben's signatures that they spoke to Vašek. Until then it is only recorded and waits. Vašek's own cycle goes on as planned."
+en.defense.withheld = ["The notice does not say where Vašek is or what is happening", "Ana and Ben receive no message", "Nothing is published and no document moves"]
+
+[[use_case]]
+id = "forced-disable"
+slug_cs = "vynucene-vypnuti-ochrany"
+slug_en = "forced-to-switch-protection-off"
+scenario = "defense-forced-disable"
+rules = ["evidence-binding", "quorum-of-friends", "hold-and-stand-down", "node-agreement", "unknown-is-not-silence"]
+features = ["trusted-contacts", "evidence-verification", "simulator"]
+defense.code = "D04"
+defense.group = "identity"
+defense.purpose = "permission_limit"
+defense.trigger = "duress_reply"
+defense.photo = "defense-forced-disable"
+defense.refused = "defense-forced-disable-refused"
+cs.title = "Vynucené vypnutí: odvolání nezastaví ověření"
+en.title = "Forced switch-off: a coerced stand-down is not enough"
+cs.description = "Vanda pošle odpověď pro nátlak, pak vynucené odvolání. To samo nestačí: po shodě přátel a lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření (simulace)."
+en.description = "Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated)."
+cs.situation = "Tři hodiny po výzvě podepíše Vanda v Git repozitáři odpověď domluvenou pro nátlak. Její cyklus se uzavře jako potvrzený. O dvě hodiny později ji donutí podepsat odvolání."
+en.situation = "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down."
+cs.outcome = "Odvolání se na skryté větvi zapíše, ale čeká na potvrzení dvou přátel. Ana a Ben mezitím podepíšou, že Vandu nezastihli. Po 3 dnech je shoda přátel splněná, dva ze tří serverů se do hodiny shodnou a po lhůtě 6 hodin dostane kolegyně žádost o nezávislé ověření změny (simulace)."
+en.outcome = "On the sealed track the stand-down is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated)."
+cs.actors = ["Vanda (vymyšlená postava)", "Důvěryhodná kolegyně, jediná příjemkyně (vymyšlená)", "Přátelé Ana, Ben a Cyril, kteří potvrzují, zda ji zastihli, a dva z nich mohou podpořit odvolání", "Tři servery plánu (simulované)"]
+en.actors = ["Vanda (a made-up character)", "A trusted colleague, the only recipient (made up)", "Her friends Ana, Ben and Cyril, who confirm whether they reached her, any two of whom can back a stand-down", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná jejím klíčem, vázaná na tuto výzvu a cestu", "Dva ze tří přátel podepíšou do 3 dnů, že ji nezastihli", "Souhlas dvou ze tří serverů", "Ochranná lhůta 6 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "The duress reply signed with her key, bound to this challenge and way", "Two of three friends sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A hold of 6 hours"]
+cs.exceptions = [
+  ["other-channel", "Odpověď pro nátlak přijde cestou, kterou výzva nepoužila, a pak přijde vynucené odvolání", "Odpověď se odmítne a odvolání platí hned; kolegyně se nic nedozví"],
+  ["no-quorum", "Žádný z přátel nepodepíše, že Vandu nezastihl", "Bez shody přátel se skrytá větev zastaví a žádost o ověření nevznikne"],
+  ["stand-down-backed", "Odvolání podpoří během lhůty Cyril a Ana", "Ověření se zastaví a kolegyně se nic nedozví"],
+  ["stand-down-without-duress", "Vanda podepíše odvolání bez předchozí odpovědi pro nátlak", "Odvolání platí hned; kolegyně se nic nedozví"],
+  ["ordinary-reply", "Vanda odpoví jen běžnou odpovědí", "Cyklus se uzavře a nikdo se nic nedozví"],
+  ["nodes-unreachable", "Dva ze tří serverů se v obou kolech neozvou", "Skrytá větev se zastaví a žádost o ověření nevznikne"],
+]
+en.exceptions = [
+  ["other-channel", "The duress reply comes by a way the challenge did not use, and then the coerced stand-down comes", "The reply is refused and the stand-down counts at once; the colleague learns nothing"],
+  ["no-quorum", "None of the friends signs that they could not reach Vanda", "Without the friends' quorum the sealed track pauses and no request to check is raised"],
+  ["stand-down-backed", "Cyril and Ana back the stand-down during the hold", "The check is stopped and the colleague learns nothing"],
+  ["stand-down-without-duress", "Vanda signs a stand-down with no duress reply before it", "The stand-down counts at once; the colleague learns nothing"],
+  ["ordinary-reply", "Vanda answers only with the ordinary reply", "The cycle closes and nobody is told anything"],
+  ["nodes-unreachable", "Two of three nodes do not answer in either round", "The sealed track pauses and no request to check is raised"],
+]
+cs.recipients = "Podle plánu, který Vanda podepsala, dostane jednu větu jen důvěryhodná kolegyně, a to v simulaci: ověř nezávisle změnu, o kterou se u tohoto plánu žádá, než se použije. Nedozví se, kdo Vandu nutí ani kde je. Ana, Ben a Cyril dostanou jen žádost, aby potvrdili, zda ji zastihli. Žádný dokument se nepředá a nic se nezveřejní."
+en.recipients = "Under the plan Vanda signed, only the trusted colleague receives one sentence, and only in a simulation: verify independently the change asked of this plan before it is applied. She does not learn who is pressing Vanda or where she is. Ana, Ben and Cyril receive only a request to confirm whether they reached her. No document moves and nothing is published."
+cs.defense.trigger = "Vanda podepíše odpověď, kterou si předem domluvila pro nátlak, a teprve potom vynucené odvolání. Plán nátlak sám nepozná."
+cs.defense.evidence = ["Odpověď podepsaná Vandiným klíčem, vázaná na tuto výzvu, cyklus, plán a jednu z jejích cest", "Dva ze tří přátel podepíšou, že ji nezastihli", "Souhlas dvou ze tří serverů", "Ochranná lhůta 6 hodin bez odvolání, které by podpořili dva přátelé"]
+cs.defense.refused = "Odpověď z cesty, kterou výzva nepoužila, z jiného cyklu nebo s cizím podpisem se odmítne a skrytou větev neotevře. Bez ověřených cest pak okno skončí jako neznámé a plán se zastaví. Přijde-li po odmítnuté odpovědi vynucené odvolání, platí hned."
+cs.defense.unknown = "Neznámý stav nic nespustí: plán se zastaví a čeká na Vandu nebo novou podepsanou verzi. Výpadek cesty není důkaz útoku. Když se nesejde shoda přátel nebo serverů, zastaví se i skrytá větev."
+cs.defense.recovery = "Po odpovědi pro nátlak zastaví ověření jen odvolání, které podpisem podpoří dva z Any, Bena a Cyrila. Samotné odvolání se zapíše a čeká. Vandin vlastní cyklus běží dál podle plánu."
+cs.defense.withheld = ["Kolegyně nedostane žádný dokument ani přístup", "Nikdo se nedozví, kdo Vandu nutí ani kde je", "Nic se nezveřejní; plán žádné zveřejnění nemá"]
+en.defense.trigger = "Vanda signs the reply she agreed in advance for duress, and only then the coerced stand-down. The plan does not detect pressure by itself."
+en.defense.evidence = ["A reply signed with Vanda's key, bound to this challenge, cycle, plan and one of its ways", "Two of three friends sign that they could not reach her", "Two of three nodes agreeing", "A hold of 6 hours with no stand-down backed by two friends"]
+en.defense.refused = "A reply by a way the challenge did not use, from another cycle or with another signature, is refused and opens no sealed track. With no verified ways the window then ends unknown and the plan pauses. A coerced stand-down after a refused reply counts at once."
+en.defense.unknown = "An unknown state starts nothing: the plan pauses and waits for Vanda or a new signed revision. An outage of a way is no evidence of an attack. If the friends' quorum or the nodes' agreement does not come, the sealed track pauses too."
+en.defense.recovery = "After the duress reply, only a stand-down that any two of Ana, Ben and Cyril back with their signatures stops the check. A stand-down alone is recorded and waits. Vanda's own cycle goes on as planned."
+en.defense.withheld = ["The colleague receives no document and no access", "Nobody learns who is pressing Vanda or where she is", "Nothing is published; the plan has no publication"]
+
+[[use_case]]
+id = "risky-meeting"
+slug_cs = "riskantni-schuzka"
+slug_en = "a-risky-meeting"
+scenario = "defense-risky-meeting"
+rules = ["unknown-is-not-silence", "node-agreement", "deliberate-confirmation"]
+features = ["regular-challenges", "separate-effect-conditions", "simulator"]
+defense.code = "D05"
+defense.group = "personal_protection"
+defense.purpose = "private_help"
+defense.trigger = "missed_window"
+defense.photo = "defense-risky-meeting"
+defense.refused = "defense-risky-meeting-refused"
+cs.title = "Riziková schůzka: když se po ní neozveš"
+en.title = "A risky meeting: when you do not check in afterwards"
+cs.description = "Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil."
+en.description = "Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost."
+cs.situation = "Kristýna se v devět ráno sejde v kavárně s prodejcem, kterého zná jen ze zpráv. Na potvrzení návratu má 3 hodiny. Neozve se, a cesta k ní přes SMS přitom celou dobu prokazatelně fungovala."
+en.situation = "At nine in the morning Kristýna meets, in a café, a seller she knows only from messages. She has 3 hours to confirm her return. She does not, and the way to her by text message verifiably worked the whole time."
+cs.outcome = "Plán počká na zprávy o cestách, zapíše ověřené ticho a dva ze tří serverů to potvrdí. Olga dostane simulované upozornění: kontakt se nepodařilo navázat a příčina není známá."
+en.outcome = "The plan waits for the reports on the ways, records verified silence, and two of three nodes confirm it. Olga gets a simulated notice: contact could not be established and the cause is unknown."
+cs.actors = ["Kristýna (vymyšlená postava)", "Kamarádka Olga, její doprovod na dálku", "Tři servery plánu (simulované)"]
+en.actors = ["Kristýna (a made-up character)", "Her friend Olga, her companion at a distance", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva v devět ráno, na odpověď 3 hodiny", "Úplná zpráva, že cesta přes SMS fungovala celé okno", "Podpisy dvou ze tří serverů"]
+en.inputs = ["A challenge at nine in the morning, 3 hours to answer", "A complete report that the text-message way worked for the whole window", "Signatures of two of the three nodes"]
+cs.exceptions = [["back-in-time", "Kristýna odpoví do 3 hodin", "Cyklus se uzavře a Olga se nic nedozví"], ["answers-late", "Kristýna po konci okna, ale dřív, než zpráva odejde, podepíše odpověď v Gitu", "Chystaná zpráva se zruší a cyklus skončí"], ["late-code", "Kristýna odpoví po konci okna jen kódem z SMS", "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; Olga zprávu dostane"], ["sos", "Kristýna pošle během schůzky podepsané SOS", "Zpráva pro Olgu se chystá hned, na konec okna se nečeká"], ["forged-sos", "SOS podepíše cizí klíč", "SOS se odmítne a nic neurychlí; plán dál čeká na konec okna"], ["report-incomplete", "Jediná zpráva o SMS přizná, že je neúplná", "Neznámý stav: plán se zastaví a Olze nic nepošle"], ["nodes-disagree", "Shodu potvrdí jen jeden server", "Plán se po dvou kolech zastaví a zpráva nevznikne"]]
+en.exceptions = [["back-in-time", "Kristýna answers within 3 hours", "The cycle closes and Olga learns nothing"], ["answers-late", "After the window, but before the notice goes out, Kristýna signs an answer in Git", "The notice being prepared is cancelled and the cycle ends"], ["late-code", "After the window Kristýna answers only with the code from a text message", "A code after the window stops nothing, because anyone holding the plan can compute it; Olga gets the notice"], ["sos", "Kristýna sends a signed SOS during the meeting", "The notice to Olga is prepared at once, without waiting for the window to end"], ["forged-sos", "The SOS is signed with a stranger's key", "The SOS is refused and brings nothing forward; the plan still waits for the window to end"], ["report-incomplete", "The only text-message report admits it is incomplete", "Unknown: the plan stops and sends Olga nothing"], ["nodes-disagree", "Only one node confirms the agreement", "The plan stops after two rounds and no notice is raised"]]
+cs.recipients = "Jen Olga, a jen jednou větou: kontakt se nepodařilo navázat a příčina není známá. Nedostane polohu, jméno prodejce ani nic z Kristýnina telefonu. Dnes je to simulace a nic se neposílá."
+en.recipients = "Only Olga, and only one sentence: contact could not be established and the cause is unknown. She gets no location, no name of the seller and nothing from Kristýna's phone. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Kristýna do 3 hodin nepotvrdí návrat a aspoň jedna cesta k ní celou dobu prokazatelně fungovala. Nebo dřív sama pošle podepsané SOS."
+cs.defense.evidence = ["Úplná zpráva o zdraví aspoň jedné ze tří cest za celé okno", "Žádná platná odpověď na výzvu tohoto cyklu", "Shoda dvou ze tří serverů na stejných důkazech"]
+cs.defense.refused = "SOS podepsané cizím klíčem nebo vázané na jiný cyklus se odmítne a nic neurychlí. Odpověď na jinou výzvu se nepočítá."
+cs.defense.unknown = "Když nejde ověřit, že aspoň jedna cesta fungovala celé okno, okno skončí jako neznámé a plán se zastaví. Výpadek není důkaz útoku. Olga se nedozví nic."
+cs.defense.recovery = "Po konci okna cyklus zastaví jen odpověď podepsaná Kristýniným klíčem v Gitu, a to jen dokud zpráva neodešla. Kód z SMS už nestačí. Zastavený plán čeká na Kristýnu nebo na novou podepsanou verzi. Odeslaná zpráva plán ukončí; pro další schůzku Kristýna podepíše plán nový."
+cs.defense.withheld = ["Kde Kristýna je a kam šla", "S kým se schází", "Obsah jejích zpráv, souborů a klíčů", "Jakýkoli odhad, proč mlčí"]
+en.defense.trigger = "Kristýna does not confirm her return within 3 hours while at least one way to her verifiably worked the whole time. Or she sends a signed SOS herself before that."
+en.defense.evidence = ["A complete health report for at least one of the three ways, covering the whole window", "No valid answer to this cycle's challenge", "Two of three nodes agreeing on the same evidence"]
+en.defense.refused = "An SOS signed with another key, or bound to another cycle, is refused and brings nothing forward. An answer to another challenge does not count."
+en.defense.unknown = "If no way can be shown to have worked for the whole window, the window ends unknown and the plan stops. An outage is not evidence of an attack. Olga learns nothing."
+en.defense.recovery = "After the window, only an answer signed with Kristýna's key in Git stops the cycle, and only until the notice has gone out. The code from a text message is no longer enough. A stopped plan waits for Kristýna or a new signed revision. A notice that went out ends the plan; for the next meeting Kristýna signs a new one."
+en.defense.withheld = ["Where Kristýna is and where she went", "Whom she is meeting", "The content of her messages, files and keys", "Any guess about why she is silent"]
+
+[[use_case]]
+id = "detention"
+slug_cs = "zadrzeni"
+slug_en = "detention"
+scenario = "defense-detention"
+rules = ["unknown-is-not-silence", "quorum-of-friends", "friend-attestation", "hold-and-stand-down"]
+features = ["trusted-contacts", "escalation-grace", "separate-effect-conditions"]
+defense.code = "D06"
+defense.group = "personal_protection"
+defense.purpose = "bundle_handover"
+defense.trigger = "attestation"
+defense.photo = "defense-detention"
+defense.refused = "defense-detention-refused"
+cs.title = "Zadržení: omezené pokyny pro advokáta"
+en.title = "Detention: limited instructions for a lawyer"
+cs.description = "Hynek se 7 dní neozve, cesty k němu fungují a dva přátelé podepíšou, že ho nezastihli. Po shodě serverů a ochranné lhůtě dostane advokát v simulaci omezené pokyny."
+en.description = "Hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. After the nodes and the hold, his lawyer gets instructions (simulated)."
+cs.situation = "Hynek na výzvu 7 dní neodpoví. Všechny tři cesty k němu přitom prokazatelně fungovaly. Ana a Ben pak podepíšou, že ho nezastihli."
+en.situation = "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him."
+cs.outcome = "Dva ze tří serverů se shodnou, uplyne ochranná lhůta 24 hodin a jeho advokát dostane omezené pokyny (vymyšlené, v simulaci). Nikdo jiný nedostane nic a nic se nezveřejní."
+en.outcome = "Two of three nodes agree, a hold of 24 hours passes, and his lawyer receives limited instructions (made up, simulated). Nobody else receives anything, and nothing is published."
+cs.actors = ["Hynek (vymyšlená postava)", "Přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)", "Příjemce: jeho advokát (vymyšlený)"]
+en.actors = ["Hynek (a made-up character)", "His friends Ana, Ben and Cyril", "The plan's three nodes (simulated)", "Recipient: his lawyer (made up)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že aspoň dvě ze tří cest fungovaly celé okno", "Dvě podepsaná potvrzení přátel „nezastihl/a jsem ho“ do 3 dnů", "Souhlas dvou ze tří serverů a ochranná lhůta 24 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "Proof that at least two of the three ways worked for the whole window", "Two friends' signed \"I could not reach him\" within 3 days", "Two of three nodes agreeing, and a hold of 24 hours"]
+cs.exceptions = [["answers-in-time", "Hynek odpoví v okně 7 dní", "Cyklus se uzavře a nic se nepředá"], ["channels-unverified", "U dvou ze tří cest nejde ověřit, že fungovaly", "Neznámý stav: plán se zastaví a přátel se neptá"], ["forged-attestations", "Obě potvrzení podepíše cizí klíč", "Potvrzení se odmítnou, kvórum chybí a plán se zastaví"], ["stand-down-in-hold", "Hynek podepíše odvolání v ochranné lhůtě", "Odvolání vyhraje a pokyny se nepředají"], ["duress-reply", "Hynek podepíše v Gitu odpověď domluvenou pro nátlak a Ana s Benem pak podepíšou, že ho nezastihli", "Hynek uvidí potvrzený cyklus; na oddělené stopě dostane pokyny po shodě serverů a lhůtě 24 hodin jen advokát"], ["duress-without-quorum", "Po odpovědi pro nátlak podepíše jen Ana", "Samotná odpověď nestačí: oddělená stopa se zastaví a nic se nepředá"], ["stand-down-alone", "Po odpovědi pro nátlak přijde v lhůtě samotné odvolání", "Nestačí: bez potvrzení Any a Bena se pokyny po lhůtě předají"], ["stand-down-corroborated", "Po odvolání potvrdí Ana i Ben, že Hynka zastihli", "Odvolání platí a pokyny se nepředají"]]
+en.exceptions = [["answers-in-time", "Hynek answers within the 7-day window", "The cycle closes and nothing is handed over"], ["channels-unverified", "Two of the three ways cannot be shown to have worked", "Unknown: the plan stops and asks no friend"], ["forged-attestations", "Both statements are signed with a stranger's key", "They are refused, the quorum is missing and the plan stops"], ["stand-down-in-hold", "Hynek signs a stand-down during the hold", "The stand-down wins and the instructions are not handed over"], ["duress-reply", "Hynek signs, in Git, the reply agreed for duress, and Ana and Ben then sign that they could not reach him", "Hynek sees a confirmed cycle; on a separate track, once the nodes agree and a 24-hour hold passes, only the lawyer gets the instructions"], ["duress-without-quorum", "After the duress reply only Ana signs", "The reply alone is not enough: the separate track pauses and nothing is handed over"], ["stand-down-alone", "After the duress reply a stand-down comes on its own during the hold", "Not enough: without Ana and Ben confirming, the instructions go out after the hold"], ["stand-down-corroborated", "After the stand-down, Ana and Ben both confirm they reached Hynek", "The stand-down counts and the instructions are not handed over"]]
+cs.recipients = "Jen jeho advokát (vymyšlený), a jen jeden předem připravený dokument s omezenými pokyny. Přátelé z jeho obsahu nedostanou nic. Nic se nezveřejní. Dnes je to simulace a nic se neposílá."
+en.recipients = "Only his lawyer (made up), and only one document with limited instructions, prepared in advance. His friends get nothing of its content. Nothing is published. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Hynek 7 dní neodpoví, aspoň dvě ze tří cest k němu fungovaly a dva ze tří registrovaných přátel podepíšou, že ho nezastihli. Druhá cesta: odpověď domluvená pro nátlak, podepsaná jeho klíčem, a po ní tytéž podpisy přátel."
+cs.defense.evidence = ["Úplné zprávy o zdraví aspoň dvou ze tří cest za celé okno", "Podpisy dvou přátel jejich vlastními klíči pro tento cyklus; jejich důvod plán drží jen jako otisk", "Shoda dvou ze tří serverů", "Ochranná lhůta 24 hodin bez odvolání"]
+cs.defense.refused = "Potvrzení podepsané cizím klíčem, pro jinou verzi plánu nebo pro jiný cyklus se odmítne a do kvóra se nepočítá. Odpověď pro nátlak z jiného cyklu nebo jen kódem z SMS se odmítne stejně."
+cs.defense.unknown = "Když nejde ověřit dvě fungující cesty nebo když chybí potvrzení přátel, plán se zastaví a čeká. Výpadek ani ticho nejsou důkaz zadržení."
+cs.defense.recovery = "Podepsané odvolání nebo platná odpověď v ochranné lhůtě předání zastaví. Po odpovědi pro nátlak platí odvolání jen s potvrzením Any i Bena, že Hynka zastihli. Zastavený plán čeká na Hynka nebo novou podepsanou verzi."
+cs.defense.withheld = ["Hesla, klíče a přístupy", "Seznam jeho kontaktů a jeho poloha", "Jakékoli veřejné prohlášení: tento plán nic nezveřejňuje", "Obsah pokynů pro kohokoli kromě advokáta"]
+en.defense.trigger = "Hynek does not answer for 7 days, at least two of the three ways to him worked, and two of three registered friends sign that they could not reach him. A second path: the reply agreed for duress, signed with his key, followed by the same friends' signatures."
+en.defense.evidence = ["Complete health reports for at least two of the three ways, covering the whole window", "Two friends' signatures with their own keys for this cycle; the plan keeps their reason only as a digest", "Two of three nodes agreeing", "A hold of 24 hours with no stand-down"]
+en.defense.refused = "A statement signed with another key, for another revision of the plan or for another cycle, is refused and does not count towards the quorum. A duress reply from another cycle, or one sent only as a text-message code, is refused the same way."
+en.defense.unknown = "If two working ways cannot be shown, or the friends' statements are missing, the plan stops and waits. Neither an outage nor silence is evidence of detention."
+en.defense.recovery = "A signed stand-down or a valid answer during the hold stops the handover. After a duress reply a stand-down counts only with Ana and Ben both confirming that they reached Hynek. A stopped plan waits for Hynek or a new signed revision."
+en.defense.withheld = ["Passwords, keys and access", "His list of contacts and his location", "Any public statement: this plan publishes nothing", "The content of the instructions, for anyone but the lawyer"]
+
+[[use_case]]
+id = "stalking"
+slug_cs = "pronasledovani"
+slug_en = "stalking"
+scenario = "defense-stalking"
+rules = ["evidence-binding", "node-agreement", "unknown-is-not-silence"]
+features = ["evidence-verification", "separate-effect-conditions", "trusted-contacts"]
+defense.code = "D07"
+defense.group = "personal_protection"
+defense.purpose = "private_help"
+defense.trigger = "own_signal"
+defense.photo = "defense-stalking"
+defense.refused = "defense-stalking-refused"
+cs.title = "Pronásledování: žádost o pomoc a deník u tebe"
+en.title = "Stalking: a call for help, a diary that stays"
+cs.description = "Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře. Deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí."
+en.description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+cs.situation = "Den po začátku cyklu Nikola zapíše další setkání a pošle podepsanou žádost o pomoc. Podpis patří jejímu klíči a tomuto cyklu."
+en.situation = "A day after the cycle begins, Nikola writes down another encounter and sends a signed request for help. The signature belongs to her key and to this cycle."
+cs.outcome = "Dva ze tří serverů se shodnou a sestra Iva dostane simulované upozornění: Nikola požádala o pomoc a příčina není známá. Deník plán nemá a nikam ho neposílá."
+en.outcome = "Two of three nodes agree, and her sister Iva gets a simulated notice: Nikola asked for help and the cause is unknown. The plan does not have the diary and sends it nowhere."
+cs.actors = ["Nikola (vymyšlená postava)", "Sestra Iva, její bezpečný kontakt", "Přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)"]
+en.actors = ["Nikola (a made-up character)", "Her sister Iva, her safe contact", "Her friends Ana, Ben and Cyril", "The plan's three nodes (simulated)"]
+cs.inputs = ["Podepsané SOS vázané na plán a tento cyklus", "Souhlas dvou ze tří serverů", "Nulová ochranná lhůta, protože upozornění nic nepředává"]
+en.inputs = ["A signed SOS bound to the plan and this cycle", "Two of three nodes agreeing", "A hold of zero, because the notice hands nothing over"]
+cs.exceptions = [["answers-in-time", "Nikola jen odpoví na výzvu a SOS nepošle", "Cyklus se uzavře a Iva se nic nedozví"], ["sos-other-cycle", "SOS je vázané na jiný cyklus", "Odmítne se; bez zpráv o cestách okno skončí jako neznámé a plán se zastaví"], ["sos-other-key", "SOS podepíše cizí klíč", "Odmítne se a upozornění nevznikne; plán se zastaví"], ["nodes-disagree", "Shodu potvrdí jen jeden server", "Po dvou kolech se plán zastaví a Iva se nic nedozví"], ["silence-and-friends", "Nikola 7 dní mlčí, cesty fungují a dva přátelé podepíšou, že ji nezastihli", "Plán se zastaví a nic nepředá: jedná jen na její podepsané SOS"], ["friend-reached", "Nikola mlčí, ale Ana podepíše, že s ní mluvila", "Cyklus se zavře a Iva se nic nedozví"]]
+en.exceptions = [["answers-in-time", "Nikola only answers the challenge and sends no SOS", "The cycle closes and Iva learns nothing"], ["sos-other-cycle", "The SOS is bound to another cycle", "It is refused; with no reports on the ways the window ends unknown and the plan stops"], ["sos-other-key", "The SOS is signed with a stranger's key", "It is refused and no notice is raised; the plan stops"], ["nodes-disagree", "Only one node confirms the agreement", "After two rounds the plan stops and Iva learns nothing"], ["silence-and-friends", "Nikola is silent for 7 days, the ways work, and two friends sign that they could not reach her", "The plan pauses and hands nothing over: it acts only on her signed SOS"], ["friend-reached", "Nikola is silent, but Ana signs that she spoke to her", "The cycle closes and Iva learns nothing"]]
+cs.recipients = "Jen sestra Iva. Po SOS dostane jedinou zprávu: Nikola požádala o pomoc a příčina není známá. Deník ani nic z něj nedostane nikdo, protože ho plán nemá. Dnes je to simulace a nic se neposílá."
+en.recipients = "Only her sister Iva. After an SOS she gets one message: Nikola asked for help and the cause is unknown. Nobody receives the diary or anything from it, because the plan does not have it. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Nikola zapíše další setkání a sama se rozhodne přitvrdit: pošle podepsané SOS pro tento cyklus."
+cs.defense.evidence = ["Podpis jejím klíčem, vázaný na tento plán a tento cyklus", "Shoda dvou ze tří serverů"]
+cs.defense.refused = "SOS podepsané cizím klíčem nebo vázané na jiný cyklus se odmítne. Upozornění nevznikne a nic se neurychlí."
+cs.defense.unknown = "Když nejde ověřit, že aspoň dvě cesty fungovaly celé okno, okno skončí jako neznámé a plán se zastaví. Ticho ani výpadek nejsou důkaz, že se něco stalo."
+cs.defense.recovery = "Upozornění plán ukončí; Nikola pak podepíše nový plán. Ověřené ticho a podpisy přátel plán jen zastaví. Zastavený plán čeká na Nikolu nebo na novou podepsanou verzi."
+cs.defense.withheld = ["Celý deník a jeho jednotlivé zápisy", "Její adresa, trasy a poloha", "Jméno a údaje člověka, který ji sleduje", "Cokoli veřejně: plán nic nezveřejňuje"]
+en.defense.trigger = "Nikola writes down another encounter and decides herself to escalate: she sends a signed SOS for this cycle."
+en.defense.evidence = ["A signature with her key, bound to this plan and this cycle", "Two of three nodes agreeing"]
+en.defense.refused = "An SOS signed with a stranger's key, or bound to another cycle, is refused. No notice is raised and nothing is brought forward."
+en.defense.unknown = "If at least two ways cannot be shown to have worked for the whole window, the window ends unknown and the plan stops. Neither silence nor an outage is evidence that something happened."
+en.defense.recovery = "The notice ends the plan; Nikola then signs a new one. Verified silence and the friends' signatures only pause the plan. A stopped plan waits for Nikola or a new signed revision."
+en.defense.withheld = ["The whole diary and its single entries", "Her address, routes and location", "The name and details of the person following her", "Anything in public: the plan publishes nothing"]
+
+[[use_case]]
+id = "safe-departure"
+slug_cs = "bezpecny-odchod"
+slug_en = "a-safe-departure"
+scenario = "defense-safe-departure-missed"
+rules = ["deliberate-confirmation", "evidence-binding", "unknown-is-not-silence"]
+features = ["regular-challenges", "evidence-verification", "simulator"]
+defense.code = "D08"
+defense.group = "personal_protection"
+defense.purpose = "private_help"
+defense.trigger = "missed_window"
+defense.photo = "defense-safe-departure"
+defense.refused = "defense-safe-departure-refused"
+defense.also = ["defense-safe-departure"]
+cs.title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+en.title = "A safe departure: a checkpoint and two helpers"
+cs.description = "Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil."
+en.description = "Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact."
+cs.situation = "Pavla vyjde v devět z domu. Na potvrzení smluveného bodu má 12 hodin. Neodpoví, a všechny tři cesty k ní přitom celou dobu prokazatelně fungují."
+en.situation = "Pavla walks out of the door at nine. She has 12 hours to confirm the agreed checkpoint. She does not answer, while all three ways to her verifiably work the whole time."
+cs.outcome = "Ve 21:00 plán zapíše ověřené ticho a dva ze tří serverů to ve 22:00 potvrdí. Dana a Luboš dostanou simulovanou zprávu: kontakt se nepodařilo navázat a příčina není známá."
+en.outcome = "At 21:00 the plan records verified silence, and two of three nodes confirm it at 22:00. Dana and Luboš get a simulated notice: contact could not be established and the cause is unknown."
+cs.actors = ["Pavla (vymyšlená postava)", "Sestra Dana a bratr Luboš, její pomocníci", "Tři servery plánu (simulované)"]
+en.actors = ["Pavla (a made-up character)", "Her sister Dana and her brother Luboš, her helpers", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva v devět ráno, na odpověď 12 hodin", "Úplné zprávy, že všechny tři cesty fungovaly celé okno", "Podpisy dvou ze tří serverů"]
+en.inputs = ["A challenge at nine in the morning, 12 hours to answer", "Complete reports that all three ways worked for the whole window", "Signatures of two of the three nodes"]
+cs.exceptions = [["answered-in-time", "Pavla bod potvrdí po 6 hodinách kódem z SMS", "Cyklus se zavře jako potvrzený a sourozenci se nic nedozvědí"], ["sos", "Pavla cestou pošle podepsané SOS", "Zpráva pro oba sourozence se chystá hned, na konec okna se nečeká"], ["answers-late", "Pavla po konci okna, ale dřív, než zpráva odejde, podepíše odpověď v Gitu", "Chystaná zpráva se zruší a nikdo se nic nedozví"], ["late-code", "Pavla odpoví po konci okna jen kódem z SMS", "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; sourozenci zprávu dostanou"], ["reply-expired-outage", "Odpověď nese jinou platnost a SMS brána hlásí výpadek", "Odpověď se odmítne, ticho nejde ověřit a plán se zastaví"], ["ways-down", "Pavla neodpoví, SMS brána celé okno nefunguje a o jiných cestách zpráva není", "Neznámý stav: plán se zastaví a sourozencům nic nepošle"], ["nodes-disagree", "Shodu potvrdí jen jeden server", "Po dvou kolech se plán zastaví a zpráva nevznikne"]]
+en.exceptions = [["answered-in-time", "Pavla confirms the checkpoint after 6 hours with the code from a text message", "The cycle closes as confirmed and her siblings learn nothing"], ["sos", "Pavla sends a signed SOS on the way", "The notice to both siblings is prepared at once, without waiting for the window to end"], ["answers-late", "After the window, but before the notice goes out, Pavla signs an answer in Git", "The notice being prepared is cancelled and nobody learns anything"], ["late-code", "After the window Pavla answers only with the code from a text message", "A code after the window stops nothing, because anyone holding the plan can compute it; her siblings get the notice"], ["reply-expired-outage", "The answer carries another expiry and the text-message gateway reports an outage", "The answer is refused, silence cannot be shown and the plan stops"], ["ways-down", "Pavla does not answer, the text-message gateway is down for the whole window and there is no report on the other ways", "Unknown: the plan stops and sends the siblings nothing"], ["nodes-disagree", "Only one node confirms the agreement", "After two rounds the plan stops and no notice is raised"]]
+cs.recipients = "Jen sestra Dana a bratr Luboš, a jen jednou větou: kontakt se nepodařilo navázat a příčina není známá. Polohu, trasu ani nic z Pavlina telefonu nedostane nikdo. Dnes je to simulace a nic se neposílá."
+en.recipients = "Only her sister Dana and her brother Luboš, and only one sentence: contact could not be established and the cause is unknown. Nobody gets her location, her route or anything from her phone. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Pavla plán spustí sama. Když do 12 hodin nepotvrdí smluvený bod a aspoň jedna cesta k ní celou dobu prokazatelně fungovala, nebo když pošle podepsané SOS, dozví se to sourozenci."
+cs.defense.evidence = ["Žádná platná odpověď na výzvu tohoto cyklu", "Úplná zpráva o zdraví aspoň jedné ze tří cest za celé okno", "Shoda dvou ze tří serverů na stejných důkazech"]
+cs.defense.refused = "Odpověď s jinou platností, pro jiný cyklus nebo pro jiný plán se odmítne a bod nepotvrdí. SOS podepsané cizím klíčem se odmítne taky."
+cs.defense.unknown = "Když SMS brána hlásí výpadek a o jiných cestách zpráva není, ticho nejde ověřit. Okno skončí jako neznámé, plán se zastaví a sourozenci nedostanou nic. Výpadek není důkaz, že se něco stalo."
+cs.defense.recovery = "Po konci okna cyklus zastaví jen odpověď podepsaná Pavliným klíčem v Gitu, a to jen dokud zpráva neodešla. Kód z SMS už nestačí. Zastavený plán čeká na Pavlu nebo na novou podepsanou verzi. Odeslaná zpráva plán ukončí."
+cs.defense.withheld = ["Kde Pavla je, kam jde a kudy", "Kdo je člověk, od kterého odchází", "Obsah jejích zpráv a klíčů", "Jakýkoli odhad, proč mlčí"]
+en.defense.trigger = "Pavla starts the plan herself. If she does not confirm the agreed checkpoint within 12 hours while at least one way to her verifiably worked the whole time, or if she sends a signed SOS, her siblings learn of it."
+en.defense.evidence = ["No valid answer to this cycle's challenge", "A complete health report for at least one of the three ways, covering the whole window", "Two of three nodes agreeing on the same evidence"]
+en.defense.refused = "An answer with another expiry, for another cycle or for another plan is refused and confirms no checkpoint. An SOS signed with a stranger's key is refused too."
+en.defense.unknown = "If the text-message gateway reports an outage and there is no report on the other ways, silence cannot be shown. The window ends unknown, the plan stops and the siblings get nothing. An outage is not evidence that something happened."
+en.defense.recovery = "After the window, only an answer signed with Pavla's key in Git stops the cycle, and only until the notice has gone out. The code from a text message is no longer enough. A stopped plan waits for Pavla or a new signed revision. A notice that went out ends the plan."
+en.defense.withheld = ["Where Pavla is, where she is going and by which way", "Who the person is that she is leaving", "The content of her messages and keys", "Any guess about why she is silent"]
+
+[[use_case]]
+id = "journalist-under-pressure"
+slug_cs = "novinar-pod-tlakem"
+slug_en = "journalist-under-pressure"
+scenario = "defense-journalist-under-pressure"
+rules = ["unknown-is-not-silence", "quorum-of-friends", "hold-and-stand-down", "evidence-binding"]
+features = ["regular-challenges", "escalation-grace", "simulator"]
+defense.code = "D09"
+defense.group = "evidence"
+defense.purpose = "bundle_handover"
+defense.trigger = "missed_window"
+defense.photo = "defense-journalist-under-pressure"
+defense.refused = "defense-journalist-under-pressure-refused"
+cs.title = "Novinář pod tlakem: text pro editorku"
+en.title = "Journalist under pressure: text to the editor"
+cs.description = "Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. Zdroje nedostane nikdo."
+en.description = "If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody."
+cs.situation = "Radek píše o zakázkách jedné stavební firmy a dostává výhrůžky. Na výzvu do 7 dní neodpoví, ačkoli všechny tři cesty k němu celou dobu fungovaly."
+en.situation = "Radek is writing about the contracts of a building firm and is being threatened. He does not answer within 7 days, though all three ways to him worked throughout."
+cs.outcome = "Ana a Ben podepíšou, že ho nezastihli, a servery se shodnou. Po ochranné lhůtě 24 hodin dostane text k vydání editorka a právník, zatím jen v simulaci. Simulovaný doručovatel za 10 minut potvrdí doručení."
+en.outcome = "Ana and Ben each sign that they failed to reach him, and the nodes agree. After a 24-hour hold the publishable text goes to the editor and the lawyer, only simulated so far. The simulated carrier acknowledges the delivery 10 minutes later."
+cs.actors = ["Radek (vymyšlená postava)", "Jeho přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)", "Příjemci: editorka a právník (vymyšlení)"]
+en.actors = ["Radek (a made-up character)", "His friends Ana, Ben and Cyril", "The plan's three nodes (simulated)", "Recipients: an editor and a lawyer (made up)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé okno fungovaly", "Podpisy dvou ze tří přátel „nezastihl/a jsem ho“ do 3 dnů", "Souhlas dvou ze tří serverů a ochranná lhůta 24 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole window", "Two of three friends signing \"I could not reach him\" within 3 days", "Two of three nodes agreeing, then a 24-hour hold"]
+cs.exceptions = [
+  ["answers-in-time", "Radek odpoví v okně 7 dnů", "Cyklus se zavře a nikdo nic nedostane"],
+  ["duress-reply", "Radek podepíše v Gitu odpověď domluvenou pro nátlak", "Jeho telefon ukáže běžné potvrzení. Zvlášť se ptají přátelé; po podpisech dvou z nich, shodě serverů a lhůtě dostane text jen editorka (simulace)"],
+  ["duress-by-code", "Odpověď pro nátlak přijde jen kódem ze SMS", "Odmítne se, kód spočítá každý, kdo má plán; cyklus běží dál jako bez odpovědi"],
+  ["duress-stand-down-alone", "Po odpovědi pro nátlak podepíše odvolání jen Radek", "Odvolání čeká na Anu a Bena; bez nich text editorka dostane (simulace)"],
+  ["duress-stand-down-vouched", "Po Radkově odvolání Ana i Ben v lhůtě potvrdí, že s ním mluvili", "Předání se zastaví a nikdo nic nedostane"],
+  ["forged-duress", "Odpověď pro nátlak je podepsaná cizím klíčem", "Odmítne se a plán běží dál, jako by nebyla"],
+  ["two-channels-down", "E-mail a SMS mají po celé okno výpadek", "Neznámý stav: plán se zastaví a nic nepředá"],
+  ["stand-down-in-hold", "Radek v ochranné lhůtě podepíše odvolání", "Cyklus skončí zastavený a text nikdo nedostane"],
+]
+en.exceptions = [
+  ["answers-in-time", "Radek answers within the 7-day window", "The cycle closes and nobody receives anything"],
+  ["duress-reply", "Radek signs the reply agreed for duress in Git", "His phone shows an ordinary confirmation. Separately the friends are asked; after two of them sign, the nodes agree and the hold, the editor alone gets the text (simulated)"],
+  ["duress-by-code", "The duress reply comes only as a code by SMS", "Refused, as anyone holding the plan can compute the code; the cycle runs on as if no reply came"],
+  ["duress-stand-down-alone", "After the duress reply, Radek alone signs a stand-down", "The stand-down waits for Ana and Ben; without them the editor gets the text (simulated)"],
+  ["duress-stand-down-vouched", "After Radek's stand-down, Ana and Ben both confirm in the hold that they spoke to him", "The handover stops and nobody receives anything"],
+  ["forged-duress", "The duress reply is signed with a stranger's key", "Refused; the plan runs on as if it had never come"],
+  ["two-channels-down", "E-mail and SMS are down for the whole window", "Unknown: the plan stops and hands over nothing"],
+  ["stand-down-in-hold", "Radek signs a stand-down during the hold", "The cycle ends stopped and nobody gets the text"],
+]
+cs.recipients = "Text k vydání (vymyšlený) dostane v simulaci editorka a právník, po odpovědi pro nátlak jen editorka. Zdroje, poznámky a kontakty v plánu nejsou a nedostane je nikdo. Plán nic nezveřejní."
+en.recipients = "The (made-up) publishable text goes to the editor and the lawyer in a simulation, and after a duress reply to the editor alone. Sources, notes and contacts are not in the plan and go to nobody. The plan publishes nothing."
+cs.defense.trigger = "Okno 7 dní uběhne bez odpovědi, i když aspoň dvě ze tří cest celou dobu fungovaly. Zvlášť začne cestu odpověď, kterou si Radek domluvil pro nátlak a podepsal v Gitu. Je to jeho vědomý signál, plán nátlak sám nepozná."
+cs.defense.evidence = [
+  "Záznam, že aspoň dvě ze tří cest fungovaly celé okno",
+  "Podepsané „nezastihl/a jsem ho“ od dvou ze tří přátel do 3 dnů",
+  "Shoda dvou ze tří serverů na stejném stavu",
+  "Ochranná lhůta 24 hodin bez platného odvolání",
+]
+cs.defense.refused = "Odpověď s cizím klíčem, s kódem jiné výzvy nebo pro jiný cyklus se odmítne a nic nespustí. Odpověď pro nátlak platí jen jako podpis; poslaná kódem se odmítne. Podpis ani otisk nedokazují, že je text pravdivý."
+cs.defense.unknown = "Když nejde doložit, že fungovaly aspoň dvě cesty, je stav neznámý. Plán se zastaví, nikoho neosloví a nic nepředá. Výpadek není důkaz útoku."
+cs.defense.recovery = "Platná odpověď v okně cyklus zavře. Podepsané odvolání v ochranné lhůtě předání zastaví. Po odpovědi pro nátlak ukáže Radkův telefon jen běžné potvrzení a jeho odvolání platí jen tehdy, když Ana i Ben potvrdí, že s ním mluvili. Kdo drží telefon a zná plán, rozezná na podpisu, kterou odpověď poslal. Kontrolu vrací nová podepsaná verze plánu."
+cs.defense.withheld = [
+  "Zdroje a jejich kontakty: v plánu nejsou",
+  "Pracovní poznámky a nahrávky",
+  "Proč Radek mlčí: plán to neví a nic netvrdí",
+]
+en.defense.trigger = "A 7-day window passes with no answer while at least two of the three ways worked throughout. Separately, the reply Radek agreed for duress, signed in Git, starts a path. It is his deliberate signal; the plan does not detect pressure by itself."
+en.defense.evidence = [
+  "A record that at least two of three ways worked for the whole window",
+  "A signed \"I could not reach him\" from two of three friends within 3 days",
+  "Two of three nodes agreeing on the same state",
+  "A 24-hour hold with no valid stand-down",
+]
+en.defense.refused = "A reply with a stranger's key, another challenge's code or for another cycle is refused and starts nothing. A duress reply counts only as a signature; sent as a code, it is refused. A signature or a hash does not prove the text is true."
+en.defense.unknown = "When nobody can show that at least two ways worked, the state is unknown. The plan stops, asks nobody and hands over nothing. An outage is not evidence of an attack."
+en.defense.recovery = "A valid answer in the window closes the cycle. A signed stand-down during the hold stops the handover. After a duress reply Radek's phone shows only an ordinary confirmation, and his stand-down counts only when both Ana and Ben confirm that they spoke to him. Whoever holds the phone and knows the plan can tell from the signature which reply he sent. A new signed revision of the plan gives control back."
+en.defense.withheld = [
+  "Sources and their contacts: they are not in the plan",
+  "Working notes and recordings",
+  "Why Radek is silent: the plan does not know and claims nothing",
+]
+
+[[use_case]]
+id = "whistleblower"
+slug_cs = "oznamovatel"
+slug_en = "whistleblower"
+scenario = "defense-whistleblower"
+rules = ["friend-attestation", "quorum-of-friends", "node-agreement", "hold-and-stand-down"]
+features = ["trusted-contacts", "evidence-verification", "encrypted-bundle"]
+defense.code = "D10"
+defense.group = "evidence"
+defense.purpose = "bundle_handover"
+defense.trigger = "missed_window"
+defense.photo = "defense-whistleblower"
+defense.refused = "defense-whistleblower-refused"
+cs.title = "Oznamovatel: jeden balík nezávislému advokátovi"
+en.title = "Whistleblower: one bundle to independent counsel"
+cs.description = "Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen po ověřeném tichu, dvou podpisech a kontrole odvolaných klíčů."
+en.description = "Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys."
+cs.situation = "Bohdana našla ve firmě faktury za opravy, které nikdo neprovedl, a vedoucí jí řekl, ať to nechá být. Na výzvu do 7 dní neodpoví a cesty k ní přitom fungovaly."
+en.situation = "Bohdana found invoices at her firm for repairs nobody carried out, and her manager told her to let it go. She does not answer within 7 days, while the ways to her worked."
+cs.outcome = "Ana a Ben podepíšou, že ji nezastihli, a data o odvolaných klíčích pokryjí jejich podpisy i podpisy serverů. Po lhůtě 48 hodin dostane balík advokát, zatím jen v simulaci. Za 10 minut simulovaný doručovatel ohlásí, že balík převzal."
+en.outcome = "Ana and Ben sign that they failed to reach her, and data on revoked keys covers their signatures and the nodes'. After a 48-hour hold the lawyer gets the bundle, only simulated so far. 10 minutes later the simulated carrier reports that it took the bundle over."
+cs.actors = ["Bohdana (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)", "Příjemce: nezávislý advokát (vymyšlený)"]
+en.actors = ["Bohdana (a made-up character)", "Her friends Ana, Ben and Cyril", "The plan's three nodes (simulated)", "Recipient: an independent lawyer (made up)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé okno fungovaly", "Podpisy dvou ze tří přátel do 3 dnů", "Úplná data o odvolaných klíčích pro každý podpis", "Souhlas dvou ze tří serverů a lhůta 48 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole window", "Signatures of two of three friends within 3 days", "Complete data on revoked keys for every signature", "Two of three nodes agreeing, then a 48-hour hold"]
+cs.exceptions = [
+  ["answers-in-time", "Bohdana odpoví v okně 7 dnů", "Cyklus se zavře a nikdo nic nedostane"],
+  ["no-revocation-data", "Data o odvolaných klíčích nepřijdou vůbec", "Podpisy přátel jsou neověřené: plán se zastaví"],
+  ["incomplete-revocation-data", "Data o klíčích přijdou, ale nejsou úplná", "Stav je neznámý: plán se zastaví"],
+  ["friend-key-revoked", "Bohdana před podpisy odvolá Benův klíč", "Benův podpis se nepočítá, jeden nestačí: pauza"],
+  ["forged-attestation", "Benův podpis je ve skutečnosti cizí klíč", "Podpis se odmítne, kvórum chybí: pauza"],
+  ["stand-down-in-hold", "Bohdana v ochranné lhůtě podepíše odvolání", "Cyklus skončí zastavený a balík nikdo nedostane"],
+]
+en.exceptions = [
+  ["answers-in-time", "Bohdana answers within the 7-day window", "The cycle closes and nobody receives anything"],
+  ["no-revocation-data", "No data on revoked keys arrives at all", "The friends' signatures are unverified: the plan stops"],
+  ["incomplete-revocation-data", "Data on keys arrives but is not complete", "The state is unknown: the plan stops"],
+  ["friend-key-revoked", "Bohdana revokes Ben's key before the signatures", "Ben's signature does not count, one is not enough: a pause"],
+  ["forged-attestation", "Ben's signature is really a stranger's key", "The signature is refused, the quorum is missing: a pause"],
+  ["stand-down-in-hold", "Bohdana signs a stand-down during the hold", "The cycle ends stopped and nobody gets the bundle"],
+]
+cs.recipients = "Omezený balík (vymyšlený) dostane v simulaci jen nezávislý advokát. Firma, úřady, média ani přátelé nedostanou nic. Plán nic nezveřejní a žádnou právní ochranu nezakládá."
+en.recipients = "Only the independent lawyer gets the limited (made-up) bundle, in a simulation. The firm, the authorities, the media and the friends get nothing. The plan publishes nothing and creates no legal protection."
+cs.defense.trigger = "Okno 7 dní uběhne bez odpovědi, i když aspoň dvě ze tří cest celou dobu fungovaly. Co a komu se smí předat, Bohdana schválila předem podpisem plánu: jeden balík, jeden příjemce."
+cs.defense.evidence = [
+  "Záznam, že aspoň dvě ze tří cest fungovaly celé okno",
+  "Podpisy dvou ze tří přátel, že ji nezastihli, do 3 dnů",
+  "Úplná data o odvolaných klíčích, která pokryjí každý podpis",
+  "Shoda dvou ze tří serverů a lhůta 48 hodin bez odvolání",
+]
+cs.defense.refused = "Podpis odvolaného klíče, cizí klíč nebo doklad pro jiný cyklus se odmítne. Kvórum se nikdy nesníží, aby se vešlo do zbylých podpisů. Otisk balíku nedokazuje, že doklady jsou pravdivé."
+cs.defense.unknown = "Bez úplných dat o odvolaných klíčích je každý podpis neověřený a stav neznámý. Plán se zastaví a nic nepředá. Stejně tak když nejde doložit, že fungovaly dvě cesty."
+cs.defense.recovery = "Platná odpověď v okně cyklus zavře. Podepsané odvolání v lhůtě 48 hodin předání zastaví. Ztracený klíč přítele Bohdana odvolá. Kontrolu vrací nová podepsaná verze plánu."
+cs.defense.withheld = [
+  "Jména kolegů a dalších zdrojů",
+  "Zbytek firemních dokladů: v balíku je jen výběr",
+  "Proč Bohdana mlčí: plán to neví a nic netvrdí",
+]
+en.defense.trigger = "A 7-day window passes with no answer while at least two of the three ways worked throughout. What may go, and to whom, Bohdana approved beforehand by signing the plan: one bundle, one recipient."
+en.defense.evidence = [
+  "A record that at least two of three ways worked for the whole window",
+  "Signatures of two of three friends, within 3 days, that they failed to reach her",
+  "Complete data on revoked keys covering each signature",
+  "Two of three nodes agreeing and a 48-hour hold with no stand-down",
+]
+en.defense.refused = "A signature by a revoked key, a stranger's key or evidence for another cycle is refused. The quorum is never lowered to fit the signatures that remain. The bundle's digest does not prove that the records are true."
+en.defense.unknown = "Without complete data on revoked keys every signature is unverified and the state is unknown. The plan stops and hands over nothing. The same happens when nobody can show that two ways worked."
+en.defense.recovery = "A valid answer in the window closes the cycle. A signed stand-down in the 48-hour hold stops the handover. Bohdana revokes a friend's lost key. A new signed revision of the plan gives control back."
+en.defense.withheld = [
+  "The names of colleagues and other sources",
+  "The rest of the firm's records: the bundle holds only a selection",
+  "Why Bohdana is silent: the plan does not know and claims nothing",
+]
+
+[[use_case]]
+id = "evidence-destruction"
+slug_cs = "natlak-na-zniceni-dukazu"
+slug_en = "pressure-to-destroy-evidence"
+scenario = "defense-evidence-destruction"
+rules = ["deliberate-confirmation", "evidence-binding", "hold-and-stand-down", "safe-path-to-action"]
+features = ["regular-challenges", "evidence-verification", "simulator"]
+defense.code = "D11"
+defense.group = "evidence"
+defense.purpose = "evidence_custody"
+defense.trigger = "missed_window"
+defense.photo = "defense-evidence-destruction"
+defense.refused = "defense-evidence-destruction-refused"
+cs.title = "Nátlak na zničení důkazů: archiv v úschově"
+en.title = "Pressure to destroy evidence: archive in custody"
+cs.description = "Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin."
+en.description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+cs.situation = "Vedoucí chce po Šimonovi, aby smazal záznam o překročeném limitu. Šimon na výzvu do 7 dní neodpoví a všechny tři cesty k němu přitom fungovaly."
+en.situation = "Šimon's manager wants him to delete a record of an exceeded limit. Šimon does not answer within 7 days, while all three ways to him worked."
+cs.outcome = "Ana a Ben podepíšou, že ho nezastihli, a servery se shodnou. Po lhůtě 72 hodin dostane správce úschovy přesně podepsanou verzi archivu, zatím jen v simulaci. Převzetí archivu ohlásí simulovaný doručovatel po 10 minutách."
+en.outcome = "Ana and Ben sign that they failed to reach him, and the nodes agree. After a 72-hour hold the custodian gets exactly the signed version of the archive, only simulated so far. The simulated carrier reports taking the archive over after 10 minutes."
+cs.actors = ["Šimon (vymyšlená postava)", "Jeho přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)", "Příjemce: správce úschovy (vymyšlený)"]
+en.actors = ["Šimon (a made-up character)", "His friends Ana, Ben and Cyril", "The plan's three nodes (simulated)", "Recipient: a custodian (made up)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Doklad, že aspoň dvě cesty po celé okno fungovaly", "Podpisy dvou ze tří přátel do 3 dnů", "Souhlas dvou ze tří serverů a lhůta 72 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "Proof that at least two ways worked for the whole window", "Signatures of two of three friends within 3 days", "Two of three nodes agreeing, then a 72-hour hold"]
+cs.exceptions = [
+  ["answers-in-time", "Šimon odpoví v okně 7 dnů", "Cyklus se zavře a nikdo nic nedostane"],
+  ["forged-reply", "Přijde odpověď s neplatným kódem a nikdo z přátel nepodepíše", "Odpověď se odmítne, kvórum chybí: pauza"],
+  ["channels-unverified", "U SMS a Gitu nejde doložit, že fungovaly", "Neznámý stav: plán se zastaví a nic nepředá"],
+  ["stand-down-in-hold", "Šimon v ochranné lhůtě podepíše odvolání", "Cyklus skončí zastavený a archiv nikdo nedostane"],
+  ["forged-stand-down", "Odvolání v lhůtě podepíše cizí klíč", "Odmítne se a předání proběhne (simulace)"],
+  ["late-reply-in-hold", "Šimon v lhůtě pošle podepsanou odpověď přes Git", "Cyklus skončí zastavený a archiv nikdo nedostane"],
+  ["late-code-in-hold", "Šimon v lhůtě odpoví jen kódem přes SMS", "Kód nic nezastaví, protože ho spočítá každý, kdo má plán; předání proběhne (simulace)"],
+]
+en.exceptions = [
+  ["answers-in-time", "Šimon answers within the 7-day window", "The cycle closes and nobody receives anything"],
+  ["forged-reply", "A reply with an invalid code comes, and none of the friends signs", "The reply is refused, the quorum is missing: a pause"],
+  ["channels-unverified", "Nobody can show that SMS and Git worked", "Unknown: the plan stops and hands over nothing"],
+  ["stand-down-in-hold", "Šimon signs a stand-down during the hold", "The cycle ends stopped and nobody gets the archive"],
+  ["forged-stand-down", "A stand-down in the hold is signed with a stranger's key", "Refused, and the handover goes ahead (simulated)"],
+  ["late-reply-in-hold", "Šimon sends a signed answer by Git during the hold", "The cycle ends stopped and nobody gets the archive"],
+  ["late-code-in-hold", "Šimon answers only with a code by SMS during the hold", "A code stops nothing, as anyone holding the plan can compute it; the handover goes ahead (simulated)"],
+]
+cs.recipients = "Podepsanou verzi archivu (vymyšlenou) dostane v simulaci jen správce úschovy. Vodárna, vedoucí, úřady ani přátelé z plánu nedostanou nic. Plán nic nezveřejní."
+en.recipients = "Only the custodian gets the signed (made-up) version of the archive, in a simulation. The water works, the manager, the authorities and the friends get nothing from the plan. The plan publishes nothing."
+cs.defense.trigger = "Okno 7 dní uběhne bez odpovědi, i když aspoň dvě ze tří cest celou dobu fungovaly. Archiv je v plánu jako jedna podepsaná verze s otiskem obsahu."
+cs.defense.evidence = [
+  "Záznam, že aspoň dvě ze tří cest fungovaly celé okno",
+  "Podpisy dvou ze tří přátel, že ho nezastihli, do 3 dnů",
+  "Shoda dvou ze tří serverů na stejném stavu",
+  "Lhůta 72 hodin bez platného odvolání",
+]
+cs.defense.refused = "Odpověď s neplatným kódem nebo odvolání s cizím klíčem se odmítne a nic nezmění. Archiv změněný po podpisu by neprošel kontrolou podpisu plánu. Otisk dokazuje, že se verze nezměnila, ne že je pravdivá."
+cs.defense.unknown = "Když nejde doložit, že fungovaly aspoň dvě cesty, je stav neznámý. Plán se zastaví a nic nepředá. Výpadek není důkaz útoku ani mazání."
+cs.defense.recovery = "Platná odpověď v okně cyklus zavře. Podepsané odvolání nebo pozdní odpověď podepsaná jeho klíčem v lhůtě 72 hodin předání zastaví. Pozdní kód ze SMS nebo e-mailu nestačí. Novou verzi archivu přinese jen nová podepsaná verze plánu."
+cs.defense.withheld = [
+  "Originály ve vodárně: plán je nemá a neochrání",
+  "Šimonovy osobní poznámky a jména kolegů",
+  "Proč Šimon mlčí: plán to neví a nic netvrdí",
+]
+en.defense.trigger = "A 7-day window passes with no answer while at least two of the three ways worked throughout. The archive is in the plan as one signed version with a digest of its content."
+en.defense.evidence = [
+  "A record that at least two of three ways worked for the whole window",
+  "Signatures of two of three friends, within 3 days, that they failed to reach him",
+  "Two of three nodes agreeing on the same state",
+  "A 72-hour hold with no valid stand-down",
+]
+en.defense.refused = "A reply with an invalid code or a stand-down with a stranger's key is refused and changes nothing. An archive changed after signing would fail the plan's signature check. The digest shows the version did not change, not that it is true."
+en.defense.unknown = "When nobody can show that at least two ways worked, the state is unknown. The plan stops and hands over nothing. An outage is not evidence of an attack or of deletion."
+en.defense.recovery = "A valid answer in the window closes the cycle. A signed stand-down or a late answer signed with his key within the 72-hour hold stops the handover. A late code by SMS or e-mail is not enough. Only a new signed revision of the plan brings a new version of the archive."
+en.defense.withheld = [
+  "The originals at the water works: the plan does not hold or protect them",
+  "Šimon's personal notes and the names of colleagues",
+  "Why Šimon is silent: the plan does not know and claims nothing",
+]
+
+[[use_case]]
+id = "threatened-witness"
+slug_cs = "ohrozena-svedkyne"
+slug_en = "threatened-witness"
+scenario = "defense-threatened-witness"
+rules = ["evidence-binding", "quorum-of-friends", "node-agreement", "hold-and-stand-down", "safe-path-to-action"]
+features = ["regular-challenges", "trusted-contacts", "simulator"]
+defense.code = "D12"
+defense.group = "evidence"
+defense.purpose = "bundle_handover"
+defense.trigger = "duress_reply"
+defense.photo = "defense-threatened-witness"
+defense.refused = "defense-threatened-witness-refused"
+cs.title = "Ohrožená svědkyně: výpověď advokátovi"
+en.title = "Threatened witness: statement to the lawyer"
+cs.description = "Irena si domluví odpověď pro nátlak. Když ji pošle, telefon ukáže potvrzení. Po shodě přátel, serverů a lhůtě 12 hodin dostane její výpověď advokát (simulace)."
+en.description = "Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated)."
+cs.situation = "Irena viděla, kdo před jejím domem srazil chodce a ujel. Příbuzní řidiče na ni tlačí, ať výpověď stáhne. Den po výzvě podepíše v Gitu odpověď domluvenou pro nátlak a její cyklus se uzavře jako potvrzený."
+en.situation = "Irena saw who hit a pedestrian outside her house and drove off. The driver's relatives press her to withdraw her statement. A day after the challenge she signs, in Git, the reply agreed for duress, and her cycle closes as confirmed."
+cs.outcome = "Plán z odpovědi bere jen to, že domluvený signál přišel. Ana a Ben do dvou hodin podepíšou, že Irenu nezastihli. Po 3 dnech je shoda přátel splněná, dva ze tří serverů se shodnou a po lhůtě 12 hodin dostane advokát její podepsanou výpověď. Doručení se za 10 minut potvrdí, zatím jen v simulaci."
+en.outcome = "All the plan takes from the reply is that the agreed signal came. Within two hours Ana and Ben sign that they could not reach Irena. After 3 days the friends' quorum is met, two of three nodes agree, and after a 12-hour hold the lawyer gets her signed statement. The delivery is acknowledged 10 minutes later, only simulated so far."
+cs.actors = ["Irena (vymyšlená postava)", "Přátelé Ana, Ben a Cyril, kteří potvrzují, zda ji zastihli", "Přítel Cyril, jehož podpis jediný může podpořit její odvolání", "Tři servery plánu (simulované)", "Příjemce: advokát (vymyšlený)"]
+en.actors = ["Irena (a made-up character)", "Her friends Ana, Ben and Cyril, who confirm whether they reached her", "Her friend Cyril, whose signature alone can back her stand-down", "The plan's three nodes (simulated)", "Recipient: a lawyer (made up)"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Odpověď pro nátlak podepsaná Ireniným klíčem", "Dva ze tří přátel podepíšou do 3 dnů, že ji nezastihli", "Souhlas dvou ze tří serverů", "Ochranná lhůta 12 hodin"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "The duress reply signed with Irena's key", "Two of three friends sign within 3 days that they could not reach her", "Two of three nodes agreeing", "A 12-hour hold"]
+cs.exceptions = [
+  ["answers-in-time", "Irena pošle běžnou odpověď", "Cyklus se zavře a nikdo nic nedostane"],
+  ["silence-only", "Irena celé okno mlčí a cesty fungují", "Samo ticho nic nepředá: plán se zastaví a čeká na člověka"],
+  ["no-quorum", "Žádný z přátel nepodepíše, že Irenu nezastihl", "Bez shody přátel se skrytá větev zastaví a nikdo nic nedostane"],
+  ["stand-down-alone", "Po odpovědi pro nátlak pošle Irena odvolání sama", "Samo nestačí: bez Cyrila advokát výpověď dostane"],
+  ["stand-down-vouched", "K odvolání se v lhůtě přidá Cyrilův podpis, že se s ní spojil", "Předání se zastaví a nikdo nic nedostane"],
+  ["wrong-cycle", "Odpověď pro nátlak patří k jinému cyklu", "Odmítne se; bez dat o cestách je stav neznámý: pauza"],
+  ["stranger-key", "Odpověď pro nátlak podepíše cizí klíč", "Odmítne se a nic nespustí: pauza"],
+]
+en.exceptions = [
+  ["answers-in-time", "Irena sends the ordinary reply", "The cycle closes and nobody receives anything"],
+  ["silence-only", "Irena is silent the whole window while the ways work", "Silence alone hands nothing over: the plan stops and waits for a person"],
+  ["no-quorum", "None of the friends signs that they could not reach Irena", "Without the friends' quorum the sealed track pauses and nobody receives anything"],
+  ["stand-down-alone", "After the duress reply, Irena alone sends a stand-down", "Not enough by itself: without Cyril the lawyer gets the statement"],
+  ["stand-down-vouched", "Cyril adds his signature in the hold that he spoke with her", "The handover stops and nobody receives anything"],
+  ["wrong-cycle", "The duress reply belongs to another cycle", "Refused; with no data on the ways the state is unknown: a pause"],
+  ["stranger-key", "The duress reply is signed with a stranger's key", "Refused and starts nothing: a pause"],
+]
+cs.recipients = "Podepsanou výpověď (vymyšlenou) dostane v simulaci jen Irenin advokát. Ana, Ben a Cyril dostanou jen žádost, aby potvrdili, zda Irenu zastihli. Policie, soud ani rodina řidiče z plánu nedostanou nic. Plán nic nezveřejní."
+en.recipients = "Only Irena's lawyer gets the signed (made-up) statement, in a simulation. Ana, Ben and Cyril get only a request to confirm whether they reached Irena. The police, the court and the driver's family get nothing from the plan. The plan publishes nothing."
+cs.defense.trigger = "Irena podepíše na výzvu odpověď, kterou si předem domluvila pro nátlak. Je to její vlastní signál, ne rozpoznání nátlaku. Samo ticho nic nespustí."
+cs.defense.evidence = [
+  "Odpověď pro nátlak podepsaná Ireniným klíčem k této výzvě a cyklu",
+  "Dva ze tří přátel podepíšou, že ji nezastihli",
+  "Shoda dvou ze tří serverů na stejném stavu",
+  "Lhůta 12 hodin bez odvolání, které podpořil Cyril",
+]
+cs.defense.refused = "Odpověď pro nátlak s cizím klíčem, pro jiný cyklus nebo jiný plán se odmítne a skrytou větev neotevře. Platná odpověď pro nátlak dokazuje jen to, že signál přišel. Žádné obvinění ani čin nedokazuje."
+cs.defense.unknown = "Když chybí doklad, že cesty fungovaly, skončí okno jako neznámé. Plán se zastaví a nic nepředá. Výpadek není důkaz útoku. Bez shody přátel nebo serverů se zastaví i skrytá větev."
+cs.defense.recovery = "Běžná odpověď v okně cyklus zavře. Po odpovědi pro nátlak zastaví předání jen Irenino odvolání spolu s Cyrilovým podpisem do konce lhůty. Její vlastní cyklus běží dál podle plánu."
+cs.defense.withheld = [
+  "Irenina adresa a kontakty",
+  "Jména dalších svědků",
+  "Co se Ireně děje: plán to neví a nic netvrdí",
+]
+en.defense.trigger = "Irena signs, to the challenge, the reply she agreed beforehand for duress. It is her own signal, not a detection of pressure. Silence alone starts nothing."
+en.defense.evidence = [
+  "The duress reply signed with Irena's key for this challenge and cycle",
+  "Two of three friends sign that they could not reach her",
+  "Two of three nodes agreeing on the same state",
+  "A 12-hour hold with no stand-down backed by Cyril",
+]
+en.defense.refused = "A duress reply with a stranger's key, for another cycle or another plan is refused and opens no sealed track. A valid duress reply proves only that the signal came. It proves no accusation and no deed."
+en.defense.unknown = "When there is no proof that the ways worked, the window ends as unknown. The plan stops and hands over nothing. An outage is not evidence of an attack. Without the friends' quorum or the nodes' agreement the sealed track pauses too."
+en.defense.recovery = "An ordinary reply in the window closes the cycle. After a duress reply only Irena's stand-down together with Cyril's signature, before the hold ends, stops the handover. Her own cycle goes on as planned."
+en.defense.withheld = [
+  "Irena's address and contacts",
+  "The names of other witnesses",
+  "What is happening to Irena: the plan does not know and claims nothing",
+]
+
+[[use_case]]
+id = "seized-phone"
+slug_cs = "odcizeny-nebo-zabaveny-telefon"
+slug_en = "stolen-or-seized-phone"
+scenario = "defense-seized-phone"
+rules = ["evidence-binding", "unknown-is-not-silence", "authorized-revision"]
+features = ["evidence-verification", "regular-challenges"]
+defense.code = "D13"
+defense.group = "identity"
+defense.purpose = "private_help"
+defense.trigger = "revocation"
+defense.photo = "defense-seized-phone"
+defense.refused = "defense-seized-phone-refused"
+cs.title = "Zabavený telefon: jeho klíč už nic neuklidní"
+en.title = "A seized phone: its key can no longer reassure"
+cs.description = "Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak odmítne a po 7 dnech ověřeného ticha dostane její sestra simulované upozornění."
+en.description = "From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice."
+cs.situation = "Ema přijde o telefon a s ním o klíč, kterým podepisuje odpovědi. Hodinu po začátku cyklu klíč ze záložního tabletu zneplatní. Den nato přijde z telefonu odpověď podepsaná tímtéž klíčem."
+en.situation = "Ema loses her phone, and with it the key she signs her answers with. An hour after the cycle opens she revokes that key from a backup tablet. A day later a reply signed with the same key comes from the phone."
+cs.outcome = "Odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. Cesty fungovaly celých 7 dní, okno skončí jako ověřené ticho a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+en.outcome = "The reply from the phone is refused because a revoked key signed it. The ways worked for all 7 days, the window ends as verified silence and her sister gets one simulated notice: contact is lost and the cause is unknown."
+cs.actors = ["Ema (vymyšlená postava)", "Kdokoli, kdo drží její telefon (neznámý)", "Její sestra (vymyšlená)", "Servery A, B, C (simulované)"]
+en.actors = ["Ema (a made-up character)", "Whoever holds her phone (unknown)", "Her sister (made up)", "Nodes A, B, C (simulated)"]
+cs.inputs = ["Zneplatnění klíče podepsané tímtéž klíčem na záložním zařízení, platné jen den od podpisu", "Výzva každých 14 dní, na odpověď 7 dní", "Doklad, že všechny tři cesty po celé okno fungovaly", "Souhlas dvou ze tří serverů"]
+en.inputs = ["A revocation of the key, signed with that same key on a backup device and valid for one day from signing", "A challenge every 14 days, 7 days to answer", "Proof that all three ways worked for the whole window", "Two of three nodes agreeing"]
+cs.exceptions = [["revocation-forged", "Zneplatnění podepíše jiný klíč než Emin", "Odmítne se; pozdější odpověď s Eminým klíčem platí a cyklus se zavře"], ["stale-revocation", "Zneplatnění někdo podepsal dávno předem a poslal až teď", "Odmítne se jako prošlé; odpověď z telefonu platí a cyklus se zavře"], ["no-revocation", "Ema klíč nezneplatní", "Odpověď z telefonu platí jako její a cyklus se zavře; sestra se nic nedozví"], ["code-after-revocation", "Po zneplatnění přijde i odpověď kódem z e-mailu", "Odmítne se také: zneplatněný klíč neplatí na žádné cestě"], ["channels-unverified", "Nejde ověřit, že cesty fungovaly", "Neznámý stav: plán se zastaví a sestře nic nepošle"]]
+en.exceptions = [["revocation-forged", "The revocation is signed by a key that is not Ema's", "It is refused; the later reply with Ema's key counts and the cycle closes"], ["stale-revocation", "A revocation was signed long before and is sent only now", "It is refused as expired; the reply from the phone counts and the cycle closes"], ["no-revocation", "Ema does not revoke the key", "The reply from the phone counts as hers and the cycle closes; her sister hears nothing"], ["code-after-revocation", "After the revocation a reply with the e-mail code comes too", "It is refused as well: a revoked key counts on no way at all"], ["channels-unverified", "It cannot be shown that the ways worked", "Unknown: the plan stops and sends her sister nothing"]]
+cs.recipients = "Jen Emina sestra, a to jedno upozornění bez dokumentu a bez polohy: kontakt se ztratil a příčina není známá (simulace). Kdo drží telefon, nedostane nic."
+en.recipients = "Only Ema's sister, and only one notice with no document and no position: contact is lost and the cause is unknown (simulated). Whoever holds the phone gets nothing."
+cs.defense.trigger = "Ema sama zneplatní svůj klíč. Zneplatnění podepíše tímtéž klíčem na jiném zařízení, než je telefon."
+cs.defense.evidence = ["Zneplatnění vázané na plán, Emin klíč a chvíli podpisu; platí jen den od ní", "Hlášení, že všechny tři cesty po celé okno fungovaly", "Shoda dvou ze tří serverů na stejném stavu"]
+cs.defense.refused = "Zneplatnění podepsané cizím klíčem se odmítne a Emin klíč platí dál. Stejně dopadne zneplatnění podepsané dávno předem a zadržené. Odpověď podepsaná zneplatněným klíčem se odmítne na každé cestě, i ta s kódem z e-mailu."
+cs.defense.unknown = "Když nejde ověřit, že cesty fungovaly, okno skončí jako neznámé. Plán se zastaví a sestře nic nepošle. Výpadek není důkaz, že se Emě něco stalo."
+cs.defense.recovery = "Zneplatněný klíč plán neuklidní ani nezastaví: odpověď, odvolání i SOS s ním se odmítnou. Upozornění nemá ochrannou lhůtu. Cesta zpět v této verzi není: nový klíč by potřeboval verzi plánu podepsanou zneplatněným klíčem. Záložní klíč pro obnovu je zatím jen v plánu vývoje."
+cs.defense.withheld = ["Obsah telefonu, poloha ani žádný dokument", "Důvod zneplatnění: zneplatnění žádný důvod nenese", "Jakékoli tvrzení o tom, kdo telefon vzal a proč"]
+en.defense.trigger = "Ema revokes her own key. She signs the revocation with that same key on a device other than the phone."
+en.defense.evidence = ["A revocation bound to the plan, Ema's key and the moment she signed it; it counts for one day from then", "Reports that all three ways worked for the whole window", "Two of three nodes agreeing on the same state"]
+en.defense.refused = "A revocation signed by a stranger's key is refused, and Ema's key stays valid. So is a revocation signed long before and held back. A reply signed with the revoked key is refused on every way, the one with the e-mail code included."
+en.defense.unknown = "If it cannot be shown that the ways worked, the window ends as unknown. The plan stops and sends her sister nothing. An outage is no evidence that anything happened to Ema."
+en.defense.recovery = "The revoked key can neither calm nor stop the plan: a reply, a stand-down and an SOS signed with it are all refused. The notice has no hold. There is no way back in this version: a new key would need a revision signed by the revoked key. A recovery key is only on the roadmap."
+en.defense.withheld = ["The phone's content, a position or any document", "The reason for the revocation: a revocation carries none", "Any claim about who took the phone and why"]
+
+[[use_case]]
+id = "account-takeover"
+slug_cs = "prevzaty-ucet"
+slug_en = "taken-over-account"
+scenario = "defense-account-takeover"
+rules = ["deliberate-confirmation", "unknown-is-not-silence", "quorum-of-friends"]
+features = ["regular-challenges", "trusted-contacts"]
+defense.code = "D14"
+defense.group = "identity"
+defense.purpose = "bundle_handover"
+defense.trigger = "missed_window"
+defense.photo = "defense-account-takeover"
+defense.refused = "defense-account-takeover-refused"
+cs.title = "Převzatý účet: jedna cesta nestačí"
+en.title = "A taken-over account: one way is not enough"
+cs.description = "Leošův plán chce odpovědi dvěma různými cestami. Kdo ovládne jen jeho e-mail, cyklus sám nezavře; e-mail a podpis v Gitu ho zavřou."
+en.description = "Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it."
+cs.situation = "Leoš se bojí, že mu někdo převezme e-mailový účet a bude za něj odpovídat. Plán proto chce na každou výzvu dvě platné odpovědi, každou jinou cestou. Druhý den odpoví kódem z e-mailu a o hodinu později podpisem v Gitu."
+en.situation = "Leoš fears that someone will take over his e-mail account and answer in his place. So the plan wants two valid answers to each challenge, each on a different way. The next day he answers with the code from the e-mail, and an hour later with a signature in Git."
+cs.outcome = "Až druhá odpověď jinou cestou cyklus zavře jako potvrzený. Přátelé, servery ani právník se nic nedozví a další výzva odejde podle plánu."
+en.outcome = "Only the second answer, on another way, closes the cycle as confirmed. Neither the friends, the nodes nor the lawyer hear anything, and the next challenge goes out on schedule."
+cs.actors = ["Leoš (vymyšlená postava)", "Kdo by ovládl jeho e-mail (neznámý)", "Přátelé Ana, Ben a Cyril", "Servery A, B, C (simulované)", "Příjemce: právník (vymyšlený)"]
+en.actors = ["Leoš (a made-up character)", "Whoever might control his e-mail (unknown)", "His friends Ana, Ben and Cyril", "Nodes A, B, C (simulated)", "Recipient: a lawyer (made up)"]
+cs.inputs = ["Výzva každých 14 dní e-mailem, SMS a do Git repozitáře, na odpověď 7 dní", "Dvě platné odpovědi na tutéž výzvu, každá jinou cestou", "Kód z e-mailu druhý den, podpis v Gitu o hodinu později"]
+en.inputs = ["A challenge every 14 days by e-mail, SMS and in a Git repository, 7 days to answer", "Two valid answers to the same challenge, each on a different way", "The e-mail code the next day, a Git signature an hour later"]
+cs.exceptions = [["one-account-only", "Odpoví jen e-mailový účet a o cestách nejsou hlášení", "Jedna cesta nestačí; neznámý stav, plán se zastaví"], ["second-reply-forged", "Druhá odpověď v Gitu nese cizí podpis", "Odmítne se; zůstane jediná platná cesta a plán se zastaví"], ["one-account-healthy", "Odpoví jen e-mail, ale všechny cesty prokazatelně fungovaly", "Plán to bere jako ticho a zeptá se přátel; nikdo nepodepíše a plán se zastaví"], ["friends-no-contact", "Odpoví jen e-mail, cesty fungovaly a dva přátelé podepíšou, že Leoše nezastihli", "Po shodě serverů a ochranné lhůtě dostane právník omezený balík (simulace)"], ["stand-down-in-hold", "V ochranné lhůtě přijde Leošovo podepsané odvolání", "Předání se zastaví a cyklus skončí jako zrušený"]]
+en.exceptions = [["one-account-only", "Only the e-mail account answers and there are no reports on the ways", "One way is not enough; unknown, the plan stops"], ["second-reply-forged", "The second answer, in Git, carries a stranger's signature", "It is refused; one valid way remains and the plan stops"], ["one-account-healthy", "Only the e-mail answers, but every way verifiably worked", "The plan takes it as silence and asks the friends; nobody signs and the plan stops"], ["friends-no-contact", "Only the e-mail answers, the ways worked and two friends sign that they could not reach Leoš", "After the nodes agree and the hold ends, the lawyer gets the limited bundle (simulated)"], ["stand-down-in-hold", "Leoš's signed stand-down comes during the hold", "The handover stops and the cycle ends as cancelled"]]
+cs.recipients = "Když Leoš odpoví dvěma cestami, nikdo nic nedostane. Jinak smí plán až po podpisech přátel, shodě serverů a ochranné lhůtě předat jen právníkovi omezený balík podkladů (vymyšlený, simulace). Nikdo jiný nic nedostane a nic se nezveřejní."
+en.recipients = "When Leoš answers on two ways, nobody receives anything. Otherwise, only after the friends sign, the nodes agree and the hold ends, may the plan hand a limited bundle of material to the lawyer alone (made up, simulated). Nobody else receives anything and nothing is published."
+cs.defense.trigger = "Plán chce odpovědi dvěma různými cestami. Když je okno nedostane a cesty prokazatelně fungovaly, počítá se to jako ticho."
+cs.defense.evidence = ["Dvě platné odpovědi na tutéž výzvu, každá jinou cestou", "Hlášení, že aspoň dvě ze tří cest po celé okno fungovaly", "Podpisy dvou ze tří přátel, že Leoše nezastihli, a shoda dvou ze tří serverů"]
+cs.defense.refused = "Odpověď s cizím podpisem, špatným kódem nebo pro jiný cyklus se odmítne. Druhá odpověď stejnou cestou se jako další cesta nepočítá."
+cs.defense.unknown = "Bez hlášení o cestách skončí okno s jedinou odpovědí jako neznámé a plán se zastaví. Nikoho neosloví a nic nepředá."
+cs.defense.recovery = "Do konce ochranné lhůty předání zastaví Leošovo podepsané odvolání. Po pauze plán čeká na Leoše nebo na novou podepsanou verzi plánu, třeba s jinými cestami."
+cs.defense.withheld = ["Obsah e-mailové schránky a hesla k účtům", "Balík komukoli jinému než právníkovi", "Jakékoli tvrzení o tom, kdo účet převzal"]
+en.defense.trigger = "The plan wants answers on two different ways. When the window does not get them and the ways verifiably worked, it counts as silence."
+en.defense.evidence = ["Two valid answers to the same challenge, each on a different way", "Reports that at least two of the three ways worked for the whole window", "Signatures of two of three friends that they could not reach Leoš, and two of three nodes agreeing"]
+en.defense.refused = "An answer with a stranger's signature, a wrong code or for another cycle is refused. A second answer on the same way does not count as another way."
+en.defense.unknown = "Without reports on the ways, a window with a single answer ends as unknown and the plan stops. It asks nobody and hands nothing over."
+en.defense.recovery = "Until the hold ends, Leoš's signed stand-down stops the handover. After a pause the plan waits for Leoš or for a new signed revision of the plan, perhaps with other ways."
+en.defense.withheld = ["The content of the mailbox and the passwords to the accounts", "The bundle for anyone but the lawyer", "Any claim about who took over the account"]
+
+[[use_case]]
+id = "compromised-contact"
+slug_cs = "rizikovy-duveryhodny-kontakt"
+slug_en = "trusted-contact-at-risk"
+scenario = "defense-compromised-contact"
+rules = ["quorum-of-friends", "friend-attestation", "hold-and-stand-down"]
+features = ["trusted-contacts", "escalation-grace"]
+defense.code = "D15"
+defense.group = "identity"
+defense.purpose = "bundle_handover"
+defense.trigger = "revocation"
+defense.photo = "defense-compromised-contact"
+defense.refused = "defense-compromised-contact-refused"
+cs.title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+en.title = "A contact at risk: a revoked key keeps the threshold"
+cs.description = "Miroslav zneplatní klíč přítelkyně, která o něj mohla přijít. Ana pak nic nepotvrdí ani nespustí, plán se jí už neptá a práh dvou podpisů zůstane stejný."
+en.description = "Miroslav revokes the key of a friend who may have lost it. Ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays."
+cs.situation = "Ana řekne Miroslavovi, že za svůj klíč už nemůže ručit. Hodinu po začátku cyklu Miroslav Anin klíč zneplatní. Pak 7 dní neodpoví a všechny cesty k němu přitom fungují."
+en.situation = "Ana tells Miroslav that she can no longer vouch for her key. An hour after the cycle opens, Miroslav revokes Ana's key. Then he does not answer for 7 days, while every way to him works."
+cs.outcome = "Ben a Cyril podepíšou, že Miroslava nezastihli, a splní práh dvou. Po shodě serverů a ochranné lhůtě dostane editor vymyšlenou složku, jen v simulaci."
+en.outcome = "Ben and Cyril sign that they could not reach Miroslav, and meet the threshold of two. After the nodes agree and the hold ends, the editor receives a made-up dossier, only simulated."
+cs.actors = ["Miroslav (vymyšlená postava)", "Přátelé Ana (zneplatněná), Ben a Cyril", "Servery A, B, C (simulované)", "Příjemce: editor (vymyšlený)"]
+en.actors = ["Miroslav (a made-up character)", "His friends Ana (revoked), Ben and Cyril", "Nodes A, B, C (simulated)", "Recipient: an editor (made up)"]
+cs.inputs = ["Zneplatnění Anina klíče podepsané Miroslavem", "Výzva každých 14 dní, na odpověď 7 dní, a doklad, že cesty fungovaly", "Dva podpisy „nezastihl jsem ho“ od Bena a Cyrila", "Shoda dvou ze tří serverů a ochranná lhůta 24 hodin"]
+en.inputs = ["A revocation of Ana's key, signed by Miroslav", "A challenge every 14 days, 7 days to answer, and proof that the ways worked", "Two signed \"I could not reach him\" from Ben and Cyril", "Two of three nodes agreeing and a hold of 24 hours"]
+cs.exceptions = [["two-revoked", "Miroslav zneplatní Anu i Bena", "Zbude jediný přítel a práh dvou se nesníží; plán se zastaví"], ["revoked-says-reached", "Zneplatněná Ana přesto podepíše, že Miroslava zastihla", "Podpis se odmítne a cyklus nezavře; rozhodnou Ben a Cyril"], ["revocation-forged", "Zneplatnění Any podepíše cizí klíč", "Odmítne se; Ana zůstane v plánu a její podpis „zastihla jsem ho“ cyklus zavře"], ["stand-down-in-hold", "V ochranné lhůtě přijde Miroslavovo podepsané odvolání", "Předání se zastaví a cyklus skončí jako zrušený"]]
+en.exceptions = [["two-revoked", "Miroslav revokes both Ana and Ben", "One friend is left and the threshold of two is not lowered; the plan stops"], ["revoked-says-reached", "The revoked Ana still signs that she reached Miroslav", "The signature is refused and closes nothing; Ben and Cyril decide"], ["revocation-forged", "A stranger's key signs Ana's revocation", "It is refused; Ana stays in the plan and her signed \"I reached him\" closes the cycle"], ["stand-down-in-hold", "Miroslav's signed stand-down comes during the hold", "The handover stops and the cycle ends as cancelled"]]
+cs.recipients = "Jen editor, a to vymyšlenou složku, až po tichu, podpisech dvou přátel, shodě serverů a ochranné lhůtě (simulace). Žádost o potvrzení dostanou jen Ben a Cyril; zneplatněné Aně plán už nic nepošle. Nikdo jiný nic nedostane a nic se nezveřejní."
+en.recipients = "Only the editor, and only a made-up dossier, after silence, two friends' signatures, the nodes agreeing and the hold (simulated). The request to confirm goes only to Ben and Cyril; the plan sends the revoked Ana nothing more. Nobody else receives anything and nothing is published."
+cs.defense.trigger = "Miroslav podepíše zneplatnění klíče jedné přítelkyně. Od té chvíle Anin podpis nic nepotvrdí ani nespustí a plán se jí už na nic neptá."
+cs.defense.evidence = ["Zneplatnění Anina klíče podepsané Miroslavovým klíčem a vázané na plán", "Hlášení, že aspoň dvě ze tří cest po celé okno fungovaly", "Podpisy dvou platných přátel, že Miroslava nezastihli, a shoda dvou ze tří serverů"]
+cs.defense.refused = "Zneplatnění s cizím podpisem se odmítne a Ana zůstane v plánu. Podpis zneplatněné Any se odmítne, ať tvrdí cokoli."
+cs.defense.unknown = "Když zbude méně platných přátel, než je práh, kvórum je neznámé a plán se zastaví. Práh se nikdy nesníží. Bez hlášení o cestách se plán zastaví už po okně."
+cs.defense.recovery = "Do konce ochranné lhůty předání zastaví Miroslavovo podepsané odvolání. Po pauze plán čeká na Miroslava nebo na novou podepsanou verzi plánu, třeba s jiným přítelem místo Any."
+cs.defense.withheld = ["Složka pro kohokoli jiného než editora", "Důvod zneplatnění: zneplatnění žádný důvod nenese", "Jakékoli tvrzení, že Ana něco provedla"]
+en.defense.trigger = "Miroslav signs a revocation of one friend's key. From then on Ana's signature neither confirms nor triggers anything, and the plan asks her nothing more."
+en.defense.evidence = ["A revocation of Ana's key, signed with Miroslav's key and bound to the plan", "Reports that at least two of the three ways worked for the whole window", "Signatures of two valid friends that they could not reach Miroslav, and two of three nodes agreeing"]
+en.defense.refused = "A revocation with a stranger's signature is refused and Ana stays in the plan. A signature by the revoked Ana is refused, whatever it says."
+en.defense.unknown = "When fewer valid friends remain than the threshold, the quorum is unknown and the plan stops. The threshold is never lowered. Without reports on the ways the plan already stops after the window."
+en.defense.recovery = "Until the hold ends, Miroslav's signed stand-down stops the handover. After a pause the plan waits for Miroslav or for a new signed revision of the plan, perhaps with another friend instead of Ana."
+en.defense.withheld = ["The dossier for anyone but the editor", "The reason for the revocation: a revocation carries none", "Any claim that Ana did something wrong"]
+
+[[use_case]]
+id = "forged-reassurance"
+slug_cs = "podvrzene-ujisteni"
+slug_en = "forged-reassurance"
+scenario = "defense-forged-reassurance"
+rules = ["evidence-binding", "unknown-is-not-silence", "node-agreement"]
+features = ["evidence-verification"]
+defense.code = "D16"
+defense.group = "identity"
+defense.purpose = "private_help"
+defense.trigger = "missed_window"
+defense.photo = "defense-forged-reassurance"
+defense.refused = "defense-forged-reassurance-refused"
+cs.title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+en.title = "A forged reassurance: a false answer calms nothing"
+cs.description = "Za Věru přijde pět odpovědí, které nesedí. Plán je odmítne, okno skončí jako ověřené ticho a spolubydlící dostane jedno simulované upozornění."
+en.description = "Five answers that do not fit come in Věra's name. The plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice."
+cs.situation = "Věra na výzvu neodpoví. Místo ní přijde pět odpovědí: e-mail se špatným kódem, poslaný dvakrát, SMS k jiné výzvě, podpis v Gitu cizím klíčem, e-mail k jinému cyklu a SMS se změněnou platností. Všechny cesty k Věře přitom po celou dobu fungují."
+en.situation = "Věra does not answer the challenge. Five answers come instead: an e-mail with a wrong code, sent twice, a text message for another challenge, a signature in Git made with a stranger's key, an e-mail for another cycle and a text message with an altered expiry. Every way to Věra works the whole time."
+cs.outcome = "Plán každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako ověřené ticho s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
+en.outcome = "The plan refuses each answer and records why; the e-mail sent twice counts once. The window ends as verified silence with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is unknown."
+cs.actors = ["Věra (vymyšlená postava)", "Kdo posílá odpovědi jejím jménem (neznámý)", "Spolubydlící (vymyšlená)", "Servery A, B, C (simulované)"]
+en.actors = ["Věra (a made-up character)", "Whoever sends answers in her name (unknown)", "Her flatmate (made up)", "Nodes A, B, C (simulated)"]
+cs.inputs = ["Výzva každých 14 dní třemi cestami, na odpověď 7 dní", "Pět odpovědí, které nesedí: špatný kód, jiná výzva, cizí klíč, jiný cyklus, změněná platnost", "Doklad, že všechny tři cesty po celé okno fungovaly", "Souhlas dvou ze tří serverů"]
+en.inputs = ["A challenge every 14 days on three ways, 7 days to answer", "Five answers that do not fit: a wrong code, another challenge, a stranger's key, another cycle, an altered expiry", "Proof that all three ways worked for the whole window", "Two of three nodes agreeing"]
+cs.exceptions = [["channels-unverified", "Podvrhy přijdou, ale o cestách nejsou hlášení", "Ticho není ověřené: neznámý stav, plán se zastaví a spolubydlící se nic nedozví"], ["genuine-reply", "Věra sama odpoví svým podpisem", "Cyklus se zavře; podvrhy kolem nic nezmění"], ["late-code", "Po konci okna přijde správný kód z SMS, ještě než se servery shodnou", "Kód nic nezastaví, protože ho spočítá každý, kdo má plán; upozornění odejde"], ["late-genuine", "Věra odpoví podpisem po konci okna, ještě než se servery shodnou", "Upozornění se zruší a cyklus skončí jako zastavený"]]
+en.exceptions = [["channels-unverified", "The forgeries come, but there are no reports on the ways", "The silence is not verified: unknown, the plan stops and the flatmate hears nothing"], ["genuine-reply", "Věra answers herself, with her own signature", "The cycle closes; the forgeries around it change nothing"], ["late-code", "After the window the right code comes by SMS, before the nodes agree", "A code stops nothing, because anyone who holds the plan can compute it; the notice goes out"], ["late-genuine", "Věra answers with her signature after the window, before the nodes agree", "The notice is cancelled and the cycle ends as stood down"]]
+cs.recipients = "Jen Věřina spolubydlící, a to jedno upozornění bez polohy a bez dokumentu: kontakt se ztratil a příčina není známá (simulace). Kdo posílal podvrhy, nedostane nic."
+en.recipients = "Only Věra's flatmate, and only one notice with no position and no document: contact is lost and the cause is unknown (simulated). Whoever sent the forgeries gets nothing."
+cs.defense.trigger = "Okno skončí bez platné odpovědi a cesty k Věře po celou dobu prokazatelně fungovaly."
+cs.defense.evidence = ["Hlášení, že aspoň dvě ze tří cest po celé okno fungovaly", "Žádná platná odpověď vázaná na tento plán, cyklus a výzvu", "Shoda dvou ze tří serverů na stejném stavu"]
+cs.defense.refused = "Odpověď se špatným kódem, k jiné výzvě, pro jiný cyklus, se změněnou platností nebo s cizím podpisem se odmítne i s důvodem. Plán ji nepočítá jako odpověď ani jako znamení nebezpečí; tentýž podvrh poslaný dvakrát počítá jednou."
+cs.defense.unknown = "Bez hlášení o cestách skončí okno jako neznámé, hodinu po svém konci. Plán se zastaví a spolubydlící nic nepošle. Výpadek není důkaz útoku."
+cs.defense.recovery = "Platná Věřina odpověď v okně cyklus zavře. Po konci okna, ještě před shodou serverů, upozornění zruší jen její podpis; pozdní kód nic nezastaví. Po pauze plán čeká na Věru nebo na novou podepsanou verzi plánu."
+cs.defense.withheld = ["Obsah podvržených odpovědí a to, kdo je poslal", "Poloha ani žádný dokument", "Jakékoli tvrzení, že se Věře něco stalo"]
+en.defense.trigger = "The window ends with no valid answer, while the ways to Věra verifiably worked the whole time."
+en.defense.evidence = ["Reports that at least two of the three ways worked for the whole window", "No valid answer bound to this plan, cycle and challenge", "Two of three nodes agreeing on the same state"]
+en.defense.refused = "An answer with a wrong code, for another challenge, for another cycle, with an altered expiry or with a stranger's signature is refused, with its reason. The plan counts it neither as an answer nor as a sign of danger; the same forgery sent twice counts once."
+en.defense.unknown = "Without reports on the ways the window ends as unknown, an hour after it closes. The plan stops and sends the flatmate nothing. An outage is no evidence of an attack."
+en.defense.recovery = "A valid answer from Věra within the window closes the cycle. After the window, before the nodes agree, only her signature cancels the notice; a late code stops nothing. After a pause the plan waits for Věra or for a new signed revision of the plan."
+en.defense.withheld = ["The content of the forged answers and who sent them", "A position or any document", "Any claim that something happened to Věra"]
+
+[[use_case]]
+id = "cut-off"
+slug_cs = "odriznuti-od-spojeni"
+slug_en = "cut-off-from-communication"
+scenario = "defense-cut-off"
+rules = ["unknown-is-not-silence", "deliberate-confirmation", "node-agreement"]
+features = ["regular-challenges", "evidence-verification", "simulator"]
+defense.code = "D17"
+defense.group = "resilience"
+defense.purpose = "private_help"
+defense.trigger = "outage"
+defense.photo = "defense-cut-off"
+defense.refused = "defense-cut-off-refused"
+cs.title = "Odříznutí od spojení: výpadek není ticho"
+en.title = "Cut off from communication: an outage is not silence"
+cs.description = "Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé a bratr dostane jen upozornění, že kontakt nejde ověřit (simulace)."
+en.description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+cs.situation = "Igor jezdí po odlehlých měřicích stanicích. V cyklu, kdy je na cestě, hlásí hlídání kanálů, že e-mail i SMS nefungují celé 2 dny. Git repozitář funguje, ale Igor neodpoví."
+en.situation = "Igor travels between remote measuring stations. In the cycle he is on the road, the channel monitors report e-mail and SMS down for the whole 2 days. The Git repository works, but Igor does not answer."
+cs.outcome = "Prokazatelně fungovala jen jedna cesta ze dvou potřebných, a tak okno skončí jako neznámé, ne jako ticho. Do hodiny se shodnou dva ze tří serverů a bratr Pavel dostane jedno simulované upozornění: kontakt nejde ověřit a příčina není známá. Nic se nepředá."
+en.outcome = "Only one of the two ways needed verifiably worked, so the window ends unknown, not as silence. Within an hour two of three nodes agree, and his brother Pavel gets one simulated notice: contact cannot be verified and the cause is unknown. Nothing is handed over."
+cs.actors = ["Igor (vymyšlená postava)", "Jeho bratr Pavel, jediný příjemce upozornění", "Hlídání kanálů (simulované)", "Tři servery plánu (simulované)"]
+en.actors = ["Igor (a made-up character)", "His brother Pavel, the only recipient of a notice", "Channel monitors (simulated)", "The plan's three nodes (simulated)"]
+cs.inputs = ["Výzva každých 14 dní e-mailem, SMS a do Git repozitáře, na odpověď 2 dny", "Hlášení: e-mail a SMS mimo provoz celé okno, Git v provozu", "Žádná platná odpověď", "Shoda dvou ze tří serverů"]
+en.inputs = ["A challenge every 14 days by e-mail, SMS and in a Git repository, 2 days to answer", "Reports: e-mail and SMS down for the whole window, Git working", "No valid answer", "Two of three nodes agreeing"]
+cs.exceptions = [["answers-on-git", "Igor během okna podepíše odpověď v Git repozitáři", "Cyklus se zavře; výpadek nic nezmění a bratr se nic nedozví"], ["forged-reply", "Za Igora odpoví někdo cizím klíčem", "Podpis se odmítne a nic nezavře; okno skončí jako neznámé a bratr dostane totéž upozornění"], ["verified-silence", "Všechny tři cesty celé okno fungují a Igor neodpoví", "Ověřené ticho: po shodě serverů dostane bratr jiné upozornění, že se kontakt ztratil"], ["reports-missing", "O cestách nepřijde žádné hlášení", "Okno skončí jako neznámé hodinu po svém konci a bratr dostane upozornění, že kontakt nejde ověřit"], ["nodes-unreachable", "Okno skončí jako neznámé, ale žádný server není dostupný ani v jednom ze dvou kol", "Shoda nevznikne, plán se zastaví a bratr nedostane nic"]]
+en.exceptions = [["answers-on-git", "Igor signs an answer in the Git repository within the window", "The cycle closes; the outage changes nothing and his brother hears nothing"], ["forged-reply", "Someone answers for Igor with a stranger's key", "The signature is refused and closes nothing; the window ends unknown and his brother gets the same notice"], ["verified-silence", "All three ways work for the whole window and Igor does not answer", "Verified silence: once the nodes agree, his brother gets a different notice, that contact was lost"], ["reports-missing", "No report on the ways comes in at all", "The window ends unknown an hour after it closes, and his brother gets the notice that contact cannot be verified"], ["nodes-unreachable", "The window ends unknown, but no node can be reached in either of the two rounds", "No agreement: the plan pauses and his brother gets nothing"]]
+cs.recipients = "Jediný příjemce je Igorův bratr Pavel. Dostane jen soukromé upozornění, že kontakt s Igorem nejde ověřit a příčina není známá. Upozornění neříká, že Igor nereagoval, ani kde je. Plán nemá žádný dokument a nikomu nedává přístup ani pravomoc. Dnes je to simulace a nic se neposílá."
+en.recipients = "The only recipient is Igor's brother Pavel. He gets only a private notice that contact with Igor cannot be verified and the cause is unknown. The notice does not say that Igor failed to answer, nor where he is. The plan has no document and gives nobody access or authority. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Okno skončí jako neznámé: prokazatelně fungovalo méně cest, než plán potřebuje, nebo o nich chybí hlášení. Igorův plán pro takový stav zvolil soukromé upozornění bratrovi. Výpadek přitom nikdy nepočítá jako ticho."
+en.defense.trigger = "The window ends unknown: fewer ways verifiably worked than the plan needs, or reports on them are missing. For such a state Igor's plan chose a private notice to his brother. It never counts the outage as silence."
+cs.defense.evidence = ["Hlášení o stavu každé cesty za celé okno 2 dnů", "Žádná platná odpověď na tuto výzvu", "Shoda dvou ze tří serverů na stejném stavu"]
+en.defense.evidence = ["A report on the state of each way for the whole 2-day window", "No valid answer to this challenge", "Two of three nodes agreeing on the same state"]
+cs.defense.refused = "Odpověď podepsaná cizím klíčem, kód k jiné výzvě nebo odpověď z jiného cyklu se odmítne a nic nezavře. Podvrh ale ani nic nezmění: okno, které je neznámé, zůstane neznámé a upozornění řekne totéž."
+en.defense.refused = "An answer signed with a stranger's key, a code for another challenge or an answer from another cycle is refused and closes nothing. Nor does a forgery change anything: a window that is unknown stays unknown, and the notice says the same."
+cs.defense.unknown = "Neznámý stav není ticho. Upozornění pro něj smí říct jen to, že kontakt nejde ověřit, nikdy že výzva zůstala bez odpovědi. Když o cestách nepřijde žádné hlášení, okno se rozhodne až hodinu po svém konci. Když se servery neshodnou, plán se zastaví. Výpadek není důkaz útoku ani nehody."
+en.defense.unknown = "An unknown state is not silence. The notice for it may say only that contact cannot be verified, never that a check-in was missed. When no report on the ways comes in, the window is decided only an hour after it closes. When the nodes do not agree, the plan pauses. An outage is no proof of an attack or an accident."
+cs.defense.recovery = "Igorova platná odpověď na kterékoli cestě v okně cyklus zavře a nikdo se nic nedozví. Upozornění nemá ochrannou lhůtu: po shodě serverů odejde a plán ho nemá čím vzít zpět. Další krok je pak na Igorovi a na Pavlovi."
+en.defense.recovery = "A valid answer from Igor on any way within the window closes the cycle, and nobody is told anything. The notice has no hold: once the nodes agree it goes, and the plan has nothing to call it back with. The next step is then up to Igor and Pavel."
+cs.defense.withheld = ["Kde Igor je a proč se neozval: plán to neví a netvrdí", "Jakékoli tvrzení, že Igor nereagoval nebo že se mu něco stalo", "Žádný dokument, heslo ani přístup", "Obsah hlášení o výpadcích a odmítnuté pokusy"]
+en.defense.withheld = ["Where Igor is and why he did not answer: the plan does not know and claims nothing", "Any claim that Igor failed to answer or that anything happened to him", "Any document, password or access", "The content of the outage reports and the rejected attempts"]
+
+[[use_case]]
+id = "provider-blocked"
+slug_cs = "blokace-poskytovatele"
+slug_en = "a-blocked-provider"
+scenario = "defense-provider-blocked"
+rules = ["safe-path-to-action", "node-agreement", "hold-and-stand-down"]
+features = ["escalation-grace", "separate-effect-conditions", "simulator"]
+defense.code = "D18"
+defense.group = "resilience"
+defense.purpose = "bundle_handover"
+defense.trigger = "outage"
+defense.photo = "defense-provider-blocked"
+defense.refused = "defense-provider-blocked-refused"
+defense.also = ["defense-provider-blocked-unclear"]
+cs.title = "Blokace poskytovatele: když předání selže"
+en.title = "A blocked provider: when a delivery fails"
+cs.description = "Když dopravce nahlásí, že předání selhalo, plán nic neopakuje naslepo. Pošle jen to, co Radmila předem podepsala jako zálohu: tutéž složku jen právničce."
+en.description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+cs.situation = "Radmila se 7 dní neozve, i když všechny tři cesty k ní fungovaly. Dva ze tří přátel podepíšou, že ji nezastihli, servery se shodnou a uplyne 24hodinová ochranná lhůta. Předání složky právničce a redaktorovi pak dopravce nahlásí jako neúspěšné."
+en.situation = "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed."
+cs.outcome = "Hned po hlášení plán použije zálohu, kterou Radmila podepsala: tutéž složku dostane jen právnička a za 10 minut je předání potvrzené. Redaktor z tohoto běhu nedostane nic. Všechno je jen simulace."
+en.outcome = "Right after the report the plan uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated."
+cs.actors = ["Radmila (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)", "Příjemci: právnička a redaktor", "Dopravce zpráv (simulovaný)"]
+en.actors = ["Radmila (a made-up character)", "Her friends Ana, Ben and Cyril", "The plan's three nodes (simulated)", "Recipients: her lawyer and her editor", "The message carrier (simulated)"]
+cs.inputs = ["Výzva každých 14 dní třemi cestami, na odpověď 7 dní", "Důkaz, že všechny tři cesty celé okno fungovaly", "Dva podpisy přátel „nezastihl/a jsem ji“ do 3 dnů", "Shoda dvou ze tří serverů a 24hodinová ochranná lhůta", "Hlášení dopravce do jednoho dne od předání: předání selhalo"]
+en.inputs = ["A challenge every 14 days in three ways, 7 days to answer", "Proof that all three ways worked for the whole window", "Two friends' signed \"I could not reach her\" within 3 days", "Two of three nodes agreeing, and a 24-hour hold", "The carrier's report within one day of the release: the delivery failed"]
+cs.exceptions = [["answers-in-time", "Radmila odpoví během 7denního okna", "Cyklus se zavře a nikdo nic nedostane"], ["stands-down-in-hold", "Radmila během ochranné lhůty podepíše odvolání", "Předání se zruší a záloha se nepoužije"], ["forged-stand-down", "Odvolání podepíše cizí klíč", "Odvolání se odmítne; předání proběhne a po selhání dostane složku jen právnička"], ["one-friend", "Podepíše jen jeden přítel", "Podpisů je málo: plán se zastaví a nic se nepředá"], ["ways-unverified", "U dvou ze tří cest chybí hlášení o stavu", "Neznámý stav: plán se zastaví, přátele neosloví a nic se nepředá"], ["unclear-delivery", "Dopravce neumí říct, jestli předání prošlo", "Zapíše se nejasné doručení: nic se nepošle znovu, záloha se nepoužije a plán čeká na doklad"], ["stand-down-after-start", "Radmila podepíše odvolání až po předání, ještě před hlášením o selhání", "Předání už proběhlo a platí; po selhání se záloha nepoužije"]]
+en.exceptions = [["answers-in-time", "Radmila answers within the 7-day window", "The cycle closes and nobody receives anything"], ["stands-down-in-hold", "Radmila signs a stand-down during the hold", "The release is cancelled and the fallback is not used"], ["forged-stand-down", "A stand-down is signed with a stranger's key", "The stand-down is rejected; the release goes ahead and after the failure only her lawyer gets the dossier"], ["one-friend", "Only one friend signs", "Too few signatures: the plan pauses and nothing is released"], ["ways-unverified", "Two of the three ways have no health reports", "Unknown: the plan pauses, asks no friends and releases nothing"], ["unclear-delivery", "The carrier cannot say whether the delivery went through", "An unclear delivery is recorded: nothing is sent again, the fallback is not used and the plan waits for evidence"], ["stand-down-after-start", "Radmila signs a stand-down only after the release, before the failure is reported", "The release has happened and stands; after the failure the fallback is not used"]]
+cs.recipients = "Primární předání míří na právničku a redaktora: jediná vymyšlená složka bez skutečného obsahu, jejíž otisk je zapsaný v podepsaném plánu. Záloha smí poslat jen tutéž složku a jen části příjemců, tady právničce. Nikdo nedostane přístup, heslo ani pravomoc. Když dopravce neumí říct, jestli předání prošlo, nic se znovu neposílá. Dnes je to simulace a nic se neposílá."
+en.recipients = "The primary release is addressed to her lawyer and her editor: one made-up dossier with no real content, whose digest is written into the signed plan. The fallback may send only the same dossier and only to part of the recipients, here her lawyer. Nobody gets access, a password or authority. When the carrier cannot say whether a delivery went through, nothing is sent again. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Hlášení dopravce, že předání selhalo, nebo že jeho výsledek není jasný. Samotné předání spustí až ověřené ticho, podpisy přátel, shoda serverů a uplynulá ochranná lhůta."
+en.defense.trigger = "The carrier's report that a delivery failed, or that its result is unclear. The release itself starts only after verified silence, the friends' signatures, the agreement of the nodes and a hold that has run out."
+cs.defense.evidence = ["Ověřené ticho: všechny tři cesty fungovaly celé okno 7 dnů", "Dva ze tří přátel podepíšou, že Radmilu nezastihli", "Shoda dvou ze tří serverů a uplynulá 24hodinová ochranná lhůta", "Pro zálohu: hlášení dopravce do jednoho dne od předání, že předání selhalo"]
+en.defense.evidence = ["Verified silence: all three ways worked for the whole 7-day window", "Two of three friends sign that they could not reach Radmila", "Two of three nodes agreeing, and a 24-hour hold that has run out", "For the fallback: the carrier's report, within one day of the release, that the delivery failed"]
+cs.defense.refused = "Podpisy přátel nebo odvolání podepsané cizím klíčem se odmítnou a nic nespustí ani nezastaví. Bez platných podpisů přátel se nic nepředá, a tak není ani co zálohovat. Záloha, která by měnila dokument nebo přidávala příjemce, se nikdy nepoužije."
+en.defense.refused = "Friends' signatures or a stand-down signed with a stranger's key are refused and neither start nor stop anything. Without valid friends' signatures nothing is released, so there is nothing for a fallback to follow. A fallback that would change the document or add a recipient never runs."
+cs.defense.unknown = "Když dopravce neumí říct, jestli předání prošlo, engine zapíše nejasné doručení. Nic nepošle znovu, zálohu nepoužije a čeká na doklad, který přinese člověk. Selhání nahlášené později než den po předání zálohu nespustí. Selhání dopravce není důkaz útoku. Neznámý stav cest před předáním plán zastaví."
+en.defense.unknown = "When the carrier cannot say whether the delivery went through, the engine records an unclear delivery. It sends nothing again, does not use the fallback and waits for evidence that a person brings. A failure reported more than a day after the release starts no fallback. A carrier's failure is no proof of an attack. An unknown state of the ways before the release pauses the plan."
+cs.defense.recovery = "Radmilina platná odpověď v okně cyklus zavře. Její podepsané odvolání nebo pozdní podepsaná odpověď do konce ochranné lhůty předání zruší. Odvolání po předání už předání nevezme zpět, ale zálohu zastaví. Předání, které proběhlo, se vzít zpět nedá."
+en.defense.recovery = "A valid answer from Radmila in the window closes the cycle. Her signed stand-down, or a late signed answer up to the end of the hold, cancels the release. A stand-down after the release cannot take the release back, but it stops the fallback. A delivery that has happened cannot be taken back."
+cs.defense.withheld = ["Skutečný obsah: složka je vymyšlená a plán drží jen její otisk", "Ze zálohy nedostane redaktor nic", "Důvody, které přátelé uvedli: plán drží jen jejich otisk", "Žádný přístup, heslo ani pravomoc"]
+en.defense.withheld = ["Real content: the dossier is made up, and the plan holds only its digest", "Her editor gets nothing from the fallback", "The reasons the friends gave: the plan holds only their digest", "Any access, password or authority"]
+
+[[use_case]]
+id = "custodian-pressure"
+slug_cs = "natlak-na-spravce-uschovy"
+slug_en = "pressure-on-a-custodian"
+scenario = "defense-custodian-pressure"
+rules = ["node-agreement", "authorized-revision", "hold-and-stand-down"]
+features = ["self-hosting", "encrypted-bundle", "simulator"]
+defense.code = "D19"
+defense.group = "resilience"
+defense.purpose = "bundle_handover"
+defense.trigger = "revocation"
+defense.photo = "defense-custodian-pressure"
+defense.refused = "defense-custodian-pressure-refused"
+cs.title = "Nátlak na správce úschovy: práh se nesnižuje"
+en.title = "Pressure on a custodian: the threshold does not drop"
+cs.description = "Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních."
+en.description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+cs.situation = "Správce serveru A Zdeňkovi řekne, že na něj někdo tlačí. Hodinu po začátku cyklu Zdeněk podepíše odvolání jeho klíče. Pak se 7 dní neozve, i když všechny cesty fungují, a dva ze tří přátel podepíšou, že ho nezastihli."
+en.situation = "The custodian of node A tells Zdeněk that someone is pressing him. An hour after the cycle opens, Zdeněk signs a revocation of his key. Then he does not answer for 7 days, although every way works, and two of three friends sign that they could not reach him."
+cs.outcome = "Potvrzení serveru A se odmítne. Potvrzení serverů B a C počkají, až je pokryjí data o odvoláních, a pak se shodnou. Po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně Jitka, jen v simulaci. Práh dvou ze tří se nesnížil."
+en.outcome = "Node A's acknowledgment is refused. The acknowledgments of nodes B and C wait until revocation data covers them, and then they agree. After a 24-hour hold his colleague Jitka gets the made-up archive, only in a simulation. The threshold of two of three never dropped."
+cs.actors = ["Zdeněk (vymyšlená postava)", "Tři správci, každý se svým serverem A, B a C (simulované)", "Jeho přátelé Ana, Ben a Cyril", "Příjemkyně: kolegyně Jitka"]
+en.actors = ["Zdeněk (a made-up character)", "Three custodians, each with a node A, B and C (simulated)", "His friends Ana, Ben and Cyril", "Recipient: his colleague Jitka"]
+cs.inputs = ["Zdeňkovo podepsané odvolání klíče serveru A, hodinu po začátku cyklu", "Výzva každých 14 dní třemi cestami, na odpověď 7 dní, a důkaz, že cesty fungovaly", "Dva podpisy přátel „nezastihl/a jsem ho“ do 3 dnů", "Úplná data o odvoláních, podepsaná serverem C, která pokrývají každý podpis", "Shoda dvou ze tří serverů s platným klíčem a 24hodinová ochranná lhůta"]
+en.inputs = ["Zdeněk's signed revocation of node A's key, an hour after the cycle opens", "A challenge every 14 days in three ways, 7 days to answer, and proof that the ways worked", "Two friends' signed \"I could not reach him\" within 3 days", "Complete revocation data, signed by node C, that covers every signature", "Two of three nodes with valid keys agreeing, and a 24-hour hold"]
+cs.exceptions = [["two-revoked", "Odvolaný je i server B", "Zbývá jediný platný server a práh se nesníží: žádné kolo se neshodne, plán se zastaví a nic se nepředá"], ["forged-revocation", "Odvolání serveru B podepíše cizí klíč", "Odvolání se odmítne, server B dál platí a se serverem C se shodne"], ["answers-in-time", "Zdeněk odpoví během 7denního okna", "Cyklus se zavře a nikdo nic nedostane"], ["one-friend", "Podepíše jen jeden přítel", "Podpisů je málo: plán se zastaví a nic se nepředá"], ["stands-down-in-hold", "Zdeněk během ochranné lhůty podepíše odvolání předání", "Předání se zruší a Jitka nedostane nic"], ["revocation-data-missing", "Data o odvoláních nepřijdou", "Podpisy přátel čekají a nepočítají se: stav je neznámý, plán se zastaví a nic se nepředá"]]
+en.exceptions = [["two-revoked", "Node B is revoked as well", "One valid node is left and the threshold does not drop: no round agrees, the plan pauses and nothing is handed over"], ["forged-revocation", "A revocation of node B is signed with a stranger's key", "The revocation is rejected, node B still counts and agrees with node C"], ["answers-in-time", "Zdeněk answers within the 7-day window", "The cycle closes and nobody receives anything"], ["one-friend", "Only one friend signs", "Too few signatures: the plan pauses and nothing is handed over"], ["stands-down-in-hold", "Zdeněk signs a stand-down during the hold", "The release is cancelled and Jitka gets nothing"], ["revocation-data-missing", "No revocation data comes in", "The friends' signatures wait and do not count: the state is unknown, the plan pauses and nothing is handed over"]]
+cs.recipients = "Jediná příjemkyně je kolegyně Jitka: vymyšlený archiv bez skutečného obsahu, jehož otisk je zapsaný v podepsaném plánu. Správci serverů v simulaci nemají archiv ani klíč, jen potvrzují stejný stav. Odvolaný správce nemá v plánu žádnou pravomoc. Dnes je to simulace a nic se nepředává."
+en.recipients = "The only recipient is his colleague Jitka: a made-up archive with no real content, whose digest is written into the signed plan. In the simulation the custodians of the nodes hold neither the archive nor a key; they only acknowledge the same state. The revoked custodian has no authority in the plan. Today this is a simulation and nothing is handed over."
+cs.defense.trigger = "Zdeňkovo podepsané odvolání klíče jednoho správce, třeba když mu správce řekne, že je pod tlakem. Odvolání samo nic nepředá: předání dál čeká na ověřené ticho, přátele, data o odvoláních, shodu serverů a ochrannou lhůtu."
+en.defense.trigger = "Zdeněk's signed revocation of one custodian's key, for example after the custodian tells him he is under pressure. The revocation hands nothing over by itself: the release still waits for verified silence, the friends, the revocation data, the agreement of the nodes and the hold."
+cs.defense.evidence = ["Odvolání klíče serveru A podepsané Zdeňkovým klíčem", "Ověřené ticho: všechny tři cesty fungovaly celé okno 7 dnů", "Dva ze tří přátel podepíšou, že Zdeňka nezastihli", "Úplná data o odvoláních od jednoho ze serverů, která pokrývají každý podpis přátel i serverů", "Shoda dvou ze tří serverů s platným klíčem a uplynulá 24hodinová ochranná lhůta"]
+en.defense.evidence = ["A revocation of node A's key, signed with Zdeněk's key", "Verified silence: all three ways worked for the whole 7-day window", "Two of three friends sign that they could not reach Zdeněk", "Complete revocation data from one of the nodes, covering every signature of the friends and the nodes", "Two of three nodes with valid keys agreeing, and a 24-hour hold that has run out"]
+cs.defense.refused = "Odvolání podepsané cizím klíčem se odmítne a správce dál platí. Potvrzení od odvolaného klíče se odmítá po celý zbytek plánu. Práh se nikdy nesníží tak, aby se vešel do těch, kdo zbyli."
+en.defense.refused = "A revocation signed with a stranger's key is rejected, and the custodian still counts. An acknowledgment from a revoked key is rejected for the rest of the plan. The threshold never drops to fit those who are left."
+cs.defense.unknown = "Podpis, který nepokrývají úplná data o odvoláních, čeká a nepočítá se. Když data nepřijdou, je stav neznámý a plán se zastaví. Když zbude méně platných serverů, než kolik žádá práh, žádné kolo se neshodne a po dvou kolech se plán zastaví. Tlak na správce není důkaz, že se Zdeňkovi něco stalo."
+en.defense.unknown = "A signature that complete revocation data does not cover waits and does not count. If the data never comes, the state is unknown and the plan pauses. When fewer valid nodes are left than the threshold asks, no round agrees, and after two rounds the plan pauses. Pressure on a custodian is no proof that anything happened to Zdeněk."
+cs.defense.recovery = "Zdeňkova platná odpověď v okně cyklus zavře. Jeho podepsané odvolání nebo pozdní podepsaná odpověď do konce ochranné lhůty předání zruší. Odvolaný klíč se do tohoto plánu nevrátí a jiného správce může jmenovat jen nová podepsaná verze. Předání, které proběhlo, se vzít zpět nedá."
+en.defense.recovery = "A valid answer from Zdeněk in the window closes the cycle. His signed stand-down, or a late signed answer up to the end of the hold, cancels the release. A revoked key does not come back into this plan, and only a new signed revision can name another custodian. A handover that has happened cannot be taken back."
+cs.defense.withheld = ["Skutečný obsah: archiv je vymyšlený a plán drží jen jeho otisk", "Správci nedostanou archiv ani klíč, jen potvrzují stav", "Kdo na správce tlačil a proč: plán to neví a netvrdí", "Žádný přístup, heslo ani pravomoc"]
+en.defense.withheld = ["Real content: the archive is made up, and the plan holds only its digest", "The custodians get neither the archive nor a key; they only acknowledge the state", "Who pressed the custodian and why: the plan does not know and claims nothing", "Any access, password or authority"]
+
+[[use_case]]
+id = "temporary-delegation"
+slug_cs = "docasne-zastoupeni"
+slug_en = "temporary-delegation"
+scenario = "defense-temporary-delegation"
+rules = ["quorum-of-friends", "node-agreement", "hold-and-stand-down"]
+features = ["trusted-contacts", "escalation-grace", "simulator"]
+defense.code = "D20"
+defense.group = "resilience"
+defense.purpose = "permission_limit"
+defense.trigger = "missed_window"
+defense.photo = "defense-temporary-delegation"
+defense.refused = "defense-temporary-delegation-refused"
+cs.title = "Dočasné zastoupení: pokyny s koncem platnosti"
+en.title = "Temporary delegation: instructions with an end date"
+cs.description = "Když se Teodora prokazatelně neozve, kolegyně Iveta dostane jednu zprávu s ohraničenými pokyny na 14 dní a s tím, kdy skončí. Plán jí nedává žádný přístup ani pravomoc."
+en.description = "When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority."
+cs.situation = "Teodora vede rodinnou truhlářskou dílnu a odjíždí na delší dobu. Na výzvu 7 dní neodpoví, i když všechny tři cesty fungovaly. Ana a Ben podepíšou, že ji nezastihli, a servery A a B se shodnou."
+en.situation = "Teodora runs a family carpentry workshop and is going away for a longer time. She does not answer the challenge for 7 days, although all three ways worked. Ana and Ben sign that they could not reach her, and nodes A and B agree."
+cs.outcome = "Po 24hodinové ochranné lhůtě dostane kolegyně Iveta jedinou zprávu: ohraničené pokyny na 14 dní, které pak skončí, a kontrola se vrátí Teodoře. Dnes jen v simulaci."
+en.outcome = "After a 24-hour hold her colleague Iveta gets one message: bounded instructions for 14 days, after which they end and control returns to Teodora. Only simulated today."
+cs.actors = ["Teodora (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři servery plánu (simulované)", "Příjemkyně: kolegyně Iveta"]
+en.actors = ["Teodora (a made-up character)", "Her friends Ana, Ben and Cyril", "The plan's three nodes (simulated)", "Recipient: her colleague Iveta"]
+cs.inputs = ["Výzva každých 14 dní třemi cestami, na odpověď 7 dní", "Důkaz, že všechny tři cesty celé okno fungovaly", "Dva podpisy přátel „nezastihl/a jsem ji“ do 3 dnů", "Shoda dvou ze tří serverů a 24hodinová ochranná lhůta", "Text zprávy zapsaný v podepsaném plánu, s koncem platnosti po 14 dnech"]
+en.inputs = ["A challenge every 14 days in three ways, 7 days to answer", "Proof that all three ways worked for the whole window", "Two friends' signed \"I could not reach her\" within 3 days", "Two of three nodes agreeing, and a 24-hour hold", "The text of the message, written into the signed plan, ending after 14 days"]
+cs.exceptions = [["answers-in-time", "Teodora odpoví během 7denního okna", "Cyklus se zavře a Iveta nedostane nic"], ["late-answer", "Teodora pozdě, ale ještě během ochranné lhůty, podepíše odpověď v Gitu", "Zpráva se zruší a Iveta nedostane nic"], ["late-code", "Teodora odpoví během ochranné lhůty jen kódem z SMS", "Kód po konci okna nic nezastaví, protože ho spočítá každý, kdo má plán; Iveta po lhůtě dostane pokyny (simulace)"], ["stands-down-in-hold", "Teodora během ochranné lhůty podepíše odvolání", "Zpráva se zruší a Iveta nedostane nic"], ["forged-stand-down", "Odvolání podepíše cizí klíč", "Odvolání se odmítne a Iveta po lhůtě dostane pokyny (simulace)"], ["one-friend", "Podepíše jen jeden přítel", "Podpisů je málo: plán se zastaví a Iveta nedostane nic"], ["nodes-unreachable", "Žádný server není dostupný ani v jednom ze dvou kol", "Shoda nevznikne: plán se zastaví a Iveta nedostane nic"]]
+en.exceptions = [["answers-in-time", "Teodora answers within the 7-day window", "The cycle closes and Iveta gets nothing"], ["late-answer", "Late, but still during the hold, Teodora signs an answer in Git", "The message is cancelled and Iveta gets nothing"], ["late-code", "During the hold Teodora answers only with the code from a text message", "A code after the window stops nothing, because anyone holding the plan can compute it; after the hold Iveta gets the instructions (simulated)"], ["stands-down-in-hold", "Teodora signs a stand-down during the hold", "The message is cancelled and Iveta gets nothing"], ["forged-stand-down", "A stand-down is signed with a stranger's key", "The stand-down is rejected, and after the hold Iveta gets the instructions (simulated)"], ["one-friend", "Only one friend signs", "Too few signatures: the plan pauses and Iveta gets nothing"], ["nodes-unreachable", "No node can be reached in either of the two rounds", "No agreement: the plan pauses and Iveta gets nothing"]]
+cs.recipients = "Jediná příjemkyně je kolegyně Iveta. Dostane jedinou zprávu, jejíž text je zapsaný v podepsaném plánu: ohraničené pokyny na 14 dní, potom skončí a kontrola se vrací Teodoře. Plán jí nedává heslo, klíč, přístup ani pravomoc a konec platnosti sám nevynucuje. Dnes je to simulace a nic se neposílá."
+en.recipients = "The only recipient is her colleague Iveta. She gets one message whose text is written into the signed plan: bounded instructions for 14 days, after which they end and control returns to Teodora. The plan gives her no password, key, access or authority, and it does not enforce the end date itself. Today this is a simulation and nothing is sent."
+cs.defense.trigger = "Marně uplynulé okno 7 dnů na cestách, které prokazatelně fungovaly, a po něm podpisy přátel a shoda serverů. Zmeškané okno samo nic neříká o tom, proč Teodora mlčí."
+en.defense.trigger = "A 7-day window that passed without an answer on ways shown to work, followed by the friends' signatures and the agreement of the nodes. The missed window by itself says nothing about why Teodora is silent."
+cs.defense.evidence = ["Ověřené ticho: všechny tři cesty fungovaly celé okno 7 dnů", "Dva ze tří přátel podepíšou, že Teodoru nezastihli", "Shoda dvou ze tří serverů a uplynulá 24hodinová ochranná lhůta bez odvolání"]
+en.defense.evidence = ["Verified silence: all three ways worked for the whole 7-day window", "Two of three friends sign that they could not reach Teodora", "Two of three nodes agreeing, and a 24-hour hold that ran out without a stand-down"]
+cs.defense.refused = "Odvolání nebo odpověď podepsaná cizím klíčem se odmítne: zprávu nezastaví a nic nespustí. Změněný text pokynů nebo jiný příjemce by porušil podpis plánu a plán by se zastavil."
+en.defense.refused = "A stand-down or an answer signed with a stranger's key is rejected: it does not stop the message and starts nothing. Changed instructions or another recipient would break the plan's signature, and the plan would pause."
+cs.defense.unknown = "Když nejde ověřit, že cesty fungovaly, okno skončí jako neznámé a plán se zastaví. Když se servery ve dvou kolech neshodnou, plán se zastaví také. Iveta v obou případech nedostane nic."
+en.defense.unknown = "When it cannot be shown that the ways worked, the window ends unknown and the plan pauses. When the nodes do not agree in two rounds, the plan pauses too. In both cases Iveta gets nothing."
+cs.defense.recovery = "Teodořina odpověď v okně cyklus zavře. Její podepsané odvolání nebo pozdní odpověď podepsaná v Gitu do konce ochranné lhůty zprávu zruší; pozdní kód z SMS ne. Pokyny platí jen 14 dní a pak se kontrola vrací Teodoře. Ten konec ale hlídají lidé, ne program."
+en.defense.recovery = "An answer from Teodora in the window closes the cycle. Her signed stand-down, or a late answer signed in Git up to the end of the hold, cancels the message; a late code from a text message does not. The instructions last 14 days only, and then control returns to Teodora. But people keep that end, not a program."
+cs.defense.withheld = ["Hesla, klíče a přístupy do účtů dílny", "Jakákoli pravomoc nad rámec textu pokynů", "Proč Teodora mlčí: plán to neví a netvrdí", "Důvody, které přátelé uvedli: plán drží jen jejich otisk"]
+en.defense.withheld = ["The passwords, keys and access to the workshop's accounts", "Any authority beyond the text of the instructions", "Why Teodora is silent: the plan does not know and claims nothing", "The reasons the friends gave: the plan holds only their digest"]
+
+# --- defensive scenarios D01-D20 (I0402): end ---

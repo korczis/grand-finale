@@ -377,3 +377,24 @@ en = "Unauthorized revision: pause"
 id = "plan.invalid"
 cs = "Neplatný plán: pauza"
 en = "Invalid plan: pause"
+
+[[label]]
+id = "principal.revoked"
+cs = "Klíč dotyčného je odvolaný: ticho nic nedokazuje, pauza"
+en = "The principal's key is revoked: silence proves nothing, pause"
+
+[[label]]
+id = "duress.track_"
+match = "prefix"
+cs = "Zapečetěná stopa odpovědi pod nátlakem: kde skončila"
+en = "The duress reply's sealed track: where it ended"
+
+[[label]]
+id = "evidence.ignored.sos_not_routed"
+cs = "Žádost o pomoc, kterou plán nikam nevede: nic nemění"
+en = "A call for help the plan routes nowhere: changes nothing"
+
+[[label]]
+id = "invariant.class_boundary"
+cs = "Hranice tříd účinku: akce odmítnuta"
+en = "Effect class boundary: action refused"

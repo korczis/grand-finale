@@ -1,0 +1,154 @@
+# A blocked provider: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš si, kdo musí balík dostat, i když první předání selže.",
+  "Drž zálohu u stejného dokumentu a u menšího okruhu příjemců, nikdy většího.",
+  "Řekni každému příjemci, jestli je v záloze a co znamená druhá kopie.",
+  "Zjisti, jak tvůj poskytovatel hlásí selhané a jak nejasné doručení, a jak rychle.",
+  "Pusť si v simulaci selhané i nejasné předání a porovnej je vedle sebe.",
+]
+en.checklist = [
+  "Write down who must get the bundle even if the first delivery fails.",
+  "Keep the fallback to the same document and to fewer recipients, never more.",
+  "Tell each recipient whether they are in the fallback, and what a second copy means.",
+  "Find out how your provider reports a failed delivery and an unclear one, and how fast.",
+  "Play the failed delivery and the unclear one in the simulation, side by side.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Selhání, které se neopakovalo"
+en.title = "A failure that was not repeated"
+cs.body = """
+Rozhodující řádek přijde 10 minut po začátku předání. Simulovaný dopravce hlásí, že složka pro Radmilinu právničku a redaktora neprošla. Mnoho systémů by to teď prostě zkusilo znovu, a pak zase, dokud by něco neprošlo. Tenhle plán nic takového neudělá. Hledá v podepsaném plánu jedinou věc: zálohu, kterou Radmila určila a podepsala dřív, než cokoli z toho začalo.
+
+Záloha, kterou najde, je úmyslně úzká. Jmenuje tutéž složku se stejným otiskem obsahu a jen jednoho ze dvou příjemců, právničku. Plán nesmí nikoho přidat, změnit dokument ani si vybrat jinou cestu po svém. Záloha navíc platí jen pro selhání nahlášené do jednoho dne od předání. Právě to dělá ze zálohy bezpečný krok, a ne další hádání.
+
+Běh tak končí jedním předáním, které dopravce potvrdil, a jedním člověkem, který nedostal nic. Minuty mezi oběma hlášeními uvidíš v [simulaci tohoto běhu](simulation:provider-blocked).
+"""
+en.body = """
+The decisive line comes 10 minutes after the release starts. The simulated carrier reports that the dossier for Radmila's lawyer and editor did not get through. Many systems would now simply try again, and then again, until something passed. This plan does nothing of the kind. It looks in the signed plan for one thing only: a fallback that Radmila named and signed before any of this began.
+
+The fallback it finds is narrow on purpose. It names the same dossier with the same content digest, and only one of the two recipients, her lawyer. The plan may not add anyone, change the document or pick another route of its own. The fallback also holds only for a failure reported within one day of the release. That is what makes a fallback a safe step rather than one more guess.
+
+So the run ends with one delivery the carrier acknowledged and one person who got nothing. You can see the minutes between the two reports in the [simulation of this run](simulation:provider-blocked).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč se plán k předání vůbec dostal"
+en.title = "Why the plan reached a release at all"
+cs.body = """
+Dřív než se plán zeptal dopravce, musel projít stejnými branami jako každé předání:
+
+- **Ověřené ticho.** Všechny tři cesty k Radmile fungovaly celé okno 7 dnů a odpověď nepřišla.
+- **Přátelé.** [Eskalace s ochrannou dobou](feature:escalation-grace) oslovila Anu, Bena a Cyrila. Ana podepsala po dni, Ben za 6 hodin po ní.
+- **Servery.** Dva ze tří serverů se shodly do hodiny, jak žádá [shoda serverů](rule:node-agreement).
+- **Lhůta.** Pak běželo 24 hodin, ve kterých by jediný Radmilin podpis všechno zastavil.
+
+Každá z těch bran patří k [bezpečné cestě k účinku](rule:safe-path-to-action). Validátor ji zkontroluje před spuštěním plánu a engine znovu ověří cestu, kterou běh opravdu prošel. Záloha žádnou vlastní cestu nemá. Visí na stejné akci, za stejnými branami, takže chyba dopravce nikdy neotevře zkratku.
+
+Proč jen právnička? Protože to Radmila podepsala. Plán neposuzuje, který příjemce je důležitější. Kdyby Radmila zálohu neurčila, plán by po selhání neposlal nic dalšího.
+"""
+en.body = """
+Before the plan asked any carrier, it had to pass the same gates as every release:
+
+- **Verified silence.** All three ways to Radmila worked for the whole 7-day window, and no answer came.
+- **The friends.** [Escalation with a grace period](feature:escalation-grace) asked Ana, Ben and Cyril. Ana signed after a day, and Ben 6 hours after her.
+- **The nodes.** Two of three nodes agreed within the hour, as [node agreement](rule:node-agreement) requires.
+- **The hold.** Then 24 hours ran, in which one signature from Radmila would have stopped everything.
+
+Each of those gates belongs to a [safe path to an effect](rule:safe-path-to-action). The validator checks it before the plan runs, and the engine checks again the path the run really took. The fallback has no path of its own. It hangs on the same action, behind the same gates, so a carrier error never opens a shortcut.
+
+Why the lawyer alone? Because that is what Radmila signed. The plan does not judge which recipient matters more. Had Radmila named no fallback, the plan would have sent nothing more after the failure.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co viděla právnička, redaktor a Radmila"
+en.title = "What the lawyer, the editor and Radmila saw"
+cs.body = """
+Právnička dostala jednu složku přes zálohu a záznam ukazuje, že ji za 10 minut potvrdila. Nedozvěděla se, že první pokus selhal, ani proč. Složka je vymyšlená a plán drží jen její otisk, takže ani v jednom pokusu nemohlo uniknout nic skutečného.
+
+Redaktor z tohoto běhu nedostal nic. To je cena zálohy, kterou Radmila zvolila. Jestli se k jeho poskytovateli první pokus aspoň zčásti dostal, nikdo neví. Dopravce řekl, že selhal, a plán mu nevěří víc, než řekl. Když je redaktor pro Radmilu stejně důležitý jako právnička, patří to do plánu, ne do rukou dopravce.
+
+Radmila neviděla nic, protože běh proběhl, zatímco mlčela. Ana, Ben a Cyril viděli jen žádost o potvrzení a o složce nevěděli nic. Podobný příběh z druhé strany vypráví stránka pro [novináře](audience:journalists). Samotný [simulovaný účinek](guide:effect-simulated) má vlastní stránku.
+"""
+en.body = """
+Her lawyer got one dossier through the fallback, and the record shows that she acknowledged it 10 minutes later. She did not learn that the first attempt had failed, nor why. The dossier is invented, and all the plan keeps of it is a digest, so nothing real could have leaked in either attempt.
+
+Her editor got nothing from this run. That is the price of the fallback Radmila chose. Whether the first attempt got even partly into the editor's mailbox, nobody knows. The carrier said it failed, and the plan believes no more than it was told. If the editor matters to Radmila as much as the lawyer, the place to say so is the plan, not the carrier.
+
+Radmila saw nothing, because the run took place while she was silent. Ana, Ben and Cyril saw only the request to confirm and knew nothing of the dossier. The page for [journalists](audience:journalists) tells a related story from the other side. The [simulated effect](guide:effect-simulated) itself has a page of its own.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby dopravce neřekl nic jasného"
+en.title = "If the carrier had said nothing clear"
+cs.body = """
+Jedna změna ukončí běh jinak už na konci. Dopravce neumí říct, jestli složka prošla. Engine pak zapíše nejasné doručení a tím skončí. Nic nepošle znovu a zálohy se nedotkne. Poslat tutéž složku podruhé někomu, kdo ji možná už má, není oprava. Engine čeká na doklad, který přinese člověk. Tenhle běh má na stránce vlastní řádek, hned vedle odmítnutého.
+
+Odmítnutý běh této stránky začne dřív. Podpisy Any a Bena v něm nesedí, protože je udělal cizí klíč. Plán je odmítne, shoda přátel nevznikne a plán se zastaví. Nic se nepředá, takže není ani co zálohovat. Záloha nikdy nenahradí brány před předáním.
+
+Jiná změna je sama Radmila. Kdyby během lhůty podepsala [odvolání](guide:stand-down), předání by se zrušilo a záloha by se nepoužila. Kdyby ho podepsala až po předání, ještě než přišlo hlášení o selhání, předání by platilo, ale záloha by se už nepoužila. Odvolání podepsané cizím klíčem by se odmítlo. Pravidlo o [ochranné lhůtě a odvolání](rule:hold-and-stand-down) jí dává poslední slovo jen s jejím vlastním klíčem.
+
+Ještě před tím vším stojí cesty. Kdyby u dvou ze tří cest chybělo hlášení o stavu, okno by skončilo jako neznámé a nikoho by se plán neptal. Stejnou opatrnost u důvěrného dokumentu ukazuje příběh o [důvěrném balíku](use_case:confidential-bundle).
+"""
+en.body = """
+One change ends the run differently at its very end. The carrier cannot say whether the dossier got through. The engine then records an unclear delivery and stops there. It sends nothing again and does not touch the fallback. Sending the same dossier a second time to someone who may already have it is no repair. The engine waits for evidence that a person brings. That run has its own row on this page, next to the refused one.
+
+The refused run of this page turns earlier. In it, the signatures of Ana and Ben do not fit, because a stranger's key made them. The plan refuses them, the friends' quorum is not met and the plan pauses. Nothing is released, so there is nothing for a fallback to follow. A fallback never replaces the gates before a release.
+
+Another change is Radmila herself. Had she signed a [stand-down](guide:stand-down) during the hold, the release would have been cancelled and the fallback never used. Had she signed it only after the release, before the failure was reported, the release would stand, but no fallback would follow. A stand-down signed with a stranger's key would have been refused. The rule of the [hold and the stand-down](rule:hold-and-stand-down) gives her the last word only with her own key.
+
+Before all of that come the ways. Had two of the three ways had no health reports, the window would have ended unknown and the plan would have asked nobody. The same care with a confidential document is shown in the story of a [confidential bundle](use_case:confidential-bundle).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si zvolit vlastní zálohu"
+en.title = "How to choose your own fallback"
+cs.body = """
+Nejdřív se zeptej, kdo musí balík dostat, i když se něco rozbije. To je tvoje záloha. Může to být jen část původních příjemců a jen tentýž dokument. Nového člověka ani zkrácenou verzi tak neoslovíš. Když potřebuješ jedno nebo druhé, je to jiná akce s vlastními podmínkami. [Oddělené podmínky pro každý účinek](feature:separate-effect-conditions) jsou zatím jen návrh a jeden běh dnes končí prvním účinkem.
+
+Pak mysli na dopravce. Selhání, které dopravce nahlásí jasně a včas, zálohu pustí. Když ho nahlásí později než den po předání, záloha se už nespustí. Nejasný výsledek všechno zastaví, dokud to někdo neprověří. Když tvůj poskytovatel odpovídá často mlhavě nebo pozdě, záloha ti pomůže málokdy. Pak raději vyber příjemce, u kterých jde [předání soukromého dokumentu](connector:private-document-handover) spolehlivě potvrdit.
+
+Nakonec vysvětli příjemcům, co záloha znamená. Právnička může dostat složku sama a má vědět, co s ní. Redaktor nemusí dostat nic a má vědět proč. Obojí rozebírá lekce o [příjemci a kontrole](lesson:recipient-and-control). Svou vlastní verzi si vyzkoušej v [simulátoru](feature:simulator), než se na ni spolehneš.
+
+A ještě jedna věc: záloha nenahrazuje rozhovor. Když se Radmila vrátí a zjistí, že redaktor nedostal nic, může mu napsat sama. Plán za ni nikomu nic nevysvětluje a o selhání nikoho neinformuje. Co se stalo, si každý přečte jen v záznamu, pokud ho má.
+"""
+en.body = """
+First ask who must get the bundle even when something breaks. That is your fallback. It can only be a part of the original recipients, and only the same document. You cannot use it to add a new person or to send a shorter version. If you need either, it is a different action with its own conditions. [Separate conditions for each effect](feature:separate-effect-conditions) are only a design so far, and today one run ends at its first effect.
+
+Then think about the carrier. A failure the carrier reports clearly and in time lets the fallback run. If it reports the failure more than a day after the release, the fallback no longer starts. An unclear result stops everything until someone checks. If your provider often answers vaguely or late, the fallback will rarely help you. Then rather choose recipients for whom the [handover of a private document](connector:private-document-handover) can be confirmed reliably.
+
+Last, explain to your recipients what a fallback means. Your lawyer may get the dossier alone and should know what to do with it. Your editor may get nothing and should know why. Both are discussed in the lesson on the [recipient and control](lesson:recipient-and-control). Try your own version in the [simulator](feature:simulator) before you rely on it.
+
+One more thing: a fallback does not replace a conversation. If Radmila comes back and finds that her editor got nothing, she can write to him herself. The plan explains nothing to anyone on her behalf and informs nobody of the failure. What happened can be read only in the record, by whoever has it.
+"""
+
+[[question]]
+cs.q = "Může právnička dostat složku dvakrát?"
+en.q = "Can the lawyer get the dossier twice?"
+cs.a = "Může se to stát a tahle verze netvrdí opak. Když první předání dopravce potvrdí pozdě, zatímco už běží záloha, engine zapíše, že složka prošla dvakrát. Nic neskrývá. Řekni právničce předem, že druhá kopie téže složky není nová zpráva."
+en.a = "It can happen, and this version does not claim otherwise. If the carrier acknowledges the first delivery late, while the fallback is already running, the engine records that the dossier went through twice. It hides nothing. Tell your lawyer beforehand that a second copy of the same dossier is not a new message."
+
+[[question]]
+cs.q = "Proč to plán prostě nezkusí ještě jednou?"
+en.q = "Why does the plan not simply try once more?"
+cs.a = "Protože další pokus je jen odhad. Po jasném selhání má plán jedinou podepsanou odpověď, totiž zálohu. Po nejasném výsledku nemá žádnou, a tak čeká. Posílat tutéž složku dokola, dokud něco neprojde, by předalo rozhodnutí tomu, kdo ovládá dopravce."
+en.a = "Because another attempt is only a guess. After a clear failure the plan has one signed answer, the fallback. After an unclear result it has none, so it waits. Sending the same dossier again and again until something passes would hand the decision to whoever controls the carrier."
+
+[[question]]
+cs.q = "Znamená zablokovaný poskytovatel, že mě někdo napadl?"
+en.q = "Does a blocked provider mean that someone is attacking me?"
+cs.a = "Samo o sobě ne. Dopravce selže z mnoha obyčejných důvodů a plán selhání zapíše jako fakt o doručení, ne jako znamení útoku. Když máš důvod tušit víc, zapiš si ho mimo plán a řekni to právničce. Plán ten závěr za tebe neudělá."
+en.a = "Not by itself. A carrier fails for many ordinary reasons, and the plan records a failure as a fact about the delivery, not as a sign of an attack. If you have reason to suspect more, write it down outside the plan and tell your lawyer. The plan will not draw that conclusion for you."
+
+[[question]]
+cs.q = "Posílá se dnes doopravdy něco?"
+en.q = "Is anything really sent today?"
+cs.a = "Ne. Z této verze neodchází nic: dopravce, složka i oba příjemci existují jen v simulaci a každý skutečný adaptér je vypnutý. Prověřit si můžeš pořadí rozhodnutí a přesné příjemce dřív, než bude existovat jakýkoli skutečný kanál."
+en.a = "No. Nothing leaves this version: the carrier, the dossier and both recipients exist only in the simulation, and every real adapter is switched off. What you can check is the order of the decisions and the exact recipients, before any real channel exists."

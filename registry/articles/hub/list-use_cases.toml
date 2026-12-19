@@ -67,6 +67,13 @@ cs.body = """
 - [Dva Maini blízcí dostanou upozornění](use_case:evening-walk). Přátel se plán neptá a ochranná lhůta tu není.
 - [Jonas se do jedné nevrátí z vyjížďky](use_case:ride-without-a-return) a o upozornění rozhodne sedm minut mezi dvěma podpisy.
 
+**Obranné scénáře D01 až D20.** Plán tu nic nepozná sám. Vychází z domluvené odpovědi, žádosti o pomoc, podpisu nebo ověřeného ticha a všechno je jen simulované:
+
+- Osobní ochrana: [Ivana pošle odpověď pro nátlak](use_case:blackmail), [Dominik požádá o pomoc](use_case:intimate-image-blackmail), [Vašek odpoví pod nátlakem](use_case:duress-reply), [Kristýna se nevrátí ze schůzky](use_case:risky-meeting), [za Hynkem stojí dva přátelé](use_case:detention), [Nikola si vede deník](use_case:stalking) a [Pavla odchází z domova](use_case:safe-departure).
+- Důkazy: [Radkův text pro redakci](use_case:journalist-under-pressure), [Bohdanin balík pro advokáta](use_case:whistleblower), [Šimonův archiv](use_case:evidence-destruction) a [Irenina výpověď](use_case:threatened-witness).
+- Identity a přístupy: [Vanda je nucena ochranu vypnout](use_case:forced-disable), [Emě zabaví telefon](use_case:seized-phone), [Leošův převzatý účet](use_case:account-takeover), [Miroslavův rizikový kontakt](use_case:compromised-contact) a [Věřina podvržená ujištění](use_case:forged-reassurance).
+- Provozní odolnost: [Igor je odříznutý od spojení](use_case:cut-off), [Radmilin poskytovatel selže](use_case:provider-blocked), [Zdeňkův správce je pod tlakem](use_case:custodian-pressure) a [Teodora předá práci na čas](use_case:temporary-delegation).
+
 Nejvíc prozradí dvojice. Jana a Petra projdou stejným ověřením a rozdíl udělá jediný podpis na konci. Vítovi i Amiře se nepovede první kolo serverů, jenže Amiře se síť vrátí. Pozor na Petřiny podvrhy a Tomášovy automaty. Plán se tam nezastavil kvůli nim, jen je nezapočítal. Zastavil se, protože nepodepsal žádný přítel. Kdyby dva přátelé podepsali, že se s nimi nespojili, běh by pokračoval k serverům i s hromadou podvrhů za zády.
 
 Poučná je i dvojice Klára a Klára. Pozdní odpověď platila, předčasné odvolání ne. Dřív tedy neznamená bezpečněji: plán počítá jen to, co patří k cyklu, který už běží.
@@ -96,6 +103,13 @@ en.body = """
 - [Amira's servers agree at the second attempt](use_case:recovery-after-outage), once the network is whole again.
 - [Two people close to Mai get a notice](use_case:evening-walk). The plan asks no friends and there is no hold.
 - [Jonas is not back from his ride by one](use_case:ride-without-a-return), and seven minutes between two signatures decide about the notice.
+
+**The defensive scenarios D01 to D20.** Here the plan detects nothing by itself. It starts from an agreed reply, a request for help, a signature or verified silence, and all of it is simulated:
+
+- Personal protection: [Ivana sends the duress reply](use_case:blackmail), [Dominik asks for help](use_case:intimate-image-blackmail), [Vašek replies under duress](use_case:duress-reply), [Kristýna does not come back from a meeting](use_case:risky-meeting), [two friends stand behind Hynek](use_case:detention), [Nikola keeps a diary](use_case:stalking) and [Pavla leaves home](use_case:safe-departure).
+- Evidence: [Radek's text for the newsroom](use_case:journalist-under-pressure), [Bohdana's bundle for counsel](use_case:whistleblower), [Šimon's archive](use_case:evidence-destruction) and [Irena's statement](use_case:threatened-witness).
+- Identities and access: [Vanda is pressed to switch protection off](use_case:forced-disable), [Ema's phone is seized](use_case:seized-phone), [Leoš's account is taken over](use_case:account-takeover), [Miroslav's contact is at risk](use_case:compromised-contact) and [Věra gets forged reassurances](use_case:forged-reassurance).
+- Operational resilience: [Igor is cut off](use_case:cut-off), [Radmila's provider fails](use_case:provider-blocked), [Zdeněk's custodian is under pressure](use_case:custodian-pressure) and [Teodora hands her work over for a while](use_case:temporary-delegation).
 
 Pairs tell you the most. Jana and Petra pass the same checks, and one signature at the end makes all the difference. For Vít and Amira alike the first round of servers fails, but Amira gets her network back. Be careful with Petra's forgeries and Tomáš's automatic tools. They are not what stopped the plan, it merely did not count them. It stopped because no friend signed. Had two friends signed that they could not make contact, the run would have gone on to the servers, forgeries and all.
 

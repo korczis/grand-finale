@@ -1,0 +1,150 @@
+# A safe departure: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Plán spusť sama nebo sám, na zařízení, které používáš jen ty.",
+  "Vyber okno s rezervou na zdržení po cestě.",
+  "Řekni pomocníkům, co by zpráva říkala a co nikdy neřekne.",
+  "Domluvte se, kdo komu zavolá, kdyby zpráva přišla, a kdo zůstane na příjmu.",
+  "Kód si jednou vyzkoušej v simulaci ještě před dnem odchodu, ať víš, jak výzva vypadá.",
+]
+en.checklist = [
+  "Start the plan yourself, on a device that only you use.",
+  "Pick a window with room to spare for delays on the way.",
+  "Tell your helpers what a notice would say and what it never says.",
+  "Agree who calls whom if a notice comes, and who stays reachable.",
+  "Rehearse the code once in the simulation before the day you leave, so the challenge looks familiar.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Jedna věta v deset večer"
+en.title = "One sentence at ten in the evening"
+cs.body = """
+O tomhle běhu se rozhodne v devět večer. Tehdy skončí dvanáctihodinové okno, které Pavla dostala na potvrzení smluveného bodu, a odpověď v něm není. Plán ví ještě jednu věc: zprávy o všech třech cestách k Pavle jsou úplné a pokrývají celé okno. E-mail, SMS i Git po celý den fungovaly. Kdyby Pavla odpověděla, odpověď by k plánu došla.
+
+Teprve tohle z ticha dělá ověřené ticho. Plán nepočítá ticho tam, kde nejde ukázat, že cesta fungovala. Zvenku nejde vybitý telefon nebo rozbitou bránu odlišit od člověka, který neodpovídá. [Ticho, které nejde ukázat, není ticho](rule:unknown-is-not-silence). Pavlin plán potřebuje jednu prokázanou cestu ze tří a dostal všechny tři.
+
+Ověřené ticho přesto nic nevysvětluje. Neříká, že se Pavle něco stalo. Říká jen, že plán od ní nedostal odpověď, ačkoli k ní cesty vedly. Proto zpráva pro Danu a Luboše říká tak málo: spojení se nenavázalo a důvod nikdo nezná.
+"""
+en.body = """
+This run is decided at nine in the evening. That is when the twelve-hour window Pavla had to confirm the agreed checkpoint closes, with no answer in it. The plan knows one more thing: the reports on all three ways to Pavla are complete and cover the whole window. E-mail, text messages and Git all worked through the day. Had Pavla answered, her answer would have reached the plan.
+
+Only that turns silence into verified silence. The plan does not count silence where it cannot show that a way worked. From the outside, a phone with a flat battery or a failed gateway cannot be told apart from someone who does not answer. [Silence that cannot be shown is no silence](rule:unknown-is-not-silence). Pavla's plan needs one proven way out of three, and it got all three.
+
+Even so, verified silence explains nothing. It does not say that something happened to Pavla. It says only that the plan got no answer from her while the ways to her worked. That is why the notice to Dana and Luboš says so little: no contact, and no known cause.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl krok za krokem"
+en.title = "What the plan knew, step by step"
+cs.body = """
+V devět ráno se otevřel cyklus a výzva odešla třemi cestami. Pavla měla 12 hodin. Plán nesledoval, kam jde, kudy jede ani s kým, a mezitím se na nic neptal. Čekal na jednu [vědomou odpověď](rule:deliberate-confirmation), třeba kód z SMS. Každou odpověď by [ověřil](feature:evidence-verification): správný kód, správný cyklus, platnost, která nevypršela. Proč na každé z těch věcí záleží, vysvětluje stránka o [vazbě odpovědi na jednu výzvu](rule:evidence-binding). Nepřišlo nic.
+
+Ve 21:00 plán zprávy přečetl. Všechny tři cesty měly úplnou zprávu za celé okno, a tak zapsal ověřené ticho. Co takový zápis znamená, ukazuje stránka o [zavřeném okně](guide:window-closed). Ani pak nejednal sám. Nechal tři servery plánu porovnat důkazy. Ve 22:00 se shodly servery A a B a třetí už potřeba nebyl. Ochranná lhůta je nulová, protože zpráva nic nepředává, a tak upozornění vzniklo ve stejnou chvíli.
+
+Stojí za to říct, co plán neudělal. Pavle už žádnou další otázku neposlal a nikoho nepověřil, aby po ní pátral. Další výzva by jinak přišla za 14 dní, jako u každého [pravidelného potvrzování](feature:regular-challenges). Odeslaná zpráva ale plán ukončí.
+"""
+en.body = """
+At nine in the morning the cycle opened and the challenge left on three ways. Pavla had 12 hours. The plan did not watch where she went, by which route or with whom, and asked nothing in between. It waited for one [deliberate answer](rule:deliberate-confirmation), such as the code from a text message. It would have [verified](feature:evidence-verification) any answer: the right code, the right cycle, a validity that had not run out. Why each of these matters is explained on the page about [tying an answer to one challenge](rule:evidence-binding). Nothing came.
+
+At 21:00 the plan read the reports. All three ways had a complete report for the whole window, so it recorded verified silence. What such a record means is set out on the page about a [closed window](guide:window-closed). Even then it did not act alone. It had the plan's three nodes compare their evidence. At 22:00 nodes A and B agreed, and the third was no longer needed. The hold is zero, because the notice hands nothing over, so the notice was made in the same minute.
+
+It is worth saying what the plan left undone. It sent Pavla no further question, and it put nobody on her trail. Otherwise the next challenge would have come in 14 days, as with any [regular check-in](feature:regular-challenges). A notice that went out ends the plan, though.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co se pomocníci dozvěděli a co ne"
+en.title = "What the helpers learned, and what they did not"
+cs.body = """
+Dana a Luboš dostali jedinou větu o tom, že se plán s Pavlou nespojil, a bez důvodu. Víc [simulované upozornění](guide:effect-simulated) neobsahuje. Věděli den a časové okno, protože jim to Pavla řekla sama. Neznali trasu, místo, kam jde, ani chvíli, kdy odešla. Nic z toho v plánu není, a proto to z něj nemůže uniknout. Co udělají dál, si s Pavlou domluvili předem. Plán jim nic nenařizuje a nikoho za ně nevolá.
+
+Ana, kterou v jiném příběhu plán prosí o potvrzení, vidí svou stranu takové prosby na stránce pro [rodinu a přátele](audience:family-friends). Dana a Luboš o nic potvrzovat nemuseli. Jejich role je jen přečíst větu a udělat, na čem se dohodli.
+
+Sama Pavla od plánu nedostala nic. O tom, že jedná, jí nedá vědět. Člověk, od kterého odešla, z plánu neviděl nic: plán nikomu dalšímu nic neposílá a nic nezveřejňuje. Jestli si doma někdo dřív všiml, že Pavla má plán, to plán říct neumí. Zůstane po tom jen záznam: konec okna, úplné zprávy o cestách a souhlas dvou serverů.
+"""
+en.body = """
+Dana and Luboš got a single sentence saying the plan had lost touch with Pavla, with no reason given. The [simulated notice](guide:effect-simulated) holds nothing else. They knew the day and the time window, because Pavla told them herself. They did not know the route, the place she was going, or the moment she left. None of that is in the plan, so none of it can slip out. What they do next, they agreed with Pavla beforehand. The plan orders them nothing and calls nobody on their behalf.
+
+Ana, whom a plan asks for a confirmation in another story, sees her side of such a request on the page for [family and friends](audience:family-friends). Dana and Luboš did not have to confirm anything. Their part is only to read the sentence and do what they agreed.
+
+Pavla herself got nothing from the plan. It does not tell her that it is acting. The person she left saw nothing from the plan: it sends nobody else anything and publishes nothing. Whether someone at home had noticed earlier that Pavla keeps a plan, the plan cannot say. What remains is a record: the end of the window, the complete reports on the ways and the consent of two nodes.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby smluvený bod dopadl jinak"
+en.title = "If the checkpoint had gone another way"
+cs.body = """
+Nejčastější konec je ten nejobyčejnější. Pavla odpoledne opíše kód z SMS, plán odpověď přijme a cyklus se zavře jako potvrzený. Dana a Luboš se nic nedozvědí, protože nebylo co. Tenhle běh je na stránce připnutý zvlášť, hned vedle odmítnutého.
+
+Jakmile okno skončí, kód z SMS nepomůže, neboť ho dokáže spočítat i ten, kdo drží kopii plánu. Kdyby Pavla v půl desáté večer, ještě než zpráva odešla, podepsala odpověď svým klíčem v Gitu, plán by chystanou zprávu zahodil. Pozdní kód z SMS zprávu nezastaví. Jak pozdní odpověď funguje jinde, ukazuje příběh o [pozdní odpovědi](use_case:late-reply).
+
+Odmítnutý běh je těžší. Přijde odpověď vázaná na jinou platnost, a tak ji plán odmítne. Navíc jediná zpráva o SMS říká, že brána celý den nefungovala, a o e-mailu a Gitu zpráva není. Plán neumí ukázat ticho ani odpověď. V deset večer okno skončí v neznámém stavu a plán se [zastaví](guide:plan-paused). Dana a Luboš se nic nedozvědí. Výpadek není důkaz, že se něco stalo.
+
+Zbývá SOS. Kdyby Pavla cestou poslala podepsané SOS, plán by nečekal na konec okna. Dana s Lubošem by brzy dostali jinou větu: Pavla požádala o pomoc. Všechny tyto konce si můžeš přehrát v [simulaci tohoto běhu](simulation:safe-departure) v [simulátoru](feature:simulator).
+"""
+en.body = """
+The most common ending is the most ordinary one. Pavla types in the code from the text message in the afternoon, the plan accepts the answer and the cycle closes as confirmed. Dana and Luboš learn nothing, because there is nothing to tell. That run is pinned on the page on its own, right beside the refused one.
+
+Once the window has closed, the text-message code no longer helps, since anyone with a copy of the plan can work it out. Had Pavla signed an answer with her key in Git at half past nine in the evening, before the notice went out, the plan would have dropped what it was preparing. A late code from a text message does not stop the notice. The story of a [late reply](use_case:late-reply) tells how a late answer works elsewhere.
+
+The refused run is harder. An answer comes that is bound to another expiry, so the plan refuses it. On top of that, the only report on text messages says that the gateway was down all day, and there is no report on e-mail or Git. The plan can show neither silence nor an answer. At ten in the evening the window ends in an unknown state and the plan [pauses](guide:plan-paused). Dana and Luboš are told nothing. An outage is no evidence that something happened.
+
+That leaves the SOS. Had Pavla sent a signed SOS on the way, the plan would not have waited for the end of the window. Dana and Luboš would soon have got a different sentence: Pavla asked for help. You can play all of these endings in the [simulation of this run](simulation:safe-departure) inside the [simulator](feature:simulator).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak naplánovat vlastní odchod"
+en.title = "Planning your own departure"
+cs.body = """
+Plán spusť sama nebo sám, na zařízení, které druhý člověk nepoužívá. Vyber okno, které pokryje celý den s rezervou: 12 hodin se hodí na odchod, který se může zdržet na zastávce nebo ve frontě. Použij kód, který opíšeš rychle, a mezi cestami nech [potvrzení přes SMS](connector:sms-check-in), protože telefon máš u sebe. Když se zdržíš přes konec okna, počítá se už jen podepsaná odpověď.
+
+Řekni pomocníkům, co by zpráva znamenala a co ne. Neříkala by, kde jsi, ani že jsi v nebezpečí, ani kdo by za tím mohl stát. Říkala by jen, že plán s tebou ztratil spojení. Domluvte se, co pak kdo udělá a kdo komu zavolá. Když ti hrozí nebezpečí v tu chvíli, volej [linku tísňového volání](out:emergency-112); plán nikomu nevolá.
+
+Pomocníky vyber podle toho, kdo bude v den odchodu na příjmu, ne podle toho, kdo je ti nejbližší. Dva lidé jsou víc než jeden: když jeden nebude u telefonu, druhý zprávu přečte. Řekni jim, jak dlouho okno trvá, aby věděli, kdy by mohla zpráva přijít, a že její nepřítomnost nic nedokazuje.
+
+Vyzkoušej si to jednou před tím dnem. Co se počítá jako odpověď, vysvětluje téma [potvrzení](topic:confirmation). Dnes je tohle všechno jen simulované. Žádná skutečná zpráva neodejde a jeden běh nemá víc než jeden účinek.
+"""
+en.body = """
+Start the plan yourself, on a device the other person does not use. Choose a window that covers the whole day with room to spare: 12 hours suit a departure that may stall at a bus stop or in a queue. Use a code you can type quickly, and keep the [text-message check-in](connector:sms-check-in) among the ways, since the phone goes with you. If you are delayed past the end of the window, only a signed answer counts.
+
+Tell your helpers what a notice would mean and what it would not. It would not say where you are, nor that you are in danger, nor who might be behind it. It would only tell them that the plan lost contact with you. Agree what each of them does then, and who calls whom. When you feel threatened at this very moment, the [emergency line](out:emergency-112) is the number to call; the plan calls nobody.
+
+Choose helpers by who will be reachable on the day you leave, not by who is closest to you. Two people are better than one: if one is away from the phone, the other reads the notice. Tell them how long the window lasts, so that they know when a notice could come, and that its absence proves nothing.
+
+Rehearse once before the day. What counts as an answer is explained under [confirmation](topic:confirmation). Today all of this is only simulated. No real message leaves, and one run never has more than one effect.
+"""
+
+[[question]]
+cs.q = "Znamená zpráva, že se mi něco stalo?"
+en.q = "Does the notice mean that something happened to me?"
+cs.a = "Ne. Plán tím říká jen, že tvoje odpověď nepřišla, přestože cesty k tobě ukazatelně fungovaly. Proč, to neví nikdo. Pro pomocníky je to podnět ozvat se ti, žádný závěr."
+en.a = "No. The plan is saying only that your answer did not come, although the ways to you demonstrably worked. Why, nobody knows. For your helpers it is a prompt to get in touch with you, not a verdict."
+
+[[question]]
+cs.q = "Uvidí pomocníci, kde jsem?"
+en.q = "Will my helpers see where I am?"
+cs.a = "Ne. Plán nedrží polohu ani trasu a zpráva nenese ani jedno. Pomocníci vědí jen to, co jsi jim sama nebo sám řekl, a od plánu se dozvědí nanejvýš jednu větu: že se s tebou nespojil."
+en.a = "No. The plan holds no location and no route, and a notice carries neither. Your helpers know only what you told them yourself, and from the plan they learn one sentence at most: that it lost contact with you."
+
+[[question]]
+cs.q = "Co když mi cestou vezmou telefon?"
+en.q = "What if my phone is taken away on the way?"
+cs.a = "Odpověď v tu chvíli chybí. Záleží na zprávách o cestách: hlásí-li cesty celé okno provoz, Dana a Luboš po jeho konci a shodě serverů dostanou jednu větu, jako v tomhle běhu. Pokud provoz žádné cesty doložit nejde, plán se zastaví a mlčí. Žádný z obou konců nevysvětluje, co se s tebou stalo."
+en.a = "The answer is simply missing. What follows depends on the reports about the ways: if the ways report as working for the whole window, Dana and Luboš get one sentence once it ends and the nodes agree, as in this run. If no way can be shown to have worked, the plan pauses and stays quiet. Neither ending explains what became of you."
+
+[[question]]
+cs.q = "Může plán zastavit člověk, od kterého odcházím?"
+en.q = "Can the person I am leaving stop the plan?"
+cs.a = "V okně jen tvým kódem nebo klíčem, po jeho konci jen tvým klíčem. Kdo má tvůj telefon odemčený, může odpovědět za tebe a v odpovědi nic neukáže, kdo ji napsal. Proto plán netvrdí, že pozná nátlak. Telefon měj zamčený a kód si nech pro sebe."
+en.a = "Within the window only with your code or your key, after it only with your key. If someone holds your phone unlocked, they can answer for you, and nothing in the answer shows who wrote it. So the plan makes no claim to recognise pressure. Keep the phone locked and the code to yourself."
+
+[[question]]
+cs.q = "Odejde dnes skutečně nějaká zpráva?"
+en.q = "Does any real message go out today?"
+cs.a = "Ne. Dnes je všechno jen simulované a každý skutečný adaptér je nečinný. Jeden běh má nanejvýš jeden účinek a zpráva pro Danu a Luboše v tomhle běhu nikam neodešla."
+en.a = "No. Today all of it is simulated, and every real adapter is inert. One run has at most one effect, and the notice to Dana and Luboš in this run went nowhere."
