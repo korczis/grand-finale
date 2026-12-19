@@ -13,6 +13,7 @@
 use crate::eval::{evaluate_with, Request, Trace};
 use gf_model::canonical::sha256_tagged;
 use gf_model::crypto::{response_code, sign_statement, test_signing_key};
+use gf_model::proofs;
 use gf_model::time::{format_instant, parse_instant, parse_span, Instant};
 use gf_model::validate::{validate, Report};
 use gf_model::*;
@@ -507,7 +508,10 @@ fn materialize(
         let (mut nonce, mut purpose, _, mut expires_at) = challenge(cycle)
             .ok_or_else(|| Missing::Request(format!("no challenge was issued in cycle {cycle}")))?;
         let mut stmt_digest = digest.to_string();
-        let mut signer = principal.clone();
+        // The principal answers, or the response key the channel names (ADR 0020).
+        let chan = plan.channel(channel);
+        let answering = plan.answering(channel).to_string();
+        let mut signer = answering.clone();
         let mut ev_cycle = cycle;
         match tamper {
             None => {}
@@ -516,10 +520,12 @@ fn materialize(
             Some("wrong_expiry") => expires_at = "2099-01-01T00:00:00Z".into(),
             Some("wrong_digest") => stmt_digest = sha256_tagged(b"another plan revision"),
             Some("wrong_key")
-                if plan.channel(channel).map(|c| c.proof) != Some(ResponseProof::Signature) =>
+                if chan
+                    .map(|c| c.proof)
+                    .is_none_or(|p| p == ResponseProof::Code) =>
             {
                 return Err(Missing::Invalid(format!(
-                    "tamper wrong_key needs a signature channel; {channel} carries a code"
+                    "tamper wrong_key needs a channel answered with a key; {channel} carries a code"
                 )));
             }
             Some("wrong_key") => signer = "key.attacker".into(),
@@ -534,11 +540,22 @@ fn materialize(
             &purpose,
             &nonce,
             channel,
-            &principal,
+            &answering,
             &expires_at,
         );
-        let proof = match plan.channel(channel).map(|c| c.proof) {
-            Some(ResponseProof::Code) => response_code(&st),
+        let proof = match chan.map(|c| (c, c.proof)) {
+            Some((_, ResponseProof::Code)) => response_code(&st),
+            Some((
+                c,
+                ResponseProof::Webauthn | ResponseProof::Eip191 | ResponseProof::GitCommit,
+            )) => {
+                // The key of the answering verifier's algorithm, held by the signer: the person's
+                // passkey, wallet or git, or an attacker's of the same kind.
+                let algorithm = plan
+                    .verifier(&answering)
+                    .map_or("", |v| v.algorithm.as_str());
+                proofs::sign_test(algorithm, &signer, c, &st).unwrap_or_default()
+            }
             _ => sign_statement(&test_signing_key(&signer), &st),
         };
         let proof = if tamper == Some("bad_proof") {
@@ -551,7 +568,7 @@ fn materialize(
             cycle: ev_cycle,
             nonce,
             purpose,
-            verifier: principal.clone(),
+            verifier: answering,
             expires_at,
             proof,
         })

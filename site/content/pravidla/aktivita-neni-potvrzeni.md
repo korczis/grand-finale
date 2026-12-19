@@ -213,8 +213,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.ignored.activity_is_not_confirmation",'
-text = "crates/gf-engine/src/eval.rs:1052"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1052"
+text = "crates/gf-engine/src/eval.rs:1057"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1057"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -255,8 +255,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.rejected.automated_link_fetch",'
-text = "crates/gf-engine/src/eval.rs:1038"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1038"
+text = "crates/gf-engine/src/eval.rs:1043"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1043"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -316,8 +316,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:779"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L779"
+text = "crates/gf-engine/src/eval.rs:784"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L784"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -326,13 +326,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.rejected.automated_link_fetch"
-text = "crates/gf-engine/src/eval.rs:1038"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1038"
+text = "crates/gf-engine/src/eval.rs:1043"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1043"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.ignored.activity_is_not_confirmation"
-text = "crates/gf-engine/src/eval.rs:1052"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1052"
+text = "crates/gf-engine/src/eval.rs:1057"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1057"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -340,7 +340,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2533 · funkcí: 38"
+text = "řádků: 2538 · funkcí: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -712,10 +712,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 779
+line = 784
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L779"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L784"
 
 [extra.enforced.test]
 line = 60

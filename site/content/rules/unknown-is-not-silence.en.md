@@ -794,8 +794,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.unknown_observation",'
-text = "crates/gf-engine/src/eval.rs:1173"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1173"
+text = "crates/gf-engine/src/eval.rs:1178"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1178"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -916,8 +916,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.elapsed_healthy",'
-text = "crates/gf-engine/src/eval.rs:1162"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1162"
+text = "crates/gf-engine/src/eval.rs:1167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1167"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1015,8 +1015,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_outage",'
-text = "crates/gf-engine/src/eval.rs:531"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L531"
+text = "crates/gf-engine/src/eval.rs:543"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L543"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1046,8 +1046,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"pause.silence_withdrawn",'
-text = "crates/gf-engine/src/eval.rs:554"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L554"
+text = "crates/gf-engine/src/eval.rs:566"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L566"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1077,8 +1077,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.late_outage.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2080"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2080"
+text = "crates/gf-engine/src/eval.rs:2085"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2085"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1129,8 +1129,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn settled(&self, channels: &[String], from: Instant, to: Instant) -> Option<Settled>"
-text = "crates/gf-engine/src/eval.rs:743"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L743"
+text = "crates/gf-engine/src/eval.rs:748"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L748"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -1160,28 +1160,28 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_outage"
-text = "crates/gf-engine/src/eval.rs:531"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L531"
+text = "crates/gf-engine/src/eval.rs:543"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L543"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "pause.silence_withdrawn"
-text = "crates/gf-engine/src/eval.rs:554"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L554"
+text = "crates/gf-engine/src/eval.rs:566"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L566"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/src/eval.rs:1162"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1162"
+text = "crates/gf-engine/src/eval.rs:1167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1167"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/src/eval.rs:1173"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1173"
+text = "crates/gf-engine/src/eval.rs:1178"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1178"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.late_outage.after_effect"
-text = "crates/gf-engine/src/eval.rs:2080"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2080"
+text = "crates/gf-engine/src/eval.rs:2085"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2085"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -1189,7 +1189,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2533 · functions: 38"
+text = "lines: 2538 · functions: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1822,10 +1822,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 743
+line = 748
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L743"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L748"
 
 [extra.enforced.test]
 line = 112

@@ -491,8 +491,8 @@ source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn response_statement("
-text = "crates/gf-model/src/evidence.rs:209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+text = "crates/gf-model/src/evidence.rs:210"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -509,7 +509,7 @@ label = "Soubor"
 source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 271 · funkcí: 8"
+text = "řádků: 272 · funkcí: 8"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1054,10 +1054,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 209
+line = 210
 name = "response_statement"
 path = "crates/gf-model/src/evidence.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
 
 [extra.enforced.test]
 line = 60

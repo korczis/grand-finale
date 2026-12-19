@@ -30,7 +30,8 @@
 
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
-use gf_model::crypto::{response_code, verify_statement};
+use gf_model::crypto::verify_statement;
+use gf_model::proofs;
 use gf_model::time::{
     format_instant, format_span, parse_instant, parse_span, Instant, HEALTH_SETTLE, HOUR,
 };
@@ -42,6 +43,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const TRACE_SCHEMA: &str = "grand-finale.trace/v1";
 pub const MAX_CYCLES: u32 = 520;
+/// The rejection code of a late response made with a response key (ADR 0020): a passkey, a wallet
+/// or an SSH key answers inside the window, and its answer after the window stands no cycle down.
+pub const RESPONSE_KEY_LATE: &str = "response_key_cannot_stand_down";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Event {
@@ -493,7 +497,9 @@ impl<'p> Ev<'p> {
 
     /// A stand-down by the principal after the answer window: a valid signed cancel, or a valid
     /// response to this cycle's challenge that arrived late. `Err` carries a rejection code for a
-    /// cancel that does not verify.
+    /// cancel that does not verify, and for a late response made with a response key: such a key
+    /// answers inside the window and signs no cancellation (ADR 0020), so its late answer stops
+    /// nothing, and the trace says so.
     fn stand_down(
         &self,
         cycle: u32,
@@ -506,12 +512,18 @@ impl<'p> Ev<'p> {
                     "the principal's signed stand-down for this cycle",
                 )
             })),
-            Evidence::Response { .. } => {
+            Evidence::Response { verifier, .. } => {
                 let ok = self
                     .challenges
                     .values()
                     .any(|ch| self.check_response(cycle, ch, ch.expires, ev).is_ok());
-                ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))
+                if !ok {
+                    None
+                } else if *verifier != self.plan.principal.verifier {
+                    Some(Err(RESPONSE_KEY_LATE.into()))
+                } else {
+                    Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))
+                }
             }
             _ => None,
         }
@@ -659,13 +671,18 @@ impl<'p> Ev<'p> {
             return;
         }
         let rule = format!("evidence.rejected.{code}");
+        let detail = if code == RESPONSE_KEY_LATE {
+            "a response key answers inside the window only: its late answer stands no cycle down"
+        } else {
+            "cancellation does not verify for this cycle"
+        };
         self.ev(
             at,
             Some(cycle),
             Some(node),
             "rejected",
             &rule,
-            "cancellation does not verify for this cycle",
+            detail,
             Some(seq),
         );
     }
@@ -692,7 +709,8 @@ impl<'p> Ev<'p> {
         if !ch.channels.contains(channel) {
             return Err("channel_not_challenged".into());
         }
-        if verifier != &self.plan.principal.verifier {
+        // The principal answers, or the response key the channel names (ADR 0020).
+        if verifier != self.plan.answering(channel) {
             return Err("not_principal".into());
         }
         if *c != cycle {
@@ -718,21 +736,8 @@ impl<'p> Ev<'p> {
             expires_at,
         );
         let chan = self.plan.channel(channel).ok_or("unknown_channel")?;
-        match chan.proof {
-            ResponseProof::Code => {
-                if proof != &response_code(&st) {
-                    return Err("bad_code".into());
-                }
-            }
-            ResponseProof::Signature => {
-                let pk = &self
-                    .plan
-                    .verifier(verifier)
-                    .ok_or("unknown_verifier")?
-                    .public_key;
-                verify_statement(pk, &st, proof).map_err(|e| e.code().to_string())?;
-            }
-        }
+        let key = self.plan.verifier(verifier);
+        proofs::verify(key, chan, &st, proof).map_err(|e| e.code().to_string())?;
         Ok(channel.clone())
     }
 

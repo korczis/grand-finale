@@ -35,10 +35,10 @@ def edges : List Edge :=
 
 /-- The plan (signed: the authorization names digest 99). -/
 def plan : Plan :=
-  ⟨1, 1, 10, verifiers, [⟨20, .signature⟩], [30], [⟨31, true⟩], nodes, edges, some ⟨10, 99, 1⟩⟩
+  ⟨1, 1, 10, verifiers, [⟨20, .signature, none⟩], [30], [⟨31, true⟩], nodes, edges, some ⟨10, 99, 1⟩⟩
 
-/-- Verification that accepts exactly signature `1`. -/
-def crypto : Crypto := ⟨fun _ _ sig => sig == 1, fun _ => 0⟩
+/-- Verification that accepts exactly signature `1`, for every kind of proof. -/
+def crypto : Crypto := ⟨fun _ _ sig => sig == 1, fun _ => 0, fun _ _ _ sig => sig == 1⟩
 
 /-- Policies that always fail (none is called by this plan). -/
 def pol : Policies := ⟨fun _ _ _ => none, fun _ _ _ => none, fun _ _ _ => none⟩

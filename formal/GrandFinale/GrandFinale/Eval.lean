@@ -175,9 +175,10 @@ inductive RejectCode
   | unknownChannel | badCode | unknownVerifier | badSignature | notAResponse
   deriving DecidableEq, Repr
 
-/-- `Ev::check_response`, in the engine's order: `channel_not_challenged`, `not_principal`,
-`wrong_cycle`, `wrong_nonce`, `wrong_purpose`, `wrong_expiry`, then the proof (`unknown_channel`,
-`bad_code` on a code channel; `unknown_verifier` or a signature error on a signature channel).
+/-- `Ev::check_response`, in the engine's order: `channel_not_challenged`, `not_principal` (the
+verifier is not the key that answers on the channel), `wrong_cycle`, `wrong_nonce`,
+`wrong_purpose`, `wrong_expiry`, then the proof (`unknown_channel`, `bad_code` on a code channel;
+`unknown_verifier` or a proof error on any other channel, all modelled as `bad_signature`).
 The statement checked binds the plan id, the pinned digest, the cycle, purpose, nonce, channel,
 verifier and expiry. The caller passes the expiry (the window end, or the challenge's own expiry
 for a late stand-down). -/
@@ -185,7 +186,7 @@ def responseCheck (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
     Evidence → Except RejectCode Unit
   | .response channel c nonce purpose verifier exp proof =>
     if !ch.channels.contains channel then .error .channelNotChallenged
-    else if verifier != cfg.plan.principal then .error .notPrincipal
+    else if verifier != cfg.plan.answering channel then .error .notPrincipal
     else if c != k then .error .wrongCycle
     else if nonce != ch.nonce then .error .wrongNonce
     else if purpose != ch.purpose then .error .wrongPurpose
@@ -197,10 +198,10 @@ def responseCheck (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
       | some chan =>
         match chan.proof with
         | .code => if proof == cfg.crypto.code st then .ok () else .error .badCode
-        | .signature =>
+        | kind =>
           match cfg.plan.verifier? verifier with
           | none => .error .unknownVerifier
-          | some v => if cfg.crypto.verify v.pk st proof then .ok () else .error .badSignature
+          | some v => if cfg.crypto.proves kind v.pk st proof then .ok () else .error .badSignature
   | _ => .error .notAResponse
 
 /-- The response is accepted (`check_response(..).is_ok()`). -/
@@ -212,14 +213,18 @@ def checkResponse (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
 
 /-- `Ev::stand_down`: a valid signed cancel, or a valid (late) response to one of this cycle's
 challenges. `some true` is a stand-down. A copy of an answer that a window accepted is none
-(`Ev::repeats`): whoever holds the old answer could send it again. -/
+(`Ev::repeats`): whoever holds the old answer could send it again. A valid late response made
+with a response key (any key but the principal's) is refused, `some false`
+(`response_key_cannot_stand_down`): such a key answers inside the window and signs no
+cancellation (ADR 0020). -/
 def standDown (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) (e : Entry) :
     Option Bool :=
   match e.ev with
   | .cancel .. => cancelValid cfg k e.ev
-  | .response .. =>
-    if chs.any (fun p => !p.2.hasHeard e && checkResponse cfg k p.2 p.2.expires e.ev)
-    then some true else none
+  | .response _ _ _ _ verifier _ _ =>
+    if chs.any (fun p => !p.2.hasHeard e && checkResponse cfg k p.2 p.2.expires e.ev) then
+      some (verifier == cfg.plan.principal)
+    else none
   | _ => none
 
 /-- `Ev::channel_up_at`: no `down` report covering `t` was received before `t`. One received in that
