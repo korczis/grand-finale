@@ -16,8 +16,9 @@
         </button></li></template>
     </ol>
   </div>
-    {#- On a phone the wrapper is not there, so the bar stays at the bottom of the whole player. -#}
-    <div class="contents lg:col-start-2 lg:row-start-2 lg:sticky lg:top-20 lg:block lg:space-y-3">
+    {#- On a phone the wrapper is not there, so the controls stand right above the drawing
+        (the same order as the drawing, which comes later in the markup). -#}
+    <div class="contents lg:col-start-2 lg:row-start-2 lg:block lg:space-y-3">
   {%- if p_nav %}
   <div class="max-lg:-order-3" x-cloak>
     <label for="case" class="mb-1 block text-base font-medium text-heading">{{ trans(key="how_case_pick", lang=lang) }}</label>
@@ -28,16 +29,7 @@
     </select>
   </div>
   {%- endif %}
-  <div class="order-last sticky bottom-0 z-30 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static lg:p-3 [@media(max-height:500px)]:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
-    <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
-    <div class="flex items-center gap-2 lg:flex-wrap">
-      <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
-      <button type="button" @click="play()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base bg-brand text-white hover:bg-brand-strong" :aria-label="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'" aria-label="{{ trans(key='story_play', lang=lang) }}" data-play-small><span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span></button>
-      <button type="button" @click="go(step + 1)" :disabled="step >= total" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_next', lang=lang) }}">→</button>
-      <button type="button" @click="faster()" class="inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-base border border-default px-2 text-sm font-medium text-heading hover:bg-neutral-secondary-soft" :aria-label="`{{ trans(key='story_speed', lang=lang) }} ${speed}×`" aria-label="{{ trans(key='story_speed', lang=lang) }} 1×" data-speed><span x-text="`${speed}×`">1×</span></button>
-      <input type="range" min="1" :max="total" step="1" :value="step" @input="go(Number($event.target.value))" :style="`--fill:${total > 1 ? (step - 1) / (total - 1) * 100 : 0}%`" class="h-11 min-w-0 flex-1 cursor-pointer lg:basis-full gf-range" aria-label="{{ trans(key='story_scrub', lang=lang) }}" :aria-valuetext="`{{ trans(key='sim_step', lang=lang) }} ${step}, ${offsets[step - 1]}`" data-scrub>
-    </div>
-  </div>
+    <div class="rounded-base border border-default bg-neutral-primary max-lg:-order-1">{% include "gf/parts/controls.html" %}</div>
     <aside class="gf-card min-h-72" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" x-cloak data-narration>
       <template x-if="ready"><div :class="loading && 'opacity-50'">
         <p class="text-sm text-body-subtle"><span x-text="chosen.title" class="font-medium text-heading" data-case-title></span> · {{ trans(key="sim_step", lang=lang) }} <span x-text="step"></span>/<span x-text="total"></span> · <span class="font-mono" x-text="now.offset"></span></p>
