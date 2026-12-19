@@ -763,7 +763,12 @@
             // In a file a value of the wrong kind is only one of the ways not to be a plan.
             const key = e.code === 'schema' ? 'schema_file' : e.code;
             const said = this.word(`issue_${key}`, e.message);
-            this.unread = [{ ...e, text: said, where: file.name, line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
+            // The part the engine refused, as the file names it; a step also in the reader's words.
+            const [, i] = /^nodes\[(\d+)\]$/.exec(e.path) || [];
+            const step = (i && JSON.parse(text).nodes[i]) || {};
+            const kind = this.word(`nodename_${step.spec && step.spec.type}`, '');
+            const part = line ? '' : [e.path, kind && `${kind}${step.id ? ` (${step.id})` : ''}`].filter(Boolean).join(' – ');
+            this.unread = [{ ...e, text: said, where: [file.name, part].filter(Boolean).join(', '), line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
             this.errors = `${file.name}: ${said} (${e.code})`;
             return;
           }

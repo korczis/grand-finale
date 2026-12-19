@@ -17,7 +17,7 @@ use crate::evidence::plan_statement;
 use crate::plan::*;
 use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR};
 use algoglyph_kernels::workflow::planner::{topo_order, Binding, PortRef, INPUT_NODE};
-use serde::Serialize;
+use serde::{de::DeserializeOwned, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -108,6 +108,44 @@ pub fn valid_id(s: &str) -> bool {
         })
 }
 
+/// Where a JSON value stopped being a plan. serde says what it met and not where, so every part is
+/// read alone: the place is a part refused for the very reason the whole plan was. Empty when the
+/// reason lies in no part, such as a field the plan lacks or does not know.
+fn refused_at(plan: &Value, reason: &str) -> String {
+    fn is<T: DeserializeOwned>(part: &Value, reason: &str) -> bool {
+        T::deserialize(part).is_err_and(|e| e.to_string() == reason)
+    }
+    fn field<T: DeserializeOwned>(plan: &Value, name: &str, reason: &str) -> Option<String> {
+        is::<T>(plan.get(name)?, reason).then(|| name.to_string())
+    }
+    fn list<T: DeserializeOwned>(plan: &Value, name: &str, reason: &str) -> Option<String> {
+        match plan.get(name)?.as_array() {
+            Some(all) => {
+                let i = all.iter().position(|part| is::<T>(part, reason))?;
+                Some(format!("{name}[{i}]"))
+            }
+            None => field::<Vec<T>>(plan, name, reason),
+        }
+    }
+    let strings = ["schema", "id", "title", "parent_digest"];
+    list::<Node>(plan, "nodes", reason)
+        .or_else(|| list::<Edge>(plan, "edges", reason))
+        .or_else(|| list::<Verifier>(plan, "verifiers", reason))
+        .or_else(|| list::<Channel>(plan, "channels", reason))
+        .or_else(|| list::<Recipient>(plan, "recipients", reason))
+        .or_else(|| list::<Document>(plan, "documents", reason))
+        .or_else(|| list::<Policy>(plan, "policies", reason))
+        .or_else(|| field::<Principal>(plan, "principal", reason))
+        .or_else(|| field::<Option<Authorization>>(plan, "authorization", reason))
+        .or_else(|| field::<u32>(plan, "revision", reason))
+        .or_else(|| {
+            strings
+                .iter()
+                .find_map(|name| field::<String>(plan, name, reason))
+        })
+        .unwrap_or_default()
+}
+
 /// Parse a plan from JSON text, refusing unknown fields, then validate it.
 pub fn parse_and_validate(text: &str) -> (Option<Plan>, Report) {
     let empty = |e: Issue| Report {
@@ -143,7 +181,13 @@ pub fn parse_and_validate(text: &str) -> (Option<Plan>, Report) {
     };
     let plan: Plan = match serde_json::from_value(value.clone()) {
         Ok(p) => p,
-        Err(e) => return (None, empty(issue("schema", "", e.to_string()))),
+        Err(e) => {
+            let reason = e.to_string();
+            return (
+                None,
+                empty(issue("schema", refused_at(&value, &reason), reason)),
+            );
+        }
     };
     let report = validate(&plan);
     (Some(plan), report)

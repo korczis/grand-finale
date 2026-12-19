@@ -320,10 +320,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 629
+line = 661
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L661"
 
 [extra.enforced.test]
 line = 1899

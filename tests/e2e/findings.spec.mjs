@@ -101,15 +101,23 @@ for (const [lang, place, harm, fix] of [
 
     // JSON that is not a plan has no line, and the engine's own message says what it met: a value
     // of another kind, a field that is missing, or one the plan does not know.
-    for (const [file, met] of [
-      ['{"nodes": 1}', /\S/],
-      ['{}', 'missing field'],
-      [JSON.stringify({ ...JSON.parse(before), surprise: 1 }), 'surprise'],
+    const changed = (change) => { const plan = JSON.parse(before); change(plan, plan.nodes.find((n) => n.id === 'window')); return JSON.stringify(plan); };
+    const at = JSON.parse(before).nodes.findIndex((n) => n.id === 'window');
+    const step = `, nodes[${at}] – ${words(lang).nodename_window}`;
+    for (const [file, met, part] of [
+      ['{"nodes": 1}', 'expected a sequence', ', nodes'],
+      ['{}', 'missing field', ''],
+      [changed((plan) => { plan.surprise = 1; }), 'surprise', ''],
+      [changed((plan) => { plan.channels = 1; }), 'expected a sequence', ', channels'],
+      [changed((plan) => { plan.channels[0].surprise = 1; }), 'surprise', ', channels[0]'],
+      [changed((plan, n) => { n.spec.duration = 7; }), 'integer `7`', `${step} (window)`],
+      [changed((plan, n) => { delete n.id; }), 'missing field `id`', step],
+      [changed((plan) => { plan.nodes[at] = null; }), 'null', `, nodes[${at}]`],
     ]) {
       await choose(file);
       await expect(box.locator('[data-issue-engine] code')).toContainText(met);
       p = await parts(page, 'schema');
-      expect(p.where).toBe(`muj-plan.json: ${words(lang).issue_schema_file}`);
+      expect(p.where).toBe(`muj-plan.json${part}: ${words(lang).issue_schema_file}`);
       expect(p.fix).toContain(fix);
       await expect(box.locator('li')).toHaveCount(1);
     }

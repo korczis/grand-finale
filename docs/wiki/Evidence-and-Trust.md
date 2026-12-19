@@ -30,7 +30,10 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
   an entry whose `seq` is not its index (`evidence.rejected.bad_position`), and an entry received
   earlier than the one before it (`evidence.rejected.non_monotonic`).
 - **Duplicates count once.** An entry identical (in GF-CJ1) to an earlier one is ignored as
-  `evidence.duplicate`. A stand-down, an SOS and a health report are the exceptions: they are never counted,
+  `evidence.duplicate`. For an answer, an attestation and an acknowledgment the earlier copy is one
+  that was accepted, or one that the same step has read. One that came before its cycle opened
+  (`evidence.ignored.cycle_not_open`), or that another step refused, silences no copy that comes in
+  time. A stand-down, an SOS and a health report are the exceptions: they are never counted,
   so every copy is read. The earlier stand-down may have come before its cycle opened (scenario
   `early-stand-down`), and the earlier health report before the time it speaks about was over.
 - **Append-only storage.** A stored log accepts only an extension of itself; a log that would
