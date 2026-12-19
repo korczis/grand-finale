@@ -25,11 +25,13 @@ const USAGE: &str = "grand-finale <command>
                                           run a scenario through the evaluator; --state persists
                                           the log, trace and outbox and resumes from them
   evaluate <plan.json> <log.jsonl> <now>  evaluate a log at a virtual instant (JSON trace)
-  check [<scenarios-dir>]                 run every scenario and check its expectation
+  check [<scenarios-dir>] [--json <file>] run every scenario and check its expectation; --json
+                                          also writes the result as grand-finale.scenario-check/v1
   safety simulate <scenario.json> [--session <session.json>] [--json]
                                           replay a safety session (a ride, a walk home): what was
                                           observed, who would be told what, and the trace digest
-  safety check [<safety-dir>]             replay every case of every session and check it
+  safety check [<safety-dir>] [--json <file>]
+                                          replay every case of every session and check it
 
 Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.";
 
@@ -282,7 +284,28 @@ fn say(args: &[String]) -> Result<ExitCode, String> {
     Ok(ExitCode::from(u8::from(!report.ok)))
 }
 
-fn check(dir: &Path) -> Result<ExitCode, String> {
+/// The file `--json <file>` names, and the first argument that is neither the flag nor its value.
+fn json_and_dir<'a>(args: &'a [String], default: &'a str) -> (Option<&'a Path>, &'a Path) {
+    let at = args.iter().position(|a| a == "--json");
+    let json = at.and_then(|i| args.get(i + 1)).map(Path::new);
+    let dir = args
+        .iter()
+        .enumerate()
+        .find(|(i, a)| !a.starts_with("--") && at.is_none_or(|j| *i != j + 1))
+        .map_or(default, |(_, a)| a.as_str());
+    (json, Path::new(dir))
+}
+
+/// Writes what a check found as `grand-finale.scenario-check/v1`: one row per case, with the
+/// file it was read from and what failed. crates/gf-verify reads it into the verification report.
+fn write_check(path: Option<&Path>, set: &str, rows: &[serde_json::Value]) -> Result<(), String> {
+    let Some(path) = path else { return Ok(()) };
+    let doc = serde_json::json!({ "schema": "grand-finale.scenario-check/v1", "set": set, "cases": rows });
+    std::fs::write(path, serde_json::to_string_pretty(&doc).unwrap() + "\n")
+        .map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn check(dir: &Path, json: Option<&Path>) -> Result<ExitCode, String> {
     let mut entries: Vec<PathBuf> = std::fs::read_dir(dir)
         .map_err(|e| format!("{}: {e}", dir.display()))?
         .filter_map(|e| e.ok().map(|e| e.path()))
@@ -290,6 +313,7 @@ fn check(dir: &Path) -> Result<ExitCode, String> {
         .collect();
     entries.sort();
     let mut failed = 0;
+    let mut rows = Vec::new();
     println!(
         "{:<28} {:<10} {:<8} trace digest",
         "scenario", "state", "intents"
@@ -316,7 +340,13 @@ fn check(dir: &Path) -> Result<ExitCode, String> {
         if s.expect.is_none() {
             println!("    no expectation declared");
         }
+        let mut failures = r.failures.clone();
+        if s.expect.is_none() {
+            failures.push("no expectation declared".into());
+        }
+        rows.push(serde_json::json!({ "id": s.id, "file": p.to_string_lossy(), "ok": ok, "failures": failures }));
     }
+    write_check(json, "scenarios", &rows)?;
     println!("{} scenario(s), {failed} failed", entries.len());
     Ok(if failed == 0 {
         ExitCode::SUCCESS
@@ -394,7 +424,7 @@ fn phase(run: &SafetyRun) -> String {
     v.as_str().unwrap_or_default().to_string()
 }
 
-fn safety_check(dir: &Path) -> Result<ExitCode, String> {
+fn safety_check(dir: &Path, json: Option<&Path>) -> Result<ExitCode, String> {
     let mut cases = Vec::new();
     for e in std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
         let folder = e.map_err(|e| e.to_string())?.path();
@@ -412,6 +442,7 @@ fn safety_check(dir: &Path) -> Result<ExitCode, String> {
         return Err(format!("{}: no safety cases", dir.display()));
     }
     let mut bad = 0;
+    let mut rows = Vec::new();
     println!(
         "{:<52} {:<10} {:<6} trace digest",
         "case", "phase", "alerts"
@@ -431,7 +462,10 @@ fn safety_check(dir: &Path) -> Result<ExitCode, String> {
         for f in &run.failures {
             println!("    {f}");
         }
+        let id = format!("{}/{}", session.id, case.id);
+        rows.push(serde_json::json!({ "id": id, "file": p.to_string_lossy(), "ok": ok, "failures": run.failures }));
     }
+    write_check(json, "safety", &rows)?;
     println!("{} case(s), {bad} failed", cases.len());
     Ok(failed(bad))
 }
@@ -503,14 +537,14 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
         Some("safety") if args.get(1).is_some_and(|a| a == "simulate") => {
             safety_simulate(&args[2..])
         }
-        Some("safety") if args.get(1).is_some_and(|a| a == "check") => safety_check(Path::new(
-            args.get(2).map(String::as_str).unwrap_or("fixtures/safety"),
-        )),
-        Some("check") => check(Path::new(
-            args.get(1)
-                .map(String::as_str)
-                .unwrap_or("fixtures/scenarios"),
-        )),
+        Some("safety") if args.get(1).is_some_and(|a| a == "check") => {
+            let (json, dir) = json_and_dir(&args[2..], "fixtures/safety");
+            safety_check(dir, json)
+        }
+        Some("check") => {
+            let (json, dir) = json_and_dir(&args[1..], "fixtures/scenarios");
+            check(dir, json)
+        }
         _ => {
             eprintln!("{USAGE}");
             Ok(ExitCode::from(2))

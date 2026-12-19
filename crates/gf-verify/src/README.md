@@ -24,6 +24,7 @@ Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1`
 | [model.rs](model.rs) | The `grand-finale.verification/v1` contract: what was tested, where, by which producer, with which result, and how complete that evidence is. |
 | [paths.rs](paths.rs) | Source paths from producer output, made repository-relative or refused. |
 | [playwright.rs](playwright.rs) | The Playwright JSON reporter (`reporter: [['json', { outputFile }]]`), read as untrusted data. |
+| [scenarios.rs](scenarios.rs) | The replayed scenarios: `grand-finale check --json` and `grand-finale safety check --json` (`grand-finale.scenario-check/v1`), one row per case, read as data. |
 | [validate.rs](validate.rs) | Whole-report validation and the report's canonical digest. |
 
 <!-- readme-index:end -->
