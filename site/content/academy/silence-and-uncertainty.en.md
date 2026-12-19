@@ -370,8 +370,79 @@ alt = "Timeline (derived from the simulation): Contact outage: unknown, not esca
 label = "Unknown: the observation is incomplete"
 offset = "+7d1h"
 path = "en/simulate/contact-outage/?step=3#s3"
-timeline = "gen/timeline-channel-outage.svg"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Unknown: the observation is incomplete"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+engine_rule = "window.unknown_observation"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.proof.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.proof.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "The plan pauses"
+n = 4
+node = "review"
+node_kind = "pause"
+offset = "+7d1h"
+said = "The plan pauses"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.read_in]]
 path = "en/for/motorcycle-riders/"

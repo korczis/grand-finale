@@ -362,7 +362,6 @@ released = []
 scenario = "timely-confirmation"
 state = "awaiting"
 state_label = "Contact confirmed; the cycle has closed"
-timeline = "gen/timeline-timely-confirmation.svg"
 trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
 worded = "confirmed"
 

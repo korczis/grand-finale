@@ -370,8 +370,79 @@ alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav m
 label = "Neznámý stav: pozorování neúplné"
 offset = "+7d1h"
 path = "simulace/vypadek-kontaktu/?step=3#s3"
-timeline = "gen/timeline-channel-outage.svg"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Neznámý stav: pozorování neúplné"
+waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+engine_rule = "window.unknown_observation"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.proof.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.proof.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "status"
+kind_label = "stav"
+label = "Plán pozastaven"
+n = 4
+node = "review"
+node_kind = "pause"
+offset = "+7d1h"
+said = "Plán pozastaven"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.read_in]]
 path = "pro-koho/motorkari/"

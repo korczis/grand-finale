@@ -48,7 +48,7 @@
 
 <section id="view-timeline" data-view="timeline" x-show="view === 'timeline'" x-cloak :role="'tabpanel'" aria-labelledby="view-timeline-h" class="mt-6">
   <h2 id="view-timeline-h" class="gf-h2">{{ trans(key="view_timeline", lang=lang) }}</h2>
-  <img src="{{ base }}{{ ex.sim.timeline }}" alt="{{ ex.timeline_alt }}" width="960" height="200" loading="lazy" class="mt-4 w-full rounded-base border border-default">
+  {% set tc_steps = ex.steps %}{% set tc_label = ex.timeline_alt %}{% include "gf/parts/timeline_chart.html" %}
   <p class="mt-3 text-base text-body">{{ trans(key="view_timeline_lead", lang=lang) }}</p>
   <div class="mt-4">{% set t_play = false %}{% set t_ids = false %}{% include "gf/parts/timeline.html" %}</div>
 </section>

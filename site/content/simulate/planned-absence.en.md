@@ -669,7 +669,6 @@ released = []
 scenario = "early-stand-down"
 state = "awaiting"
 state_label = "Stopped in time; the cycle has closed"
-timeline = "gen/timeline-early-stand-down.svg"
 trace_digest = "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df"
 worded = "cancelled"
 

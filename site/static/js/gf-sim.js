@@ -72,7 +72,7 @@
        * They ask by an event, because a component nested in this one that called `go` itself would
        * run it against its own `mark` and `now`. */
       hear() {
-        window.addEventListener('gf:go', (ev) => this.go(this.step + ev.detail.by));
+        window.addEventListener('gf:go', (ev) => this.go(ev.detail.n ?? this.step + ev.detail.by));
       },
       /** The step an address asks for: a whole number inside the run, else the nearest one, and
        * then the reader is told (`adjusted`) and the address is put right. */

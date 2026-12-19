@@ -501,7 +501,6 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "maintainer-handover"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
-timeline = "gen/timeline-maintainer-handover.svg"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
 worded = "effected"
 

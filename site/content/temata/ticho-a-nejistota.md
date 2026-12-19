@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 86
+count = 85
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
@@ -401,11 +401,6 @@ title = "Mechanismy a principy"
 
 [[extra.groups]]
 at = "akademie/"
-title = "Akademie"
-
-[[extra.groups.items]]
-description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
-path = "akademie/"
 title = "Akademie"
 
 [[extra.groups.items]]

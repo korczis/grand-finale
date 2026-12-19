@@ -308,8 +308,281 @@ alt = "Timeline (derived from the simulation): Activity is not confirmation"
 label = "The friends' quorum is not met"
 offset = "+10d"
 path = "en/simulate/activity-is-not-proof/?step=13#s13"
-timeline = "gen/timeline-automated-activity.svg"
 title = "Activity is not confirmation"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Evidence rejected (+3h)"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Evidence rejected"
+waiting = "Evidence rejected (+3h)"
+
+[[extra.proof.steps]]
+at = "2027-01-04T12:00:00Z"
+cycle = 0
+detail = "a link fetch on ch.email is automated, not deliberate"
+engine_rule = "evidence.rejected.automated_link_fetch"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "rejected"
+kind_label = "rejected"
+label = "Evidence rejected"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+3h"
+said = "Evidence rejected"
+then = "Activity recorded, confirms nothing"
+waiting = "Activity recorded, confirms nothing (+1d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.proof.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "activity (git_commit) does not answer a challenge"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "ignored"
+kind_label = "ignored"
+label = "Activity recorded, confirms nothing"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+1d"
+said = "Activity recorded, confirms nothing"
+then = "Activity recorded, confirms nothing"
+waiting = "Activity recorded, confirms nothing (+2d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.proof.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "activity (scheduled_social_post) does not answer a challenge"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "ignored"
+kind_label = "ignored"
+label = "Activity recorded, confirms nothing"
+n = 5
+node = "window"
+node_kind = "window"
+offset = "+2d"
+said = "Activity recorded, confirms nothing"
+then = "Activity recorded, confirms nothing"
+waiting = "Activity recorded, confirms nothing (+4d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.proof.steps]]
+at = "2027-01-08T09:00:00Z"
+cycle = 0
+detail = "activity (chain_transaction) does not answer a challenge"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
+kind = "ignored"
+kind_label = "ignored"
+label = "Activity recorded, confirms nothing"
+n = 6
+node = "window"
+node_kind = "window"
+offset = "+4d"
+said = "Activity recorded, confirms nothing"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 7
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
+waiting = "The friends' window ends (+10d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 3)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 8
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
+waiting = "The friends' window ends (+10d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how long to wait for friends"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "The policy set how long to wait for friends"
+then = "Registered friends asked"
+waiting = "The friends' window ends (+10d)"
+
+[extra.proof.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 10
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Registered friends asked"
+then = "The friends' window ends"
+waiting = "The friends' window ends (+10d)"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' window ends"
+n = 11
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "Only you, with a new authorized plan revision"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how many friends must agree"
+n = 12
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The policy set how many friends must agree"
+then = "The friends' quorum is not met"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.proof.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+engine_rule = "quorum.unmet"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The friends' quorum is not met"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.proof.steps.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "The plan pauses"
+n = 14
+node = "review"
+node_kind = "pause"
+offset = "+10d"
+said = "The plan pauses"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.read_in]]
 path = "en/for/away-for-a-while/"
@@ -357,14 +630,24 @@ status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++
 ## Agree on the role
 

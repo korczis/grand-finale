@@ -338,6 +338,11 @@ id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
 title = "Předat přístup nebo obnovu"

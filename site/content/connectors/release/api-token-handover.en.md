@@ -338,6 +338,11 @@ id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
 title = "Hand over access or recovery"

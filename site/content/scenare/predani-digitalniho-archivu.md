@@ -1730,7 +1730,6 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "family-archive-handover"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
-timeline = "gen/timeline-family-archive-handover.svg"
 trace_digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
 worded = "effected"
 

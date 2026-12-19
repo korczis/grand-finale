@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 10
+count = 9
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "rehearsal"
 kind = "topic"
@@ -256,15 +256,6 @@ title = "Simulator with virtual time"
 description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
 path = "en/features/visual-editor/"
 title = "Plan editor"
-
-[[extra.groups]]
-at = "en/academy/"
-title = "Academy"
-
-[[extra.groups.items]]
-description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
-path = "en/academy/rehearse-and-review/"
-title = "Rehearse your plan before you trust it"
 
 [[extra.groups]]
 at = "en/actions/"

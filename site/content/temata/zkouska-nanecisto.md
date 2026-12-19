@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "en/topics/rehearsal/"
 alt_lang = "en"
-count = 10
+count = 9
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "rehearsal"
 kind = "topic"
@@ -256,15 +256,6 @@ title = "Simulátor s virtuálním časem"
 description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
 path = "funkce/vizualni-editor/"
 title = "Editor plánu"
-
-[[extra.groups]]
-at = "akademie/"
-title = "Akademie"
-
-[[extra.groups.items]]
-description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
-path = "akademie/zkouska-a-revize/"
-title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.groups]]
 at = "akce/"
