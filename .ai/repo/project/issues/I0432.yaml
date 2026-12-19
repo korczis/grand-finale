@@ -1,0 +1,40 @@
+id: I0432
+milestone: M008
+title: "The home page leads with one prepared run: a demo before the catalogue, three needs, and a pilot on GitHub"
+slug: home-demo-first
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "The home page is ordered around a visitor's first decision: the hero plays one prepared run; a demonstration shows one plan ending three ways (an answer, a trusted person, a channel outage); how it works comes before the catalogue of stories; three needs group every audience; control over the plan, trust and status follow; the next step is a pilot asked for in a public GitHub issue form; the catalogue, connectors, academy and sections come last."
+why: "An external review of the home page (2026-12-19) found 15 persona cards before any explanation (the explanation measured by the reviewer at about 5357 px down a 1920 x 963 window) and no truthful next step for a future customer. The owner chose a pilot request on GitHub the same day (ADR 0020, AskUserQuestion in session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7)."
+scope:
+  - "registry/site.toml"
+  - "site/landing.toml"
+  - "site/templates/gf/home.html"
+  - "site/static/js/gf-home.js"
+  - "site/static/js/gf-sim.js"
+  - "site/styles/app.css"
+  - "site/language-parity.json"
+  - "xtask/src/home.rs"
+  - "xtask/src/site.rs"
+  - "xtask/src/about.rs"
+  - ".github/ISSUE_TEMPLATE/pilot.yml"
+  - ".github/ISSUE_TEMPLATE/pilot-cs.yml"
+  - "tests/e2e/home-first-decision.spec.mjs"
+  - ".ai/repo/adrs/0020-a-pilot-is-asked-for-on-github.md"
+depends_on: []
+acceptance_criteria:
+  - "The hero's primary button opens the prepared run of registry/site.toml [demo] play and the run plays; its second button leads to the needs"
+  - "The demonstration shows every [demo] variant, all of one plan (cargo xtask gen refuses two plans), one at a time, the choice kept in the address and moved by the arrow keys"
+  - "The sections stand in the order demo, how, needs, control, trust, pilot, stories, in both languages"
+  - "Every audience belongs to exactly one need (cargo xtask gen refuses none or two); a need narrows the catalogue and the address keeps it"
+  - "The pilot links the generated issue form of the reader's language, which offers the home page's needs; the page has no form, field or e-mail"
+  - "No horizontal overflow at 320, 390, 768 and 1440 px in light and dark; every new control is at least 44 px tall"
+validation:
+  - "cargo test -p xtask"
+  - "node scripts/site-build.mjs"
+  - "npx playwright test -c tests/e2e/playwright.config.mjs home-first-decision landing-live landing-dense landing-premium home-navigable partner"
+evidence_required:
+  - "the served commit and the home page checked in a real browser on production at 390 and 1440 px"
+created_at: 2026-12-19
+updated_at: 2026-12-19
