@@ -100,6 +100,13 @@ q = "Why are friends not enough?"
 a = "More than half of the coordinators. The plan check warns about a threshold of half or less, because two separate groups of coordinators could then each go ahead on their own."
 q = "How many acknowledgments should I require?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-coordinator.svg"
+width = 768
+
 [extra.next]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"

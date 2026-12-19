@@ -232,6 +232,13 @@ q = "Vidí provozovatel, co je v dopisech?"
 a = "Hostitel určuje, kdy záznam přijal, takže zdržet ho může. Proto se před účinkem musí nezávislí koordinátoři shodnout na stejném počtu důkazů a tvé odvolání má celou ochrannou lhůtu. Protokol pro skutečně nezávislé koordinátory je zatím návrh."
 q = "Co když provozovatel záznam zdrží nebo zahodí?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-operator.svg"
+width = 768
+
 [extra.next]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"

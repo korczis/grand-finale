@@ -742,6 +742,7 @@ mod tests {
             crumbs: Vec::new(),
             social: None,
             extra: extra.as_object().unwrap().clone(),
+            masthead: None,
             body: String::new(),
         };
         let plans = BTreeSet::from(["plan".to_string(), "plan-walked".to_string()]);

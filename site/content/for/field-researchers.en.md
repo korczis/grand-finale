@@ -324,6 +324,13 @@ path = "en/features/regular-check-ins/"
 text = "Real e-mail, SMS and Git channels are inert."
 title = "Regular check-ins"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-researchers.webp"
+width = 768
+
 [extra.opens]
 label = "Decisions"
 path = "en/use-cases/activity-is-not-proof/?view=decisions"

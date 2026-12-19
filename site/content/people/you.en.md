@@ -235,6 +235,13 @@ path = "en/people/"
 a = "Not on a channel that needs a signature: only an answer signed with your key counts there. On a channel that uses a code (email, SMS), anyone who can read the challenge can answer it. An answer is always bound to this challenge and this cycle. A friend can sign that they reached you, but that is a different kind of evidence with its own rule."
 q = "Can someone else answer a challenge for me?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-principal.svg"
+width = 768
+
 [extra.next]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
