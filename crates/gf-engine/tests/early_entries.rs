@@ -308,8 +308,23 @@ fn an_answer_first_heard_after_its_window_stands_the_cycle_down() {
     );
     let opened = parse_instant(&r.trace.cycles[0].opened_at).unwrap();
     let quiet = (when(&r.trace, "window.elapsed_healthy") + when(&r.trace, "quorum.met")) / 2;
-    let t = with(&p, &r, &[(e, opened - HOUR), (e, quiet)]);
-    assert_eq!(named(&t, &[EARLY, ANSWER, LATE, TWICE]), [EARLY, LATE]);
+    let mut log = r.log.clone();
+    for at in [opened - HOUR, quiet] {
+        let mut copy = e.clone();
+        copy.at = format_instant(at);
+        log.push(copy);
+    }
+    let (t, log) = traced(&p, &r, log);
+    let is = |x: &&LogEntry| matches!(x.evidence, Evidence::Response { .. });
+    let copies: Vec<u64> = log.iter().filter(is).map(|x| x.seq).collect();
+    let said = |seq: u64| {
+        let of = t.events.iter().filter(|x| x.evidence == Some(seq));
+        of.map(|x| x.rule.as_str()).collect::<Vec<_>>()
+    };
+    assert_eq!(
+        (said(copies[0]), said(copies[1])),
+        (vec![EARLY], vec![LATE])
+    );
     assert_eq!(when(&t, LATE), quiet);
     assert_eq!(
         (t.cycles[0].result.as_str(), released(&t)),
