@@ -265,7 +265,8 @@
         // A kind without an accent of its own still paints.
         'background-gradient-stop-colors': [edge, edge, card, card],
       } },
-      { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
+      // The dashes say that the effect is only simulated, so they have to be seen.
+      { selector: 'node.simulated', style: { 'border-style': 'dashed', 'border-color': edge } },
       { selector: 'node.port', style: {
         shape: 'ellipse', width: 7, height: 7, 'background-color': edge, 'border-width': 0,
         label: 'data(text)', color: body, 'font-size': WORDS,
@@ -275,7 +276,7 @@
       } },
       { selector: 'node.port-right', style: { 'text-halign': 'right', 'text-valign': 'top', 'text-margin-x': 3, 'text-margin-y': -1 } },
       { selector: 'node.port-down', style: { 'text-halign': 'center', 'text-valign': 'bottom', 'text-margin-y': 3 } },
-      { selector: 'node.port.open', style: { 'background-color': card, 'border-width': 1.5, 'border-color': edge, opacity: 0.7 } },
+      { selector: 'node.port.open', style: { 'background-color': card, 'border-width': 1.5, 'border-color': edge } },
       { selector: 'edge', style: {
         width: 1.5, 'line-color': edge, 'target-arrow-color': edge, 'target-arrow-shape': 'triangle',
         'arrow-scale': 0.8, 'curve-style': 'straight', 'source-endpoint': 'data(se)',
@@ -285,11 +286,14 @@
         'curve-style': 'segments', 'edge-distances': 'endpoints', 'segment-weights': 'data(weights)',
         'segment-distances': 'data(distances)',
       } },
-      { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.7 } },
+      // Weaker than the usual way, and still 3 to 1 on its ground: it is the way to the safe stop.
+      { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.8 } },
       { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
       { selector: '.dim', style: { opacity: 0.4 } },
+      // The steps a run left out are paler, and their words can still be read.
+      { selector: 'node.node.dim', style: { opacity: 0.65 } },
       // What did not happen stays readable: the reader compares it with what did.
-      { selector: 'node.port.dim', style: { opacity: 0.75 } },
+      { selector: 'node.port.dim', style: { opacity: 0.85 } },
       // Without the grey slab Cytoscape lays over a pressed card.
       { selector: 'node:active', style: { 'overlay-opacity': 0 } },
       { selector: '.far', style: { opacity: 0.3 } },
@@ -326,6 +330,8 @@
       // The newest projection could not be drawn, so the canvas shows an earlier one.
       behind: false,
       hint: false,
+      // The focus came to the drawing by the keyboard, so its keys are shown.
+      keyed: false,
       graph: null,
       selected: null,
       seq: 0,
@@ -589,17 +595,33 @@
         }
         this.pinch = { mid, dist };
       },
+      /** + − 0 and the arrows move the drawing, N and P walk its steps in the order of the text
+       * version, Enter goes to what is said about the chosen one. With Ctrl, Cmd or Alt a key is
+       * the browser's own: Ctrl and + enlarges the page. */
       key(ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.altKey || !this.cy) return;
         const step = 60;
         const act = {
+          n: () => this.walk(1), p: () => this.walk(-1),
+          enter: () => this.selected && this.$refs.about.focus(),
           '+': () => this.zoom(1.25), '=': () => this.zoom(1.25), '-': () => this.zoom(0.8),
-          0: () => this.fit(), ArrowLeft: () => this.cy.panBy({ x: step, y: 0 }),
-          ArrowRight: () => this.cy.panBy({ x: -step, y: 0 }), ArrowUp: () => this.cy.panBy({ x: 0, y: step }),
-          ArrowDown: () => this.cy.panBy({ x: 0, y: -step }),
-        }[ev.key];
+          0: () => this.fit(), arrowleft: () => this.cy.panBy({ x: step, y: 0 }),
+          arrowright: () => this.cy.panBy({ x: -step, y: 0 }), arrowup: () => this.cy.panBy({ x: 0, y: step }),
+          arrowdown: () => this.cy.panBy({ x: 0, y: -step }),
+        }[ev.key.toLowerCase()];
         if (!act) return;
         ev.preventDefault();
         act();
+      },
+      /** Choose the next or previous step, round the end. While a connection is being drawn a
+       * choice would end it, so the walk does nothing then. */
+      walk(by) {
+        if (this.wiring) return;
+        // An imported plan may have no step, or two of one name, which are drawn as one.
+        const ids = [...new Set(this.graph.nodes.map((n) => n.id))];
+        if (!ids.length) return;
+        const at = this.selected ? ids.indexOf(this.selected.id) : by > 0 ? -1 : 0;
+        this.pick(ids[(at + by + ids.length) % ids.length], true, by < 0);
       },
       /** A mouse or pen drag pans, or draws a connection when it starts at an outcome's port; a
        * touch is left to touch(). */
@@ -735,8 +757,8 @@
         if (center) this.cy.animate({ center: { eles: n } }, { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 });
       },
       /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
-       * so a simulation on the page can move to the step on it. */
-      pick(id, center) {
+       * so a simulation on the page can move to the step on it, `back` to an earlier one. */
+      pick(id, center, back = false) {
         // While a connection is drawn, the choice is the step it leads to.
         if (this.wiring) {
           if (this.leads(id)) this.connect(id);
@@ -744,7 +766,7 @@
         }
         // Without the drawing the text version still moves the simulation.
         if (this.cy) this.select(id, center);
-        window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
+        window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id, back } }));
       },
       /** Mark the node the simulation's current step is on and the edge that led to it, and bring
        * the node into view when it is outside the canvas. */

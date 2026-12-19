@@ -1577,6 +1577,67 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     );
 }
 
+/// I0188: a stand-down signed with another key stops nothing, and the trace names it once, whatever
+/// the plan is doing when it arrives: the answer window, the friends' time, a round, the hold, after
+/// the effect, or for a cycle that has not opened. Only the hold used to name it. The run does not
+/// change, and whoever reads the trace in the very second it came sees what stays there.
+#[test]
+fn a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing() {
+    let mut wrong = Vec::new();
+    for id in ["silent-release", "partition-recovery"] {
+        let base = scenario(id);
+        let p = plan(&base.plan);
+        let plain = run(&p, &base).trace;
+        assert_eq!(plain.cycles[0].result, "effected");
+        let mut nodes = std::collections::BTreeSet::new();
+        for minute in (0..parse_span(&base.until).unwrap())
+            .step_by(HOUR as usize)
+            .map(|t| t / 60)
+        {
+            for of_cycle in [0, 1] {
+                let mut s = base.clone();
+                s.events.push(
+                    serde_json::from_value(serde_json::json!({
+                        "do": "cancel", "tamper": "wrong_key", "of_cycle": of_cycle,
+                        "cycle": 0, "after": format!("{minute}m")
+                    }))
+                    .unwrap(),
+                );
+                let r = run(&p, &s);
+                let forged = (r.log.iter())
+                    .find(|e| matches!(e.evidence, Evidence::Cancel { .. }))
+                    .expect("the forged stand-down is in the log");
+                let named: Vec<&Event> = (r.trace.events.iter())
+                    .filter(|e| e.evidence == Some(forged.seq))
+                    .collect();
+                let rules: Vec<&str> = named.iter().map(|e| e.rule.as_str()).collect();
+                let told = match rules[..] {
+                    ["evidence.rejected.signature_mismatch"] => true,
+                    // The hold compares the cycle before the signature.
+                    ["evidence.rejected.wrong_cycle"] => of_cycle == 1,
+                    _ => false,
+                };
+                let case = format!("{id}, for cycle {of_cycle}, at +{minute}m");
+                if !told {
+                    wrong.push(format!("{case}: {rules:?}"));
+                }
+                nodes.extend(named.iter().filter_map(|e| e.node.clone()));
+                if r.trace.cycles[0].path != plain.cycles[0].path {
+                    wrong.push(format!("{case}: the cycle took another path"));
+                }
+                let now = parse_instant(&forged.at).unwrap();
+                let mut log = r.log.clone();
+                log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+                if !r.trace.events.starts_with(&evaluate(&p, &log, now).events) {
+                    wrong.push(format!("{case}: an event read at once moved later"));
+                }
+            }
+        }
+        assert!(nodes.len() >= 3, "{id}: only {nodes:?} named one");
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
 /// Every fixture scenario, and two whose rounds end in a dispute, which no fixture holds: the first
 /// round only, and every round.
 fn runs_with_disputes() -> Vec<(String, Scenario)> {
