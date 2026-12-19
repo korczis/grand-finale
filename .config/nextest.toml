@@ -1,0 +1,20 @@
+# cargo-nextest profiles (ADR 0023). `ci` runs every test to the end and writes JUnit that
+# `cargo xtask verify` reads; the version is pinned in registry/verification.toml.
+[store]
+dir = "target/nextest"
+
+[profile.ci]
+fail-fast = false
+# No retry. `cargo test` never retried, so a test that fails once fails the run; a retry here
+# would turn that red gate into a pass listed as flaky. The adapter still reads retries
+# (flakyFailure, rerunFailure) for a profile that asks for them.
+retries = 0
+# A test still running after 20 minutes is stopped and fails. The run is instrumented for
+# coverage, and on a hosted runner the hour sweeps of gf-engine::semantics ran past 300 s (run
+# 50449622431); `cargo test` had no bound at all, so this bound is new, never a looser old one.
+slow-timeout = { period = "60s", terminate-after = 20 }
+
+[profile.ci.junit]
+path = "junit.xml"
+store-success-output = false
+store-failure-output = true

@@ -6,6 +6,8 @@
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
 //!   nothing; `gen` refuses the same.
+//! - `verify run|collect|validate|summarize`: the verification report from real producer runs
+//!   (see verify.rs).
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
 
@@ -16,6 +18,7 @@ mod scene;
 mod site;
 mod svg;
 mod util;
+mod verify;
 
 use std::path::PathBuf;
 use util::Out;
@@ -68,8 +71,15 @@ fn main() {
             .map(|_| println!("articles: every text meets the bar")),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| println!("api: {n} document(s) written")),
+        Some("verify") => verify::main(&root, &args[1..]).and_then(|ok| {
+            if ok {
+                Ok(())
+            } else {
+                Err("verify: the report is failed or invalid".into())
+            }
+        }),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask verify <run|collect|validate|summarize> | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     };

@@ -1,0 +1,26 @@
+[package]
+name = "gf-verify"
+description = "Grand Finale verification reports: the grand-finale.verification/v1 contract, bounded producer adapters (nextest JUnit, LLVM coverage, Playwright, Lean, fixtures), exact aggregation, completeness, patch coverage, snapshots and selectors."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# JSON Schemas derived from the types; used by xtask, never at run time.
+schema = ["dep:schemars"]
+
+[dependencies]
+gf-model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+schemars = { workspace = true, optional = true }
+# A streaming XML reader that never processes a DTD or expands an entity it was not given: a
+# JUnit report is untrusted input (ADR 0023).
+quick-xml = { version = "0.42", default-features = false }
+
+[dev-dependencies]
+proptest.workspace = true

@@ -11,9 +11,13 @@
    Czech title (cs.title).
 
 Exit 0 when every check passes, 1 otherwise. --root points at another repository root (tests).
+--json PATH also writes the result as grand-finale.formal-check/v1 for the verification report
+(crates/gf-verify reads it): whether the audit ran, every error, and per invariant its theorem,
+whether the theorem is declared, its status and its gap.
 """
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -82,6 +86,7 @@ def check_table(root: Path, code: str, errors: list[str]) -> int:
         for p in (root / "crates").rglob("*.rs")
         if "target" not in p.parts
     )
+    rows_out = []
     want = [f"INV-{n:03d}" for n in range(1, 16)]
     ids = [r.get("id") for r in rows]
     if ids != want:
@@ -105,6 +110,13 @@ def check_table(root: Path, code: str, errors: list[str]) -> int:
             if bool(cs.get("gap")) != bool(r.get("gap")):
                 errors.append(f"{rid}: cs.gap must exist exactly when gap does")
         theorem = r.get("theorem", "")
+        rows_out.append({
+            "id": rid,
+            "theorem": theorem,
+            "declared": declared(theorem, code),
+            "status": r.get("status"),
+            "gap": r.get("gap"),
+        })
         if not declared(theorem, code):
             errors.append(f"{rid}: theorem {theorem} is not declared in formal/GrandFinale")
         tests, scens = r.get("rust_tests"), r.get("scenarios")
@@ -130,20 +142,31 @@ def check_table(root: Path, code: str, errors: list[str]) -> int:
             errors.append(f"{rid}: a proof never shows `operationally verified`")
         if gap and LABELS.index(status) > LABELS.index("documented"):
             errors.append(f"{rid}: a row with a gap claims {status!r}, above `documented`")
-    return len(rows)
+    return rows_out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     ap.add_argument("--no-audit", action="store_true", help="skip the Lean axiom audit")
+    ap.add_argument("--json", type=Path, help="also write the result as JSON to this file")
     args = ap.parse_args()
     project = args.root / "formal" / "GrandFinale"
     errors: list[str] = []
     code = check_sources(project, errors)
     if not args.no_audit:
         check_audit(project, errors)
-    n = check_table(args.root, code, errors)
+    rows = check_table(args.root, code, errors)
+    n = len(rows)
+    if args.json:
+        result = {
+            "schema": "grand-finale.formal-check/v1",
+            "audit": "skipped" if args.no_audit else "ran",
+            "ok": not errors,
+            "errors": errors,
+            "invariants": rows,
+        }
+        args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:

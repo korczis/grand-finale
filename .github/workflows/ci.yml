@@ -1,12 +1,12 @@
 # The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every
 # fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
-# build and local checks use one pin. On main the Pages workflow calls it, so a deploy waits for it
-# (I0059) and it runs once per change.
+# build and local checks use one pin. The Pages workflow calls it for every pull request and every
+# push to main, so a deploy waits for it (I0059), it runs once per change, and its producers' output
+# joins one verification report (I0450, ADR 0023).
 name: ci
 
 on:
   workflow_call:
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Toolchain (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
@@ -35,7 +35,7 @@ jobs:
             echo "::error::Cargo.lock names a source outside crates.io and github.com/korczis/algoglyph"; exit 1
           fi
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.cargo/registry
@@ -49,14 +49,32 @@ jobs:
       - name: clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
-      - name: test
-        run: cargo test --workspace --locked
+      - name: LLVM tools for coverage (the pinned toolchain's own)
+        run: rustup component add llvm-tools
+
+      - name: The test and coverage tools pinned in registry/verification.toml
+        id: pins
+        run: python3 -c "import tomllib; p = tomllib.load(open('registry/verification.toml', 'rb'))['pins']; print('tools=' + ','.join(f'{k}@{v}' for k, v in p.items()))" >> "$GITHUB_OUTPUT"
+
+      - uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
+        with:
+          tool: ${{ steps.pins.outputs.tools }}
+
+      # Every test of the workspace, once, under coverage (nextest under cargo-llvm-cov), then every
+      # fixture scenario and safety case. A failed test or scenario fails the step.
+      - name: test, coverage and scenarios (cargo xtask verify run --step rust,scenarios)
+        run: cargo xtask verify run --step rust,scenarios
+
+      - name: Keep the producers' output for the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verification-raw-rust
+          path: target/verification/raw/
+          if-no-files-found: ignore
 
       - name: Generated files are current (cargo xtask gen --check)
         run: cargo xtask gen --check
-
-      - name: Every fixture scenario meets its expectation
-        run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 
       - name: The threat table is backed by the code and threats.json is current
         # Here and not in lean.yml: the table names Rust tests, rule ids and scenarios, so a
@@ -79,8 +97,17 @@ jobs:
   msrv:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Toolchain (rust-toolchain.toml), for cargo xtask
+        run: rustup show active-toolchain || rustup toolchain install
       - name: Rust 1.90 (rust-version in Cargo.toml)
         run: rustup toolchain install 1.90 --profile minimal
-      - name: check
-        run: cargo +1.90 check --workspace --exclude gf-wasm --all-targets --locked
+      - name: check (cargo xtask verify run --step msrv, cargo +1.90 check)
+        run: cargo xtask verify run --step msrv
+      - name: Keep the producer's output for the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verification-raw-msrv
+          path: target/verification/raw/
+          if-no-files-found: ignore

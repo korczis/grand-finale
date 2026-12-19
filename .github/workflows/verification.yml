@@ -1,0 +1,148 @@
+# Publishes the verification report of a pull request's pages run: one comment on the pull request,
+# kept current, and a check run on its head commit (ADR 0023, I0450).
+#
+# Trust boundary. The pages run that wrote the report ran the pull request's code, so the report is
+# untrusted data. This workflow runs from the default branch (workflow_run). It checks out only that
+# branch, without keeping credentials, builds only that branch's own xtask, and never runs anything
+# the pull request holds. It reads the report as data: `cargo xtask verify trust` validates it and
+# checks that it is the report of the run and the head commit GitHub names in the event, and the pull
+# request it names must have that head. The comment is the report's summary, escaped as text.
+name: verification
+
+on:
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      checks: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      MARKER: '<!-- grand-finale-verification -->'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: verification-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
+      - name: The run's report, as data
+        id: report
+        run: |
+          mkdir -p "$RUNNER_TEMP/head"
+          if gh run download "$RUN_ID" -R "$REPO" -n verification-report -D "$RUNNER_TEMP/head"; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trusted only as the report of this run and head (cargo xtask verify trust)
+        id: trust
+        if: steps.report.outputs.found == 'true'
+        run: |
+          cargo xtask verify trust "$RUNNER_TEMP/head/report.json" --repository "$REPO" \
+            --run-id "$RUN_ID" --head-sha "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: The pull request names this head
+        if: steps.trust.outcome == 'success'
+        env:
+          PR: ${{ steps.trust.outputs.pull_request }}
+        run: |
+          [ -n "$PR" ] || { echo "::error::the report of a pull request run names no pull request"; exit 1; }
+          head="$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)"
+          [ "$head" = "$HEAD_SHA" ] || { echo "::error::pull request $PR has head $head, not $HEAD_SHA"; exit 1; }
+
+      # The coverage change needs main's report of the exact base commit; without one the summary
+      # says the change is unavailable, and why. The diff is read as data, never checked out.
+      - name: The base's report and the changed lines
+        id: base
+        if: steps.trust.outcome == 'success'
+        env:
+          BASE_SHA: ${{ steps.trust.outputs.base_sha }}
+          TESTED_SHA: ${{ steps.trust.outputs.tested_sha }}
+        run: |
+          git fetch --no-tags --quiet origin "$BASE_SHA" "$TESTED_SHA"
+          git diff --unified=0 "$BASE_SHA" "$TESTED_SHA" > "$RUNNER_TEMP/changes.diff"
+          echo "diff=true" >> "$GITHUB_OUTPUT"
+          base_run="$(gh run list -R "$REPO" -w pages -b main -e push -c "$BASE_SHA" -s success \
+            --json databaseId --jq '.[0].databaseId // empty')"
+          [ -n "$base_run" ] || { echo "no successful main run of $BASE_SHA"; exit 0; }
+          mkdir -p "$RUNNER_TEMP/base"
+          gh run download "$base_run" -R "$REPO" -n verification-report -D "$RUNNER_TEMP/base" || exit 0
+          if cargo xtask verify trust "$RUNNER_TEMP/base/report.json" --repository "$REPO" \
+            --run-id "$base_run" --head-sha "$BASE_SHA" > /dev/null; then
+            echo "report=$RUNNER_TEMP/base/report.json" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: The summary (cargo xtask verify summarize)
+        if: steps.trust.outcome == 'success'
+        env:
+          BASE_SHA: ${{ steps.trust.outputs.base_sha }}
+          BASE_REPORT: ${{ steps.base.outputs.report }}
+          HAS_DIFF: ${{ steps.base.outputs.diff }}
+        run: |
+          set -- "$RUNNER_TEMP/head/report.json" --url "$RUN_URL" --out "$RUNNER_TEMP/comment.md"
+          if [ "$HAS_DIFF" = true ]; then
+            set -- "$@" --base-sha "$BASE_SHA" --diff "$RUNNER_TEMP/changes.diff"
+            [ -z "$BASE_REPORT" ] || set -- "$@" --base "$BASE_REPORT"
+          fi
+          cargo xtask verify summarize "$@"
+
+      - name: One comment on the pull request, kept current
+        if: steps.trust.outcome == 'success'
+        env:
+          PR: ${{ steps.trust.outputs.pull_request }}
+        run: |
+          id="$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith(env.MARKER))) | .id' | head -n 1)"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null
+          fi
+
+      - name: A check run on the head commit
+        if: steps.trust.outcome == 'success'
+        env:
+          CONCLUSION: ${{ steps.trust.outputs.conclusion }}
+          TITLE: ${{ steps.trust.outputs.title }}
+        run: |
+          gh api "repos/$REPO/check-runs" -f name="verification report" -f head_sha="$HEAD_SHA" \
+            -f status=completed -f conclusion="$CONCLUSION" -f details_url="$RUN_URL" \
+            -f "output[title]=$TITLE" -F "output[summary]=@$RUNNER_TEMP/comment.md" > /dev/null
+
+      # No report, or one this workflow refused: that is said on the head commit, never left green.
+      - name: No trusted report is not a pass
+        if: always() && steps.trust.outcome != 'success'
+        run: |
+          gh api "repos/$REPO/check-runs" -f name="verification report" -f head_sha="$HEAD_SHA" \
+            -f status=completed -f conclusion=action_required -f details_url="$RUN_URL" \
+            -f "output[title]=No trusted verification report; this is not a pass" \
+            -f "output[summary]=The pages run produced no report this workflow could trust. Its log names why." > /dev/null

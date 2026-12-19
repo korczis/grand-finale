@@ -11,6 +11,7 @@ description: "`grand-finale safety` (I0119): every recorded case of every sessio
 
 | File | What it is |
 |---|---|
+| [check_json.rs](check_json.rs) | `grand-finale check --json` and `safety check --json` (I0450): the result as grand-finale.scenario-check/v1, one row per case, for the verification report. |
 | [safety.rs](safety.rs) | `grand-finale safety` (I0119): every recorded case of every session replays to its recorded trace and digest, a changed session is refused, and what went wrong is said. |
 
 <!-- readme-index:end -->

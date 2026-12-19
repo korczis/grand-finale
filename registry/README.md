@@ -40,5 +40,6 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [trace.toml](trace.toml) | Labels for the rule ids the engine writes into a decision trace. |
 | [typography.json](typography.json) | — |
 | [use_cases.toml](use_cases.toml) | Use cases: one page pair each (cs /scenare/<slug_cs>/, en /en/use-cases/<slug_en>/) and one simulation pair (/simulace/<slug_cs>/, /en/simulate/<slug_en>/). |
+| [verification.toml](verification.toml) | The verification matrix (ADR 0023, issue I0450): every producer a verification report is expected to hold, declared before any result arrives, and the tool versions its output is read with. |
 
 <!-- readme-index:end -->

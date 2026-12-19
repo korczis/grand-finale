@@ -1,0 +1,381 @@
+{
+  "schema": "grand-finale.algorithm-conformance/v1",
+  "algoglyph": {
+    "repository": "korczis/algoglyph",
+    "revision": "bc0e3f06808d50fde423e8cbd1f7764503b0ffb8"
+  },
+  "rows": [
+    {
+      "fixture": "fixtures/plans/away-for-a-while.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/evening-walk.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/family-legacy.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/journalist-cautious.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/journalist.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/maintainer-founder.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/motorcycle-ride.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/walk-home.plan.json",
+      "algorithm": "topological-sort",
+      "node": "order",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for topological-sort"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/away-for-a-while.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "not_applicable",
+      "checks": 0,
+      "failures": [
+        "the plan has no effect, so it has no least time"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/evening-walk.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 2,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/family-legacy.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/journalist-cautious.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/journalist.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/maintainer-founder.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/motorcycle-ride.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 2,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/walk-home.plan.json",
+      "algorithm": "dijkstra",
+      "node": "soonest",
+      "verdict": "agrees",
+      "checks": 2,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/away-for-a-while.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/evening-walk.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/family-legacy.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/journalist-cautious.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/journalist.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/maintainer-founder.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/motorcycle-ride.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/walk-home.plan.json",
+      "algorithm": "dijkstra",
+      "node": "routes",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "the validator asks it inside validate.rs and its report names none of the answers"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/motorcycle-ride.session.json",
+      "algorithm": "one-euro-filter",
+      "node": "smooth",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for one-euro-filter"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/walk-home.session.json",
+      "algorithm": "one-euro-filter",
+      "node": "smooth",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for one-euro-filter"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/motorcycle-ride.session.json",
+      "algorithm": "geofence-margin",
+      "node": "distance",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for geofence-margin"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/walk-home.session.json",
+      "algorithm": "geofence-margin",
+      "node": "distance",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for geofence-margin"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/motorcycle-ride.session.json",
+      "algorithm": "geofence-margin",
+      "node": "side",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for geofence-margin"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/walk-home.session.json",
+      "algorithm": "geofence-margin",
+      "node": "side",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for geofence-margin"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/motorcycle-ride.session.json",
+      "algorithm": "geofence-margin",
+      "node": "domain",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for geofence-margin"
+      ]
+    },
+    {
+      "fixture": "fixtures/safety/walk-home.session.json",
+      "algorithm": "geofence-margin",
+      "node": "domain",
+      "verdict": "not_run",
+      "checks": 0,
+      "failures": [
+        "AlgoGlyph bc0e3f06 has no oracle for geofence-margin"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/away-for-a-while.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "not_applicable",
+      "checks": 0,
+      "failures": [
+        "the plan has no effect to ask a second opinion of"
+      ]
+    },
+    {
+      "fixture": "fixtures/plans/evening-walk.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 2,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/family-legacy.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/journalist-cautious.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/journalist.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/maintainer-founder.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 1,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/motorcycle-ride.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 2,
+      "failures": []
+    },
+    {
+      "fixture": "fixtures/plans/walk-home.plan.json",
+      "algorithm": "dijkstra",
+      "node": "second-opinion",
+      "verdict": "agrees",
+      "checks": 2,
+      "failures": []
+    }
+  ]
+}

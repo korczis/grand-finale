@@ -5,9 +5,13 @@
 #            pinned in .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate; then
 #            Playwright on that exact build (every route in both languages, journeys, WASM
 #            against CLI digests, editor, phone, keyboard, no-JS, the coverage gate)
-#   engine   main only: ci.yml, the Rust gates (a pull request runs ci.yml by itself)
-#   proofs   main only: lean.yml, the Lean proofs and their audit
-#   deploy   main only, after site, engine and proofs: a red one never reaches production (I0059)
+#   engine   ci.yml, the Rust gates, for every pull request and every push to main
+#   proofs   lean.yml, the Lean proofs and their audit, likewise
+#   report   the verification report of this run (cargo xtask verify collect, ADR 0023): every
+#            producer's own output, judged against registry/verification.toml, in the job summary
+#            and the verification-report artifact; the verification workflow publishes it
+#   deploy   main only, after site, engine, proofs and report: a red one never reaches production
+#            (I0059)
 #   verify   production serves this commit (revision.txt), then the same Playwright suite runs
 #            against production itself
 name: pages
@@ -32,12 +36,12 @@ jobs:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: 0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain (rust-toolchain.toml, with wasm32)
         run: rustup show active-toolchain || rustup toolchain install
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.cargo/registry
@@ -45,7 +49,7 @@ jobs:
             target
           key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: npm
@@ -75,7 +79,7 @@ jobs:
 
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Wiki sync and readme-index self-test (hermetic, no network)
         run: bash scripts/wiki-sync.test.sh
@@ -89,28 +93,84 @@ jobs:
       - name: Playwright browser
         run: npx playwright install --with-deps chromium
 
+      # The suite (package.json's test:e2e) through cargo xtask verify, which keeps Playwright's JSON
+      # report for the verification report; a failed test fails the step.
       - name: End to end on the built site (served under the Pages base, coverage gate)
         env:
           GF_BASE: ${{ steps.pages.outputs.base_url }}
         run: |
           cargo build --quiet --locked -p gf-cli
-          GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e
+          GF_CLI="$PWD/target/debug/grand-finale" cargo xtask verify run --step browser
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Keep the producer's output for the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verification-raw-browser
+          path: target/verification/raw/
+          if-no-files-found: ignore
+
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site/public
 
   engine:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     uses: ./.github/workflows/ci.yml
 
   proofs:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     uses: ./.github/workflows/lean.yml
 
-  deploy:
+  # Runs when a producer failed too: a failure is reported, never left out. Its exit is 1 only for
+  # a failed or invalid report; one with missing evidence says it is incomplete, never a pass.
+  report:
     needs: [site, engine, proofs]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: report-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
+      - name: Every producer's output of this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: verification-raw-*
+          path: target/verification/raw
+          merge-multiple: true
+
+      - name: Collect, validate and summarize (cargo xtask verify collect)
+        run: |
+          status=0
+          cargo xtask verify collect || status=$?
+          if [ -f target/verification/summary.md ]; then
+            cat target/verification/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
+
+      - name: The report, for the verification workflow and for history
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verification-report
+          path: |
+            target/verification/report.json
+            target/verification/judgement.json
+            target/verification/digest
+            target/verification/summary.md
+          if-no-files-found: ignore
+
+  deploy:
+    needs: [site, engine, proofs, report]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -123,20 +183,20 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
   verify:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # The views are compared with the engine's own run (tests/e2e/views.spec.mjs), so
       # production is checked against the engine of this commit, built here (I0208).
       - name: Rust toolchain (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.cargo/registry
@@ -144,7 +204,7 @@ jobs:
             target
           key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: npm

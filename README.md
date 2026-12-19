@@ -261,6 +261,7 @@ MIT.
 | Folder | What it holds |
 |---|---|
 | [.cargo/](.cargo/README.md) | Cargo configuration of the workspace: the cargo xtask alias. |
+| [.config/](.config/README.md) | Tool configuration read from the repository root: the cargo-nextest profiles, with the ci profile that writes the JUnit report the verification contract reads. |
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
 | [.github/](.github) | GitHub configuration: the Actions workflows and the issue forms. |
 | [assets/](assets/README.md) | Source files the site is built from but never serves: the masters of the editorial photographs. |
@@ -283,7 +284,7 @@ MIT.
 | [CLAUDE.md](CLAUDE.md) | CLAUDE.md |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to build, test and propose a change to Grand Finale: the site build, the README signposts, the hooks, the Majordomus task lifecycle, the commit format and the engine's Rust commands. |
 | [Cargo.lock](Cargo.lock) | Lockfile, written by its package manager. |
-| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, xtask. |
+| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, crates/gf-verify, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
 | [LICENSE](LICENSE) | — |
 | [PROGRESS.md](PROGRESS.md) | Progress of the next clean push (M015) |
