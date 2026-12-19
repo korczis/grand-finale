@@ -622,8 +622,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.agreed",'
-text = "crates/gf-engine/src/eval.rs:1918"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1918"
+text = "crates/gf-engine/src/eval.rs:1923"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1923"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -710,8 +710,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1822"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1822"
+text = "crates/gf-engine/src/eval.rs:1827"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1827"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -767,8 +767,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.round_failed",'
-text = "crates/gf-engine/src/eval.rs:1880"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
+text = "crates/gf-engine/src/eval.rs:1885"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1885"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -830,8 +830,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.pause",'
-text = "crates/gf-engine/src/eval.rs:1897"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1897"
+text = "crates/gf-engine/src/eval.rs:1902"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1902"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -893,8 +893,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn action("
-text = "crates/gf-engine/src/eval.rs:1667"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1667"
+text = "crates/gf-engine/src/eval.rs:1672"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1672"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -903,23 +903,23 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.disagreement"
-text = "crates/gf-engine/src/eval.rs:1822"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1822"
+text = "crates/gf-engine/src/eval.rs:1827"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1827"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/src/eval.rs:1880"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
+text = "crates/gf-engine/src/eval.rs:1885"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1885"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.pause"
-text = "crates/gf-engine/src/eval.rs:1897"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1897"
+text = "crates/gf-engine/src/eval.rs:1902"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1902"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.agreed"
-text = "crates/gf-engine/src/eval.rs:1918"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1918"
+text = "crates/gf-engine/src/eval.rs:1923"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1923"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -927,7 +927,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2389 · functions: 33"
+text = "lines: 2394 · functions: 33"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1531,10 +1531,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1667
+line = 1672
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1667"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1672"
 
 [extra.enforced.test]
 line = 60
@@ -1729,7 +1729,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A met [friends' quorum](/grand-finale/en/glossary/#quorum) on a safe path to an [action](/grand-finale/en/glossary/#action)."
+text = "A met [friends' quorum](/en/glossary/#quorum) on a safe path to an [action](/en/glossary/#action)."
 
 [[extra.table]]
 key = "conditions"
@@ -1739,17 +1739,17 @@ text = "At least `threshold` matching signed `proceed` acknowledgments before th
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Registered [coordinators](/grand-finale/en/glossary/#coordinator) (simulated nodes in this release)."
+text = "Registered [coordinators](/en/glossary/#coordinator) (simulated nodes in this release)."
 
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "Each round's deadline; the [plan](/grand-finale/en/glossary/#plan) sets the number of rounds."
+text = "Each round's deadline; the [plan](/en/glossary/#plan) sets the number of rounds."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`agreed` continues into the [hold](/grand-finale/en/glossary/#hold); otherwise another round or a [pause](/grand-finale/en/glossary/#pause)."
+text = "`agreed` continues into the [hold](/en/glossary/#hold); otherwise another round or a [pause](/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

@@ -604,8 +604,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);'
-text = "crates/gf-engine/src/eval.rs:1491"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1491"
+text = "crates/gf-engine/src/eval.rs:1496"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1496"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -689,8 +689,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);'
-text = "crates/gf-engine/src/eval.rs:1494"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1494"
+text = "crates/gf-engine/src/eval.rs:1499"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1499"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -733,8 +733,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"quorum.conflict",'
-text = "crates/gf-engine/src/eval.rs:1476"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1476"
+text = "crates/gf-engine/src/eval.rs:1481"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1481"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -797,8 +797,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:735"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+text = "crates/gf-engine/src/eval.rs:740"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L740"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -807,18 +807,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.conflict"
-text = "crates/gf-engine/src/eval.rs:1476"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1476"
+text = "crates/gf-engine/src/eval.rs:1481"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1481"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/src/eval.rs:1491"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1491"
+text = "crates/gf-engine/src/eval.rs:1496"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1496"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.unmet"
-text = "crates/gf-engine/src/eval.rs:1494"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1494"
+text = "crates/gf-engine/src/eval.rs:1499"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1499"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -826,7 +826,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2389 · functions: 33"
+text = "lines: 2394 · functions: 33"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1349,10 +1349,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 735
+line = 740
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L740"
 
 [extra.enforced.test]
 line = 60
@@ -1545,7 +1545,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window)."
+text = "The end of the [friends](/en/glossary/#friend)' [window](/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
@@ -1555,7 +1555,7 @@ text = "Distinct keys with `no_contact` ≥ threshold; no conflict."
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "The friends; the [plan](/grand-finale/en/glossary/#plan) sets the threshold, a [policy](/grand-finale/en/glossary/#policy) may raise it."
+text = "The friends; the [plan](/en/glossary/#plan) sets the threshold, a [policy](/en/glossary/#policy) may raise it."
 
 [[extra.table]]
 key = "deadline"
@@ -1565,12 +1565,12 @@ text = "The end of the friends' window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`met`, `unmet` ([pause](/grand-finale/en/glossary/#pause)) or `unknown` (pause)."
+text = "`met`, `unmet` ([pause](/en/glossary/#pause)) or `unknown` (pause)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A missing [quorum](/grand-finale/en/glossary/#quorum) never authorizes an [effect](/grand-finale/en/glossary/#action)."
+text = "A missing [quorum](/en/glossary/#quorum) never authorizes an [effect](/en/glossary/#action)."
 
 [[extra.tags]]
 id = "trusted-people"

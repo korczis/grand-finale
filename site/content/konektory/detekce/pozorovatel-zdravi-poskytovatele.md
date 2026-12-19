@@ -101,21 +101,21 @@ q = "Musí zkoušky běžet i v době, kdy žádné okno otevřené není?"
 
 [[extra.article.sections]]
 body = """
-Pošli zkušební zprávu, počkej, zapiš, že prošla. Pak znovu. Tak vypadá pondělí, úterý i neděle pozorovatele a ve většině týdnů to nikdo neocení. Lea totiž odpoví, [cyklus](/grand-finale/slovnik/#cycle) se zavře a nikoho nezajímá, jestli brána celou dobu běžela.
+Pošli zkušební zprávu, počkej, zapiš, že prošla. Pak znovu. Tak vypadá pondělí, úterý i neděle pozorovatele a ve většině týdnů to nikdo neocení. Lea totiž odpoví, [cyklus](/slovnik/#cycle) se zavře a nikoho nezajímá, jestli brána celou dobu běžela.
 
-Cenu má ta nuda až zpětně. Když Lea jednou neodpoví, potřebuje [plán](/grand-finale/slovnik/#plan) vědět, co bylo v pondělí v poledne i v sobotu v noci. Na to už se zpětně zeptat nejde. Buď to tehdy někdo zapsal, nebo zůstane mezera, a mezera se [nepočítá jako dobrá zpráva](/grand-finale/pravidla/neznamy-stav/). Pozorovatel proto musí pracovat nejpečlivěji přesně ve dnech, kdy se zdá zbytečný.
+Cenu má ta nuda až zpětně. Když Lea jednou neodpoví, potřebuje [plán](/slovnik/#plan) vědět, co bylo v pondělí v poledne i v sobotu v noci. Na to už se zpětně zeptat nejde. Buď to tehdy někdo zapsal, nebo zůstane mezera, a mezera se [nepočítá jako dobrá zpráva](/pravidla/neznamy-stav/). Pozorovatel proto musí pracovat nejpečlivěji přesně ve dnech, kdy se zdá zbytečný.
 
-Je v tom i kus pokory. Hlídač neví, jestli Lea [výzvu](/grand-finale/slovnik/#challenge) četla, jestli se jí chce odpovědět nebo jestli je v pořádku. [Zápis o stavu cesty](/grand-finale/udalosti/stav-kanalu/) říká jen to, že tudy zprávy procházely. Kdo z něj čte víc, vymýšlí si. Totéž platí obráceně: zapsaný výpadek neznamená, že Lea odpovědět chtěla. Znamená jen, že z jejího ticha nejde nic poznat."""
+Je v tom i kus pokory. Hlídač neví, jestli Lea [výzvu](/slovnik/#challenge) četla, jestli se jí chce odpovědět nebo jestli je v pořádku. [Zápis o stavu cesty](/udalosti/stav-kanalu/) říká jen to, že tudy zprávy procházely. Kdo z něj čte víc, vymýšlí si. Totéž platí obráceně: zapsaný výpadek neznamená, že Lea odpovědět chtěla. Znamená jen, že z jejího ticha nejde nic poznat."""
 id = "article-day"
 title = "Nejnudnější práce v celém plánu"
 
 [[extra.article.sections]]
 body = """
-Postav ho vedle serveru, který výzvy posílá, a uvidí, jestli odcházejí. Postav ho k sobě domů a uvidí, jestli jsou u tebe. To jsou dvě různé pravdy a rozcházejí se zrovna tehdy, když na tom záleží. V místech, kde někdo [vypíná nebo filtruje síť](/grand-finale/pro-koho/konfliktni-oblasti/), platí jen ta druhá.
+Postav ho vedle serveru, který výzvy posílá, a uvidí, jestli odcházejí. Postav ho k sobě domů a uvidí, jestli jsou u tebe. To jsou dvě různé pravdy a rozcházejí se zrovna tehdy, když na tom záleží. V místech, kde někdo [vypíná nebo filtruje síť](/pro-koho/konfliktni-oblasti/), platí jen ta druhá.
 
-Hlídač u tebe má ale svou cenu. Musí vědět, kde jsi, a jeho zápisy to prozradí každému, kdo čte [deník](/grand-finale/slovnik/#evidence-log). Když cestuješ, zůstane navíc doma a hlásí, že v tvém obýváku je všechno v pořádku. Pro většinu lidí je rozumný kompromis zkouška ze stejné země a od stejného operátora, bez přesné adresy.
+Hlídač u tebe má ale svou cenu. Musí vědět, kde jsi, a jeho zápisy to prozradí každému, kdo čte [deník](/slovnik/#evidence-log). Když cestuješ, zůstane navíc doma a hlásí, že v tvém obýváku je všechno v pořádku. Pro většinu lidí je rozumný kompromis zkouška ze stejné země a od stejného operátora, bez přesné adresy.
 
-Někdy ho nepotřebuješ vůbec. Jestli chceš hlavně vědět, kdy se má ticho počítat, začni u [pozorovatele okna](/grand-finale/konektory/detekce/pozorovatel-okna/), protože ten určuje pravidla, kterým hlídač jen dodává čísla. A [webhook událostí](/grand-finale/konektory/detekce/obecny-webhook-udalosti/) ho nenahradí. Že doma proběhla záloha, neříká o cestě ke tvému telefonu vůbec nic."""
+Někdy ho nepotřebuješ vůbec. Jestli chceš hlavně vědět, kdy se má ticho počítat, začni u [pozorovatele okna](/konektory/detekce/pozorovatel-okna/), protože ten určuje pravidla, kterým hlídač jen dodává čísla. A [webhook událostí](/konektory/detekce/obecny-webhook-udalosti/) ho nenahradí. Že doma proběhla záloha, neříká o cestě ke tvému telefonu vůbec nic."""
 id = "article-choose"
 title = "Odkud se má hlídač dívat?"
 
@@ -123,7 +123,7 @@ title = "Odkud se má hlídač dívat?"
 body = """
 Zkouška chodí do zkušební schránky. Ta je prázdná, nová a nikdo do ní neposílá fotky ze svatby. Leina schránka je plná od minulého týdne a každou další zprávu odmítne. Hlídač přitom hlásí zdravou poštu a má pravdu: poskytovatel funguje, jen ne pro Leu.
 
-Podobně dopadne neuhrazený tarif, číslo zablokované po výměně SIM nebo filtr, který výzvy odkládá stranou. Ve všech případech je služba v pořádku a člověk odříznutý. Plán uvidí ověřenou cestu, ticho se začne počítat a po konci [okna](/grand-finale/slovnik/#window) se zeptá [přátel](/grand-finale/slovnik/#friend). Pokud Lea neodpoví ani pak, stojí mezi omylem a předáním už jen [lidé, kteří ji opravdu zkusí sehnat](/grand-finale/lide/duveryhodny-pritel/).
+Podobně dopadne neuhrazený tarif, číslo zablokované po výměně SIM nebo filtr, který výzvy odkládá stranou. Ve všech případech je služba v pořádku a člověk odříznutý. Plán uvidí ověřenou cestu, ticho se začne počítat a po konci [okna](/slovnik/#window) se zeptá [přátel](/slovnik/#friend). Pokud Lea neodpoví ani pak, stojí mezi omylem a předáním už jen [lidé, kteří ji opravdu zkusí sehnat](/lide/duveryhodny-pritel/).
 
 Všimneš si toho jedině z vlastní strany. Víš, kdy má výzva odejít, a když ji ten den nevidíš, nečekej na další. Podívej se na místo ve schránce, pošli si zprávu odjinud a odpověz zatím jinou cestou. Žádný hlídač tohle za tebe neudělá, dokud nebude zkoušet přímo tvoji adresu. A tu mu zase možná nechceš dát."""
 id = "article-trouble"
@@ -133,9 +133,9 @@ title = "Cizí schránka v pořádku, tvoje plná"
 body = """
 Skutečné služby zatím nikdo nezkouší, zprávy o jejich stavu dnešní verze jen simuluje. Malou obdobu si ale uděláš s lidmi. Domluv se s někým v zahraničí a s někým od jiného operátora, ať ti v poledne pošlou esemesku a e-mail. Zapiš si, co kdy přišlo. Možná zjistíš, že jedna z cest má pravidelně zpoždění nebo že zprávy z ciziny končí ve spamu. Zopakuj to o svátcích, kdy si píšou všichni najednou, a pak ještě z místa, kde trávíš léto. Jedna zkouška v úterý od stolu řekne jen to, že v úterý u stolu všechno šlo.
 
-Potom si pusť [výpadek, při kterém SMS brána po 2 dnech spadne](/grand-finale/simulace/vypadek-kontaktu/). Nehledej v něm jen bránu. Podívej se na cestu, o které nikdo nic nenapsal: na výsledku má stejný podíl. Lekce o tom, že [neznámo je samostatný stav](/grand-finale/akademie/ticho-a-nejistota/), to shrne na pár řádcích.
+Potom si pusť [výpadek, při kterém SMS brána po 2 dnech spadne](/simulace/vypadek-kontaktu/). Nehledej v něm jen bránu. Podívej se na cestu, o které nikdo nic nenapsal: na výsledku má stejný podíl. Lekce o tom, že [neznámo je samostatný stav](/akademie/ticho-a-nejistota/), to shrne na pár řádcích.
 
-Pozor ještě na jedno slovo. Výpadek sítě v příběhu o [obnově po ztrátě spojení](/grand-finale/scenare/obnova-po-ztrate-spojeni/) se týká serverů, které plán provozují, ne cest k tobě. Léčí se jinak: tam pomůže další kolo, kdežto tady se plán zastaví a čeká na tvůj podpis pod novou verzí."""
+Pozor ještě na jedno slovo. Výpadek sítě v příběhu o [obnově po ztrátě spojení](/scenare/obnova-po-ztrate-spojeni/) se týká serverů, které plán provozují, ne cest k tobě. Léčí se jinak: tam pomůže další kolo, kdežto tady se plán zastaví a čeká na tvůj podpis pod novou verzí."""
 id = "article-today"
 title = "Dva kamarádi místo měřicí stanice"
 

@@ -119,11 +119,11 @@ a = "Once the notice has gone out, a late answer is only written down and does n
 q = "What if I answer only after midnight?"
 
 [[extra.article.questions]]
-a = "Mai's example uses SMS only. The site also describes how [confirming with a tap on your phone](/grand-finale/en/connectors/detection/mobile-push-check-in/) would work, but neither of them is real yet. With an easier way, take care not to confirm without thinking while you are still in the street."
+a = "Mai's example uses SMS only. The site also describes how [confirming with a tap on your phone](/en/connectors/detection/mobile-push-check-in/) would work, but neither of them is real yet. With an easier way, take care not to confirm without thinking while you are still in the street."
 q = "Is there another way to answer than typing in a code?"
 
 [[extra.article.questions]]
-a = "The question goes out at 22:30 all the same, because the plan knows nothing of a changed shift. You can answer from anywhere, but that ends it for the evening. If your hours change for good, change the [schedule](/grand-finale/en/glossary/#schedule) and [sign the edited plan](/grand-finale/en/actions/revise-a-plan/). For a single evening it is better to arrange it directly with your flatmate."
+a = "The question goes out at 22:30 all the same, because the plan knows nothing of a changed shift. You can answer from anywhere, but that ends it for the evening. If your hours change for good, change the [schedule](/en/glossary/#schedule) and [sign the edited plan](/en/actions/revise-a-plan/). For a single evening it is better to arrange it directly with your flatmate."
 q = "What if I walk home at another time one Friday?"
 
 [[extra.article.sections]]
@@ -132,33 +132,33 @@ Almost everyone says it to somebody. And almost everyone then falls asleep befor
 
 The other usual answer is to share your location. Mai does not want to, for a good reason: because of one walk a week, somebody would see all of her evenings. And a dot on a map does not tell you the main thing anyway. It can sit in front of the house while the phone is lying in the grass.
 
-Mai wants something smaller. When an answer is missing after the walk, two people should notice, both at the same moment. No address, no explaining, no guesses. That is why the [plan](/grand-finale/en/glossary/#plan) asks no [friends](/grand-finale/en/glossary/#friend) to confirm anything: there is nothing to hand over. If you would like people to look for you first and sign what they found, see [Klára and her month in the mountains](/grand-finale/en/for/away-for-a-while/). On a street at night that would take far too long."""
+Mai wants something smaller. When an answer is missing after the walk, two people should notice, both at the same moment. No address, no explaining, no guesses. That is why the [plan](/en/glossary/#plan) asks no [friends](/en/glossary/#friend) to confirm anything: there is nothing to hand over. If you would like people to look for you first and sign what they found, see [Klára and her month in the mountains](/en/for/away-for-a-while/). On a street at night that would take far too long."""
 id = "article-why"
 title = """What is wrong with "text me when you're home""""
 
 [[extra.article.sections]]
 body = """
-In Mai's plan the [question goes out every Friday](/grand-finale/en/features/regular-check-ins/) at 22:30, and from that minute 90 minutes are running. Not from the moment she leaves work. The plan knows nothing about her shift. If it runs over, the clock runs on. If it ends early and Mai is home by ten, she still has to answer. So set the time by when you usually leave, and to the walk itself add some room for a chat at the front door. A [window](/grand-finale/en/glossary/#window) that is too short will wake your people every other Friday.
+In Mai's plan the [question goes out every Friday](/en/features/regular-check-ins/) at 22:30, and from that minute 90 minutes are running. Not from the moment she leaves work. The plan knows nothing about her shift. If it runs over, the clock runs on. If it ends early and Mai is home by ten, she still has to answer. So set the time by when you usually leave, and to the walk itself add some room for a chat at the front door. A [window](/en/glossary/#window) that is too short will wake your people every other Friday.
 
-There is a single way to Mai, an [SMS with a code](/grand-finale/en/connectors/detection/sms-check-in/). That is simple, but it has no backup. If text messages happen to be down, the plan has nothing to go on.
+There is a single way to Mai, an [SMS with a code](/en/connectors/detection/sms-check-in/). That is simple, but it has no backup. If text messages happen to be down, the plan has nothing to go on.
 
 That leaves the two people. Mai has her sister and her flatmate, and they make a good pair. The flatmate can look into the bedroom and see whether Mai has been asleep for ages. The sister knows who else to ring. But if both went to the same concert on Fridays, nobody would hear a phone.
 
 Are you tempted to add the whole group chat? Resist. The more people get the message, the easier it is for each to think that someone else is surely on it. And your Friday nights become everybody's business. Two people who know of each other and have each other's number can do more than ten onlookers.
 
-In the plan both are [recipients](/grand-finale/en/people/recipient/): they approve nothing and sign nothing, they only learn that an answer is missing."""
+In the plan both are [recipients](/en/people/recipient/): they approve nothing and sign nothing, they only learn that an answer is missing."""
 id = "article-setup"
 title = "When to ask, and whom to tell"
 
 [[extra.article.sections]]
 body = """
-At 22:30 the question goes out: is Mai home? SMS works the whole time. Midnight passes and there is no answer. At that point [the window closes](/grand-finale/en/activity/window-closed/), and the plan knows only that an answer was possible and none came. Whether Mai is asleep, at a friend's place or looking for her keys, it does not try to guess.
+At 22:30 the question goes out: is Mai home? SMS works the whole time. Midnight passes and there is no answer. At that point [the window closes](/en/activity/window-closed/), and the plan knows only that an answer was possible and none came. Whether Mai is asleep, at a friend's place or looking for her keys, it does not try to guess.
 
-Before anything moves, each of three independent nodes takes a look for itself. Two of the three nodes must see the same thing, and here that takes them 2 minutes. It may look like fuss, but thanks to it no single confused computer wakes your sister. This is called [node agreement](/grand-finale/en/rules/node-agreement/). If it does not come about within 1 hour, the nodes get one more round. If they cannot agree in that one either, the plan stops and nobody hears a thing. Why that is wiser than guessing is the subject of [servers that must agree](/grand-finale/en/topics/server-agreement/).
+Before anything moves, each of three independent nodes takes a look for itself. Two of the three nodes must see the same thing, and here that takes them 2 minutes. It may look like fuss, but thanks to it no single confused computer wakes your sister. This is called [node agreement](/en/rules/node-agreement/). If it does not come about within 1 hour, the nodes get one more round. If they cannot agree in that one either, the plan stops and nobody hears a thing. Why that is wiser than guessing is the subject of [servers that must agree](/en/topics/server-agreement/).
 
 Then the notice goes out, the same one to both women, and only once. It says that contact is missing. It has no route in it, nor the word "danger". There is no further wait, because nothing is being handed over.
 
-All of it is only a simulation, of course, and you can [go through Mai's walk home in it](/grand-finale/en/simulate/evening-walk-home/) minute by minute. Next to it, play an evening when the answer does come. That is [an ordinary cycle nobody hears about](/grand-finale/en/use-cases/regular-check-in/), and by far most Fridays should look like that."""
+All of it is only a simulation, of course, and you can [go through Mai's walk home in it](/en/simulate/evening-walk-home/) minute by minute. Next to it, play an evening when the answer does come. That is [an ordinary cycle nobody hears about](/en/use-cases/regular-check-in/), and by far most Fridays should look like that."""
 id = "article-course"
 title = "One Friday from 22:30 to midnight"
 
@@ -166,9 +166,9 @@ title = "One Friday from 22:30 to midnight"
 body = """
 Most notices will have a dull reason: a flat battery, a phone in a coat pocket, sleep. The plan counts such silence, because SMS worked and it can see no further. But if it happens three times in a row, nobody takes the fourth notice seriously. A small habit helps: lock the door first, then answer, and only then take off your shoes.
 
-Worse is the mistake you do not notice. You can type in the code on the way, just to have it done. That [closes the cycle](/grand-finale/en/glossary/#complete), and nobody is waiting for the rest of your walk. The plan does not check where you are writing from. It believes you.
+Worse is the mistake you do not notice. You can type in the code on the way, just to have it done. That [closes the cycle](/en/glossary/#complete), and nobody is waiting for the rest of your walk. The plan does not check where you are writing from. It believes you.
 
-The third weak spot is the gateway itself. [Unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/), so when SMS is down the plan stops and tells no one. Your sister must therefore not take a quiet phone as proof that you are home. After such a [stop in an unknown state](/grand-finale/en/feedback/unknown-state/), no question goes out the next Friday either, until you sign the plan again. And mind this: in the sample plan everything also ends with the notice itself. Anyone who wants to go on has to start it again before the following Friday."""
+The third weak spot is the gateway itself. [Unknown is not silence](/en/rules/unknown-is-not-silence/), so when SMS is down the plan stops and tells no one. Your sister must therefore not take a quiet phone as proof that you are home. After such a [stop in an unknown state](/en/feedback/unknown-state/), no question goes out the next Friday either, until you sign the plan again. And mind this: in the sample plan everything also ends with the notice itself. Anyone who wants to go on has to start it again before the following Friday."""
 id = "article-trouble"
 title = "A flat battery, an answer from the street and a broken gateway"
 
@@ -186,7 +186,7 @@ Tell them as well what the notice does not say. It does not mean that something 
 
 It also pays to have an agreed sentence for when you pick up but cannot talk. Something that sounds harmless and that none of you would otherwise say.
 
-And if your people start pressing you to share your location, show them that less watching can be enough. It is much the same for [Karel, who lives alone](/grand-finale/en/for/living-alone/): his children would love to ring every morning, and he looked for something between supervision and silence."""
+And if your people start pressing you to share your location, show them that less watching can be enough. It is much the same for [Karel, who lives alone](/en/for/living-alone/): his children would love to ring every morning, and he looked for something between supervision and silence."""
 id = "article-people"
 title = "The agreement a notice is useless without"
 
@@ -196,7 +196,7 @@ Today's version sends nothing. No question will come to you on Friday, your sist
 
 If you are afraid or something is happening, call [the emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112) at once. Do not wait for any window. Ninety minutes is enough for someone to notice that you are missing, but too late to be of help. If somebody keeps following you, or something has already happened to you, in Czechia you can turn to [Bílý kruh bezpečí](https://www.bkb.cz/pomoc-obetem/), the White Circle of Safety. It advises victims of crime and the people close to them. Other countries have victim support of their own.
 
-For next Friday, a plain alarm on your flatmate's phone and one text once you have locked the door will serve you well. So why play with a plan at all? In the [simulator](/grand-finale/en/features/simulator/) you can find out in peace whether such a window, two such people and such a sentence in the notice suit you. The [lesson on practising a plan](/grand-finale/en/academy/rehearse-and-review/) helps, and so does the topic of [rehearsing before you trust it](/grand-finale/en/topics/rehearsal/). What you learn there is useful in a deal without a computer too."""
+For next Friday, a plain alarm on your flatmate's phone and one text once you have locked the door will serve you well. So why play with a plan at all? In the [simulator](/en/features/simulator/) you can find out in peace whether such a window, two such people and such a sentence in the notice suit you. The [lesson on practising a plan](/en/academy/rehearse-and-review/) helps, and so does the topic of [rehearsing before you trust it](/en/topics/rehearsal/). What you learn there is useful in a deal without a computer too."""
 id = "article-elsewhere"
 title = "What 112 is for, and what this rehearsal is for"
 

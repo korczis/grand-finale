@@ -450,8 +450,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
-text = "crates/gf-engine/src/eval.rs:948"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L948"
+text = "crates/gf-engine/src/eval.rs:953"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L953"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -512,8 +512,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.confirmed",'
-text = "crates/gf-engine/src/eval.rs:1044"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1044"
+text = "crates/gf-engine/src/eval.rs:1049"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -600,8 +600,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn check_response("
-text = "crates/gf-engine/src/eval.rs:629"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+text = "crates/gf-engine/src/eval.rs:646"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L646"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -610,13 +610,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/src/eval.rs:948"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L948"
+text = "crates/gf-engine/src/eval.rs:953"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L953"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/src/eval.rs:1044"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1044"
+text = "crates/gf-engine/src/eval.rs:1049"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -624,7 +624,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2389 · functions: 33"
+text = "lines: 2394 · functions: 33"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1154,10 +1154,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 629
+line = 646
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L646"
 
 [extra.enforced.test]
 line = 2046
@@ -1380,12 +1380,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A reply delivered on a [channel](/grand-finale/en/glossary/#channel) during the [window](/grand-finale/en/glossary/#window)."
+text = "A reply delivered on a [channel](/en/glossary/#channel) during the [window](/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The channel was challenged; the [verifier](/grand-finale/en/glossary/#verifier) is the [principal](/grand-finale/en/glossary/#principal); [cycle](/grand-finale/en/glossary/#cycle), nonce, purpose and expiry match; the code or Ed25519 signature verifies."
+text = "The channel was challenged; the [verifier](/en/glossary/#verifier) is the [principal](/en/glossary/#principal); [cycle](/en/glossary/#cycle), nonce, purpose and expiry match; the code or Ed25519 signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -1395,12 +1395,12 @@ text = "Only the principal (their registered key or channel)."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the window `[start, end)`; later it only counts as a [stand-down](/grand-finale/en/glossary/#stand-down)."
+text = "The end of the window `[start, end)`; later it only counts as a [stand-down](/en/glossary/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "The window ends with `confirmed`; the [cycle closes](/grand-finale/en/glossary/#complete)."
+text = "The window ends with `confirmed`; the [cycle closes](/en/glossary/#complete)."
 
 [[extra.table]]
 key = "exceptions"

@@ -7,8 +7,8 @@ imports and simulates. All decisions come from the module.
 
 > **Source.** `crates/gf-wasm`; the editor is `site/static/js/gf-sim.js` with the template
 > `site/templates/gf/simulate.html`. On the site it is the `#editor` section of
-> <https://korczis.github.io/grand-finale/en/simulate/>. The reader's version of the engine boundary:
-> [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+> <https://ifever.dev/en/simulate/>. The reader's version of the engine boundary:
+> [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/)
 > in Mechanisms and principles.
 
 ## Status
@@ -158,4 +158,4 @@ plan id that does not match the scenario, and the engine failing to load (HTTP 5
 ## Related
 
 [[Plan Schema]] · [[Rhai Policy Sandbox]] · [[Testing and Reproduction]] ·
-[Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+[Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/)

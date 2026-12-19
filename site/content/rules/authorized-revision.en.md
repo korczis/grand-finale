@@ -126,8 +126,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn validate(plan: &Plan) -> Report"
-text = "crates/gf-model/src/validate.rs:164"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+text = "crates/gf-model/src/validate.rs:391"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L391"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -144,7 +144,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1027 · functions: 9"
+text = "lines: 1258 · functions: 14"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -410,10 +410,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 164
+line = 391
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L391"
 
 [extra.enforced.test]
 line = 979
@@ -617,7 +617,7 @@ text = "Every evaluation."
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "`authorization.digest` = the [plan digest](/grand-finale/en/glossary/#plan-digest) and the [principal](/grand-finale/en/glossary/#principal) key's signature verifies."
+text = "`authorization.digest` = the [plan digest](/en/glossary/#plan-digest) and the [principal](/en/glossary/#principal) key's signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -627,17 +627,17 @@ text = "Only the principal."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "Before the first [cycle](/grand-finale/en/glossary/#cycle)."
+text = "Before the first [cycle](/en/glossary/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "An [unauthorized revision](/grand-finale/en/glossary/#authorization) = a [pause](/grand-finale/en/glossary/#pause) without a single [intent](/grand-finale/en/glossary/#intent)."
+text = "An [unauthorized revision](/en/glossary/#authorization) = a [pause](/en/glossary/#pause) without a single [intent](/en/glossary/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "Riskier changes (a shorter [window](/grand-finale/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/grand-finale/en/glossary/#channel): design."
+text = "Riskier changes (a shorter [window](/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/en/glossary/#channel): design."
 
 [[extra.tags]]
 id = "own-rules"

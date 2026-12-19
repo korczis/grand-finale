@@ -794,8 +794,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.unknown_observation",'
-text = "crates/gf-engine/src/eval.rs:1124"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1124"
+text = "crates/gf-engine/src/eval.rs:1129"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1129"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -916,8 +916,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.elapsed_healthy",'
-text = "crates/gf-engine/src/eval.rs:1113"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1113"
+text = "crates/gf-engine/src/eval.rs:1118"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1118"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1015,8 +1015,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_outage",'
-text = "crates/gf-engine/src/eval.rs:487"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L487"
+text = "crates/gf-engine/src/eval.rs:499"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L499"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1046,8 +1046,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"pause.silence_withdrawn",'
-text = "crates/gf-engine/src/eval.rs:510"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L510"
+text = "crates/gf-engine/src/eval.rs:522"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L522"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1077,8 +1077,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.late_outage.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2017"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2017"
+text = "crates/gf-engine/src/eval.rs:2022"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2022"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1129,8 +1129,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn settled(&self, channels: &[String], from: Instant, to: Instant) -> Option<Settled>"
-text = "crates/gf-engine/src/eval.rs:699"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -1160,28 +1160,28 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_outage"
-text = "crates/gf-engine/src/eval.rs:487"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L487"
+text = "crates/gf-engine/src/eval.rs:499"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L499"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "pause.silence_withdrawn"
-text = "crates/gf-engine/src/eval.rs:510"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L510"
+text = "crates/gf-engine/src/eval.rs:522"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L522"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/src/eval.rs:1113"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1113"
+text = "crates/gf-engine/src/eval.rs:1118"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1118"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/src/eval.rs:1124"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1124"
+text = "crates/gf-engine/src/eval.rs:1129"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1129"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.late_outage.after_effect"
-text = "crates/gf-engine/src/eval.rs:2017"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2017"
+text = "crates/gf-engine/src/eval.rs:2022"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2022"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -1189,7 +1189,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2389 · funkcí: 33"
+text = "řádků: 2394 · funkcí: 33"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1822,10 +1822,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 699
+line = 704
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
 
 [extra.enforced.test]
 line = 112
@@ -2016,17 +2016,17 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Konec [okna](/grand-finale/slovnik/#window) bez [potvrzení](/grand-finale/slovnik/#confirmation)."
+text = "Konec [okna](/slovnik/#window) bez [potvrzení](/slovnik/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
+text = "Aspoň `min_healthy_channels` [kanálů](/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -2036,7 +2036,7 @@ text = "Konec okna."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence)) nebo `unknown` ([pauza](/grand-finale/slovnik/#pause))."
+text = "`elapsed` ([ověřené mlčení](/slovnik/#verified-silence)) nebo `unknown` ([pauza](/slovnik/#pause))."
 
 [[extra.table]]
 key = "exceptions"

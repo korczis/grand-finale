@@ -555,4 +555,4 @@ step = "simulace/opatrna-politika/?step=4#s4"
 title = "Stejné mlčení, opatrnější pravidlo"
 watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
-Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/grand-finale/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/grand-finale/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.
+Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.

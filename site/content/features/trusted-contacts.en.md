@@ -686,4 +686,4 @@ step = "en/simulate/project-handover-to-successor/?step=7#s7"
 title = "Handing a project to a named successor"
 watch = "A friend attests: no contact (Eva)"
 +++
-Each [friend](/grand-finale/en/glossary/#friend) is a [verifier](/grand-finale/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/grand-finale/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/grand-finale/en/glossary/#node-agreement).
+Each [friend](/en/glossary/#friend) is a [verifier](/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/en/glossary/#node-agreement).

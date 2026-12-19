@@ -82,7 +82,7 @@ path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.article.questions]]
-a = "Můžeš, ale blog se neptá, jestli jsi v pořádku. Vydá ho, i když sedíš u oběda a jen jsi zapomněl posunout datum. Plánu tím navíc nic nedokážeš, protože [sama aktivita není tvoje odpověď](/grand-finale/pravidla/aktivita-neni-potvrzeni/)."
+a = "Můžeš, ale blog se neptá, jestli jsi v pořádku. Vydá ho, i když sedíš u oběda a jen jsi zapomněl posunout datum. Plánu tím navíc nic nedokážeš, protože [sama aktivita není tvoje odpověď](/pravidla/aktivita-neni-potvrzeni/)."
 q = "Můžu článek naplánovat přímo v blogu na určité datum?"
 
 [[extra.article.questions]]
@@ -93,7 +93,7 @@ q = "Co když mě někdo požádá, abych ho z připraveného článku vynechal?
 body = """
 Leina reportáž o městských zakázkách je skoro hotová. Editor Marek ji četl, detail o zdroji je pryč. Zašifrovaný text vydrží čekat, jak dlouho bude potřeba. Jenže město čekat nebude. Úředník z třetího odstavce může změnit místo. Soud může rozhodnout jinak, než všichni čekali.
 
-V běžném týdnu by si toho Lea všimla a větu přepsala. U [plánu](/grand-finale/slovnik/#plan) to znamená víc než uložit soubor. Nový text má jiný otisk, starý podpis na něj neplatí a Lea musí [schválit novou verzi celého plánu](/grand-finale/pravidla/autorizovana-revize/). Je to otrava a zároveň užitečné varování. Koho to čeká každou chvíli, ten má v plánu článek, který tam nepatří.
+V běžném týdnu by si toho Lea všimla a větu přepsala. U [plánu](/slovnik/#plan) to znamená víc než uložit soubor. Nový text má jiný otisk, starý podpis na něj neplatí a Lea musí [schválit novou verzi celého plánu](/pravidla/autorizovana-revize/). Je to otrava a zároveň užitečné varování. Koho to čeká každou chvíli, ten má v plánu článek, který tam nepatří.
 
 Lépe tam sedí text, který se nemění: poděkování čtenářům, vysvětlení, proč blog utichl, popis rozdělané práce. Živá reportáž patří k živému člověku, v Leině případě k Markovi."""
 id = "article-day"
@@ -103,9 +103,9 @@ title = "Koncept stárne rychleji než plán"
 body = """
 Článek něco tvrdí. Ten, o kom mluví, se může ohradit, a čtenář může najít chybu. Rozhodni se proto podle jediné věci: kdo jim toho dne odpoví. Když si nikoho takového nevybavíš, text o druhých lidech nevydávej, i kdyby byl sebelepší.
 
-Nejčastěji vyjde líp dát ho editorovi. [Soukromé předání podkladů](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) mu nechá možnost doplnit, zkrátit, nebo nevydat vůbec. I vzorový [plán s důvěrným balíkem](/grand-finale/scenare/predani-duverneho-balicku/) má příjemce jen dva, redaktora a právníka. Blog mezi nimi není. Platíš tím, že poslední slovo má redakce.
+Nejčastěji vyjde líp dát ho editorovi. [Soukromé předání podkladů](/konektory/predani/predani-soukromych-dokumentu/) mu nechá možnost doplnit, zkrátit, nebo nevydat vůbec. I vzorový [plán s důvěrným balíkem](/scenare/predani-duverneho-balicku/) má příjemce jen dva, redaktora a právníka. Blog mezi nimi není. Platíš tím, že poslední slovo má redakce.
 
-Vlastní blog dává smysl tam, kde mluvíš jen za sebe. Odběratelé se o článku dozvědí hned, kdežto [samostatnou stránku](/grand-finale/konektory/predani/zverejneni-webove-stranky/) by museli najít. To je výhoda, dokud je v textu všechno v pořádku. Jakmile není, otočí se proti tobě i proti tomu, o kom píšeš: chyba se rozešle všem, oprava skoro nikomu."""
+Vlastní blog dává smysl tam, kde mluvíš jen za sebe. Odběratelé se o článku dozvědí hned, kdežto [samostatnou stránku](/konektory/predani/zverejneni-webove-stranky/) by museli najít. To je výhoda, dokud je v textu všechno v pořádku. Jakmile není, otočí se proti tobě i proti tomu, o kom píšeš: chyba se rozešle všem, oprava skoro nikomu."""
 id = "article-choose"
 title = "Kdo zvedne telefon v den vydání?"
 
@@ -115,17 +115,17 @@ Lea drží koncept mimo redakční systém. Řekněme ale, že si tam předem na
 
 Druhé překvapení přijde po vydání. Blog může být nastavený tak, že nový článek sám rozešle odběratelům a ohlásí ho na připojených účtech. Schválil jsi jeden text na jednom místě. Ve skutečnosti odejde kopie do každé schránky a odtud ji žádné mazání nevytáhne.
 
-Obojí poznáš předem na úplně nevinném článku. Nahraj k němu obrázek, odhlas se a ještě před vydáním ho zkus otevřít z cizího počítače. Pak článek vydej a sleduj, kam všude se zpráva o něm dostala. A zdroji nikdy neslibuj bezpečí jen proto, že jde zatím o koncept. Co je v sázce z jeho strany, ukazuje stránka pro lidi s [důvěrným balíkem dokumentů](/grand-finale/pro-koho/whistlebloweri/)."""
+Obojí poznáš předem na úplně nevinném článku. Nahraj k němu obrázek, odhlas se a ještě před vydáním ho zkus otevřít z cizího počítače. Pak článek vydej a sleduj, kam všude se zpráva o něm dostala. A zdroji nikdy neslibuj bezpečí jen proto, že jde zatím o koncept. Co je v sázce z jeho strany, ukazuje stránka pro lidi s [důvěrným balíkem dokumentů](/pro-koho/whistlebloweri/)."""
 id = "article-trouble"
 title = "Obrázek byl venku dřív než článek"
 
 [[extra.article.sections]]
 body = """
-Vydat článek na blogu tahle verze neumí, ani když jen simuluje. Za pozornost stojí běh, ve kterém má Tomáš [přísnější pravidlo pro stejné ticho](/grand-finale/simulace/opatrna-politika/). Po prvním zmeškaném [cyklu](/grand-finale/slovnik/#cycle) plán jen počká na další [výzvu](/grand-finale/slovnik/#challenge). Po druhém podepíšou dva [přátelé](/grand-finale/slovnik/#friend), třetí nic, a plán se zastaví. U článku, který může někomu zničit pověst, je to správný konec. Jen počítej s tím, že [pauzu plán nikomu neohlásí](/grand-finale/zpetna-vazba/plan-pozastaven/).
+Vydat článek na blogu tahle verze neumí, ani když jen simuluje. Za pozornost stojí běh, ve kterém má Tomáš [přísnější pravidlo pro stejné ticho](/simulace/opatrna-politika/). Po prvním zmeškaném [cyklu](/slovnik/#cycle) plán jen počká na další [výzvu](/slovnik/#challenge). Po druhém podepíšou dva [přátelé](/slovnik/#friend), třetí nic, a plán se zastaví. U článku, který může někomu zničit pověst, je to správný konec. Jen počítej s tím, že [pauzu plán nikomu neohlásí](/zpetna-vazba/plan-pozastaven/).
 
 Dnes ti víc poslouží dopis editorovi. Napiš mu, kde text leží, co je ověřené a co je teprve podezření. A pak to, co lidé vynechávají: co s textem rozhodně nedělat. Koho nejmenovat, koho se předem zeptat a po kterém datu nic nevydávat bez nové kontroly. Právě tahle část chrání ostatní.
 
-Dopis mu předej osobně a nech ho nahlas zopakovat, co z něj pochopil. Uvidíš, kde sis jen myslel, že je to jasné. Jak vypadá plán z pohledu člověka na cestách, popisuje stránka pro [novináře v terénu](/grand-finale/pro-koho/novinari/)."""
+Dopis mu předej osobně a nech ho nahlas zopakovat, co z něj pochopil. Uvidíš, kde sis jen myslel, že je to jasné. Jak vypadá plán z pohledu člověka na cestách, popisuje stránka pro [novináře v terénu](/pro-koho/novinari/)."""
 id = "article-today"
 title = "Dopis editorovi místo hotového článku"
 

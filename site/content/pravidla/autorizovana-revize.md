@@ -126,8 +126,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn validate(plan: &Plan) -> Report"
-text = "crates/gf-model/src/validate.rs:164"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+text = "crates/gf-model/src/validate.rs:391"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L391"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -144,7 +144,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1027 · funkcí: 9"
+text = "řádků: 1258 · funkcí: 14"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -410,10 +410,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 164
+line = 391
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L391"
 
 [extra.enforced.test]
 line = 979
@@ -617,7 +617,7 @@ text = "Každé vyhodnocení."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "`authorization.digest` = [otisk plánu](/grand-finale/slovnik/#plan-digest) a podpis klíčem [autora plánu](/grand-finale/slovnik/#principal) sedí."
+text = "`authorization.digest` = [otisk plánu](/slovnik/#plan-digest) a podpis klíčem [autora plánu](/slovnik/#principal) sedí."
 
 [[extra.table]]
 key = "authority"
@@ -627,17 +627,17 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Před prvním [cyklem](/grand-finale/slovnik/#cycle)."
+text = "Před prvním [cyklem](/slovnik/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "[Neautorizovaná revize](/grand-finale/slovnik/#authorization) = [pauza](/grand-finale/slovnik/#pause) bez jediného [záměru](/grand-finale/slovnik/#intent)."
+text = "[Neautorizovaná revize](/slovnik/#authorization) = [pauza](/slovnik/#pause) bez jediného [záměru](/slovnik/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Rizikovější změny (kratší [okno](/grand-finale/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/grand-finale/slovnik/#channel): návrh."
+text = "Rizikovější změny (kratší [okno](/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/slovnik/#channel): návrh."
 
 [[extra.tags]]
 id = "own-rules"

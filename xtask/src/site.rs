@@ -108,6 +108,10 @@ impl<T> Lang<T> {
 #[serde(deny_unknown_fields)]
 struct SiteFile {
     base_url: String,
+    /// Where the site was served before; production checks that each sends a reader to
+    /// `base_url` (scripts/pages-address.mjs), and the author's snapshot may still list one.
+    #[serde(default)]
+    former: Vec<String>,
     repo: String,
     home: Lang<HomeText>,
     how: Lang<HowText>,
@@ -829,6 +833,8 @@ pub enum Kind {
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
+    /// Who writes the project, below About: the handle, public links and other projects.
+    Author,
     /// The JSON API and the tools, explained and tried.
     Api,
     /// A list and an entry of the guide: their routes come from registry/catalog/.
@@ -967,6 +973,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "o-projektu/clanek/"
             } else {
                 "en/about/paper/"
+            }
+        }
+        Kind::Author => {
+            if cs {
+                "o-projektu/autor/"
+            } else {
+                "en/about/author/"
             }
         }
         Kind::Api => {
@@ -1500,7 +1513,8 @@ impl Page {
             | Kind::AcademyLesson
             | Kind::Audience
             | Kind::UseCase
-            | Kind::About => "story",
+            | Kind::About
+            | Kind::Author => "story",
             Kind::How | Kind::Simulation | Kind::OwnKeys => "flow",
             Kind::Rule => "decisions",
             Kind::Architecture | Kind::ArchPage | Kind::Api => "developer",
@@ -4701,7 +4715,15 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
         .filter(|p| root.join("site/static").join(&p.file).exists());
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, &shown, photo.as_ref()),
+            svg::card_with(
+                &reg.site.base_url,
+                kicker,
+                title,
+                sub,
+                lang,
+                &shown,
+                photo.as_ref(),
+            ),
         )
         .map_err(|e| e.to_string())?;
         n += 1;
@@ -4728,12 +4750,14 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
             &[],
         )?;
         let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let author = reg.about.author.get(lang);
         let own = reg.site.own_keys.get(lang);
         let api = reg.tools.page.get(lang);
         let project = [
             ("page-own-keys", &own.title, &own.description),
             ("page-about", &about.title, &about.description),
             ("page-paper", &paper.title, &paper.description),
+            ("page-author", &author.title, &author.description),
             ("page-api", &api.title, &api.description),
         ];
         for (name, title, sub) in project {

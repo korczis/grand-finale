@@ -391,13 +391,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:461"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L461"
+text = "crates/gf-engine/src/eval.rs:467"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L467"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:880"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L880"
+text = "crates/gf-engine/src/eval.rs:885"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L885"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -459,13 +459,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.cycle_not_open".into(),'
-text = "crates/gf-engine/src/eval.rs:2363"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2363"
+text = "crates/gf-engine/src/eval.rs:2368"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2368"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.cycle_not_open" => "ignored",'
-text = "crates/gf-engine/src/eval.rs:2373"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2373"
+text = "crates/gf-engine/src/eval.rs:2378"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2378"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -495,8 +495,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2003"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2003"
+text = "crates/gf-engine/src/eval.rs:2008"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2008"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -546,9 +546,9 @@ label = "Kde ho jmenuje kód"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
-code = """ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
-text = "crates/gf-engine/src/eval.rs:470"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L470"
+code = """Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
+text = "crates/gf-engine/src/eval.rs:481"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L481"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -618,8 +618,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn stand_down("
-text = "crates/gf-engine/src/eval.rs:453"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+text = "crates/gf-engine/src/eval.rs:459"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L459"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -636,7 +636,15 @@ text = "response to this cycle's challenge that arrived late. `Err` carries a re
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "cancel that does not verify."
+text = "cancel that does not verify, and for a late response made with a response key: such a key"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "answers inside the window and signs no cancellation (ADR 0020), so its late answer stops"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "nothing, and the trace says so."
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -645,33 +653,33 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:461"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L461"
+text = "crates/gf-engine/src/eval.rs:467"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L467"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/src/eval.rs:470"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L470"
+text = "crates/gf-engine/src/eval.rs:481"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L481"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:880"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L880"
+text = "crates/gf-engine/src/eval.rs:885"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L885"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/src/eval.rs:2003"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2003"
+text = "crates/gf-engine/src/eval.rs:2008"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2008"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:2363"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2363"
+text = "crates/gf-engine/src/eval.rs:2368"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2368"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:2373"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2373"
+text = "crates/gf-engine/src/eval.rs:2378"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2378"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -679,7 +687,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2389 · funkcí: 33"
+text = "řádků: 2394 · funkcí: 33"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1233,10 +1241,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 453
+line = 459
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L459"
 
 [extra.enforced.test]
 line = 1525
@@ -1512,12 +1520,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "[Shoda serverů](/grand-finale/slovnik/#node-agreement)."
+text = "[Shoda serverů](/slovnik/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "[Odvolání](/grand-finale/slovnik/#stand-down) podepsané klíčem [autora plánu](/grand-finale/slovnik/#principal) pro tento [cyklus](/grand-finale/slovnik/#cycle), nebo platná odpověď na [výzvu](/grand-finale/slovnik/#challenge) tohoto cyklu."
+text = "[Odvolání](/slovnik/#stand-down) podepsané klíčem [autora plánu](/slovnik/#principal) pro tento [cyklus](/slovnik/#cycle), nebo platná odpověď na [výzvu](/slovnik/#challenge) tohoto cyklu."
 
 [[extra.table]]
 key = "authority"
@@ -1527,17 +1535,17 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec [ochranné lhůty](/grand-finale/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
+text = "Konec [ochranné lhůty](/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`cancelled` bez [účinku](/grand-finale/slovnik/#action), nebo účinek a pozdní odvolání `late`."
+text = "`cancelled` bez [účinku](/slovnik/#action), nebo účinek a pozdní odvolání `late`."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/grand-finale/slovnik/#trace) to řekne."
+text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/slovnik/#trace) to řekne."
 
 [[extra.tags]]
 id = "stopping"

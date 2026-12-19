@@ -77,7 +77,7 @@ path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
 [[extra.article.questions]]
-a = "Ne. Je to tvoje nastavení a doručovací služba při něm běží dál. Cesta by platila za funkční a ticho by se počítalo. [Okno](/grand-finale/slovnik/#window) proto musí přečkat noc, víkend i dovolenou s vypnutým zvukem, jinak budeš zbytečně plašit přátele."
+a = "Ne. Je to tvoje nastavení a doručovací služba při něm běží dál. Cesta by platila za funkční a ticho by se počítalo. [Okno](/slovnik/#window) proto musí přečkat noc, víkend i dovolenou s vypnutým zvukem, jinak budeš zbytečně plašit přátele."
 q = "Je režim Nerušit pro plán výpadek?"
 
 [[extra.article.questions]]
@@ -86,21 +86,21 @@ q = "Pomůže mít aplikaci v telefonu i v hodinkách?"
 
 [[extra.article.sections]]
 body = """
-Lea na zastávce potvrdí [výzvu](/grand-finale/slovnik/#challenge) dřív, než přijede tramvaj. Představ si ale i zbytek jejího týdne. V úterý se oznámení ukáže uprostřed porady a ona ho odsune prstem stranou spolu s pozvánkou do kalendáře a slevou na boty. Večer o něm neví. E-mail by zůstal nepřečtený ve schránce, esemeska v seznamu zpráv. Odsunuté oznámení nezůstane na očích nikde.
+Lea na zastávce potvrdí [výzvu](/slovnik/#challenge) dřív, než přijede tramvaj. Představ si ale i zbytek jejího týdne. V úterý se oznámení ukáže uprostřed porady a ona ho odsune prstem stranou spolu s pozvánkou do kalendáře a slevou na boty. Večer o něm neví. E-mail by zůstal nepřečtený ve schránce, esemeska v seznamu zpráv. Odsunuté oznámení nezůstane na očích nikde.
 
-Pomáhá, když má výzva stálé místo i v samotné aplikaci. Lea ji pak otevře ve čtvrtek při snídani a podepíše v klidu. Ve vzorovém [plánu](/grand-finale/slovnik/#plan) je na odpověď 7 dní, takže o vteřiny tu vůbec nejde. Rychlost je příjemná, ale to, co rozhoduje, je, jestli si na výzvu vzpomeneš podruhé.
+Pomáhá, když má výzva stálé místo i v samotné aplikaci. Lea ji pak otevře ve čtvrtek při snídani a podepíše v klidu. Ve vzorovém [plánu](/slovnik/#plan) je na odpověď 7 dní, takže o vteřiny tu vůbec nejde. Rychlost je příjemná, ale to, co rozhoduje, je, jestli si na výzvu vzpomeneš podruhé.
 
-Druhá věc je zvyk. Za den odklepneš spoustu oken a většinu z nich nečteš. Odpověď plánu má být [vědomý krok](/grand-finale/pravidla/vedome-potvrzeni/), a proto by aplikace měla říct, co podepisuješ, a chvilku počkat. Ta půlvteřina navíc není chyba návrhu. Je to rozdíl mezi „jsem tu“ a „nech mě být“."""
+Druhá věc je zvyk. Za den odklepneš spoustu oken a většinu z nich nečteš. Odpověď plánu má být [vědomý krok](/pravidla/vedome-potvrzeni/), a proto by aplikace měla říct, co podepisuješ, a chvilku počkat. Ta půlvteřina navíc není chyba návrhu. Je to rozdíl mezi „jsem tu“ a „nech mě být“."""
 id = "article-day"
 title = "Jedno ťuknutí mezi spoustou jiných"
 
 [[extra.article.sections]]
 body = """
-Nejblíž má k oznámení [přístupový klíč](/grand-finale/konektory/detekce/pristupovy-klic/). Oba podepisují, oba chtějí odemknout zařízení. Rozdíl je v tom, kdo přijde za kým. Oznámení se ozve samo, kdežto na stránku s přístupovým klíčem musíš zajít. Zato se tam můžeš dostat z počítače i z tabletu, a pokud se klíč synchronizuje, přežije i nový mobil. Oznámení je pohodlnější, přístupový klíč odolnější.
+Nejblíž má k oznámení [přístupový klíč](/konektory/detekce/pristupovy-klic/). Oba podepisují, oba chtějí odemknout zařízení. Rozdíl je v tom, kdo přijde za kým. Oznámení se ozve samo, kdežto na stránku s přístupovým klíčem musíš zajít. Zato se tam můžeš dostat z počítače i z tabletu, a pokud se klíč synchronizuje, přežije i nový mobil. Oznámení je pohodlnější, přístupový klíč odolnější.
 
-Proti [kódu z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) má podpis jasnou výhodu: nejde opsat ze zamčené obrazovky ani vylákat po telefonu. Cenou je aplikace, kterou musí někdo udržovat, a doručování přes Apple nebo Google. Na telefonu bez jejich služeb by tahle cesta nevedla nikam.
+Proti [kódu z SMS](/konektory/detekce/potvrzeni-sms/) má podpis jasnou výhodu: nejde opsat ze zamčené obrazovky ani vylákat po telefonu. Cenou je aplikace, kterou musí někdo udržovat, a doručování přes Apple nebo Google. Na telefonu bez jejich služeb by tahle cesta nevedla nikam.
 
-Zkus si odpovědět, co ti hrozí víc. Když zapomínáš, pomůže oznámení. Když měníš telefony nebo je ztrácíš, je rozumnější začít [e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) a oznámení si přidat k němu. Jako jediná cesta se nehodí ani tomu, kdo má mobil pořád v ruce. Právě ten totiž v jednu chvíli přijde o všechno."""
+Zkus si odpovědět, co ti hrozí víc. Když zapomínáš, pomůže oznámení. Když měníš telefony nebo je ztrácíš, je rozumnější začít [e-mailem](/konektory/detekce/potvrzeni-e-mailem/) a oznámení si přidat k němu. Jako jediná cesta se nehodí ani tomu, kdo má mobil pořád v ruce. Právě ten totiž v jednu chvíli přijde o všechno."""
 id = "article-choose"
 title = "Klíč v kapse, nebo klíč na webu"
 
@@ -108,19 +108,19 @@ title = "Klíč v kapse, nebo klíč na webu"
 body = """
 Koupíš si nový mobil a během večera do něj přeneseš zálohu. Fotky jsou na místě, aplikace plánu taky, dokonce pozdraví tvým jménem. Starý přístroj vymažeš a prodáš. Teprve u příští výzvy vyjde najevo, že něco chybí. Klíč zůstal v čipu starého telefonu, protože ho odtamtud přenést nejde. Podpis novým klíčem by plán odmítl jako cizí.
 
-Horší je druhá půlka. Nový klíč je změna plánu a [změnu musíš podepsat](/grand-finale/pravidla/autorizovana-revize/). Kdyby tvůj jediný klíč bydlel ve vymazaném telefonu, nemáš čím. Nepodepsal bys novou verzi ani [odvolání](/grand-finale/slovnik/#stand-down). Dnešní plán navíc zná jen jeden klíč autora, takže záložní telefon by bylo potřeba do návrhu teprve přidat.
+Horší je druhá půlka. Nový klíč je změna plánu a [změnu musíš podepsat](/pravidla/autorizovana-revize/). Kdyby tvůj jediný klíč bydlel ve vymazaném telefonu, nemáš čím. Nepodepsal bys novou verzi ani [odvolání](/slovnik/#stand-down). Dnešní plán navíc zná jen jeden klíč autora, takže záložní telefon by bylo potřeba do návrhu teprve přidat.
 
-Všimneš si toho včas, když otočíš pořadí: nejdřív [zaregistrovat nový klíč](/grand-finale/akce/zaregistrovat-klic/), podepsat novou verzi, jednou zkusmo odpovědět, a až potom mazat. Podobně nenápadný je kód k odemčení. Na řadě telefonů nahradí otisk prstu, a kdyby to aplikace dovolila, mohl by odpovědět každý, kdo ho zná. Třeba partner, který ti jen chtěl pustit hudbu."""
+Všimneš si toho včas, když otočíš pořadí: nejdřív [zaregistrovat nový klíč](/akce/zaregistrovat-klic/), podepsat novou verzi, jednou zkusmo odpovědět, a až potom mazat. Podobně nenápadný je kód k odemčení. Na řadě telefonů nahradí otisk prstu, a kdyby to aplikace dovolila, mohl by odpovědět každý, kdo ho zná. Třeba partner, který ti jen chtěl pustit hudbu."""
 id = "article-trouble"
 title = "Nový telefon vypadá stejně, ale není"
 
 [[extra.article.sections]]
 body = """
-Tenhle konektor zatím neexistuje ani nanečisto. Celá dnešní verze jen simuluje, a to e-mail, SMS a Git, oznámení ne. Nejbližší ukázka je [běžné potvrzení](/grand-finale/simulace/bezne-potvrzeni/). Klára v něm po 2 dnech odpoví podpisem a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Místo commitu si představ ťuknutí a máš celý princip. Proč se podepisuje právě tahle jedna výzva, rozebírá téma [důkazy a podpisy](/grand-finale/temata/dukazy-a-podpisy/).
+Tenhle konektor zatím neexistuje ani nanečisto. Celá dnešní verze jen simuluje, a to e-mail, SMS a Git, oznámení ne. Nejbližší ukázka je [běžné potvrzení](/simulace/bezne-potvrzeni/). Klára v něm po 2 dnech odpoví podpisem a [cyklus](/slovnik/#cycle) se zavře. Místo commitu si představ ťuknutí a máš celý princip. Proč se podepisuje právě tahle jedna výzva, rozebírá téma [důkazy a podpisy](/temata/dukazy-a-podpisy/).
 
 Jestli by ti oznámení vyhovovala, zjistíš i bez plánu. Dej si do kalendáře opakované upozornění na pondělní ráno a po čase se podívej, kolikrát jsi po něm opravdu něco udělal. Když ho pokaždé odsuneš, odsuneš i výzvu. To je cennější zjištění než jakákoli recenze aplikace.
 
-Pak vyzkoušej zámek. Polož zamčený telefon na stůl a popros někoho blízkého, ať zkusí, kolik tvých oznámení přečte nebo vyřídí bez tvého obličeje a prstu. Co zvládne on, zvládne i cizí. A pokud by se plán jednou mohl ptát právě jeho, ukaž mu, [co by jako přítel podepisoval](/grand-finale/lide/duveryhodny-pritel/)."""
+Pak vyzkoušej zámek. Polož zamčený telefon na stůl a popros někoho blízkého, ať zkusí, kolik tvých oznámení přečte nebo vyřídí bez tvého obličeje a prstu. Co zvládne on, zvládne i cizí. A pokud by se plán jednou mohl ptát právě jeho, ukaž mu, [co by jako přítel podepisoval](/lide/duveryhodny-pritel/)."""
 id = "article-today"
 title = "Co si vyzkoušíš bez aplikace"
 

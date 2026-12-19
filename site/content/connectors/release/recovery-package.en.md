@@ -87,7 +87,7 @@ path = "en/actions/revise-a-plan/"
 title = "Revise a plan: every change needs your new signature"
 
 [[extra.article.questions]]
-a = "Then she cannot open it, and whoever runs the plan cannot help her either. While you are there, the repair is easy: you encrypt the content for her new key and sign [a new version of the plan](/grand-finale/en/actions/revise-a-plan/). So send her a trial file now and then and ask whether it opened."
+a = "Then she cannot open it, and whoever runs the plan cannot help her either. While you are there, the repair is easy: you encrypt the content for her new key and sign [a new version of the plan](/en/actions/revise-a-plan/). So send her a trial file now and then and ask whether it opened."
 q = "What if Lea loses her key before she gets the package?"
 
 [[extra.article.questions]]
@@ -100,17 +100,17 @@ Lea can find the car insurance and the spare keys with her eyes shut. But she ha
 
 If he were to write the package now, he would begin with the passwords. Lea would open a long list and not know which line comes first. So a good package begins with one page of plain sentences: keep this running, pay that, ring this person. The passwords come after it.
 
-Most of that page is not secret. You can read it together at the kitchen table, and half the questions are settled on the spot. The lesson on [what to decide before you make a plan](/grand-finale/en/academy/plan-ahead/) gives you good questions for it. What is left to encrypt is only what would really open something for a stranger."""
+Most of that page is not secret. You can read it together at the kitchen table, and half the questions are settled on the spot. The lesson on [what to decide before you make a plan](/en/academy/plan-ahead/) gives you good questions for it. What is left to encrypt is only what would really open something for a stranger."""
 id = "article-day"
 title = "What Marek knows and Lea does not"
 
 [[extra.article.sections]]
 body = """
-Marek put the family accounts and the home server together, because he looks after both. But Lea needs only the first half. Go line by line and ask whether that person could use it, and whether they would want it at all. When different names come out, the lines do not belong in one envelope. A [friend](/grand-finale/en/glossary/#friend) who understands the server can take care of it, and for that there is [a package divided by person](/grand-finale/en/connectors/release/multi-recipient-package/).
+Marek put the family accounts and the home server together, because he looks after both. But Lea needs only the first half. Go line by line and ask whether that person could use it, and whether they would want it at all. When different names come out, the lines do not belong in one envelope. A [friend](/en/glossary/#friend) who understands the server can take care of it, and for that there is [a package divided by person](/en/connectors/release/multi-recipient-package/).
 
 A single package has its advantages. There is one key, one handover and only one place to maintain. You pay in that whoever opens it sees absolutely everything. Two packages reveal less to each person, but the people have to agree who begins. Write that down for them, or both will politely wait.
 
-The best package is a thin one. When a password manager with [emergency access](/grand-finale/en/connectors/release/password-manager-emergency-access/) holds the passwords, it shrinks from many pages to a few lines. The less there is in it, the less can leak and the less goes out of date."""
+The best package is a thin one. When a password manager with [emergency access](/en/connectors/release/password-manager-emergency-access/) holds the passwords, it shrinks from many pages to a few lines. The less there is in it, the less can leak and the less goes out of date."""
 id = "article-choose"
 title = "Should one person really get everything?"
 
@@ -120,17 +120,17 @@ Lea has everything she needs and begins sensibly: she cancels the things that co
 
 This is a mistake of order, and you can see it coming. Next to each account, write where its code goes. If one number repeats on many lines, put at the top in large letters that it is cancelled last of all. The same holds for the main e-mail.
 
-Besides, Marek is not the only one who lives on the home server. His brothers and sisters have backups there, and the children their photos. If Lea switches it off and wipes the disk, they all lose them, and no package brings them back. And mind the question of authority. [A recipient](/grand-finale/en/people/recipient/) gets only the content, not the right to act for you. At a bank, an office or a paid service their terms decide, and for property the law and [a notary](https://www.nkcr.cz/)."""
+Besides, Marek is not the only one who lives on the home server. His brothers and sisters have backups there, and the children their photos. If Lea switches it off and wipes the disk, they all lose them, and no package brings them back. And mind the question of authority. [A recipient](/en/people/recipient/) gets only the content, not the right to act for you. At a bank, an office or a paid service their terms decide, and for property the law and [a notary](https://www.nkcr.cz/)."""
 id = "article-trouble"
 title = "First she cancelled the phone"
 
 [[extra.article.sections]]
 body = """
-Of the whole group of passwords and keys, only this connector has a foundation in the [plan](/grand-finale/en/glossary/#plan). But it too is only simulated: a made-up document is handed over, the encryption is missing, and real passwords do not belong here. Play two runs one after the other. In one [Petra stops the handover](/grand-finale/en/simulate/confidential-bundle-release/), in the other [the archive goes to Jana's brother](/grand-finale/en/use-cases/digital-archive-handover/). Up to the [hold](/grand-finale/en/glossary/#hold) they look the same. The difference is a single signature within 24 hours.
+Of the whole group of passwords and keys, only this connector has a foundation in the [plan](/en/glossary/#plan). But it too is only simulated: a made-up document is handed over, the encryption is missing, and real passwords do not belong here. Play two runs one after the other. In one [Petra stops the handover](/en/simulate/confidential-bundle-release/), in the other [the archive goes to Jana's brother](/en/use-cases/digital-archive-handover/). Up to the [hold](/en/glossary/#hold) they look the same. The difference is a single signature within 24 hours.
 
 Then put together a practice package. Write everything into it except the secrets, and give it to Lea. Let her say aloud what she would do first and what after that, and keep quiet yourself. Where she hesitates, a sentence is missing. Leave the passwords where they are for now.
 
-Finally, ask yourself an awkward question: what if the package never leaves? When in doubt the plan would rather stop, and nobody gets anything from [a stopped plan](/grand-finale/en/feedback/plan-paused/). So the payment for the domain, or heating controlled from afar, must not wait in it alone. Give someone a second way in now. Where to start with a family's accounts and archive is described on the page about [a digital legacy](/grand-finale/en/for/digital-legacy/)."""
+Finally, ask yourself an awkward question: what if the package never leaves? When in doubt the plan would rather stop, and nobody gets anything from [a stopped plan](/en/feedback/plan-paused/). So the payment for the domain, or heating controlled from afar, must not wait in it alone. Give someone a second way in now. Where to start with a family's accounts and archive is described on the page about [a digital legacy](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "A package with nothing secret in it"
 

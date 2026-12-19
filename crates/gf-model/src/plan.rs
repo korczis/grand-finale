@@ -65,10 +65,18 @@ pub struct Verifier {
     pub id: String,
     pub label: String,
     pub role: Role,
-    /// Always `ed25519`.
+    /// `ed25519` signs every statement. A response key (ADR 0020) only answers challenges:
+    /// `webauthn-es256` or `webauthn-ed25519` (a passkey), `eip191` (an Ethereum account) or
+    /// `ssh-ed25519` (the key a person signs git commits with).
     pub algorithm: String,
-    /// 32-byte public key, lowercase hex.
+    /// The key, encoded as its algorithm says: 32 bytes in lowercase hex for `ed25519` and
+    /// `webauthn-ed25519`, the 65-byte SEC1 uncompressed point for `webauthn-es256`, the 20-byte
+    /// address for `eip191`, the OpenSSH public key line without a comment for `ssh-ed25519`.
     pub public_key: String,
+    /// The passkey's credential id (base64url), which a page asks the authenticator for. Only a
+    /// `webauthn-*` verifier has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub credential_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -80,9 +88,12 @@ pub enum ChannelKind {
     Git,
     Social,
     Chain,
+    /// The plan's own web page, where the person answers with a passkey.
+    Page,
 }
 
-/// How a deliberate response proves itself on a channel.
+/// How a deliberate response proves itself on a channel. Every proof binds the same GF-CJ1
+/// response statement; the kinds differ only in how the person's key signs it (ADR 0020).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
@@ -91,6 +102,23 @@ pub enum ResponseProof {
     Code,
     /// The reply carries an Ed25519 signature by the principal over the challenge statement.
     Signature,
+    /// A WebAuthn assertion by the registered passkey, whose challenge is the statement's digest.
+    Webauthn,
+    /// An EIP-191 `personal_sign` signature over the statement by the registered address.
+    Eip191,
+    /// A git commit signed with the registered SSH key whose trailer carries the statement's
+    /// digest.
+    GitCommit,
+}
+
+/// The relying party a passkey answers for (W3C WebAuthn): the RP ID the credential is scoped to
+/// and the origins a page that asks for an assertion may have.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct RelyingParty {
+    pub id: String,
+    pub origins: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -103,6 +131,20 @@ pub struct Channel {
     pub proof: ResponseProof,
     /// Always `simulated` in this release; real carriers are inert adapters.
     pub carrier: String,
+    /// The verifier that answers on this channel (role `principal`); the principal's own
+    /// verifier when absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verifier: Option<String>,
+    /// The relying party of a `webauthn` channel.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relying_party: Option<RelyingParty>,
+}
+
+impl Channel {
+    /// The verifier that answers on this channel.
+    pub fn answering<'a>(&'a self, principal: &'a Principal) -> &'a str {
+        self.verifier.as_deref().unwrap_or(&principal.verifier)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -445,6 +487,15 @@ impl Plan {
     }
     pub fn channel(&self, id: &str) -> Option<&Channel> {
         self.channels.iter().find(|c| c.id == id)
+    }
+    /// The verifier that answers challenges on channel `id`: the one the channel names, or the
+    /// principal's. An unknown channel is answered by the principal, as before channels could
+    /// name a verifier, so the evaluator's order of refusals stays the same (ADR 0020).
+    pub fn answering(&self, id: &str) -> &str {
+        self.channel(id)
+            .map_or(self.principal.verifier.as_str(), |c| {
+                c.answering(&self.principal)
+            })
     }
     pub fn policy(&self, id: &str) -> Option<&Policy> {
         self.policies.iter().find(|p| p.id == id)

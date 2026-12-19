@@ -491,8 +491,8 @@ source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn response_statement("
-text = "crates/gf-model/src/evidence.rs:209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+text = "crates/gf-model/src/evidence.rs:210"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -509,7 +509,7 @@ label = "Soubor"
 source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 271 · funkcí: 8"
+text = "řádků: 272 · funkcí: 8"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1054,10 +1054,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 209
+line = 210
 name = "response_statement"
 path = "crates/gf-model/src/evidence.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
 
 [extra.enforced.test]
 line = 60
@@ -1320,12 +1320,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, [potvrzení](/grand-finale/slovnik/#confirmation) [přítele](/grand-finale/slovnik/#friend), potvrzení serveru nebo [odvolání](/grand-finale/slovnik/#stand-down)."
+text = "Jakákoli odpověď, [potvrzení](/slovnik/#confirmation) [přítele](/slovnik/#friend), potvrzení serveru nebo [odvolání](/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/grand-finale/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/grand-finale/slovnik/#cycle)."
+text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/slovnik/#cycle)."
 
 [[extra.table]]
 key = "authority"
@@ -1335,7 +1335,7 @@ text = "Držitel registrovaného klíče pro danou roli."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Platnost uvedená ve [výzvě](/grand-finale/slovnik/#challenge)."
+text = "Platnost uvedená ve [výzvě](/slovnik/#challenge)."
 
 [[extra.table]]
 key = "result"

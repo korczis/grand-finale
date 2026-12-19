@@ -8,7 +8,7 @@ from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
 > **Source.** The decision is [ADR 0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md).
 > In this release every log entry comes from the simulator (`source: simulator`) and is signed with
 > the published test keys.
-> The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
+> The reader's version: [Threat model and privacy](https://ifever.dev/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -153,7 +153,10 @@ log.
 
 A valid signed `cancel` for this cycle, or a valid late `response` to this cycle's challenge, is
 a stand-down. Received at or before the end of the hold, it wins (`cancel.stand_down`,
-`evidence.accepted.late_confirmation`); a tie goes to the stand-down. Received after the effect,
+`evidence.accepted.late_confirmation`); a tie goes to the stand-down. A late response counts only
+when the principal's own key or code made it. One made with a response key (a passkey, a wallet or
+an SSH key, ADR 0020) answers inside the window and nothing else: after the window it is refused
+(`evidence.rejected.response_key_cannot_stand_down`), and the cycle goes on. Received after the effect,
 it is recorded (`cancel.after_effect`) and rewrites nothing. A valid cancel for a cycle that has not
 opened yet, or has closed, stops nothing: the trace names it when it arrives
 (`cancel.cycle_not_open`), and the same cancel sent again while the cycle runs still wins. A cancel
@@ -172,5 +175,5 @@ and the property test `no_release_without_the_full_path` over random noise.
 ## Related
 
 [[Glossary]] · [[Threat Model]] · [[Cycle Evaluation]] ·
-[Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/) ·
-[A deliberate confirmation closes the cycle](https://korczis.github.io/grand-finale/en/rules/deliberate-confirmation/)
+[Evidence is bound to plan, cycle, purpose and challenge](https://ifever.dev/en/rules/evidence-binding/) ·
+[A deliberate confirmation closes the cycle](https://ifever.dev/en/rules/deliberate-confirmation/)
