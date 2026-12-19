@@ -138,6 +138,15 @@ image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[extra.contract]
+issue = "I0325"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "rozhodnutí vlastníka o dokumentech zvenčí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

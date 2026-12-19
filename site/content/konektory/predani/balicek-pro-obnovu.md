@@ -155,6 +155,19 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[extra.contract]
+issue = "I0365"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
