@@ -261,6 +261,7 @@ MIT.
 | Folder | What it holds |
 |---|---|
 | [.cargo/](.cargo/README.md) | Cargo configuration of the workspace: the cargo xtask alias. |
+| [.config/](.config/README.md) | Tool configuration read from .config/: cargo-nextest's CI profile with its JUnit report. |
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
 | [.github/](.github) | GitHub configuration: the Actions workflows and the issue forms. |
 | [assets/](assets/README.md) | Source files the site is built from but never serves: the masters of the editorial photographs. |

@@ -1,0 +1,31 @@
+id: M021
+title: "Verification reports: the result of a concrete run attached to the declared links"
+slug: verification-reports
+order: 210
+priority: p1
+problem: "registry/rules.toml and formal/invariants.toml say which tests exercise which rule and invariant, but nothing records what those tests did on a given revision: CI runs `cargo test`, prints a log and keeps nothing, so a reader cannot go from a claim through its scenario and test to a result and the code it ran."
+outcome: "Every CI run of the Rust suite keeps its JUnit results and LLVM coverage even when a test fails, builds one versioned report (grand-finale.verification/v1) linking every result to the rules, invariants and features that declare it, publishes it to Checks and the job summary, and the site shows the report of the revision it was built from, in both languages, with links pinned to the tested commit."
+scope:
+  - ".config/"
+  - ".github/workflows/"
+  - "xtask/"
+  - "site/"
+  - "scripts/"
+  - "tests/e2e/"
+  - "registry/"
+acceptance_criteria:
+  - "A failing test leaves a red job and a kept report that says which test failed"
+  - "The report distinguishes passed, failed, passed after retry, skipped, not run and missing, and never reads an unmeasured metric as 100 %"
+  - "A report from another revision than the one under test is refused, never shown as its result"
+  - "The site works with no report: every figure reads 'not measured'"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "a CI run whose artifact holds junit.xml, cobertura.xml and report.json, and its job summary"
+  - "the served commit on https://korczis.github.io/grand-finale/ and the report pages in a real browser"
+depends_on: []
+created_at: 2026-12-19
+updated_at: 2026-12-19

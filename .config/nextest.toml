@@ -1,0 +1,14 @@
+# cargo-nextest: the runner CI uses for the Rust tests (ci.yml, under cargo llvm-cov nextest).
+# The `ci` profile runs every test even after a failure and writes JUnit XML to
+# <target-dir>/nextest/ci/junit.xml, which `cargo xtask verification build` reads (ADR 0021).
+# No retries: a test that passes only on a second attempt is a failure here, not a pass.
+
+[profile.ci]
+fail-fast = false
+retries = 0
+failure-output = "immediate-final"
+
+[profile.ci.junit]
+path = "junit.xml"
+store-success-output = false
+store-failure-output = true

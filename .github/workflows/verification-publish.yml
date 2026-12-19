@@ -1,0 +1,78 @@
+# Publish a finished CI run's verification report as a check run (ADR 0021). It runs from the
+# default branch with a token that can write checks, and never checks out or runs the code of the
+# run it reports on, so a pull request from a fork cannot reach that token: the run's artifact is
+# read as data by this branch's xtask, which refuses a report of another run or another commit.
+# It judges nothing, so deploy does not wait for it (a reporter, scripts/deploy-gates.test.mjs).
+name: verification-publish
+
+on:
+  workflow_run:
+    workflows: [ci, pages]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # A cancelled run reports nothing, and a pages run on a pull request has no report (its
+      # engine job runs on main only): then there is nothing to publish, which is no failure.
+      - name: Whether the run left a report
+        id: found
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          n=0
+          if [ "$CONCLUSION" != cancelled ]; then
+            n="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "verification-report" and (.expired | not))] | length')"
+          fi
+          echo "report=$n" >> "$GITHUB_OUTPUT"
+          echo "run $RUN_ID ($CONCLUSION): $n report(s)"
+
+      - name: The default branch (trusted code only)
+        if: steps.found.outputs.report != '0'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: The run's report, as data
+        if: steps.found.outputs.report != '0'
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-report
+          path: ${{ runner.temp }}/verification
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Toolchain (rust-toolchain.toml)
+        if: steps.found.outputs.report != '0'
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@v4
+        if: steps.found.outputs.report != '0'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: publish-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
+      - name: Check run on the commit the run tested
+        if: steps.found.outputs.report != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          cargo xtask verification check-run \
+            --report "$RUNNER_TEMP/verification/report.json" \
+            --run-id "$RUN_ID" --head-sha "$HEAD_SHA" > "$RUNNER_TEMP/check.json"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input "$RUNNER_TEMP/check.json" --jq '.html_url'

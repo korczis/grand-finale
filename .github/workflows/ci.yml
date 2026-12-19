@@ -1,5 +1,7 @@
 # The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every
-# fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
+# fixture scenario. The tests run once, under cargo llvm-cov nextest; their JUnit, Cobertura and
+# LLVM JSON and the verification report built from them are kept as an artifact even when a test
+# fails, while the job stays red (ADR 0021). The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
 # build and local checks use one pin. On main the Pages workflow calls it, so a deploy waits for it
 # (I0059) and it runs once per change.
 name: ci
@@ -23,11 +25,24 @@ env:
 jobs:
   rust:
     runs-on: ubuntu-latest
+    env:
+      # How the tests are run, as the verification report records it.
+      GF_FEATURES: default
+      GF_CARGO_PROFILE: test
+      GF_NEXTEST_PROFILE: ci
+      GF_TEST_SELECTION: --workspace
     steps:
       - uses: actions/checkout@v4
 
-      - name: Toolchain (rust-toolchain.toml)
-        run: rustup show active-toolchain || rustup toolchain install
+      - name: Toolchain (rust-toolchain.toml) and llvm-tools for coverage
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup component add llvm-tools
+
+      - name: cargo-nextest and cargo-llvm-cov
+        uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
+        with:
+          tool: cargo-nextest,cargo-llvm-cov
 
       - name: Lockfile resolves only public sources
         run: |
@@ -49,8 +64,61 @@ jobs:
       - name: clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
-      - name: test
-        run: cargo test --workspace --locked
+      - name: test (nextest, instrumented, every test even after a failure, JUnit and the test list)
+        id: tests
+        # cargo llvm-cov show-env instruments plain cargo commands, so the test list (which names the
+        # ignored tests nextest's JUnit leaves out) is read from the very binaries that run.
+        run: |
+          mkdir -p target/verification
+          eval "$(cargo llvm-cov show-env --sh)"
+          cargo llvm-cov clean --workspace
+          cargo nextest list --workspace --locked --profile ci --message-format json > target/verification/test-list.tmp
+          mv target/verification/test-list.tmp target/verification/test-list.json
+          cargo nextest run --workspace --locked --profile ci
+
+      - name: doctests (nextest does not run them)
+        id: doctests
+        if: ${{ !cancelled() }}
+        run: cargo test --workspace --doc --locked
+
+      - name: Coverage from the same run, without running the tests again
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p target/verification
+          eval "$(cargo llvm-cov show-env --sh)"
+          cargo llvm-cov report --cobertura --output-path target/verification/cobertura.xml || echo "::warning::no coverage to export"
+          cargo llvm-cov report --json --summary-only --output-path target/verification/llvm-cov.json || echo "::warning::no coverage to export"
+
+      - name: Verification report and job summary
+        # Runs after a failed test as well; a missing file is recorded as missing, never as a pass.
+        if: ${{ !cancelled() }}
+        env:
+          DOCTESTS: ${{ steps.doctests.outcome }}
+        run: |
+          GF_TOOLCHAIN="$(rustc -V)"
+          GF_TARGET="$(rustc -vV | sed -n 's/^host: //p')"
+          GF_TEST_RUNNER="$(cargo nextest --version | head -n 1)"
+          GF_COVERAGE_TOOL="$(cargo llvm-cov --version)"
+          export GF_TOOLCHAIN GF_TARGET GF_TEST_RUNNER GF_COVERAGE_TOOL
+          mkdir -p target/verification
+          cp target/nextest/ci/junit.xml target/verification/junit.xml || echo "::warning::no JUnit report"
+          cargo xtask verification build \
+            --junit target/verification/junit.xml \
+            --test-list target/verification/test-list.json \
+            --cobertura target/verification/cobertura.xml \
+            --llvm-json target/verification/llvm-cov.json \
+            --doctests "$DOCTESTS" \
+            --out target/verification/report.json \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the results (also when a test failed)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report
+          path: target/verification/
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Generated files are current (cargo xtask gen --check)
         run: cargo xtask gen --check

@@ -1,0 +1,23 @@
+id: I0440
+title: "Nextest JUnit and LLVM coverage in CI, kept when a test fails"
+slug: nextest-junit-and-coverage
+milestone: M021
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "ci.yml runs the workspace's tests once under cargo llvm-cov nextest (profile ci, fail-fast off, JUnit), exports Cobertura and LLVM JSON from that run without running the tests again, runs the doctests as their own step, and uploads every file even when a test failed while the job stays red."
+why: "The owner's design of 2026-12-19: JUnit describes results and Cobertura coverage; reporting must run after a failed test and keep the failure, never a green check over a red test. Nextest does not run doctests."
+scope:
+  - ".config/nextest.toml"
+  - ".github/workflows/ci.yml"
+depends_on: []
+acceptance_criteria:
+  - "A run uploads junit.xml, cobertura.xml and llvm-cov.json as an artifact on success and on failure"
+  - "A failing test still fails the job"
+  - "Doctests run in a step of their own and their outcome is recorded"
+validation:
+  - "cargo llvm-cov nextest --workspace --locked --profile ci --no-report"
+evidence_required:
+  - "a CI run of the pull request with the artifact"
+created_at: 2026-12-19
+updated_at: 2026-12-19

@@ -1,0 +1,20 @@
+id: I0449
+title: "A GitLab merge-request adapter for the verification report"
+slug: gitlab-verification-adapter
+milestone: M021
+priority: p3
+profile: implementation
+parallel_safe: true
+objective: "The report's summary can be published as a GitLab merge-request note and its JUnit as GitLab test reports, from the same model."
+why: "The owner's design names GitLab merge requests; the repository lives on GitHub, so there is nothing to publish to today. Recorded so the adapter is built when a GitLab mirror exists."
+scope:
+  - "xtask/src/verification/"
+depends_on: [I0442]
+acceptance_criteria:
+  - "The note is rendered from report.json, never from the XML again"
+validation:
+  - "cargo test -p xtask"
+evidence_required:
+  - "a merge request on a GitLab mirror showing the note"
+created_at: 2026-12-19
+updated_at: 2026-12-19

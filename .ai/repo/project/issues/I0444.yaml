@@ -1,0 +1,21 @@
+id: I0444
+title: "Report links are pinned to the tested commit"
+slug: sha-pinned-links
+milestone: M021
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "A link from a report to code reads /blob/<tested sha>/<path>#L<line>, never /blob/main/, so it shows the code the test ran."
+why: "A link to main moves when main moves; the result belongs to one commit."
+scope:
+  - "xtask/src/site.rs"
+  - "xtask/src/verification/"
+depends_on: [I0441]
+acceptance_criteria:
+  - "Every source link on a report page names the tested commit and a line where one is known"
+validation:
+  - "cargo test -p xtask"
+evidence_required:
+  - "a test page's source link on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

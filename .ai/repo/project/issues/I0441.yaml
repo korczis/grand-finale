@@ -1,0 +1,26 @@
+id: I0441
+title: "A versioned, validated verification report built from JUnit, Cobertura and the registries"
+slug: verification-report-model
+milestone: M021
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "cargo xtask verification build reads the JUnit, Cobertura and LLVM JSON files through one trait per format and writes report.json (grand-finale.verification/v1, its JSON schema generated beside it): the run, the revision, the environment, every test with its stable id and outcome, coverage per file, the rules, invariants and features linked to their tests, and what was not measured."
+why: "The registries declare which tests prove which rule and invariant; the actual result of a concrete run was missing. A model that cannot say 'missing' turns an absent result into a pass."
+scope:
+  - "xtask/src/verification/"
+  - "xtask/src/main.rs"
+  - "xtask/verification.schema.json"
+depends_on: [I0440]
+acceptance_criteria:
+  - "Outcomes are passed, failed, passed_after_retry, skipped, not_run and missing, each with a unit test"
+  - "A missing JUnit or Cobertura file gives a report that says so, never an empty pass"
+  - "Branch coverage that was not measured is null, never 100 %"
+  - "A report of another revision is refused by the check that attaches it"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "report.json of a CI run, valid against the schema"
+created_at: 2026-12-19
+updated_at: 2026-12-19

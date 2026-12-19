@@ -1,0 +1,20 @@
+id: I0447
+title: "The home page shows a short verification summary of the version it presents"
+slug: home-verification-summary
+milestone: M021
+priority: p3
+profile: implementation
+parallel_safe: true
+objective: "The home page names the presented commit, its test result and coverage, and links to /overeni/."
+why: "Out of scope of the first slice: the home page is being reworked on another branch."
+scope:
+  - "site/templates/"
+depends_on: [I0443]
+acceptance_criteria:
+  - "Without a report the summary says 'not measured'"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the home page on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19
