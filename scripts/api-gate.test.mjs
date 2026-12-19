@@ -22,7 +22,14 @@ const open = { type: 'object' };
 
 // One rule, one term and one scenario in two languages, complete and correct.
 function planted() {
-  const docs = { 'index.json': {}, 'schemas/index.json': { ...open }, 'schemas/tools.json': { ...open } };
+  const docs = { 'index.json': {}, 'schemas/index.json': { ...open }, 'schemas/tools.json': { ...open }, 'schemas/capabilities.json': { ...open } };
+  const fingerprint = `sha256:${'0'.repeat(64)}`;
+  const facts = { id: 'gf.m.look', version: 1, module: 'm', behavior: { class: 'simulation', effects: 'none' }, exposure: ['console', 'mcp'] };
+  docs['capabilities.json'] = {
+    operations: [{ op: 'validate', class: 'read', public: true }, { op: 'simulate', class: 'simulate', public: true },
+      { op: 'evaluate', class: 'simulate', public: false }, { op: 'sign_test', class: 'test_sign', public: false }],
+    capabilities: [{ ...facts, name: 'look', engine: [{ op: 'simulate', class: 'simulate' }], output: open }], fingerprint,
+  };
   const pages = {};
   const content = {};
   const kinds = { rules: 'r', terms: 't', scenarios: 's' };
@@ -38,7 +45,7 @@ function planted() {
       items.push({ api: api(file) });
     }
     docs[`${lang}/index.json`] = { count: 3, items };
-    docs[`${lang}/tools.json`] = { tools: [{ name: 'look', inputSchema: { type: 'object', properties: { id: { type: 'string' } } }, outputSchema: open, engine: ['simulate'], annotations: { readOnlyHint: true, consequentialHint: false } }] };
+    docs[`${lang}/tools.json`] = { fingerprint, tools: [{ name: 'look', ...facts, inputSchema: { type: 'object', properties: { id: { type: 'string' } } }, outputSchema: open, engine: ['simulate'], annotations: { readOnlyHint: true, consequentialHint: false } }] };
     pages[`${lang}/r/index.html`] = `<link href="${api(`${lang}/rules/r.json`)}"><main><h1>rules ${lang}</h1></main>`;
     pages[`${lang}/g/index.html`] = '<main><p id="t">T</p></main>';
     content[`${lang}/r.md`] = `+++\ntitle = "rules ${lang}"\ndescription = "D"\n[extra]\nkind = "rule"\nid = "r"\nlang = "${lang}"\npath = "${lang}/r/"\n+++\n`;
@@ -46,8 +53,8 @@ function planted() {
   }
   const lang = { name: 'lang', schema: { enum: ['cs', 'en'] } };
   const get = (ref) => ({ get: { responses: { 200: { content: { 'application/json': { schema: ref ? { $ref: `./schemas/${ref}.json` } : open } } } } } });
-  const paths = { '/index.json': get(), '/openapi.json': get(), '/{lang}/index.json': { ...get('index'), parameters: [lang] }, '/{lang}/tools.json': { ...get('tools'), parameters: [lang] },
-    '/schemas/{name}.json': { ...get(), parameters: [{ name: 'name', schema: { enum: [...Object.keys(kinds), 'index', 'tools'] } }] } };
+  const paths = { '/index.json': get(), '/openapi.json': get(), '/capabilities.json': get('capabilities'), '/{lang}/index.json': { ...get('index'), parameters: [lang] }, '/{lang}/tools.json': { ...get('tools'), parameters: [lang] },
+    '/schemas/{name}.json': { ...get(), parameters: [{ name: 'name', schema: { enum: [...Object.keys(kinds), 'index', 'tools', 'capabilities'] } }] } };
   for (const [k, id] of Object.entries(kinds)) paths[`/{lang}/${k}/{id}.json`] = { ...get(k), parameters: [lang, { name: 'id', schema: { enum: [id, 'index'] } }] };
   docs['openapi.json'] = { openapi: '3.1.1', servers: [{ url: `${SITE}api/v1` }], paths };
   return { docs, pages, content, scenarios: { 's.scenario.json': {} } };
@@ -120,6 +127,30 @@ test('a tool without a schema, with an effect or with a key is refused', () => {
   finds(/it asks the engine to sign_test/, tool((t) => { t.engine = ['sign_test']; }));
   finds(/not declared read-only/, tool((t) => { t.annotations.readOnlyHint = false; }));
   finds(/the languages have different tools/, (t) => { t.docs['cs/tools.json'].tools = []; });
+});
+
+test('the capability registry is published, holds its schema and agrees with every tools.json', () => {
+  finds(/^capabilities.json: the site publishes no capability registry/, (t) => { delete t.docs['capabilities.json']; });
+  finds(/^capabilities.json: \/ must have required property 'more'/, (t) => { t.docs['schemas/capabilities.json'] = { type: 'object', required: ['more'] }; });
+  finds(/^en\/tools.json: its fingerprint is not the registry's/, (t) => { t.docs['en/tools.json'].fingerprint = `sha256:${'1'.repeat(64)}`; });
+  finds(/^capabilities.json: gf.m.gone is no tool of cs\/tools.json/, (t) => { t.docs['capabilities.json'].capabilities.push({ id: 'gf.m.gone', name: 'gone', version: 1 }); });
+  finds(/^capabilities.json: gf.m.look is no tool of en\/tools.json/, (t) => { t.docs['en/tools.json'].tools[0].version = 2; });
+  finds(/^cs\/tools.json: tool look is no capability of the registry/, (t) => { t.docs['capabilities.json'].capabilities = []; });
+  // The operations offered to tools are the pinned ones, whatever the registry says: no more, no fewer.
+  const ops = (t) => t.docs['capabilities.json'].operations;
+  finds(/^capabilities.json: it offers tools the operations sign_test, simulate, validate, not/, (t) => { ops(t)[3].public = true; });
+  finds(/^capabilities.json: it offers tools the operations evaluate, simulate, validate/, (t) => { ops(t)[2].public = true; });
+  finds(/^capabilities.json: it offers tools the operations simulate, not validate, simulate/, (t) => { ops(t)[0].public = false; });
+  finds(/tool look: it asks the engine to evaluate/, (t) => { ops(t)[2].public = true; ['cs', 'en'].forEach((l) => { t.docs[`${l}/tools.json`].tools[0].engine = ['evaluate']; }); });
+  // Every fact of a tool is the registry's, in every language.
+  const told = (change) => (t) => change(t.docs['en/tools.json'].tools[0]);
+  finds(/^en\/tools.json: tool look: its exposure is not the registry's/, told((x) => { x.exposure = ['console', 'webmcp', 'mcp']; }));
+  finds(/^en\/tools.json: tool look: its engine is not the registry's/, told((x) => { x.engine = []; }));
+  finds(/^en\/tools.json: tool look: its outputSchema is not the registry's/, told((x) => { x.outputSchema = { type: 'object', required: ['x'] }; }));
+  finds(/^en\/tools.json: tool look: its module is not the registry's/, told((x) => { x.module = 'n'; }));
+  finds(/^en\/tools.json: tool look: its behavior is not the registry's/, told((x) => { x.behavior = { ...x.behavior, effects: 'some' }; }));
+  // The order of an object's keys is no difference.
+  assert.deepEqual(judged(told((x) => { x.behavior = { effects: 'none', class: 'simulation' }; })).findings, []);
 });
 
 test('nothing private is published', () => {

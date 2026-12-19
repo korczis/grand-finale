@@ -1,0 +1,33 @@
+id: I0480
+milestone: M022
+title: "One capability registry: each capability declared once, composed by module, its bindings checked"
+slug: capability-registry
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "ADR 0025 records the source-of-truth map and the decision. The tool records of registry/tools.toml move into capability modules (registry/capabilities/<module>.toml, composed by registry/capabilities.toml). Each capability has a namespaced id, a contract version, aliases per surface, a behaviour class, an explicit exposure and a binding to a catalogue handler or an engine operation. The engine publishes its own operations and their class in Rust, so the generator's constant and the executor's per-tool list are derived from one table, and a signing or effect operation can never be exposed. The JavaScript handlers move into one file per module, composed by a generated module, so gf-tools.js names no capability. The compiled registry carries a deterministic fingerprint (GF-CJ1), and every refusal has a stable code, its source and a repair hint. validate_plan migrates end to end first, then the other five."
+why: "The owner's derived-tooling mandate of 2026-12-19, section 14 step 3 ('Canonical registry and bindings ... Migrate one capability end to end before migrating the others'). Measured at a130c3b0: registry/tools.toml, the HANDLERS of site/static/js/gf-tools.js, the op match of crates/gf-wasm/src/lib.rs and the parser of crates/gf-cli/src/main.rs bind the same operations separately, and ENGINE_OPS in xtask/src/api.rs is typed."
+scope:
+  - ".ai/repo/adrs/"
+  - "registry/"
+  - "xtask/src/"
+  - "crates/gf-wasm/"
+  - "site/static/js/"
+  - "scripts/"
+  - "tests/e2e/"
+depends_on:
+  - "I0471"
+acceptance_criteria:
+  - "ADR 0025 names, for each fact of a capability, its one owner, its generated consumers, its check and any duplication that remains with its reason"
+  - "The six public tools keep their names, arguments, results and texts; tools.json gains each capability's id, contract version, module, behaviour, exposure and the registry's fingerprint"
+  - "A planted defect of each kind (duplicate id, duplicate alias, unknown engine operation, a signing operation exposed, a missing handler, a missing translation) is refused with its own code, and the fingerprint does not change with the order of the files or the machine"
+  - "Adding a capability to a module changes no line of gf-tools.js, mcp-server.mjs, gf-webmcp.js, gf-console.js or the generator's code"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the CI run on the merge and the API page on production listing each capability's id and contract version"
+created_at: 2026-12-19
+updated_at: 2026-12-19

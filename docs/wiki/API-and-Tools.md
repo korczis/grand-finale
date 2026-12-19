@@ -1,8 +1,13 @@
 # API and Tools: the static JSON API, WebMCP in the browser and the stdio MCP server
 
-Everything the site publishes is also data, and the simulator behind it can be called. One registry,
-[`registry/tools.toml`](https://github.com/korczis/grand-finale/blob/main/registry/tools.toml),
-declares the tools; three surfaces offer them. The reader's page, with a form for every tool:
+Everything the site publishes is also data, and the simulator behind it can be called. One registry
+declares the tools (ADR 0025): each tool is a capability, declared once in its module under
+[`registry/capabilities/`](https://github.com/korczis/grand-finale/tree/main/registry/capabilities)
+(`catalog`, `plan`, `simulation`) and composed by
+[`registry/capabilities.toml`](https://github.com/korczis/grand-finale/blob/main/registry/capabilities.toml).
+[`registry/tools.toml`](https://github.com/korczis/grand-finale/blob/main/registry/tools.toml) holds
+the API page's words and the kinds of documents, and declares no tool. Three surfaces offer the
+tools, each exactly what the registry exposes on it. The reader's page, with a form for every tool:
 <https://korczis.github.io/grand-finale/en/api/>.
 
 | Surface | What it is | Code |
@@ -28,12 +33,21 @@ read published files and run the simulation; none of them releases anything, sig
 or reads a key, and the generator refuses a tool that would. The effects in the answer of
 `simulate_scenario` are simulated.
 
+A capability has a stable id, `gf.<module>.<name>` (`gf.plan.validate_plan`), a contract version
+that rises with every change a caller can notice, the surfaces it is offered on, and a derived
+behaviour: a query or a simulation, no effect, deterministic, cancelled before or after its handler
+runs. The engine operations it may ask for come from the engine's own table (`OPERATIONS` in
+`crates/gf-wasm`), where every operation has a class: a tool may ask for `read` and `simulate`,
+never `test_sign`. [`/api/v1/capabilities.json`](https://korczis.github.io/grand-finale/api/v1/capabilities.json)
+publishes the compiled registry without its words, with the operations and a fingerprint (SHA-256
+over its GF-CJ1 form) that every `tools.json` repeats.
+
 Every call crosses one boundary, `toolbox.call` in `site/static/js/gf-tools.js`, whichever surface
 makes it. The arguments are checked against the input schema before the tool runs, and the result
 is checked against the output schema before anybody gets it. A result outside its schema is a
 `ContractError`, a defect of the tool and never a result. MCP answers it as an internal error
 (`-32603`), and the console and WebMCP show it. The output checks are compiled by Ajv from the
-schemas in `registry/tools.toml` into `site/static/js/gen/tool-outputs.js` (`node
+registry's schemas into `site/static/js/gen/tool-outputs.js` (`node
 scripts/tool-outputs.mjs`), a module that imports nothing and is loaded with the first call. A
 registry whose schema is not the one the checks were compiled from is refused the same way.
 
@@ -54,10 +68,15 @@ node scripts/mcp-server.mjs --lang en        # newline-delimited JSON-RPC on std
 
 ## Adding a tool
 
-1. Add a `[[tool]]` record to `registry/tools.toml`: texts in both languages, parameters, the output
-   schema, an example, and `engine` with nothing but `validate` or `simulate`.
-2. Write its function in `site/static/js/gf-tools.js`. A tool without a function, and a function
-   without a tool, are refused when the toolbox opens.
+1. Add a `[[capability]]` record to its module, `registry/capabilities/<module>.toml`: its name,
+   `version = 1`, the surfaces in `exposure`, texts in both languages, parameters, the output
+   schema, an example, and in `engine` only operations of class `read` or `simulate`. A new module
+   is that file, its handler file and its name in `registry/capabilities.toml`.
+2. Export its handler from `site/static/js/capabilities/<module>.js` under the same name. It gets
+   `{ read, ask, refuse }` and imports nothing. `cargo xtask gen` refuses a capability without its
+   handler and a handler without its capability, each with its code, and writes
+   `site/static/js/gen/capabilities.js`. No line of `gf-tools.js`, the console, WebMCP or the MCP
+   server changes.
 3. Compile the output checks: `node scripts/tool-outputs.mjs`. The pre-commit hook and the site build
    refuse a stale `site/static/js/gen/tool-outputs.js`.
 4. Build the site: `scripts/api-gate.mjs`, `scripts/tools.test.mjs` and `scripts/mcp-server.test.mjs`
