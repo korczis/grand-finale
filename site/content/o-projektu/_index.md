@@ -17,6 +17,13 @@ readers = ["everyone"]
 title_tag = "O projektu · Grand Finale"
 view = "story"
 
+[extra.author_link]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+handle = "korczis"
+lead = "Grand Finale píše a udržuje **korczis**. Je to jeden z 21 projektů, které korczis veřejně vydává: nástroje pro vývoj s AI, zvuk a rádio, domácí síť, mapy a drobné utility. Každý níže vede na svou vlastní stránku."
+path = "o-projektu/autor/"
+title = "Autor"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
