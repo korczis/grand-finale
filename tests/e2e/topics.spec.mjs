@@ -32,7 +32,8 @@ test('every page names its topics, and a topic lists exactly the pages that name
     expect(said.length, url).toBe([BASE, `${BASE}en/`].includes(url) ? 0 : tags.length);
   }
   for (const [topic, pages] of on) {
-    const listed = [...htmlOf(topic).matchAll(/data-filter-item><a href="([^"]+)"/g)].map((m) => m[1]);
+    // The cards of the one list (gf/parts/collection.html); the table repeats them.
+    const listed = [...htmlOf(topic).matchAll(/<li class="flex" data-list-item[^>]*><a href="([^"]+)"/g)].map((m) => m[1]);
     expect(listed.sort(), topic).toEqual(pages.sort());
   }
 });
@@ -57,19 +58,19 @@ for (const topic of TOPICS) {
     await expect.poll(async () => (await player(page)).step).toBe(step);
     await expect(moment).toHaveAttribute('aria-current', 'step');
 
-    const items = page.locator('[data-filter-item]');
+    const items = page.locator('[data-list-view="cards"] [data-list-item]');
     const all = await items.count();
-    const shown = page.locator('[data-shown]');
+    const shown = page.locator('[data-list-shown]');
     await expect(shown).toHaveText(String(all));
     // A page is found by its own title, typed without accents and in capitals.
-    const title = (await items.last().locator('span').first().textContent()).trim();
-    await page.locator('#topic-filter').fill(title.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase());
+    const title = await items.last().getAttribute('data-title');
+    await page.locator('#pages-q').fill(title.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase());
     await expect(items.last()).toBeVisible();
     await expect.poll(async () => Number(await shown.textContent())).toBe(await items.filter({ visible: true }).count());
-    await page.locator('#topic-filter').fill('qqqq');
-    await expect(page.locator('[data-filter-none]')).toBeVisible();
-    await expect(page.locator('[data-filter-group]').filter({ visible: true })).toHaveCount(0);
-    await page.locator('#topic-filter').fill('');
+    await page.locator('#pages-q').fill('qqqq');
+    await expect(page.locator('[data-list-none]')).toBeVisible();
+    await expect(page.locator('[data-list-group]').filter({ visible: true })).toHaveCount(0);
+    await page.locator('#pages-q').fill('');
     await expect(shown).toHaveText(String(all));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     expect(page.consoleErrors).toEqual([]);
@@ -95,7 +96,7 @@ test.describe('without a script', () => {
   test.use({ javaScriptEnabled: false });
   test('every page of a topic is listed and the search is not offered', async ({ page }) => {
     await page.goto(TOPICS[0]);
-    await expect(page.locator('[data-filter-item]').last()).toBeVisible();
-    await expect(page.locator('#topic-filter')).toBeHidden();
+    await expect(page.locator('[data-list-view="cards"] [data-list-item]').last()).toBeVisible();
+    await expect(page.locator('#pages-q')).toBeHidden();
   });
 });

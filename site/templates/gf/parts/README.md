@@ -15,6 +15,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 |---|---|
 | [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
+| [collection.html](collection.html) | The one list of the site (rule project.lists-are-one-component, js/gf-list.js). |
 | [composition.html](composition.html) | What a thing consists of and how its parts connect (rule project.composition-is-one-component, I0237; component gfParts in js/gf-views.js): one compact figure with three views of one grand-finale.graph/v1 projection, and the only template that includes gf/parts/graph.html or lists a projection's parts and connections. |
 | [composition_head.html](composition_head.html) | The head of a figure of parts (gf/parts/composition.html, rule project.composition-is-one-component): its counts, the status its parts share, the one file they come from, its data and its view switch. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
@@ -23,6 +24,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js), the drawing view of the composition (gf/parts/composition.html, rule project.composition-is-one-component), which alone includes it. |
 | [guide.html](guide.html) | The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per kind, read from `ex.guide`; nothing when no entry links here. |
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
+| [list_item.html](list_item.html) | One item of a list (rule project.lists-are-one-component): a dense card, the link to the item's page, with its status, state, role, persona, length, its description in two lines at most and its facts. |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [partner.html](partner.html) | The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |

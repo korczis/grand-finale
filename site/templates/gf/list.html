@@ -14,16 +14,8 @@
 {% endblock hero %}
 
 {% block body %}
-{%- if ex.groups is defined %}
-{%- for g in ex.groups %}
-<section class="gf-section" aria-labelledby="{{ g.id }}" data-task-group>
-  <h2 id="{{ g.id }}" class="gf-h2 mb-4"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %}>{{ g.title }}</h2>
-  {% set items = g.items %}{% include "gf/parts/cards.html" %}
-</section>
-{%- endfor %}
-{%- else %}
-{% set items = ex.items %}{% include "gf/parts/cards.html" %}
-{%- endif %}
+{%- if ex.groups is defined %}{% set l_groups = ex.groups %}{% else %}{% set items = ex.items %}{% endif %}
+{% include "gf/parts/collection.html" %}
 {% endblock body %}
 
 {% block links %}

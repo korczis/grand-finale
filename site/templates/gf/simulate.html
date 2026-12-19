@@ -10,7 +10,7 @@
 </header>
 <section aria-labelledby="branches">
   <h2 id="branches" class="gf-h2 mb-3">{{ trans(key="choose_scenario", lang=lang) }}</h2>
-  {% set items = ex.items %}{% include "gf/parts/cards.html" %}
+  {% set items = ex.items %}{% include "gf/parts/collection.html" %}
 </section>
 <section class="gf-panel gf-section" aria-labelledby="own-h" data-own-link>
   <h2 id="own-h" class="gf-h2">{{ ex.own.title }}</h2>

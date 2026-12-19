@@ -15,21 +15,7 @@
 </header>
 <section aria-labelledby="academy-curriculum">
   <h2 id="academy-curriculum" class="gf-h2 mb-5">{{ trans(key="academy_index", lang=lang) }}</h2>
-  <ol class="grid gap-4 md:grid-cols-2" data-academy-curriculum>
-    {%- for lesson in ex.items %}
-    <li class="flex">
-      <a href="{{ base }}{{ lesson.path }}" class="gf-panel group flex w-full flex-col gap-3 hover:border-brand hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-academy-lesson="{{ lesson.id }}">
-        <span class="flex items-center justify-between gap-3">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-softer text-base font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span>
-          <span class="text-base text-body">{{ lesson.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span>
-        </span>
-        <span class="text-xl font-bold text-heading group-hover:text-fg-brand">{{ lesson.title }}</span>
-        <span class="text-base leading-relaxed text-body">{{ lesson.description }}</span>
-        <span class="mt-auto inline-flex items-center gap-2 font-semibold text-fg-brand">{{ trans(key="academy_open", lang=lang) }} <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-    {%- endfor %}
-  </ol>
+  <div data-academy-curriculum>{% set items = ex.items %}{% set l_id = "lessons" %}{% set l_numbered = true %}{% set l_mark = "data-academy-lesson" %}{% include "gf/parts/collection.html" %}</div>
 </section>
 <div class="gf-panel gf-section border-warning-subtle bg-warning-soft text-body" role="note">{{ trans(key="status_simulated", lang=lang) }} · {{ trans(key="at_risk_text", lang=lang) }}</div>
 {% endblock content %}
