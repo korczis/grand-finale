@@ -11,6 +11,7 @@ description: "`grand-finale safety` (I0119): every recorded case of every sessio
 
 | File | What it is |
 |---|---|
+| [connectors.rs](connectors.rs) | `grand-finale connectors`: the connector contract on the command line, the same JSON the browser's operations give (`gf_connect::surface`), and a binding judged before any call. |
 | [safety.rs](safety.rs) | `grand-finale safety` (I0119): every recorded case of every session replays to its recorded trace and digest, a changed session is refused, and what went wrong is said. |
 
 <!-- readme-index:end -->

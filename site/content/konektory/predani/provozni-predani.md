@@ -91,13 +91,13 @@ Zeptej se správce, co tenhle týden udělal pro provoz, a řekne: nic, všechno
 
 Právě z takových drobností se skládá provoz, který „běží sám“. Žádnou z nich nenajdeš v přehledu serverů, a přitom bez nich se to za pár týdnů začne sypat. Ne s rachotem, ale postupně, a nástupce nebude vědět proč.
 
-Pro přehled, který by [plán](/grand-finale/slovnik/#plan) jednou předal, je proto týden zápisků lepší než nákres sítě. Ukáže i to, co držíš jen ty osobně: kartu, schránku, telefon pro potvrzovací kód. Kdo se o servery stará úplně sám, najde podobné otázky na stránce pro [lidi, kteří si plán provozují sami](/grand-finale/pro-koho/integratori/)."""
+Pro přehled, který by [plán](/slovnik/#plan) jednou předal, je proto týden zápisků lepší než nákres sítě. Ukáže i to, co držíš jen ty osobně: kartu, schránku, telefon pro potvrzovací kód. Kdo se o servery stará úplně sám, najde podobné otázky na stránce pro [lidi, kteří si plán provozují sami](/pro-koho/integratori/)."""
 id = "article-day"
 title = "Týden, ve kterém prý nic neděláš"
 
 [[extra.article.sections]]
 body = """
-Tohle jsou dvě různá předání a dost často ti stačí to první. Když má kolega vlastní přístupy a chybí mu jen znalosti, pošli mu [popis provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). Je to text, nikomu nedává moc a jeho předání umí aspoň zkusit i simulace s vymyšleným dokumentem. Když naopak všechno zná, ale nemá kam se přihlásit, potřebuje [přístup vlastním klíčem](/grand-finale/konektory/predani/predani-ssh-pristupu/).
+Tohle jsou dvě různá předání a dost často ti stačí to první. Když má kolega vlastní přístupy a chybí mu jen znalosti, pošli mu [popis provozu](/konektory/predani/provozni-prirucka-infrastruktury/). Je to text, nikomu nedává moc a jeho předání umí aspoň zkusit i simulace s vymyšleným dokumentem. Když naopak všechno zná, ale nemá kam se přihlásit, potřebuje [přístup vlastním klíčem](/konektory/predani/predani-ssh-pristupu/).
 
 Provozní předání spojuje obojí, a proto je na něm potřeba víc opatrnosti. S rolí u hostingu dostane nástupce i cizí data: objednávky, adresy, vzkazy zákazníků. Ti lidé o něm nikdy neslyšeli. Roli mu jde vzít, ale co viděl nebo si stáhl, to mu z hlavy ani z disku nikdo nevymaže.
 
@@ -109,19 +109,19 @@ title = "Má nástupce vědět, nebo smět?"
 body = """
 Předání proběhlo, nástupce pracuje. O pár dní později otevřeš notebook v hotelu a vidíš, že se někdo přihlásil na tvůj server. Vypadá to jako útok. Změníš hesla a zablokuješ ho. On v tu chvíli přesouvá databázi a spojení mu spadne v polovině. Oba jste jednali rozumně a škodu odnesou zákazníci.
 
-Plán do toho nevstoupí. Pro něj už je konec a tvoje pozdní [odvolání](/grand-finale/slovnik/#stand-down) [jen zapíše](/grand-finale/udalosti/odvolani-prijato/). Role sama nezmizí, musí ji odebrat člověk. A tvoje vlastní přístupy mezitím mohl nástupce podle domluvy zrušit.
+Plán do toho nevstoupí. Pro něj už je konec a tvoje pozdní [odvolání](/slovnik/#stand-down) [jen zapíše](/udalosti/odvolani-prijato/). Role sama nezmizí, musí ji odebrat člověk. A tvoje vlastní přístupy mezitím mohl nástupce podle domluvy zrušit.
 
-Pomůže jediná věta na prvním řádku přehledu: „Když se vrátím, na nic nesáhnu, dokud spolu nepromluvíme. Do té doby rozhoduješ ty.“ Druhá taková past je pošta. Nástupce má roli, ale obnova hesla pořád chodí tobě, takže ho první zapomenuté heslo zastaví. Totéž platí o doméně, která má [vlastní pravidla registrátora](/grand-finale/konektory/predani/predani-domeny-a-dns/). Projdi s ním služby jednu po druhé a u každé se zeptej, kdo by dostal dopis. U vzorového projektu trvá [lhůta před předáním](/grand-finale/scenare/predani-projektu-nastupci/) 72 hodin. I takový čas navíc může rozhodnout, jestli se stihneš ozvat dřív, než budete správci dva."""
+Pomůže jediná věta na prvním řádku přehledu: „Když se vrátím, na nic nesáhnu, dokud spolu nepromluvíme. Do té doby rozhoduješ ty.“ Druhá taková past je pošta. Nástupce má roli, ale obnova hesla pořád chodí tobě, takže ho první zapomenuté heslo zastaví. Totéž platí o doméně, která má [vlastní pravidla registrátora](/konektory/predani/predani-domeny-a-dns/). Projdi s ním služby jednu po druhé a u každé se zeptej, kdo by dostal dopis. U vzorového projektu trvá [lhůta před předáním](/scenare/predani-projektu-nastupci/) 72 hodin. I takový čas navíc může rozhodnout, jestli se stihneš ozvat dřív, než budete správci dva."""
 id = "article-trouble"
 title = "Vrátíš se a správci jsou dva"
 
 [[extra.article.sections]]
 body = """
-Žádnou roli dnes plán nezapne, ani ve zkoušce. Simulace umí předat jen vymyšlený dokument, jak ukazuje [Janin archiv pro bratra](/grand-finale/simulace/predani-digitalniho-archivu/). Podívej se v ní na dobu před předáním a zkus si říct, co by se s tvým provozem stalo, než se k němu vůbec někdo dostane.
+Žádnou roli dnes plán nezapne, ani ve zkoušce. Simulace umí předat jen vymyšlený dokument, jak ukazuje [Janin archiv pro bratra](/simulace/predani-digitalniho-archivu/). Podívej se v ní na dobu před předáním a zkus si říct, co by se s tvým provozem stalo, než se k němu vůbec někdo dostane.
 
 Mnohem víc ti řekne odpoledne s kolegou. Dej mu své poznámky, posaď ho k počítači a popros ho, aby na zkušební stroj obnovil včerejší zálohu. Ty seď vedle a mlč. Každé místo, kde se na tebe otočí, je díra v přehledu. Zapiš ji, neodpovídej hned. Napoprvé jich bývá překvapivě hodně.
 
-Pak vyřeš, co nemusí čekat na žádný plán: druhého člověka u registrátora domény, společnou schránku pro faktury, jeho vlastní účet u hostingu. Jakmile tohle existuje, zbude na plán jen okamžik, kdy má nástupce převzít řízení. A kdykoli se něco z toho změní, musí se [schválit nová verze plánu](/grand-finale/pravidla/autorizovana-revize/), jinak by ukazoval na člověka, který už ve firmě nepracuje."""
+Pak vyřeš, co nemusí čekat na žádný plán: druhého člověka u registrátora domény, společnou schránku pro faktury, jeho vlastní účet u hostingu. Jakmile tohle existuje, zbude na plán jen okamžik, kdy má nástupce převzít řízení. A kdykoli se něco z toho změní, musí se [schválit nová verze plánu](/pravidla/autorizovana-revize/), jinak by ukazoval na člověka, který už ve firmě nepracuje."""
 id = "article-today"
 title = "Hodina, ve které budeš mlčet"
 
@@ -145,6 +145,15 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[extra.contract]
+issue = "I0335"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

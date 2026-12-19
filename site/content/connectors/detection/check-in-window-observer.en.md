@@ -95,21 +95,21 @@ q = "Is there any point in answering when the window ended as unknown?"
 
 [[extra.article.sections]]
 body = """
-Tomáš notices the check-in on Thursday and tells himself he has 7 days to answer. He has not. The [window](/grand-finale/en/glossary/#window) opened on Monday, when the check-in went out, and by Thursday a good part of it is gone. The observer does not measure how long you have known about the check-in. It measures how long you could have answered.
+Tomáš notices the check-in on Thursday and tells himself he has 7 days to answer. He has not. The [window](/en/glossary/#window) opened on Monday, when the check-in went out, and by Thursday a good part of it is gone. The observer does not measure how long you have known about the check-in. It measures how long you could have answered.
 
-In the sample [plan](/grand-finale/en/glossary/#plan) the window closes on a Monday morning again. That is more treacherous than it looks. Anyone who puts weekend chores off to the start of the week sits down at the computer and finds that the deadline has just passed. Friday afternoon is the real end for everybody who does not look at messages over the weekend.
+In the sample [plan](/en/glossary/#plan) the window closes on a Monday morning again. That is more treacherous than it looks. Anyone who puts weekend chores off to the start of the week sits down at the computer and finds that the deadline has just passed. Friday afternoon is the real end for everybody who does not look at messages over the weekend.
 
-The exact moment of the end no longer belongs to the window. An answer received just before it closes the window as confirmed, an answer received exactly at it is late. So the record describes a [closed window](/grand-finale/en/activity/window-closed/) with one of three words and adds the reason to each. If the result seems wrong to Tomáš, he does not look for a feeling, he looks for the line with the time of receipt."""
+The exact moment of the end no longer belongs to the window. An answer received just before it closes the window as confirmed, an answer received exactly at it is late. So the record describes a [closed window](/en/activity/window-closed/) with one of three words and adds the reason to each. If the result seems wrong to Tomáš, he does not look for a feeling, he looks for the line with the time of receipt."""
 id = "article-day"
 title = "The window opens even if you do not know"
 
 [[extra.article.sections]]
 body = """
-Against a false alarm you have two levers, and each helps with a different mishap. A longer window excuses you: you forgot, you were asleep, you were in a valley without signal. Stricter evidence about the ways excuses the world around you: the gateway crashed, the mail stood still. One does not replace the other. If you are often out of signal and improve the monitoring instead of the window, you will have a lovely record that the ways worked, and your [friends](/grand-finale/en/glossary/#friend) on the phone.
+Against a false alarm you have two levers, and each helps with a different mishap. A longer window excuses you: you forgot, you were asleep, you were in a valley without signal. Stricter evidence about the ways excuses the world around you: the gateway crashed, the mail stood still. One does not replace the other. If you are often out of signal and improve the monitoring instead of the window, you will have a lovely record that the ways worked, and your [friends](/en/glossary/#friend) on the phone.
 
-Each lever has its price. However much you lengthen the window, the plan asks the people who could help you that much later. For stricter evidence you pay with more frequent stops. The [provider observer](/grand-finale/en/connectors/detection/provider-health-observer/) supplies the material for it, but how many ways have to check out is your decision.
+Each lever has its price. However much you lengthen the window, the plan asks the people who could help you that much later. For stricter evidence you pay with more frequent stops. The [provider observer](/en/connectors/detection/provider-health-observer/) supplies the material for it, but how many ways have to check out is your decision.
 
-The window is also confused with the [agreement of independent nodes](/grand-finale/en/connectors/detection/distributed-node-agreement/). That has its turn much later, when a handover is at stake, and has no influence on the length of the window. So if the plan keeps waking your friends for nothing, do not add servers. Adjust the window and [sign a new version](/grand-finale/en/actions/revise-a-plan/)."""
+The window is also confused with the [agreement of independent nodes](/en/connectors/detection/distributed-node-agreement/). That has its turn much later, when a handover is at stake, and has no influence on the length of the window. So if the plan keeps waking your friends for nothing, do not add servers. Adjust the window and [sign a new version](/en/actions/revise-a-plan/)."""
 id = "article-choose"
 title = "What should excuse you: time or evidence?"
 
@@ -119,17 +119,17 @@ The sample plan starts on a Monday at 9:00 universal time. In Prague that is ten
 
 Travelling makes it sharper. In New York the same window ends while it is still night, in Tokyo only in the evening. Your phone changes its clock by itself, and a note saying "until ten" in a calendar without a time zone turns into nonsense. The plan is indifferent to where you are, because it knows nothing about it.
 
-You find out beforehand by having the end of the window shown in the local time of your destination. If it falls in the middle of your sleep there, answer the day before. And if it still goes wrong, answer all the same: [up to the end of the hold](/grand-finale/en/rules/hold-and-stand-down/) that stops the [cycle](/grand-finale/en/glossary/#cycle). Longer journeys deserve more than quick fingers, though, and the page for those who [travel alone](/grand-finale/en/for/solo-travellers/) has advice."""
+You find out beforehand by having the end of the window shown in the local time of your destination. If it falls in the middle of your sleep there, answer the day before. And if it still goes wrong, answer all the same: [up to the end of the hold](/en/rules/hold-and-stand-down/) that stops the [cycle](/en/glossary/#cycle). Longer journeys deserve more than quick fingers, though, and the page for those who [travel alone](/en/for/solo-travellers/) has advice."""
 id = "article-trouble"
 title = "A deadline that moves in spring"
 
 [[extra.article.sections]]
 body = """
-In the simulation the observer already does its whole job, only the ways it watches are simulated and send nothing to anybody. You learn most from it in the [answer that came late](/grand-finale/en/simulate/late-reply/). The window there ends after 7 days as missed, and 1 day later Klára gets in touch. Find both lines in the record and notice that the second did not correct the first. It only gave the whole cycle another ending.
+In the simulation the observer already does its whole job, only the ways it watches are simulated and send nothing to anybody. You learn most from it in the [answer that came late](/en/simulate/late-reply/). The window there ends after 7 days as missed, and 1 day later Klára gets in touch. Find both lines in the record and notice that the second did not correct the first. It only gave the whole cycle another ending.
 
 Then take a sheet of paper and draw a line from Monday to Monday. Mark on it when you usually open your mail, and cross out the hours when you tend to have no signal or sleep. Whatever is left of the marked places is your real window. If that is a single Sunday afternoon, you have set the plan up for somebody else. Then one visit or one trip is enough for you to answer late, although you forgot nothing.
 
-Make the same picture for the worst week of your year: holidays, moving house, a deadline. The lesson on [planning before you leave](/grand-finale/en/academy/plan-ahead/) takes you through what to do about it. And compare it with the [contact outage](/grand-finale/en/use-cases/contact-outage/), where there were just as few answers, but the window ended with the word "[unknown](/grand-finale/en/glossary/#unknown)" and nobody asked the friends."""
+Make the same picture for the worst week of your year: holidays, moving house, a deadline. The lesson on [planning before you leave](/en/academy/plan-ahead/) takes you through what to do about it. And compare it with the [contact outage](/en/use-cases/contact-outage/), where there were just as few answers, but the window ended with the word "[unknown](/en/glossary/#unknown)" and nobody asked the friends."""
 id = "article-today"
 title = "Draw your own window"
 
@@ -153,6 +153,10 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

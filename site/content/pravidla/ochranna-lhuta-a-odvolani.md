@@ -289,6 +289,949 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "accepted · cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "16 · +10d12h · Tvoje odvolání: nic se nestane"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "accepted · evidence.accepted.late_confirmation · a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "8 · +8d · Pozdní platná odpověď: odvolání"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "simulace/pozdni-odpoved/"
+text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "ignored · cancel.cycle_not_open · the principal's signed stand-down for cycle 1, which is not open yet: it stops nothing"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Začíná nový cyklus"
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "6 · +2d · Odvolání pro cyklus, který neběží: nic nezastaví"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "accepted · cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/planovana-nepritomnost/?step=22#s22"
+text = "22 · +24d12h · Tvoje odvolání: nic se nestane"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.engine]]
+id = "cancel.stand_down"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Tvoje odvolání: nic se nestane"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 16 (+10d12h)"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 22 (+24d12h)"
+path = "simulace/planovana-nepritomnost/?step=22#s22"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.stand_down",'
+text = "crates/gf-engine/src/eval.rs:461"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L461"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.stand_down",'
+text = "crates/gf-engine/src/eval.rs:880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L880"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '(r#""do": "cancel""#, "cancel.stand_down"),'
+text = "crates/gf-engine/tests/semantics.rs:845"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");'
+text = "crates/gf-engine/tests/semantics.rs:1388"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
+text = "cancel-during-hold"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "early-stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.engine]]
+id = "cancel.cycle_not_open"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Odvolání pro cyklus, který neběží: nic nezastaví"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 6 (+2d)"
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.cycle_not_open".into(),'
+text = "crates/gf-engine/src/eval.rs:2363"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2363"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.cycle_not_open" => "ignored",'
+text = "crates/gf-engine/src/eval.rs:2373"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2373"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const RULE: &str = "cancel.cycle_not_open";'
+text = "crates/gf-engine/tests/semantics.rs:1361"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+
+[[extra.detail.engine]]
+id = "cancel.after_effect"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Odvolání po účinku: jen záznam"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.after_effect",'
+text = "crates/gf-engine/src/eval.rs:2003"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2003"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&r.trace).contains(&"cancel.after_effect"));'
+text = "crates/gf-engine/tests/semantics.rs:1322"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
+text = "cancel-after-effect"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.accepted.late_confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Pozdní platná odpověď: odvolání"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+8d)"
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = """ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
+text = "crates/gf-engine/src/eval.rs:470"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L470"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.accepted.late_confirmation",'
+text = "crates/gf-engine/tests/semantics.rs:848"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release."
+text = "late-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn stand_down("
+text = "crates/gf-engine/src/eval.rs:453"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "A stand-down by the principal after the answer window: a valid signed cancel, or a valid"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "response to this cycle's challenge that arrived late. `Err` carries a rejection code for a"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "cancel that does not verify."
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/src/eval.rs:461"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L461"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/src/eval.rs:470"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L470"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/src/eval.rs:880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L880"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.after_effect"
+text = "crates/gf-engine/src/eval.rs:2003"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2003"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.cycle_not_open"
+text = "crates/gf-engine/src/eval.rs:2363"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2363"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.cycle_not_open"
+text = "crates/gf-engine/src/eval.rs:2373"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2373"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 2389 · funkcí: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
+text = "crates/gf-engine/tests/semantics.rs:1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+
+[[extra.detail.evidence.test.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "The promise of every page and of the README: the principal stops the plan at any moment before"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "swept over every fixture that ends in an effect, a release or a safety notice alike, and over"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "rounds in which a server saw a different position or voted hold, because the rest of such a round"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "once went unread. The step is an hour, and shorter in a plan that takes only hours."
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/tests/semantics.rs:845"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/tests/semantics.rs:848"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.after_effect"
+text = "crates/gf-engine/tests/semantics.rs:1322"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.cycle_not_open"
+text = "crates/gf-engine/tests/semantics.rs:1361"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/tests/semantics.rs:1388"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/cancel-during-hold.scenario.json"
+source = "fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.agreed, cancel.stand_down"
+lang = "en"
+note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
+text = "Scénář očekává konec: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/early-stand-down.scenario.json"
+source = "fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.agreed, cancel.stand_down"
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "Scénář očekává konec: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/late-confirmation.scenario.json"
+source = "fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy, evidence.accepted.late_confirmation"
+lang = "en"
+note = "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release."
+text = "Scénář očekává konec: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "cyklus 0 · +10d12h"
+text = "Tvoje odvolání: nic se nestane"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "cancelled"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +10d12h · odvolání autorem plánu"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "late · cancel.after_effect · stand-down received after the simulated effect: recorded, the effect stands"
+note = "cyklus 0 · +11d2h"
+text = "Odvolání po účinku: jen záznam"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "effected"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "scenare/predani-digitalniho-archivu/"
+text = "přidáno: cyklus 0 · +11d2h · odvolání autorem plánu"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +11d2h · odvolání autorem plánu"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:56aced783aa8f457049d7a3410b89aedf26bf95e327d4411d50f5b82bf13e389"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (4×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+text = "principál"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "hold-and-stand-down · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "2×"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 16"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.late_confirmation · a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+note = "1×"
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "Pozdní odpověď cyklus zastaví · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "cancel.cycle_not_open · the principal's signed stand-down for cycle 1, which is not open yet: it stops nothing"
+note = "1×"
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 6"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+text = "principál"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu."
+text = "cyklus"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Čerstvá žádost o potvrzení s vlastním jednorázovým kódem (nonce), vázaná na plán, cyklus a účel, takže stará odpověď neplatí."
+text = "výzva"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+text = "odvolání"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "hold-and-stand-down · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d12h · krok 16"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +8d · krok 8"
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "Pozdní odpověď cyklus zastaví · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d · krok 6"
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +24d12h · krok 22"
+path = "simulace/planovana-nepritomnost/?step=22#s22"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 22"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit."
+text = "ochranná lhůta"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+text = "odvolání"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "hold-and-stand-down · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Změny scénáře, které příklady zkoušejí"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "přidáno: cyklus 0 · +11d2h · odvolání autorem plánu"
+path = "scenare/predani-digitalniho-archivu/"
+text = "Odmítne: Odvolání po účinku: jen záznam"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/vedome-potvrzeni/"
+text = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/neznamy-stav/"
+text = "Neznámý stav není mlčení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 5"
+path = "pravidla/atestace-pritele/"
+text = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/shoda-uzlu/"
+text = "Shoda serverů na stejném stavu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 8"
+path = "pravidla/politika-navrhuje/"
+text = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu."
+text = "cyklus"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný."
+text = "akce, účinek"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+text = "odvolání"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Deterministický výstup vyhodnocení: co by systém udělal a proč, se svým otiskem."
+text = "rozhodovací stopa"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "hold-and-stand-down · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · cancel.stand_down"
+note = "přijato"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Tvoje odvolání: nic se nestane (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · evidence.accepted.late_confirmation"
+note = "přijato"
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "Pozdní platná odpověď: odvolání (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "ignored · cancel.cycle_not_open"
+note = "ignorováno"
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "Odvolání pro cyklus, který neběží: nic nezastaví (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/pozdni-odpoved/"
+text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný."
+text = "akce, účinek"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+text = "odvolání"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "hold-and-stand-down · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "release"
+note = "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě."
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Předem schválený účinek (2×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "friends"
+note = "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení."
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "Dotaz na přátele (1×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Otevře každý cyklus podle deklarovaného opakování."
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "Plán kontrol (1×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza."
+text = "shoda uzlů (serverů)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "hold-and-stand-down · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 453
 name = "stand_down"
@@ -421,14 +1364,14 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.guide.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
@@ -569,12 +1512,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "[Shoda serverů](/grand-finale/slovnik/#node-agreement)."
+text = "[Shoda serverů](/slovnik/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "[Odvolání](/grand-finale/slovnik/#stand-down) podepsané klíčem [autora plánu](/grand-finale/slovnik/#principal) pro tento [cyklus](/grand-finale/slovnik/#cycle), nebo platná odpověď na [výzvu](/grand-finale/slovnik/#challenge) tohoto cyklu."
+text = "[Odvolání](/slovnik/#stand-down) podepsané klíčem [autora plánu](/slovnik/#principal) pro tento [cyklus](/slovnik/#cycle), nebo platná odpověď na [výzvu](/slovnik/#challenge) tohoto cyklu."
 
 [[extra.table]]
 key = "authority"
@@ -584,17 +1527,17 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec [ochranné lhůty](/grand-finale/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
+text = "Konec [ochranné lhůty](/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`cancelled` bez [účinku](/grand-finale/slovnik/#action), nebo účinek a pozdní odvolání `late`."
+text = "`cancelled` bez [účinku](/slovnik/#action), nebo účinek a pozdní odvolání `late`."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/grand-finale/slovnik/#trace) to řekne."
+text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/slovnik/#trace) to řekne."
 
 [[extra.tags]]
 id = "stopping"

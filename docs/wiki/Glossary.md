@@ -4,7 +4,7 @@ Each term below is used with exactly this meaning in the code, the trace and the
 term names a field or a type, the source is given. Every effect in this release is simulated.
 
 > **Source.** The types named here live in `crates/gf-model` and `crates/gf-engine`.
-> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://ifever.dev/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## The six states a plan keeps apart
 

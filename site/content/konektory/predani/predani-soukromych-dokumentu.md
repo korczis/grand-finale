@@ -83,7 +83,7 @@ path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.article.questions]]
-a = "Kopie jí zůstanou a tvoje zpráva se zapíše jako pozdní. Do konce ochranné lhůty by stačilo podepsané [odvolání](/grand-finale/slovnik/#stand-down) nebo platná odpověď s kódem. Potom už zbývá jen domluva: co z toho smaže, co si nechá a o čem si teď musíte promluvit."
+a = "Kopie jí zůstanou a tvoje zpráva se zapíše jako pozdní. Do konce ochranné lhůty by stačilo podepsané [odvolání](/slovnik/#stand-down) nebo platná odpověď s kódem. Potom už zbývá jen domluva: co z toho smaže, co si nechá a o čem si teď musíte promluvit."
 q = "Co když Jana dokumenty dostane a já se pak ozvu?"
 
 [[extra.article.questions]]
@@ -94,9 +94,9 @@ q = "Smím předat dokument, který mluví i o někom jiném?"
 body = """
 Tomáš si v neděli večer vysype na stůl krabici s papíry. Leží v ní smlouva na dům, několik pojistek, z nichž platí jediná, vizitka notáře a list, na kterém jeho bratr potvrzuje, že si půjčil peníze. Jana by se v tom hrabala dlouho. A hlavně by nepoznala, co už dávno skončilo.
 
-Do [plánu](/grand-finale/slovnik/#plan) proto nepatří krabice, ale výběr. Tomáš nechá pár věcí a ke každé připíše větu: co to je, komu se s tím volá a kde je originál. Nejdéle se zdrží u pojišťovny, která se mezitím přejmenovala. Na smlouvě stojí jméno, které Jana na žádné pobočce nenajde. Takovou drobnost ví jen on.
+Do [plánu](/slovnik/#plan) proto nepatří krabice, ale výběr. Tomáš nechá pár věcí a ke každé připíše větu: co to je, komu se s tím volá a kde je originál. Nejdéle se zdrží u pojišťovny, která se mezitím přejmenovala. Na smlouvě stojí jméno, které Jana na žádné pobočce nenajde. Takovou drobnost ví jen on.
 
-Pak vezme do ruky list od bratra. Jana o půjčce neví. Když ho Tomáš přidá, dočte se o ní ve chvíli, kdy se ho nemůže na nic zeptat. Když ho vynechá, bude o penězích vědět jen dlužník. Žádný plán to za něj nevyřeší. Tohle si mají doma říct dřív, než se z toho stane dokument [pro jmenovaného příjemce](/grand-finale/lide/prijemce/)."""
+Pak vezme do ruky list od bratra. Jana o půjčce neví. Když ho Tomáš přidá, dočte se o ní ve chvíli, kdy se ho nemůže na nic zeptat. Když ho vynechá, bude o penězích vědět jen dlužník. Žádný plán to za něj nevyřeší. Tohle si mají doma říct dřív, než se z toho stane dokument [pro jmenovaného příjemce](/lide/prijemce/)."""
 id = "article-day"
 title = "Krabice papírů a jeden volný večer"
 
@@ -104,9 +104,9 @@ title = "Krabice papírů a jeden volný večer"
 body = """
 U každého papíru si polož jedinou otázku: stačí, když ho druhý uvidí, nebo s ním má něco zařídit? Dokument předává znalost. Právo jednat nepředává. Z kopie smlouvy na elektřinu Jana zjistí, kam zavolat. Jestli s ní budou mluvit, když smlouva zní na Tomáše, je jiná věc.
 
-Kde jde o právo, pomůže něco, co vyřídíš hned a bez plánu: plná moc, druhý podpis u účtu, smlouva psaná na oba. Stojí tě to cestu na úřad a také to, že druhý tu možnost dostane okamžitě. Kde jde o přihlášení někam, slouží [nouzový přístup ke správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/). Heslo opsané do dokumentu by viděl každý, kdo dokument uvidí.
+Kde jde o právo, pomůže něco, co vyřídíš hned a bez plánu: plná moc, druhý podpis u účtu, smlouva psaná na oba. Stojí tě to cestu na úřad a také to, že druhý tu možnost dostane okamžitě. Kde jde o přihlášení někam, slouží [nouzový přístup ke správci hesel](/konektory/predani/nouzovy-pristup-spravce-hesel/). Heslo opsané do dokumentu by viděl každý, kdo dokument uvidí.
 
-Na předání dokumentů zbude to ostatní: kde co leží, co platí a koho se ptát. Platí se za to časem. Ve vzorovém plánu má člověk na odpověď 7 dní, [přátelé](/grand-finale/slovnik/#friend) další 3 dny, pak se musí shodnout servery a nakonec běží [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin. [Zkratka k předání neexistuje](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/). A kdyby papír v cizích rukou mohl někoho ohrozit, nestačí ani tohle a čeká se na [archiv zamčený pro příjemce](/grand-finale/konektory/predani/sifrovany-archiv/)."""
+Na předání dokumentů zbude to ostatní: kde co leží, co platí a koho se ptát. Platí se za to časem. Ve vzorovém plánu má člověk na odpověď 7 dní, [přátelé](/slovnik/#friend) další 3 dny, pak se musí shodnout servery a nakonec běží [ochranná lhůta](/slovnik/#hold) 24 hodin. [Zkratka k předání neexistuje](/pravidla/bezpecna-cesta-k-ucinku/). A kdyby papír v cizích rukou mohl někoho ohrozit, nestačí ani tohle a čeká se na [archiv zamčený pro příjemce](/konektory/predani/sifrovany-archiv/)."""
 id = "article-choose"
 title = "Stačí to vědět, nebo je třeba smět jednat?"
 
@@ -116,17 +116,17 @@ Tomáš chce dát Janě všechno a bratrovi jen část o firmě. Připraví dva 
 
 Všimneš si toho jen předem. Přečti každý balíček tak, jako bys byl ten, kdo ho dostane, a ptej se: co mi tu někdo neříká? Odkazy na cizí části vyškrtni. Podívej se i na názvy souborů a na seznam příloh, protože ty mluví také.
 
-Dnešní plán k tomu přidává vlastní překážku. Umí jediné předání a v něm jediný dokument, stejný pro všechny, které u něj jmenuješ. Kdyby byli Jana i bratr v jednom plánu, dostali by totéž. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Dva různé balíčky tedy znamenají dva plány, dvojí [výzvy](/grand-finale/slovnik/#challenge) a dvojí odpovídání. A když se jeden z nich [zastaví a čeká na člověka](/grand-finale/zpetna-vazba/plan-pozastaven/), nikomu to neřekne."""
+Dnešní plán k tomu přidává vlastní překážku. Umí jediné předání a v něm jediný dokument, stejný pro všechny, které u něj jmenuješ. Kdyby byli Jana i bratr v jednom plánu, dostali by totéž. [Vlastní podmínky pro každou věc](/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Dva různé balíčky tedy znamenají dva plány, dvojí [výzvy](/slovnik/#challenge) a dvojí odpovídání. A když se jeden z nich [zastaví a čeká na člověka](/zpetna-vazba/plan-pozastaven/), nikomu to neřekne."""
 id = "article-trouble"
 title = "Co prozradí ten menší balíček"
 
 [[extra.article.sections]]
 body = """
-Skutečnou smlouvu sem zatím nedávej. Tahle verze jen simuluje, nic bezpečně neukládá a nikomu nic nepošle. [Pusť si předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a všimni si, jak málo toho příjemce na konci má: jeden vymyšlený dokument a žádného člověka, kterého by se mohl zeptat. Přesně to má tvůj průvodní text napravit.
+Skutečnou smlouvu sem zatím nedávej. Tahle verze jen simuluje, nic bezpečně neukládá a nikomu nic nepošle. [Pusť si předání archivu](/simulace/predani-digitalniho-archivu/) a všimni si, jak málo toho příjemce na konci má: jeden vymyšlený dokument a žádného člověka, kterého by se mohl zeptat. Přesně to má tvůj průvodní text napravit.
 
 To podstatné vyzkoušíš doma. Požádej partnera, ať sám najde platnou pojistku na dům a číslo, kam se hlásí škoda. Ty jen seď a mlč. Brzy uvidíš, které papíry chybějí, které mají matoucí název a co nosíš jen v hlavě. Z toho, na čem se zasekl, sepiš jeden list, připiš datum a dej ho na místo, které znáte oba. Na rozdíl od plánu bude fungovat hned dnes večer.
 
-U závěti se zeptej [svého notáře](https://www.nkcr.cz/), jak se po ní bude pátrat a co o ní má rodina vědět. Kopie ve složce na to neodpoví. Pokud se doma mluví i o firmě, kde na jednom podpisu visí výplaty, pokračuj stránkou o [rodinném podniku](/grand-finale/pro-koho/rodinna-firma/)."""
+U závěti se zeptej [svého notáře](https://www.nkcr.cz/), jak se po ní bude pátrat a co o ní má rodina vědět. Kopie ve složce na to neodpoví. Pokud se doma mluví i o firmě, kde na jednom podpisu visí výplaty, pokračuj stránkou o [rodinném podniku](/pro-koho/rodinna-firma/)."""
 id = "article-today"
 title = "Zkouška v kuchyni"
 
@@ -157,6 +157,19 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[extra.contract]
+issue = "I0340"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

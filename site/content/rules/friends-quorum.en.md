@@ -362,6 +362,992 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "outcome · quorum.unmet · 0 of 2 required; a missing quorum never authorizes"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The plan pauses"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+text = "13 · +10d · The friends' quorum is not met"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "11 · +10d · The friends' quorum is met"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "outcome · quorum.unmet · 2 of 3 required; a missing quorum never authorizes"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The plan pauses"
+path = "en/simulate/cautious-policy/?step=16#s16"
+text = "16 · +26d · The friends' quorum is not met"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/confidential-bundle-release/?step=11#s11"
+text = "11 · +10d · The friends' quorum is met"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "outcome · quorum.unmet · 0 of 2 required; a missing quorum never authorizes"
+note = "Who could still act afterwards: Only you, with a new authorized plan revision · then: The plan pauses"
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "20 · +24d · The friends' quorum is not met"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/project-handover-to-successor/?step=11#s11"
+text = "11 · +10d · The friends' quorum is met"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/no-node-agreement/?step=11#s11"
+text = "11 · +10d · The friends' quorum is met"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/planned-absence/?step=17#s17"
+text = "17 · +24d · The friends' quorum is met"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "Who could still act afterwards: You (late reply or stand-down) and the servers (acknowledge or hold) · then: A node-agreement round opens"
+path = "en/simulate/recovery-after-lost-connection/?step=11#s11"
+text = "11 · +10d · The friends' quorum is met"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.engine]]
+id = "quorum.met"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The friends' quorum is met"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/confidential-bundle-release/?step=11#s11"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/recovery-after-lost-connection/?step=11#s11"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/no-node-agreement/?step=11#s11"
+text = "Missing node agreement leads to a pause"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 11 (+10d)"
+path = "en/simulate/project-handover-to-successor/?step=11#s11"
+text = "Handing a project to a named successor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 17 (+24d)"
+path = "en/simulate/planned-absence/?step=17#s17"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);'
+text = "crates/gf-engine/src/eval.rs:1491"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1491"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(rs.contains(&"quorum.met"));'
+text = "crates/gf-engine/tests/semantics.rs:2058"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2058"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic family archive is released (simulated) to the brother alone."
+text = "family-archive-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone."
+text = "maintainer-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/maintainer-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "silent-release"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum."
+text = "evening-walk-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/evening-walk-missed.scenario.json"
+
+[[extra.detail.engine]]
+id = "quorum.unmet"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The friends' quorum is not met"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 20 (+24d)"
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "Forged and replayed replies"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 13 (+10d)"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+text = "Activity is not confirmation"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 16 (+26d)"
+path = "en/simulate/cautious-policy/?step=16#s16"
+text = "The same silence, a more cautious rule"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);'
+text = "crates/gf-engine/src/eval.rs:1494"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1494"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same verified silence as silent-release, under policy.cautious: the first miss only re-checks, the second escalates with a 5-day grace and requires every friend. Two of three is not enough, so the plan pauses. No Rust was recompiled."
+text = "cautious-policy"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "One genuine attestation, one for another plan revision, one signed with a wrong key, one from an unregistered person: a quorum of one is no quorum."
+text = "forged-attestations"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.detail.engine]]
+id = "quorum.conflict"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The attestations conflict; the quorum cannot be decided"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"quorum.conflict",'
+text = "crates/gf-engine/src/eval.rs:1476"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1476"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Ana first attests no contact, then contact. Her answer counts as an abstention and is flagged; the quorum is indeterminate and the plan pauses."
+text = "conflicting-attestations"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Ana attests no contact, then Ben attests that he reached the principal. One friend who reached them is enough: the cycle closes and nothing is released."
+text = "friends-disagree"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friends-disagree.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Verified silence"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends' quorum"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Node agreement"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Assumptions"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
+text = "crates/gf-engine/src/eval.rs:735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "quorum.conflict"
+text = "crates/gf-engine/src/eval.rs:1476"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1476"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "quorum.met"
+text = "crates/gf-engine/src/eval.rs:1491"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1491"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "quorum.unmet"
+text = "crates/gf-engine/src/eval.rs:1494"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1494"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 2389 · functions: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "quorum.met"
+text = "crates/gf-engine/tests/semantics.rs:2058"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2058"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/silent-release.scenario.json"
+source = "fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy, quorum.met, coordination.agreed, effect.simulated_release"
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "The scenario expects the end: effected"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/cautious-policy.scenario.json"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai.policy.cautious.route, rhai.policy.cautious.threshold, quorum.unmet"
+lang = "en"
+note = "The same verified silence as silent-release, under policy.cautious: the first miss only re-checks, the second escalates with a 5-day grace and requires every friend. Two of three is not enough, so the plan pauses. No Rust was recompiled."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "cycle 0 · +10d"
+text = "The friends' quorum is met"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "effected"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · quorum.unmet · 0 of 2 required; a missing quorum never authorizes"
+note = "cycle 0 · +10d"
+text = "The friends' quorum is not met"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +1d · routine activity (source: git_commit)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · routine activity (source: scheduled_social_post)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +3h · a bot fetched the challenge link (channel: ch.email)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +4d · routine activity (source: chain_transaction)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "You (late reply or stand-down) and the servers (acknowledge or hold) (6×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "Only you, with a new authorized plan revision (3×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "A typed acyclic graph of one cycle (`grand-finale.plan/v1`) that says when to check, whom to ask, how evidence is verified and what may happen under which conditions."
+text = "plan"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "A script in the Rhai language that proposes a route or a value within the bounds of its node; the Rust host always decides and enforces."
+text = "policy"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "quorum-of-friends · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "quorum.met · 2 distinct friends of 2 required attest no contact"
+note = "6×"
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "Passing a digital archive to a designated recipient · step 11"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "quorum.unmet · 0 of 2 required; a missing quorum never authorizes"
+note = "2×"
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "Forged and replayed replies · step 20"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "quorum.unmet · 2 of 3 required; a missing quorum never authorizes"
+note = "1×"
+path = "en/simulate/cautious-policy/?step=16#s16"
+text = "The same silence, a more cautious rule · step 16"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "quorum-of-friends · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "Passing a digital archive to a designated recipient · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/confidential-bundle-release/?step=11#s11"
+text = "A confidential bundle and a stand-down in the hold · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/recovery-after-lost-connection/?step=11#s11"
+text = "Recovery after a lost connection · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/no-node-agreement/?step=11#s11"
+text = "Missing node agreement leads to a pause · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +24d · step 20"
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "Forged and replayed replies · step 20"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 13"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+text = "Activity is not confirmation · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +26d · step 16"
+path = "en/simulate/cautious-policy/?step=16#s16"
+text = "The same silence, a more cautious rule · step 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d · step 11"
+path = "en/simulate/project-handover-to-successor/?step=11#s11"
+text = "Handing a project to a named successor · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +24d · step 17"
+path = "en/simulate/planned-absence/?step=17#s17"
+text = "A planned absence: a stand-down ahead is not enough · step 17"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "quorum-of-friends · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/activity-is-not-confirmation/"
+text = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 6"
+path = "en/rules/evidence-binding/"
+text = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 14"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/hold-and-stand-down/"
+text = "The hold and the stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/safe-path-to-an-effect/"
+text = "A safe path to an effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 28"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Met (`met`) when at least *k* different friends with different keys attest that they did not reach the principal."
+text = "friends' quorum (`quorum`)"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "quorum-of-friends · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · quorum.met"
+note = "outcome"
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "The friends' quorum is met (6×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · quorum.unmet"
+note = "outcome"
+path = "en/simulate/forged-replies/?step=20#s20"
+text = "The friends' quorum is not met (3×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/activity-is-not-proof/"
+text = "Activity is not confirmation: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A safe stop of the plan until the principal authorizes a new revision."
+text = "pause"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "quorum-of-friends · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "quorum"
+note = "As many distinct friends as the plan asks for attested no contact."
+path = "en/simulate/digital-archive-handover/?step=11#s11"
+text = "Friends agree (9×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "quorum-of-friends · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 735
 name = "run_cycle"
@@ -488,21 +1474,21 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
@@ -559,7 +1545,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window)."
+text = "The end of the [friends](/en/glossary/#friend)' [window](/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
@@ -569,7 +1555,7 @@ text = "Distinct keys with `no_contact` ≥ threshold; no conflict."
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "The friends; the [plan](/grand-finale/en/glossary/#plan) sets the threshold, a [policy](/grand-finale/en/glossary/#policy) may raise it."
+text = "The friends; the [plan](/en/glossary/#plan) sets the threshold, a [policy](/en/glossary/#policy) may raise it."
 
 [[extra.table]]
 key = "deadline"
@@ -579,12 +1565,12 @@ text = "The end of the friends' window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`met`, `unmet` ([pause](/grand-finale/en/glossary/#pause)) or `unknown` (pause)."
+text = "`met`, `unmet` ([pause](/en/glossary/#pause)) or `unknown` (pause)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A missing [quorum](/grand-finale/en/glossary/#quorum) never authorizes an [effect](/grand-finale/en/glossary/#action)."
+text = "A missing [quorum](/en/glossary/#quorum) never authorizes an [effect](/en/glossary/#action)."
 
 [[extra.tags]]
 id = "trusted-people"

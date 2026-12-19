@@ -12,18 +12,18 @@ alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
 editor = "en/simulate/"
 id = "contact-outage"
-inputs = ["E-mail healthy for the whole [window](/grand-finale/en/glossary/#window)", "SMS healthy for 2 days, then down", "Git: no reports"]
+inputs = ["E-mail healthy for the whole [window](/en/glossary/#window)", "SMS healthy for 2 days, then down", "Git: no reports"]
 kind = "use_case"
 lang = "en"
 og_alt = "Contact outage: unknown, not escalation – A Grand Finale card picturing the made-up people the page is for: What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is…"
 og_image = "social/en/use-case-contact-outage.jpg"
-outcome = "The observation is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause) for human review. [Friends](/grand-finale/en/glossary/#friend) are not asked; nothing is released."
+outcome = "The observation is [unknown](/en/glossary/#unknown) and the [plan](/en/glossary/#plan) [pauses](/en/glossary/#pause) for human review. [Friends](/en/glossary/#friend) are not asked; nothing is released."
 path = "en/use-cases/contact-outage/"
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "researchers"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
-table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]], ["Exception", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned later, but before the handover", "The silence no longer counts, the plan pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
 view = "story"
@@ -97,7 +97,7 @@ path = "en/use-cases/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.article.questions]]
-a = "Not to the plan. A commit is activity: it confirms nothing, and it is no report on the state of the way either. A bot could have pushed it. What the plan accepts and what it turns down is described under [evidence verification](/grand-finale/en/features/evidence-verification/). A signed answer to the check-in, on the other hand, would have closed the cycle at once."
+a = "Not to the plan. A commit is activity: it confirms nothing, and it is no report on the state of the way either. A bot could have pushed it. What the plan accepts and what it turns down is described under [evidence verification](/en/features/evidence-verification/). A signed answer to the check-in, on the other hand, would have closed the cycle at once."
 q = "If Tomáš had pushed a commit during the window, would that not show that Git works?"
 
 [[extra.article.questions]]
@@ -105,7 +105,7 @@ a = "Because it has only one thing to say to friends: a request to try to get ho
 q = "Why did the plan not at least tell the friends that it was in trouble?"
 
 [[extra.article.questions]]
-a = "That no longer wakes the plan. An answer after the deadline helps only where the decision is still running, as with [Klára's late reply](/grand-finale/en/use-cases/late-reply/). Here a new version has to be signed. The good news is that nobody received anything in the meantime, so there is nothing to put right."
+a = "That no longer wakes the plan. An answer after the deadline helps only where the decision is still running, as with [Klára's late reply](/en/use-cases/late-reply/). Here a new version has to be signed. The good news is that nobody received anything in the meantime, so there is nothing to put right."
 q = "What if Tomáš answers once the plan has stopped?"
 
 [[extra.article.questions]]
@@ -118,17 +118,17 @@ Anyone who plays this run for the first time will point at the SMS gateway. That
 
 What decided was the third way, the one where nothing seemed to happen. Perhaps the repository could be written to all along. But nobody showed that it could. The plan waited for that report for another hour after the window ended, and when none came, it decided without it.
 
-That is why this run is worth knowing. You hear about a fault because somebody reports it. Nobody tells you about a report that is missing; you have to notice it yourself. And here it made the whole difference between "Tomáš did not answer" and ["we do not know whether he could"](/grand-finale/en/rules/unknown-is-not-silence/)."""
+That is why this run is worth knowing. You hear about a fault because somebody reports it. Nobody tells you about a report that is missing; you have to notice it yourself. And here it made the whole difference between "Tomáš did not answer" and ["we do not know whether he could"](/en/rules/unknown-is-not-silence/)."""
 id = "article-point"
 title = "The plan could spare the gateway, not the missing report"
 
 [[extra.article.sections]]
 body = """
-At the start the plan issued a [check-in tied to this cycle](/grand-finale/en/features/regular-check-ins/) by three ways at once, and 7 days began to run. Whether the ways worked was of no interest to it just then. A single valid answer, by e-mail say, would have closed the [cycle](/grand-finale/en/glossary/#cycle) whatever SMS and Git were doing. Reports on the ways start to carry weight only once an answer is missing.
+At the start the plan issued a [check-in tied to this cycle](/en/features/regular-check-ins/) by three ways at once, and 7 days began to run. Whether the ways worked was of no interest to it just then. A single valid answer, by e-mail say, would have closed the [cycle](/en/glossary/#cycle) whatever SMS and Git were doing. Reports on the ways start to carry weight only once an answer is missing.
 
 After 2 days the gateway went down. The plan noted the report of the outage and did nothing, because an answer could still come another way. But SMS was now out of the game for the whole window. Even a quick repair would not have won its place back: only a way that is vouched for from the first moment to the last counts. Otherwise nobody could say whether the check-in had fallen into that very gap.
 
-At the end one verified way was left where two were needed. So the plan was not allowed to say "silent". It wrote down an unknown state, and from there no path leads to the friends, only to a stop. This was not a sudden attack of caution. It is the shape of [the plan Tomáš signed](/grand-finale/en/architecture/plan-model/).
+At the end one verified way was left where two were needed. So the plan was not allowed to say "silent". It wrote down an unknown state, and from there no path leads to the friends, only to a stop. This was not a sudden attack of caution. It is the shape of [the plan Tomáš signed](/en/architecture/plan-model/).
 
 You may object that this goes too far: e-mail was running, so Tomáš could have answered. He could. But the two possible mistakes do not cost the same. When the plan stops for nothing, time is lost and somebody has to step in. When it declares silence by mistake, people start looking for Tomáš and the steps that follow already lead towards a handover. The second mistake is much harder to take back, which is why Tomáš has set the bar at two ways."""
 id = "article-reasons"
@@ -136,11 +136,11 @@ title = "What the plan knew, and why it stopped only at the end"
 
 [[extra.article.sections]]
 body = """
-Tomáš probably has no idea that anything happened. Nobody told him that the gateway was down, that the window had ended, or that nothing is running any more. [A pause](/grand-finale/en/feedback/plan-paused/) is not announced to anyone. If he believes that it is still keeping watch, he is wrong.
+Tomáš probably has no idea that anything happened. Nobody told him that the gateway was down, that the window had ended, or that nothing is running any more. [A pause](/en/feedback/plan-paused/) is not announced to anyone. If he believes that it is still keeping watch, he is wrong.
 
 Ana, Ben and Cyril received nothing, so they do not even know how close the plan came to asking them. To them it is an ordinary week. The editor and the lawyer may know that they are named in the plan, because Tomáš told them. That this cycle ended halfway never gets to them.
 
-The one who knows most is whoever opens the record. It says how many ways were verified, how many were needed, which one has no report and since when. These [notes on the state of the ways](/grand-finale/en/activity/channel-health-recorded/) show that Git is the place to look. They do not show the reason. The repository may have failed, or only the monitor that watches it, and the two are repaired in different places."""
+The one who knows most is whoever opens the record. It says how many ways were verified, how many were needed, which one has no report and since when. These [notes on the state of the ways](/en/activity/channel-health-recorded/) show that Git is the place to look. They do not show the reason. The repository may have failed, or only the monitor that watches it, and the two are repaired in different places."""
 id = "article-seen"
 title = "Which of them learned about the pause"
 
@@ -148,9 +148,9 @@ title = "Which of them learned about the pause"
 body = """
 Leave everything as it was, broken gateway included. Add just one report: Git worked for all 7 days. Now two ways are verified, the silence counts and the friends are asked. Tomáš has done nothing differently. All that changed is what could be shown about the ways to him.
 
-From there it is up to people, and you can look at both endings. In one run the friends sign that they could not get [hold](/grand-finale/en/glossary/#hold) of the person, and after further steps the recipient is given [Jana's family archive](/grand-finale/en/use-cases/digital-archive-handover/). In the other somebody simply gets through on the phone, and [one signature closes the cycle](/grand-finale/en/use-cases/friend-confirmation/).
+From there it is up to people, and you can look at both endings. In one run the friends sign that they could not get [hold](/en/glossary/#hold) of the person, and after further steps the recipient is given [Jana's family archive](/en/use-cases/digital-archive-handover/). In the other somebody simply gets through on the phone, and [one signature closes the cycle](/en/use-cases/friend-confirmation/).
 
-This is why a missing report is not a detail for technicians. If the plan had filled it in by guessing, it would have set all of that going on an assumption. [Play the outage](/grand-finale/en/simulate/contact-outage/) and then compare it with Jana's run: they part ways at the very first decision.
+This is why a missing report is not a detail for technicians. If the plan had filled it in by guessing, it would have set all of that going on an assumption. [Play the outage](/en/simulate/contact-outage/) and then compare it with Jana's run: they part ways at the very first decision.
 
 Imagine the opposite direction too. The monitors say that all was well, the friends sign, and only then does it turn out that two ways were down during the window. The plan backs out at that point: the silence stops counting, and it halts before the handover. So bad news can come later and still help. Only not after the handover; by then a correction is merely written down."""
 id = "article-otherwise"
@@ -158,13 +158,13 @@ title = "One more report would have been enough"
 
 [[extra.article.sections]]
 body = """
-Tomáš had three ways and reliable news of only two. On paper he had one to spare; in fact he had none. The first fault was enough to stop the plan. So before you add another way, ask [who will watch that it really works](/grand-finale/en/connectors/detection/provider-health-observer/). In this version that is only a simulated report: nothing is sent and nobody watches real [channels](/grand-finale/en/glossary/#channel). But it is a good question even today.
+Tomáš had three ways and reliable news of only two. On paper he had one to spare; in fact he had none. The first fault was enough to stop the plan. So before you add another way, ask [who will watch that it really works](/en/connectors/detection/provider-health-observer/). In this version that is only a simulated report: nothing is sent and nobody watches real [channels](/en/glossary/#channel). But it is a good question even today.
 
 The second decision is the number. If one verified way is enough for you, the plan will rarely stop, but a single mistaken "it works" can alarm your friends. If you want all three, every trifle will stop it. The two of the sample plan are a middle course, and it makes sense only when all three ways are watched. Otherwise the reserve exists in the plan and nowhere else.
 
 The third is a person. A pause that nobody reads is simply a quiet end of the plan. Choose someone who will look at the record on the day the window ends, and tell them what to do: find the way with no report, ring whoever looks after it, and let Tomáš know that the plan has stopped. There is no need to alarm the friends over it.
 
-And finally the clearing up. After a pause it is not enough to repair the monitoring, because a plan that stands still does not start again by itself. You have to [make a new version and sign it](/grand-finale/en/actions/revise-a-plan/). Before you do, check the other ways as well, so that you sign only once. For Tomáš that would also mean finding out whether the SMS gateway is back."""
+And finally the clearing up. After a pause it is not enough to repair the monitoring, because a plan that stands still does not start again by itself. You have to [make a new version and sign it](/en/actions/revise-a-plan/). Before you do, check the other ways as well, so that you sign only once. For Tomáš that would also mean finding out whether the SMS gateway is back."""
 id = "article-yours"
 title = "Keep an eye on the one who keeps an eye"
 
@@ -472,6 +472,259 @@ path = "en/"
 label = "Use cases"
 path = "en/use-cases/"
 
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only e-mail is verified healthy for the whole window. the plan requires two healthy channels."
+text = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the observation is unknown and the plan pauses for human review. friends are not asked; nothing is released."
+text = "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the principal answers by e-mail"
+text = "The principal answers by e-mail"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "confirmed"
+text = "Confirmed"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "all channels healthy, no answer"
+text = "All channels healthy, no answer"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "verified silence, escalation"
+text = "Verified silence, escalation"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle keeps running"
+text = "The cycle keeps running"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the channels were healthy, but reports about them stop after three days"
+text = "The channels were healthy, but reports about them stop after three days"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown, the plan pauses"
+text = "Unknown, the plan pauses"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "that two channels were down in the window is learned later, but before the handover"
+text = "That two channels were down in the window is learned later, but before the handover"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the silence no longer counts, the plan pauses and nothing is handed over"
+text = "The silence no longer counts, the plan pauses and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "that two channels were down in the window is learned after the handover"
+text = "That two channels were down in the window is learned after the handover"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "recorded as late; history is not rewritten"
+text = "Recorded as late; history is not rewritten"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 id = "regular-challenges"
@@ -493,7 +746,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 

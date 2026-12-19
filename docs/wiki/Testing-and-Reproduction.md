@@ -4,7 +4,7 @@ The engine is built to be checked by anyone: the same plan, log and `now` give a
 trace and trace digest on any machine, in the command line and in the browser. This page lists
 what is tested, where, and how to reproduce a result yourself. Every scenario is simulated.
 
-> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
+> The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -112,6 +112,29 @@ the log can be written out one JSON entry per line and replayed with `evaluate`.
 derived from verifier ids, and Ed25519 signatures are deterministic, so regenerating the fixtures
 (`cargo xtask gen`) writes identical bytes.
 
+## Inspect the connector contract
+
+Every connector of the catalog goes through one contract
+([ADR 0018](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0018-one-contract-for-every-connector.md)).
+The command line reads it, and nothing it does sends, resolves a secret or writes a journal.
+
+```sh
+grand-finale connectors list
+grand-finale connectors describe potvrzeni-e-mailem
+grand-finale connectors check fixtures/plans/journalist.plan.json \
+  fixtures/bindings/journalist.signed-webhook.binding.json
+```
+
+- `list` prints every connector with its state: built and verified against the provider's
+  emulator, or pending with the issue that builds it and what that issue waits for.
+- `describe` takes an id or an alias and prints the whole descriptor: its capabilities, limits,
+  settings (and which are secret), the proof it reads, its idempotency window, and whether it
+  publishes to everyone.
+- `check` judges a `grand-finale.binding/v1` document the way the gateway would before any call,
+  and exits 1 when the binding does not fit its connector or this plan revision.
+- The browser's `connectors`, `connector` and `binding_check` operations give the same JSON; both
+  come from `gf_connect::surface`.
+
 ## Replay a safety session
 
 A safety session is a ride or a walk home with an end, regular check-ins, agreed contacts and a
@@ -130,7 +153,7 @@ grand-finale safety check
   contacts are told. In `position-unavailable` the phone reports but does not know where it is: the
   state is unknown and nobody is told. In `missed-check-in` the rider is home but does not end the
   ride: he is reminded, and five minutes later the contacts are told.
-- The [rider's page](https://korczis.github.io/grand-finale/en/for/motorcycle-riders/#session) shows
+- The [rider's page](https://ifever.dev/en/for/motorcycle-riders/#session) shows
   the same cases minute by minute. Its button replays the chosen one with the engine in your browser
   and compares the digest with the recorded one.
 - `--session <session.json>` takes another session file. One that was changed after it was signed
@@ -139,7 +162,7 @@ grand-finale safety check
 
 ## Reproduce a scenario in the browser
 
-Open a simulation at <https://korczis.github.io/grand-finale/en/simulate/>. The page
+Open a simulation at <https://ifever.dev/en/simulate/>. The page
 runs the fixture through the WASM engine in your browser and shows whether its trace digest
 matches the one computed by the native engine at build time.
 
@@ -153,4 +176,4 @@ diff that was shown. See [[Home]].
 ## Related
 
 [[Build and Verify]] · [[Evidence and Trust]] · [[Actions and Recovery]] ·
-[Simulations](https://korczis.github.io/grand-finale/en/simulate/)
+[Simulations](https://ifever.dev/en/simulate/)

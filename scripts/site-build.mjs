@@ -5,6 +5,8 @@
 //   1. the README signposts and the generated illustrations must be current (--check); the
 //      README tree itself is not published here: the site explains the product, and the wiki
 //      (generated from the same tree) and the architecture pages carry the technical detail;
+//      the image manifest (registry/images/manifest.toml) must hold (scripts/images.mjs --check),
+//      and its projection site/static/data/images.json, which gf/parts/photo.html reads, is written;
 //   2. static/build.json records the commit the footer and revision.txt show;
 //   3. Flowbite and Alpine are copied from node_modules (self-hosted, never a CDN);
 //   4. Tailwind 4 compiles site/styles/app.css;
@@ -52,6 +54,9 @@ if (zolaVersion !== pinned) {
 
 run('cargo', ['xtask', 'gen', '--check']);
 run('node', ['--test', 'scripts/front-matter.test.mjs']);
+// The site's one address (I0473), every line and branch of its check run by the test.
+run('node', ['--test', '--experimental-test-coverage', '--test-coverage-include=scripts/pages-address.mjs',
+  '--test-coverage-lines=100', '--test-coverage-branches=100', 'scripts/pages-address.test.mjs']);
 run('node', ['scripts/front-matter.mjs']);
 run('node', ['scripts/typography.mjs', '--check']);
 run('node', ['scripts/containers.mjs']);
@@ -63,7 +68,10 @@ run('cargo', ['xtask', 'cards']);
 run('node', ['--test', 'scripts/cards.test.mjs']);
 run('node', ['scripts/cards.mjs', 'site/static']);
 run('node', ['scripts/readme-index.mjs', '--check']);
+run('node', ['scripts/tool-outputs.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
+run('node', ['scripts/images.mjs', '--check']);
+run('node', ['scripts/images.mjs', '--project', 'site/static/data/images.json']);
 const baseUrl = opt('--base-url');
 run('cargo', ['xtask', 'api', ...(baseUrl ? [baseUrl] : [])]);
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });

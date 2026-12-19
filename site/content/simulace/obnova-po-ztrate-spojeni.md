@@ -89,6 +89,14 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
+[extra.masthead]
+dark = "gen/audience-partition-dark.svg"
+first = false
+focus = "right"
+height = 400
+src = "gen/audience-partition.svg"
+width = 640
+
 [[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4. 1. 2027, 9:00"

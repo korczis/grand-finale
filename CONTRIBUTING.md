@@ -7,9 +7,9 @@ description: "How to build, test and propose a change to Grand Finale: the site 
 
 Thank you for helping. Grand Finale handles material that can hurt people when it goes wrong,
 so a contribution is judged first by what it promises, and only then by what it adds. Read the
-site for what the project is (English: <https://korczis.github.io/grand-finale/en/>, Czech:
-<https://korczis.github.io/grand-finale/>), then this page for how to change it. The repository's
-README tree is rendered at <https://korczis.github.io/grand-finale/en/docs/>.
+site for what the project is (English: <https://ifever.dev/en/>, Czech:
+<https://ifever.dev/>), then this page for how to change it. The repository's
+README tree is rendered at <https://ifever.dev/en/docs/>.
 
 ## What is on `main` today, and what is not yet
 
@@ -175,7 +175,7 @@ change.
 - **Czech and English are both complete** for published content
   ([`project.bilingual-parity`](.ai/repo/rules/project/bilingual-parity.v1.md)). The Czech
   quick start and glossary are in `docs/cs/`
-  (<https://korczis.github.io/grand-finale/en/docs/docs/cs/>).
+  (<https://ifever.dev/en/docs/docs/cs/>).
 - **This is a public repository.** Never commit a private host name, an address, a client or a
   person's name, a secret or a real key.
 

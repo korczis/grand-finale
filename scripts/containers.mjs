@@ -5,7 +5,8 @@
 // `w-[...]`) or a `max-width` that registry/containers.toml does not name with its reason, a
 // listed exception nothing uses any more, and a second definition of the container. It refuses the
 // same way a part of a page put together by hand (`parts` below): a box, a title or the distance
-// between two sections has one definition in the stylesheet.
+// between two sections has one definition in the stylesheet, and a `<table>` is written only by the
+// one table (rule project.tables-are-one-component).
 // tests/e2e/layout.spec.mjs measures the same on the built pages.
 //
 //   node scripts/containers.mjs
@@ -32,6 +33,9 @@ export const limited = (file, text) => [...comments(text).matchAll(/([^{};]+)\{(
   .filter(([, , body]) => /(?<![\w-])max-width:(?!\s*(?:100%|none))/.test(body))
   .map(([, selector]) => [file, selector.trim()]);
 
+/** The one template that may write a `<table>`. */
+export const TABLE = 'site/templates/gf/parts/table.html';
+
 const BY_HAND = [
   // [what is refused, when a tag is one, what to use]
   ['box', (tag, has) => has(/^rounded-base$/) && has(/^border$/) && has(/^bg-neutral-primary(-soft)?$/) && has(/^p-[456]$/), 'gf-panel or gf-card'],
@@ -41,13 +45,16 @@ const BY_HAND = [
   ['offset', (tag, has) => has(/^scroll-mt-/), 'nothing: the root\'s scroll padding already keeps a target clear of the navbar'],
   // A class name outside the quotes of a binding is an expression, and the page's script stops on it.
   ['binding', (tag, has, whole) => /\s:class="gf-/.test(whole), 'a quoted class in the binding, or class='],
+  // Rule project.tables-are-one-component: a grid of facts is a model drawn by the one table.
+  ['table', (tag) => tag === 'table', `a model of xtask/src/table.rs drawn by ${TABLE}`],
 ];
 
 /** Every part of a page a template puts together from utilities: `[file, part, what to use]`. */
 export const parts = (file, text) => [...comments(text).matchAll(/<([a-z][a-z0-9]*)\b(?:[^<>"]|"[^"]*")*>/g)]
   .flatMap(([tag, name]) => {
     const classes = (tag.match(/(?<![\w:-])class="([^"]*)"/)?.[1] ?? '').split(/\s+/);
-    return BY_HAND.filter(([, is]) => is(name, (re) => classes.some((c) => re.test(c)), tag)).map(([part, , use]) => [file, part, use]);
+    return BY_HAND.filter(([part, is]) => is(name, (re) => classes.some((c) => re.test(c)), tag) && !(part === 'table' && file === TABLE))
+      .map(([part, , use]) => [file, part, use]);
   });
 
 export function check(root = ROOT) {

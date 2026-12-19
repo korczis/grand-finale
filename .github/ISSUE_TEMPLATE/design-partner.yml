@@ -37,7 +37,7 @@ body:
     id: tried
     attributes:
       label: Did you try the simulation? What was missing or unclear?
-      description: https://korczis.github.io/grand-finale/en/for/maintainers-and-founders/
+      description: https://ifever.dev/en/for/maintainers-and-founders/
   - type: checkboxes
     id: public
     attributes:
