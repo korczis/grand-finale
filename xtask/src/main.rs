@@ -8,6 +8,8 @@
 //!   nothing; `gen` refuses the same.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
+//! - `verification build|check-run|attach ...`: the report of one CI run of the Rust suite
+//!   (`grand-finale.verification/v1`, ADR 0021) from its JUnit and coverage files.
 
 mod fixtures;
 mod portrait;
@@ -16,6 +18,7 @@ mod scene;
 mod site;
 mod svg;
 mod util;
+mod verification;
 
 use std::path::PathBuf;
 use util::Out;
@@ -37,6 +40,14 @@ fn root_from(run_time: Option<std::ffi::OsString>) -> PathBuf {
         .to_path_buf()
 }
 
+/// Seconds since the Unix epoch.
+fn now() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let check = args.iter().any(|a| a == "--check");
@@ -46,7 +57,8 @@ fn main() {
             let mut out = Out::new(check);
             let r = fixtures::run(&root, &mut out)
                 .and_then(|_| fixtures::safety(&root, &mut out))
-                .and_then(|_| site::run(&root, &mut out));
+                .and_then(|_| site::run(&root, &mut out))
+                .and_then(|_| out.write(&root, verification::SCHEMA_FILE, &verification::schema()));
             r.and_then(|_| {
                 if check && !out.stale.is_empty() {
                     Err(format!(
@@ -68,8 +80,15 @@ fn main() {
             .map(|_| println!("articles: every text meets the bar")),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| println!("api: {n} document(s) written")),
+        Some("verification") => verification::run(
+            &root,
+            &args[1..],
+            &|k| std::env::var(k).ok(),
+            now(),
+        )
+        .map(|s| println!("{s}")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>] | cargo xtask verification build|check-run|attach ..."
                 .into(),
         ),
     };

@@ -1,0 +1,793 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grand Finale verification report",
+  "description": "The result of one CI run of the Rust suite (grand-finale.verification/v1): tests, coverage and the registry links they prove.",
+  "type": "object",
+  "properties": {
+    "completeness": {
+      "$ref": "#/$defs/Completeness"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "environment": {
+      "$ref": "#/$defs/Environment"
+    },
+    "links": {
+      "$ref": "#/$defs/Links"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision"
+    },
+    "run": {
+      "$ref": "#/$defs/Run"
+    },
+    "schema": {
+      "description": "Always `grand-finale.verification/v1`.",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TestResult"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run",
+    "revision",
+    "environment",
+    "summary",
+    "tests",
+    "coverage",
+    "links",
+    "completeness"
+  ],
+  "$defs": {
+    "Completeness": {
+      "description": "What this report can and cannot say.",
+      "type": "object",
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Part"
+          }
+        },
+        "unmatched_declared": {
+          "description": "Registry references no result of this run matched (`<registry>:<id>:<reference>`).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolved_results": {
+          "description": "Results whose source file could not be found.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "parts",
+        "unmatched_declared",
+        "unresolved_results"
+      ]
+    },
+    "Counts": {
+      "type": "object",
+      "properties": {
+        "failed": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "passed_after_retry": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "passed",
+        "failed",
+        "passed_after_retry",
+        "skipped"
+      ]
+    },
+    "Coverage": {
+      "description": "Coverage of the instrumented run, per file.",
+      "type": "object",
+      "properties": {
+        "exclusions": {
+          "description": "What the measurement left out, and why.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FileCoverage"
+          }
+        },
+        "formats": {
+          "description": "The formats it was read from (`cobertura`, `llvm-json`); empty when none was found.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "formats",
+        "files",
+        "exclusions"
+      ]
+    },
+    "Declared": {
+      "description": "One test reference as a registry writes it, with the results it matched.",
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "reference": {
+          "description": "As written: `<file>::<fn>`, a test file, or a bare test function.",
+          "type": "string"
+        },
+        "tests": {
+          "description": "The ids of the results it matched.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "tests",
+        "outcome"
+      ]
+    },
+    "Environment": {
+      "description": "How the tests were run.",
+      "type": "object",
+      "properties": {
+        "cargo_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage_tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "features": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nextest_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "os": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selection": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_runner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "toolchain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Exclusion": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "what": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "reason"
+      ]
+    },
+    "FeatureLink": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "rules",
+        "outcome"
+      ]
+    },
+    "FileCoverage": {
+      "description": "The coverage of one source file. A metric the format did not measure is null.",
+      "type": "object",
+      "properties": {
+        "branches": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "functions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hits": {
+          "description": "`[line, hits]` for every line the measurement counted, in line order.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            },
+            "maxItems": 2,
+            "minItems": 2
+          }
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "description": "Relative to the repository root.",
+          "type": "string"
+        },
+        "regions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "hits"
+      ]
+    },
+    "InvariantLink": {
+      "type": "object",
+      "properties": {
+        "declared": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Declared"
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "known_gap": {
+          "description": "Whether the registry records a part no test exercises.",
+          "type": "boolean"
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "theorem": {
+          "description": "The Lean theorem. A proof is about the model: it never makes a capability operational.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "theorem",
+        "status",
+        "known_gap",
+        "declared",
+        "scenarios",
+        "outcome"
+      ]
+    },
+    "Links": {
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FeatureLink"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InvariantLink"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleLink"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rules",
+        "invariants",
+        "features"
+      ]
+    },
+    "Outcome": {
+      "description": "The outcome of a test, of a declared link or of a whole run. The order is the order of\nprecedence when outcomes are combined: the first one present wins, except that `skipped` wins\nonly when every part was skipped.",
+      "oneOf": [
+        {
+          "description": "It ran and failed (a timeout and an abort are failures too).",
+          "type": "string",
+          "const": "failed"
+        },
+        {
+          "description": "No result exists, or the result is incomplete: a missing file, a step that never ran.",
+          "type": "string",
+          "const": "missing"
+        },
+        {
+          "description": "It was declared but this run did not run it.",
+          "type": "string",
+          "const": "not_run"
+        },
+        {
+          "description": "It failed first and passed on a later attempt.",
+          "type": "string",
+          "const": "passed_after_retry"
+        },
+        {
+          "description": "It was skipped by the run (ignored, filtered), with its reason where one is known.",
+          "type": "string",
+          "const": "skipped"
+        },
+        {
+          "description": "It ran and passed.",
+          "type": "string",
+          "const": "passed"
+        }
+      ]
+    },
+    "Part": {
+      "description": "One kind of evidence and whether this run measured it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "tests, doctests, lines, regions, functions, branches, browser, proofs.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "A stable code the pages translate: `measured`, `file_missing`, `step_not_run`,\n`not_instrumented_on_stable`, `native_is_not_browser`, `proofs_are_their_own_workflow`.",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/PartState"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "state",
+        "reason"
+      ]
+    },
+    "PartState": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "not_measured",
+        "missing"
+      ]
+    },
+    "Ratio": {
+      "description": "Covered out of measured. `measured` is never 0: a metric with nothing measured is null.",
+      "type": "object",
+      "properties": {
+        "covered": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "measured": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "covered",
+        "measured"
+      ]
+    },
+    "Revision": {
+      "description": "What was tested. On a pull request the tested commit is GitHub's merge commit, so it differs\nfrom the head of the author's branch.",
+      "type": "object",
+      "properties": {
+        "base_sha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "git_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "head_sha": {
+          "description": "The head of the pull request's branch, or the tested commit on a push.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pull_request": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "tested_sha": {
+          "description": "The commit the tests ran on (`GITHUB_SHA`).",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tested_sha"
+      ]
+    },
+    "RuleLink": {
+      "type": "object",
+      "properties": {
+        "declared": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Declared"
+          }
+        },
+        "function": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "scenarios": {
+          "description": "Fixture scenarios the rule names (its test files and its accepted and refused runs).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "source",
+        "declared",
+        "scenarios",
+        "outcome"
+      ]
+    },
+    "Run": {
+      "description": "Which run produced the report.",
+      "type": "object",
+      "properties": {
+        "attempt": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "event": {
+          "description": "The event that started it: pull_request, push, workflow_dispatch.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generated_at": {
+          "description": "When the report was built (`YYYY-MM-DDTHH:MM:SSZ`).",
+          "type": "string"
+        },
+        "id": {
+          "description": "GitHub Actions run id; null outside Actions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "description": "When the test run started, as the JUnit report says (RFC 3339).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "The run's page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workflow": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "generated_at"
+      ]
+    },
+    "Summary": {
+      "description": "The run in figures. A ratio nobody measured is null.",
+      "type": "object",
+      "properties": {
+        "branches": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counts": {
+          "$ref": "#/$defs/Counts"
+        },
+        "doctests": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "functions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "regions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "counts",
+        "doctests"
+      ]
+    },
+    "TestResult": {
+      "description": "One test of the run.",
+      "type": "object",
+      "properties": {
+        "binary": {
+          "description": "Nextest's binary id: `gf-engine`, `gf-engine::semantics`, `gf-cli::bin/grand-finale`.",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "file": {
+          "description": "The source file that defines the test, relative to the repository; null when unresolved.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "`<binary id>::<test name>`, stable across runs while the test keeps its name.",
+          "type": "string"
+        },
+        "line": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "message": {
+          "description": "The first line of the failure, or the reason it was skipped.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The test's path inside its binary: `eval::tests::x` or `x`.",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "package": {
+          "description": "The package the binary belongs to.",
+          "type": "string"
+        },
+        "retries": {
+          "description": "Failed attempts before the last one.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "binary",
+        "name",
+        "package",
+        "outcome",
+        "retries"
+      ]
+    }
+  }
+}

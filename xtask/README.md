@@ -14,9 +14,11 @@ Generation, drift checks, link checks, wasm build and publish previews.
 | Folder | What it holds |
 |---|---|
 | [src/](src/README.md) | `cargo xtask <command>`: the repository's generators and gates. |
+| [tests/](tests/README.md) | The xtask binary as CI calls it: `gen --check`, `verification attach`, and its usage line. |
 
 | File | What it is |
 |---|---|
 | [Cargo.toml](Cargo.toml) | Generation, drift checks, link checks, wasm build and publish previews. |
+| [verification.schema.json](verification.schema.json) | The result of one CI run of the Rust suite (grand-finale.verification/v1): tests, coverage and the registry links they prove. |
 
 <!-- readme-index:end -->
