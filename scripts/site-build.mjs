@@ -54,6 +54,9 @@ if (zolaVersion !== pinned) {
 
 run('cargo', ['xtask', 'gen', '--check']);
 run('node', ['--test', 'scripts/front-matter.test.mjs']);
+// The author's projects (I0472): only projects leave the CV, every line of the snapshot script tested.
+run('node', ['--test', '--experimental-test-coverage', '--test-coverage-lines=100',
+  '--test-coverage-include=scripts/author-projects.mjs', 'scripts/author-projects.test.mjs']);
 run('node', ['scripts/front-matter.mjs']);
 run('node', ['scripts/typography.mjs', '--check']);
 run('node', ['scripts/containers.mjs']);
