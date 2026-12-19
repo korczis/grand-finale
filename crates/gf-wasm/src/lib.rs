@@ -312,51 +312,113 @@ impl OpClass {
             OpClass::TestSign => "test_sign",
         }
     }
+}
 
-    /// Whether a public tool may ask for an operation of this class.
-    pub fn public(self) -> bool {
-        self != OpClass::TestSign
-    }
+/// Whether a public tool may ask for an operation: a decision made once per operation in
+/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Only `validate` and
+/// `simulate` are; offering another to a tool is a change a reviewer sees here, in the API gate
+/// (`scripts/api-gate.mjs`) and in the executor (`gf-tools.js`), each of which pins the same set.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Offer {
+    /// A public tool's binding may name it.
+    Tool,
+    /// Only the site's own pages (the editor, the simulator, the atlas) call it.
+    Pages,
 }
 
 /// One operation [`call`] answers.
 pub struct Operation {
     pub name: &'static str,
     pub class: OpClass,
+    pub offer: Offer,
     run: fn(&Value) -> Result<Value, String>,
 }
 
-/// Every operation [`call`] answers, with its class: the one table the dispatcher runs and the
-/// generator reads, so a public tool can only bind an operation that exists and may be public.
+impl Operation {
+    /// Whether a public tool may ask for it.
+    pub fn public(&self) -> bool {
+        self.offer == Offer::Tool
+    }
+}
+
+/// Every operation [`call`] answers, with its class and to whom it is offered: the one table the
+/// dispatcher runs and the generator reads, so a public tool can only bind an operation that exists
+/// and is offered to tools.
 pub const OPERATIONS: &[Operation] = &[
-    op("version", OpClass::Read, version),
-    op("validate", OpClass::Read, validate),
-    op("sign_test", OpClass::TestSign, sign_test),
-    op("simulate", OpClass::Simulate, simulate_op),
-    op("statement", OpClass::Read, statement),
-    op("evaluate", OpClass::Simulate, evaluate_op),
-    op("project", OpClass::Read, project_op),
-    op("describe", OpClass::Read, describe_op),
-    op("registry", OpClass::Read, registry),
-    op("connectors", OpClass::Read, connectors),
-    op("connector", OpClass::Read, connector),
-    op("binding_check", OpClass::Read, binding_check),
-    op("test_public_key", OpClass::TestSign, test_public_key_op),
-    op("safety_validate", OpClass::Read, safety_validate),
-    op("safety_sign_test", OpClass::TestSign, safety_sign_test),
-    op("safety_simulate", OpClass::Simulate, safety_simulate),
-    op("geo_sign_test", OpClass::TestSign, geo_sign_test),
-    op("geo_evaluate", OpClass::Simulate, geo_evaluate_op),
-    op("geo_to_geojson", OpClass::Read, geo_to_geojson),
-    op("geo_from_geojson", OpClass::Read, geo_from_geojson),
+    op("version", OpClass::Read, Offer::Pages, version),
+    op("validate", OpClass::Read, Offer::Tool, validate),
+    op("sign_test", OpClass::TestSign, Offer::Pages, sign_test),
+    op("simulate", OpClass::Simulate, Offer::Tool, simulate_op),
+    op("statement", OpClass::Read, Offer::Pages, statement),
+    op("evaluate", OpClass::Simulate, Offer::Pages, evaluate_op),
+    op("project", OpClass::Read, Offer::Pages, project_op),
+    op("describe", OpClass::Read, Offer::Pages, describe_op),
+    op("registry", OpClass::Read, Offer::Pages, registry),
+    op("connectors", OpClass::Read, Offer::Pages, connectors),
+    op("connector", OpClass::Read, Offer::Pages, connector),
+    op("binding_check", OpClass::Read, Offer::Pages, binding_check),
+    op(
+        "test_public_key",
+        OpClass::TestSign,
+        Offer::Pages,
+        test_public_key_op,
+    ),
+    op(
+        "safety_validate",
+        OpClass::Read,
+        Offer::Pages,
+        safety_validate,
+    ),
+    op(
+        "safety_sign_test",
+        OpClass::TestSign,
+        Offer::Pages,
+        safety_sign_test,
+    ),
+    op(
+        "safety_simulate",
+        OpClass::Simulate,
+        Offer::Pages,
+        safety_simulate,
+    ),
+    op(
+        "geo_sign_test",
+        OpClass::TestSign,
+        Offer::Pages,
+        geo_sign_test,
+    ),
+    op(
+        "geo_evaluate",
+        OpClass::Simulate,
+        Offer::Pages,
+        geo_evaluate_op,
+    ),
+    op(
+        "geo_to_geojson",
+        OpClass::Read,
+        Offer::Pages,
+        geo_to_geojson,
+    ),
+    op(
+        "geo_from_geojson",
+        OpClass::Read,
+        Offer::Pages,
+        geo_from_geojson,
+    ),
 ];
 
 const fn op(
     name: &'static str,
     class: OpClass,
+    offer: Offer,
     run: fn(&Value) -> Result<Value, String>,
 ) -> Operation {
-    Operation { name, class, run }
+    Operation {
+        name,
+        class,
+        offer,
+        run,
+    }
 }
 
 /// The operation a name stands for.
@@ -418,7 +480,8 @@ mod tests {
 
     /// The table is the dispatcher: every operation it lists answers (with its own refusal of an
     /// empty request, never "unknown op"), each name is listed once, and an operation whose name
-    /// names a key or a signature is never one a public tool may ask for.
+    /// names a key or a signature signs with a test key and is offered to no tool. The operations a
+    /// tool may ask for are pinned: a change to them fails here, and in the gate and the executor.
     #[test]
     fn every_operation_is_listed_once_with_its_class() {
         let mut names = BTreeSet::new();
@@ -428,9 +491,20 @@ mod tests {
             let said = v["error"].as_str().unwrap_or("");
             assert!(!said.contains("unknown op"), "{}: {said}", o.name);
             let keyed = o.name.contains("sign") || o.name.contains("key");
-            assert_eq!(o.class.public(), !keyed, "{}", o.name);
+            if keyed {
+                assert_eq!(o.class, OpClass::TestSign, "{}", o.name);
+            }
+            if o.class == OpClass::TestSign {
+                assert!(!o.public(), "{} signs and is offered to a tool", o.name);
+            }
             assert_eq!(operation(o.name).map(|x| x.class), Some(o.class));
         }
+        let public: Vec<&str> = OPERATIONS
+            .iter()
+            .filter(|o| o.public())
+            .map(|o| o.name)
+            .collect();
+        assert_eq!(public, ["validate", "simulate"]);
         let classes: BTreeSet<&str> = OPERATIONS.iter().map(|o| o.class.name()).collect();
         assert_eq!(
             classes,

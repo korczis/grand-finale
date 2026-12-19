@@ -65,9 +65,19 @@ The plan's own field types are already derived from Rust: `gf-model`'s `schema` 
 2. **Derived and declared.**
    - Rust owns field types (the plan's, through `schemars`) and the engine's operations: `gf-wasm`
      gets one table of operations, each with its class (`read`, `simulate`, `test_sign`, `sign`).
-     The same table drives its dispatch and is read by the generator. `ENGINE_OPS` disappears:
-     a binding may name any operation of class `read` or `simulate`, and the compiler refuses any
-     other class on every public surface.
+     The same table drives its dispatch and is read by the generator. `ENGINE_OPS` disappears
+     from the generator, and the set it held does not grow: whether a public tool may ask for an
+     operation is a decision the table records per operation (`offer`), never inferred from the
+     class or the name. Today exactly `validate` and `simulate` are offered to tools, as before;
+     an operation that signs with a test key is never offered. The compiler refuses a binding to
+     any other operation (CAP005).
+   - That set is pinned twice more, on purpose: in the API gate (`TOOL_OPERATIONS` in
+     `scripts/api-gate.mjs`) and in the executor (`TOOL_OPERATIONS` in `gf-tools.js`). The gate
+     must not take what it allows from the data it judges, and the executor must not believe a
+     served `tools.json` about what reaches the engine. A widening is therefore a change a
+     reviewer sees in the table, the gate, the executor and this record, and `tools.test.mjs`
+     fails until all four agree. This is the one duplication this decision keeps, and this is
+     its reason (review of #167, 2026-12-19).
    - The declaration owns exposure, aliases, texts, examples and the output contract. These are
      choices, and no sample value can define them.
    - Counts, links, the form's fields and the fingerprint are computed and never written down.
@@ -123,3 +133,9 @@ The plan's own field types are already derived from Rust: `gf-model`'s `schema` 
 - `scripts/tool-outputs.mjs` (I0471) reads the compiled registry instead of `registry/tools.toml`.
 - Every refusal of the compiler has a stable code, its source file, the capability and a repair
   hint, and each code has a planted-defect test.
+- A handler file imports nothing in any form (an `import`, a re-export `from` another file, a
+  dynamic `import(` or `require(`): the compiler refuses each such line (CAP022), so the executor's
+  ctx stays the only door to the site's data and the engine. Every form of export counts as one,
+  so no export hides a handler (CAP020).
+- The API gate compares every fact of each tool in every language with the compiled registry
+  (id, version, module, behaviour, exposure, engine, output schema), not only its fingerprint.

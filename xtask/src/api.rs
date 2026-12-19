@@ -614,7 +614,7 @@ fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
         .collect();
     let operations: Vec<Value> = gf_wasm::OPERATIONS
         .iter()
-        .map(|o| json!({"op": o.name, "class": o.class.name(), "public": o.class.public()}))
+        .map(|o| json!({"op": o.name, "class": o.class.name(), "public": o.public()}))
         .collect();
     let compiled = json!({
         "schema": "grand-finale.capabilities/v1", "modules": reg.tools.modules,
@@ -826,7 +826,7 @@ fn schemas(
     let hint = || json!({"type": "boolean"});
     let public_ops: Vec<&str> = gf_wasm::OPERATIONS
         .iter()
-        .filter(|o| o.class.public())
+        .filter(|o| o.public())
         .map(|o| o.name)
         .collect();
     // What every capability's behaviour says (capabilities.rs `behavior`): its class, and what the

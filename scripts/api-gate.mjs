@@ -22,6 +22,11 @@ import { readRecords, textOf } from './page-inventory.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['cs', 'en'];
+// The engine operations a public tool may ask for. Pinned here on purpose, apart from the data this
+// gate judges: the engine's table (crates/gf-wasm OPERATIONS, its `offer`) decides it, the executor
+// (gf-tools.js) pins it too, and a registry that offers tools any other operation is refused, so a
+// widening is a change a reviewer sees in all three places and in ADR 0025.
+export const TOOL_OPERATIONS = ['validate', 'simulate'];
 export const REFUSED = /^(?:release|execut|sign|send|deliver|notify|publish|export|upload|download|fetch|write|delete|key|secret|token|password|authoriz)/i;
 export const PRIVATE = [
   ['a local path', /(?:\/Users\/|\/home\/|\/private\/|[A-Z]:\\\\Users)/],
@@ -29,6 +34,10 @@ export const PRIVATE = [
   ['a network address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/],
   ['a mail address', /\b[\w.+-]+@(?!example\.)[\w-]+\.[a-z]{2,}\b/i],
 ];
+
+// A value with every object's keys in one order, so that two documents compare as data.
+const sorted = (v) => (Array.isArray(v) ? v.map(sorted)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
 
 const strings = function* strings(v) {
   if (typeof v === 'string') yield v;
@@ -93,18 +102,36 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
     if (want.own && !textOf(shown.match(/<main[\s>][\s\S]*<\/main>/i)?.[0] ?? '').includes(doc.title.replace(/\s+/g, ' ').trim())) say(file, 'its page does not show its title');
   }
 
-  // The compiled capability registry (ADR 0025): its schema, and the fingerprint every language's
-  // tools.json repeats. The engine operations a tool may ask for are the ones its table makes public.
+  // The compiled capability registry (ADR 0025): its schema, the operations it offers tools (no
+  // more and no fewer than the pinned ones), the fingerprint every language's tools.json repeats,
+  // and each capability's facts, compared one by one with its tool in every language.
   const registry = docs.get('capabilities.json');
   if (!registry) say('capabilities.json', 'the site publishes no capability registry');
   else valid('capabilities', 'capabilities.json', registry);
-  const ENGINE = new Set((registry?.operations ?? []).filter((o) => o.public).map((o) => o.op));
+  const ENGINE = new Set(TOOL_OPERATIONS);
+  if (registry) {
+    const offered = (registry.operations ?? []).filter((o) => o.public).map((o) => o.op).sort();
+    if (offered.join() !== [...TOOL_OPERATIONS].sort().join()) {
+      say('capabilities.json', `it offers tools the operations ${offered.join(', ') || 'none'}, not ${TOOL_OPERATIONS.join(', ')}; widening them is a reviewed change of the engine's table, this gate, gf-tools.js and ADR 0025`);
+    }
+  }
+  const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
   for (const lang of LANGS) {
     const tools = docs.get(`${lang}/tools.json`);
     if (registry && tools && tools.fingerprint !== registry.fingerprint) say(`${lang}/tools.json`, "its fingerprint is not the registry's");
     for (const c of registry?.capabilities ?? []) {
       const t = tools?.tools?.find((x) => x.name === c.name);
-      if (!t || t.id !== c.id || t.version !== c.version) say('capabilities.json', `${c.id} is no tool of ${lang}/tools.json`);
+      if (!t || t.id !== c.id || t.version !== c.version) {
+        say('capabilities.json', `${c.id} is no tool of ${lang}/tools.json`);
+        continue;
+      }
+      const facts = {
+        module: [t.module, c.module], behavior: [t.behavior, c.behavior], exposure: [t.exposure, c.exposure],
+        engine: [t.engine, (c.engine ?? []).map((e) => e.op)], outputSchema: [t.outputSchema, c.output],
+      };
+      for (const [fact, [told, compiled]] of Object.entries(facts)) {
+        if (!same(told, compiled)) say(`${lang}/tools.json`, `tool ${t.name}: its ${fact} is not the registry's`);
+      }
     }
     for (const t of registry ? tools?.tools ?? [] : []) {
       if (!registry.capabilities?.some((c) => c.id === t.id)) say(`${lang}/tools.json`, `tool ${t.name} is no capability of the registry`);

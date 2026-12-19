@@ -190,6 +190,7 @@ impl Capability {
 /// | CAP019 | a capability its module's handler file does not export |
 /// | CAP020 | a handler file's export that no capability of its module declares |
 /// | CAP021 | a tool record in `registry/tools.toml`, outside every module |
+/// | CAP022 | a handler file that imports, re-exports from another file or requires |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -236,20 +237,94 @@ pub struct Loaded {
 }
 
 /// The names a handler file exports: `export [async] function <name>`, `export const|let <name>`.
+///
+/// Every form of an export statement counts: a function (`async`, a generator), a `const`, `let`,
+/// `var` or `class`, each name of an export list (`export { a, b as c }`, its exported name, also
+/// over several lines), `default`, and `*` for a re-export of another file's names. A name nothing
+/// declares is refused (CAP020), so no form hides a handler.
 pub fn exports(js: &str) -> Vec<String> {
-    js.lines()
-        .filter_map(|l| {
-            let l = l.trim_start().strip_prefix("export ")?;
-            let l = l.strip_prefix("async ").unwrap_or(l);
-            let l = ["function ", "const ", "let "]
+    let ident = |s: &str| -> String {
+        s.chars()
+            .take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '$')
+            .collect()
+    };
+    let mut out = Vec::new();
+    let mut lines = js.lines();
+    while let Some(line) = lines.next() {
+        let Some(l) = line.trim_start().strip_prefix("export") else {
+            continue;
+        };
+        if !l.starts_with([' ', '{', '*']) {
+            continue;
+        }
+        let l = l.trim_start();
+        if l.starts_with("default") {
+            out.push("default".into());
+        } else if l.starts_with('*') {
+            out.push("*".into());
+        } else if let Some(mut list) = l.strip_prefix('{') {
+            let mut names = String::new();
+            loop {
+                if let Some(end) = list.find('}') {
+                    names.push_str(&list[..end]);
+                    break;
+                }
+                names.push_str(list);
+                names.push(',');
+                match lines.next() {
+                    Some(next) => list = next,
+                    None => break,
+                }
+            }
+            for item in names.split(',').map(str::trim).filter(|i| !i.is_empty()) {
+                out.push(ident(item.rsplit(" as ").next().unwrap_or(item).trim()));
+            }
+        } else {
+            let l = l.strip_prefix("async ").map_or(l, str::trim_start);
+            let Some(rest) = ["function", "const ", "let ", "var ", "class "]
                 .iter()
-                .find_map(|k| l.strip_prefix(k))?;
-            let name: String = l
-                .chars()
-                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
-                .collect();
-            (!name.is_empty()).then_some(name)
+                .find_map(|k| l.strip_prefix(k))
+            else {
+                continue;
+            };
+            let name = ident(rest.trim_start().trim_start_matches('*').trim_start());
+            if !name.is_empty() {
+                out.push(name);
+            }
+        }
+    }
+    out
+}
+
+/// The lines of a handler file that reach outside it: an `import`, a re-export `from` another
+/// file, a dynamic `import(` or a `require(`. Comment lines are not read. A handler gets the site's
+/// data and the engine through its ctx and nothing else, so each such line is refused (CAP022).
+pub fn reaches(js: &str) -> Vec<String> {
+    let ident = |c: char| c.is_ascii_alphanumeric() || c == '_' || c == '$';
+    // A word at a place where the language reads it as the keyword: what may stand before it, and
+    // what must follow it after any spaces.
+    let uses = |l: &str, word: &str, before: &dyn Fn(char) -> bool, then: &[char]| {
+        l.match_indices(word).any(|(i, _)| {
+            let prior = l[..i].chars().next_back();
+            let next = l[i + word.len()..].trim_start().chars().next();
+            prior.is_none_or(before) && next.is_some_and(|c| then.contains(&c))
         })
+    };
+    let word = |c: char| !ident(c);
+    // `from` follows a name list's `}`, a `*` or a space, never a quote: `'from'` is a string.
+    let clause = |c: char| c.is_whitespace() || c == '}' || c == '*';
+    js.lines()
+        .map(str::trim)
+        .filter(|l| !(l.starts_with("//") || l.starts_with('*') || l.starts_with("/*")))
+        .filter(|l| {
+            let import =
+                l.starts_with("import") && uses(l, "import", &word, &['{', '*', '\'', '"', '(']);
+            import
+                || uses(l, "from", &clause, &['\'', '"'])
+                || uses(l, "import", &word, &['('])
+                || uses(l, "require", &word, &['('])
+        })
+        .map(String::from)
         .collect()
 }
 
@@ -295,6 +370,12 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
                 // Each capability is one export of its module's handler file, and each export one
                 // capability: a handler nothing declares would be code no surface can reach.
                 if let Ok(js) = read(&handlers) {
+                    for line in reaches(&js) {
+                        let what = format!("it reaches outside its file: `{line}`");
+                        let repair =
+                            "take what it needs from its ctx { read, ask, refuse }; import nothing";
+                        findings.push(Finding::new("CAP022", &handlers, &m, what, repair));
+                    }
                     let written = exports(&js);
                     let declared: Vec<&str> =
                         file.capability.iter().map(|c| c.name.as_str()).collect();
@@ -403,7 +484,7 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
         }
         let public: Vec<&str> = gf_wasm::OPERATIONS
             .iter()
-            .filter(|o| o.class.public())
+            .filter(|o| o.public())
             .map(|o| o.name)
             .collect();
         for op in &c.engine {
@@ -416,9 +497,9 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
                         format!("name one of: {}", public.join(", ")),
                     );
                 }
-                Some(o) if !o.class.public() => {
+                Some(o) if !o.public() => {
                     let what = format!(
-                        "engine operation '{op}' is of class {}, which no tool may ask for",
+                        "engine operation '{op}' (class {}) is not offered to tools",
                         o.class.name()
                     );
                     say(
@@ -706,6 +787,13 @@ mod tests {
                 "CAP005",
                 "class test_sign",
             ),
+            // An operation that only reads or simulates is still not a tool's unless the engine's
+            // table offers it to tools.
+            (
+                Box::new(|c: &mut Capability| c.engine = vec!["evaluate".into()]),
+                "CAP005",
+                "'evaluate' (class simulate) is not offered to tools",
+            ),
             (
                 Box::new(|c: &mut Capability| c.exposure.push("radio".into())),
                 "CAP006",
@@ -832,8 +920,26 @@ mod tests {
     #[test]
     fn every_capability_has_its_handler_and_every_handler_its_capability() {
         let js = "export async function a(x) {}\nexport function b() {}\nexport const c = 1;\n\
-                  export let d;\nconst e = 2;\n  export function f() {}\nexport default g;\n";
-        assert_eq!(exports(js), ["a", "b", "c", "d", "f"]);
+                  export let d;\nconst e = 2;\n  export function f() {}\nexport default g;\n\
+                  export function* h() {}\nexport async function *i() {}\nexport var j;\n\
+                  export class K {}\nexport { l, m as n };\nexport {\n  o,\n  p as q,\n};\n\
+                  export * from './x.js';\nexported();\nexport{r}\n";
+        assert_eq!(
+            exports(js),
+            [
+                "a", "b", "c", "d", "f", "default", "h", "i", "j", "K", "l", "n", "o", "q", "*",
+                "r"
+            ]
+        );
+        // What reaches outside the file, whatever its form; comments and look-alikes do not.
+        let out = "import x from './a.js';\nimport './b.js';\nimport{c}from\"./c.js\";\n\
+                   export * from './d.js';\n} from \"./e.js\";\nconst f = await import('./f.js');\n\
+                   const g = require('g');\nimport * as h from './h.js';\n";
+        assert_eq!(reaches(out).len(), 8, "{:?}", reaches(out));
+        let inside = "// it imports nothing from 'anywhere'\n * from 'a comment'\n/* import x */\n\
+                      const important = 1;\nconst s = 'went from here';\nconst t = imported('x');\n\
+                      const fromage = 'from';\n";
+        assert_eq!(reaches(inside), Vec::<String>::new());
         let handlers = |text: &'static str| {
             move |root: &Path| std::fs::write(root.join(HANDLERS).join("plan.js"), text).unwrap()
         };
@@ -842,6 +948,14 @@ mod tests {
         assert_eq!(codes(&loaded.findings), ["CAP019", "CAP020"], "{said:?}");
         assert!(said[0].contains("exports no validate_plan"), "{said:?}");
         assert!(said[1].contains("declares no other"), "{said:?}");
+        // A handler that brings code from elsewhere is refused, even when its exports fit.
+        let loaded = planted(
+            "importer",
+            handlers("import { x } from './x.js';\nexport async function validate_plan() {}\n"),
+        );
+        let said: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
+        assert_eq!(codes(&loaded.findings), ["CAP022"], "{said:?}");
+        assert!(said[0].contains("reaches outside its file: `import { x } from './x.js';`"));
     }
 
     #[test]

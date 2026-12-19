@@ -43,7 +43,12 @@ export function moduleFor(tools) {
 export function declared(root = ROOT) {
   const read = (file) => parse(fs.readFileSync(path.join(root, file), 'utf8'));
   const { modules } = read('registry/capabilities.toml');
-  return modules.flatMap((m) => read(`registry/capabilities/${m}.toml`).capability);
+  const all = modules.flatMap((m) => read(`registry/capabilities/${m}.toml`).capability);
+  // Two capabilities of one name would compile one check for both, the last one's; xtask refuses
+  // it too (CAP001), and so does this, which the pre-commit hook runs without xtask.
+  const twice = all.map((t) => t.name).find((n, i, names) => names.indexOf(n) !== i);
+  if (twice) throw new Error(`tool-outputs: two capabilities are named ${twice}`);
+  return all;
 }
 
 /* c8 ignore start -- the command line, run by the site build and the pre-commit hook */

@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { ContractError, ToolError, engineRequest, problems, toolbox } from '../site/static/js/gf-tools.js';
+import { ContractError, TOOL_OPERATIONS, ToolError, engineRequest, handlersOf, problems, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
 import { open, session } from './mcp-server.mjs';
 
@@ -152,26 +152,50 @@ test('a tool reaches only what its record declares', async () => {
   assert.throws(() => toolbox({ registry: { ...registry, tools: [...registry.tools, { name: 'release_now' }] }, read, engine, surface: 'mcp' }), /release_now/);
 });
 
-test('no tool asks the engine for anything but a public operation, and no code reaches out', () => {
-  // The engine's own table, as the generator published it: what a tool may ask for (ADR 0025).
+test('no tool asks the engine for anything but the pinned operations, and no code reaches out', async () => {
+  // The engine's table (as the generator published it), the API gate and the executor offer tools
+  // the same operations, and only these two (ADR 0025): a widening fails here until all agree.
+  const { TOOL_OPERATIONS: gate } = await import('./api-gate.mjs');
   const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
-  const allowed = operations.filter((o) => o.public).map((o) => o.op);
-  assert.ok(allowed.includes('validate') && allowed.includes('simulate') && !allowed.includes('sign_test'));
-  for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(allowed.includes(op), `${t.name} ${op}`);
+  const offered = operations.filter((o) => o.public).map((o) => o.op).sort();
+  assert.deepEqual(offered, ['simulate', 'validate']);
+  assert.deepEqual([...gate].sort(), offered);
+  assert.deepEqual([...TOOL_OPERATIONS].sort(), offered);
+  for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(offered.includes(op), `${t.name} ${op}`);
   const handlers = fs.readdirSync(path.join(ROOT, 'site/static/js/capabilities'))
     .filter((f) => f.endsWith('.js')).map((f) => `capabilities/${f}`);
   assert.ok(handlers.includes('capabilities/plan.js'), handlers.join());
   for (const file of ['gf-tools.js', ...handlers]) {
     const runtime = fs.readFileSync(path.join(ROOT, 'site/static/js', file), 'utf8');
-    assert.doesNotMatch(runtime, /\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|import\s*\(|require)\b/, file);
+    assert.doesNotMatch(runtime, /\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|require)\b/, file);
     assert.doesNotMatch(runtime, /sign_test|test_public_key|safety_/, file);
-    // A handler file imports nothing: the executor is its only door to the data and the engine.
-    if (file !== 'gf-tools.js') assert.doesNotMatch(runtime, /^\s*import\b/m, file);
+    // A handler file imports nothing, in any form: the executor is its only door to the data and
+    // the engine (the generator refuses the same lines, CAP022).
+    if (file !== 'gf-tools.js') assert.doesNotMatch(runtime, /^\s*import\b|\bfrom\s*['"]|\bimport\s*\(|\brequire\s*\(/m, file);
   }
   const server = fs.readFileSync(path.join(ROOT, 'scripts/mcp-server.mjs'), 'utf8');
   const modules = [...server.matchAll(/from '([^']+)'/g)].map((m) => m[1]).sort();
   assert.deepEqual(modules, ['../site/static/js/gf-tools.js', '../site/static/js/gf-wasm.js', 'node:fs', 'node:path', 'node:readline', 'node:url']);
   assert.doesNotMatch(server, /\bfetch\s*\(|writeFile|appendFile|import\s*\(/);
+});
+
+test('a handler two modules export is refused, and a tool reaches no operation outside the pinned ones', async () => {
+  assert.throws(() => handlersOf({ a: { x() {} }, b: { x() {} } }), /two modules export x \(the second is b\)/);
+  assert.deepEqual(Object.keys(handlersOf({ a: { x() {} }, b: { y() {} } })), ['x', 'y']);
+  // A served tools.json that binds an operation the engine does not offer tools is not believed:
+  // the executor refuses the call before the engine is reached.
+  const { registry } = boxes.en;
+  let reached = false;
+  const engine = () => { reached = true; return () => ({}); };
+  const probe = {
+    ...registry.tools.find((t) => t.name === 'list_entities'), name: 'probe', id: 'gf.extra.probe', module: 'extra',
+    exposure: ['mcp'], engine: ['evaluate'], inputSchema: { type: 'object', properties: {}, required: [] },
+  };
+  const { MODULES } = await import('../site/static/js/gen/capabilities.js');
+  const extra = { probe: async (args, { ask }) => ask('evaluate', {}) };
+  const box = toolbox({ registry: { ...registry, tools: [...registry.tools, probe] }, read: async () => ({}), engine, surface: 'mcp', modules: { ...MODULES, extra } });
+  await assert.rejects(box.call('probe', {}), /probe may not ask the engine to evaluate/);
+  assert.equal(reached, false);
 });
 
 test('a run whose digest is not the published one is not explained', async () => {
@@ -236,6 +260,8 @@ test('the output contract is compiled from the composed modules alone, in their 
   // output contract never compiles it.
   write('registry/tools.toml', '[[tool]]\nname = "stray"\noutput = "{}"\n');
   assert.deepEqual(declared(root).map((t) => t.name), ['from_b', 'from_a']);
+  write('registry/capabilities/a.toml', '[[capability]]\nname = "from_b"\noutput = "{}"\n');
+  assert.throws(() => declared(root), /two capabilities are named from_b/);
   write('registry/capabilities.toml', 'modules = ["c"]\n');
   assert.throws(() => declared(root), /ENOENT/);
   fs.rmSync(root, { recursive: true });

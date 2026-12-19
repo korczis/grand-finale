@@ -16,6 +16,11 @@ export class ToolError extends Error {}
 // fault and never a result; MCP answers it as an internal error, the console and WebMCP show it.
 export class ContractError extends Error {}
 
+// The engine operations any tool may ask for, whatever a served tools.json says: the engine's table
+// offers tools these and no other (crates/gf-wasm OPERATIONS), and the API gate pins the same set,
+// so a widening is a change a reviewer sees in all three places (ADR 0025).
+export const TOOL_OPERATIONS = Object.freeze(['validate', 'simulate']);
+
 /** The request the engine gets: the operation that was checked against the tool's `engine`, never
  *  one a handler's request carries under the same key. */
 export const engineRequest = (op, request) => ({ ...request, op });
@@ -76,8 +81,18 @@ export function problems(schema, args) {
   return out;
 }
 
-// Every handler by its capability's name: the exports of the composed modules.
-const handlersOf = (modules) => Object.assign({}, ...Object.values(modules));
+// Every handler by its capability's name: the exports of the composed modules. A name two modules
+// export is refused, never decided by their order.
+export function handlersOf(modules) {
+  const out = {};
+  for (const [module, handlers] of Object.entries(modules)) {
+    for (const [name, handler] of Object.entries(handlers)) {
+      if (Object.hasOwn(out, name)) throw new Error(`gf-tools: two modules export ${name} (the second is ${module})`);
+      out[name] = handler;
+    }
+  }
+  return out;
+}
 
 // The tools of one tools.json offered on one surface (`console`, `webmcp` or `mcp`), ready to call:
 // exactly those whose exposure names it. Every declared tool has its code and every piece of code
@@ -102,7 +117,7 @@ export function toolbox({ registry, read, engine, surface, modules = MODULES }) 
         return read(path);
       },
       ask: async (op, request) => {
-        if (!tool.engine.includes(op)) throw new Error(`gf-tools: ${name} may not ask the engine to ${op}`);
+        if (!TOOL_OPERATIONS.includes(op) || !tool.engine.includes(op)) throw new Error(`gf-tools: ${name} may not ask the engine to ${op}`);
         return (await engine())(engineRequest(op, request));
       },
       refuse: (message) => { throw new ToolError(message); },
