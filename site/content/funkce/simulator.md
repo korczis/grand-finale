@@ -336,6 +336,10 @@ title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 
+[[extra.questions]]
+path = "otazky/#hosting"
+title = "Kde Grand Finale poběží a kolik bude stát?"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"

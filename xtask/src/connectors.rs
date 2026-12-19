@@ -1287,6 +1287,7 @@ fn facet_pages(
             crumbs: vec![home.clone(), root_crumb.clone(), fam_crumb.clone()],
             social: social("facet", &format!("{fam}-{}", f.name), lang, title),
             extra,
+            masthead: None,
             body: String::new(),
         });
         for (v, cs) in f.present() {
@@ -1389,6 +1390,7 @@ fn facet_pages(
                 ],
                 social: social("facet", &format!("{fam}-{}-{v}", f.name), lang, title),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -1448,6 +1450,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
             crumbs: vec![home.clone()],
             social: social("page", "connectors", lang, title),
             extra,
+            masthead: None,
             body: String::new(),
         });
         // One explorer per family: cards with filterable facets and a comparison table.
@@ -1537,6 +1540,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 crumbs: vec![home.clone(), root_crumb.clone()],
                 social: social("page", &key, lang, title),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -1698,6 +1702,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 crumbs: vec![home.clone(), root_crumb.clone(), fam_crumb],
                 social: social("connector", &c.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }

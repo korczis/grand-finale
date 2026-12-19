@@ -43,7 +43,8 @@ drift, because the gate refuses the commit that would let it.
    printed in every index: today only `.ai/`, whose README files are Majordomus `context/v1`
    contracts validated by `majordomus doctor`.
 7. **`.github/` carries no README.md file** (`NO_README` in the script): GitHub would show
-   `.github/README.md` as the repository README in place of the root one. The folder keeps its
+   `.github/README.md` as the repository README in place of the root one, and takes every Markdown
+   file of `.github/ISSUE_TEMPLATE/` for an issue template. Such a folder keeps its
    row, its site page and its wiki page; --check refuses the file if it appears.
 8. **Served folders keep their README out of the output**: `site/config.toml` sets
    `ignored_static = ["**/README.md"]`.

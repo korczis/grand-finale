@@ -1890,6 +1890,153 @@ fn noise() -> impl Strategy<Value = SimEvent> {
     })
 }
 
+/// How long after the validator's least time each effect of the trace came, in seconds.
+fn none_comes_sooner(p: &Plan, t: &Trace) -> Result<Vec<i64>, String> {
+    let bounds = validate(p).inferred.soonest;
+    let mut later = Vec::new();
+    for i in &t.intents {
+        let Some(NodeSpec::Action { .. }) = p.node(&i.node).map(|n| &n.spec) else {
+            continue;
+        };
+        let bound = bounds
+            .iter()
+            .find(|b| b.action == i.node)
+            .ok_or(format!("{} has an effect and no bound", i.node))?;
+        let due = t
+            .cycles
+            .iter()
+            .find(|c| c.cycle == i.cycle)
+            .map(|c| parse_instant(&c.opened_at).unwrap())
+            .unwrap();
+        let took = parse_instant(&i.at).unwrap() - due;
+        let after = took - parse_span(&bound.at_least).unwrap();
+        if after < 0 {
+            return Err(format!(
+                "{} after {took} s, promised {}",
+                i.node, bound.at_least
+            ));
+        }
+        later.push(after);
+    }
+    Ok(later)
+}
+
+#[test]
+fn no_effect_comes_sooner_than_the_validator_says() {
+    let later: Vec<i64> = all_scenarios()
+        .iter()
+        .flat_map(|s| {
+            let p = plan(&s.plan);
+            none_comes_sooner(&p, &run(&p, s).trace).unwrap_or_else(|e| panic!("{}: {e}", s.id))
+        })
+        .collect();
+    assert!(later.len() >= 5, "only {} effects", later.len());
+    // The bound says something: an effect has come within two hours of it.
+    assert!(later.iter().min() <= Some(&(2 * HOUR)), "{later:?}");
+    let p = two_windows();
+    none_comes_sooner(&p, &run(&p, &scenario("silent-release")).trace).unwrap();
+}
+
+/// The least time by walking every route of the plan, without a kernel and without a queue.
+fn by_hand(p: &Plan, at: &str, action: &str) -> Option<i64> {
+    let node = p.node(at)?;
+    if let NodeSpec::Action { hold, .. } = &node.spec {
+        return (at == action).then(|| parse_span(hold).unwrap());
+    }
+    p.edges
+        .iter()
+        .filter(|e| e.from == at)
+        .filter_map(|e| {
+            let waits = match &node.spec {
+                NodeSpec::Window { duration, .. } if e.on == "elapsed" => duration,
+                NodeSpec::Attestation {
+                    grace,
+                    duration,
+                    min_grace,
+                    ..
+                } if e.on == "collected" => match grace {
+                    Some(_) => min_grace,
+                    None => duration,
+                },
+                _ => "0m",
+            };
+            Some(parse_span(waits).unwrap() + by_hand(p, &e.to, action)?)
+        })
+        .min()
+}
+
+#[test]
+fn the_kernel_finds_what_walking_every_route_finds() {
+    let mut ids: Vec<String> = all_scenarios().into_iter().map(|s| s.plan).collect();
+    ids.sort();
+    ids.dedup();
+    let mut plans: Vec<Plan> = ids.iter().map(|id| plan(id)).collect();
+    plans.push(two_windows());
+    let mut seen = 0;
+    for p in &plans {
+        let start = &p.schedule().unwrap().id;
+        let bounds = validate(p).inferred.soonest;
+        let actions = p
+            .nodes
+            .iter()
+            .filter(|n| matches!(n.spec, NodeSpec::Action { .. }))
+            .count();
+        assert_eq!(bounds.len(), actions, "{}", p.id);
+        for b in &bounds {
+            let total = parse_span(&b.at_least).unwrap();
+            assert_eq!(Some(total), by_hand(p, start, &b.action), "{}", p.id);
+            // The route is one the plan has, from the schedule to the action, and adds up.
+            let legs: i64 = b
+                .route
+                .iter()
+                .map(|l| parse_span(&l.at_least).unwrap())
+                .sum();
+            assert_eq!(legs, total, "{}", p.id);
+            assert_eq!(&b.route[0].node, start);
+            assert_eq!(b.route.last().unwrap().node, b.action);
+            for pair in b.route.windows(2) {
+                let on = pair[0].on.as_deref().unwrap();
+                assert_eq!(p.edge(&pair[0].node, on).unwrap().to, pair[1].node);
+            }
+            seen += 1;
+        }
+    }
+    assert!(seen >= 8, "only {seen} actions were compared");
+}
+
+#[test]
+fn the_soonest_effect_follows_the_plans_own_waits() {
+    let at_least = |p: &Plan| validate(p).inferred.soonest[0].at_least.clone();
+    let journalist = plan("journalist");
+    let base = parse_span(&at_least(&journalist)).unwrap();
+    assert_eq!(
+        parse_span(&at_least(&two_windows())).unwrap(),
+        base + 2 * DAY,
+        "a second window adds its whole length"
+    );
+    // With no rule that may shorten it, the friends' whole time counts.
+    let mut fixed = journalist.clone();
+    for n in &mut fixed.nodes {
+        if let NodeSpec::Attestation { grace, .. } = &mut n.spec {
+            *grace = None;
+        }
+    }
+    let fixed = authorize(fixed, &test_signing_key(&journalist.principal.verifier));
+    assert_eq!(parse_span(&at_least(&fixed)).unwrap(), base + 2 * DAY);
+    // A plan the validator refuses promises nothing.
+    let mut broken = journalist.clone();
+    broken.edges.retain(|e| e.on != "confirmed");
+    let report = validate(&broken);
+    assert!(!report.ok && report.inferred.soonest.is_empty());
+    // The answer to a call for help needs no wait at all.
+    let walk = validate(&plan("walk-home")).inferred.soonest;
+    assert_eq!(
+        (walk[0].action.as_str(), walk[0].at_least.as_str()),
+        ("notice-sos", "0m")
+    );
+    assert_eq!(walk[1].at_least, "1h30m");
+}
+
 proptest! {
     #![proptest_config(ProptestConfig { cases: 48, failure_persistence: None, ..ProptestConfig::default() })]
 
@@ -1913,6 +2060,7 @@ proptest! {
             prop_assert!(!rs.contains(&"window.unknown_observation"));
         }
         prop_assert!(vouched(&p, &r.trace, &r.log));
+        prop_assert!(none_comes_sooner(&p, &r.trace).is_ok());
         // Only untampered responses exist nowhere in the noise, so nothing may confirm.
         prop_assert!(!rs.contains(&"window.confirmed"));
         prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));

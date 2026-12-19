@@ -5,19 +5,19 @@ slug: llms-full
 priority: p1
 profile: implementation
 parallel_safe: true
-objective: "One llms-full.txt carries every page's text in both languages, generated from the same registry as the pages."
+objective: "One llms-full.txt carries every page's text in both languages, made from the built pages themselves, so it never says anything else than they do."
 why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
 scope:
-  - "xtask/"
+  - "scripts/"
   - "site/"
   - "tests/e2e/"
 depends_on:
   - "I0020"
 acceptance_criteria:
-  - "llms-full.txt is generated, never hand-written, and gen --check refuses a stale one"
+  - "llms-full.txt is made by every site build from the pages it has just built and is never committed, so no stale one can exist"
   - "A test reads it on the built site and finds every route"
 validation:
-  - "cargo xtask gen --check"
+  - "node --test scripts/llms-full.test.mjs"
   - "npm run test:e2e"
 evidence_required:
   - "the served commit and a real-browser check on production"

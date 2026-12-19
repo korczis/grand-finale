@@ -829,6 +829,13 @@ path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-self-hosters.webp"
+width = 768
+
 [extra.opens]
 label = "Decisions"
 path = "en/use-cases/no-node-agreement/?view=decisions"

@@ -162,15 +162,22 @@ untrusted = true
 example = { plan = "{}" }
 cs.title = "Zkontrolovat plán"
 en.title = "Check a plan"
-cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu a zda je schválený. Plán nikam neodesílá ani neukládá."
-en.description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest and whether it is authorized. The plan is neither sent nor stored."
+cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
+en.description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
 output = '''
-{"type": "object", "required": ["ok", "digest", "authorization", "errors", "warnings"], "additionalProperties": false,
+{"type": "object", "required": ["ok", "digest", "authorization", "errors", "warnings", "soonest"], "additionalProperties": false,
  "properties": {
   "ok": {"type": "boolean"}, "digest": {"type": ["string", "null"]},
   "authorization": {"enum": ["valid", "missing", "invalid"]},
   "errors": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
-  "warnings": {"type": "array", "items": {"$ref": "#/$defs/issue"}}},
+  "warnings": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
+  "soonest": {"type": "array", "description": "For each effect, the least time after a due challenge: a lower bound, never a forecast.",
+   "items": {"type": "object", "required": ["action", "at_least", "route", "second_opinion"], "additionalProperties": false, "properties": {
+    "action": {"type": "string"}, "at_least": {"type": "string"},
+    "route": {"type": "array", "items": {"type": "object", "required": ["node", "at_least"], "additionalProperties": false,
+     "properties": {"node": {"type": "string"}, "on": {"type": "string"}, "at_least": {"type": "string"}}}},
+    "second_opinion": {"type": "object", "required": ["tool", "arguments"], "additionalProperties": false, "description": "The same question for AlgoGlyph's MCP server; its `cost` is in seconds.",
+     "properties": {"tool": {"const": "algoglyph_graph_dijkstra"}, "arguments": {"type": "object"}}}}}}},
  "$defs": {"issue": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
   "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}
 '''
@@ -405,6 +412,8 @@ cs.openapi = "Popis rozhraní (OpenAPI)"
 en.openapi = "Interface description (OpenAPI)"
 cs.index = "Seznam všech záznamů"
 en.index = "Index of every entry"
+cs.full_text = "Text všech stránek v jednom souboru"
+en.full_text = "The text of every page in one file"
 cs.tools_file = "Popis nástrojů"
 en.tools_file = "Tool descriptions"
 cs.endpoints = "Co je v API"

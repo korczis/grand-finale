@@ -3,9 +3,9 @@
     (?view=a4). -#}
 {% extends "gf/skeleton.html" %}
 {% block hero %}
-<header class="grid items-center gap-6 lg:grid-cols-2">
-  <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[4/3] w-full rounded-base border border-default object-cover" fetchpriority="high">
-  <div>
+<header class="gf-panel{% if ex.masthead is defined %} gf-masthead{% endif %}" data-hero>
+  {%- if ex.masthead is defined %}{% include "gf/parts/masthead.html" %}{% endif %}
+  <div class="gf-masthead-text">
     <p class="gf-kicker mb-3">{% if lang == "cs" %}Modelový příběh · fiktivní postava{% else %}Illustrative story · fictional character{% endif %}</p>
     <h1 class="gf-title">{{ ctx.title }}</h1>
     <p class="mt-4 text-lg text-body" data-perex>{{ ex.story.perex }}</p>
@@ -109,6 +109,9 @@
   </div>
 </section>
 {%- endfor %}
+{%- if ex.partner %}
+{% include "gf/parts/partner.html" %}
+{%- endif %}
 </div>
 {% include "gf/parts/view_a4.html" %}
 </div>

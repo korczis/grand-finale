@@ -532,6 +532,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
             crumbs: vec![home.clone(), here],
             social: social("page", "paper", lang, p.title.clone()),
             extra,
+            masthead: None,
             body,
         };
 
@@ -586,6 +587,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
             crumbs: vec![home],
             social: social("page", "about", lang, a.title.clone()),
             extra,
+            masthead: None,
             body,
         });
         out.push(paper_page);

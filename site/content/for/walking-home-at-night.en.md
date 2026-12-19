@@ -339,6 +339,13 @@ path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-walking-home.webp"
+width = 768
+
 [extra.opens]
 label = "Timeline"
 path = "en/use-cases/evening-walk-home/?view=timeline"

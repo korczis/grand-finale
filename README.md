@@ -262,7 +262,7 @@ MIT.
 |---|---|
 | [.cargo/](.cargo/README.md) | Cargo configuration of the workspace: the cargo xtask alias. |
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
-| [.github/](.github) | GitHub configuration: the Actions workflows. |
+| [.github/](.github) | GitHub configuration: the Actions workflows and the issue forms. |
 | [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
 | [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
 | [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, connector bindings, Rhai policies and scenarios. |

@@ -299,6 +299,7 @@ pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
                 crumbs: vec![home.clone(), hub.clone()],
                 social: social("topic", &t.id, lang, text.name.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
