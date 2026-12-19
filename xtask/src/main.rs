@@ -6,9 +6,13 @@
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
 //!   nothing; `gen` refuses the same.
+//! - `bench [--smoke] [--iterations <n>] [--out <path>]`: one benchmark per connector of the
+//!   contract's registry, raw samples written as JSON (default `target/bench/connectors.json`); a
+//!   built connector whose benchmark cannot run fails it.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
 
+mod bench;
 mod fixtures;
 mod portrait;
 mod presence;
@@ -63,13 +67,14 @@ fn main() {
                 }
             })
         }
+        Some("bench") => bench::main(&root, &args[1..]).map(|said| println!("{said}")),
         Some("cards") => site::cards(&root).map(|n| println!("cards: {n} social card(s) written")),
         Some("articles") => site::articles(&root, &args[1..])
             .map(|_| println!("articles: every text meets the bar")),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| println!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     };

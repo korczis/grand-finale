@@ -55,6 +55,20 @@ jobs:
       - name: Generated files are current (cargo xtask gen --check)
         run: cargo xtask gen --check
 
+      # One benchmark per connector of gf-connect's registry, derived from registry::ALL: every
+      # built connector runs once against its provider's emulator, a pending one is listed with no
+      # figure, and a built connector whose benchmark cannot run fails the step (ADR 0018).
+      - name: Every connector has its benchmark (cargo xtask bench --smoke)
+        run: cargo xtask bench --smoke --out target/bench/connectors.json
+
+      - name: Keep the raw benchmark results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: connector-bench
+          path: target/bench/connectors.json
+          if-no-files-found: error
+
       - name: Every fixture scenario meets its expectation
         run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 
