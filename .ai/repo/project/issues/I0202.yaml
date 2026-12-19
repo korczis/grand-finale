@@ -6,12 +6,12 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "The engine records a stand-down that arrives for a cycle that is not open, with the reason it stops nothing, so the trace and every simulation can show it."
-why: "Finding of the independent review of the run flowcharts (2026-12-18): the fixture early-stand-down sends a stand-down for cycle 1 while cycle 0 runs, and its summary says so, but the trace holds 22 events and none of them names it. The simulation draws what the engine recorded, so a reader cannot see the one thing the scenario is named for. It changes a trace digest, so it is its own change."
+why: "Finding of the independent review of the run flowcharts (2026-12-18): the fixture early-stand-down sends a stand-down for cycle 1 while cycle 0 runs, and its summary says so, but the trace holds 22 events and none of them names it. The simulation draws what the engine recorded, so a reader cannot see the one thing the scenario is named for. It changes a trace digest, so it is its own change. It was planned after I0198, where it was found; it was delivered without it (b305031e), so the dependency is gone since 2026-12-19."
 scope:
   - "crates/gf-engine/"
   - "fixtures/"
   - "formal/"
-depends_on: [I0198]
+depends_on: []
 acceptance_criteria:
   - "The trace of early-stand-down names the early stand-down at its own time, with a rule that says why it stops nothing"
   - "A stand-down inside its cycle keeps its present events"
@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merge commit and the list of changed digests"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T00:46:12Z
+started_at: 2026-12-19T00:46:01Z
+started_event: sha256:dd0c1db186ce7b2fee284bfbb0bf22f5fa8979823a476a5c96e281ba48f60bd9
+verified_at: 2026-12-19T00:46:05Z
+verified_event: sha256:d286b342b17441d5b3899416223cf09963f558bc82dcb27ddbb63805d9a1ccff
+completed_at: 2026-12-19T00:46:12Z
+completed_event: sha256:8cb5d79c23641df6fa7a87af7eb08b4380c02c757115f9bc279bf7aafcd73117
+evidence:
+  - covers: "the merge commit and the list of changed digests"
+    type: ci
+    command: "cargo test -p gf-engine"
+    result: "a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace, every_fixture_scenario_keeps_its_trace passed (371 passed, 0 failed in the job engine / rust); one digest changed, early-stand-down from sha256:a2c4aeb6a7d6d75b to sha256:8376250d3b857627, and the run's drawing shows the early stand-down with no change to xtask; production 4b3f0a94 serves both"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50404415579"
+    commit: b305031ec692d38ccd33260cb00b162e27e46507
+    recorded_at: 2026-12-19T00:46:10Z
