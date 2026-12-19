@@ -23,7 +23,7 @@ readers = ["family-friends", "whistleblowers", "maintainers-founders", "human-ri
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/podvrzene-odpovedi/"
 situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
-table = [["Běžný průběh", "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy.", "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Duplicitní doručení stejné odpovědi", "Počítá se jednou", ["Cyklus se v klidu uzavře"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpověď"
 title_tag = "Podvržená a znovu použitá odpověď · Grand Finale"
 view = "story"
@@ -401,6 +401,115 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "cyklus 0 je řádně potvrzený. v cyklu 1 přichází jen podvrhy."
+text = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví."
+text = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "duplicitní doručení stejné odpovědi"
+text = "Duplicitní doručení stejné odpovědi"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "počítá se jednou"
+text = "Počítá se jednou"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."

@@ -25,7 +25,7 @@ readers = ["motorcycle-riders"]
 recipients = "Partnerka a kamarád by se dozvěděli jediné: kontakt se ztratil a příčina není známá. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/po-jizde-se-neozval/"
 situation = "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
-table = [["Běžný průběh", "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala.", "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Jonas odpoví do 3 hodin", "Cyklus se uzavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Jonas se ozve, když už se servery domlouvají", "Chystané upozornění se zruší", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Jonas cestou pošle podepsané SOS", "Upozornění se chystá hned a nečeká na konec okna", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "SOS podepíše cizí klíč", "Podpis se odmítne a upozornění nevznikne", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že cesta k Jonasovi fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Shodu potvrdí jen jeden server", "Plán se zastaví a upozornění nevznikne", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Po jízdě na motorce se neozval"
 title_tag = "Po jízdě na motorce se neozval · Grand Finale"
 view = "story"
@@ -178,6 +178,295 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas vyjel v sobotu na motorce. na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
+text = "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "dva ze tří serverů podepíšou, že viděly totéž. plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
+text = "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas odpoví do 3 hodin"
+text = "Jonas odpoví do 3 hodin"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se uzavře a nikdo se nic nedozví"
+text = "Cyklus se uzavře a nikdo se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas se ozve, když už se servery domlouvají"
+text = "Jonas se ozve, když už se servery domlouvají"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "chystané upozornění se zruší"
+text = "Chystané upozornění se zruší"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas cestou pošle podepsané sos"
+text = "Jonas cestou pošle podepsané SOS"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "upozornění se chystá hned a nečeká na konec okna"
+text = "Upozornění se chystá hned a nečeká na konec okna"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "sos podepíše cizí klíč"
+text = "SOS podepíše cizí klíč"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "podpis se odmítne a upozornění nevznikne"
+text = "Podpis se odmítne a upozornění nevznikne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nejde ověřit, že cesta k jonasovi fungovala"
+text = "Nejde ověřit, že cesta k Jonasovi fungovala"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "neznámý stav: plán se zastaví a nikoho neosloví"
+text = "Neznámý stav: plán se zastaví a nikoho neosloví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "shodu potvrdí jen jeden server"
+text = "Shodu potvrdí jen jeden server"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se zastaví a upozornění nevznikne"
+text = "Plán se zastaví a upozornění nevznikne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

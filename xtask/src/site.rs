@@ -49,6 +49,7 @@ mod topics;
 
 use crate::presence;
 use crate::svg;
+use crate::table::{Cell as TableCell, Kind as Column, Table};
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
@@ -1608,6 +1609,10 @@ impl Page {
         extra.insert("view".into(), json!(self.view()));
         extra.insert("alt".into(), json!(self.alt));
         extra.insert("alt_lang".into(), json!(other(&self.lang)));
+        // The page loads the table's script only when it draws one (parts/table.html).
+        if self.extra.values().any(crate::table::is_table) {
+            extra.insert("tables".into(), json!(true));
+        }
         let tag = if chars(&self.title) + chars(SITE_NAME) + 3 <= TITLE_MAX
             && !self.title.contains(SITE_NAME)
         {
@@ -2211,6 +2216,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("how"));
         extra.insert("intro".into(), json!(hw.intro));
+        extra.insert("kinds_table".into(), kinds_table(&nodes, ui));
         extra.insert("node_kinds".into(), json!(nodes));
         extra.insert("plan_nodes".into(), json!(order));
         extra.insert("graph".into(), json!("gen/plan.svg"));
@@ -2237,6 +2243,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             "graphs".into(),
             json!([graph_src(&ctx.sims[reference], lang)]),
         );
+        extra.insert("compare_table".into(), compare_table(&cases, ui));
         extra.insert("cases".into(), json!(cases));
         extra.insert("reference".into(), json!(reference));
         extra.insert(
@@ -2471,7 +2478,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("outcome".into(), json!(t.outcome));
             extra.insert("actors".into(), json!(t.actors));
             extra.insert("inputs".into(), json!(t.inputs));
-            extra.insert("table".into(), json!(table));
+            extra.insert("decision_table".into(), decision_table(&table, ui));
             extra.insert("recipients".into(), json!(t.recipients));
             if let (Some(d), Some(dt)) = (&u.defense, &t.defense) {
                 let refused = ctx.sims.get(&d.refused);
@@ -2726,6 +2733,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
 
         // Features.
         let mut items = Vec::new();
+        // Each feature's row of the matrix: title, path, status and its surfaces.
+        let mut matrix = Vec::new();
         for (w, f) in reg.features.iter().enumerate() {
             let t = f.get(lang);
             let path = route(
@@ -2822,6 +2831,17 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ctx.problem(gap);
             }
             extra.insert("presence".into(), presence::json(&cells));
+            let label = status_label(reg, lang, &f.status);
+            let own = presence::Feature {
+                title: &t.title,
+                path: &path,
+                status: &label,
+                cells: &cells,
+            };
+            extra.insert(
+                "presence_table".into(),
+                presence::table(&ui("presence"), ui, &[own]),
+            );
             extra.insert(
                 "tests".into(),
                 json!(tests
@@ -2835,9 +2855,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "graph_alt".into(),
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),
             );
-            items.push(json!({"title": t.title, "description": t.description, "path": path,
+            items.push(
+                json!({"title": t.title, "description": t.description, "path": path,
                               "presence": presence::json(&cells),
-                              "status": f.status, "status_label": status_label(reg, lang, &f.status)}));
+                              "status": f.status, "status_label": label}),
+            );
+            matrix.push((t.title.clone(), path.clone(), label, cells));
             pages.push(Page {
                 kind: Kind::Feature,
                 lang: lang.into(),
@@ -2861,14 +2884,21 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 body: t.body.clone() + "\n",
             });
         }
-        pages.push(list_page(
-            reg,
-            lang,
-            Kind::Features,
-            "features",
-            items,
-            home.clone(),
-        ));
+        let mut list = list_page(reg, lang, Kind::Features, "features", items, home.clone());
+        let rows: Vec<presence::Feature> = matrix
+            .iter()
+            .map(|(title, path, status, cells)| presence::Feature {
+                title,
+                path,
+                status,
+                cells,
+            })
+            .collect();
+        list.extra.insert(
+            "presence_table".into(),
+            presence::table(&ui("presence_all"), ui, &rows),
+        );
+        pages.push(list);
 
         // Rules.
         let mut items = Vec::new();
@@ -3347,6 +3377,104 @@ fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             body: String::new(),
         });
     }
+}
+
+/// The node kinds of the plan for engineers: each kind's id, leading to its card, and the
+/// outcomes its node can report (rule project.tables-are-one-component).
+fn kinds_table(nodes: &[Value], ui: impl Fn(&str) -> String) -> Value {
+    let mut t = Table::new("kinds", ui("node_kinds"))
+        .column("node", ui("node"), Column::Code)
+        .column("outcomes", ui("outcomes"), Column::Code);
+    for n in nodes {
+        let kind = n["kind"].as_str().unwrap_or_default();
+        let outcomes: Vec<&str> = n["outcomes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect();
+        t.row(
+            vec![
+                TableCell::link(kind, format!("#kind-{kind}")),
+                TableCell::text(outcomes.join(", ")),
+            ],
+            None,
+        );
+    }
+    t.json()
+}
+
+/// "What happens when ...": every situation the engine plays on one plan, with how it ended,
+/// what decided it, when, and who was told (`cases::summary`).
+fn compare_table(cases: &[Value], ui: impl Fn(&str) -> String) -> Value {
+    let mut t = Table::new("compare", ui("how_table"))
+        .column("case", ui("how_case_pick"), Column::Link)
+        .column("end", ui("how_col_end"), Column::Text)
+        .column("decided", ui("how_col_decided"), Column::Text)
+        .column("when", ui("how_col_when"), Column::Code)
+        .column("left", ui("how_col_left"), Column::Text);
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    for c in cases {
+        let title = text(&c["title"]);
+        let name = match c["story"]["path"].as_str() {
+            Some(path) => TableCell::link(title, path),
+            None => TableCell::text(title),
+        };
+        let told: Vec<String> = c["released"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|r| {
+                let who = r["recipient_labels"].as_array().into_iter().flatten();
+                who.filter_map(Value::as_str).collect::<Vec<_>>().join(", ")
+            })
+            .collect();
+        let left = if told.is_empty() {
+            ui("how_nothing")
+        } else {
+            told.join("; ")
+        };
+        t.row(
+            vec![
+                name,
+                TableCell::text(text(&c["end_label"])),
+                TableCell::text(text(&c["decided"]["label"])),
+                TableCell::text(text(&c["decided"]["offset"])),
+                TableCell::text(left),
+            ],
+            Some(("compare-row", text(&c["id"]))),
+        );
+    }
+    t.json()
+}
+
+/// A use case's decision table: the normal course, then every exception, each with the end the
+/// engine reached in its own run (`rows`: label, condition, result, ends).
+fn decision_table(rows: &[Value], ui: impl Fn(&str) -> String) -> Value {
+    let mut t = Table::new("decisions", ui("view_decisions"))
+        .column("case", ui("decision_case"), Column::Text)
+        .column("condition", ui("condition"), Column::Text)
+        .column("result", ui("result"), Column::Text)
+        .column("end", ui("view_decisions_end"), Column::Text);
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    for r in rows {
+        let ends: Vec<&str> = r[3]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect();
+        t.row(
+            vec![
+                TableCell::text(text(&r[0])),
+                TableCell::text(text(&r[1])),
+                TableCell::text(text(&r[2])),
+                TableCell::text(ends.join(" / ")).data("engine-end", ""),
+            ],
+            Some(("row", String::new())),
+        );
+    }
+    t.json()
 }
 
 fn list_page(

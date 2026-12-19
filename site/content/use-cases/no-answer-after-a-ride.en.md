@@ -25,7 +25,7 @@ readers = ["motorcycle-riders"]
 recipients = "His partner and a friend would learn one thing only: contact was lost and the cause is unknown. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/no-answer-after-a-ride/"
 situation = "Jonas set out on his motorcycle on Saturday. He did not answer within 3 hours whether he was back, and the way to him verifiably worked the whole time."
-table = [["Normal course", "Jonas set out on his motorcycle on Saturday. He did not answer within 3 hours whether he was back, and the way to him verifiably worked the whole time.", "Two of three nodes sign that they saw the same. The plan then records a simulated notice for his partner and a friend: contact was lost and the cause is unknown.", ["The chosen people get a notice (simulated)"]], ["Exception", "Jonas answers within 3 hours", "The cycle closes and nobody is told anything", ["The cycle closes calmly"]], ["Exception", "Jonas answers while the nodes are still agreeing", "The notice being prepared is cancelled", ["Stopped in time, nothing goes out"]], ["Exception", "Jonas sends a signed SOS on the way", "The notice is prepared at once, without waiting for the window to end", ["The chosen people get a notice (simulated)"]], ["Exception", "The SOS is signed with a stranger's key", "The signature is rejected and no notice is raised", ["The cycle closes calmly"]], ["Exception", "The way to Jonas cannot be shown to have worked", "Unknown: the plan stops and tells nobody", ["The system stops and waits for a person"]], ["Exception", "Only one node confirms the agreement", "The plan stops and no notice is raised", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): No answer after a motorcycle ride"
 title_tag = "No answer after a motorcycle ride · Grand Finale"
 view = "story"
@@ -178,6 +178,295 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas set out on his motorcycle on saturday. he did not answer within 3 hours whether he was back, and the way to him verifiably worked the whole time."
+text = "Jonas set out on his motorcycle on Saturday. He did not answer within 3 hours whether he was back, and the way to him verifiably worked the whole time."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "two of three nodes sign that they saw the same. the plan then records a simulated notice for his partner and a friend: contact was lost and the cause is unknown."
+text = "Two of three nodes sign that they saw the same. The plan then records a simulated notice for his partner and a friend: contact was lost and the cause is unknown."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas answers within 3 hours"
+text = "Jonas answers within 3 hours"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody is told anything"
+text = "The cycle closes and nobody is told anything"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas answers while the nodes are still agreeing"
+text = "Jonas answers while the nodes are still agreeing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice being prepared is cancelled"
+text = "The notice being prepared is cancelled"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jonas sends a signed sos on the way"
+text = "Jonas sends a signed SOS on the way"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice is prepared at once, without waiting for the window to end"
+text = "The notice is prepared at once, without waiting for the window to end"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the sos is signed with a stranger's key"
+text = "The SOS is signed with a stranger's key"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the signature is rejected and no notice is raised"
+text = "The signature is rejected and no notice is raised"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the way to jonas cannot be shown to have worked"
+text = "The way to Jonas cannot be shown to have worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and tells nobody"
+text = "Unknown: the plan stops and tells nobody"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one node confirms the agreement"
+text = "Only one node confirms the agreement"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan stops and no notice is raised"
+text = "The plan stops and no notice is raised"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
