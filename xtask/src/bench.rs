@@ -508,6 +508,8 @@ mod tests {
 
     #[test]
     fn a_connector_whose_benchmark_cannot_run_is_refused() {
+        // `probe` builds the statics at compile time; once more here, so it is seen to run.
+        assert_eq!(probe("x", &[], &[REGION]).settings, [REGION]);
         let dir = root().join("target/bench-test");
         let args = |s: &[&str]| s.iter().map(|a| a.to_string()).collect::<Vec<_>>();
         let err = command(

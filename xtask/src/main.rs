@@ -43,9 +43,17 @@ fn root_from(run_time: Option<std::ffi::OsString>) -> PathBuf {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Err(e) = dispatch(&root(), &args) {
+        eprintln!("xtask: {e}");
+        std::process::exit(1);
+    }
+}
+
+/// Run one command.
+fn dispatch(root: &std::path::Path, args: &[String]) -> Result<(), String> {
     let check = args.iter().any(|a| a == "--check");
-    let root = root();
-    let result = match args.first().map(String::as_str) {
+    let root = root.to_path_buf();
+    match args.first().map(String::as_str) {
         Some("gen") => {
             let mut out = Out::new(check);
             let r = fixtures::run(&root, &mut out)
@@ -77,10 +85,23 @@ fn main() {
             "usage: cargo xtask gen [--check] | cargo xtask bench [--smoke] [--iterations <n>] [--out <path>] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
-    };
-    if let Err(e) = result {
-        eprintln!("xtask: {e}");
-        std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod dispatch_tests {
+    use super::dispatch;
+
+    /// A command is dispatched by its name; an unknown one is answered with the usage.
+    #[test]
+    fn a_command_is_dispatched_by_its_name() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let args = |s: &[&str]| s.iter().map(|a| a.to_string()).collect::<Vec<_>>();
+        let err = dispatch(&root, &args(&["bench", "--fast"])).unwrap_err();
+        assert_eq!(err, "bench: unknown argument --fast");
+        let err = dispatch(&root, &args(&[])).unwrap_err();
+        assert!(err.starts_with("usage: cargo xtask gen"), "{err}");
+        assert!(err.contains("cargo xtask bench [--smoke]"), "{err}");
     }
 }
 

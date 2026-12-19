@@ -111,5 +111,17 @@ mod tests {
         let p = publication::SOCIAL;
         let again = publication::publishes(p.id, p.aliases, p.idempotency_window);
         assert_eq!(format!("{again:?}"), format!("{p:?}"));
+        for d in [code::REPOSITORY_VISIBILITY, secrets::API_TOKEN_HANDOVER] {
+            let again = code::delegates(
+                d.id,
+                d.role,
+                d.aliases,
+                d.capabilities,
+                d.settings,
+                d.idempotency_window,
+                d.public,
+            );
+            assert_eq!(format!("{again:?}"), format!("{d:?}"));
+        }
     }
 }

@@ -177,8 +177,8 @@ fn each_new_effect_is_class_c_or_d_by_its_type() {
         assert_eq!(e.reversibility(), Reversibility::Irreversible);
         assert_eq!((e.resource(), e.purpose()), (None, None));
     }
-    assert_eq!(older[0].recipients().len(), 1);
-    assert!(older[2].recipients().is_empty());
+    let named: Vec<usize> = older.iter().map(|e| e.recipients().len()).collect();
+    assert_eq!(named, [1, 1, 0, 1]);
 }
 
 #[test]
