@@ -1,12 +1,12 @@
-// The dense cards of the home page (rule project.home-cards-are-dense). The owner on 2026-12-19:
+// The dense cards of the home page (rule project.landing-is-dense-and-live), the half that
+// tests/e2e/landing-live.spec.mjs leaves out: what a card and a section card count is compared
+// with the page it comes from, and the cards stay under a height bound. The owner on 2026-12-19:
 // "rozvin kazdou kartu - vice informaci, prite mi to moc vzdusny/roztahany, malo dense, maalo
 // interaktivni, amoo realtime". Each story card says the shape of its run before anyone opens it,
 // and every number it shows is checked against the scenario page it comes from, never typed here.
-// The outcome filter keeps its state in the address, the steps "from check-in to decision" drive
-// the timeline chart, and the live band counts the build's age and notices a newer deploy.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, LIVE, ROOT, expect, fileFor, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, test } from './fixtures.mjs';
 
 const AUDIENCES = fs.readFileSync(path.join(ROOT, 'registry/audiences.toml'), 'utf8').match(/^\[\[audience\]\]$/gm).length;
 
@@ -20,7 +20,6 @@ const BOUND = {
 
 const HOMES = [['cs', ''], ['en', 'en/']];
 const number = (value) => Number.parseInt(value ?? '', 10);
-const shown = (locator) => locator.evaluateAll((all) => all.filter((e) => e.getClientRects().length).length);
 
 for (const [locale, home] of HOMES) {
   test(`every story card on the ${locale} home page tells its run, as its scenario page has it`, async ({ page }) => {
@@ -71,68 +70,35 @@ for (const [locale, home] of HOMES) {
     expect(page.consoleErrors).toEqual([]);
   });
 
-  test(`the outcome filter on the ${locale} home page splits the stories and keeps its state in the address`, async ({ page }) => {
+  test(`every section card on the ${locale} home page counts the entries its page lists`, async ({ page }) => {
     await page.goto(BASE + home);
-    const cards = page.locator('[data-persona]');
-    const buttons = page.locator('[data-outcome-filter] button[data-outcome]');
-    const outcomes = (await buttons.evaluateAll((all) => all.map((b) => b.dataset.outcome))).filter((o) => o && o !== 'all');
-    expect(outcomes.length, 'at least two outcomes to choose from').toBeGreaterThanOrEqual(2);
-    let seen = 0;
-    for (const outcome of outcomes) {
-      await page.locator(`[data-outcome-filter] button[data-outcome="${outcome}"]`).click();
-      await expect(page.locator(`[data-outcome-filter] button[data-outcome="${outcome}"]`)).toHaveAttribute('aria-pressed', 'true');
-      await expect.poll(() => page.url(), outcome).toContain(encodeURIComponent(outcome));
-      const visible = await shown(cards);
-      expect(visible, `${outcome} keeps some stories`).toBeGreaterThan(0);
-      expect(visible, `${outcome} hides some stories`).toBeLessThan(AUDIENCES);
-      // The address alone brings the same choice back.
-      await page.reload();
-      await expect.poll(() => shown(cards), `${outcome} after a reload`).toBe(visible);
-      seen += visible;
-    }
-    expect(seen, 'every story has exactly one outcome').toBe(AUDIENCES);
-    // Back to every story, and the address forgets the choice.
-    const all = page.locator('[data-outcome-filter] button[data-outcome=""], [data-outcome-filter] button[data-outcome="all"]');
-    await all.click();
-    await expect.poll(() => shown(cards)).toBe(AUDIENCES);
-    expect(new URL(page.url()).search).not.toContain(encodeURIComponent(outcomes[0]));
-    expect(page.consoleErrors).toEqual([]);
-  });
-
-  test(`the steps from check-in to decision on the ${locale} home page drive the timeline chart`, async ({ page }) => {
-    await page.goto(BASE + home);
-    const steps = page.locator('[data-how-steps] li[data-step-n]');
-    expect(await steps.count()).toBeGreaterThanOrEqual(2);
-    for (const i of [1, 0]) {
-      const step = steps.nth(i);
-      const n = await step.getAttribute('data-step-n');
-      await step.locator('a, button').first().click();
-      await expect(step, `step ${n} is the current one`).toHaveAttribute('aria-current', 'step');
-      await expect(page.locator('[data-how-steps] li[aria-current="step"]'), 'one current step').toHaveCount(1);
+    const counted = page.locator('[data-card-count]');
+    expect(await counted.count(), 'section cards that count').toBeGreaterThanOrEqual(3);
+    const sections = await counted.evaluateAll((all) => all.map((c) => ({
+      count: c.dataset.cardCount,
+      text: c.textContent,
+      href: (c.closest('a') || c.querySelector('a') || c.parentElement.closest('li, article, div')?.querySelector('a'))?.href,
+    })));
+    for (const { count, text, href } of sections) {
+      expect(href, `the card counting ${count} leads to its page`).toBeTruthy();
+      expect(text, `the card of ${href} shows its count`).toContain(count);
+      await page.goto(href);
+      // The page lists each of its entries once, as a link to a page of the site one level below it.
+      const below = await page.locator('main a[href]').evaluateAll((all, at) => new Set(all.map((a) => a.href.split(/[?#]/)[0])
+        .filter((h) => h.startsWith(at) && h !== at && !h.slice(at.length).replace(/\/$/, '').includes('/'))).size, href.split(/[?#]/)[0]);
+      expect(below, `${href} lists as many entries as its card counts`).toBe(number(count));
     }
     expect(page.consoleErrors).toEqual([]);
   });
 
-  test(`the live band on the ${locale} home page counts the build's age and notices a newer deploy`, async ({ page }) => {
-    await page.clock.install();
-    // Production answers with its own build until the test says it was deployed again.
-    let deployed = false;
-    await page.route(`${BASE}build.json*`, async (route) => {
-      const url = route.request().url();
-      const body = LIVE ? await (await route.fetch()).json() : JSON.parse(fs.readFileSync(fileFor(url), 'utf8'));
-      return route.fulfill({ json: deployed ? { ...body, commit: 'f'.repeat(40) } : body });
-    });
+  test(`a story card on the ${locale} home page opens more of its story in place`, async ({ page }) => {
     await page.goto(BASE + home);
-    const ago = page.locator('[data-live] [data-live-ago]');
-    const newer = page.locator('[data-live] [data-live-newer]');
-    await expect(ago).toBeVisible();
-    await expect(newer).toBeHidden();
-    const before = await ago.textContent();
-    await page.clock.fastForward('02:00:00');
-    await expect.poll(() => ago.textContent(), 'the age is counted live').not.toBe(before);
-    deployed = true;
-    await page.clock.fastForward('00:30:00');
-    await expect(newer, 'a newer deploy is noticed').toBeVisible();
+    const more = page.locator('[data-persona] [data-story-more]').first();
+    await expect(more).toHaveCount(1);
+    const card = page.locator('[data-persona]').filter({ has: more });
+    const before = (await card.boundingBox()).height;
+    await more.click();
+    await expect.poll(async () => (await card.boundingBox()).height, 'the card grows to show more').toBeGreaterThan(before);
     expect(page.consoleErrors).toEqual([]);
   });
 
