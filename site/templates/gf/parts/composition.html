@@ -59,21 +59,21 @@
     </ul></template>
     {%- endif %}
     <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary"{% if c_live %} x-show="!topology"{% endif %} data-parts-tree>
-      {%- for n in g.nodes %}{% set outs = g.edges | filter(attribute="from", value=n.id) %}
+      {%- for n in g.nodes %}
       <li id="{{ c_me }}-tree-{{ n.id }}" class="target:bg-brand-softer" :class="now === '{{ n.id }}' && 'bg-brand-softer'" data-node="{{ n.id }}">
         <div class="flex flex-wrap items-center gap-x-2 pe-3">
-          {%- if outs | length > 0 %}
+          {%- if not n.terminal %}
           <button type="button" @click="fold('{{ n.id }}')" :aria-expanded="!shut.includes('{{ n.id }}')" aria-controls="{{ c_me }}-out-{{ n.id }}" aria-label="{{ trans(key='parts_fold', lang=lang) }}: {{ n.sub }}" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft" data-fold data-js><svg class="size-4 transition-transform motion-reduce:transition-none" :class="shut.includes('{{ n.id }}') && '-rotate-90'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
           {%- else %}<span class="size-11 shrink-0" aria-hidden="true"></span>{% endif %}
           <button type="button" @click="locate('{{ n.id }}')" title="{{ trans(key='parts_locate', lang=lang) }}" class="inline-flex min-h-11 items-center text-start text-heading hover:text-fg-brand"><span><span class="text-body">{{ n.kind_name }}:</span> <span class="font-medium">{{ n.sub }}</span></span></button>
           {%- if n.status != f.status %}{% set st = n.status %}{% set stl = f.labels[n.status] %}{% include "gf/parts/status.html" %}{% endif %}
           {%- if n.source_url and not f.file %}<a class="inline-flex min-h-11 items-center break-all font-mono text-sm text-fg-brand underline hover:no-underline sm:ms-auto" href="{{ n.source_url }}" title="{{ n.source }}">{{ n.source | split(pat="/") | last }}</a>{% endif %}
         </div>
-        {%- if outs | length > 0 %}
+        {%- if not n.terminal %}
         <ul id="{{ c_me }}-out-{{ n.id }}" x-show="!shut.includes('{{ n.id }}')" class="pb-2 ps-11 text-base text-body sm:text-sm">
-          {%- for e in outs %}
+          {%- for e in g.edges %}{% if e.from == n.id %}
           <li class="flex flex-wrap items-center gap-x-1.5" data-edge="{{ e.id }}"><span>{{ e.outcome_name | default(value=e.outcome) }}</span><span aria-hidden="true" class="text-body-subtle">→</span><a href="#{{ c_me }}-tree-{{ e.to }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ e.to_label }}</a></li>
-          {%- endfor %}
+          {%- endif %}{% endfor %}
         </ul>
         {%- endif %}
       </li>
@@ -87,7 +87,7 @@
         <caption class="sr-only">{{ g_label }}</caption>
         <thead class="bg-neutral-secondary-soft text-sm text-heading"><tr><th scope="col" class="w-1/2 px-3 py-2 sm:w-2/5">{{ trans(key="parts_part", lang=lang) }}</th>{% if not f.file %}<th scope="col" class="hidden w-40 px-3 py-2 md:table-cell">{{ trans(key="parts_source", lang=lang) }}</th>{% endif %}<th scope="col" class="px-3 py-2">{{ trans(key="parts_to", lang=lang) }}</th></tr></thead>
         <tbody class="divide-y divide-default">
-          {%- for n in g.nodes %}{% set outs = g.edges | filter(attribute="from", value=n.id) %}
+          {%- for n in g.nodes %}
           <tr id="{{ c_me }}-{{ n.id }}" class="bg-neutral-primary align-top target:bg-brand-softer" :class="now === '{{ n.id }}' && 'bg-brand-softer!'" data-node="{{ n.id }}">
             <th scope="row" class="px-3 font-normal"><button type="button" @click="locate('{{ n.id }}')" title="{{ trans(key='parts_locate', lang=lang) }}" class="inline-flex min-h-11 items-center py-1 text-start font-medium text-heading hover:text-fg-brand">{{ n.sub }}</button>
               {%- if n.status != f.status %}<span class="mb-2 block">{% set st = n.status %}{% set stl = f.labels[n.status] %}{% include "gf/parts/status.html" %}</span>{% endif %}
@@ -95,8 +95,8 @@
             {%- if not f.file %}
             <td class="hidden px-3 md:table-cell">{% if n.source_url %}<a class="inline-flex min-h-11 items-center break-all font-mono text-sm text-fg-brand underline hover:no-underline" href="{{ n.source_url }}" title="{{ n.source }}" data-part-file>{{ n.source | split(pat="/") | last }}</a>{% else %}<span class="inline-flex min-h-11 items-center text-body-subtle" title="{{ trans(key='arch_nosource', lang=lang) }}"><span aria-hidden="true">—</span><span class="sr-only">{{ trans(key="arch_nosource", lang=lang) }}</span></span>{% endif %}</td>
             {%- endif %}
-            <td class="px-3">{% if outs | length > 0 %}<ul class="flex flex-wrap gap-x-4">
-              {%- for e in outs %}<li class="inline-flex flex-wrap items-center gap-x-1.5" data-edge="{{ e.id }}"><span>{{ e.outcome_name | default(value=e.outcome) }}</span><span aria-hidden="true" class="text-body-subtle">→</span><a href="#{{ c_me }}-{{ e.to }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ e.to_label }}</a></li>{% endfor %}
+            <td class="px-3">{% if not n.terminal %}<ul class="flex flex-wrap gap-x-4">
+              {%- for e in g.edges %}{% if e.from == n.id %}<li class="inline-flex flex-wrap items-center gap-x-1.5" data-edge="{{ e.id }}"><span>{{ e.outcome_name | default(value=e.outcome) }}</span><span aria-hidden="true" class="text-body-subtle">→</span><a href="#{{ c_me }}-{{ e.to }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ e.to_label }}</a></li>{% endif %}{% endfor %}
             </ul>{% else %}<span class="inline-flex min-h-11 items-center text-body-subtle"><span aria-hidden="true">—</span><span class="sr-only">{{ trans(key="parts_end", lang=lang) }}</span></span>{% endif %}</td>
           </tr>
           {%- endfor %}
