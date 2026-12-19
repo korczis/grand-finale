@@ -29,4 +29,18 @@ validation:
 evidence_required:
   - "the served commit and the tool run in a real browser on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T23:53:40Z
+started_at: 2026-12-19T23:53:31Z
+started_event: sha256:d3473cfdd61e5b30785143318ee130085ae23641714d25eb51fabbc0058b93c7
+verified_at: 2026-12-19T23:53:35Z
+verified_event: sha256:4dca52bbe5ad4c59c5aec9e3b9a5195e03ffd286d548c11df35ab73c65009f5f
+completed_at: 2026-12-19T23:53:40Z
+completed_event: sha256:2cc01f9a1a6cf63ae93a4525c02960e19145b74120eaa9b670b78efdd7a53cbb
+evidence:
+  - covers: "the served commit and the tool run in a real browser on production"
+    type: test
+    command: "node --test scripts/tools.test.mjs and cargo test (site and engine jobs of run 50524884802); GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test tests/e2e/api.spec.mjs -g 'a plan is checked in the browser' --retries=0, from a host in the EU; a real-browser probe of https://ifever.dev/en/api/ recording every request"
+    result: "5a50aefc and 9446740f came through #139 (76ee7226) and are inside the served 469f21e6. Criterion 1: tools.test.mjs:93, the question equals the one AlgoGlyph's server answered (fixtures/algoglyph/journalist.dijkstra.json), the route equals its path and the time its cost. Criterion 2: the tool returns the question as data (tools.test.mjs:93, api.spec.mjs:106, second_opinion with tool algoglyph_graph_dijkstra); a probe at 23:51Z ran validate_plan with the sample plan on https://ifever.dev/en/api/ in a real browser and recorded 14 requests, all to ifever.dev, none naming AlgoGlyph. Criterion 3: site.rs every_use_of_algoglyph_is_a_part_of_its_page, which refuses a use the ecosystem page does not show. Criterion 4: tools.test.mjs:104, a refused plan gets ok false and no soonest. api.spec.mjs:106 passed against production from a host in the EU, with no retries, in the run that ended at 23:51:01Z."
+    artifact: "https://ifever.dev/en/api/"
+    commit: 5a50aefc1629da19c1479e460fcb0e571a952f00
+    recorded_at: 2026-12-19T23:53:39Z

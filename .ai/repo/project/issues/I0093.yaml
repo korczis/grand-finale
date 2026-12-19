@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T23:53:55Z
+started_at: 2026-12-19T23:53:45Z
+started_event: sha256:d688cdd61b563b8fd28bba032dbb68b87786bb7b92ef7a2e2c9203457b636434
+verified_at: 2026-12-19T23:53:49Z
+verified_event: sha256:63a5031e0c95fb11108b614c6db9dfa4a7351e7eeaebf9700a2b0cb876707d0e
+completed_at: 2026-12-19T23:53:55Z
+completed_event: sha256:1657e5a9766d1304ed3ea622adbc01836266c73d359601b1e50212672f3a745b
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test tests/e2e/partner.spec.mjs tests/e2e/golden-path.spec.mjs tests/e2e/own-keys.spec.mjs --retries=0, from a host in the EU"
+    result: "b9f170b4 and ec75892e came through #139 (76ee7226) and are inside the served 469f21e6. Criterion 1: partner.spec.mjs:13, on the landing and the maintainers' page in cs and en the heading and the button lead to the issue form of the reader's language, and the form file exists. Criterion 2: partner.spec.mjs:13 (no cookie, nothing in sessionStorage) and :26 (no page of the sitemap posts a form). The audit held this issue because production served Cloudflare's analytics beacon, which the verify job of run 50524884802 caught: 4 tests of golden-path and own-keys saw static.cloudflareinsights.com. At 23:51Z curl found no beacon on /, /simulace/, /en/, /en/api/ and /otazky/. At 23:52Z golden-path.spec.mjs and own-keys.spec.mjs passed 9 of 9 against production, nothing sent to another origin. At 23:52:43Z partner.spec.mjs passed 5 of 5. All runs were from a host in the EU with no retries."
+    artifact: "https://github.com/korczis/grand-finale/issues/new?template=design-partner.yml"
+    commit: b9f170b44f22765b269fa273e887debf29fec927
+    recorded_at: 2026-12-19T23:53:53Z

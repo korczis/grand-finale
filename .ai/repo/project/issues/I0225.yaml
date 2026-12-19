@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T23:53:27Z
+started_at: 2026-12-19T23:53:18Z
+started_event: sha256:511fb51fb6b7429de5bb9c812a6de424461a8bb25faa4a1f2d477ccd7ab9e9b8
+verified_at: 2026-12-19T23:53:22Z
+verified_event: sha256:7111f791d585d3e31cf87de690d8db5b3c76bbb3893fc66d74effac99bfdecdf
+completed_at: 2026-12-19T23:53:27Z
+completed_event: sha256:38282955332a297721bb2e2c2e0f2f66d12cf10abc2236e9e72854acade0de78
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: test
+    command: "cargo test -p gf-model -p gf-engine (engine / rust job of run 50524884802); GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test tests/e2e/words.spec.mjs -g 'soonest effect is shown as a route|promises no least time|as the command line does' --retries=0, from a host in the EU"
+    result: "ee471213 (with f60ed5de) came through #139 (76ee7226) and is inside the served 469f21e6 (build.json, built 2026-12-19T19:49:09Z). Criterion 1: semantics.rs no_effect_comes_sooner_than_the_validator_says (every recorded scenario) and the proptest no_release_without_the_full_path, which asserts none_comes_sooner under random noise evidence. Criterion 2: semantics.rs the_kernel_finds_what_walking_every_route_finds (every fixture plan, the route adds up and follows the plan's edges). Criterion 3: words.spec.mjs:34 (the editor's sentences equal the command line's, cs and en), :120 (the graph marks the route and the sum is 9d, cs and en) and describe.rs the_least_time_names_its_parts_and_its_route. Criterion 4: words.spec.mjs:120 records every request and expects none to AlgoGlyph; fixtures.rs every_fixture_plan_keeps_its_digest. These cargo tests ran green in the engine / rust job of run 50524884802 (the served commit's Pages run). Against production from a host in the EU, with no retries, in the run that ended at 23:51:01Z, words.spec.mjs:34 (cs, en), :120 (cs, en) and :146 passed."
+    artifact: "https://ifever.dev/en/simulate/"
+    commit: ee4712137881ff5f292c1946c8eef20236f0f52b
+    recorded_at: 2026-12-19T23:53:25Z

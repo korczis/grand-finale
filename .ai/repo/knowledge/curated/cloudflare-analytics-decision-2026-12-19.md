@@ -125,3 +125,19 @@ answer: the owner's earlier "I'll turn on Always Use HTTPS (Recommended)", quote
   contradicted each other.
   Before asking about a shared production surface, read the other sessions' open pull requests
   and records, and ask the session that owns the surface.
+
+## Measured afterwards (2026-12-19, 23:51Z to 23:53Z)
+
+Production still served 469f21e6, and the beacon was gone. Who turned it off was not asked, and
+the dashboard was not read.
+- curl of /, /simulace/, /en/, /en/api/ and /otazky/ found no `cloudflareinsights` and no
+  `beacon.min.js`.
+- In a real browser, validate_plan on /en/api/ made 14 requests, all to ifever.dev.
+- From a host in the EU, with no retries, golden-path.spec.mjs and own-keys.spec.mjs passed 9 of
+  9 against production. These are the four tests the verify job of run 50524884802 failed on
+  the beacon.
+- I0093 was stamped done on this measurement.
+- Every response still carries Cloudflare's `report-to` and `nel` headers (Network Error
+  Logging, `success_fraction` 0.0). A browser that fails to load a page of the site reports the
+  failure to b.nel.cloudflare.com. That is the host's reporting, not the site's code, and the
+  owner's answer above did not cover it.
