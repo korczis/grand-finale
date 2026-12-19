@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://korczis.github.io/grand-finale/images.schema.json",
+  "$id": "https://ifever.dev/images.schema.json",
   "title": "grand-finale.images/v1",
   "description": "The image manifest (registry/images/manifest.toml) and the style contract it names (registry/images/style.toml). scripts/images.mjs --check validates both against this schema, then adds what a schema cannot state: the slot exists in the contract, the crop fits the master, the files exist and decode, and their hash, MIME type, pixel size and byte budget match the record. Coordinates are normalised to [0,1], origin top-left, x to the right, y down.",
   "type": "object",

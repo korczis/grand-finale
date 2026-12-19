@@ -86,7 +86,7 @@ a = "For you, often yes. It is not used up, nobody can photograph it, and you ca
 q = "Isn't a second security key better?"
 
 [[extra.article.questions]]
-a = "In the design, nobody alone. [Verified silence](/grand-finale/en/glossary/#verified-silence), signatures from friends, agreement among the nodes and [a wait that you can interrupt](/grand-finale/en/rules/hold-and-stand-down/) must all come together. Tomáš is [the recipient](/grand-finale/en/people/recipient/), and a recipient has no vote. If he were also to be a friend who signs, choose somebody else instead."
+a = "In the design, nobody alone. [Verified silence](/en/glossary/#verified-silence), signatures from friends, agreement among the nodes and [a wait that you can interrupt](/en/rules/hold-and-stand-down/) must all come together. Tomáš is [the recipient](/en/people/recipient/), and a recipient has no vote. If he were also to be a friend who signs, choose somebody else instead."
 q = "Who decides that the codes really leave?"
 
 [[extra.article.sections]]
@@ -95,7 +95,7 @@ When Eva turned on the second factor for her main e-mail, the service showed her
 
 That shows whom the codes are really for. For you, first of all. A broken or lost phone is an ordinary mishap. Anyone who keeps the codes in order for their own sake has done half the work for the family too. And anyone who would have to search for them has nothing to hand over.
 
-Tomáš, meanwhile, should not sign in anywhere just because Eva is without a phone for a while. Being quiet has plenty of dull reasons, and [silence alone is no proof](/grand-finale/en/academy/silence-and-uncertainty/). A good start is an agreement that he first rings her at the children's grandmother's. The codes belong at the very end of the line, not at its beginning."""
+Tomáš, meanwhile, should not sign in anywhere just because Eva is without a phone for a while. Being quiet has plenty of dull reasons, and [silence alone is no proof](/en/academy/silence-and-uncertainty/). A good start is an agreement that he first rings her at the children's grandmother's. The codes belong at the very end of the line, not at its beginning."""
 id = "article-day"
 title = "A file among the downloads"
 
@@ -105,17 +105,17 @@ Decide by that, not by how old the account is. Your main e-mail is not one accou
 
 An account that opens only itself is easy. A newspaper subscription just needs cancelling, and nobody needs codes for that.
 
-That leaves the ones in between, where both a password and a code are needed. In the design the two would travel in one [recovery package](/grand-finale/en/connectors/release/recovery-package/). It is convenient and it has a price: two locks become one. The second factor was meant to stop exactly the person who got [hold](/grand-finale/en/glossary/#hold) of the password. In the package, password and code lie side by side."""
+That leaves the ones in between, where both a password and a code are needed. In the design the two would travel in one [recovery package](/en/connectors/release/recovery-package/). It is convenient and it has a price: two locks become one. The second factor was meant to stop exactly the person who got [hold](/en/glossary/#hold) of the password. In the package, password and code lie side by side."""
 id = "article-choose"
 title = "What else does this account open?"
 
 [[extra.article.sections]]
 body = """
-Eva keeps the codes for her password manager in the password manager. The codes for her e-mail she sent to herself by e-mail. It looks tidy as long as she signs in from her own computer. But once she really needs them, they lie right behind the door they are meant to open. Tomáš would receive instructions that begin with signing in to Eva's mail, and there he would end. Anyone with a password manager solves this better with its [emergency access](/grand-finale/en/connectors/release/password-manager-emergency-access/).
+Eva keeps the codes for her password manager in the password manager. The codes for her e-mail she sent to herself by e-mail. It looks tidy as long as she signs in from her own computer. But once she really needs them, they lie right behind the door they are meant to open. Tomáš would receive instructions that begin with signing in to Eva's mail, and there he would end. Anyone with a password manager solves this better with its [emergency access](/en/connectors/release/password-manager-emergency-access/).
 
 The second trap is counting. Each code works once. If Eva uses up a few and does not cross them out, Tomáš tries them one after another and the account may lock. Many services show how many are left, so look there now and then.
 
-And do not forget the people at the other end. [Friends](/grand-finale/en/glossary/#friend), a doctor and a school wrote to Eva's mailbox. They did not expect anyone else to read it. New codes shut the entrance, but they do not unread a letter. Whether a husband may sign in to somebody else's mailbox is set by the terms of the service and, in a dispute, by a lawyer. Good intentions change nothing about that."""
+And do not forget the people at the other end. [Friends](/en/glossary/#friend), a doctor and a school wrote to Eva's mailbox. They did not expect anyone else to read it. New codes shut the entrance, but they do not unread a letter. Whether a husband may sign in to somebody else's mailbox is set by the terms of the service and, in a dispute, by a lawyer. Good intentions change nothing about that."""
 id = "article-trouble"
 title = "Keys locked inside the car"
 
@@ -125,7 +125,7 @@ Generate new codes for your main e-mail, print them and keep them where you keep
 
 Then check the backup number of the account. It is easy to leave a number there that you gave up long ago and that now belongs to a stranger. That is a way in even without codes. And after changing your phone, look at the paper too. When the second factor is set up again, some services issue different codes, and the printed ones stop working without your noticing.
 
-Today's version only simulates, and nobody may ask you for codes, not even this page. But you can play the decision. When Jana did not answer, her friends had 3 days to reply, and [Ana got in touch with her](/grand-finale/en/simulate/friend-confirmation/) the very next day. [Her single signature](/grand-finale/en/actions/attest-contact/) closed the [cycle](/grand-finale/en/glossary/#cycle). If Eva's codes had been waiting at the end, they would have stayed locked. What is asked of such a friend is explained on the page for [family and friends](/grand-finale/en/for/family-and-friends/)."""
+Today's version only simulates, and nobody may ask you for codes, not even this page. But you can play the decision. When Jana did not answer, her friends had 3 days to reply, and [Ana got in touch with her](/en/simulate/friend-confirmation/) the very next day. [Her single signature](/en/actions/attest-contact/) closed the [cycle](/en/glossary/#cycle). If Eva's codes had been waiting at the end, they would have stayed locked. What is asked of such a friend is explained on the page for [family and friends](/en/for/family-and-friends/)."""
 id = "article-today"
 title = "Print, cross out, put away"
 

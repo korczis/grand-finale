@@ -118,15 +118,15 @@ path = "en/features/evidence-verification/"
 title = "Evidence verification"
 
 [[extra.article.questions]]
-a = "A stand-down closes only this cycle, and the next [challenge](/grand-finale/en/glossary/#challenge) comes at its usual time. If you never want to hand the bundle over, change the plan and sign the new version. Standing it down again and again would mean relying on always getting to your key in time."
+a = "A stand-down closes only this cycle, and the next [challenge](/en/glossary/#challenge) comes at its usual time. If you never want to hand the bundle over, change the plan and sign the new version. Standing it down again and again would mean relying on always getting to your key in time."
 q = "What if I change my mind altogether?"
 
 [[extra.article.questions]]
-a = "Not on their own. The plan asks them only after [verified silence](/grand-finale/en/glossary/#verified-silence), and their signatures are followed by the nodes' agreement and the hold. But if two of them got together and signed something untrue, the plan would not notice. Then only you could still stop it, with a stand-down or a late answer, which is why it matters whom you choose."
+a = "Not on their own. The plan asks them only after [verified silence](/en/glossary/#verified-silence), and their signatures are followed by the nodes' agreement and the hold. But if two of them got together and signed something untrue, the plan would not notice. Then only you could still stop it, with a stand-down or a late answer, which is why it matters whom you choose."
 q = "Can my friends set off the handover without me?"
 
 [[extra.article.questions]]
-a = "It can tell that your key signed it and that it belongs to this cycle. That is how it [verifies every piece of evidence](/grand-finale/en/features/evidence-verification/). It cannot tell whose hand held the key, or whether they acted freely. A signature by a stranger's key is refused and recorded, but it does not stop a hold that is running."
+a = "It can tell that your key signed it and that it belongs to this cycle. That is how it [verifies every piece of evidence](/en/features/evidence-verification/). It cannot tell whose hand held the key, or whether they acted freely. A signature by a stranger's key is refused and recorded, but it does not stop a hold that is running."
 q = "Can the plan tell that the stand-down is really mine?"
 
 [[extra.article.questions]]
@@ -137,19 +137,19 @@ q = "Can the plan simply publish the documents?"
 body = """
 As long as the documents are with you, you decide about them afresh every day. You can wait, take advice, pull out a page. Once somebody else has them, that freedom is over. The editor starts asking, the lawyer starts acting, and you only respond to what is going on.
 
-So Petra is not looking for the fastest way to send her bundle. She is looking for a way not to send it by accident. She prepared it for an editor and a lawyer and picked both herself. But she does not want chance to choose the moment: a lost phone, a stay in hospital, or a [friend](/grand-finale/en/glossary/#friend) who meant well and hurried.
+So Petra is not looking for the fastest way to send her bundle. She is looking for a way not to send it by accident. She prepared it for an editor and a lawyer and picked both herself. But she does not want chance to choose the moment: a lost phone, a stay in hospital, or a [friend](/en/glossary/#friend) who meant well and hurried.
 
-The opposite outcome is just as unpleasant. The material lies in a drawer, one person knows about it, and that person cannot speak right now. The usual answer is "give a copy to someone you trust". But that puts the whole decision on their shoulders, and often the risk too. The [plan](/grand-finale/en/glossary/#plan) splits it up: one person confirms that they could not reach you, another receives the documents, and the last word stays with you. Why these roles are better kept apart is explained in the [lesson on recipients and the limits of a handover](/grand-finale/en/academy/recipient-and-control/)."""
+The opposite outcome is just as unpleasant. The material lies in a drawer, one person knows about it, and that person cannot speak right now. The usual answer is "give a copy to someone you trust". But that puts the whole decision on their shoulders, and often the risk too. The [plan](/en/glossary/#plan) splits it up: one person confirms that they could not reach you, another receives the documents, and the last word stays with you. Why these roles are better kept apart is explained in the [lesson on recipients and the limits of a handover](/en/academy/recipient-and-control/)."""
 id = "article-why"
 title = "The hardest question is not who, but when"
 
 [[extra.article.sections]]
 body = """
-Start with who gets the documents. A [recipient](/grand-finale/en/people/recipient/) signs nothing in the plan and has no say in how it runs; they only receive something at the end. Petra has two, and both would get the same document at the same moment. That is worth knowing beforehand. If you want the lawyer to see the material first and the editor only after their advice, today's plan cannot do it. Separate [conditions for each effect](/grand-finale/en/features/separate-effect-conditions/) are still a proposal, and one [cycle](/grand-finale/en/glossary/#cycle) holds a single handover.
+Start with who gets the documents. A [recipient](/en/people/recipient/) signs nothing in the plan and has no say in how it runs; they only receive something at the end. Petra has two, and both would get the same document at the same moment. That is worth knowing beforehand. If you want the lawyer to see the material first and the editor only after their advice, today's plan cannot do it. Separate [conditions for each effect](/en/features/separate-effect-conditions/) are still a proposal, and one [cycle](/en/glossary/#cycle) holds a single handover.
 
-Then choose the friends the plan will ask. Their task is dull and should stay dull: try to get [hold](/grand-finale/en/glossary/#hold) of you and sign how it went. They do not need to know what is in the bundle. It does help if they have no stake in what becomes of it. A colleague from the very place the documents are about is easily pushed into a corner. An [independent witness](/grand-finale/en/people/independent-witness/) who knows you from elsewhere tends to be the calmer choice.
+Then choose the friends the plan will ask. Their task is dull and should stay dull: try to get [hold](/en/glossary/#hold) of you and sign how it went. They do not need to know what is in the bundle. It does help if they have no stake in what becomes of it. A colleague from the very place the documents are about is easily pushed into a corner. An [independent witness](/en/people/independent-witness/) who knows you from elsewhere tends to be the calmer choice.
 
-Finally you sign the plan with your key. From then on, exactly what it says applies. If someone swapped a recipient or shortened the waiting, the signature would no longer fit and the plan would stop, because [only the version you signed may run](/grand-finale/en/rules/authorized-revision/). The same goes for you: even a small correction needs a new signature."""
+Finally you sign the plan with your key. From then on, exactly what it says applies. If someone swapped a recipient or shortened the waiting, the signature would no longer fit and the plan would stop, because [only the version you signed may run](/en/rules/authorized-revision/). The same goes for you: even a small correction needs a new signature."""
 id = "article-setup"
 title = "What to think through before a bundle goes into a plan"
 
@@ -157,19 +157,19 @@ title = "What to think through before a bundle goes into a plan"
 body = """
 Petra is in hospital and has no phone. According to the reports, the ways to her worked for the full 7 days, so the plan counts her silence. It does not know about the hospital and claims nothing of the kind. It turns to three friends. Ana and Ben sign that they could not get hold of Petra; the third friend does not respond. Two of three friends are enough to go on, but not to hand anything over. The plan's nodes still have to agree on the same state.
 
-Only then does the [hold begin, in which a stand-down wins](/grand-finale/en/rules/hold-and-stand-down/). It lasts 24 hours and no fulfilled condition makes it shorter. That is when Petra gets to her key. She signs a [stand-down](/grand-finale/en/glossary/#stand-down), the plan checks the signature and [closes the cycle](/grand-finale/en/glossary/#complete). The editor and the lawyer do not learn how close it was, because until then the plan has not turned to them at all.
+Only then does the [hold begin, in which a stand-down wins](/en/rules/hold-and-stand-down/). It lasts 24 hours and no fulfilled condition makes it shorter. That is when Petra gets to her key. She signs a [stand-down](/en/glossary/#stand-down), the plan checks the signature and [closes the cycle](/en/glossary/#complete). The editor and the lawyer do not learn how close it was, because until then the plan has not turned to them at all.
 
-What Petra did not have to do matters too. She did not explain where she had been. She did not have to talk Ana and Ben into taking their signatures back, because what they signed was true. [Play the whole story in the simulation](/grand-finale/en/simulate/confidential-bundle-release/). Other endings are [on the scenario's page](/grand-finale/en/use-cases/confidential-bundle-release/): a stand-down after the hold is only written down as late and undoes no handover. In this version, luckily, that is still just a made-up document."""
+What Petra did not have to do matters too. She did not explain where she had been. She did not have to talk Ana and Ben into taking their signatures back, because what they signed was true. [Play the whole story in the simulation](/en/simulate/confidential-bundle-release/). Other endings are [on the scenario's page](/en/use-cases/confidential-bundle-release/): a stand-down after the hold is only written down as late and undoes no handover. In this version, luckily, that is still just a made-up document."""
 id = "article-course"
 title = "Petra comes back while the hold is running"
 
 [[extra.article.sections]]
 body = """
-Petra's story has a weak spot that is easy to miss. A signed stand-down takes the key. If it had been just on the phone she lost, one way would be left: a late answer with the code from the e-mail, and for that she must get into her mailbox from a computer she trusts. It cuts both ways. Whoever reads your mail can stop the handover with the same code. A spare [passkey](/grand-finale/en/connectors/detection/passkey-check-in/) on another device is only a proposal so far, and it would be one more thing somebody could find. The right answer depends on what worries you more, and it belongs in a talk with an expert.
+Petra's story has a weak spot that is easy to miss. A signed stand-down takes the key. If it had been just on the phone she lost, one way would be left: a late answer with the code from the e-mail, and for that she must get into her mailbox from a computer she trusts. It cuts both ways. Whoever reads your mail can stop the handover with the same code. A spare [passkey](/en/connectors/detection/passkey-check-in/) on another device is only a proposal so far, and it would be one more thing somebody could find. The right answer depends on what worries you more, and it belongs in a talk with an expert.
 
-A stranger's stand-down is refused. Every signature is [tied to this plan and this cycle](/grand-finale/en/rules/evidence-binding/), so copying an old one does not help either. The [scenario](/grand-finale/en/glossary/#scenario) with [forged replies](/grand-finale/en/use-cases/forged-replies/) shows a whole string of such attempts. But anyone who got the key itself could stop the handover in your place, or sign a new version with other recipients. And if somebody forces you to sign, the plan cannot tell.
+A stranger's stand-down is refused. Every signature is [tied to this plan and this cycle](/en/rules/evidence-binding/), so copying an old one does not help either. The [scenario](/en/glossary/#scenario) with [forged replies](/en/use-cases/forged-replies/) shows a whole string of such attempts. But anyone who got the key itself could stop the handover in your place, or sign a new version with other recipients. And if somebody forces you to sign, the plan cannot tell.
 
-The last limit is the hardest to see. Whoever runs a computer that holds readable documents can open them or pass them on, and needs nobody's agreement for it. The rules apply only inside the program. That is why there is a proposal for a [bundle encrypted to one particular recipient](/grand-finale/en/features/encrypted-bundle/). It is not finished. The [threat model](/grand-finale/en/architecture/threat-model/) gives an honest list of what the plan does not solve."""
+The last limit is the hardest to see. Whoever runs a computer that holds readable documents can open them or pass them on, and needs nobody's agreement for it. The rules apply only inside the program. That is why there is a proposal for a [bundle encrypted to one particular recipient](/en/features/encrypted-bundle/). It is not finished. The [threat model](/en/architecture/threat-model/) gives an honest list of what the plan does not solve."""
 id = "article-trouble"
 title = "The key, pressure and the people who run the servers"
 
@@ -179,7 +179,7 @@ Friends need to know little, but that little must be true. For example: "I have 
 
 The talk with a lawyer is different. Ask before you name them: may they take such documents at all, what would they do with them first, and what would they do if they could not get in touch with you? In Petra's plan the lawyer is also a recipient, so they would weigh the next step without her. That is a lot of trust, and it should be said out loud.
 
-An editor needs to know what they are looking at. A pile of files with no explanation serves nobody. A short cover note saying what the documents show, and what they do not show, prevents mistakes. The names of people who have nothing to do with the matter stay out of it. Think too about the moment you call the handover off: you can [stand down without giving a reason](/grand-finale/en/actions/stand-down/), and you owe nobody one."""
+An editor needs to know what they are looking at. A pile of files with no explanation serves nobody. A short cover note saying what the documents show, and what they do not show, prevents mistakes. The names of people who have nothing to do with the matter stay out of it. Think too about the moment you call the handover off: you can [stand down without giving a reason](/en/actions/stand-down/), and you owe nobody one."""
 id = "article-people"
 title = "How much to tell whom"
 
@@ -189,7 +189,7 @@ This is a simulation. It sends nothing, stores nothing safely and does not prote
 
 In Czechia the [Ministry of Justice runs a site for whistleblowers](https://oznamovatel.justice.cz/) that explains the terms and leads to the way of filing a report. [Transparency International](https://www.transparency.cz/) offers free legal advice to people who have come across corruption. If you are thinking of the media, a number of newsrooms accept material through [SecureDrop](https://securedrop.org/). Read the whole of its guide for sources before you use it. And do none of this on a work computer.
 
-A plan makes sense only beside such advice. It answers a single question: what should happen to a decision you have already made when you cannot get to it for a while. If you mainly need to know how a real signature is told from a stranger's, there is more in the story of [Lucía the lawyer](/grand-finale/en/for/human-rights-defenders/). Every moment at which the last word is still yours is gathered under the topic [when you can stop it](/grand-finale/en/topics/when-you-can-stop-it/)."""
+A plan makes sense only beside such advice. It answers a single question: what should happen to a decision you have already made when you cannot get to it for a while. If you mainly need to know how a real signature is told from a stranger's, there is more in the story of [Lucía the lawyer](/en/for/human-rights-defenders/). Every moment at which the last word is still yours is gathered under the topic [when you can stop it](/en/topics/when-you-can-stop-it/)."""
 id = "article-elsewhere"
 title = "Advice first, a plan second"
 
@@ -436,21 +436,21 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 

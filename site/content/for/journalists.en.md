@@ -125,11 +125,11 @@ path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
 
 [[extra.article.questions]]
-a = "Not by itself. The plan first asks only the friends you named in it. In the sample plan the editor is a recipient, so their turn would come at the very end, after the friends have confirmed and the [hold](/grand-finale/en/glossary/#hold) has passed, and today only in a simulation anyway."
+a = "Not by itself. The plan first asks only the friends you named in it. In the sample plan the editor is a recipient, so their turn would come at the very end, after the friends have confirmed and the [hold](/en/glossary/#hold) has passed, and today only in a simulation anyway."
 q = "Will the newsroom learn that I did not answer?"
 
 [[extra.article.questions]]
-a = "It still counts. Until the hold ends, a late signed answer stops the plan just as surely as a [stand-down](/grand-finale/en/glossary/#stand-down) does. The story of Ester the bookbinder shows it well: she [answered a day after the deadline](/grand-finale/en/for/family-business/) and nothing happened."
+a = "It still counts. Until the hold ends, a late signed answer stops the plan just as surely as a [stand-down](/en/glossary/#stand-down) does. The story of Ester the bookbinder shows it well: she [answered a day after the deadline](/en/for/family-business/) and nothing happened."
 q = "What if I answer after the deadline?"
 
 [[extra.article.questions]]
@@ -140,33 +140,33 @@ q = "Should I name my source in the plan?"
 body = """
 When Tomáš has been quiet for two days, it can mean anything. He is on a bus without signal. He switched his phone off because he is on his way to a source. The battery is flat. Or he is in trouble. The newsroom sees the same thing every time: nothing. And the longer that nothing lasts, the more people fill it with what they fear.
 
-In practice this leads to two mistakes. The first is raising the alarm too early. Colleagues start calling [friends](/grand-finale/en/glossary/#friend) and offices, the name of a source is said where it should not be, and next time Tomáš would rather not say where he is going. Trust like that takes a long time to rebuild. The second mistake is the opposite one: everybody gets used to his being out of reach, and nobody notices that this time is different.
+In practice this leads to two mistakes. The first is raising the alarm too early. Colleagues start calling [friends](/en/glossary/#friend) and offices, the name of a source is said where it should not be, and next time Tomáš would rather not say where he is going. Trust like that takes a long time to rebuild. The second mistake is the opposite one: everybody gets used to his being out of reach, and nobody notices that this time is different.
 
-Grand Finale does not try to guess here. It keeps to the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). Silence starts to mean something only once there is proof that the ways to Tomáš worked the whole time and he still did not answer. A spreadsheet of names and times cannot show that, because it lists only the answers, not whether they had any way to come. Everything else is just "we do not know", and should be treated that way. A short [lesson on silence and outages](/grand-finale/en/academy/silence-and-uncertainty/) explains the difference."""
+Grand Finale does not try to guess here. It keeps to the rule that [unknown is not silence](/en/rules/unknown-is-not-silence/). Silence starts to mean something only once there is proof that the ways to Tomáš worked the whole time and he still did not answer. A spreadsheet of names and times cannot show that, because it lists only the answers, not whether they had any way to come. Everything else is just "we do not know", and should be treated that way. A short [lesson on silence and outages](/en/academy/silence-and-uncertainty/) explains the difference."""
 id = "article-why"
 title = "Why a journalist's silence says nothing"
 
 [[extra.article.sections]]
 body = """
-Tomáš's [plan](/grand-finale/en/glossary/#plan) has three ways to reach him: e-mail, SMS and a signed reply in a Git repository. The point is not to have many. The point is that they do not all fail at once. Two apps on the same phone are really one way. When you choose, think about what survives a lost phone, and look at what an [SMS check-in](/grand-finale/en/connectors/detection/sms-check-in/) can do and what a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) can do.
+Tomáš's [plan](/en/glossary/#plan) has three ways to reach him: e-mail, SMS and a signed reply in a Git repository. The point is not to have many. The point is that they do not all fail at once. Two apps on the same phone are really one way. When you choose, think about what survives a lost phone, and look at what an [SMS check-in](/en/connectors/detection/sms-check-in/) can do and what a [signed commit](/en/connectors/detection/signed-git-commit/) can do.
 
-Then comes the rhythm. In the sample plan a [regular check-in](/grand-finale/en/features/regular-check-ins/) goes out every 14 days and there are 7 days to answer. For an editor at a desk that is plenty. Anyone going on a longer trip without signal needs a [window](/grand-finale/en/glossary/#window) longer than their longest normal silence. Ask your colleagues when they last worried about you for nothing. The window has to bear a silence at least that long. A short window is not stricter; it only scares the people around you more often. And whoever was frightened for nothing takes the next request less seriously.
+Then comes the rhythm. In the sample plan a [regular check-in](/en/features/regular-check-ins/) goes out every 14 days and there are 7 days to answer. For an editor at a desk that is plenty. Anyone going on a longer trip without signal needs a [window](/en/glossary/#window) longer than their longest normal silence. Ask your colleagues when they last worried about you for nothing. The window has to bear a silence at least that long. A short window is not stricter; it only scares the people around you more often. And whoever was frightened for nothing takes the next request less seriously.
 
 Finally, decide who and what:
 
 - **Friends** the plan will ask. They should be people who really can find you, not those with the highest title.
-- **Recipients**, the people the material should go to. For Tomáš they are an editor and a lawyer. The page about the [recipient](/grand-finale/en/people/recipient/) describes their part.
+- **Recipients**, the people the material should go to. For Tomáš they are an editor and a lawyer. The page about the [recipient](/en/people/recipient/) describes their part.
 - **Material** you will hand over. Less is more: hand over what another person can work with at once."""
 id = "article-setup"
 title = "What to set up before you leave"
 
 [[extra.article.sections]]
 body = """
-The check-in goes out by all three ways. After 2 days the SMS gateway stops working, and nothing comes from the Git repository to say that the [channel](/grand-finale/en/glossary/#channel) is running. Tomáš is working and knows none of this. Anyone in the newsroom who looked at the spreadsheet would see only an empty box beside his name. The plan sees more. At the end of the window the plan holds one reliable fact: e-mail worked.
+The check-in goes out by all three ways. After 2 days the SMS gateway stops working, and nothing comes from the Git repository to say that the [channel](/en/glossary/#channel) is running. Tomáš is working and knows none of this. Anyone in the newsroom who looked at the spreadsheet would see only an empty box beside his name. The plan sees more. At the end of the window the plan holds one reliable fact: e-mail worked.
 
-But one verified way is not enough, the plan wants at least two. The question is not whether Tomáš answered, but whether he had any way to. So the state is [unknown](/grand-finale/en/glossary/#unknown) and the plan stops. It does not ask the friends, nothing goes to the editor, and nothing goes to the lawyer. The sentence "the journalist is not responding" is never written anywhere, because it would claim more than the plan knows.
+But one verified way is not enough, the plan wants at least two. The question is not whether Tomáš answered, but whether he had any way to. So the state is [unknown](/en/glossary/#unknown) and the plan stops. It does not ask the friends, nothing goes to the editor, and nothing goes to the lawyer. The sentence "the journalist is not responding" is never written anywhere, because it would claim more than the plan knows.
 
-You can [walk through all of it step by step in the simulation](/grand-finale/en/simulate/contact-outage/). Move the time and watch the moment when the channel drops. At each step you see which rule decided, and you get the same result every time you run it again. The plan keeps reports on its channels as a [channel health record](/grand-finale/en/activity/channel-health-recorded/), so afterwards you can tell exactly when it stopped knowing."""
+You can [walk through all of it step by step in the simulation](/en/simulate/contact-outage/). Move the time and watch the moment when the channel drops. At each step you see which rule decided, and you get the same result every time you run it again. The plan keeps reports on its channels as a [channel health record](/en/activity/channel-health-recorded/), so afterwards you can tell exactly when it stopped knowing."""
 id = "article-course"
 title = "What happens when the gateway goes down"
 
@@ -174,19 +174,19 @@ title = "What happens when the gateway goes down"
 body = """
 The most important limit is this: the plan can tell that the gateway was down, but it cannot tell that Tomáš had no signal. If the gateway sent the SMS and e-mail was running, the ways count as verified, even with the phone in a valley without a single bar. That silence counts. The plan then asks the friends, and they are there precisely to say what a machine does not know.
 
-It is possible to go wrong the other way too. An article that the editor scheduled in advance is published, and a post appears on Tomáš's account. From outside he seems fine. The plan does not take it as an answer, because [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/). A scheduled text can go out without its author.
+It is possible to go wrong the other way too. An article that the editor scheduled in advance is published, and a post appears on Tomáš's account. From outside he seems fine. The plan does not take it as an answer, because [activity is not a confirmation](/en/rules/activity-is-not-confirmation/). A scheduled text can go out without its author.
 
-And then there is forgery. Whoever gets into Tomáš's mail can write "I am fine". That is why an answer is checked for a signature or a code, and for belonging to this very check-in. You can see how that [evidence verification](/grand-finale/en/features/evidence-verification/) works in the story of a lawyer for whom somebody [kept sending answers in her name](/grand-finale/en/for/human-rights-defenders/). Against someone who holds your unlocked phone, though, no signature helps."""
+And then there is forgery. Whoever gets into Tomáš's mail can write "I am fine". That is why an answer is checked for a signature or a code, and for belonging to this very check-in. You can see how that [evidence verification](/en/features/evidence-verification/) works in the story of a lawyer for whom somebody [kept sending answers in her name](/en/for/human-rights-defenders/). Against someone who holds your unlocked phone, though, no signature helps."""
 id = "article-trouble"
 title = "Where the plan can be wrong"
 
 [[extra.article.sections]]
 body = """
-A plan is useless if people first hear of it when it wants something from them. Sit down with them and tell them three things: why you chose them, what the plan will ask of them, and what it will not let them do. A friend does not decide what happened. They sign only whether they reached you, and they have 3 days for it. You can read together what exactly a [trusted friend](/grand-finale/en/people/trusted-friend/) is.
+A plan is useless if people first hear of it when it wants something from them. Sit down with them and tell them three things: why you chose them, what the plan will ask of them, and what it will not let them do. A friend does not decide what happened. They sign only whether they reached you, and they have 3 days for it. You can read together what exactly a [trusted friend](/en/people/trusted-friend/) is.
 
 The newsroom will probably ask why a shared spreadsheet and a work phone are not enough. For most trips they are. The difference shows when more people are involved and each reads the silence in their own way. An agreement made in advance settles who does what, and nobody has to invent it under stress. It can also be rehearsed, which a phone call in the middle of the night cannot.
 
-Agree as well on what happens when the plan stops. A [pause](/grand-finale/en/glossary/#pause) is not a failure, it only means that it is now a person's turn. But the plan announces it to nobody, so someone has to look at the record regularly. That person reads it, finds out what the plan could not verify, and only then picks up the phone. For Tomáš that is the duty editor, who knows whom to call and whom not to. If you want to see a more careful version, there is a [scenario](/grand-finale/en/glossary/#scenario) in which [a stricter rule judges the same silence](/grand-finale/en/use-cases/cautious-policy/)."""
+Agree as well on what happens when the plan stops. A [pause](/en/glossary/#pause) is not a failure, it only means that it is now a person's turn. But the plan announces it to nobody, so someone has to look at the record regularly. That person reads it, finds out what the plan could not verify, and only then picks up the phone. For Tomáš that is the duty editor, who knows whom to call and whom not to. If you want to see a more careful version, there is a [scenario](/en/glossary/#scenario) in which [a stricter rule judges the same silence](/en/use-cases/cautious-policy/)."""
 id = "article-people"
 title = "How to talk about it with the newsroom and friends"
 
@@ -196,7 +196,7 @@ This version sends nothing. Everything you see here is a simulation with made-up
 
 Others do that. The [Committee to Protect Journalists](https://cpj.org/emergency-response/how-to-get-help/) helps reporters who have got into trouble, and has advice on preparing for a trip. Securing your phone and your contact with sources is explained well in the [Surveillance Self-Defense guide](https://ssd.eff.org/). Go through both at home, not at the border, and agree with the newsroom who answers for the safety of the trip.
 
-The plan solves something narrower: that a decision you made in peace does not change in the middle of chaos. If you are also thinking of handing over confidential material, read how [Petra set up her bundle of documents](/grand-finale/en/for/whistleblowers/). What to watch for in the handover itself is covered by the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+The plan solves something narrower: that a decision you made in peace does not change in the middle of chaos. If you are also thinking of handing over confidential material, read how [Petra set up her bundle of documents](/en/for/whistleblowers/). What to watch for in the handover itself is covered by the topic of [a safe handover](/en/topics/safe-handover/)."""
 id = "article-elsewhere"
 title = "What the plan will not do, and who really helps"
 
@@ -652,14 +652,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

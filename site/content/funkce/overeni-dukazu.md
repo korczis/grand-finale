@@ -42,13 +42,14 @@ graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-wi
 id = "evidence-verification"
 kind = "feature"
 lang = "cs"
-limits = "Hlídání zdraví skutečných [kanálů](/grand-finale/slovnik/#channel) je zatím jen návrh."
+limits = "Hlídání zdraví skutečných [kanálů](/slovnik/#channel) je zatím jen návrh."
 og_alt = "Ověření důkazů – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód…"
 og_image = "social/cs/feature-evidence-verification.jpg"
 path = "funkce/overeni-dukazu/"
 readers = ["journalists", "whistleblowers", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
+tables = true
 title_tag = "Ověření důkazů · Grand Finale"
 view = "reference"
 
@@ -279,7 +280,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
@@ -371,6 +372,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/"
+key = "feature"
+kind = "link"
+sort = "ověření důkazů"
+text = "Ověření důkazů"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#use-cases"
+key = "situations"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#rules"
+key = "rules"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#audiences"
+key = "audiences"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/evidence-verification.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/overeni-dukazu/"
 
 [[extra.questions]]
 path = "otazky/#outage"
@@ -510,4 +693,4 @@ step = "simulace/bezne-potvrzeni/?step=3#s3"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
 +++
-Každá odpověď patří k jedné konkrétní [výzvě](/grand-finale/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/grand-finale/slovnik/#cycle) ani do cizího [plánu](/grand-finale/slovnik/#plan). Přes Git ji podepíšeš svým klíčem. U e-mailu a SMS odpovídáš kódem odvozeným z výzvy, a ten může opsat každý, kdo zprávu čte. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.
+Každá odpověď patří k jedné konkrétní [výzvě](/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/slovnik/#cycle) ani do cizího [plánu](/slovnik/#plan). Přes Git ji podepíšeš svým klíčem. U e-mailu a SMS odpovídáš kódem odvozeným z výzvy, a ten může opsat každý, kdo zprávu čte. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.

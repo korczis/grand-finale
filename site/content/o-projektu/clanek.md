@@ -306,7 +306,7 @@ Po ověřeném tichu se plán zeptá přátel zapsaných v plánu. Každý podep
 - Přítel, který podepíše obojí, se počítá, jako by se zdržel, a kvórum skončí jako `unknown`.
 - Chybějící kvórum nikdy nic nepovolí.
 
-Svědectví přítele je tvrzení o pokusu o kontakt. Není to tvrzení o tom, co se s autorem stalo. Podrobně to popisuje pravidlo [o kvóru přátel](@/pravidla/shoda-pratel.md) a ukazuje simulace [rozporných svědectví](https://korczis.github.io/grand-finale/jak-to-funguje/?case=conflicting-attestations).
+Svědectví přítele je tvrzení o pokusu o kontakt. Není to tvrzení o tom, co se s autorem stalo. Podrobně to popisuje pravidlo [o kvóru přátel](@/pravidla/shoda-pratel.md) a ukazuje simulace [rozporných svědectví](https://ifever.dev/jak-to-funguje/?case=conflicting-attestations).
 
 ## 7. Shoda serverů, ochranná lhůta a odvolání {#agreement}
 
@@ -352,7 +352,7 @@ Následující tabulka je celá stopa situace, ve které autora nikdo nezastihne
 
 Na stopě jsou důležité tři věci. Za prvé, mezi koncem okna a účinkem uplynou dny, ne minuty: přátelé dostanou čas a po shodě serverů ještě běží ochranná lhůta. Za druhé, až do shody přátel nesmí odejít vůbec nic. Za třetí, každý řádek pojmenovává pravidlo, podle kterého jádro rozhodlo, takže se dá zpochybnit konkrétní krok, ne jen výsledek.
 
-Stejný plán skončí jinak, jakmile se změní jediný důkaz. Když autor pošle odvolání během ochranné lhůty, cyklus se uzavře bez účinku, jak ukazuje [tato situace](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-during-hold). Když jeden přítel autora zastihne, [skončí to už u přátel](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friend-confirms-contact).
+Stejný plán skončí jinak, jakmile se změní jediný důkaz. Když autor pošle odvolání během ochranné lhůty, cyklus se uzavře bez účinku, jak ukazuje [tato situace](https://ifever.dev/jak-to-funguje/?case=cancel-during-hold). Když jeden přítel autora zastihne, [skončí to už u přátel](https://ifever.dev/jak-to-funguje/?case=friend-confirms-contact).
 
 ## 9. Pravidla jako program {#policies}
 
@@ -445,27 +445,27 @@ Jádro se ověřuje na 22 scénářích. Každý má předem zapsané, jak mají
 
 | Situace | Jak skončila | Co rozhodlo | Kdy | Otisk stopy |
 |---|---|---|---|---|
-| [Běží jen automat](https://korczis.github.io/grand-finale/jak-to-funguje/?case=automated-activity) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `f5eaa78c247d` |
-| [Zkusíš to zastavit až po předání](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-after-effect) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `a03db5bd9335` |
-| [Zastavíš to v ochranné lhůtě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-during-hold) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +10d12h | `655c81e25e2c` |
+| [Běží jen automat](https://ifever.dev/jak-to-funguje/?case=automated-activity) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `f5eaa78c247d` |
+| [Zkusíš to zastavit až po předání](https://ifever.dev/jak-to-funguje/?case=cancel-after-effect) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `a03db5bd9335` |
+| [Zastavíš to v ochranné lhůtě](https://ifever.dev/jak-to-funguje/?case=cancel-during-hold) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +10d12h | `655c81e25e2c` |
 | [Opatrnější pravidlo plán zastaví](@/simulace/opatrna-politika.md) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +26d | `fe5a4b3a9e78` |
-| [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
-| [Přítel si protiřečí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
-| [Odvolání pošleš předem a pak znovu včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `8376250d3b85` |
+| [Vypadne poskytovatel spojení](https://ifever.dev/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
+| [Přítel si protiřečí](https://ifever.dev/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
+| [Odvolání pošleš předem a pak znovu včas](https://ifever.dev/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `8376250d3b85` |
 | [Po cestě domů se neozveš a blízcí dostanou upozornění](@/simulace/vecerni-cesta-domu.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1h32m | `9ba1823ef14c` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |
-| [Někdo podvrhne tvou odpověď](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `9aad5c92b46f` |
-| [Někdo se vydává za přátele](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |
-| [Přítel tě zastihne](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friend-confirms-contact) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Ana) | +8d | `cca47b75173a` |
-| [Přátelé se neshodnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friends-disagree) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Ben) | +8d6h | `0fb24368dc89` |
-| [Odpovíš pozdě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
+| [Někdo podvrhne tvou odpověď](https://ifever.dev/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `9aad5c92b46f` |
+| [Někdo se vydává za přátele](https://ifever.dev/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |
+| [Přítel tě zastihne](https://ifever.dev/jak-to-funguje/?case=friend-confirms-contact) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Ana) | +8d | `cca47b75173a` |
+| [Přátelé se neshodnou](https://ifever.dev/jak-to-funguje/?case=friends-disagree) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Ben) | +8d6h | `0fb24368dc89` |
+| [Odpovíš pozdě](https://ifever.dev/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
 | [Projekt převezme jmenovaný nástupce](@/simulace/predani-projektu-nastupci.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `396c72eba151` |
-| [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `0683f98e0f35` |
-| [Odpoví příliš málo serverů](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `759fdcb65e46` |
-| [Síť se rozdělí a zase spojí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
+| [Přijde poškozená a zdvojená zpráva](https://ifever.dev/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `0683f98e0f35` |
+| [Odpoví příliš málo serverů](https://ifever.dev/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `759fdcb65e46` |
+| [Síť se rozdělí a zase spojí](https://ifever.dev/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
 | [Po jízdě na motorce se neozval](@/simulace/po-jizde-se-neozval.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +3h12m | `f5342bf10956` |
-| [Dva přátelé tě nezastihnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
-| [Ozveš se včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=timely-confirmation) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +15d | `ea24defc3706` |
+| [Dva přátelé tě nezastihnou](https://ifever.dev/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
+| [Ozveš se včas](https://ifever.dev/jak-to-funguje/?case=timely-confirmation) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +15d | `ea24defc3706` |
 | [Blízký člověk se ti ozve](@/simulace/ozve-se-ti-blizky-clovek.md) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Lenka) | +8d | `f1d45f0ed935` |
 
 Z tabulky je vidět, že ke konci s předáním vede jen úzká cesta. Padělaná odpověď, výpadek, rozpor mezi přáteli i neshoda serverů končí pozastavením. Doplňují ji testy vlastností, které jádru předkládají náhodný šum a ověřují, že bez celé cesty k předání nedojde.

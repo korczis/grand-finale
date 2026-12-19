@@ -1,0 +1,6 @@
+{#- A rule's engine rule ids, each a box that opens to where it decided, where the code names it and which fixtures expect it, `ex.detail.engine` (I0451). -#}
+<ul class="grid gap-x-4 md:grid-cols-2">
+  {%- for b in ex.detail.engine %}
+  <li data-engine-rule="{{ b.id }}">{% set d = b.detail %}{% set dsum_code = true %}{% if b.id is ending_with(pat=".") %}{% set dsum = b.id ~ "*" %}{% else %}{% set dsum = b.id %}{% endif %}{% include "gf/parts/detail.html" %}</li>
+  {%- endfor %}
+</ul>

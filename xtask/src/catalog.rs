@@ -23,8 +23,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use super::masthead::{Focus, Masthead, Picture};
-use crate::svg;
-use crate::util::Out;
 
 /// The link targets that are not catalogue kinds.
 const BUILTIN: [&str; 6] = [
@@ -55,8 +53,11 @@ struct KindDef {
     order: i64,
     /// An SVG path (24x24 viewBox) for the sidebar and the social cards.
     icon: String,
-    /// Each entry is a person with a portrait of their own (`crate::portrait::persona`, by entry
-    /// id), shown on the pages and on the social cards of everything that links to them.
+    /// Each entry is someone of the guide with an editorial photograph of their own (its `photo`,
+    /// a ready asset of registry/images/manifest.toml that shows `<kind>-<id>`), shown on the list,
+    /// in the head of its page and on its social card, and a drawn person
+    /// (`crate::portrait::persona`, by entry id) for the group on the cards of the pages that link
+    /// to it.
     #[serde(default)]
     portraits: bool,
     /// Targets this kind must explain in full: every id of each (a built-in kind, `trace`, or
@@ -85,6 +86,10 @@ struct Entry {
     slug_en: String,
     #[serde(default)]
     links: BTreeMap<String, Vec<String>>,
+    /// The id of its photograph in registry/images/manifest.toml, for an entry of a kind with
+    /// portraits; any other entry names none.
+    #[serde(default)]
+    photo: Option<String>,
     cs: EntryText,
     en: EntryText,
 }
@@ -215,6 +220,7 @@ pub fn check(ctx: &mut Ctx) {
     let mut keys = BTreeSet::new();
     let mut kind_slugs = BTreeSet::new();
     let labels: Vec<&str> = reg.labels.iter().map(|l| l.id.as_str()).collect();
+    let photos = photos::Photos::read(ctx.root);
     if cat.kinds.is_empty() {
         probs.push("registry/catalog: no kind is declared".to_string());
     }
@@ -250,6 +256,7 @@ pub fn check(ctx: &mut Ctx) {
                 }
             }
         }
+        probs.extend(photo_problems(&at, kf, &photos));
         if kf.entry.is_empty() {
             probs.push(format!("{at}: no entries"));
         }
@@ -381,39 +388,94 @@ pub fn check(ctx: &mut Ctx) {
     }
 }
 
-/// A card for an entry, as list items and link lists show it.
-fn card(k: &KindDef, e: &Entry, lang: &str) -> Value {
+/// A card for an entry, as list items and link lists show it: a person of the guide with the
+/// card crop of their photograph.
+fn card(k: &KindDef, e: &Entry, lang: &str, people: &People) -> Value {
     let t = e.text(lang);
     let mut v = json!({"id": e.id, "title": t.title, "description": t.description, "path": entry_route(k, e, lang)});
-    if k.portraits {
-        v["image"] = json!(portrait_file(&e.id));
+    if let Some(p) = people.get(&entity(k, e)) {
+        v["image"] = json!(p.file("card"));
     }
     v
 }
 
-/// Where a person's portrait goes, under `site/static/`.
-fn portrait_file(id: &str) -> String {
-    format!("gen/person-{id}.svg")
+/// What is wrong with the photographs of one kind: a person of the guide without a ready
+/// photograph of themselves, or an entry of a kind without portraits that names one anyway.
+fn photo_problems(at: &str, kf: &KindFile, photos: &Result<photos::Photos, String>) -> Vec<String> {
+    let k = &kf.kind;
+    if !k.portraits {
+        let named = kf.entry.iter().filter(|e| e.photo.is_some());
+        return named
+            .map(|e| {
+                format!(
+                    "{at}: entry '{}' names a photo, but the kind has no portraits",
+                    e.id
+                )
+            })
+            .collect();
+    }
+    let photos = match photos {
+        Ok(p) => p,
+        Err(why) => return vec![format!("{at}: {why}")],
+    };
+    let refused = |e: &Entry| match &e.photo {
+        None => Some(format!(
+            "{at}: entry '{}' has no photo (an asset of {} that shows {})",
+            e.id,
+            photos::MANIFEST,
+            entity(k, e)
+        )),
+        Some(id) => (photos.person(id, &entity(k, e)).err())
+            .map(|why| format!("{at}: entry '{}': {why}", e.id)),
+    };
+    kf.entry.iter().filter_map(refused).collect()
 }
 
-/// A person of the guide (an entry of a kind with portraits), whose page shows them in its head.
-struct Person<'a>(&'a Entry);
+/// What a photograph of the image manifest shows when it shows an entry: `<kind>-<id>`.
+fn entity(k: &KindDef, e: &Entry) -> String {
+    format!("{}-{}", k.key, e.id)
+}
+
+/// The photograph of every person of the guide, by the entity it shows. A person whose photograph
+/// is missing or not ready is left out here and refused by `check`, so no page is written.
+type People = BTreeMap<String, photos::Photo>;
+
+fn people_photos(root: &Path, cat: &Catalog) -> People {
+    let Ok(photos) = photos::Photos::read(root) else {
+        return People::new();
+    };
+    let kinds = cat.kinds.iter().filter(|k| k.kind.portraits);
+    kinds
+        .flat_map(|kf| kf.entry.iter().map(move |e| (&kf.kind, e)))
+        .filter_map(|(k, e)| {
+            let id = e.photo.as_deref()?;
+            Some((entity(k, e), photos.person(id, &entity(k, e)).ok()?))
+        })
+        .collect()
+}
+
+/// The social crop of every person's photograph, by entry id: the card of a page whose front
+/// person is someone of the guide shows them (xtask/src/site.rs `cards`).
+pub fn photographs(root: &Path, reg: &Registry) -> BTreeMap<String, String> {
+    let people = people_photos(root, &reg.catalog);
+    let kinds = reg.catalog.kinds.iter().filter(|k| k.kind.portraits);
+    kinds
+        .flat_map(|kf| kf.entry.iter().map(move |e| (&kf.kind, e)))
+        .filter_map(|(k, e)| {
+            let p = people.get(&entity(k, e))?;
+            Some((e.id.clone(), p.file("social").to_string()))
+        })
+        .collect()
+}
+
+/// A person of the guide (an entry of a kind with portraits), whose page shows their photograph
+/// in its head.
+struct Person<'a>(&'a photos::Photo);
 
 impl Masthead for Person<'_> {
     fn masthead(&self) -> Picture {
-        Picture::new(portrait_file(&self.0.id), None, Focus::Center, true)
+        Picture::new(self.0.file("detail").to_string(), None, Focus::Center, true)
     }
-}
-
-/// Writes the portrait of every entry of a kind that has portraits.
-pub fn write(root: &Path, reg: &Registry, out: &mut Out) -> Result<(), String> {
-    for kf in reg.catalog.kinds.iter().filter(|k| k.kind.portraits) {
-        for e in &kf.entry {
-            let file = format!("site/static/{}", portrait_file(&e.id));
-            out.write(root, &file, &svg::portrait(&e.id)?)?;
-        }
-    }
-    Ok(())
 }
 
 /// The engine's trace rule ids an entry stands for, nearest first: its own, then those of the
@@ -530,6 +592,7 @@ fn graph(cat: &Catalog) -> BTreeMap<(String, String), BTreeSet<(String, String)>
 pub fn backlinks(ctx: &Ctx, pages: &mut [Page]) {
     let reg: &Registry = ctx.reg;
     let cat = &reg.catalog;
+    let people = people_photos(ctx.root, cat);
     for lang in LANGS {
         let targets: Vec<(&str, Vec<(String, String)>)> = vec![
             (
@@ -579,7 +642,7 @@ pub fn backlinks(ctx: &Ctx, pages: &mut [Page]) {
                             .entry
                             .iter()
                             .filter(|e| e.links.get(target).is_some_and(|l| l.contains(&id)))
-                            .map(|e| card(&kf.kind, e, lang))
+                            .map(|e| card(&kf.kind, e, lang, &people))
                             .collect();
                         (!items.is_empty()).then(|| {
                             json!({"key": kf.kind.key, "title": kf.kind.text(lang).name, "items": items})
@@ -605,6 +668,7 @@ fn path_of(link: &Value) -> String {
 pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
     let reg: &Registry = ctx.reg;
     let cat = &reg.catalog;
+    let people = people_photos(ctx.root, cat);
     let g = graph(cat);
     let sections = |lang: &str| reg.site.sections.get(lang).clone();
     let mut out = Vec::new();
@@ -623,11 +687,15 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
         for kf in &cat.kinds {
             let k = &kf.kind;
             let kt = k.text(lang);
-            let items: Vec<Value> = kf.entry.iter().map(|e| card(k, e, lang)).collect();
+            let items: Vec<Value> = kf.entry.iter().map(|e| card(k, e, lang, &people)).collect();
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("catalog"));
             extra.insert("catalog_key".into(), json!(k.key));
             extra.insert("lead".into(), json!(kt.lead));
+            // The list says once that its people are invented and photographed by AI.
+            if k.portraits {
+                extra.insert("photographs".into(), json!(true));
+            }
             extra.insert("items".into(), json!(items));
             extra.insert("kinds".into(), json!(kind_links));
             out.push(Page {
@@ -656,7 +724,7 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
                         .iter()
                         .filter(|(tk, _)| tk == &other_kind.kind.key)
                         .filter_map(|(_, id)| other_kind.entry.iter().find(|x| &x.id == id))
-                        .map(|x| card(&other_kind.kind, x, lang))
+                        .map(|x| card(&other_kind.kind, x, lang, &people))
                         .collect();
                     if !items.is_empty() {
                         related.push(json!({"key": other_kind.kind.key,
@@ -694,8 +762,10 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
                 let mut extra = Map::new();
                 extra.insert("kind".into(), json!("entry"));
                 extra.insert("id".into(), json!(e.id));
-                if k.portraits {
-                    extra.insert("portrait".into(), json!(portrait_file(&e.id)));
+                let photo = people.get(&entity(k, e));
+                if let Some(p) = photo {
+                    extra.insert("portrait".into(), json!(p.file("detail")));
+                    extra.insert("photo_caption".into(), json!(p.caption(lang)));
                 }
                 extra.insert("graphs".into(), json!(cases::graphs(&cases)));
                 extra.insert("cases".into(), json!(cases));
@@ -713,8 +783,8 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
                 let prev = &kf.entry[(i + n - 1) % n];
                 let next = &kf.entry[(i + 1) % n];
                 if n > 1 {
-                    extra.insert("prev".into(), card(k, prev, lang));
-                    extra.insert("next".into(), card(k, next, lang));
+                    extra.insert("prev".into(), card(k, prev, lang, &people));
+                    extra.insert("next".into(), card(k, next, lang, &people));
                 }
                 extra.insert("position".into(), json!([i + 1, n]));
                 extra.insert("related".into(), json!(related));
@@ -731,7 +801,7 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
                     crumbs: vec![home.clone(), (kt.name.clone(), list_route(k, lang))],
                     social: social(&k.key, &e.id, lang, t.title.clone()),
                     extra,
-                    masthead: k.portraits.then(|| Person(e).masthead()),
+                    masthead: photo.map(|p| Person(p).masthead()),
                     body: format!("{}\n", t.body.trim()),
                 });
             }
@@ -784,6 +854,134 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
     Ok(())
 }
 
+/// The editorial photographs as the generator reads them (registry/images/manifest.toml, I0401).
+/// scripts/images.mjs builds every served file from its master and checks the manifest; the
+/// generator only finds the file each slot serves, and refuses a photograph that is missing, not
+/// ready, of someone else, without a caption or short of a slot.
+mod photos {
+    use serde::Deserialize;
+    use std::collections::BTreeMap;
+    use std::path::Path;
+
+    /// The manifest, relative to the repository root.
+    pub const MANIFEST: &str = "registry/images/manifest.toml";
+    /// Where a person of the guide is shown: the list's card, the head of their page and their
+    /// social card (the slots of registry/images/style.toml).
+    pub const SLOTS: [&str; 3] = ["card", "detail", "social"];
+
+    #[derive(Deserialize)]
+    struct Manifest {
+        #[serde(default)]
+        asset: Vec<Asset>,
+    }
+
+    #[derive(Deserialize)]
+    struct Asset {
+        asset_id: String,
+        entities: Vec<String>,
+        status: String,
+        caption: Option<Text>,
+        #[serde(default)]
+        variant: Vec<Variant>,
+    }
+
+    #[derive(Deserialize)]
+    struct Text {
+        cs: String,
+        en: String,
+    }
+
+    #[derive(Deserialize)]
+    struct Variant {
+        slot: String,
+        screen: String,
+        path: String,
+        width: u32,
+    }
+
+    /// A photograph as a page shows it: the widest file of each slot for any screen, under
+    /// site/static, and its caption, which says the scene is invented and the picture made by AI.
+    #[derive(Debug, PartialEq)]
+    pub struct Photo {
+        files: BTreeMap<&'static str, String>,
+        caption: [String; 2],
+    }
+
+    impl Photo {
+        /// The file of one of [`SLOTS`]; `Photos::person` has found every one.
+        pub fn file(&self, slot: &str) -> &str {
+            &self.files[slot]
+        }
+
+        pub fn caption(&self, lang: &str) -> &str {
+            &self.caption[usize::from(lang != "cs")]
+        }
+    }
+
+    /// Every asset of the manifest, by id.
+    pub struct Photos(BTreeMap<String, Asset>);
+
+    impl Photos {
+        pub fn read(root: &Path) -> Result<Photos, String> {
+            let text = std::fs::read_to_string(root.join(MANIFEST))
+                .map_err(|e| format!("{MANIFEST}: {e}"))?;
+            Photos::parse(&text)
+        }
+
+        pub fn parse(text: &str) -> Result<Photos, String> {
+            let m: Manifest = toml::from_str(text).map_err(|e| format!("{MANIFEST}: {e}"))?;
+            Ok(Photos(
+                m.asset
+                    .into_iter()
+                    .map(|a| (a.asset_id.clone(), a))
+                    .collect(),
+            ))
+        }
+
+        /// The photograph `id`, which must be ready, show `entity`, carry a caption and serve
+        /// every one of [`SLOTS`] from under site/static.
+        pub fn person(&self, id: &str, entity: &str) -> Result<Photo, String> {
+            let a = self
+                .0
+                .get(id)
+                .ok_or_else(|| format!("photograph '{id}' is not in {MANIFEST}"))?;
+            if a.status != "ready" {
+                return Err(format!(
+                    "photograph '{id}' is {}, and a page shows only a ready one",
+                    a.status
+                ));
+            }
+            if !a.entities.iter().any(|e| e == entity) {
+                return Err(format!(
+                    "photograph '{id}' shows {}, not {entity}",
+                    a.entities.join(", ")
+                ));
+            }
+            let c = a
+                .caption
+                .as_ref()
+                .ok_or_else(|| format!("photograph '{id}' has no caption"))?;
+            let mut files = BTreeMap::new();
+            for slot in SLOTS {
+                let v = a
+                    .variant
+                    .iter()
+                    .filter(|v| v.slot == slot && v.screen == "any")
+                    .max_by_key(|v| v.width)
+                    .ok_or_else(|| format!("photograph '{id}' has no {slot} variant"))?;
+                let file = v.path.strip_prefix("site/static/").ok_or_else(|| {
+                    format!("photograph '{id}': {} is not under site/static", v.path)
+                })?;
+                files.insert(slot, file.to_string());
+            }
+            Ok(Photo {
+                files,
+                caption: [c.cs.clone(), c.en.clone()],
+            })
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -827,9 +1025,159 @@ mod tests {
                 .iter()
                 .map(|(k, v)| (k.to_string(), v.iter().map(|s| s.to_string()).collect()))
                 .collect(),
+            photo: None,
             cs: t(),
             en: t(),
         }
+    }
+
+    /// A manifest of one ready photograph with every slot, and the ways one can fall short.
+    const MANIFEST_TEXT: &str = r#"
+[[asset]]
+asset_id = "ok"
+entities = ["people-x"]
+status = "ready"
+caption = { cs = "Smyšlená ilustrační scéna.", en = "An invented, illustrative scene." }
+variant = [
+  { slot = "card", screen = "any", path = "site/static/img/ok-card-480.webp", width = 480 },
+  { slot = "card", screen = "any", path = "site/static/img/ok-card-640.webp", width = 640 },
+  { slot = "hero", screen = "phone", path = "site/static/img/ok-hero-phone-768.webp", width = 768 },
+  { slot = "detail", screen = "phone", path = "site/static/img/ok-detail-phone-900.webp", width = 900 },
+  { slot = "detail", screen = "any", path = "site/static/img/ok-detail-768.webp", width = 768 },
+  { slot = "social", screen = "any", path = "site/static/img/ok-social-600.webp", width = 600 },
+]
+
+[[asset]]
+asset_id = "draft"
+entities = ["people-x"]
+status = "reviewed"
+
+[[asset]]
+asset_id = "silent"
+entities = ["people-x"]
+status = "ready"
+
+[[asset]]
+asset_id = "short"
+entities = ["people-x"]
+status = "ready"
+caption = { cs = "c", en = "e" }
+variant = [
+  { slot = "card", screen = "any", path = "site/static/img/short-card-640.webp", width = 640 },
+  { slot = "detail", screen = "any", path = "site/static/img/short-detail-768.webp", width = 768 },
+]
+
+[[asset]]
+asset_id = "outside"
+entities = ["people-x"]
+status = "ready"
+caption = { cs = "c", en = "e" }
+variant = [
+  { slot = "card", screen = "any", path = "img/outside-card-640.webp", width = 640 },
+]
+"#;
+
+    #[test]
+    fn a_photograph_serves_the_widest_file_of_each_slot_for_any_screen() {
+        let photos = photos::Photos::parse(MANIFEST_TEXT).unwrap();
+        let p = photos.person("ok", "people-x").unwrap();
+        assert_eq!(p.file("card"), "img/ok-card-640.webp");
+        assert_eq!(p.file("detail"), "img/ok-detail-768.webp");
+        assert_eq!(p.file("social"), "img/ok-social-600.webp");
+        assert_eq!(p.caption("cs"), "Smyšlená ilustrační scéna.");
+        assert_eq!(p.caption("en"), "An invented, illustrative scene.");
+        assert_eq!(Person(&p).masthead().src, "img/ok-detail-768.webp");
+    }
+
+    #[test]
+    fn a_photograph_that_is_missing_not_ready_of_someone_else_or_short_is_refused() {
+        let photos = photos::Photos::parse(MANIFEST_TEXT).unwrap();
+        let why = |id: &str, entity: &str| photos.person(id, entity).unwrap_err();
+        assert!(why("none", "people-x").contains("'none' is not in registry/images/manifest.toml"));
+        assert!(why("draft", "people-x").contains("is reviewed, and a page shows only a ready one"));
+        assert!(why("ok", "people-y").contains("shows people-x, not people-y"));
+        assert!(why("silent", "people-x").contains("has no caption"));
+        assert!(why("short", "people-x").contains("has no social variant"));
+        assert!(why("outside", "people-x")
+            .contains("img/outside-card-640.webp is not under site/static"));
+        assert!(photos::Photos::parse("asset = 1")
+            .err()
+            .unwrap()
+            .starts_with(photos::MANIFEST));
+        let nowhere = Path::new(env!("CARGO_MANIFEST_DIR")).join("no-such-root");
+        assert!(photos::Photos::read(&nowhere).is_err());
+    }
+
+    #[test]
+    fn every_person_names_a_ready_photograph_of_themselves_and_nobody_else_names_one() {
+        let photos = photos::Photos::parse(MANIFEST_TEXT);
+        let with = |photo: Option<&str>| Entry {
+            photo: photo.map(str::to_string),
+            ..entry("x", &[])
+        };
+        let file = |portraits: bool, e: Vec<Entry>| {
+            let mut kind = kind("people");
+            kind.portraits = portraits;
+            KindFile { kind, entry: e }
+        };
+        let problems = |kf: &KindFile| photo_problems("at", kf, &photos);
+        assert!(problems(&file(true, vec![with(Some("ok"))])).is_empty());
+        assert!(problems(&file(false, vec![with(None)])).is_empty());
+        assert_eq!(
+            problems(&file(false, vec![with(Some("ok"))])),
+            ["at: entry 'x' names a photo, but the kind has no portraits"]
+        );
+        assert_eq!(
+            problems(&file(true, vec![with(None)])),
+            ["at: entry 'x' has no photo (an asset of registry/images/manifest.toml that shows people-x)"]
+        );
+        assert_eq!(
+            problems(&file(true, vec![with(Some("draft"))])),
+            ["at: entry 'x': photograph 'draft' is reviewed, and a page shows only a ready one"]
+        );
+        let unreadable = Err("no manifest".to_string());
+        let kf = file(true, vec![with(Some("ok"))]);
+        assert_eq!(photo_problems("at", &kf, &unreadable), ["at: no manifest"]);
+    }
+
+    /// The real registry: every person of the guide is shown by their own photograph, on the list,
+    /// in the head of their page and on their social card, and every file is there to serve.
+    #[test]
+    fn every_person_of_the_guide_is_photographed_in_every_slot() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        let people = people_photos(&root, &reg.catalog);
+        let social = photographs(&root, &reg);
+        let kinds = reg.catalog.kinds.iter().filter(|k| k.kind.portraits);
+        let mut n = 0;
+        for kf in kinds {
+            for e in &kf.entry {
+                let p = &people[&entity(&kf.kind, e)];
+                for slot in photos::SLOTS {
+                    assert!(
+                        root.join("site/static").join(p.file(slot)).is_file(),
+                        "{}: {slot}",
+                        e.id
+                    );
+                }
+                assert_eq!(social[&e.id], p.file("social"));
+                let c = card(&kf.kind, e, "en", &people);
+                assert_eq!(c["image"], p.file("card"));
+                n += 1;
+            }
+        }
+        assert!(n > 0 && social.len() == n);
+        let none = Path::new(env!("CARGO_MANIFEST_DIR")).join("no-such-root");
+        assert!(people_photos(&none, &reg.catalog).is_empty());
+        let plain = &reg
+            .catalog
+            .kinds
+            .iter()
+            .find(|k| !k.kind.portraits)
+            .unwrap();
+        assert!(card(&plain.kind, &plain.entry[0], "en", &people)
+            .get("image")
+            .is_none());
     }
 
     #[test]

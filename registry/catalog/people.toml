@@ -1,5 +1,6 @@
 # People and roles: who takes part in a plan, what they see, what they may do and why. Schema and
-# checks: xtask/src/catalog.rs.
+# checks: xtask/src/catalog.rs. Each entry's `photo` names its editorial photograph, a ready asset of
+# registry/images/manifest.toml that shows `people-<id>` (I0452).
 
 [kind]
 key = "people"
@@ -25,6 +26,7 @@ lead = "For each role: what it sees, what it may do, why it takes part, and what
 id = "principal"
 slug_cs = "ty"
 slug_en = "you"
+photo = "role-principal"
 
 [entry.links]
 actions = ["confirm-check-in", "stand-down", "set-up-plan"]
@@ -104,6 +106,7 @@ a = "Not on a channel that needs a signature: only an answer signed with your ke
 id = "trusted-friend"
 slug_cs = "duveryhodny-pritel"
 slug_en = "trusted-friend"
+photo = "role-trusted-friend"
 
 [entry.links]
 actions = ["attest-contact", "attest-no-contact", "register-key"]
@@ -194,6 +197,7 @@ a = "Their silence does not count as \"no contact\". Only signed attestations co
 id = "coordinator"
 slug_cs = "koordinator"
 slug_en = "coordinator"
+photo = "role-coordinator"
 
 [entry.links]
 actions = ["acknowledge-round", "register-key"]
@@ -284,6 +288,7 @@ a = "More than half of the coordinators. The plan check warns about a threshold 
 id = "recipient"
 slug_cs = "prijemce"
 slug_en = "recipient"
+photo = "role-recipient"
 
 [entry.links]
 feedback = ["effect-simulated"]
@@ -359,6 +364,7 @@ a = "Not in this release: the simulation hands over synthetic documents only. En
 id = "independent-witness"
 slug_cs = "nezavisly-svedek"
 slug_en = "independent-witness"
+photo = "role-independent-witness"
 
 [entry.links]
 people = ["trusted-friend", "recipient"]
@@ -426,6 +432,7 @@ a = "No, the plan does not require one. It is a recommendation: the more friends
 id = "operator"
 slug_cs = "provozovatel"
 slug_en = "operator"
+photo = "role-operator"
 
 [entry.links]
 actions = ["simulate-plan", "report-channel-health"]
@@ -501,6 +508,7 @@ a = "The host decides when an entry was received, so it can delay one. That is w
 id = "adversary"
 slug_cs = "protivnik"
 slug_en = "adversary"
+photo = "role-adversary"
 
 [entry.links]
 actions = ["stand-down"]

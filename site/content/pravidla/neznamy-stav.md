@@ -445,6 +445,1382 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/aktivita-neni-potvrzeni/?step=7#s7"
+text = "7 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "simulace/aktivita-neni-potvrzeni/"
+text = "Aktivita není potvrzení: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/predani-digitalniho-archivu/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "simulace/predani-digitalniho-archivu/"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Pravidlo vybralo další krok"
+path = "simulace/opatrna-politika/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/opatrna-politika/?step=8#s8"
+text = "8 · +21d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "missed → paused"
+path = "simulace/opatrna-politika/"
+text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/predani-duverneho-balicku/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.contact-outage.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.contact-outage.facts.items]]
+code = "outcome · window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "Kdo mohl potom zasáhnout: Jen ty, novou autorizovanou revizí plánu · potom: Plán pozastaven"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "3 · +7d1h · Neznámý stav: pozorování neúplné"
+
+[[extra.detail.applied.contact-outage.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.contact-outage.facts.items]]
+code = "paused"
+path = "simulace/vypadek-kontaktu/"
+text = "Výpadek kontaktu: neznámý stav místo eskalace: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Začíná kolo shody serverů"
+path = "simulace/vecerni-cesta-domu/?step=3#s3"
+text = "3 · +1h30m · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "effected"
+path = "simulace/vecerni-cesta-domu/"
+text = "Večerní cesta domů: jedno upozornění a nic víc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/podvrzene-odpovedi/?step=14#s14"
+text = "14 · +21d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/potvrzeni-pritelem/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "confirmed"
+path = "simulace/potvrzeni-pritelem/"
+text = "Potvrzení přítelem uzavře cyklus: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/pozdni-odpoved/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "simulace/pozdni-odpoved/"
+text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/predani-projektu-nastupci/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "simulace/predani-projektu-nastupci/"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/nedosazena-shoda-uzlu/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "simulace/nedosazena-shoda-uzlu/"
+text = "Nedosažená shoda serverů vede na pauzu: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/planovana-nepritomnost/?step=9#s9"
+text = "9 · +21d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo vybralo další krok"
+path = "simulace/obnova-po-ztrate-spojeni/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "simulace/obnova-po-ztrate-spojeni/"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Začíná kolo shody serverů"
+path = "simulace/po-jizde-se-neozval/?step=3#s3"
+text = "3 · +3h · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "effected"
+path = "simulace/po-jizde-se-neozval/"
+text = "Po jízdě na motorce se neozval: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.trusted-person-reaches.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.trusted-person-reaches.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "3 · +7d · Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.applied.trusted-person-reaches.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.trusted-person-reaches.facts.items]]
+code = "confirmed"
+path = "simulace/ozve-se-ti-blizky-clovek/"
+text = "Ozve se ti člověk, kterému věříš: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.engine]]
+id = "window.unknown_observation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Neznámý stav: pozorování neúplné"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d1h)"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"window.unknown_observation",'
+text = "crates/gf-engine/src/eval.rs:1124"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1124"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const UNKNOWN: &str = "window.unknown_observation";'
+text = "crates/gf-engine/tests/semantics.rs:167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
+text = "crates/gf-engine/tests/semantics.rs:2060"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2060"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "SMS goes down mid-window and the Git monitor never reports: only one channel is verified healthy, so the observation is unknown and the plan pauses instead of escalating."
+text = "channel-outage"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.engine]]
+id = "window.elapsed_healthy"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Ozve se ti člověk, kterému věříš"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+3h)"
+path = "simulace/po-jizde-se-neozval/?step=3#s3"
+text = "Po jízdě na motorce se neozval"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/predani-digitalniho-archivu/?step=3#s3"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/potvrzeni-pritelem/?step=3#s3"
+text = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/predani-duverneho-balicku/?step=3#s3"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=3#s3"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=3#s3"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/pozdni-odpoved/?step=3#s3"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 14 (+21d)"
+path = "simulace/podvrzene-odpovedi/?step=14#s14"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+7d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=7#s7"
+text = "Aktivita není potvrzení"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d), 8 (+21d)"
+path = "simulace/opatrna-politika/?step=3#s3"
+text = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/predani-projektu-nastupci/?step=3#s3"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 9 (+21d)"
+path = "simulace/planovana-nepritomnost/?step=9#s9"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1h30m)"
+path = "simulace/vecerni-cesta-domu/?step=3#s3"
+text = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"window.elapsed_healthy",'
+text = "crates/gf-engine/src/eval.rs:1113"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1113"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '.filter(|e| e.rule == "window.elapsed_healthy");'
+text = "crates/gf-engine/tests/semantics.rs:82"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L82"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'seen += rules(&r.trace).contains(&"window.elapsed_healthy") as usize;'
+text = "crates/gf-engine/tests/semantics.rs:118"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L118"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const ELAPSED: &str = "window.elapsed_healthy";'
+text = "crates/gf-engine/tests/semantics.rs:166"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
+text = "crates/gf-engine/tests/semantics.rs:2057"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum."
+text = "evening-walk-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/evening-walk-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic family archive is released (simulated) to the brother alone."
+text = "family-archive-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The window elapses with verified channel health; friends are asked; Ana attests she reached the principal, which closes the cycle."
+text = "friend-confirms-contact"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release."
+text = "late-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone."
+text = "maintainer-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/maintainer-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The rider does not answer the return check-in, and the channel was verified healthy for the whole three hours; two of three nodes agree and the plan raises its safety notice to the two contacts, in simulation only. The notice says that contact was lost and that the cause is unknown."
+text = "ride-without-a-return"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/ride-without-a-return.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "silent-release"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The window elapses with verified channel health; the people the principal chose are asked to get in touch; her sister attests she reached her, which closes the cycle. The plan has no effect at all."
+text = "trusted-person-reaches"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/trusted-person-reaches.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.accepted.late_outage"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Pozdní zpráva: kanál v okně nefungoval"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.accepted.late_outage",'
+text = "crates/gf-engine/src/eval.rs:487"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L487"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const LATE_OUTAGE: &str = "evidence.accepted.late_outage";'
+text = "crates/gf-engine/tests/semantics.rs:365"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
+
+[[extra.detail.engine]]
+id = "pause.silence_withdrawn"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Mlčení už není ověřené: plán se pozastavil"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"pause.silence_withdrawn",'
+text = "crates/gf-engine/src/eval.rs:510"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L510"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const WITHDRAWN: &str = "pause.silence_withdrawn";'
+text = "crates/gf-engine/tests/semantics.rs:364"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L364"
+
+[[extra.detail.engine]]
+id = "evidence.late_outage.after_effect"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Zpráva o výpadku po účinku: jen záznam"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.late_outage.after_effect",'
+text = "crates/gf-engine/src/eval.rs:2017"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2017"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert_eq!(late, [("late", "evidence.late_outage.after_effect"); 2]);'
+text = "crates/gf-engine/tests/semantics.rs:437"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L437"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Verified silence"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends' quorum"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Node agreement"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Assumptions"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn settled(&self, channels: &[String], from: Instant, to: Instant) -> Option<Settled>"
+text = "crates/gf-engine/src/eval.rs:699"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "The decision of a window over [from, to) that ended without a confirmation: as soon as every"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "challenged channel is accounted for, and at the latest [`HEALTH_SETTLE`] after the end."
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "`None` while the reports are still awaited. Entries are taken in the order of the log, so"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "one that arrives later never changes the answer."
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "crates/gf-engine/src/eval.rs:487"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L487"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "pause.silence_withdrawn"
+text = "crates/gf-engine/src/eval.rs:510"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L510"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/src/eval.rs:1113"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1113"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/src/eval.rs:1124"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1124"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.late_outage.after_effect"
+text = "crates/gf-engine/src/eval.rs:2017"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2017"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 2389 · funkcí: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_scenario_with_verified_silence_has_reports_from_after_the_window()"
+text = "crates/gf-engine/tests/semantics.rs:112"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:82"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L82"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:118"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L118"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:166"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L166"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:167"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L167"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "pause.silence_withdrawn"
+text = "crates/gf-engine/tests/semantics.rs:364"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L364"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "crates/gf-engine/tests/semantics.rs:365"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L365"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.late_outage.after_effect"
+text = "crates/gf-engine/tests/semantics.rs:437"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L437"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy"
+text = "crates/gf-engine/tests/semantics.rs:2057"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2057"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+text = "crates/gf-engine/tests/semantics.rs:2060"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2060"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/channel-outage.scenario.json"
+source = "fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.unknown_observation"
+lang = "en"
+note = "SMS goes down mid-window and the Git monitor never reports: only one channel is verified healthy, so the observation is unknown and the plan pauses instead of escalating."
+text = "Scénář očekává konec: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+note = "cyklus 0 · +7d"
+text = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/trusted-person-reaches.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.lenka, observation: contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "cyklus 0 · +7d1h"
+text = "Neznámý stav: pozorování neúplné"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 2d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +2d · hlášení o stavu kanálu (channel: ch.sms, complete: false, span: 3d, status: down)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) (12×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/po-jizde-se-neozval/?step=3#s3"
+text = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) (2×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Jen ty, novou autorizovanou revizí plánu (1×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/opatrna-politika/?step=3#s3"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (1×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný."
+text = "akce, účinek"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "unknown-is-not-silence · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+note = "1×"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Ozve se ti člověk, kterému věříš · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+note = "2×"
+path = "simulace/po-jizde-se-neozval/?step=3#s3"
+text = "Po jízdě na motorce se neozval · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+note = "10×"
+path = "simulace/predani-digitalniho-archivu/?step=3#s3"
+text = "Předání digitálního archivu určenému příjemci · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.unknown_observation · no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+note = "1×"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Výpadek kontaktu: neznámý stav místo eskalace · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+note = "1×"
+path = "simulace/podvrzene-odpovedi/?step=14#s14"
+text = "Podvržená a znovu použitá odpověď · krok 14"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.elapsed_healthy · no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
+note = "1×"
+path = "simulace/aktivita-neni-potvrzeni/?step=7#s7"
+text = "Aktivita není potvrzení · krok 7"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "unknown-is-not-silence · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Ozve se ti člověk, kterému věříš · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h · krok 3"
+path = "simulace/po-jizde-se-neozval/?step=3#s3"
+text = "Po jízdě na motorce se neozval · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/predani-digitalniho-archivu/?step=3#s3"
+text = "Předání digitálního archivu určenému příjemci · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/potvrzeni-pritelem/?step=3#s3"
+text = "Potvrzení přítelem uzavře cyklus · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d1h · krok 3"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Výpadek kontaktu: neznámý stav místo eskalace · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/predani-duverneho-balicku/?step=3#s3"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/obnova-po-ztrate-spojeni/?step=3#s3"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/nedosazena-shoda-uzlu/?step=3#s3"
+text = "Nedosažená shoda serverů vede na pauzu · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/pozdni-odpoved/?step=3#s3"
+text = "Pozdní odpověď cyklus zastaví · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 14"
+path = "simulace/podvrzene-odpovedi/?step=14#s14"
+text = "Podvržená a znovu použitá odpověď · krok 14"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 7"
+path = "simulace/aktivita-neni-potvrzeni/?step=7#s7"
+text = "Aktivita není potvrzení · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/opatrna-politika/?step=3#s3"
+text = "Stejné mlčení, opatrnější pravidlo · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 8"
+path = "simulace/opatrna-politika/?step=8#s8"
+text = "Stejné mlčení, opatrnější pravidlo · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 3"
+path = "simulace/predani-projektu-nastupci/?step=3#s3"
+text = "Předání projektu jmenovanému nástupci · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 9"
+path = "simulace/planovana-nepritomnost/?step=9#s9"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1h30m · krok 3"
+path = "simulace/vecerni-cesta-domu/?step=3#s3"
+text = "Večerní cesta domů: jedno upozornění a nic víc · krok 3"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "unknown-is-not-silence · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 4"
+path = "pravidla/vedome-potvrzeni/"
+text = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 4"
+path = "pravidla/aktivita-neni-potvrzeni/"
+text = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 6"
+path = "pravidla/vazba-dukazu/"
+text = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 17"
+path = "pravidla/atestace-pritele/"
+text = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 9"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 12"
+path = "pravidla/shoda-uzlu/"
+text = "Shoda serverů na stejném stavu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 4"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+text = "Ochranná lhůta a odvolání"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+text = "Bezpečná cesta k účinku"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 32"
+path = "pravidla/politika-navrhuje/"
+text = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný."
+text = "akce, účinek"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "unknown-is-not-silence · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · window.elapsed_healthy"
+note = "výsledek"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Ověřené mlčení: kanály zdravé po celé okno (15×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · window.unknown_observation"
+note = "výsledek"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Neznámý stav: pozorování neúplné (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/ozve-se-ti-blizky-clovek/"
+text = "Ozve se ti člověk, kterému věříš: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/po-jizde-se-neozval/"
+text = "Po jízdě na motorce se neozval: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/predani-digitalniho-archivu/"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/potvrzeni-pritelem/"
+text = "Potvrzení přítelem uzavře cyklus: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/vypadek-kontaktu/"
+text = "Výpadek kontaktu: neznámý stav místo eskalace: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/obnova-po-ztrate-spojeni/"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/nedosazena-shoda-uzlu/"
+text = "Nedosažená shoda serverů vede na pauzu: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/pozdni-odpoved/"
+text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/aktivita-neni-potvrzeni/"
+text = "Aktivita není potvrzení: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "missed → paused"
+path = "simulace/opatrna-politika/"
+text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/predani-projektu-nastupci/"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/vecerni-cesta-domu/"
+text = "Večerní cesta domů: jedno upozornění a nic víc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
+text = "pauza"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Okno skončilo bez potvrzení a všechny požadované kanály byly po celé okno prokazatelně zdravé a úplné."
+text = "ověřené mlčení"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "unknown-is-not-silence · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Čas na odpověď (16×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Vědomá podepsaná odpověď principála na čerstvou výzvu doručená v okně; aktivita ani otevření odkazu potvrzením nejsou."
+text = "potvrzení"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "unknown-is-not-silence · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 704
 name = "settled"
@@ -547,7 +1923,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
@@ -640,17 +2016,17 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Konec [okna](/grand-finale/slovnik/#window) bez [potvrzení](/grand-finale/slovnik/#confirmation)."
+text = "Konec [okna](/slovnik/#window) bez [potvrzení](/slovnik/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
+text = "Aspoň `min_healthy_channels` [kanálů](/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -660,7 +2036,7 @@ text = "Konec okna."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence)) nebo `unknown` ([pauza](/grand-finale/slovnik/#pause))."
+text = "`elapsed` ([ověřené mlčení](/slovnik/#verified-silence)) nebo `unknown` ([pauza](/slovnik/#pause))."
 
 [[extra.table]]
 key = "exceptions"
