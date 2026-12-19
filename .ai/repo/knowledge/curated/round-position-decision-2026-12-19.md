@@ -90,3 +90,57 @@ engine's semantics, so it is the owner's decision.
   later with a claim before the opening second still changes an announced position. It did so
   before this change too. Which entries the position counts then changes the semantics of refused
   entries, so it waits for the owner's answer, as I0494.
+
+## Second question dialog (answered about 2026-12-19T19:30Z)
+
+After the review, both findings that needed the owner went back to them in one question dialog of
+the same session, asked at about 19:19Z and answered at about 19:30Z. Questions, options and
+answers are quoted verbatim.
+
+### On I0493: does the choice stand, with the cost the first question did not name
+
+- Header: "I0493"
+- Question:
+  "Engine grand-finale, I0493: revize ukázala cenu tvé volby „Jen uzavřené sekundy“, kterou moje
+  otázka neuvedla. Záznam z otevírací sekundy kola se do pozice nepočítá, ani když přišel před
+  otevřením. Ve dvou fixture (evening-walk-missed, ride-without-a-return) je to záznam o zdraví
+  kanálů, který uzavřel okno. Kolo 0 tam proto ohlásí pozici 0 a potvrzení koordinátorů neváže
+  žádný záznam logu, jen digest plánu, cyklus a akci. Záznam, který přijde až po uzavření okna, je
+  mimo pozici při jakémkoli počítání. Platí tvoje volba dál?"
+- Options offered:
+  - "Ano, ponechat (Recommended)": "PR I0493 dokončím, jak je. Cena je zapsaná ve wiki, v glosáři a
+    v poznámce s tvým rozhodnutím. Cena: kontrola pozice nepozná koordinátora, kterému chybí jen
+    záznamy otevírací sekundy."
+  - "Přehodnotit": "PR I0493 nepushnu a znovu připravím varianty, mezi nimi ohlášení kola až po
+    uplynutí jeho sekundy, které tu sekundu do pozice započítá. Cena: zdržení a širší změna enginu,
+    včetně potvrzení, která přijdou v otevírací sekundě."
+- Answer: "Ano, ponechat (Recommended)"
+
+So the closed seconds stay, with the cost stated in the wiki, the glossary and this note.
+
+### On I0494: which entries the position counts
+
+- Header: "I0494"
+- Question:
+  "Engine grand-finale, I0494: nezávislá revize opravy I0493 (92693) našla starší vadu. Záznam,
+  který engine odmítne jako „mimo pořadí“ (jeho čas příjmu je dřívější než u předchozího záznamu),
+  se do pozice důkazu kola přesto započítá, a to podle času, který sám uvádí. Když takový záznam
+  přijde až po otevření kola a uvádí čas před jeho sekundou, už ohlášená pozice se změní (silent-
+  release: z 5 na 6). Neplatí tak slib tvé volby „ohlášení se po otevření už nezmění“. V I0493 jsem
+  to zatím jen popsal jako výjimku a založil I0494. Které záznamy má pozice počítat?"
+- Options offered:
+  - "Jen se známým časem (Recommended)": "Záznam odmítnutý jako mimo pořadí se do pozice nezapočítá
+    nikdy, stejně jako dnes záznam bez platného času. Ohlášení pak nezmění v žádném logu. Cena:
+    pozice už nebude přesně počet záznamů logu. Samostatné PR (engine, Lean, test, wiki) s
+    nezávislou revizí; dopad na otisky fixture změřím před PR."
+  - "Prefix logu": "Pozice počítá záznamy v pořadí příjmu až po první záznam z otevírací sekundy
+    nebo pozdější; co přijde potom, se nepočítá, ani s dřívějším časem. Cena: nepokryje log, jehož
+    záznamy leží všechny před otevřením a záznam mimo pořadí přijde až po ohlášení; tam se ohlášení
+    změní dál."
+  - "Nechat jako výjimku": "Engine zůstane, jak je. Výjimka zůstane popsaná ve wiki a v dokumentaci
+    a I0494 se zavře jako vědomě přijatá. Cena: slib, že se ohlášení po otevření nezmění, neplatí
+    pro logy se záznamy mimo pořadí."
+- Answer: "Jen se známým časem (Recommended)"
+
+So an entry refused as out of order never counts in an evidence position, as an entry without a
+valid receive time already does not. It lands as its own pull request after this one (I0494).

@@ -5,8 +5,8 @@ slug: "out-of-order-entry-keeps-round-position"
 priority: "p2"
 profile: "implementation"
 parallel_safe: false
-objective: "A coordination round's evidence position (position_at in crates/gf-engine/src/eval.rs, positionAt in the Lean model) stays what the round announced when a log entry refused as out of order (evidence.rejected.non_monotonic) arrives later with a receive time before the round's opening second."
-why: "The independent review of I0493 (session 92693, 2026-12-19, finding 2): the engine records an entry's receive time before it refuses the entry as out of order, and position_at counts it by the time it claims. Appended later with a claim before the opening second, it moved silent-release's round 0 from 5 to 6, with evidence.rejected.non_monotonic logged. It was so before I0493 too. Which entries count then (only those with a known receive time, or the log's prefix before the first entry of the opening second) changes the engine's semantics for refused entries, so it waits for the owner's answer."
+objective: "An entry refused as out of order (evidence.rejected.non_monotonic: a receive time earlier than the entry accepted before it) never counts in a coordination round's evidence position, as an entry without a valid receive time already does not, so no such entry changes what a round announced (position_at and raw_times in crates/gf-engine/src/eval.rs, rawTimes in the Lean model)."
+why: "The independent review of I0493 (session 92693, 2026-12-19, finding 2): the engine records an entry's receive time before it refuses the entry as out of order, and position_at counts it by the time it claims. Appended later with a claim before the opening second, it moved silent-release's round 0 from 5 to 6, with evidence.rejected.non_monotonic logged. It was so before I0493 too. Which entries count then changes the engine's semantics for refused entries. The owner answered \"Jen se známým časem (Recommended)\" at about 19:30Z (quoted in .ai/repo/knowledge/curated/round-position-decision-2026-12-19.md): only entries with a known receive time count."
 scope:
   - "crates/gf-engine/src/eval.rs"
   - "crates/gf-engine/tests/"
@@ -16,7 +16,7 @@ scope:
   - ".ai/repo/project/issues/I0494.yaml"
 depends_on: ["I0493"]
 acceptance_criteria:
-  - "The owner's answer on which entries the position counts is quoted in the repository"
+  - "The owner's answer on which entries the position counts is quoted in the repository, and an entry refused as out of order never counts"
   - "A test appends an entry refused as out of order, with a receive time before a round's opening second, after the round was announced, and the announced position is the same; it fails on the engine of I0493"
   - "The Lean model's positionAt says the same as the engine, and its proofs are checked again"
   - "The wiki and the doc comments of position_at and positionAt no longer name the exception"
