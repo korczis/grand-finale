@@ -12,14 +12,17 @@
 //   4. Tailwind 4 compiles site/styles/app.css;
 //   5. zola builds site/public (internal links checked as errors);
 //   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links;
-//      in between llms-full.mjs writes the text of every page into llms-full.txt, and
+//      in between llms-full.mjs writes the text of every page into llms-full.txt,
 //      scripts/relativize.mjs makes every link and asset relative, so the build works under any
-//      host and path;
+//      host and path, and scripts/csp.mjs then gives every page its Content-Security-Policy,
+//      derived from its own inline scripts as they are finally written, so no proxy in front of
+//      the host can add a script or a request (I0495);
 //   7. scripts/link-graph.mjs refuses a page too few pages reach or that leads too few places;
 //   8. scripts/page-inventory.mjs records every entity's pages and findings in target/page-inventory.json
 //      and .md, and refuses a broken relation, an unreachable page or a journey that stops;
 //   9. scripts/language-parity.mjs refuses a section, link, control, status, safety notice or
-//      interface word that one language's page has and the other's lacks.
+//      interface word that one language's page has and the other's lacks;
+//  10. scripts/csp.mjs --check refuses a page whose policy is missing or no longer matches it.
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 
@@ -118,6 +121,8 @@ run('node', ['scripts/llms-full.mjs', OUT, '--site', site]);
 // Content links are written from the declared address's root (registry/site.toml, I0473).
 const authored = new URL(readAddress(ROOT).declared).pathname;
 run('node', ['scripts/relativize.mjs', OUT, '--site', site, '--authored', authored]);
+// After relativize: the policy hashes each inline script as the page finally carries it.
+run('node', ['scripts/csp.mjs', OUT]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
 run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });
@@ -125,4 +130,5 @@ run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--bar', 'site/p
 run('node', ['scripts/api-gate.mjs', OUT, '--site', site]);
 run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/mcp-server.test.mjs']);
 run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
+run('node', ['scripts/csp.mjs', OUT, '--check']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

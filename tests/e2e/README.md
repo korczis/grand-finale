@@ -24,6 +24,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [audiences.spec.mjs](audiences.spec.mjs) | The bar every "who it is for" page meets (rule project.audience-pages-meet-the-bar), walked over every audience page the sitemap lists, in both languages: the story's parts, a way into the simulation, similar situations, rules and features, the person's own limit at the top of "what it does not do", and every link inside the page leading to a page that exists. |
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage, so the gate judges this run only, and its copy of the live site. |
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
+| [csp.spec.mjs](csp.spec.mjs) | Every page carries its own Content-Security-Policy (I0495). |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
 | [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |
