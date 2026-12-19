@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "the served commit and the browser suite on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:55:43Z
+started_at: 2026-12-19T22:55:35Z
+started_event: sha256:3359c6ed15e862657ccb7b3e87649e634477684316b8300cf7b1ec3f874e7467
+verified_at: 2026-12-19T22:55:38Z
+verified_event: sha256:7a4b40cc812790e8e49a244089fbf40b65b5c21d1971d64cc220d234f8f01361
+completed_at: 2026-12-19T22:55:43Z
+completed_event: sha256:0c9119a7fa6ec2b804890197d639f7aebdc9c6cd811d8229b5e77dbc23d6a79f
+evidence:
+  - covers: "the served commit and the browser suite on production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/articles.spec.mjs (the served commit's tree)"
+    result: "4b3f0a94 (#137) is inside the served 469f21e6. The generated contract covers the scenario, connector, connector-hub, hub and glossary pages, and articles.spec.mjs passed 233 of 233 against https://ifever.dev/ from this host (EU), the run ending 22:52:04Z, and in the verify job of run 50524884802 (deploy of 469f21e6). The xtask articles tests (the article of every kind the skeletons name, the schema's kinds against the skeletons, templates extending skeleton.html) passed in that run's engine / rust job."
+    artifact: "https://ifever.dev/slovnik/"
+    commit: 4b3f0a94c5cdb904678528da29433ef492fb69cd
+    recorded_at: 2026-12-19T22:55:41Z

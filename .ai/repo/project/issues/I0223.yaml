@@ -27,4 +27,18 @@ validation:
 evidence_required:
   - "the served commit and the browser suite on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:55:54Z
+started_at: 2026-12-19T22:55:46Z
+started_event: sha256:1aa92d863635ddd2388623b640d742ef3621a454433609a8a89861cc614adb98
+verified_at: 2026-12-19T22:55:49Z
+verified_event: sha256:bad27e8581ee691857a35be48a5be00e037c0d2090720e434368aefebc34434b
+completed_at: 2026-12-19T22:55:54Z
+completed_event: sha256:07e48a4e58ee1570d08626af181d2dd893eb785eea1449704057ef7106f08f8a
+evidence:
+  - covers: "the served commit and the browser suite on production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/layout.spec.mjs (the served commit's tree)"
+    result: "4b3f0a94 (#137) is inside the served 469f21e6. layout.spec.mjs passed 6 of 6 against https://ifever.dev/ from this host (EU), the run ending 22:52:04Z, and in the verify job of run 50524884802 (deploy of 469f21e6): one .gf-container in the shell, the landing and the footer, every block filling its column at 1920 and 390 px in both languages, one definition of a box, a title and a section gap. scripts/containers.mjs (run by site-build) and scripts/containers.test.mjs passed in that run's site job."
+    artifact: "https://ifever.dev/"
+    commit: 4b3f0a94c5cdb904678528da29433ef492fb69cd
+    recorded_at: 2026-12-19T22:55:52Z
