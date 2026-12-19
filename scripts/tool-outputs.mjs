@@ -2,7 +2,7 @@
 // The output contract of the public tools (I0471), compiled once from registry/tools.toml.
 //
 // Every tool's `output` is a JSON Schema. Ajv compiles all of them into one standalone ES module,
-// site/static/js/gen/tool-outputs.mjs, which imports nothing. gf-tools.js checks every result
+// site/static/js/gen/tool-outputs.js, which imports nothing. gf-tools.js checks every result
 // against it before it returns one, in the browser and in Node alike. The module also carries the
 // schemas it was compiled from, so a registry whose schema differs is refused, not trusted.
 //
@@ -17,7 +17,7 @@ import { parse } from 'smol-toml';
 import { canonical } from '../site/static/js/gf-tools.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const OUT = 'site/static/js/gen/tool-outputs.mjs';
+export const OUT = 'site/static/js/gen/tool-outputs.js';
 
 /** The module's text for these tools ({name, output}), the same bytes for the same schemas. */
 export function moduleFor(tools) {

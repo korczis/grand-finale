@@ -235,3 +235,25 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('[data-file=text]')).toHaveAttribute('href', `${BASE}llms-full.txt`);
   });
 });
+
+// I0471, written by session 90751: a broken result is a defect on the browser surfaces.
+test('a result outside its output schema is a defect, in the console and to the agent', async ({ page }) => {
+  const index = json('api/v1/en/rules/index.json');
+  await page.route('**/api/v1/en/rules/index.json', (route) => route.fulfill({ json: { ...index, count: String(index.count) } }));
+  await page.addInitScript(fakeWebMcp);
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'list_entities');
+  await box.locator('[name=kind]').selectOption('rules');
+  await box.locator('[data-run]').click();
+  const said = /list_entities returned a result outside its output schema: \/count must be integer/;
+  await expect(box.locator('[data-error]')).toContainText(said);
+  await expect(box.locator('[data-result]')).toBeHidden();
+  const agent = await page.evaluate(async () => {
+    try {
+      return await window.webmcp.held.get('list_entities').execute({ kind: 'rules' }, { signal: new AbortController().signal });
+    } catch (e) {
+      return `${e.name}: ${e.message}`;
+    }
+  });
+  expect(agent).toMatch(said);
+});
