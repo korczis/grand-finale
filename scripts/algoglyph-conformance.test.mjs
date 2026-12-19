@@ -141,11 +141,24 @@ test('a property judges; a refused precondition is the question\'s; a missing on
 });
 
 test('a verdict: agrees, disagrees, not run with no check, or not applicable', () => {
-  assert.equal(verdictOf({ checks: 2, failures: [] }).verdict, 'agrees');
-  assert.equal(verdictOf({ checks: 2, failures: ['x'] }).verdict, 'disagrees');
-  assert.equal(verdictOf({ checks: 0, failures: ['x'] }).verdict, 'not_run');
-  assert.deepEqual(verdictOf({ checks: 0, failures: [] }),
-    { verdict: 'not_applicable', checks: 0, failures: ['the fixture asks this node nothing'] });
+  assert.equal(verdictOf({ checks: 2, failures: [] }, null).verdict, 'agrees');
+  assert.equal(verdictOf({ checks: 2, failures: ['x'] }, null).verdict, 'disagrees');
+  assert.deepEqual(verdictOf({ checks: 0, failures: ['x'] }, null),
+    { verdict: 'not_run', checks: 0, failures: ['x'] });
+  assert.deepEqual(verdictOf({ checks: 0, failures: [] }, 'no effect'),
+    { verdict: 'not_applicable', checks: 0, failures: ['no effect'] });
+});
+
+test('an adapter that judged nothing is never taken for a fixture that asks nothing', () => {
+  assert.deepEqual(verdictOf({ checks: 0, failures: [] }, null), { verdict: 'not_run', checks: 0,
+    failures: ['the adapter judged nothing although the fixture asks'] });
+  assert.deepEqual(verdictOf({ checks: 2, failures: [] }, 'no effect'), { verdict: 'not_run',
+    checks: 0, failures: ['no effect, yet the adapter judged 2 question(s)'] });
+  assert.deepEqual(ADAPTERS.order.asks({ nodes: [] }), 'the plan has no step to order');
+  const none = { nodes: [{ id: 's', spec: { type: 'schedule' } }], edges: [] };
+  assert.match(ADAPTERS.soonest.asks(none), /^the plan has no effect/);
+  assert.match(ADAPTERS['second-opinion'].asks(none), /^the plan has no effect/);
+  assert.equal(ADAPTERS.soonest.asks(journalist), null);
 });
 
 test('agreeing oracles: every row expected is written, each node with its own reason', async () => {
@@ -165,6 +178,8 @@ test('agreeing oracles: every row expected is written, each node with its own re
   for (const id of ['soonest', 'second-opinion']) {
     assert.equal(count(rows, id, 'agrees') + count(rows, id, 'not_applicable'), plans.length, id);
     assert.ok(count(rows, id, 'not_applicable') >= 1, `a plan with no effect asks ${id}`);
+    assert.deepEqual(rowOf(rows, id, 'away-for-a-while.plan.json').failures[0],
+      ADAPTERS[id].asks(readJson(path.join(root, 'fixtures/plans/away-for-a-while.plan.json'))));
   }
   assert.ok(rows.filter((r) => r.node === 'routes').every((r) => r.verdict === 'not_run'
     && /names none of the answers/.test(r.failures[0])));
@@ -242,6 +257,24 @@ test('an effect left out of the least times is judged unreachable', async () => 
   const smooth = rows.filter((r) => r.algorithm === 'one-euro-filter');
   assert.ok(smooth.length > 0 && smooth.every((r) => r.fixture.startsWith('fixtures/safety/')
     && /^no adapter reads node \S+'s answer yet/.test(r.failures[0])));
+});
+
+test('through the engine, both contradictions read not run, never not applicable', async () => {
+  const trees = { oracles: { dijkstra: dijkstra(null) }, capabilities: [DIJKSTRA_CAP] };
+  const silent = await judge(trees, { ask: changed((x) => { x.soonest = []; }) });
+  const asked = rowOf(silent.rows, 'second-opinion', 'journalist.plan.json');
+  assert.deepEqual([asked.verdict, asked.failures],
+    ['not_run', ['the adapter judged nothing although the fixture asks']]);
+  const effectless = readJson(path.join(ROOT, 'fixtures/plans/away-for-a-while.plan.json'));
+  const borrowed = engine({ op: 'validate', plan: journalist }).inferred.soonest;
+  const invented = await judge(trees, {
+    ask: changed((x) => { if (!x.soonest.length) x.soonest = borrowed; }),
+  });
+  const row = rowOf(invented.rows, 'soonest', 'away-for-a-while.plan.json');
+  assert.equal(row.verdict, 'not_run');
+  assert.match(row.failures[0],
+    /^the plan has no effect, so it has no least time, yet the adapter judged \d+ question/);
+  assert.equal(effectless.nodes.some((n) => n.spec.type === 'action'), false);
 });
 
 test('an architecture that names no algorithm is refused, never judged as empty', async () => {

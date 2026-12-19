@@ -5,8 +5,8 @@
 // gf_wasm.wasm, as the site runs it), hands the same question to the package's oracle
 // (src/contract/<algorithm>.mjs of an AlgoGlyph checkout at the revision Cargo.toml pins) and
 // writes one row: agrees, disagrees, not_run with the reason, or not_applicable when the fixture
-// asks the node nothing. The rows expected are derived (nodes × fixtures), so a node nothing can
-// judge yet reads not_run, never absent.
+// itself asks the node nothing (read from the fixture before the adapter runs). The rows expected
+// are derived (nodes × fixtures), so a node nothing can judge yet reads not_run, never absent.
 //
 //   node scripts/algoglyph-conformance.mjs --algoglyph <checkout> [--wasm <file>] [--site <dir>]
 //     [--out <file>]
@@ -60,6 +60,9 @@ export function digraphOf(plan) {
   return { vertices: plan.nodes.length, edges };
 }
 
+/** Whether a plan holds an effect: the one thing least time and its second opinion are asked of. */
+const hasEffect = (plan) => plan.nodes.some((n) => n.spec.type === 'action');
+
 /** The least-time answer of one soonest entry, in the form AlgoGlyph's Dijkstra answers. */
 const found = (s) => ({
   status: 'found', cost: seconds(s.at_least), path: s.route.map((r) => r.node),
@@ -92,6 +95,7 @@ export const ADAPTERS = {
   // certificate and an independent Kahn: a forward order of every step, no cycle reported.
   order: {
     fixtures: plans,
+    asks: (plan) => (plan.nodes.length ? null : 'the plan has no step to order'),
     judge({ plan, report, oracle }) {
       const input = digraphOf(plan);
       const at = new Map(plan.nodes.map((n, i) => [n.id, i]));
@@ -109,6 +113,7 @@ export const ADAPTERS = {
   // schedule cannot reach at all.
   soonest: {
     fixtures: plans,
+    asks: (plan) => (hasEffect(plan) ? null : 'the plan has no effect, so it has no least time'),
     judge({ plan, report, oracle }) {
       const { soonest, waits } = report.inferred;
       const start = plan.nodes.find((n) => n.spec.type === 'schedule').id;
@@ -136,6 +141,7 @@ export const ADAPTERS = {
   // own answer is the one the certificate accepts.
   'second-opinion': {
     fixtures: plans,
+    asks: (plan) => (hasEffect(plan) ? null : 'the plan has no effect to ask a second opinion of'),
     async judge({ plan, oracle, tools, capabilities }) {
       const { soonest } = await tools.call('validate_plan', { plan });
       const failures = [];
@@ -170,15 +176,25 @@ function fixturesOf(node, root) {
   return node.source?.includes('/safety/') ? sessions(root) : plans(root);
 }
 
-/** One row's verdict from its adapter's result. */
-export function verdictOf({ checks, failures }) {
-  if (failures.length) return { verdict: checks ? 'disagrees' : 'not_run', checks, failures };
-  // A fixture that asks the node nothing (a plan with no effect has no least time) is not a
-  // gap, and is said apart from a node nobody could judge.
-  if (!checks) {
-    return { verdict: 'not_applicable', checks, failures: ['the fixture asks this node nothing'] };
+/**
+ * One row's verdict from its adapter's result and from `nothing`: the reason the fixture asks the
+ * node nothing, read from the fixture alone before the adapter runs (null when it asks). An
+ * adapter that judged nothing is never taken for a fixture that asks nothing: either
+ * contradiction is not_run, with what contradicts what.
+ */
+export function verdictOf({ checks, failures }, nothing) {
+  const notRun = (why) => ({ verdict: 'not_run', checks: 0, failures: [why] });
+  if (nothing) {
+    if (checks || failures.length) {
+      return notRun(`${nothing}, yet the adapter judged ${checks} question(s)`);
+    }
+    return { verdict: 'not_applicable', checks: 0, failures: [nothing] };
   }
-  return { verdict: 'agrees', checks, failures };
+  if (!checks) {
+    return failures.length ? { verdict: 'not_run', checks: 0, failures }
+      : notRun('the adapter judged nothing although the fixture asks');
+  }
+  return { verdict: failures.length ? 'disagrees' : 'agrees', checks, failures };
 }
 
 /** Rows for every (node, fixture), judged where an adapter and an oracle exist. */
@@ -224,7 +240,7 @@ export async function conformance({ root = ROOT, algoglyph, engine, registry }) 
         } catch (e) {
           result = { checks: 0, failures: [`the adapter could not read the answer: ${e.message}`] };
         }
-        rows.push({ ...row, ...verdictOf(result) });
+        rows.push({ ...row, ...verdictOf(result, adapter.asks(plan)) });
       }
     }
   }
