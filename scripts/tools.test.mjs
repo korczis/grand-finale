@@ -9,7 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { ContractError, ToolError, problems, toolbox } from '../site/static/js/gf-tools.js';
+import { ContractError, ToolError, engineRequest, problems, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
 import { open, session } from './mcp-server.mjs';
 
@@ -297,4 +297,9 @@ test('the compiled output checks are current and import nothing', async () => {
   const mod = await import(path.join(ROOT, OUT));
   assert.deepEqual(Object.keys(mod.SCHEMAS).sort(), declared().map((t) => t.name).sort());
   for (const t of declared()) assert.equal(typeof mod[t.name], 'function', t.name);
+});
+
+test('the engine gets the operation that was checked, whatever the request carries', () => {
+  assert.deepEqual(engineRequest('validate', { op: 'sign_test', plan: 'p' }), { op: 'validate', plan: 'p' });
+  assert.deepEqual(engineRequest('simulate', undefined), { op: 'simulate' });
 });
