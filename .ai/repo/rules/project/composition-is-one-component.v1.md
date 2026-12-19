@@ -49,12 +49,13 @@ the drawing's own text version was a third copy of the same parts and connection
    model with parts implements `topology::Topology` (`Arch`, `Sim`, `nav::Diagram`,
    `runs::Flowchart`); naming `gen/graph/` or calling `graph::project` anywhere else in xtask is
    refused by its unit tests.
-4. **The compact view first, chosen by data.** A figure a player, the editor or the walk with
-   one's own keys moves along (`Use::Played`) opens on the drawing, where the step is shown. A
-   figure that explains what a mechanism is made of (`Use::Explains`) opens on the table when its
-   parts come from files of their own, since only the table puts each part's source beside its
-   connections, and on the drawing when they do not, since the drawing then says all the table
-   would in the least space.
+4. **The drawing first, the lists a choice away, chosen by data.** A figure whose parts connect
+   opens on the drawing (Cytoscape.js laid out by ELK, drawn everywhere by the owner's order of
+   2026-12-18): it says how the parts connect in the least height (the plan model at 1280 px: the
+   drawing 393 px, its table 564 px, the old drawing with its list 1664 px). The tree and the
+   table are one choice away, and a player's figure marks the current step in all three. A
+   figure whose parts have no connection at all opens on the table, since a drawing of parts with
+   nothing between them says nothing a list would not.
 5. **A status once.** A status every part shares is said once, above the views; otherwise the
    status most parts have is said there and a part says its own only where it differs.
 6. **Kept in the address.** The view is kept in the URL under the figure's own key (`?part=`,

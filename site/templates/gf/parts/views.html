@@ -5,9 +5,9 @@
 {%- set v_of = v_for | default(value="") %}
 {%- if v_of %}{% set v_pre = v_of ~ "-" %}{% set v_all = c_views %}{% set v_name = "parts_view_" %}{% set v_say = trans(key="parts_views", lang=lang) %}
 {%- else %}{% set v_pre = "" %}{% set v_all = ex.views %}{% set v_name = "view_" %}{% set v_say = trans(key="views_label", lang=lang) %}{% endif %}
-<div class="{% if v_of %}flex items-center gap-2{% else %}border-b border-default pb-3{% endif %}" x-cloak x-show="views.length">
+<div class="{% if v_of %}flex w-full items-center gap-2 md:w-auto{% else %}border-b border-default pb-3{% endif %}" x-cloak x-show="views.length">
   <label class="{% if v_of %}shrink-0 text-base text-body{% else %}mb-1 block text-sm font-medium text-heading{% endif %} md:hidden" for="{{ v_pre }}view-select">{{ v_say }}</label>
-  <select id="{{ v_pre }}view-select" class="block min-h-11 {% if v_of %}min-w-0 flex-1{% else %}w-full{% endif %} rounded-base border border-default bg-neutral-primary px-3 text-base text-heading focus:border-brand focus:ring-brand md:hidden" @change="look($event.target.value)" data-view-select>
+  <select id="{{ v_pre }}view-select" class="block min-h-11 {% if v_of %}min-w-0 flex-1{% else %}w-full{% endif %} rounded-base border border-default bg-neutral-primary ps-3 pe-10 text-base text-heading focus:border-brand focus:ring-brand md:hidden" @change="look($event.target.value)" data-view-select>
     {%- for v in v_all %}<option value="{{ v }}" :selected="view === '{{ v }}'">{{ trans(key=v_name ~ v, lang=lang) }}</option>{% endfor %}
   </select>
   <div role="tablist" aria-label="{{ v_say }}" class="hidden {% if v_of %}gap-0.5 rounded-base border border-default bg-neutral-primary p-0.5{% else %}flex-wrap gap-2{% endif %} md:flex" @keydown="tab($event)" x-ref="tabs">

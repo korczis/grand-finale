@@ -100,7 +100,7 @@
     "role": "explains",
     "shared": true,
     "status": "implemented",
-    "view": "table",
+    "view": "graph",
     "views": [
       "graph",
       "tree",

@@ -45,7 +45,7 @@
     "role": "explains",
     "shared": false,
     "status": "implemented",
-    "view": "table",
+    "view": "graph",
     "views": [
       "graph",
       "tree",

@@ -17,15 +17,14 @@ use std::path::Path;
 /// its connections nested under it, and one row a part with its source and connections inline.
 pub const VIEWS: [&str; 3] = ["graph", "tree", "table"];
 
-/// How a page uses its figure, which decides the view a reader sees first.
+/// How a page uses its figure: a played figure's tree and table mark the part the current step is
+/// on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Use {
     /// A player, the plan editor or the walk with one's own keys moves along the drawing: the
-    /// current step and every edit are shown there, so the figure opens on the drawing.
+    /// current step and every edit are shown there.
     Played,
-    /// The figure says what a mechanism is made of. When its parts come from files of their own,
-    /// it opens on the table, the one view that puts each part's source beside its connections;
-    /// otherwise the drawing says everything the table would, in the least space.
+    /// The figure says what a mechanism is made of.
     Explains,
 }
 
@@ -129,10 +128,13 @@ pub fn figure(
     } else {
         String::new()
     };
-    let own = !files.is_empty() && file.is_empty();
-    let view = match role {
-        Use::Explains if own => "table",
-        _ => "graph",
+    // The drawing says how the parts connect in the least height (the plan model at 1280 px: the
+    // drawing 393 px, its table 564 px), and graphs are drawn everywhere; the tree and the table are
+    // a choice away. Parts with no connection at all are a list, which the table says better.
+    let view = if edges.is_empty() && !nodes.is_empty() {
+        "table"
+    } else {
+        "graph"
     };
     json!({
         "views": VIEWS,
@@ -254,17 +256,19 @@ mod tests {
     }
 
     #[test]
-    fn parts_from_files_of_their_own_open_on_the_table() {
+    fn connected_parts_open_on_the_drawing_and_a_list_on_the_table() {
         let own = drawn(vec![part("a", "s", "a.rs"), part("b", "s", "b.rs")], 1);
-        assert_eq!(fig(&own, Use::Explains)["view"], "table");
+        assert_eq!(fig(&own, Use::Explains)["view"], "graph");
         assert_eq!(fig(&own, Use::Explains)["file"], "");
-        // The same parts on a player open on the drawing the step moves along.
         assert_eq!(fig(&own, Use::Played)["view"], "graph");
         assert_eq!(fig(&own, Use::Played)["role"], "played");
         assert_eq!(fig(&own, Use::Explains)["role"], "explains");
-        // Without sources the drawing says everything the table would.
         let bare = drawn(vec![part("a", "s", ""), part("b", "s", "")], 1);
         assert_eq!(fig(&bare, Use::Explains)["view"], "graph");
+        // Parts with nothing between them are a list.
+        let list = drawn(vec![part("a", "s", "a.rs"), part("b", "s", "b.rs")], 0);
+        assert_eq!(fig(&list, Use::Explains)["view"], "table");
+        assert_eq!(fig(&list, Use::Played)["view"], "table");
     }
 
     #[test]
@@ -279,12 +283,9 @@ mod tests {
         let f = fig(&plan, Use::Explains);
         assert_eq!(f["file"], "p.plan.json");
         assert_eq!(f["file_url"], "https://x/p.plan.json");
-        // One file named by every part is the figure's, so nothing is left for a table column.
-        assert_eq!(f["view"], "graph");
         // A part without a file of its own keeps the file from being the figure's.
         let some = drawn(vec![part("a", "s", "a.rs"), part("b", "s", "")], 1);
         assert_eq!(fig(&some, Use::Explains)["file"], "");
-        assert_eq!(fig(&some, Use::Explains)["view"], "table");
     }
 
     #[test]

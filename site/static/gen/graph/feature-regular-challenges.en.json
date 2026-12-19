@@ -69,7 +69,7 @@
     "role": "explains",
     "shared": false,
     "status": "simulated",
-    "view": "table",
+    "view": "graph",
     "views": [
       "graph",
       "tree",

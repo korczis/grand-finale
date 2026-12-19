@@ -1,0 +1,17 @@
+{#- The head of a figure of parts (gf/parts/composition.html, rule
+    project.composition-is-one-component): its counts, the status its parts share, the one file
+    they come from, its data and its view switch. A played figure carries it under its views, so
+    the drawing keeps the screen's height for the steps (`c_under`). -#}
+<div class="{% if c_under %}mt-3{% else %}mb-3{% endif %} flex flex-wrap items-center justify-between gap-x-4 gap-y-1" data-composition-head>
+  <p class="flex flex-wrap items-center gap-x-3 text-base text-body sm:text-sm" data-composition-summary>
+    <span>{{ trans(key="parts_count", lang=lang) }}: <strong class="font-semibold text-heading" data-parts-count>{{ f.parts }}</strong> · {{ trans(key="parts_links", lang=lang) }}: <strong class="font-semibold text-heading" data-links-count>{{ f.links }}</strong></span>
+    {%- if f.status %}
+    <span class="inline-flex flex-wrap items-center gap-1.5" data-shared="{{ f.shared }}">{% if f.shared %}{{ trans(key="parts_all", lang=lang) }}{% else %}{{ trans(key="parts_unless", lang=lang) }}{% endif %}: {% set st = f.status %}{% set stl = f.labels[f.status] %}{% include "gf/parts/status.html" %}</span>
+    {%- endif %}
+    {%- if f.file %}
+    <span>{{ trans(key="parts_source", lang=lang) }}: <a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ f.file_url }}" title="{{ f.file }}" data-parts-file>{{ f.file | split(pat="/") | last }}</a></span>
+    {%- endif %}
+    <a class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline" href="{{ base }}{{ g_src }}" data-graph-json>{{ trans(key="arch_data", lang=lang) }}</a>
+  </p>
+  {%- set v_for = c_me %}{% include "gf/parts/views.html" %}{% set v_for = "" %}
+</div>

@@ -16,6 +16,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
 | [composition.html](composition.html) | What a thing consists of and how its parts connect (rule project.composition-is-one-component, I0237; component gfParts in js/gf-views.js): one compact figure with three views of one grand-finale.graph/v1 projection, and the only template that includes gf/parts/graph.html or lists a projection's parts and connections. |
+| [composition_head.html](composition_head.html) | The head of a figure of parts (gf/parts/composition.html, rule project.composition-is-one-component): its counts, the status its parts share, the one file they come from, its data and its view switch. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
