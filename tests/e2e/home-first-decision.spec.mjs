@@ -1,5 +1,5 @@
 // The home page is built around a visitor's first decision (I0432, an external review of
-// 2026-12-19 and the owner's decision of the same day, ADR 0020): the hero plays one prepared run;
+// 2026-12-19 and the owner's decision of the same day, ADR 0022): the hero plays one prepared run;
 // the demonstration shows the same plan ending three ways; how it works comes before the catalogue
 // of stories; three needs start a visitor and narrow the catalogue; the next step is a pilot asked
 // for on GitHub, and the page collects nothing. Every count and target here is read from the

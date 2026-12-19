@@ -116,7 +116,7 @@ use_cases = ["late-reply", "no-node-agreement", "confidential-bundle", "planned-
 [trust]
 faq = ["ready", "death", "data", "hosting"]
 
-# The pilot request (owner decision 2026-12-19, ADR 0020): a public issue form on GitHub, written by
+# The pilot request (owner decision 2026-12-19, ADR 0022): a public issue form on GitHub, written by
 # `cargo xtask gen` from this table and the needs above into .github/ISSUE_TEMPLATE/pilot.yml (en)
 # and pilot-cs.yml (cs). The site itself has no form and collects nothing.
 [pilot]

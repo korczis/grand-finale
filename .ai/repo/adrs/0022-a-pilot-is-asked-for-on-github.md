@@ -1,6 +1,6 @@
 ---
 schema: adr/v1
-id: adr-0020
+id: adr-0022
 kind: adr
 title: "A future customer's next step is a pilot asked for on GitHub, and the site still collects nothing"
 status: accepted
