@@ -27,8 +27,23 @@
 
 <section id="view-story" data-view="story" x-show="view === 'story'" :role="'tabpanel'" aria-labelledby="view-story-h" class="mt-6">
   <h2 id="view-story-h" class="gf-h2">{{ trans(key="view_story", lang=lang) }}</h2>
+  {%- if ex.defense is defined %}
+  {#- A defensive use case shows its editorial photograph (registry/images/manifest.toml, its focal
+      point from the manifest) beside the story, below the page's head: an invented scene. -#}
+  <div class="mt-4 grid items-start gap-6 lg:grid-cols-2">
+    <div>
+  {%- endif %}
   <p class="mt-4 text-lg leading-relaxed text-body" data-paragraph>{{ ex.story.paragraph }}</p>
   <p class="mt-4"><a href="#view-a4" @click.prevent="look('a4')" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-a4>{{ trans(key="story_open_a4", lang=lang) }} →</a></p>
+  {%- if ex.defense is defined %}
+    </div>
+    <figure class="mt-4" data-defense-photo="{{ ex.defense.photo }}">
+      {%- set photo_id = ex.defense.photo %}{% set photo_slot = "hero" %}{% set photo_first = true %}{% set photo_class = "aspect-[4/3] w-full rounded-base object-cover" %}{% include "gf/parts/photo.html" %}
+      {%- set shots = load_data(path="static/data/images.json") %}
+      <figcaption class="mt-2 text-sm text-body-subtle">{{ shots.assets[ex.defense.photo].caption[lang] }}</figcaption>
+    </figure>
+  </div>
+  {%- endif %}
   <div class="mt-6 grid gap-6 md:grid-cols-2">
     <section class="gf-panel" aria-labelledby="sit"><h3 id="sit" class="font-semibold text-heading">{{ trans(key="situation", lang=lang) }}</h3><p class="mt-2 text-body">{{ ex.situation }}</p></section>
     <section class="gf-panel" aria-labelledby="out"><h3 id="out" class="font-semibold text-heading">{{ trans(key="outcome", lang=lang) }}</h3><p class="mt-2 text-body">{{ ex.outcome | markdown(inline=true) | safe }}</p></section>

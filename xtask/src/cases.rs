@@ -82,6 +82,11 @@ pub fn path_taken(t: &Trace) -> Value {
 
 /// The result of the last cycle the trace holds.
 pub fn ending(t: &Trace) -> String {
+    // A duress reply's sealed track is what such a run is about (ADR 0019 §3): the principal's own
+    // cycle closes as after a confirmation, and the defense block shows that view beside it.
+    if let Some(d) = &t.duress {
+        return d.cycle.result.clone();
+    }
     t.cycles
         .last()
         .map(|c| c.result.clone())

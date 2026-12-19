@@ -19,7 +19,7 @@
 </section>
 
 <section class="gf-panel gf-section" id="editor" aria-labelledby="editor-h"
-  x-data="gfEditor('{{ base }}', {{ ex.items | json_encode() }})">
+  x-data="gfEditor('{{ base }}', {{ ex.branches | json_encode() }})">
   <h2 id="editor-h" class="gf-h2">{{ trans(key="editor", lang=lang) }}</h2>
   <p class="mt-2 text-body">{{ trans(key="editor_hint", lang=lang) }}</p>
   <p class="gf-card mt-3 bg-neutral-primary-soft text-base text-body" x-cloak x-show="template" data-editor="template">{{ trans(key="editor_template", lang=lang) }}: <a class="font-medium text-fg-brand hover:underline" :href="template && '{{ base }}' + template.path" x-text="template && template.title"></a></p>

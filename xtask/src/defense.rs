@@ -33,6 +33,10 @@ pub struct Defense {
     pub photo: String,
     /// The scenario whose run must end without an effect (a forgery, an unknown, a stand-down).
     pub refused: String,
+    /// Further pinned runs of the same plan the page shows as their own rows (an answered
+    /// checkpoint, an unclear delivery): each must run, and none may repeat another run.
+    #[serde(default)]
+    pub also: Vec<String>,
 }
 
 /// The four groups of the navigation. An operational outage is never a sign of a physical attack,
@@ -214,12 +218,51 @@ pub fn status(sim: Option<&Sim>, refused: Option<&Sim>) -> &'static str {
     }
 }
 
+/// What the principal's own device shows at the end of a run: the plan's state, or the result of
+/// the cycle it has just closed. A duress reply's sealed track is not part of it (ADR 0019 §3).
+pub fn principal_view(sim: &Sim) -> String {
+    let t = &sim.trace;
+    match (t.status.state.as_str(), t.cycles.last()) {
+        ("awaiting", None) => "scheduled".into(),
+        ("awaiting", Some(c)) if c.closed_at.is_some() => c.result.clone(),
+        (s, _) => s.into(),
+    }
+}
+
+/// A duress reply's sealed track, when the run opened one: what the principal sees beside where
+/// the track ends, each with its words. Honest by construction: both come from the trace.
+fn track(sim: &Sim, ui: &dyn Fn(&str) -> String) -> Value {
+    match &sim.trace.duress {
+        None => Value::Null,
+        Some(d) => {
+            let seen = principal_view(sim);
+            let end = crate::site::ended_word(sim);
+            json!({
+                "principal": seen, "principal_label": ui(&format!("case_end_{seen}")),
+                "end": end, "end_label": ui(&format!("case_end_{end}")),
+                "result": d.cycle.result,
+            })
+        }
+    }
+}
+
+/// One pinned run as a row: its scenario, its title, how it ended, its sealed track, and the
+/// address of the plan editor (`editor`) that replays it in the browser with the same engine.
+fn row(sim: &Sim, editor: &str, ui: &dyn Fn(&str) -> String) -> Value {
+    let end = crate::site::ended_word(sim);
+    json!({"scenario": sim.scenario, "title": ui(&format!("case_{}", sim.scenario)),
+           "ended": end, "ended_label": ui(&format!("case_end_{end}")), "track": track(sim, ui),
+           "open": format!("{editor}?template={}#editor", sim.scenario)})
+}
+
 /// What the page shows of the defense: every fact derived, the words from the registry.
 pub fn page(
     d: &Defense,
     t: &DefenseText,
     sim: &Sim,
     refused: Option<&Sim>,
+    also: &[&Sim],
+    editor: &str,
     ui: &dyn Fn(&str) -> String,
 ) -> Value {
     let plan = &sim.plan_json;
@@ -259,7 +302,10 @@ pub fn page(
         "status_label": ui(&format!("status_{st}")),
         "adapters": live_adapters(plan),
         "ended": crate::site::ended_word(sim),
-        "refused_run": refused.map(|r| json!({"scenario": r.scenario, "ended": crate::site::ended_word(r)})),
+        "ended_label": ui(&format!("case_end_{}", crate::site::ended_word(sim))),
+        "track": track(sim, ui),
+        "refused_run": refused.map(|r| row(r, editor, ui)),
+        "also": also.iter().map(|s| row(s, editor, ui)).collect::<Vec<_>>(),
         "photo": d.photo,
     })
 }
@@ -327,9 +373,189 @@ pub fn problems(
         if d.refused == *scenario {
             p.push(format!("{at}: the refused run is the run itself"));
         }
+        for (i, a) in d.also.iter().enumerate() {
+            if !sims.contains_key(a) {
+                p.push(format!("{at}: further run '{a}' does not run"));
+            }
+            if a == *scenario || *a == d.refused || d.also[..i].contains(a) {
+                p.push(format!("{at}: further run '{a}' repeats a run the page already shows"));
+            }
+        }
         if let Some(why) = photo_ready(&d.photo) {
             p.push(format!("{at}: photograph '{}': {why}", d.photo));
         }
     }
     p
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeMap;
+    use std::path::Path;
+
+    fn sim(id: &str) -> Sim {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        super::super::simulate(&root, id).unwrap()
+    }
+
+    fn ui(key: &str) -> String {
+        format!("<{key}>")
+    }
+
+    fn block(extra: &str) -> Defense {
+        let text = format!(
+            "code = \"D01\"\ngroup = \"personal_protection\"\npurpose = \"bundle_handover\"\n\
+             trigger = \"duress_reply\"\nphoto = \"defense-blackmail\"\n\
+             refused = \"defense-blackmail-refused\"\n{extra}"
+        );
+        toml::from_str(&text).unwrap()
+    }
+
+    fn words() -> DefenseText {
+        DefenseText {
+            trigger: "t".into(),
+            evidence: vec!["e".into()],
+            refused: "r".into(),
+            unknown: "u".into(),
+            recovery: "c".into(),
+            withheld: vec!["w".into()],
+        }
+    }
+
+    #[test]
+    fn every_kind_has_its_key() {
+        for g in [Group::PersonalProtection, Group::Evidence, Group::Identity, Group::Resilience] {
+            assert!(!group_key(g).is_empty());
+        }
+        let purposes = [
+            (Purpose::PrivateHelp, "private_help"),
+            (Purpose::EvidenceCustody, "evidence_custody"),
+            (Purpose::BundleHandover, "bundle_handover"),
+            (Purpose::PermissionLimit, "permission_limit"),
+            (Purpose::Publication, "publication"),
+        ];
+        for (p, k) in purposes {
+            assert_eq!(purpose_key(p), k);
+        }
+        let triggers = [
+            (Trigger::DuressReply, "duress_reply"),
+            (Trigger::OwnSignal, "own_signal"),
+            (Trigger::Attestation, "attestation"),
+            (Trigger::MissedWindow, "missed_window"),
+            (Trigger::Revocation, "revocation"),
+            (Trigger::Outage, "outage"),
+            (Trigger::Approval, "approval"),
+        ];
+        for (t, k) in triggers {
+            assert_eq!(trigger_key(t), k);
+        }
+        assert_eq!(class(&json!({"type": "safety_notice"})), "A");
+        assert_eq!(class(&json!({"type": "simulated_publish"})), "D");
+        assert_eq!(class(&json!({"type": "simulated_notify"})), "C");
+        assert_eq!(class(&json!({"type": "other"})), "?");
+    }
+
+    #[test]
+    fn a_duress_run_shows_what_the_device_shows_beside_where_its_track_ends() {
+        let s = sim("defense-blackmail");
+        // The principal's own cycle closes as after a confirmation; the sealed track hands over.
+        assert_eq!(principal_view(&s), "confirmed");
+        let t = track(&s, &ui);
+        assert_eq!(t["principal"], "confirmed");
+        assert_eq!(t["principal_label"], "<case_end_confirmed>");
+        assert_eq!(t["end"], "effected");
+        assert_eq!(t["result"], "effected");
+        // A run without a duress reply has no track.
+        assert_eq!(track(&sim("defense-blackmail-refused"), &ui), Value::Null);
+    }
+
+    #[test]
+    fn the_principal_view_names_a_paused_or_unstarted_plan() {
+        let refused = sim("defense-blackmail-refused");
+        assert_eq!(principal_view(&refused), refused.trace.status.state);
+        let mut before = sim("defense-blackmail");
+        before.trace.cycles.clear();
+        before.trace.status.state = "awaiting".into();
+        assert_eq!(principal_view(&before), "scheduled");
+    }
+
+    #[test]
+    fn the_page_carries_the_refused_run_and_every_further_run_with_its_editor_link() {
+        let (s, r) = (sim("defense-provider-blocked"), sim("defense-provider-blocked-refused"));
+        let also = sim("defense-provider-blocked-unclear");
+        let d = block("also = [\"defense-provider-blocked-unclear\"]");
+        let p = page(&d, &words(), &s, Some(&r), &[&also], "simulace/", &ui);
+        assert_eq!(p["code"], "D01");
+        assert_eq!(p["refused_run"]["scenario"], "defense-provider-blocked-refused");
+        assert_eq!(p["refused_run"]["title"], "<case_defense-provider-blocked-refused>");
+        assert_eq!(
+            p["refused_run"]["open"],
+            "simulace/?template=defense-provider-blocked-refused#editor"
+        );
+        assert_ne!(p["refused_run"]["ended"], "effected");
+        assert_eq!(p["also"][0]["scenario"], "defense-provider-blocked-unclear");
+        assert_eq!(p["also"][0]["open"], "simulace/?template=defense-provider-blocked-unclear#editor");
+        assert_eq!(p["track"], Value::Null);
+        assert_eq!(p["effects"][0]["class"], "C");
+        assert!(p["adapters"].as_array().unwrap().iter().any(|a| a["id"] == "action.encrypted_bundle"));
+        assert_eq!(p["status"], "simulated");
+        // Without a refused run the page names none, and the status is only proposed.
+        let p = page(&d, &words(), &s, None, &[], "x/", &ui);
+        assert_eq!(p["refused_run"], Value::Null);
+        assert_eq!(p["status"], "proposed");
+    }
+
+    #[test]
+    fn a_further_run_that_does_not_run_or_repeats_a_run_is_refused() {
+        let mut sims = BTreeMap::new();
+        for id in ["defense-blackmail", "defense-blackmail-refused"] {
+            sims.insert(id.to_string(), sim(id));
+        }
+        let t = words();
+        let probs = |d: &Defense| {
+            problems(&[("blackmail", "defense-blackmail", d, [Some(&t), Some(&t)])], &sims, &|_| None)
+        };
+        assert_eq!(probs(&block("")), Vec::<String>::new());
+        let p = probs(&block("also = [\"nowhere\", \"defense-blackmail\", \"defense-blackmail-refused\"]"));
+        assert!(p.iter().any(|x| x.contains("'nowhere' does not run")), "{p:?}");
+        assert_eq!(p.iter().filter(|x| x.contains("repeats a run")).count(), 2, "{p:?}");
+        let p = probs(&block("also = [\"nowhere\", \"nowhere\"]"));
+        assert!(p.iter().any(|x| x.contains("repeats a run")), "{p:?}");
+    }
+
+    #[test]
+    fn the_family_refuses_gaps_missing_words_and_a_refused_run_with_an_effect() {
+        let mut sims = BTreeMap::new();
+        for id in ["defense-blackmail", "defense-blackmail-refused"] {
+            sims.insert(id.to_string(), sim(id));
+        }
+        let mut d = block("");
+        d.code = "D02".into();
+        let mut empty = words();
+        empty.trigger = " ".into();
+        empty.evidence.clear();
+        empty.withheld.clear();
+        let t = words();
+        let p = problems(&[("blackmail", "defense-blackmail", &d, [Some(&empty), None])], &sims, &|_| {
+            Some("not ready".into())
+        });
+        for want in ["without a gap", "no en.defense", "trigger is empty", "lists no evidence", "nothing is kept back", "not ready"] {
+            assert!(p.iter().any(|x| x.contains(want)), "{want}: {p:?}");
+        }
+        let mut uneven = words();
+        uneven.evidence.push("more".into());
+        let mut d = block("");
+        d.refused = "defense-blackmail".into();
+        let p = problems(&[("blackmail", "defense-blackmail", &d, [Some(&t), Some(&uneven)])], &sims, &|_| None);
+        assert!(p.iter().any(|x| x.contains("different number")), "{p:?}");
+        assert!(p.iter().any(|x| x.contains("ended in an effect")), "{p:?}");
+        assert!(p.iter().any(|x| x.contains("the run itself")), "{p:?}");
+        let p = problems(&[("blackmail", "missing", &block(""), [Some(&t), Some(&t)])], &sims, &|_| None);
+        assert!(p.iter().any(|x| x.contains("does not run")), "{p:?}");
+        let mut d = block("");
+        d.refused = "missing".into();
+        let p = problems(&[("blackmail", "defense-blackmail", &d, [Some(&t), Some(&t)])], &sims, &|_| None);
+        assert!(p.iter().any(|x| x.contains("refused scenario 'missing' does not run")), "{p:?}");
+    }
 }

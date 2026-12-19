@@ -223,6 +223,7 @@ fn ran(ctx: &Ctx, verdict: &'static str, e: &Example) -> Result<Ran, String> {
         with: &e.with,
         until: e.until.as_deref(),
         coordinators: None,
+        delivery: None,
         policy: e.policy.as_ref(),
         unsigned: e.unsigned,
         expect: None,

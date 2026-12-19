@@ -2405,6 +2405,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         // Use cases and their simulations.
         let mut items = Vec::new();
         let mut sim_items = Vec::new();
+        // The editor's branches: every simulation, and the further pinned runs of a defensive use
+        // case (its refused run and the rows it adds), so a link opens each in the browser engine.
+        let mut branches = Vec::new();
         for (w, u) in reg.use_cases.iter().enumerate() {
             let t = u.get(lang);
             let s = slug(lang, &u.slug_cs, &u.slug_en);
@@ -2473,7 +2476,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             if let (Some(d), Some(dt)) = (&u.defense, &t.defense) {
                 let refused = ctx.sims.get(&d.refused);
                 let sim = &ctx.sims[&u.scenario];
-                extra.insert("defense".into(), defense::page(d, dt, sim, refused, &ui));
+                let also: Vec<&Sim> = d.also.iter().filter_map(|a| ctx.sims.get(a)).collect();
+                // Each further run opens in the plan editor, which replays it with the same engine.
+                let editor = route(Kind::Simulate, lang, None);
+                let block = defense::page(d, dt, sim, refused, &also, &editor, &ui);
+                extra.insert("defense".into(), block);
             }
             extra.insert(
                 "moments".into(),
@@ -2518,6 +2525,13 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                                   "scenario": u.scenario, "plan": summary["plan"], "state": summary["state"],
                                   "state_label": summary["state_label"]}),
             );
+            branches.push(sim_items[sim_items.len() - 1].clone());
+            for extra in u.defense.iter().flat_map(|d| std::iter::once(&d.refused).chain(&d.also)) {
+                if let Some(x) = ctx.sims.get(extra) {
+                    branches.push(json!({"title": ui(&format!("case_{extra}")), "path": path,
+                                         "scenario": extra, "plan": x.plan.id}));
+                }
+            }
             pages.push(Page {
                 kind: Kind::UseCase,
                 lang: lang.into(),
@@ -2646,6 +2660,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 home.clone(),
             );
             p.template = "gf/simulate.html";
+            p.extra.insert("branches".into(), json!(branches));
             // The editor's drawing before the engine loads: the reference plan it opens with.
             p.extra.insert(
                 "graph_src".into(),
@@ -3401,6 +3416,27 @@ fn source_problems(q: &Faq, all: &articles::Articles) -> Vec<String> {
         }
         let wrong = |to| format!("faq '{}' ({lang}): links unknown '{to}'", q.id);
         out.extend(unknown.into_iter().map(wrong));
+    }
+    out
+}
+
+/// The social crop of every ready photograph of registry/images/manifest.toml, by asset id: the
+/// file under site/static a card lays on its right half.
+fn social_photos(root: &Path) -> BTreeMap<String, String> {
+    let manifest: Value = std::fs::read_to_string(root.join("registry/images/manifest.toml"))
+        .ok()
+        .and_then(|t| toml::from_str::<toml::Value>(&t).ok())
+        .and_then(|v| serde_json::to_value(v).ok())
+        .unwrap_or(Value::Null);
+    let mut out = BTreeMap::new();
+    for a in manifest["asset"].as_array().into_iter().flatten() {
+        if a["status"] != "ready" {
+            continue;
+        }
+        let social = a["variant"].as_array().into_iter().flatten().find(|v| v["slot"] == "social");
+        if let (Some(id), Some(path)) = (a["asset_id"].as_str(), social.and_then(|v| v["path"].as_str())) {
+            out.insert(id.to_string(), path.trim_start_matches("site/static/").to_string());
+        }
     }
     out
 }
@@ -4565,6 +4601,10 @@ pub fn cards(root: &Path) -> Result<usize, String> {
     let guide = catalog::people(&reg)?;
     let mut n = 0;
     let dir = root.join("site/static/social");
+    // A defensive use case's cards show its own editorial photograph, in the manifest's social
+    // crop (registry/images/style.toml: 600x630, laid at data-left=600).
+    let socials = social_photos(root);
+    let own_photo: std::cell::RefCell<Option<String>> = std::cell::RefCell::new(None);
     let mut write = |lang: &str,
                      name: &str,
                      kicker: &str,
@@ -4591,7 +4631,10 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         }
         let d = dir.join(lang);
         std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
-        let photo = if name == "page-home" {
+        let own = own_photo.borrow_mut().take();
+        let photo = if let Some(file) = own {
+            Some(svg::Photo { file, left: 600 })
+        } else if name == "page-home" {
             Some(svg::Photo {
                 file: HERO.into(),
                 left: 0,
@@ -4691,6 +4734,8 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                         || a.rules.iter().filter(|r| u.rules.contains(r)).count() >= 2)
             }));
             let t = u.get(lang);
+            let shot = u.defense.as_ref().and_then(|d| socials.get(&d.photo).cloned());
+            *own_photo.borrow_mut() = shot.clone();
             write(
                 lang,
                 &format!("use-case-{}", u.id),
@@ -4700,6 +4745,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &who,
             )?;
             let state = sims.get(&u.scenario).map(ended).unwrap_or_default();
+            *own_photo.borrow_mut() = shot;
             write(
                 lang,
                 &format!("simulation-{}", u.id),
@@ -4771,6 +4817,15 @@ pub fn cards(root: &Path) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_ready_photograph_lends_its_social_crop_and_a_missing_manifest_lends_none() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let all = social_photos(&root);
+        assert_eq!(all["defense-blackmail"], "img/defense-blackmail-social-600.webp");
+        assert_eq!(all.len(), 20, "{all:?}");
+        assert!(social_photos(Path::new("/nonexistent")).is_empty());
+    }
 
     /// Every source file that mentions `word`, below the folders of the crates.
     fn files_with(root: &Path, dir: &Path, word: &str, out: &mut BTreeSet<String>) {
