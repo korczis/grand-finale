@@ -104,9 +104,9 @@ test.describe('every state a build can be in', () => {
     await expect(page.locator('[data-attention]')).toHaveCount(3);
     await expect(page.locator('[data-rule="activity-is-not-confirmation"]')).toHaveAttribute('data-rule-outcome', 'failed');
     // Every rule names the fixture's failed scenario test, so every rule reads failed. An invariant
-    // whose tests this run did not hold reads not run, never passed.
+    // whose declared tests no result of this run matches reads missing, never passed.
     await expect(page.locator('[data-rule-outcome]:not([data-rule-outcome="failed"])')).toHaveCount(0);
-    await expect(page.locator('[data-invariant-outcome="not_run"]').first()).toBeVisible();
+    await expect(page.locator('[data-invariant-outcome="missing"]').first()).toBeVisible();
     await expect(page.locator('[data-invariant-outcome="passed"]')).toHaveCount(0);
 
     // The failed test: its message, its line at the tested commit, the rules it backs.
