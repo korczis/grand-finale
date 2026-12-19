@@ -53,6 +53,27 @@ path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
+[[extra.also]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.also]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.also]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+id = "provider-blocked"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
 [extra.article]
 characters = 7334
 checklist = ["Napiš si, jak dlouhé ticho je u tebe ještě běžné. Podle toho nastav okno, ne podle přání redakce.", "Vyber tři lidi, kteří tě umějí sehnat i jinak než přes mobil, a zeptej se jich, jestli to vezmou.", "Domluv se s redakcí, kdo rozhoduje, když se plán zastaví a čeká na člověka.", "Sepiš, co má editor dostat, a vyškrtni všechno, co by mohlo ohrozit zdroj.", "Přehraj si v simulaci výpadek brány a pak běžný cyklus, ve kterém odpověď dorazí včas.", "Ulož si kontakt na pomoc pro novináře dřív, než odjedeš."]
@@ -417,8 +438,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -437,8 +458,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení v messengeru"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -457,8 +478,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"
@@ -978,6 +999,267 @@ kind = "complete"
 kind_name = "Konec cyklu"
 node = "missed"
 text = "Cyklus se uzavře jako zmeškaný; k eskalaci může vést až další zmeškaný cyklus."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-blackmail#editor"
+id = "defense-blackmail"
+persona = "Ivana (vymyšlená postava) je vydíraná. Domluvila si podepsanou odpověď pro nátlak. Po ní a po shodě přátel dostane omezený balík důkazů jen její právník. Nic se nezveřejní. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Vydírání: podepsaná odpověď pro nátlak a balík pro právníka"
+
+[extra.templates.plan]
+id = "defense-blackmail"
+path = "fixtures/plans/defense-blackmail.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-blackmail.plan.json"
+
+[extra.templates.sim]
+path = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Ivaně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale otevře skrytou větev. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Po ověřeném tichu její pravidlo rozhodne: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Po tichu dostanou Ana, Ben a Cyril žádost o potvrzení (jen v simulaci). Jeden podpis „zastihl jsem ji“ cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří přátel podepíšou, že ji po tichu nezastihli. Ani pak se nic nepředá: plán se zastaví."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Ivanu nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Ivana odpověděla, nebo ji někdo z přátel prokazatelně zastihl: cyklus se zavře."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Pravidlo zvolilo počkat: cyklus skončí jako zmeškaný a další přijde podle plánu."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends-d"
+text = "Skrytá větev požádá Anu, Bena a Cyrila, aby do 3 dnů potvrdili, zda Ivanu zastihli. Jeden podpis „zastihl jsem ji“ větev ukončí."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum-d"
+text = "Dva ze tří přátel musí podepsat, že ji nezastihli. Bez nich se skrytá větev zastaví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "help"
+text = "Po shodě přátel a dvou ze tří serverů běží lhůta 24 hodin, pak dostane balík jen právník (simulace). Odvolání platí jen s podpisy Any a Bena."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-journalist-under-pressure#editor"
+id = "defense-journalist-under-pressure"
+persona = "Radek (vymyšlená postava) píše o zakázkách stavební firmy a dostává výhrůžky. Když bude mlčet na ověřených cestách, má hotový text dostat editorka a právník. Zdroje v plánu nejsou. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Novinář pod tlakem"
+
+[extra.templates.plan]
+id = "defense-journalist-under-pressure"
+path = "fixtures/plans/defense-journalist-under-pressure.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-journalist-under-pressure.plan.json"
+
+[extra.templates.sim]
+path = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Radkovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď. Ticho se počítá, jen když aspoň dvě cesty celé okno prokazatelně fungovaly. Domluvená odpověď pro nátlak, podepsaná v Gitu, vede jinam."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Jeho pravidlo navrhne další krok: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou prosbu, aby se mu ozvali (jen v simulaci). Mají na to 3 dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří musí podepsat, že ho nezastihli. Jedno potvrzené setkání cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Radka nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Radek odpověděl, nebo ho někdo z přátel prokazatelně zastihl: cyklus se zavře."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Pravidlo zvolilo počkat: cyklus se zavře jako zmeškaný a další výzva odejde podle plánu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Po shodě dvou ze tří serverů a lhůtě 24 hodin dostane text editorka a právník (simulace). Podepsané odvolání v lhůtě vyhraje."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends-d"
+text = "Po odpovědi pro nátlak ukáže Radkův telefon běžné potvrzení. Zvlášť dostanou Ana, Ben a Cyril prosbu, aby se mu ozvali (jen v simulaci). Mají na to 3 dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum-d"
+text = "Dva ze tří musí podepsat, že ho nezastihli. Když ho někdo z nich zastihne, cesta se zavře."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "help"
+text = "Po shodě serverů a lhůtě 24 hodin dostane text jen editorka (simulace). Radkovo odvolání to zastaví, jen když Ana i Ben potvrdí, že s ním mluvili."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-provider-blocked#editor"
+id = "defense-provider-blocked"
+persona = "Radmila (vymyšlená postava) koordinuje rešerše v malé redakci. Když se odmlčí, má její složku dostat právnička a redaktor. Když dopravce předání zablokuje, smí plán poslat jen jedinou zálohu, kterou Radmila podepsala. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Blokace poskytovatele"
+
+[extra.templates.plan]
+id = "defense-provider-blocked"
+path = "fixtures/plans/defense-provider-blocked.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-provider-blocked.plan.json"
+
+[extra.templates.sim]
+path = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Radmile odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Její pravidlo rozhodne: eskalovat, počkat na další cyklus, nebo předat člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení s platností 3 dny (jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří musí podepsat, že Radmilu nezastihli. Jedno potvrzené setkání cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Radmilu nebo novou podepsanou verzi plánu. Nic se nepředá."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Radmila odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a nic se nepředá."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Cyklus se uzavře jako zmeškaný a plán se zeptá znovu v dalším cyklu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostanou právnička a redaktor vymyšlenou složku (simulace). Když dopravce do jednoho dne nahlásí selhání, odejde tatáž složka jen právničce. Při nejasném výsledku se nic neposílá znovu."
 
 [extra.use_case]
 description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."

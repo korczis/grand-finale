@@ -398,6 +398,14 @@ nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6
 offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
 
 [[extra.read_in]]
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 

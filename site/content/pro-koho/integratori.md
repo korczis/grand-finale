@@ -24,7 +24,6 @@ path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
 readers = ["self-hosters"]
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
-templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 view = "story"
 views = ["story", "a4"]
@@ -47,6 +46,13 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.also]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
 
 [extra.article]
 characters = 7798
@@ -589,8 +595,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -1034,6 +1040,83 @@ title = "Zkouška nanečisto"
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-custodian-pressure#editor"
+id = "defense-custodian-pressure"
+persona = "Zdeněk (vymyšlená postava) chystá archiv pro kolegyni Jitku. Shodu potvrzují tři servery tří různých správců. Když je jeden z nich pod tlakem, Zdeněk jeho klíč odvolá a práh dvou ze tří platí dál. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Nátlak na správce úschovy"
+
+[extra.templates.plan]
+id = "defense-custodian-pressure"
+path = "fixtures/plans/defense-custodian-pressure.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-custodian-pressure.plan.json"
+
+[extra.templates.sim]
+path = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Zdeňkovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Jeho pravidlo rozhodne: eskalovat, počkat na další cyklus, nebo předat člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení s platností 3 dny (jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří musí podepsat, že Zdeňka nezastihli, a jejich podpisy musí pokrýt úplná data o odvoláních. Jedno potvrzené setkání cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Zdeňka nebo novou podepsanou verzi plánu. Nic se nepředá."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Zdeněk odpověděl, nebo ho přítel prokazatelně zastihl: cyklus se zavře a nic se nepředá."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Cyklus se uzavře jako zmeškaný a plán se zeptá znovu v dalším cyklu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Po shodě dvou ze tří serverů s platným klíčem a 24hodinové ochranné lhůtě dostane kolegyně Jitka vymyšlený archiv (simulace). Potvrzení odvolaného serveru se nepočítá, potvrzení bez dat o odvoláních čeká a práh se nesníží."
 
 [extra.use_case]
 description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."

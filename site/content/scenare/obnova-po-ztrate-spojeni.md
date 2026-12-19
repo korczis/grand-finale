@@ -925,6 +925,10 @@ path = "scenare/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 

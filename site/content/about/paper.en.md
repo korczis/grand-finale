@@ -6,7 +6,7 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 15 invariants, 5 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
+abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 23 invariants, 5 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
 alt = "o-projektu/clanek/"
 alt_lang = "cs"
 graph_src = "gen/graph/journalist.en.json"
@@ -391,6 +391,14 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 | INV-013 | Idempotent effect intent | simulated |
 | INV-014 | Well-formed state is preserved | simulated |
 | INV-015 | A secret is never released through a public connector without declassification | documented |
+| INV-016 | No defensive effect without its authorization, its path and its hold | simulated |
+| INV-017 | A duress reply never publishes and hands over only after a quorum, an SOS only warns, unknown only says so | simulated |
+| INV-018 | A reply for a wrong context is refused | simulated |
+| INV-019 | A missing required piece of evidence blocks the effect | simulated |
+| INV-020 | A valid plain stand-down before the decisive moment wins | simulated |
+| INV-021 | A corroborated stand-down needs its friends | simulated |
+| INV-022 | A revoked key signs nothing after its revocation | simulated |
+| INV-023 | No blind retry: a fallback follows only a failed delivery | simulated |
 
 **A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
 
@@ -441,7 +449,7 @@ The most serious open threat is **the operator**. The quorum and the agreement a
 
 ## 13. Simulation results {#results}
 
-The engine is checked against 22 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 22 situations this site plays. Every value comes from the engine's traces, not from the text.
+The engine is checked against 64 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 42 situations this site plays. Every value comes from the engine's traces, not from the text.
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
@@ -451,6 +459,26 @@ The engine is checked against 22 scenarios. Each states in advance how its cycle
 | [A more cautious rule stops the plan](@/simulate/cautious-policy.en.md) | The system stops and waits for a person | The friends' quorum is not met | +26d | `fe5a4b3a9e78` |
 | [A provider goes down](https://korczis.github.io/grand-finale/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
 | [A friend contradicts themselves](https://korczis.github.io/grand-finale/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
+| [Two channels confirm and the cycle closes](@/simulate/taken-over-account.en.md) | The cycle closes calmly | Deliberate confirmation accepted | +1d1h | `3b3b392a3851` |
+| [A duress reply and the friends' quorum hand the bundle to the lawyer](@/simulate/blackmail.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +5d1h | `4b60b88c12ea` |
+| [A revoked friend is left out and the other two make the quorum](@/simulate/trusted-contact-at-risk.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `94491aec7c84` |
+| [A revoked custodian is left out and the other two agree](@/simulate/pressure-on-a-custodian.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d2h | `a7da779159a0` |
+| [Cut off for the whole window: unknown, and a private notice](@/simulate/cut-off-from-communication.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +2d1h | `328a2bbcee38` |
+| [Verified silence and two friends hand the instructions to the lawyer](@/simulate/detention.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `8ed01a3c5f6d` |
+| [An ordinary reply after a duress reply does not erase the notice](@/simulate/a-reply-under-duress.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +4h | `ccb520ad59c8` |
+| [Verified silence releases the archive after a 72-hour hold](@/simulate/pressure-to-destroy-evidence.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `48a537372b53` |
+| [A coerced stand-down does not stop the independent check](@/simulate/forced-to-switch-protection-off.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +3d10h | `c3830a290b7a` |
+| [Forged reassurances are refused and verified silence tells the flatmate](@/simulate/forged-reassurance.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +7d1h | `db9b27224942` |
+| [A signed request for help tells the specialist counsel](@/simulate/blackmail-with-intimate-images.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h | `c89ba3468b92` |
+| [Verified silence hands over the text and its delivery is acknowledged](@/simulate/journalist-under-pressure.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `f857e217272d` |
+| [A failed delivery falls back to the lawyer alone](@/simulate/a-blocked-provider.en.md) | The handover happens (simulated) | Fallback delivery of the same content (simulated) | +11d1h10m | `cd35407c36f4` |
+| [A missed return from a meeting tells the companion](@/simulate/a-risky-meeting.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +5h | `cc4a56f00730` |
+| [A missed checkpoint tells the two helpers](@/simulate/a-safe-departure.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +13h | `050225612a70` |
+| [A revoked key cannot reassure; verified silence tells the sister](@/simulate/stolen-or-seized-phone.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +7d1h | `20c7403840b9` |
+| [A signed escalation tells the safe contact](@/simulate/stalking.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1d1h | `51d0e4480540` |
+| [Verified silence hands the bounded instructions to the colleague](@/simulate/temporary-delegation.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `8af8f24b0e3c` |
+| [The witness's duress reply hands the statement to the lawyer](@/simulate/threatened-witness.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +4d13h | `bcf113379203` |
+| [Revocation-checked evidence hands the bundle to counsel](@/simulate/whistleblower.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d2h | `1e66f38158cd` |
 | [You send the stand-down early, then again in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
 | [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `9ba1823ef14c` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |

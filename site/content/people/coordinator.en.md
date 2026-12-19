@@ -126,6 +126,10 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.read_in]]
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.read_in]]
 path = "en/connectors/detection/distributed-node-agreement/"
 title = "Independent node agreement: one failed server decides nothing"
 
@@ -186,6 +190,12 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.related.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
 
 [[extra.related]]
 key = "academy"

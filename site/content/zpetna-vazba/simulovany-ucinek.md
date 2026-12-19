@@ -120,6 +120,18 @@ title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
+[[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.read_in]]
+path = "scenare/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -151,6 +163,12 @@ title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 [[extra.related]]
 key = "activity"
 title = "Události"
+
+[[extra.related.items]]
+description = "Účinek se připraví, po lhůtě předá simulovanému doručovateli a ten ohlásí potvrzení, selhání, nebo nejasný stav. Nejasné se naslepo neopakuje."
+id = "delivery-reported"
+path = "udalosti/zprava-o-doruceni/"
+title = "Zpráva o doručení simulovaného účinku"
 
 [[extra.related.items]]
 description = "Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé podepsané odvolání nebo platná pozdní odpověď všechno zastaví."

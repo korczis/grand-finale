@@ -337,13 +337,31 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.guide.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.guide.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
+
 [[extra.presence]]
 count = 3
 href = "funkce/overeni-dukazu/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 4
+count = 15
 href = "funkce/overeni-dukazu/#use-cases"
 surface = "situations"
 
@@ -454,6 +472,83 @@ path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.use_cases]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.use_cases]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -509,5 +604,159 @@ sim = "simulace/bezne-potvrzeni/"
 step = "simulace/bezne-potvrzeni/?step=3#s3"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "blackmail"
+label = "Domluvená odpověď pod nátlakem přijata"
+n = 3
+offset = "+1d"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+step = "simulace/vydirani/?step=3#s3"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+watch = "Podepsaná odpověď domluvená pro nátlak se přijme. Dokazuje jen to, že k této výzvě přišel domluvený signál, a otevře skrytou větev."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "intimate-image-blackmail"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 10
+offset = "+3h"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+step = "simulace/vydirani-intimnim-obsahem/?step=10#s10"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+watch = "Simulované soukromé upozornění jediné poradkyni: Dominik žádá o pomoc. Žádný obrázek ani dokument se nepředá."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "duress-reply"
+label = "Odvolání čeká na potvrzení přátel: samo nic nezastaví"
+n = 10
+offset = "+2h30m"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+step = "simulace/odpoved-pod-natlakem/?step=10#s10"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+watch = "Běžná odpověď po odpovědi pro nátlak upozornění nezruší: zapíše se jako odvolání, které čeká na podpisy dvou přátel."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "forced-disable"
+label = "Odvolání čeká na potvrzení přátel: samo nic nezastaví"
+n = 11
+offset = "+5h"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+step = "simulace/vynucene-vypnuti-ochrany/?step=11#s11"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+watch = "Vynucené odvolání se po odpovědi pro nátlak na skryté větvi jen zapíše a čeká na podpisy dvou přátel. Žádost o ověření tím nezmizí."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "stalking"
+label = "Podepsané SOS ověřeno"
+n = 3
+offset = "+1d"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+step = "simulace/pronasledovani/?step=3#s3"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+watch = "Podepsané SOS patří Nikolinu klíči a tomuto cyklu: plán ho přijme a na konec okna nečeká."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "safe-departure"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+12h"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+step = "simulace/bezpecny-odchod/?step=3#s3"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+watch = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "whistleblower"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+step = "simulace/oznamovatel/?step=3#s3"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+watch = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "evidence-destruction"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+step = "simulace/natlak-na-zniceni-dukazu/?step=3#s3"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+watch = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "seized-phone"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 5
+offset = "+7d"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+step = "simulace/odcizeny-nebo-zabaveny-telefon/?step=5#s5"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+watch = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forged-reassurance"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 9
+offset = "+7d"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+step = "simulace/podvrzene-ujisteni/?step=9#s9"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+watch = "Pět podvrhů se nepočítá. Okno skončí jako ověřené ticho, jako by nepřišlo vůbec nic."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "cut-off"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+2d"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+step = "simulace/odriznuti-od-spojeni/?step=3#s3"
+title = "Odříznutí od spojení: výpadek není ticho"
+watch = "Fungovala jen jedna cesta ze dvou potřebných. Okno skončí jako neznámé, ne jako ticho."
 +++
 Každá odpověď patří k jedné konkrétní [výzvě](/grand-finale/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/grand-finale/slovnik/#cycle) ani do cizího [plánu](/grand-finale/slovnik/#plan). Přes Git ji podepíšeš svým klíčem. U e-mailu a SMS odpovídáš kódem odvozeným z výzvy, a ten může opsat každý, kdo zprávu čte. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.

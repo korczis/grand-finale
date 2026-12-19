@@ -24,7 +24,6 @@ path = "pro-koho/rodina-a-pratele/"
 portrait = "img/persona-family-friends.webp"
 readers = ["family-friends"]
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
-templates = []
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -53,6 +52,20 @@ id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.also]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.also]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
 
 [extra.article]
 characters = 7674
@@ -435,8 +448,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -455,8 +468,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -800,6 +813,118 @@ sentence = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozv
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-safe-departure-missed#editor"
+id = "defense-safe-departure"
+persona = "Pavla (vymyšlená postava) odchází z domova, kde se už necítí bezpečně. Když do 12 hodin nepotvrdí smluvený bod, dozví se sestra Dana a bratr Luboš jedinou větu. Polohu nedostane nikdo. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Bezpečný odchod"
+
+[extra.templates.plan]
+id = "defense-safe-departure"
+path = "fixtures/plans/defense-safe-departure.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-safe-departure.plan.json"
+
+[extra.templates.sim]
+path = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Vzorový plán otevře cyklus každých 14 dní. Pro Pavlu je důležitý ten první: začne v devět, kdy vyjde z domu."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Pavle odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 12 hodin, aby smluvený bod potvrdila kódem. Ticho platí, jen když aspoň jedna cesta k ní celou dobu prokazatelně fungovala."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Pavlu nebo na novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Pavla smluvený bod potvrdila: cyklus se zavře a sourozenci se nic nedozvědí."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-sos"
+text = "Pavla poslala podepsané SOS: po shodě dvou ze tří serverů dostanou Dana a Luboš simulovanou zprávu, že požádala o pomoc. Na konec okna se nečeká."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-contact"
+text = "Pavla bod nepotvrdila: po shodě dvou ze tří serverů dostanou Dana a Luboš simulovanou zprávu, že kontakt se nepodařilo navázat a příčina není známá."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-forged-reassurance#editor"
+id = "defense-forged-reassurance"
+persona = "Věra (vymyšlená postava) jezdí v zimě sama na chalupu bez stálého signálu. Když se neozve, má to vědět její spolubydlící. Falešná odpověď jejím jménem plán neuklidní."
+status = "simulated"
+status_label = "simulováno"
+title = "Podvržené ujištění"
+
+[extra.templates.plan]
+id = "defense-forged-reassurance"
+path = "fixtures/plans/defense-forged-reassurance.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-forged-reassurance.plan.json"
+
+[extra.templates.sim]
+path = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Věře odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď kódem nebo podpisem. Odpověď se špatným kódem, k jiné výzvě, k jinému cyklu, se změněnou platností nebo s cizím klíčem se odmítne. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví, spolubydlící nic nepošle a čeká na Věru nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Věra platně odpověděla: cyklus se zavře a nikdo se nic nedozví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-contact"
+text = "Po ověřeném tichu a shodě dvou ze tří serverů dostane spolubydlící jedno upozornění, že kontakt se ztratil a příčina není známá (simulace). Ochranná lhůta tu není."
 
 [extra.use_case]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

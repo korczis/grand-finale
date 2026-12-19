@@ -669,6 +669,14 @@ path = "en/use-cases/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
 
 [[extra.read_in]]
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

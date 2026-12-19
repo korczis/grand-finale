@@ -108,9 +108,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "documented"
-path = "en/connectors/release/status/documented/"
-value = "documented"
+label = "simulated"
+path = "en/connectors/release/status/simulated/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -301,8 +301,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -401,8 +401,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team notification"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"

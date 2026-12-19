@@ -48,10 +48,16 @@ path = "konektory/predani/stav/"
 title = "Stav"
 
 [[extra.breakdown.values]]
-count = 6
+count = 2
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
 value = "documented"
+
+[[extra.breakdown.values]]
+count = 4
+label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -167,8 +173,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -187,8 +193,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -207,8 +213,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení v messengeru"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -227,8 +233,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"

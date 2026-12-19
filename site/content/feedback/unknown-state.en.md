@@ -117,6 +117,14 @@ path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.read_in]]
 path = "en/connectors/detection/"
 title = "Detection connectors"
 

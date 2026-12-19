@@ -54,7 +54,7 @@ file = "api/v1/en/audiences/away-for-a-while.json"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 16
+count = 36
 id = "use-cases"
 index = "api/v1/en/use-cases/index.json"
 name = "Use cases"
@@ -66,7 +66,7 @@ file = "api/v1/en/use-cases/trusted-person-reaches.json"
 title = "Someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 16
+count = 36
 id = "simulations"
 index = "api/v1/en/simulations/index.json"
 name = "Simulations"
@@ -78,7 +78,7 @@ file = "api/v1/en/simulations/trusted-person-reaches.json"
 title = "Simulation: Someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 22
+count = 42
 id = "scenarios"
 index = "api/v1/en/scenarios/index.json"
 name = "Sample scenarios"
@@ -150,7 +150,7 @@ file = "api/v1/en/lessons/plan-before-an-absence.json"
 title = "Make your decisions before you make a plan"
 
 [[extra.kinds]]
-count = 39
+count = 45
 id = "guide"
 index = "api/v1/en/guide/index.json"
 name = "Guide"
@@ -596,6 +596,86 @@ label = "A friend contradicts themselves"
 value = "conflicting-attestations"
 
 [[extra.tools.params.options]]
+label = "Two channels confirm and the cycle closes"
+value = "defense-account-takeover"
+
+[[extra.tools.params.options]]
+label = "A duress reply and the friends' quorum hand the bundle to the lawyer"
+value = "defense-blackmail"
+
+[[extra.tools.params.options]]
+label = "A revoked friend is left out and the other two make the quorum"
+value = "defense-compromised-contact"
+
+[[extra.tools.params.options]]
+label = "A revoked custodian is left out and the other two agree"
+value = "defense-custodian-pressure"
+
+[[extra.tools.params.options]]
+label = "Cut off for the whole window: unknown, and a private notice"
+value = "defense-cut-off"
+
+[[extra.tools.params.options]]
+label = "Verified silence and two friends hand the instructions to the lawyer"
+value = "defense-detention"
+
+[[extra.tools.params.options]]
+label = "An ordinary reply after a duress reply does not erase the notice"
+value = "defense-duress-reply"
+
+[[extra.tools.params.options]]
+label = "Verified silence releases the archive after a 72-hour hold"
+value = "defense-evidence-destruction"
+
+[[extra.tools.params.options]]
+label = "A coerced stand-down does not stop the independent check"
+value = "defense-forced-disable"
+
+[[extra.tools.params.options]]
+label = "Forged reassurances are refused and verified silence tells the flatmate"
+value = "defense-forged-reassurance"
+
+[[extra.tools.params.options]]
+label = "A signed request for help tells the specialist counsel"
+value = "defense-intimate-image-blackmail"
+
+[[extra.tools.params.options]]
+label = "Verified silence hands over the text and its delivery is acknowledged"
+value = "defense-journalist-under-pressure"
+
+[[extra.tools.params.options]]
+label = "A failed delivery falls back to the lawyer alone"
+value = "defense-provider-blocked"
+
+[[extra.tools.params.options]]
+label = "A missed return from a meeting tells the companion"
+value = "defense-risky-meeting"
+
+[[extra.tools.params.options]]
+label = "A missed checkpoint tells the two helpers"
+value = "defense-safe-departure-missed"
+
+[[extra.tools.params.options]]
+label = "A revoked key cannot reassure; verified silence tells the sister"
+value = "defense-seized-phone"
+
+[[extra.tools.params.options]]
+label = "A signed escalation tells the safe contact"
+value = "defense-stalking"
+
+[[extra.tools.params.options]]
+label = "Verified silence hands the bounded instructions to the colleague"
+value = "defense-temporary-delegation"
+
+[[extra.tools.params.options]]
+label = "The witness's duress reply hands the statement to the lawyer"
+value = "defense-threatened-witness"
+
+[[extra.tools.params.options]]
+label = "Revocation-checked evidence hands the bundle to counsel"
+value = "defense-whistleblower"
+
+[[extra.tools.params.options]]
 label = "You send the stand-down early, then again in time"
 value = "early-stand-down"
 
@@ -711,6 +791,86 @@ value = "channel-outage"
 [[extra.tools.params.options]]
 label = "A friend contradicts themselves"
 value = "conflicting-attestations"
+
+[[extra.tools.params.options]]
+label = "Two channels confirm and the cycle closes"
+value = "defense-account-takeover"
+
+[[extra.tools.params.options]]
+label = "A duress reply and the friends' quorum hand the bundle to the lawyer"
+value = "defense-blackmail"
+
+[[extra.tools.params.options]]
+label = "A revoked friend is left out and the other two make the quorum"
+value = "defense-compromised-contact"
+
+[[extra.tools.params.options]]
+label = "A revoked custodian is left out and the other two agree"
+value = "defense-custodian-pressure"
+
+[[extra.tools.params.options]]
+label = "Cut off for the whole window: unknown, and a private notice"
+value = "defense-cut-off"
+
+[[extra.tools.params.options]]
+label = "Verified silence and two friends hand the instructions to the lawyer"
+value = "defense-detention"
+
+[[extra.tools.params.options]]
+label = "An ordinary reply after a duress reply does not erase the notice"
+value = "defense-duress-reply"
+
+[[extra.tools.params.options]]
+label = "Verified silence releases the archive after a 72-hour hold"
+value = "defense-evidence-destruction"
+
+[[extra.tools.params.options]]
+label = "A coerced stand-down does not stop the independent check"
+value = "defense-forced-disable"
+
+[[extra.tools.params.options]]
+label = "Forged reassurances are refused and verified silence tells the flatmate"
+value = "defense-forged-reassurance"
+
+[[extra.tools.params.options]]
+label = "A signed request for help tells the specialist counsel"
+value = "defense-intimate-image-blackmail"
+
+[[extra.tools.params.options]]
+label = "Verified silence hands over the text and its delivery is acknowledged"
+value = "defense-journalist-under-pressure"
+
+[[extra.tools.params.options]]
+label = "A failed delivery falls back to the lawyer alone"
+value = "defense-provider-blocked"
+
+[[extra.tools.params.options]]
+label = "A missed return from a meeting tells the companion"
+value = "defense-risky-meeting"
+
+[[extra.tools.params.options]]
+label = "A missed checkpoint tells the two helpers"
+value = "defense-safe-departure-missed"
+
+[[extra.tools.params.options]]
+label = "A revoked key cannot reassure; verified silence tells the sister"
+value = "defense-seized-phone"
+
+[[extra.tools.params.options]]
+label = "A signed escalation tells the safe contact"
+value = "defense-stalking"
+
+[[extra.tools.params.options]]
+label = "Verified silence hands the bounded instructions to the colleague"
+value = "defense-temporary-delegation"
+
+[[extra.tools.params.options]]
+label = "The witness's duress reply hands the statement to the lawyer"
+value = "defense-threatened-witness"
+
+[[extra.tools.params.options]]
+label = "Revocation-checked evidence hands the bundle to counsel"
+value = "defense-whistleblower"
 
 [[extra.tools.params.options]]
 label = "You send the stand-down early, then again in time"

@@ -24,7 +24,6 @@ path = "en/for/whistleblowers/"
 portrait = "img/persona-whistleblowers.webp"
 readers = ["whistleblowers"]
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
-templates = []
 title_tag = "A confidential bundle with its own handover conditions"
 view = "story"
 views = ["story", "a4"]
@@ -41,6 +40,20 @@ id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.also]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.also]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
 
 [extra.article]
 characters = 9058
@@ -314,8 +327,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Messenger notice"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -668,6 +681,148 @@ title = "Evidence and signatures"
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-forced-disable#editor"
+id = "defense-forced-disable"
+persona = "Vanda (a made-up character) is being forced to switch her plan off. After the signed duress reply a stand-down counts only with two friends' signatures; otherwise, after the friends' quorum, a colleague is asked to verify the change independently. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Forced to switch protection off"
+
+[extra.templates.plan]
+id = "defense-forced-disable"
+path = "fixtures/plans/defense-forced-disable.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-forced-disable.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Vanda by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but opens a sealed track. Silence counts only when at least two of three ways verifiably worked."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state and a missed window are both a pause: the plan stops and waits for Vanda or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Vanda answered, or a friend verifiably reached her: the cycle closes and nobody is told anything."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends-d"
+text = 'The sealed track asks Ana, Ben and Cyril to confirm within 3 days whether they reached Vanda. One signed "I reached her" ends the track.'
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum-d"
+text = "Two of three friends must sign that they could not reach her. Without them the sealed track pauses."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "verify"
+text = "After the friends' quorum, two of three nodes agreeing and a 6-hour hold, the colleague is asked to verify the change to the plan independently (simulated). A stand-down counts only with two friends' signatures."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-whistleblower#editor"
+id = "defense-whistleblower"
+persona = "Bohdana (a made-up character) found suspicious invoices at her firm. Only an independent lawyer should get a limited bundle of copies, and only on verified evidence. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A whistleblower"
+
+[extra.templates.plan]
+id = "defense-whistleblower"
+path = "fixtures/plans/defense-whistleblower.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-whistleblower.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Bohdana by e-mail, SMS and to a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer. Silence counts only when at least two ways verifiably worked for the whole window."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "Her rule proposes the next step: ask the friends, try again next cycle, or hand it to a person."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril are asked to get in touch with her (only simulated). They have 3 days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of the three must sign that they failed to reach her. A signature counts only when complete data on revoked keys covers it."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Bohdana or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Bohdana answered, or one of her friends verifiably reached her: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The rule chose to wait: the cycle closes as missed and the next challenge goes out on schedule."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Once two of three nodes agree, checked against data on keys, and a 48-hour hold passes, the independent lawyer gets the bundle (simulated). A signed stand-down in the hold wins."
 
 [extra.use_case]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

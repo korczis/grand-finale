@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 93
+count = 98
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -268,6 +268,16 @@ description = "A stand-down signed before its cycle begins stops nothing. The sa
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.groups.items]]
+description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.groups.items]]
+description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -439,12 +449,7 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
-path = "en/connectors/release/status/documented/"
-title = "Status: documented · Release connectors"
-
-[[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 8."
 path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 
@@ -544,7 +549,7 @@ path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
 
 [[extra.groups.items]]
-description = "Documented. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+description = "Simulated. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
 
@@ -584,17 +589,17 @@ path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "Documented. A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
+description = "Simulated. A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 path = "en/connectors/release/sms-retrieval-notice/"
 title = "An SMS that says where to collect a message securely"
 
 [[extra.groups.items]]
-description = "Documented. A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
+description = "Simulated. A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 path = "en/connectors/release/secure-messenger-notice/"
 title = "A Matrix or Telegram message if you go silent"
 
 [[extra.groups.items]]
-description = "Documented. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+description = "Simulated. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
 
@@ -700,6 +705,11 @@ at = "en/activity/"
 title = "Activity"
 
 [[extra.groups.items]]
+description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
+path = "en/activity/"
+title = "Activity"
+
+[[extra.groups.items]]
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
@@ -708,6 +718,21 @@ title = "The hold is running: the last moment to stop everything"
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
+
+[[extra.groups.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.groups.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.groups.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."
@@ -768,6 +793,22 @@ title = "No answer after a motorcycle ride"
 [[extra.read_in]]
 path = "en/use-cases/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.read_in]]
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.read_in]]
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
 
 [[extra.read_in]]
 path = "en/connectors/release/"

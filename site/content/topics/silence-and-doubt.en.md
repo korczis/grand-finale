@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 86
+count = 95
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -293,6 +293,41 @@ description = "The check-in after a walk home is missing. Two people chosen in a
 path = "en/use-cases/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
 
+[[extra.groups.items]]
+description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.groups.items]]
+description = "Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost."
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.groups.items]]
+description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.groups.items]]
+description = "Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact."
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.groups.items]]
+description = "If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody."
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.groups.items]]
+description = "From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice."
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.groups.items]]
+description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -328,14 +363,24 @@ path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
 
 [[extra.groups.items]]
-description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
-path = "en/simulate/"
-title = "Simulation"
+description = "A risky meeting: when you do not check in afterwards: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-risky-meeting/"
+title = "Simulation: A risky meeting: when you do not check in afterwards"
 
 [[extra.groups.items]]
-description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
-path = "en/simulate/own-keys/"
-title = "Walk a handover with your own keys"
+description = "A safe departure: a checkpoint and two helpers: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-safe-departure/"
+title = "Simulation: A safe departure: a checkpoint and two helpers"
+
+[[extra.groups.items]]
+description = "A seized phone: its key can no longer reassure: 12 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/stolen-or-seized-phone/"
+title = "Simulation: A seized phone: its key can no longer reassure"
+
+[[extra.groups.items]]
+description = "Cut off from communication: an outage is not silence: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/cut-off-from-communication/"
+title = "Simulation: Cut off from communication: an outage is not silence"
 
 [[extra.groups]]
 at = "en/features/"
@@ -527,12 +572,12 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 7."
 path = "en/connectors/release/status/documented/"
 title = "Status: documented · Release connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 8."
 path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 
@@ -592,7 +637,7 @@ path = "en/connectors/release/recovery-procedure-activation/"
 title = "Starting a recovery procedure when the administrator is gone"
 
 [[extra.groups.items]]
-description = "Documented. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+description = "Simulated. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
 
@@ -668,11 +713,6 @@ at = "en/activity/"
 title = "Activity"
 
 [[extra.groups.items]]
-description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
-path = "en/activity/"
-title = "Activity"
-
-[[extra.groups.items]]
 description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
 path = "en/activity/cycle-opened/"
 title = "A new cycle opens: the plan checks in on schedule"
@@ -686,6 +726,11 @@ title = "Channel health recorded: could you be reached at all?"
 description = "When the window ends, the plan decides only on what it received by then: a confirmation, silence on verified healthy channels, or unknown."
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.groups.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."
@@ -730,6 +775,10 @@ title = "Rehearsing the plan"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
 
 [[extra.read_in]]
 path = "en/connectors/detection/scheduled-heartbeat/"

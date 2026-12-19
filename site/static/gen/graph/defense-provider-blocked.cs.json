@@ -1,0 +1,339 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "outcome_name": "je čas",
+      "to": "challenge",
+      "to_label": "Výzva k ozvání"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "outcome_name": "odesláno",
+      "to": "window",
+      "to_label": "Čas na odpověď"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "outcome_name": "ozveš se",
+      "to": "confirmed",
+      "to_label": "Konec cyklu"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "outcome_name": "mlčíš",
+      "to": "policy",
+      "to_label": "Rozhodné pravidlo"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "policy",
+      "id": "policy:escalate",
+      "outcome": "escalate",
+      "outcome_name": "přátelé",
+      "to": "friends",
+      "to_label": "Dotaz na přátele"
+    },
+    {
+      "from": "policy",
+      "id": "policy:recheck",
+      "outcome": "recheck",
+      "outcome_name": "znovu",
+      "to": "missed",
+      "to_label": "Konec cyklu"
+    },
+    {
+      "from": "policy",
+      "id": "policy:review",
+      "outcome": "review",
+      "outcome_name": "počkat",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "policy",
+      "id": "policy:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "friends",
+      "id": "friends:contact",
+      "outcome": "contact",
+      "outcome_name": "zastihli tě",
+      "to": "confirmed",
+      "to_label": "Konec cyklu"
+    },
+    {
+      "from": "friends",
+      "id": "friends:collected",
+      "outcome": "collected",
+      "outcome_name": "odpověděli",
+      "to": "quorum",
+      "to_label": "Shoda přátel"
+    },
+    {
+      "from": "friends",
+      "id": "friends:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "quorum",
+      "id": "quorum:unmet",
+      "outcome": "unmet",
+      "outcome_name": "neshoda",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "quorum",
+      "id": "quorum:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "quorum",
+      "id": "quorum:met",
+      "outcome": "met",
+      "outcome_name": "shoda",
+      "to": "release",
+      "to_label": "Předem schválený účinek"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Every 14 days",
+      "outcome_names": [
+        "je čas"
+      ],
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "jednou za 14 dní",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Check-in challenge",
+      "outcome_names": [
+        "odesláno",
+        "nevíme"
+      ],
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "na 3 kanály",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "7-day answer window",
+      "outcome_names": [
+        "ozveš se",
+        "mlčíš",
+        "nevíme",
+        "SOS"
+      ],
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos"
+      ],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "7 dní na odpověď",
+      "terminal": false,
+      "unwired": [
+        "sos"
+      ]
+    },
+    {
+      "id": "policy",
+      "kind": "branch",
+      "kind_name": "Rozhodné pravidlo",
+      "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
+      "label": "Escalation policy",
+      "outcome_names": [
+        "nevíme",
+        "přátelé",
+        "znovu",
+        "počkat"
+      ],
+      "outcomes": [
+        "unknown",
+        "escalate",
+        "recheck",
+        "review"
+      ],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/3",
+      "status": "implemented",
+      "sub": "cestu volí politika",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Friends' attestation",
+      "outcome_names": [
+        "zastihli tě",
+        "odpověděli",
+        "nevíme"
+      ],
+      "outcomes": [
+        "contact",
+        "collected",
+        "unknown"
+      ],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/4",
+      "status": "implemented",
+      "sub": "3 přátelé, 1 den až 7 dní podle politiky",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum",
+      "kind": "quorum",
+      "kind_name": "Shoda přátel",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
+      "label": "2 of 3 friends",
+      "outcome_names": [
+        "shoda",
+        "neshoda",
+        "nevíme"
+      ],
+      "outcomes": [
+        "met",
+        "unmet",
+        "unknown"
+      ],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/5",
+      "status": "implemented",
+      "sub": "aspoň 2 z 3, politika může žádat víc",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Human review",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/6",
+      "status": "implemented",
+      "sub": "bezpečně čeká",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cycle confirmed",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/7",
+      "status": "implemented",
+      "sub": "potvrzeno, cyklus končí",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "missed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Missed: check again next cycle",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/8",
+      "status": "implemented",
+      "sub": "zmeškáno, další cyklus",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "release",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Release the dossier to the lawyer and the editor",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-provider-blocked.plan.json#/nodes/9",
+      "status": "simulated",
+      "sub": "lhůta 1 den, 2 příjemci",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "defense-provider-blocked",
+  "plan_digest": "sha256:5292e7e64f38b6eb9a8b8f758a94bc53a12dde78e188d1e5a7d3faace0785d05",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/defense-provider-blocked.plan.json",
+  "title": "Synthetic blocked provider: a failed delivery falls back to the lawyer alone"
+}

@@ -24,7 +24,6 @@ path = "pro-koho/vyzkumnici-v-terenu/"
 portrait = "img/persona-researchers.webp"
 readers = ["researchers"]
 steps = ["Po 3 hodinách otevře odkaz z e-mailu poštovní skener. Plán ho pozná jako automat a odmítne.", "Stanice nahraje data, vyjde předem napsaný příspěvek a proběhne automatická platba. Plán to zapíše jen jako aktivitu.", "Za 7 dní Arjun sám neodpověděl, a tak se plán zeptá přátel. Během 3 dnů nikdo z nich nic nepodepíše.", "Bez shody přátel nejde pokračovat. Plán se zastaví a nic se nepředá."]
-templates = []
 title_tag = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,20 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.also]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.also]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
 
 [extra.article]
 characters = 7626
@@ -504,6 +517,142 @@ title = "Vědomé potvrzení"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-evidence-destruction#editor"
+id = "defense-evidence-destruction"
+persona = "Šimon (vymyšlená postava) vede záznamy měření ve vodárně a má smazat jedno překročení limitu. Podepsanou verzi archivu má dostat správce úschovy, jen na ověřené doklady. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Nátlak na zničení důkazů"
+
+[extra.templates.plan]
+id = "defense-evidence-destruction"
+path = "fixtures/plans/defense-evidence-destruction.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-evidence-destruction.plan.json"
+
+[extra.templates.sim]
+path = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Šimonovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď. Ticho se počítá, jen když aspoň dvě cesty celé okno prokazatelně fungovaly. Odpověď s neplatným kódem se odmítne."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Jeho pravidlo navrhne další krok: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou prosbu, aby se mu ozvali (jen v simulaci). Mají na to 3 dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří musí podepsat, že ho nezastihli. Jedno potvrzené setkání cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Šimona nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Šimon odpověděl, nebo ho někdo z přátel prokazatelně zastihl: cyklus se zavře."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Pravidlo zvolilo počkat: cyklus se zavře jako zmeškaný a další výzva odejde podle plánu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Po shodě dvou ze tří serverů a lhůtě 72 hodin dostane správce úschovy podepsanou verzi archivu (simulace). Podepsané odvolání nebo odpověď podepsaná jeho klíčem v lhůtě vyhraje. Kód nestačí."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-cut-off#editor"
+id = "defense-cut-off"
+persona = "Igor (vymyšlená postava) jezdí po odlehlých měřicích stanicích, kde často vypadne signál. Výpadek se nepočítá jako ticho. Bratr Pavel smí dostat jen upozornění, že kontakt nejde ověřit, nebo po ověřeném tichu, že se ztratil. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Odříznutí od spojení"
+
+[extra.templates.plan]
+id = "defense-cut-off"
+path = "fixtures/plans/defense-cut-off.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-cut-off.plan.json"
+
+[extra.templates.sim]
+path = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Igorovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 2 dny na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celé okno prokazatelně fungovaly. Jinak je okno neznámé."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Když výzva neodejde, je stav neznámý: plán se zastaví, nikoho neosloví a čeká na Igora nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Igor odpověděl na kterékoli cestě: cyklus se zavře a nikdo se nic nedozví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-contact"
+text = "Ověřené ticho: po shodě dvou ze tří serverů dostane bratr simulované upozornění, že kontakt se ztratil a příčina není známá. Nic dalšího nedostane."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-unverified"
+text = "Neznámé okno: po shodě dvou ze tří serverů dostane bratr simulované upozornění, že kontakt nejde ověřit. Neříká, že Igor nereagoval."
 
 [extra.use_case]
 description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."

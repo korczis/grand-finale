@@ -1,0 +1,252 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "Podepsané SOS ověřeno",
+      "id": "step-3:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "SOS: jen soukromé upozornění"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Pronásledování: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "SOS: jen soukromé upozornění"
+    },
+    {
+      "from": "window",
+      "from_label": "SOS: jen soukromé upozornění",
+      "id": "window:notice-sos",
+      "outcome": "+1d",
+      "to": "notice-sos",
+      "to_label": "Začíná kolo shody serverů"
+    },
+    {
+      "from": "step-6",
+      "from_label": "Server A: Server plánu potvrzuje stejný stav",
+      "id": "step-6:notice-sos.2",
+      "outcome": "+1d1h",
+      "to": "notice-sos.2",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "step-7",
+      "from_label": "Server B: Server plánu potvrzuje stejný stav",
+      "id": "step-7:notice-sos.2",
+      "outcome": "+1d1h",
+      "to": "notice-sos.2",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "notice-sos",
+      "from_label": "Začíná kolo shody serverů",
+      "id": "notice-sos:notice-sos.2",
+      "outcome": "+1d1h",
+      "to": "notice-sos.2",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "notice-sos.2",
+      "from_label": "Servery plánu se shodly, běží ochranná lhůta",
+      "id": "notice-sos.2:notice-sos.3",
+      "outcome": "+1d1h",
+      "to": "notice-sos.3",
+      "to_label": "Účinek připraven (simulovaně)"
+    },
+    {
+      "from": "notice-sos.3",
+      "from_label": "Účinek připraven (simulovaně)",
+      "id": "notice-sos.3:notice-sos.4",
+      "outcome": "+1d1h",
+      "to": "notice-sos.4",
+      "to_label": "Bezpečnostní upozornění (simulovaně): sestra"
+    },
+    {
+      "from": "notice-sos.4",
+      "from_label": "Bezpečnostní upozornění (simulovaně): sestra",
+      "id": "notice-sos.4:notice-sos.5",
+      "outcome": "+1d1h",
+      "to": "notice-sos.5",
+      "to_label": "Doručování začalo (simulovaně)"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Pronásledování: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Pronásledování: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Podepsané SOS ověřeno",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podepsané SOS ověřeno",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "SOS: jen soukromé upozornění",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "SOS: jen soukromé upozornění",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos",
+      "kind": "component",
+      "kind_name": "Dotaz na servery",
+      "kind_text": "Servery plánu potvrdí, jestli vidí stejný stav. Bez jejich shody se nic nestane.",
+      "label": "Začíná kolo shody serverů",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná kolo shody serverů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-sos",
+      "id": "step-6",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Server A: Server plánu potvrzuje stejný stav",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server A: Server plánu potvrzuje stejný stav",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-sos",
+      "id": "step-7",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Server B: Server plánu potvrzuje stejný stav",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server B: Server plánu potvrzuje stejný stav",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.2",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Servery plánu se shodly, běží ochranná lhůta",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Servery plánu se shodly, běží ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.3",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Účinek připraven (simulovaně)",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Účinek připraven (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.4",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Bezpečnostní upozornění (simulovaně): sestra",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Bezpečnostní upozornění (simulovaně): sestra",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.5",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Doručování začalo (simulovaně)",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Doručování začalo (simulovaně)",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-stalking",
+  "schema": "grand-finale.graph/v1"
+}

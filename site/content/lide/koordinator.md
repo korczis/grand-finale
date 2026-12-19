@@ -126,6 +126,10 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.read_in]]
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.read_in]]
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
 
@@ -186,6 +190,12 @@ description = "Po shodě koordinátorů běží předem daná lhůta. Až do jej
 id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.related.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
 
 [[extra.related]]
 key = "academy"

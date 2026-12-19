@@ -79,6 +79,18 @@ label = "Tvoje odvolání: nic se nestane"
 n = 22
 offset = "+24d12h"
 
+[[extra.applied]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.applied.steps]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 10
+offset = "+5h"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -290,16 +302,16 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 453
+line = 621
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L621"
 
 [extra.enforced.test]
-line = 1525
+line = 1561
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
 
 [[extra.examples]]
 changes = []
@@ -473,6 +485,18 @@ description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastav�
 id = "stand-down-received"
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
+
+[[extra.guide.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.guide.items]]
+description = "Na cestě po odpovědi pod nátlakem zastaví odvolání předání jen spolu s potvrzením přátel, kteří s dotyčným mluvili. Samotné čeká."
+id = "stand-down-corroborated"
+path = "udalosti/potvrzene-odvolani/"
+title = "Odvolání, které musí potvrdit přátelé"
 
 [[extra.questions]]
 path = "otazky/#late"
@@ -651,6 +675,97 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.use_cases]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+id = "provider-blocked"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [extra.words]
 accepts = "Přijme"

@@ -398,6 +398,14 @@ nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6
 offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
 
 [[extra.read_in]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

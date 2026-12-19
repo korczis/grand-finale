@@ -24,7 +24,7 @@ motives = ["Chceš jistotu, že tvůj jediný podpis má nad celým plánem posl
 og_alt = "Odvolání přijato: tvůj podpis cyklus zastaví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do…"
 og_image = "social/cs/activity-stand-down-received.jpg"
 path = "udalosti/odvolani-prijato/"
-position = [11, 12]
+position = [11, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Odvolání přijato: tvůj podpis cyklus zastaví · Grand Finale"
@@ -237,6 +237,10 @@ path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.read_in]]
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.read_in]]
 path = "konektory/predani/provozni-predani/"
 title = "Provozní předání: kdo převezme servery a služby"
 
@@ -292,6 +296,12 @@ description = "Po shodě koordinátorů běží předem daná lhůta. Až do jej
 id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.related.items]]
+description = "Na cestě po odpovědi pod nátlakem zastaví odvolání předání jen spolu s potvrzením přátel, kteří s dotyčným mluvili. Samotné čeká."
+id = "stand-down-corroborated"
+path = "udalosti/potvrzene-odvolani/"
+title = "Odvolání, které musí potvrdit přátelé"
 
 [[extra.related]]
 key = "academy"

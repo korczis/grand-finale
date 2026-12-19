@@ -397,6 +397,10 @@ path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
 
 [[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.read_in]]
 path = "konektory/detekce/"
 title = "Konektory detekce"
 

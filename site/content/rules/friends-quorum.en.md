@@ -146,6 +146,138 @@ label = "The friends' quorum is met"
 n = 17
 offset = "+24d"
 
+[[extra.applied]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 14
+offset = "+4d"
+
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 16
+offset = "+3d3h"
+
+[[extra.applied]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.applied]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.applied]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.applied]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.applied]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 14
+offset = "+4d"
+
+[[extra.applied]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 12
+offset = "+10d"
+
+[[extra.applied]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.applied]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 12
+offset = "+10d"
+
+[[extra.applied]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -363,10 +495,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 735
+line = 1047
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1047"
 
 [extra.enforced.test]
 line = 60
@@ -623,6 +755,69 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.use_cases]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [extra.words]
 accepts = "Accepts"

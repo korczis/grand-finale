@@ -116,6 +116,18 @@ path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.read_in]]
+path = "scenare/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.read_in]]
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.read_in]]
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.read_in]]
 path = "konektory/detekce/"
 title = "Konektory detekce"
 

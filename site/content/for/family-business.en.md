@@ -24,7 +24,6 @@ path = "en/for/family-business/"
 portrait = "img/persona-family-business.webp"
 readers = ["family-business"]
 steps = ["The challenge goes out by e-mail, SMS and in a Git repository (only simulated today).", "Ester has a full workshop and does not answer for 7 days, although the ways to her verifiably worked.", "The plan asks three friends. Ana signs after only 2 hours that she could not contact Ester.", "Ester signs her answer 1 day after the deadline. It is late but valid: the cycle closes and nothing is handed over."]
-templates = []
 title_tag = "A family business: a late reply breaks nothing · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,13 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.also]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [extra.article]
 characters = 9220
@@ -500,6 +506,83 @@ title = "When you can stop it"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-temporary-delegation#editor"
+id = "defense-temporary-delegation"
+persona = "Teodora (a made-up character) runs a family workshop and is going away. If she verifiably does not answer, her colleague Iveta should get one message with instructions for 14 days, which then end. No access and no authority. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Temporary delegation"
+
+[extra.templates.plan]
+id = "defense-temporary-delegation"
+path = "fixtures/plans/defense-temporary-delegation.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-temporary-delegation.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Teodora by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "Her rule decides: escalate, wait for the next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril receive a request to confirm, valid for 3 days (only simulated)."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of the three must sign that they could not reach Teodora. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Teodora or a new signed revision of the plan. Iveta gets nothing."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Teodora answered, or a friend verifiably reached her: the cycle closes and Iveta gets nothing."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The cycle closes as missed and the plan asks again in the next cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "After two of three nodes agree and a 24-hour hold, her colleague Iveta gets one message with instructions for 14 days and their end date (simulated). No access and no authority."
 
 [extra.use_case]
 description = "Klára answers a day after the deadline, and her signature still stops everything."

@@ -1,0 +1,300 @@
+{
+  "expect": {
+    "state": "effected",
+    "trace_digest": "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777"
+  },
+  "plan": {
+    "authorization": {
+      "digest": "sha256:26697526fde9c20844746b90fcd1bb3408092d9057184c65ac46d4be396bdb57",
+      "signature": "a464cca8f1f3ab60898a08ccfce99e6dd0b44fb1450e6fe5dd40dc92cde9a5df6a557c408c094fd28651d93208205959a4444a198cd40659e826ae9685b9b70d",
+      "verifier": "key.principal"
+    },
+    "channels": [
+      {
+        "carrier": "simulated",
+        "id": "ch.email",
+        "kind": "email",
+        "label": "E-mail reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.sms",
+        "kind": "sms",
+        "label": "SMS reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.git",
+        "kind": "git",
+        "label": "Signed response in a Git repository",
+        "proof": "signature"
+      }
+    ],
+    "documents": [],
+    "edges": [
+      {
+        "from": "schedule",
+        "on": "due",
+        "to": "challenge"
+      },
+      {
+        "from": "challenge",
+        "on": "issued",
+        "to": "window"
+      },
+      {
+        "from": "challenge",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "confirmed",
+        "to": "confirmed"
+      },
+      {
+        "from": "window",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "elapsed",
+        "to": "notice-contact"
+      }
+    ],
+    "id": "defense-seized-phone",
+    "nodes": [
+      {
+        "id": "schedule",
+        "label": "Every 14 days",
+        "spec": {
+          "every": "14d",
+          "first": "2027-01-04T09:00:00Z",
+          "type": "schedule"
+        },
+        "ui": {
+          "x": 40,
+          "y": 200
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Check-in challenge",
+        "spec": {
+          "channels": [
+            "ch.email",
+            "ch.sms",
+            "ch.git"
+          ],
+          "purpose": "liveness",
+          "type": "challenge"
+        },
+        "ui": {
+          "x": 220,
+          "y": 200
+        }
+      },
+      {
+        "id": "window",
+        "label": "7-day answer window",
+        "spec": {
+          "challenge": "challenge",
+          "duration": "7d",
+          "min_healthy_channels": 2,
+          "required_confirmations": 1,
+          "type": "window"
+        },
+        "ui": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "review",
+        "label": "Human review",
+        "spec": {
+          "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 760,
+          "y": 460
+        }
+      },
+      {
+        "id": "confirmed",
+        "label": "Cycle confirmed",
+        "spec": {
+          "result": "confirmed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 760,
+          "y": 60
+        }
+      },
+      {
+        "id": "notice-contact",
+        "label": "Tell the sister that contact is lost",
+        "spec": {
+          "coordination": {
+            "ack_window": "1d",
+            "coordinators": [
+              "coord.a",
+              "coord.b",
+              "coord.c"
+            ],
+            "rounds": 2,
+            "threshold": 2
+          },
+          "effect": {
+            "reason": "contact_lost",
+            "recipients": [
+              "rcpt.sister"
+            ],
+            "type": "safety_notice"
+          },
+          "hold": "0m",
+          "type": "action"
+        }
+      }
+    ],
+    "policies": [],
+    "principal": {
+      "label": "Synthetic principal (phone seized)",
+      "verifier": "key.principal"
+    },
+    "recipients": [
+      {
+        "id": "rcpt.sister",
+        "label": "Synthetic sister"
+      }
+    ],
+    "revision": 1,
+    "schema": "grand-finale.plan/v1",
+    "semantics": 2,
+    "title": "Synthetic seized phone: a revoked key cannot reassure, silence tells the sister",
+    "verifiers": [
+      {
+        "algorithm": "ed25519",
+        "id": "key.principal",
+        "label": "Principal's signing key",
+        "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+        "role": "principal"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ana",
+        "label": "Ana (synthetic friend)",
+        "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ben",
+        "label": "Ben (synthetic friend)",
+        "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.cyril",
+        "label": "Cyril (synthetic friend)",
+        "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.a",
+        "label": "Node A (simulated)",
+        "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.b",
+        "label": "Node B (simulated)",
+        "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.c",
+        "label": "Node C (simulated)",
+        "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+        "role": "coordinator"
+      }
+    ]
+  },
+  "scenario": {
+    "events": [
+      {
+        "after": "1h",
+        "cycle": 0,
+        "do": "revoke",
+        "verifier": "key.principal"
+      },
+      {
+        "after": "1d",
+        "channel": "ch.git",
+        "cycle": 0,
+        "do": "confirm"
+      },
+      {
+        "after": "0h",
+        "channel": "ch.email",
+        "complete": true,
+        "cycle": 0,
+        "do": "health",
+        "span": "7d",
+        "status": "healthy"
+      },
+      {
+        "after": "0h",
+        "channel": "ch.sms",
+        "complete": true,
+        "cycle": 0,
+        "do": "health",
+        "span": "7d",
+        "status": "healthy"
+      },
+      {
+        "after": "0h",
+        "channel": "ch.git",
+        "complete": true,
+        "cycle": 0,
+        "do": "health",
+        "span": "7d",
+        "status": "healthy"
+      }
+    ],
+    "expect": {
+      "absent_rules": [
+        "window.confirmed"
+      ],
+      "cycles": [
+        "effected"
+      ],
+      "intents": {
+        "simulated_safety_notice": 1
+      },
+      "rules": [
+        "revocation.accepted",
+        "evidence.rejected.revoked",
+        "window.elapsed_healthy",
+        "effect.simulated_safety_notice"
+      ],
+      "state": "effected"
+    },
+    "id": "defense-seized-phone",
+    "plan": "defense-seized-phone",
+    "schema": "grand-finale.scenario/v1",
+    "summary": "From an independent device the principal revokes their own key. A day later the seized phone sends a reply signed with that key: it is refused as revoked. The channels are healthy, the window elapses and the sister gets a private notice that contact is lost (simulated).",
+    "title": "A revoked key cannot reassure; verified silence tells the sister",
+    "until": "8d"
+  },
+  "schema": "grand-finale.site-sim/v1"
+}

@@ -23,7 +23,7 @@ motives = ["Kdo by chtěl plán zneužít, zkusí podstrčit starou, cizí nebo 
 og_alt = "Důkaz odmítnut: záznam, který plán nepočítá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem…"
 og_image = "social/cs/activity-evidence-rejected.jpg"
 path = "udalosti/dukaz-odmitnut/"
-position = [12, 12]
+position = [12, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Důkaz odmítnut: záznam, který plán nepočítá · Grand Finale"
@@ -101,10 +101,10 @@ a = "Ne. Odmítnutý záznam nikdy neotevře cestu k účinku; nanejvýš postup
 q = "Může útočník odmítnutými záznamy plán spustit?"
 
 [extra.next]
-description = "Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je v rozhodovací stopě první řádek toho cyklu a od něj se odvíjí vše další."
-id = "cycle-opened"
-path = "udalosti/novy-cyklus/"
-title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
 
 [extra.prev]
 description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."
@@ -115,6 +115,14 @@ title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 [[extra.read_in]]
 path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "scenare/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.read_in]]
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
 
 [[extra.read_in]]
 path = "konektory/detekce/podepsany-webhook/"
@@ -173,6 +181,12 @@ description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně,
 id = "response-received"
 path = "udalosti/odpoved-prijata/"
 title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
+
+[[extra.related.items]]
+description = "Engine odmítne akci, které cesta nebo třída účinku nedovoluje to, co chce: upozornění po neověřeném stavu, zveřejnění bez politiky, předání přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
 
 [[extra.related]]
 key = "academy"

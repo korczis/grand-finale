@@ -213,6 +213,18 @@ path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.read_in]]
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.read_in]]
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.read_in]]
 path = "konektory/"
 title = "Konektory"
 

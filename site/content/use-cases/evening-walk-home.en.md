@@ -419,6 +419,14 @@ nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6
 offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
 
 [[extra.read_in]]
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

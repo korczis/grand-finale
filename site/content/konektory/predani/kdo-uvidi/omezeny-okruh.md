@@ -108,9 +108,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "popsáno"
-path = "konektory/predani/stav/popsano/"
-value = "documented"
+label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -301,8 +301,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -401,8 +401,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"

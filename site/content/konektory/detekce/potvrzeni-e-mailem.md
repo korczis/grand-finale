@@ -319,6 +319,10 @@ path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.read_in]]
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.read_in]]
 path = "konektory/"
 title = "Konektory"
 
@@ -407,8 +411,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"

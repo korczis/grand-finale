@@ -25,6 +25,46 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [channel-outage.en.json](channel-outage.en.json) | A provider goes down |
 | [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přítel si protiřečí |
 | [conflicting-attestations.en.json](conflicting-attestations.en.json) | A friend contradicts themselves |
+| [defense-account-takeover.cs.json](defense-account-takeover.cs.json) | Potvrdí dva kanály a cyklus se zavře |
+| [defense-account-takeover.en.json](defense-account-takeover.en.json) | Two channels confirm and the cycle closes |
+| [defense-blackmail.cs.json](defense-blackmail.cs.json) | Odpověď pod nátlakem a shoda přátel předají balík právníkovi |
+| [defense-blackmail.en.json](defense-blackmail.en.json) | A duress reply and the friends' quorum hand the bundle to the lawyer |
+| [defense-compromised-contact.cs.json](defense-compromised-contact.cs.json) | Odvolaný přítel se nepočítá, shodu udělají dva další |
+| [defense-compromised-contact.en.json](defense-compromised-contact.en.json) | A revoked friend is left out and the other two make the quorum |
+| [defense-custodian-pressure.cs.json](defense-custodian-pressure.cs.json) | Odvolaný správce se nepočítá, shodnou se dva další |
+| [defense-custodian-pressure.en.json](defense-custodian-pressure.en.json) | A revoked custodian is left out and the other two agree |
+| [defense-cut-off.cs.json](defense-cut-off.cs.json) | Odříznutí na celé okno: stav neznámý a soukromé upozornění |
+| [defense-cut-off.en.json](defense-cut-off.en.json) | Cut off for the whole window: unknown, and a private notice |
+| [defense-detention.cs.json](defense-detention.cs.json) | Ověřené ticho a dva přátelé předají pokyny právníkovi |
+| [defense-detention.en.json](defense-detention.en.json) | Verified silence and two friends hand the instructions to the lawyer |
+| [defense-duress-reply.cs.json](defense-duress-reply.cs.json) | Běžná odpověď po odpovědi pod nátlakem upozornění nesmaže |
+| [defense-duress-reply.en.json](defense-duress-reply.en.json) | An ordinary reply after a duress reply does not erase the notice |
+| [defense-evidence-destruction.cs.json](defense-evidence-destruction.cs.json) | Ověřené ticho uvolní archiv po lhůtě 72 hodin |
+| [defense-evidence-destruction.en.json](defense-evidence-destruction.en.json) | Verified silence releases the archive after a 72-hour hold |
+| [defense-forced-disable.cs.json](defense-forced-disable.cs.json) | Vynucené odvolání nezastaví nezávislé ověření |
+| [defense-forced-disable.en.json](defense-forced-disable.en.json) | A coerced stand-down does not stop the independent check |
+| [defense-forged-reassurance.cs.json](defense-forged-reassurance.cs.json) | Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící |
+| [defense-forged-reassurance.en.json](defense-forged-reassurance.en.json) | Forged reassurances are refused and verified silence tells the flatmate |
+| [defense-intimate-image-blackmail.cs.json](defense-intimate-image-blackmail.cs.json) | Podepsaná žádost o pomoc upozorní odbornou poradnu |
+| [defense-intimate-image-blackmail.en.json](defense-intimate-image-blackmail.en.json) | A signed request for help tells the specialist counsel |
+| [defense-journalist-under-pressure.cs.json](defense-journalist-under-pressure.cs.json) | Ověřené ticho předá text a doručení se potvrdí |
+| [defense-journalist-under-pressure.en.json](defense-journalist-under-pressure.en.json) | Verified silence hands over the text and its delivery is acknowledged |
+| [defense-provider-blocked.cs.json](defense-provider-blocked.cs.json) | Selhané doručení nahradí předání jen právníkovi |
+| [defense-provider-blocked.en.json](defense-provider-blocked.en.json) | A failed delivery falls back to the lawyer alone |
+| [defense-risky-meeting.cs.json](defense-risky-meeting.cs.json) | Chybějící návrat ze schůzky upozorní doprovod |
+| [defense-risky-meeting.en.json](defense-risky-meeting.en.json) | A missed return from a meeting tells the companion |
+| [defense-safe-departure-missed.cs.json](defense-safe-departure-missed.cs.json) | Zmeškaný kontrolní bod upozorní dva pomocníky |
+| [defense-safe-departure-missed.en.json](defense-safe-departure-missed.en.json) | A missed checkpoint tells the two helpers |
+| [defense-seized-phone.cs.json](defense-seized-phone.cs.json) | Odvolaný klíč neuklidní, ověřené ticho upozorní sestru |
+| [defense-seized-phone.en.json](defense-seized-phone.en.json) | A revoked key cannot reassure; verified silence tells the sister |
+| [defense-stalking.cs.json](defense-stalking.cs.json) | Podepsaná žádost o pomoc upozorní bezpečný kontakt |
+| [defense-stalking.en.json](defense-stalking.en.json) | A signed escalation tells the safe contact |
+| [defense-temporary-delegation.cs.json](defense-temporary-delegation.cs.json) | Ověřené ticho předá omezené pokyny do práce |
+| [defense-temporary-delegation.en.json](defense-temporary-delegation.en.json) | Verified silence hands the bounded instructions to the colleague |
+| [defense-threatened-witness.cs.json](defense-threatened-witness.cs.json) | Odpověď svědkyně pod nátlakem předá výpověď právníkovi |
+| [defense-threatened-witness.en.json](defense-threatened-witness.en.json) | The witness's duress reply hands the statement to the lawyer |
+| [defense-whistleblower.cs.json](defense-whistleblower.cs.json) | Důkazy ověřené proti odvolání předají balík právníkovi |
+| [defense-whistleblower.en.json](defense-whistleblower.en.json) | Revocation-checked evidence hands the bundle to counsel |
 | [early-stand-down.cs.json](early-stand-down.cs.json) | Odvolání pošleš předem a pak znovu včas |
 | [early-stand-down.en.json](early-stand-down.en.json) | You send the stand-down early, then again in time |
 | [evening-walk-missed.cs.json](evening-walk-missed.cs.json) | Po cestě domů se neozveš a blízcí dostanou upozornění |

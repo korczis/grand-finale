@@ -239,6 +239,10 @@ path = "pro-koho/"
 title = "Pro koho"
 
 [[extra.read_in]]
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.read_in]]
 path = "konektory/detekce/pozorovatel-okna/"
 title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 

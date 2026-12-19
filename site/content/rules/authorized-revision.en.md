@@ -61,16 +61,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 164
+line = 189
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L164"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L189"
 
 [extra.enforced.test]
-line = 979
+line = 981
 name = "unauthorized_or_stale_revisions_pause"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L981"
 
 [[extra.examples]]
 changes = []
@@ -305,6 +305,20 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.use_cases]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
 
 [extra.words]
 accepts = "Accepts"

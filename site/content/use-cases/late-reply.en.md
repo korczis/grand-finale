@@ -642,6 +642,14 @@ path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.read_in]]
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

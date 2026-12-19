@@ -160,6 +160,234 @@ label = "The plan's nodes agree; the hold runs"
 n = 7
 offset = "+1h32m"
 
+[[extra.applied]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+4d1h"
+
+[[extra.applied]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 8
+offset = "+3h"
+
+[[extra.applied]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 13
+offset = "+3h"
+
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 21
+offset = "+3d4h"
+
+[[extra.applied]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+5h"
+
+[[extra.applied]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 8
+offset = "+1d1h"
+
+[[extra.applied]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+13h"
+
+[[extra.applied]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+10d2h"
+
+[[extra.applied]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+4d1h"
+
+[[extra.applied]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 9
+offset = "+7d1h"
+
+[[extra.applied]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 16
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 13
+offset = "+7d1h"
+
+[[extra.applied]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+2d1h"
+
+[[extra.applied]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+10d2h"
+
+[[extra.applied]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
 [[extra.audiences]]
 description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
 id = "motorcycle-riders"
@@ -373,10 +601,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 1667
+line = 2081
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1667"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2081"
 
 [extra.enforced.test]
 line = 60
@@ -663,6 +891,97 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.use_cases]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.use_cases]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [extra.words]
 accepts = "Accepts"

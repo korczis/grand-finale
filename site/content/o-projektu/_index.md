@@ -28,12 +28,12 @@ path = "pravidla/"
 
 [[extra.facts]]
 label = "situací k přehrání"
-n = 22
+n = 42
 path = "jak-to-funguje/"
 
 [[extra.facts]]
 label = "dokázaných invariantů modelu"
-n = 15
+n = 23
 path = "o-projektu/clanek/#proofs"
 
 [[extra.facts]]

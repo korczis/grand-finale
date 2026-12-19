@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 56
+count = 67
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -275,9 +275,33 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.groups.items]]
+description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.groups.items]]
+description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.groups.items]]
 description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
 path = "en/use-cases/"
 title = "Use cases"
+
+[[extra.groups]]
+at = "en/simulate/"
+title = "Simulation"
+
+[[extra.groups.items]]
+description = "Pressure to destroy evidence: archive in custody: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/pressure-to-destroy-evidence/"
+title = "Simulation: Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "A blocked provider: when a delivery fails: 21 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/a-blocked-provider/"
+title = "Simulation: A blocked provider: when a delivery fails"
 
 [[extra.groups]]
 at = "en/features/"
@@ -375,7 +399,7 @@ path = "en/connectors/release/role/private-delivery/"
 title = "What it does: private delivery · Release connectors"
 
 [[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 7."
 path = "en/connectors/release/status/documented/"
 title = "Status: documented · Release connectors"
 
@@ -415,7 +439,7 @@ path = "en/connectors/release/source-code-archive/"
 title = "An encrypted source code archive for named successors"
 
 [[extra.groups.items]]
-description = "Documented. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+description = "Simulated. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
 
@@ -445,7 +469,7 @@ path = "en/connectors/release/cloud-drive-delegation/"
 title = "Giving your people access to a cloud drive folder"
 
 [[extra.groups.items]]
-description = "Documented. A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
+description = "Simulated. A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 path = "en/connectors/release/sms-retrieval-notice/"
 title = "An SMS that says where to collect a message securely"
 
@@ -536,6 +560,11 @@ at = "en/activity/"
 title = "Activity"
 
 [[extra.groups.items]]
+description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
+path = "en/activity/"
+title = "Activity"
+
+[[extra.groups.items]]
 description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
@@ -544,6 +573,36 @@ title = "A coordinators' round: each confirms the same state"
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.groups.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.groups.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.groups.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
+
+[[extra.groups.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
+[[extra.groups.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
+
+[[extra.groups.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
 
 [[extra.groups]]
 at = "en/api/"
@@ -601,6 +660,10 @@ title = "A digital legacy you stay in control of"
 [[extra.read_in]]
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/use-cases/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
 
 [[extra.read_in]]
 path = "en/connectors/"

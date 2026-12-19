@@ -122,6 +122,10 @@ path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.read_in]]
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.read_in]]
 path = "en/connectors/detection/mobile-push-check-in/"
 title = "Check in from a phone notification with one tap"
 
@@ -207,10 +211,28 @@ path = "en/activity/attestation-received/"
 title = "A friend's attestation: did they reach you or not?"
 
 [[extra.related.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.related.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
+[[extra.related.items]]
 description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
 id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
+[[extra.related.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.related]]
 key = "academy"

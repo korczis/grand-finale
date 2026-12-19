@@ -24,7 +24,6 @@ path = "pro-koho/rodinna-firma/"
 portrait = "img/persona-family-business.webp"
 readers = ["family-business"]
 steps = ["Výzva odejde e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Ester má plnou dílnu a za 7 dní neodpoví, ačkoli cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří přátel. Ana už po 2 hodinách podepíše, že Ester nezastihla.", "Za 1 den po termínu Ester odpověď podepíše. Je pozdní, ale platná: cyklus se zavře a nic se nepředá."]
-templates = []
 title_tag = "Rodinná firma: pozdní odpověď nic nepokazí · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,13 @@ id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.also]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [extra.article]
 characters = 7682
@@ -500,6 +506,83 @@ title = "Kdy jde vše zastavit"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-temporary-delegation#editor"
+id = "defense-temporary-delegation"
+persona = "Teodora (vymyšlená postava) vede rodinnou dílnu a odjíždí. Když se prokazatelně neozve, má kolegyně Iveta dostat jedinou zprávu s pokyny na 14 dní, které pak skončí. Žádný přístup ani pravomoc. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Dočasné zastoupení"
+
+[extra.templates.plan]
+id = "defense-temporary-delegation"
+path = "fixtures/plans/defense-temporary-delegation.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-temporary-delegation.plan.json"
+
+[extra.templates.sim]
+path = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Teodoře odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Její pravidlo rozhodne: eskalovat, počkat na další cyklus, nebo předat člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení s platností 3 dny (jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří musí podepsat, že Teodoru nezastihli. Jedno potvrzené setkání cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Teodoru nebo novou podepsanou verzi plánu. Iveta nedostane nic."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Teodora odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a Iveta nedostane nic."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Cyklus se uzavře jako zmeškaný a plán se zeptá znovu v dalším cyklu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostane kolegyně Iveta jedinou zprávu s pokyny na 14 dní a s koncem jejich platnosti (simulace). Žádný přístup ani pravomoc."
 
 [extra.use_case]
 description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."

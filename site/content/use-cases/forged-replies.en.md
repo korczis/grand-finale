@@ -1017,6 +1017,10 @@ path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.read_in]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

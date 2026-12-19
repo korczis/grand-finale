@@ -23,7 +23,7 @@ motives = ["You want a simple, unambiguous way to say that all is well.", "Bindi
 og_alt = "Response received: your deliberate answer to the challenge – A Grand Finale card picturing the made-up people the page is for: A signed answer to a fresh challenge that arrives inside the window…"
 og_image = "social/en/activity-response-received.jpg"
 path = "en/activity/response-received/"
-position = [3, 12]
+position = [3, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Response received: your deliberate answer to the challenge"
@@ -214,10 +214,22 @@ path = "en/activity/challenge-issued/"
 title = "Challenge issued: the plan asks whether you are well"
 
 [[extra.related.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.related.items]]
 description = "An answer for another cycle, someone else's signature, a damaged entry or one with an impossible time is rejected, and the trace says why."
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.related.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
 
 [[extra.related.items]]
 description = "When the window ends, the plan decides only on what it received by then: a confirmation, silence on verified healthy channels, or unknown."

@@ -80,7 +80,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 8
+count = 17
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -122,7 +122,7 @@ href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 13
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -169,7 +169,7 @@ href = "funkce/overeni-dukazu/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 15
 href = "funkce/overeni-dukazu/#use-cases"
 surface = "situations"
 
@@ -211,7 +211,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 10
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -300,7 +300,7 @@ href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 10
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -342,7 +342,7 @@ href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 1
+count = 3
 href = "funkce/sifrovany-balik/#use-cases"
 surface = "situations"
 
@@ -389,7 +389,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 20
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -431,7 +431,7 @@ href = "funkce/samohostovani/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 2
+count = 3
 href = "funkce/samohostovani/#use-cases"
 surface = "situations"
 
@@ -473,7 +473,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 8
+count = 17
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -515,7 +515,7 @@ href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 3
+count = 13
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -557,7 +557,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 5
+count = 10
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -599,7 +599,7 @@ href = "funkce/overeni-dukazu/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 4
+count = 15
 href = "funkce/overeni-dukazu/#use-cases"
 surface = "situations"
 
@@ -641,7 +641,7 @@ href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 6
+count = 10
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -683,7 +683,7 @@ href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 1
+count = 3
 href = "funkce/sifrovany-balik/#use-cases"
 surface = "situations"
 
@@ -725,7 +725,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 7
+count = 20
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -851,7 +851,7 @@ href = "funkce/samohostovani/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 2
+count = 3
 href = "funkce/samohostovani/#use-cases"
 surface = "situations"
 

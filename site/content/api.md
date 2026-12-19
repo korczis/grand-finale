@@ -54,7 +54,7 @@ file = "api/v1/cs/audiences/away-for-a-while.json"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.kinds]]
-count = 16
+count = 36
 id = "use-cases"
 index = "api/v1/cs/use-cases/index.json"
 name = "Scénáře použití"
@@ -66,7 +66,7 @@ file = "api/v1/cs/use-cases/trusted-person-reaches.json"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.kinds]]
-count = 16
+count = 36
 id = "simulations"
 index = "api/v1/cs/simulations/index.json"
 name = "Simulace"
@@ -78,7 +78,7 @@ file = "api/v1/cs/simulations/trusted-person-reaches.json"
 title = "Simulace: Ozve se ti člověk, kterému věříš"
 
 [[extra.kinds]]
-count = 22
+count = 42
 id = "scenarios"
 index = "api/v1/cs/scenarios/index.json"
 name = "Ukázkové situace"
@@ -150,7 +150,7 @@ file = "api/v1/cs/lessons/plan-before-an-absence.json"
 title = "Nejdřív rozhodni, potom nastav plán"
 
 [[extra.kinds]]
-count = 39
+count = 45
 id = "guide"
 index = "api/v1/cs/guide/index.json"
 name = "Průvodce"
@@ -596,6 +596,86 @@ label = "Přítel si protiřečí"
 value = "conflicting-attestations"
 
 [[extra.tools.params.options]]
+label = "Potvrdí dva kanály a cyklus se zavře"
+value = "defense-account-takeover"
+
+[[extra.tools.params.options]]
+label = "Odpověď pod nátlakem a shoda přátel předají balík právníkovi"
+value = "defense-blackmail"
+
+[[extra.tools.params.options]]
+label = "Odvolaný přítel se nepočítá, shodu udělají dva další"
+value = "defense-compromised-contact"
+
+[[extra.tools.params.options]]
+label = "Odvolaný správce se nepočítá, shodnou se dva další"
+value = "defense-custodian-pressure"
+
+[[extra.tools.params.options]]
+label = "Odříznutí na celé okno: stav neznámý a soukromé upozornění"
+value = "defense-cut-off"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho a dva přátelé předají pokyny právníkovi"
+value = "defense-detention"
+
+[[extra.tools.params.options]]
+label = "Běžná odpověď po odpovědi pod nátlakem upozornění nesmaže"
+value = "defense-duress-reply"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho uvolní archiv po lhůtě 72 hodin"
+value = "defense-evidence-destruction"
+
+[[extra.tools.params.options]]
+label = "Vynucené odvolání nezastaví nezávislé ověření"
+value = "defense-forced-disable"
+
+[[extra.tools.params.options]]
+label = "Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící"
+value = "defense-forged-reassurance"
+
+[[extra.tools.params.options]]
+label = "Podepsaná žádost o pomoc upozorní odbornou poradnu"
+value = "defense-intimate-image-blackmail"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho předá text a doručení se potvrdí"
+value = "defense-journalist-under-pressure"
+
+[[extra.tools.params.options]]
+label = "Selhané doručení nahradí předání jen právníkovi"
+value = "defense-provider-blocked"
+
+[[extra.tools.params.options]]
+label = "Chybějící návrat ze schůzky upozorní doprovod"
+value = "defense-risky-meeting"
+
+[[extra.tools.params.options]]
+label = "Zmeškaný kontrolní bod upozorní dva pomocníky"
+value = "defense-safe-departure-missed"
+
+[[extra.tools.params.options]]
+label = "Odvolaný klíč neuklidní, ověřené ticho upozorní sestru"
+value = "defense-seized-phone"
+
+[[extra.tools.params.options]]
+label = "Podepsaná žádost o pomoc upozorní bezpečný kontakt"
+value = "defense-stalking"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho předá omezené pokyny do práce"
+value = "defense-temporary-delegation"
+
+[[extra.tools.params.options]]
+label = "Odpověď svědkyně pod nátlakem předá výpověď právníkovi"
+value = "defense-threatened-witness"
+
+[[extra.tools.params.options]]
+label = "Důkazy ověřené proti odvolání předají balík právníkovi"
+value = "defense-whistleblower"
+
+[[extra.tools.params.options]]
 label = "Odvolání pošleš předem a pak znovu včas"
 value = "early-stand-down"
 
@@ -711,6 +791,86 @@ value = "channel-outage"
 [[extra.tools.params.options]]
 label = "Přítel si protiřečí"
 value = "conflicting-attestations"
+
+[[extra.tools.params.options]]
+label = "Potvrdí dva kanály a cyklus se zavře"
+value = "defense-account-takeover"
+
+[[extra.tools.params.options]]
+label = "Odpověď pod nátlakem a shoda přátel předají balík právníkovi"
+value = "defense-blackmail"
+
+[[extra.tools.params.options]]
+label = "Odvolaný přítel se nepočítá, shodu udělají dva další"
+value = "defense-compromised-contact"
+
+[[extra.tools.params.options]]
+label = "Odvolaný správce se nepočítá, shodnou se dva další"
+value = "defense-custodian-pressure"
+
+[[extra.tools.params.options]]
+label = "Odříznutí na celé okno: stav neznámý a soukromé upozornění"
+value = "defense-cut-off"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho a dva přátelé předají pokyny právníkovi"
+value = "defense-detention"
+
+[[extra.tools.params.options]]
+label = "Běžná odpověď po odpovědi pod nátlakem upozornění nesmaže"
+value = "defense-duress-reply"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho uvolní archiv po lhůtě 72 hodin"
+value = "defense-evidence-destruction"
+
+[[extra.tools.params.options]]
+label = "Vynucené odvolání nezastaví nezávislé ověření"
+value = "defense-forced-disable"
+
+[[extra.tools.params.options]]
+label = "Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící"
+value = "defense-forged-reassurance"
+
+[[extra.tools.params.options]]
+label = "Podepsaná žádost o pomoc upozorní odbornou poradnu"
+value = "defense-intimate-image-blackmail"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho předá text a doručení se potvrdí"
+value = "defense-journalist-under-pressure"
+
+[[extra.tools.params.options]]
+label = "Selhané doručení nahradí předání jen právníkovi"
+value = "defense-provider-blocked"
+
+[[extra.tools.params.options]]
+label = "Chybějící návrat ze schůzky upozorní doprovod"
+value = "defense-risky-meeting"
+
+[[extra.tools.params.options]]
+label = "Zmeškaný kontrolní bod upozorní dva pomocníky"
+value = "defense-safe-departure-missed"
+
+[[extra.tools.params.options]]
+label = "Odvolaný klíč neuklidní, ověřené ticho upozorní sestru"
+value = "defense-seized-phone"
+
+[[extra.tools.params.options]]
+label = "Podepsaná žádost o pomoc upozorní bezpečný kontakt"
+value = "defense-stalking"
+
+[[extra.tools.params.options]]
+label = "Ověřené ticho předá omezené pokyny do práce"
+value = "defense-temporary-delegation"
+
+[[extra.tools.params.options]]
+label = "Odpověď svědkyně pod nátlakem předá výpověď právníkovi"
+value = "defense-threatened-witness"
+
+[[extra.tools.params.options]]
+label = "Důkazy ověřené proti odvolání předají balík právníkovi"
+value = "defense-whistleblower"
 
 [[extra.tools.params.options]]
 label = "Odvolání pošleš předem a pak znovu včas"

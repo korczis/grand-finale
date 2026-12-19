@@ -1,0 +1,191 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "outcome_name": "je čas",
+      "to": "challenge",
+      "to_label": "Výzva k ozvání"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "outcome_name": "odesláno",
+      "to": "window",
+      "to_label": "Čas na odpověď"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "outcome_name": "ozveš se",
+      "to": "confirmed",
+      "to_label": "Konec cyklu"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "outcome_name": "mlčíš",
+      "to": "notice-contact",
+      "to_label": "Předem schválený účinek"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "notice-unverified",
+      "to_label": "Předem schválený účinek"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Every 14 days",
+      "outcome_names": [
+        "je čas"
+      ],
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "jednou za 14 dní",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Check-in challenge",
+      "outcome_names": [
+        "odesláno",
+        "nevíme"
+      ],
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "na 3 kanály",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "2d answer window",
+      "outcome_names": [
+        "ozveš se",
+        "mlčíš",
+        "nevíme",
+        "SOS"
+      ],
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos"
+      ],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "2 dny na odpověď",
+      "terminal": false,
+      "unwired": [
+        "sos"
+      ]
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Human review",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/3",
+      "status": "implemented",
+      "sub": "bezpečně čeká",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cycle confirmed",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/4",
+      "status": "implemented",
+      "sub": "potvrzeno, cyklus končí",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Tell the brother that contact is lost",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/5",
+      "status": "simulated",
+      "sub": "lhůta 0 dní, 1 příjemce",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "notice-unverified",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Tell the brother privately that contact cannot be verified",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-cut-off.plan.json#/nodes/6",
+      "status": "simulated",
+      "sub": "lhůta 0 dní, 1 příjemce",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "defense-cut-off",
+  "plan_digest": "sha256:0d6ccbe538752e33f08ad46602933ea311bc9e94fb35c60bbe6491878fb162a7",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/defense-cut-off.plan.json",
+  "title": "Synthetic cut-off: an outage is unknown, never silence"
+}

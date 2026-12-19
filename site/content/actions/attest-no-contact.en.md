@@ -126,6 +126,10 @@ id = "confirm-check-in"
 path = "en/actions/confirm-a-check-in/"
 title = "Confirm a check-in: say deliberately that you are fine"
 
+[[extra.read_in]]
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

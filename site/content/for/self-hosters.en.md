@@ -24,7 +24,6 @@ path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
 readers = ["self-hosters"]
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
-templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
 view = "story"
 views = ["story", "a4"]
@@ -47,6 +46,13 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.also]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
 
 [extra.article]
 characters = 8904
@@ -589,8 +595,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -1034,6 +1040,83 @@ title = "Rehearsing the plan"
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-custodian-pressure#editor"
+id = "defense-custodian-pressure"
+persona = "Zdeněk (a made-up character) keeps an archive for his colleague Jitka. Three nodes kept by three different custodians confirm agreement. When one of them is under pressure, Zdeněk revokes that custodian's key and the threshold of two of three still holds. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Pressure on a custodian"
+
+[extra.templates.plan]
+id = "defense-custodian-pressure"
+path = "fixtures/plans/defense-custodian-pressure.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-custodian-pressure.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Zdeněk by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 7 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule decides: escalate, wait for the next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril receive a request to confirm, valid for 3 days (only simulated)."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of the three must sign that they could not reach Zdeněk, and complete revocation data must cover their signatures. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Zdeněk or a new signed revision of the plan. Nothing is handed over."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Zdeněk answered, or a friend verifiably reached him: the cycle closes and nothing is handed over."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The cycle closes as missed and the plan asks again in the next cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "After two of three nodes with valid keys agree and a 24-hour hold, his colleague Jitka gets the made-up archive (simulated). A revoked node's acknowledgment does not count, one without revocation data waits, and the threshold does not drop."
 
 [extra.use_case]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."

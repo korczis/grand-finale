@@ -446,8 +446,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 family = "release"
 group = "messages"
@@ -460,16 +460,16 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Email message"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 family = "release"
 group = "messages"
@@ -482,16 +482,16 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 family = "release"
 group = "messages"
@@ -504,8 +504,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Messenger notice"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -1255,6 +1255,22 @@ title = "Handing a project to a named successor"
 [[extra.read_in]]
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.read_in]]
+path = "en/use-cases/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.read_in]]
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
 
 [[extra.read_in]]
 path = "en/use-cases/"

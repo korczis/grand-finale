@@ -19,6 +19,462 @@ title_tag = "Simulation · Grand Finale"
 view = "overview"
 wasm = "wasm/gf_wasm.wasm"
 
+[[extra.branches]]
+description = "Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle."
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+plan = "away-for-a-while"
+scenario = "trusted-person-reaches"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "Someone you trust gets in touch"
+
+[[extra.branches]]
+description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+path = "en/simulate/no-answer-after-a-ride/"
+plan = "motorcycle-ride"
+scenario = "ride-without-a-return"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "No answer after a motorcycle ride"
+
+[[extra.branches]]
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+path = "en/simulate/digital-archive-handover/"
+plan = "family-legacy"
+scenario = "family-archive-handover"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.branches]]
+description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+path = "en/simulate/friend-confirmation/"
+plan = "journalist"
+scenario = "friend-confirms-contact"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.branches]]
+description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+path = "en/simulate/contact-outage/"
+plan = "journalist"
+scenario = "channel-outage"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.branches]]
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+path = "en/simulate/confidential-bundle-release/"
+plan = "journalist"
+scenario = "cancel-during-hold"
+state = "awaiting"
+state_label = "Stopped in time; the cycle has closed"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.branches]]
+description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+path = "en/simulate/recovery-after-lost-connection/"
+plan = "journalist"
+scenario = "partition-recovery"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Recovery after a lost connection"
+
+[[extra.branches]]
+description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+path = "en/simulate/no-node-agreement/"
+plan = "journalist"
+scenario = "no-agreement"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+title = "Missing node agreement leads to a pause"
+
+[[extra.branches]]
+description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+path = "en/simulate/late-reply/"
+plan = "journalist"
+scenario = "late-confirmation"
+state = "awaiting"
+state_label = "Stopped in time; the cycle has closed"
+title = "A late reply stops the cycle"
+
+[[extra.branches]]
+description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+path = "en/simulate/forged-replies/"
+plan = "journalist"
+scenario = "forged-and-replayed"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+title = "Forged and replayed replies"
+
+[[extra.branches]]
+description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+path = "en/simulate/activity-is-not-proof/"
+plan = "journalist"
+scenario = "automated-activity"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+title = "Activity is not confirmation"
+
+[[extra.branches]]
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+path = "en/simulate/cautious-policy/"
+plan = "journalist-cautious"
+scenario = "cautious-policy"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+title = "The same silence, a more cautious rule"
+
+[[extra.branches]]
+description = "The most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule."
+path = "en/simulate/regular-check-in/"
+plan = "journalist"
+scenario = "timely-confirmation"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.branches]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+path = "en/simulate/project-handover-to-successor/"
+plan = "maintainer-founder"
+scenario = "maintainer-handover"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Handing a project to a named successor"
+
+[[extra.branches]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/simulate/planned-absence/"
+plan = "journalist"
+scenario = "early-stand-down"
+state = "awaiting"
+state_label = "Stopped in time; the cycle has closed"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.branches]]
+description = "The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves."
+path = "en/simulate/evening-walk-home/"
+plan = "evening-walk"
+scenario = "evening-walk-missed"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.branches]]
+description = "Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated)."
+path = "en/simulate/blackmail/"
+plan = "defense-blackmail"
+scenario = "defense-blackmail"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.branches]]
+path = "en/use-cases/blackmail/"
+plan = "defense-blackmail"
+scenario = "defense-blackmail-refused"
+title = "A duress reply signed with another key is refused"
+
+[[extra.branches]]
+description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+path = "en/simulate/blackmail-with-intimate-images/"
+plan = "defense-intimate-image-blackmail"
+scenario = "defense-intimate-image-blackmail"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.branches]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+plan = "defense-intimate-image-blackmail"
+scenario = "defense-intimate-image-blackmail-refused"
+title = "A request for help with another key is refused"
+
+[[extra.branches]]
+description = "Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told."
+path = "en/simulate/a-reply-under-duress/"
+plan = "defense-duress-reply"
+scenario = "defense-duress-reply"
+state = "awaiting"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.branches]]
+path = "en/use-cases/a-reply-under-duress/"
+plan = "defense-duress-reply"
+scenario = "defense-duress-reply-refused"
+title = "A duress reply to another challenge is refused"
+
+[[extra.branches]]
+description = "Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated)."
+path = "en/simulate/forced-to-switch-protection-off/"
+plan = "defense-forced-disable"
+scenario = "defense-forced-disable"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.branches]]
+path = "en/use-cases/forced-to-switch-protection-off/"
+plan = "defense-forced-disable"
+scenario = "defense-forced-disable-refused"
+title = "A duress reply on another way is refused"
+
+[[extra.branches]]
+description = "Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost."
+path = "en/simulate/a-risky-meeting/"
+plan = "defense-risky-meeting"
+scenario = "defense-risky-meeting"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.branches]]
+path = "en/use-cases/a-risky-meeting/"
+plan = "defense-risky-meeting"
+scenario = "defense-risky-meeting-refused"
+title = "An incomplete health report is not silence"
+
+[[extra.branches]]
+description = "Hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. After the nodes and the hold, his lawyer gets instructions (simulated)."
+path = "en/simulate/detention/"
+plan = "defense-detention"
+scenario = "defense-detention"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.branches]]
+path = "en/use-cases/detention/"
+plan = "defense-detention"
+scenario = "defense-detention-refused"
+title = "Forged attestations do not make a quorum"
+
+[[extra.branches]]
+description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+path = "en/simulate/stalking/"
+plan = "defense-stalking"
+scenario = "defense-stalking"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.branches]]
+path = "en/use-cases/stalking/"
+plan = "defense-stalking"
+scenario = "defense-stalking-refused"
+title = "An escalation for another cycle is refused"
+
+[[extra.branches]]
+description = "Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact."
+path = "en/simulate/a-safe-departure/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure-missed"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.branches]]
+path = "en/use-cases/a-safe-departure/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure-refused"
+title = "An expired checkpoint reply during an outage pauses"
+
+[[extra.branches]]
+path = "en/use-cases/a-safe-departure/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure"
+title = "A checkpoint answered in time closes the cycle"
+
+[[extra.branches]]
+description = "If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody."
+path = "en/simulate/journalist-under-pressure/"
+plan = "defense-journalist-under-pressure"
+scenario = "defense-journalist-under-pressure"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.branches]]
+path = "en/use-cases/journalist-under-pressure/"
+plan = "defense-journalist-under-pressure"
+scenario = "defense-journalist-under-pressure-refused"
+title = "Two ways down: no verified silence"
+
+[[extra.branches]]
+description = "Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys."
+path = "en/simulate/whistleblower/"
+plan = "defense-whistleblower"
+scenario = "defense-whistleblower"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.branches]]
+path = "en/use-cases/whistleblower/"
+plan = "defense-whistleblower"
+scenario = "defense-whistleblower-refused"
+title = "Without revocation data the evidence is unverified"
+
+[[extra.branches]]
+description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+path = "en/simulate/pressure-to-destroy-evidence/"
+plan = "defense-evidence-destruction"
+scenario = "defense-evidence-destruction"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.branches]]
+path = "en/use-cases/pressure-to-destroy-evidence/"
+plan = "defense-evidence-destruction"
+scenario = "defense-evidence-destruction-refused"
+title = "A forged reply and no attestations pause the plan"
+
+[[extra.branches]]
+description = "Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated)."
+path = "en/simulate/threatened-witness/"
+plan = "defense-threatened-witness"
+scenario = "defense-threatened-witness"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.branches]]
+path = "en/use-cases/threatened-witness/"
+plan = "defense-threatened-witness"
+scenario = "defense-threatened-witness-refused"
+title = "A duress reply for another cycle is refused"
+
+[[extra.branches]]
+description = "From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice."
+path = "en/simulate/stolen-or-seized-phone/"
+plan = "defense-seized-phone"
+scenario = "defense-seized-phone"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.branches]]
+path = "en/use-cases/stolen-or-seized-phone/"
+plan = "defense-seized-phone"
+scenario = "defense-seized-phone-refused"
+title = "A revocation signed by another key is refused"
+
+[[extra.branches]]
+description = "Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it."
+path = "en/simulate/taken-over-account/"
+plan = "defense-account-takeover"
+scenario = "defense-account-takeover"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "A taken-over account: one way is not enough"
+
+[[extra.branches]]
+path = "en/use-cases/taken-over-account/"
+plan = "defense-account-takeover"
+scenario = "defense-account-takeover-refused"
+title = "One taken-over account is not enough"
+
+[[extra.branches]]
+description = "Miroslav revokes the key of a friend who may have lost it. Ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays."
+path = "en/simulate/trusted-contact-at-risk/"
+plan = "defense-compromised-contact"
+scenario = "defense-compromised-contact"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.branches]]
+path = "en/use-cases/trusted-contact-at-risk/"
+plan = "defense-compromised-contact"
+scenario = "defense-compromised-contact-refused"
+title = "Two revoked friends leave too few to vouch"
+
+[[extra.branches]]
+description = "Five answers that do not fit come in Věra's name. The plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice."
+path = "en/simulate/forged-reassurance/"
+plan = "defense-forged-reassurance"
+scenario = "defense-forged-reassurance"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.branches]]
+path = "en/use-cases/forged-reassurance/"
+plan = "defense-forged-reassurance"
+scenario = "defense-forged-reassurance-refused"
+title = "Forged replies without health data pause the plan"
+
+[[extra.branches]]
+description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+path = "en/simulate/cut-off-from-communication/"
+plan = "defense-cut-off"
+scenario = "defense-cut-off"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.branches]]
+path = "en/use-cases/cut-off-from-communication/"
+plan = "defense-cut-off"
+scenario = "defense-cut-off-refused"
+title = "An outage, a forged reply, then the person's own reply: no notice"
+
+[[extra.branches]]
+description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+path = "en/simulate/a-blocked-provider/"
+plan = "defense-provider-blocked"
+scenario = "defense-provider-blocked"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.branches]]
+path = "en/use-cases/a-blocked-provider/"
+plan = "defense-provider-blocked"
+scenario = "defense-provider-blocked-refused"
+title = "Forged attestations: nothing is released, so nothing can fall back"
+
+[[extra.branches]]
+path = "en/use-cases/a-blocked-provider/"
+plan = "defense-provider-blocked"
+scenario = "defense-provider-blocked-unclear"
+title = "An unclear delivery is never retried blindly"
+
+[[extra.branches]]
+description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+path = "en/simulate/pressure-on-a-custodian/"
+plan = "defense-custodian-pressure"
+scenario = "defense-custodian-pressure"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.branches]]
+path = "en/use-cases/pressure-on-a-custodian/"
+plan = "defense-custodian-pressure"
+scenario = "defense-custodian-pressure-refused"
+title = "Two revoked custodians: no agreement"
+
+[[extra.branches]]
+description = "When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority."
+path = "en/simulate/temporary-delegation/"
+plan = "defense-temporary-delegation"
+scenario = "defense-temporary-delegation"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.branches]]
+path = "en/use-cases/temporary-delegation/"
+plan = "defense-temporary-delegation"
+scenario = "defense-temporary-delegation-refused"
+title = "Unreachable nodes: no agreement, no delegation"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -167,6 +623,186 @@ state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
 
+[[extra.items]]
+description = "Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated)."
+path = "en/simulate/blackmail/"
+plan = "defense-blackmail"
+scenario = "defense-blackmail"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items]]
+description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+path = "en/simulate/blackmail-with-intimate-images/"
+plan = "defense-intimate-image-blackmail"
+scenario = "defense-intimate-image-blackmail"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.items]]
+description = "Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told."
+path = "en/simulate/a-reply-under-duress/"
+plan = "defense-duress-reply"
+scenario = "defense-duress-reply"
+state = "awaiting"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items]]
+description = "Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated)."
+path = "en/simulate/forced-to-switch-protection-off/"
+plan = "defense-forced-disable"
+scenario = "defense-forced-disable"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items]]
+description = "Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost."
+path = "en/simulate/a-risky-meeting/"
+plan = "defense-risky-meeting"
+scenario = "defense-risky-meeting"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items]]
+description = "Hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. After the nodes and the hold, his lawyer gets instructions (simulated)."
+path = "en/simulate/detention/"
+plan = "defense-detention"
+scenario = "defense-detention"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.items]]
+description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+path = "en/simulate/stalking/"
+plan = "defense-stalking"
+scenario = "defense-stalking"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.items]]
+description = "Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact."
+path = "en/simulate/a-safe-departure/"
+plan = "defense-safe-departure"
+scenario = "defense-safe-departure-missed"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items]]
+description = "If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody."
+path = "en/simulate/journalist-under-pressure/"
+plan = "defense-journalist-under-pressure"
+scenario = "defense-journalist-under-pressure"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.items]]
+description = "Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys."
+path = "en/simulate/whistleblower/"
+plan = "defense-whistleblower"
+scenario = "defense-whistleblower"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items]]
+description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+path = "en/simulate/pressure-to-destroy-evidence/"
+plan = "defense-evidence-destruction"
+scenario = "defense-evidence-destruction"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items]]
+description = "Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated)."
+path = "en/simulate/threatened-witness/"
+plan = "defense-threatened-witness"
+scenario = "defense-threatened-witness"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.items]]
+description = "From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice."
+path = "en/simulate/stolen-or-seized-phone/"
+plan = "defense-seized-phone"
+scenario = "defense-seized-phone"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.items]]
+description = "Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it."
+path = "en/simulate/taken-over-account/"
+plan = "defense-account-takeover"
+scenario = "defense-account-takeover"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "A taken-over account: one way is not enough"
+
+[[extra.items]]
+description = "Miroslav revokes the key of a friend who may have lost it. Ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays."
+path = "en/simulate/trusted-contact-at-risk/"
+plan = "defense-compromised-contact"
+scenario = "defense-compromised-contact"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items]]
+description = "Five answers that do not fit come in Věra's name. The plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice."
+path = "en/simulate/forged-reassurance/"
+plan = "defense-forged-reassurance"
+scenario = "defense-forged-reassurance"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items]]
+description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+path = "en/simulate/cut-off-from-communication/"
+plan = "defense-cut-off"
+scenario = "defense-cut-off"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.items]]
+description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+path = "en/simulate/a-blocked-provider/"
+plan = "defense-provider-blocked"
+scenario = "defense-provider-blocked"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.items]]
+description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+path = "en/simulate/pressure-on-a-custodian/"
+plan = "defense-custodian-pressure"
+scenario = "defense-custodian-pressure"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items]]
+description = "When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority."
+path = "en/simulate/temporary-delegation/"
+plan = "defense-temporary-delegation"
+scenario = "defense-temporary-delegation"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Temporary delegation: instructions with an end date"
+
 [extra.own]
 description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
 path = "en/simulate/own-keys/"
@@ -183,7 +819,12 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 86
+count = 95
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
@@ -293,6 +293,41 @@ description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dos
 path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[[extra.groups.items]]
+description = "Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. Plán nemá dokument, takže nic nepředá ani nezveřejní."
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.groups.items]]
+description = "Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil."
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.groups.items]]
+description = "Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře. Deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí."
+path = "scenare/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.groups.items]]
+description = "Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil."
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.groups.items]]
+description = "Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. Zdroje nedostane nikdo."
+path = "scenare/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.groups.items]]
+description = "Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak odmítne a po 7 dnech ověřeného ticha dostane její sestra simulované upozornění."
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.groups.items]]
+description = "Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé a bratr dostane jen upozornění, že kontakt nejde ověřit (simulace)."
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
 [[extra.groups]]
 at = "simulace/"
 title = "Simulace"
@@ -328,14 +363,24 @@ path = "simulace/vecerni-cesta-domu/"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.groups.items]]
-description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
-path = "simulace/"
-title = "Simulace"
+description = "Riziková schůzka: když se po ní neozveš: počet kroků 10, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/riskantni-schuzka/"
+title = "Simulace: Riziková schůzka: když se po ní neozveš"
 
 [[extra.groups.items]]
-description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
-path = "simulace/vlastni-klice/"
-title = "Projdi si předání s vlastními klíči"
+description = "Bezpečný odchod: smluvený bod a dva pomocníci: počet kroků 10, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/bezpecny-odchod/"
+title = "Simulace: Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.groups.items]]
+description = "Zabavený telefon: jeho klíč už nic neuklidní: počet kroků 12, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Simulace: Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.groups.items]]
+description = "Odříznutí od spojení: výpadek není ticho: počet kroků 10, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/odriznuti-od-spojeni/"
+title = "Simulace: Odříznutí od spojení: výpadek není ticho"
 
 [[extra.groups]]
 at = "funkce/"
@@ -527,12 +572,12 @@ path = "konektory/predani/stav/navrzeno/"
 title = "Stav: navrženo · Konektory předání"
 
 [[extra.groups.items]]
-description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 12."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 7."
 path = "konektory/predani/stav/popsano/"
 title = "Stav: popsáno · Konektory předání"
 
 [[extra.groups.items]]
-description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 3."
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 8."
 path = "konektory/predani/stav/simulovano/"
 title = "Stav: simulováno · Konektory předání"
 
@@ -592,7 +637,7 @@ path = "konektory/predani/spusteni-postupu-obnovy/"
 title = "Spuštění postupu obnovy, když správce chybí"
 
 [[extra.groups.items]]
-description = "Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
+description = "Simulováno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
 path = "konektory/predani/oznameni-tymu/"
 title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
@@ -668,11 +713,6 @@ at = "udalosti/"
 title = "Události"
 
 [[extra.groups.items]]
-description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
-path = "udalosti/"
-title = "Události"
-
-[[extra.groups.items]]
 description = "Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je v rozhodovací stopě první řádek toho cyklu a od něj se odvíjí vše další."
 path = "udalosti/novy-cyklus/"
 title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
@@ -686,6 +726,11 @@ title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
 description = "Na konci okna plán rozhodne jen podle toho, co do té doby přijal: potvrzení, mlčení na ověřeně zdravých kanálech, nebo neznámý stav."
 path = "udalosti/okno-skoncilo/"
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[[extra.groups.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
 
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."
@@ -730,6 +775,10 @@ title = "Zkouška nanečisto"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
 
 [[extra.read_in]]
 path = "konektory/detekce/pravidelny-heartbeat/"

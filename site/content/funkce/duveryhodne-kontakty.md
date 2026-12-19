@@ -342,13 +342,31 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.guide.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.guide.items]]
+description = "Na cestě po odpovědi pod nátlakem zastaví odvolání předání jen spolu s potvrzením přátel, kteří s dotyčným mluvili. Samotné čeká."
+id = "stand-down-corroborated"
+path = "udalosti/potvrzene-odvolani/"
+title = "Odvolání, které musí potvrdit přátelé"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
+
 [[extra.presence]]
 count = 5
 href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 3
+count = 13
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -461,6 +479,76 @@ path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.use_cases]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.use_cases]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -502,5 +590,145 @@ sim = "simulace/predani-projektu-nastupci/"
 step = "simulace/predani-projektu-nastupci/?step=7#s7"
 title = "Předání projektu jmenovanému nástupci"
 watch = "Přítel potvrzuje: nezastihl/a (Eva)"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "blackmail"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 10
+offset = "+1d1h"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+step = "simulace/vydirani/?step=10#s10"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "duress-reply"
+label = "Odvolání čeká na potvrzení přátel: samo nic nezastaví"
+n = 10
+offset = "+2h30m"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+step = "simulace/odpoved-pod-natlakem/?step=10#s10"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+watch = "Běžná odpověď po odpovědi pro nátlak upozornění nezruší: zapíše se jako odvolání, které čeká na podpisy dvou přátel."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forced-disable"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 12
+offset = "+6h"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+step = "simulace/vynucene-vypnuti-ochrany/?step=12#s12"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "detention"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+step = "simulace/zadrzeni/?step=11#s11"
+title = "Zadržení: omezené pokyny pro advokáta"
+watch = "Dva ze tří přátel podepíšou, že Hynka nezastihli: kvórum platí, ale nic se zatím nepředává."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "stalking"
+label = "Podepsané SOS ověřeno"
+n = 3
+offset = "+1d"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+step = "simulace/pronasledovani/?step=3#s3"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+watch = "Podepsané SOS patří Nikolinu klíči a tomuto cyklu: plán ho přijme a na konec okna nečeká."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "whistleblower"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+step = "simulace/oznamovatel/?step=7#s7"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "threatened-witness"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 10
+offset = "+1d1h"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+step = "simulace/ohrozena-svedkyne/?step=10#s10"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "account-takeover"
+label = "Okno skončilo potvrzením"
+n = 5
+offset = "+1d1h"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+step = "simulace/prevzaty-ucet/?step=5#s5"
+title = "Převzatý účet: jedna cesta nestačí"
+watch = "Druhá platná odpověď jinou cestou zavře cyklus. Samotný e-mail by na to nestačil."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "compromised-contact"
+label = "Shoda přátel splněna"
+n = 12
+offset = "+10d"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+step = "simulace/rizikovy-duveryhodny-kontakt/?step=12#s12"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+watch = "Ben a Cyril podepíšou, že Miroslava nezastihli. Práh dvou platí dál, i když Ana už nepočítá."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "temporary-delegation"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+step = "simulace/docasne-zastoupeni/?step=7#s7"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
 +++
 Každý [přítel](/grand-finale/slovnik/#friend) je [ověřovatel](/grand-finale/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/grand-finale/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/grand-finale/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/grand-finale/slovnik/#attestation) lidí je oddělené od [shody serverů](/grand-finale/slovnik/#node-agreement).

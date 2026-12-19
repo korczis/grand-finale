@@ -1,0 +1,382 @@
+{
+  "expect": {
+    "state": "awaiting",
+    "trace_digest": "sha256:c3830a290b7a0e469ee632a1584ef6eb7a31a45a49edac37c63f915e81f23b8c"
+  },
+  "plan": {
+    "authorization": {
+      "digest": "sha256:c920f48b9ea894c4a9d92be0ddb186ffbaa842553bb64c0642e18493cc6e4178",
+      "signature": "a09664daa1cafaa3cfdd10b676c80178db6e2c9a26fb95723dbff892e061a522a1ad748566811f44aa2e35e4632459008f7c1614cb0b19846b6ec5c879b8210c",
+      "verifier": "key.principal"
+    },
+    "channels": [
+      {
+        "carrier": "simulated",
+        "id": "ch.email",
+        "kind": "email",
+        "label": "E-mail reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.sms",
+        "kind": "sms",
+        "label": "SMS reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.git",
+        "kind": "git",
+        "label": "Signed response in a Git repository",
+        "proof": "signature"
+      }
+    ],
+    "documents": [],
+    "edges": [
+      {
+        "from": "schedule",
+        "on": "due",
+        "to": "challenge"
+      },
+      {
+        "from": "challenge",
+        "on": "issued",
+        "to": "window"
+      },
+      {
+        "from": "challenge",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "confirmed",
+        "to": "confirmed"
+      },
+      {
+        "from": "window",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "duress",
+        "to": "friends-d"
+      },
+      {
+        "from": "friends-d",
+        "on": "contact",
+        "to": "confirmed"
+      },
+      {
+        "from": "friends-d",
+        "on": "collected",
+        "to": "quorum-d"
+      },
+      {
+        "from": "friends-d",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "quorum-d",
+        "on": "unmet",
+        "to": "review"
+      },
+      {
+        "from": "quorum-d",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "quorum-d",
+        "on": "met",
+        "to": "verify"
+      },
+      {
+        "from": "window",
+        "on": "elapsed",
+        "to": "review"
+      }
+    ],
+    "id": "defense-forced-disable",
+    "nodes": [
+      {
+        "id": "schedule",
+        "label": "Every 14 days",
+        "spec": {
+          "every": "14d",
+          "first": "2027-01-04T09:00:00Z",
+          "type": "schedule"
+        },
+        "ui": {
+          "x": 40,
+          "y": 200
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Check-in challenge",
+        "spec": {
+          "channels": [
+            "ch.email",
+            "ch.sms",
+            "ch.git"
+          ],
+          "purpose": "liveness",
+          "type": "challenge"
+        },
+        "ui": {
+          "x": 220,
+          "y": 200
+        }
+      },
+      {
+        "id": "window",
+        "label": "7-day answer window",
+        "spec": {
+          "challenge": "challenge",
+          "duration": "7d",
+          "duress": true,
+          "min_healthy_channels": 2,
+          "required_confirmations": 1,
+          "type": "window"
+        },
+        "ui": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "review",
+        "label": "Human review",
+        "spec": {
+          "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 760,
+          "y": 460
+        }
+      },
+      {
+        "id": "confirmed",
+        "label": "Cycle confirmed",
+        "spec": {
+          "result": "confirmed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 760,
+          "y": 60
+        }
+      },
+      {
+        "id": "friends-d",
+        "label": "Friends' attestation (after a duress reply)",
+        "spec": {
+          "contact_threshold": 1,
+          "duration": "3d",
+          "friends": [
+            "friend.ana",
+            "friend.ben",
+            "friend.cyril"
+          ],
+          "grace": {
+            "function": "grace_hours",
+            "policy": "policy.escalate"
+          },
+          "max_grace": "7d",
+          "min_grace": "1d",
+          "type": "attestation"
+        },
+        "ui": {
+          "x": 760,
+          "y": 300
+        }
+      },
+      {
+        "id": "quorum-d",
+        "label": "2 of 3 friends (after a duress reply)",
+        "spec": {
+          "attestation": "friends-d",
+          "raise": {
+            "function": "threshold",
+            "policy": "policy.escalate"
+          },
+          "threshold": 2,
+          "type": "quorum"
+        },
+        "ui": {
+          "x": 940,
+          "y": 300
+        }
+      },
+      {
+        "id": "verify",
+        "label": "Ask the colleague to verify the change independently",
+        "spec": {
+          "coordination": {
+            "ack_window": "1d",
+            "coordinators": [
+              "coord.a",
+              "coord.b",
+              "coord.c"
+            ],
+            "rounds": 2,
+            "threshold": 2
+          },
+          "effect": {
+            "message": "SIMULATED: verify independently the change asked of this protection plan before it is applied.",
+            "recipients": [
+              "rcpt.successor"
+            ],
+            "type": "simulated_notify"
+          },
+          "hold": "6h",
+          "stand_down": {
+            "friends": [
+              "friend.ana",
+              "friend.ben",
+              "friend.cyril"
+            ],
+            "threshold": 2,
+            "type": "corroborated"
+          },
+          "type": "action"
+        }
+      }
+    ],
+    "policies": [
+      {
+        "id": "policy.escalate",
+        "language": "rhai",
+        "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
+        "version": "1"
+      }
+    ],
+    "principal": {
+      "label": "Synthetic principal (pressed to switch protection off)",
+      "verifier": "key.principal"
+    },
+    "recipients": [
+      {
+        "id": "rcpt.successor",
+        "label": "Synthetic trusted colleague"
+      }
+    ],
+    "revision": 1,
+    "schema": "grand-finale.plan/v1",
+    "semantics": 2,
+    "title": "Synthetic forced disable: a duress reply asks a trusted colleague to verify the change",
+    "verifiers": [
+      {
+        "algorithm": "ed25519",
+        "id": "key.principal",
+        "label": "Principal's signing key",
+        "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+        "role": "principal"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ana",
+        "label": "Ana (synthetic friend)",
+        "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ben",
+        "label": "Ben (synthetic friend)",
+        "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.cyril",
+        "label": "Cyril (synthetic friend)",
+        "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.a",
+        "label": "Node A (simulated)",
+        "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.b",
+        "label": "Node B (simulated)",
+        "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.c",
+        "label": "Node C (simulated)",
+        "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+        "role": "coordinator"
+      }
+    ]
+  },
+  "scenario": {
+    "events": [
+      {
+        "after": "3h",
+        "channel": "ch.git",
+        "cycle": 0,
+        "do": "duress"
+      },
+      {
+        "after": "5h",
+        "cycle": 0,
+        "do": "cancel"
+      },
+      {
+        "after": "6h",
+        "cycle": 0,
+        "do": "attest",
+        "friend": "friend.ana",
+        "observation": "no_contact"
+      },
+      {
+        "after": "7h",
+        "cycle": 0,
+        "do": "attest",
+        "friend": "friend.ben",
+        "observation": "no_contact"
+      }
+    ],
+    "expect": {
+      "absent_rules": [
+        "cancel.corroborated",
+        "cancel.after_effect"
+      ],
+      "cycles": [
+        "confirmed"
+      ],
+      "duress": "effected",
+      "intents": {
+        "simulated_notify": 1
+      },
+      "rules": [
+        "window.duress",
+        "cancel.awaiting_corroboration",
+        "coordination.agreed",
+        "effect.simulated_notify",
+        "quorum.met"
+      ],
+      "state": "awaiting"
+    },
+    "id": "defense-forced-disable",
+    "plan": "defense-forced-disable",
+    "schema": "grand-finale.scenario/v1",
+    "summary": "After a signed duress reply the principal is made to send a signed stand-down. On the duress reply's track it counts only with two of three friends' confirmed contact; none come, so it waits for corroboration. Two friends attest that they cannot reach the principal, the quorum is met, and after the agreement and the 6-hour hold the colleague is asked to verify the change (simulated). The principal's own view shows a confirmed cycle.",
+    "title": "A coerced stand-down does not stop the independent verification",
+    "until": "5d"
+  },
+  "schema": "grand-finale.site-sim/v1"
+}

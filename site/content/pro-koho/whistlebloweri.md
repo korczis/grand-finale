@@ -24,7 +24,6 @@ path = "pro-koho/whistlebloweri/"
 portrait = "img/persona-whistleblowers.webp"
 readers = ["whistleblowers"]
 steps = ["Plán nese podpis Petřiným klíčem. Každá změna chce nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
-templates = []
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
 view = "story"
 views = ["story", "a4"]
@@ -41,6 +40,20 @@ id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.also]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.also]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
 
 [extra.article]
 characters = 7879
@@ -314,8 +327,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení v messengeru"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -668,6 +681,148 @@ title = "Důkazy a podpisy"
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
+
+[[extra.templates]]
+editor = "simulace/?template=defense-forced-disable#editor"
+id = "defense-forced-disable"
+persona = "Vanda (vymyšlená postava) je nucena vypnout svůj plán. Po podepsané odpovědi pro nátlak platí odvolání jen s podpisy dvou přátel; jinak po shodě přátel kolegyně dostane žádost, aby změnu nezávisle ověřila. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Vynucené vypnutí ochrany"
+
+[extra.templates.plan]
+id = "defense-forced-disable"
+path = "fixtures/plans/defense-forced-disable.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-forced-disable.plan.json"
+
+[extra.templates.sim]
+path = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Vandě odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale otevře skrytou větev. Ticho se počítá, jen když aspoň dvě ze tří cest prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav i zmeškané okno jsou pauza: plán se zastaví a čeká na Vandu nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Vanda odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a nikdo se nic nedozví."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends-d"
+text = "Skrytá větev požádá Anu, Bena a Cyrila, aby do 3 dnů potvrdili, zda Vandu zastihli. Jeden podpis „zastihl jsem ji“ větev ukončí."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum-d"
+text = "Dva ze tří přátel musí podepsat, že ji nezastihli. Bez nich se skrytá větev zastaví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "verify"
+text = "Po shodě přátel, dvou ze tří serverů a 6hodinové lhůtě dostane kolegyně žádost, aby změnu plánu nezávisle ověřila (simulace). Odvolání platí jen s podpisy dvou přátel."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-whistleblower#editor"
+id = "defense-whistleblower"
+persona = "Bohdana (vymyšlená postava) našla ve firmě podezřelé faktury. Omezený balík kopií má dostat jen nezávislý advokát, a to jen na ověřené doklady. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Oznamovatel"
+
+[extra.templates.plan]
+id = "defense-whistleblower"
+path = "fixtures/plans/defense-whistleblower.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-whistleblower.plan.json"
+
+[extra.templates.sim]
+path = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Bohdaně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní na odpověď. Ticho se počítá, jen když aspoň dvě cesty celé okno prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Její pravidlo navrhne další krok: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou prosbu, aby se jí ozvali (jen v simulaci). Mají na to 3 dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Dva ze tří musí podepsat, že ji nezastihli. Podpis platí, jen když ho pokryjí úplná data o odvolaných klíčích."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Bohdanu nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Bohdana odpověděla, nebo ji někdo z přátel prokazatelně zastihl: cyklus se zavře."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Pravidlo zvolilo počkat: cyklus se zavře jako zmeškaný a další výzva odejde podle plánu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Po shodě dvou ze tří serverů, ověřené daty o klíčích, a po lhůtě 48 hodin dostane balík nezávislý advokát (simulace). Podepsané odvolání v lhůtě vyhraje."
 
 [extra.use_case]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

@@ -147,6 +147,46 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [connector-telegram-bot.en.json](connector-telegram-bot.en.json) | — |
 | [connector-trusted-friend-attestation.cs.json](connector-trusted-friend-attestation.cs.json) | — |
 | [connector-trusted-friend-attestation.en.json](connector-trusted-friend-attestation.en.json) | — |
+| [defense-account-takeover.cs.json](defense-account-takeover.cs.json) | Synthetic account takeover: a reply needs two channels |
+| [defense-account-takeover.en.json](defense-account-takeover.en.json) | Synthetic account takeover: a reply needs two channels |
+| [defense-blackmail.cs.json](defense-blackmail.cs.json) | Synthetic blackmail: a duress reply hands a limited bundle to the lawyer |
+| [defense-blackmail.en.json](defense-blackmail.en.json) | Synthetic blackmail: a duress reply hands a limited bundle to the lawyer |
+| [defense-compromised-contact.cs.json](defense-compromised-contact.cs.json) | Synthetic compromised contact: a revoked friend never lowers the quorum |
+| [defense-compromised-contact.en.json](defense-compromised-contact.en.json) | Synthetic compromised contact: a revoked friend never lowers the quorum |
+| [defense-custodian-pressure.cs.json](defense-custodian-pressure.cs.json) | Synthetic custodian pressure: a revoked custodian never lowers the threshold |
+| [defense-custodian-pressure.en.json](defense-custodian-pressure.en.json) | Synthetic custodian pressure: a revoked custodian never lowers the threshold |
+| [defense-cut-off.cs.json](defense-cut-off.cs.json) | Synthetic cut-off: an outage is unknown, never silence |
+| [defense-cut-off.en.json](defense-cut-off.en.json) | Synthetic cut-off: an outage is unknown, never silence |
+| [defense-detention.cs.json](defense-detention.cs.json) | Synthetic detention: limited instructions go to the lawyer |
+| [defense-detention.en.json](defense-detention.en.json) | Synthetic detention: limited instructions go to the lawyer |
+| [defense-duress-reply.cs.json](defense-duress-reply.cs.json) | Synthetic duress reply: one private notice, not erased by an ordinary check-in |
+| [defense-duress-reply.en.json](defense-duress-reply.en.json) | Synthetic duress reply: one private notice, not erased by an ordinary check-in |
+| [defense-evidence-destruction.cs.json](defense-evidence-destruction.cs.json) | Synthetic pressure to destroy evidence: the pinned archive goes to the custodian |
+| [defense-evidence-destruction.en.json](defense-evidence-destruction.en.json) | Synthetic pressure to destroy evidence: the pinned archive goes to the custodian |
+| [defense-forced-disable.cs.json](defense-forced-disable.cs.json) | Synthetic forced disable: a duress reply asks a trusted colleague to verify the change |
+| [defense-forced-disable.en.json](defense-forced-disable.en.json) | Synthetic forced disable: a duress reply asks a trusted colleague to verify the change |
+| [defense-forged-reassurance.cs.json](defense-forged-reassurance.cs.json) | Synthetic forged reassurance: a forged reply never stands for the principal |
+| [defense-forged-reassurance.en.json](defense-forged-reassurance.en.json) | Synthetic forged reassurance: a forged reply never stands for the principal |
+| [defense-intimate-image-blackmail.cs.json](defense-intimate-image-blackmail.cs.json) | Synthetic image blackmail: a signed request for help tells the counsel, nothing is published |
+| [defense-intimate-image-blackmail.en.json](defense-intimate-image-blackmail.en.json) | Synthetic image blackmail: a signed request for help tells the counsel, nothing is published |
+| [defense-journalist-under-pressure.cs.json](defense-journalist-under-pressure.cs.json) | Synthetic journalist under pressure: the publishable text goes to the editor |
+| [defense-journalist-under-pressure.en.json](defense-journalist-under-pressure.en.json) | Synthetic journalist under pressure: the publishable text goes to the editor |
+| [defense-provider-blocked.cs.json](defense-provider-blocked.cs.json) | Synthetic blocked provider: a failed delivery falls back to the lawyer alone |
+| [defense-provider-blocked.en.json](defense-provider-blocked.en.json) | Synthetic blocked provider: a failed delivery falls back to the lawyer alone |
+| [defense-risky-meeting.cs.json](defense-risky-meeting.cs.json) | Synthetic risky meeting: an SOS or a missed return tells the companion |
+| [defense-risky-meeting.en.json](defense-risky-meeting.en.json) | Synthetic risky meeting: an SOS or a missed return tells the companion |
+| [defense-safe-departure.cs.json](defense-safe-departure.cs.json) | Synthetic safe departure: missed checkpoints tell the two helpers |
+| [defense-safe-departure.en.json](defense-safe-departure.en.json) | Synthetic safe departure: missed checkpoints tell the two helpers |
+| [defense-seized-phone.cs.json](defense-seized-phone.cs.json) | Synthetic seized phone: a revoked key cannot reassure, silence tells the sister |
+| [defense-seized-phone.en.json](defense-seized-phone.en.json) | Synthetic seized phone: a revoked key cannot reassure, silence tells the sister |
+| [defense-stalking.cs.json](defense-stalking.cs.json) | Synthetic stalking: a signed escalation tells the safe contact |
+| [defense-stalking.en.json](defense-stalking.en.json) | Synthetic stalking: a signed escalation tells the safe contact |
+| [defense-temporary-delegation.cs.json](defense-temporary-delegation.cs.json) | Synthetic temporary delegation: bounded instructions with an expiry |
+| [defense-temporary-delegation.en.json](defense-temporary-delegation.en.json) | Synthetic temporary delegation: bounded instructions with an expiry |
+| [defense-threatened-witness.cs.json](defense-threatened-witness.cs.json) | Synthetic threatened witness: the signed statement goes to the lawyer |
+| [defense-threatened-witness.en.json](defense-threatened-witness.en.json) | Synthetic threatened witness: the signed statement goes to the lawyer |
+| [defense-whistleblower.cs.json](defense-whistleblower.cs.json) | Synthetic whistleblower: one bundle to independent counsel, on revocation-checked evidence |
+| [defense-whistleblower.en.json](defense-whistleblower.en.json) | Synthetic whistleblower: one bundle to independent counsel, on revocation-checked evidence |
 | [evening-walk.cs.json](evening-walk.cs.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
 | [evening-walk.en.json](evening-walk.en.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
 | [family-legacy.cs.json](family-legacy.cs.json) | Synthetic family legacy: the family archive goes to the brother alone |
@@ -203,14 +243,26 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [guide-activity-coordination-round.en.json](guide-activity-coordination-round.en.json) | — |
 | [guide-activity-cycle-opened.cs.json](guide-activity-cycle-opened.cs.json) | — |
 | [guide-activity-cycle-opened.en.json](guide-activity-cycle-opened.en.json) | — |
+| [guide-activity-delivery-reported.cs.json](guide-activity-delivery-reported.cs.json) | — |
+| [guide-activity-delivery-reported.en.json](guide-activity-delivery-reported.en.json) | — |
+| [guide-activity-duress-reply-received.cs.json](guide-activity-duress-reply-received.cs.json) | — |
+| [guide-activity-duress-reply-received.en.json](guide-activity-duress-reply-received.en.json) | — |
 | [guide-activity-evidence-rejected.cs.json](guide-activity-evidence-rejected.cs.json) | — |
 | [guide-activity-evidence-rejected.en.json](guide-activity-evidence-rejected.en.json) | — |
+| [guide-activity-help-request-received.cs.json](guide-activity-help-request-received.cs.json) | — |
+| [guide-activity-help-request-received.en.json](guide-activity-help-request-received.en.json) | — |
 | [guide-activity-hold-running.cs.json](guide-activity-hold-running.cs.json) | — |
 | [guide-activity-hold-running.en.json](guide-activity-hold-running.en.json) | — |
+| [guide-activity-key-revoked.cs.json](guide-activity-key-revoked.cs.json) | — |
+| [guide-activity-key-revoked.en.json](guide-activity-key-revoked.en.json) | — |
 | [guide-activity-quorum-evaluated.cs.json](guide-activity-quorum-evaluated.cs.json) | — |
 | [guide-activity-quorum-evaluated.en.json](guide-activity-quorum-evaluated.en.json) | — |
 | [guide-activity-response-received.cs.json](guide-activity-response-received.cs.json) | — |
 | [guide-activity-response-received.en.json](guide-activity-response-received.en.json) | — |
+| [guide-activity-safety-refusal.cs.json](guide-activity-safety-refusal.cs.json) | — |
+| [guide-activity-safety-refusal.en.json](guide-activity-safety-refusal.en.json) | — |
+| [guide-activity-stand-down-corroborated.cs.json](guide-activity-stand-down-corroborated.cs.json) | — |
+| [guide-activity-stand-down-corroborated.en.json](guide-activity-stand-down-corroborated.en.json) | — |
 | [guide-activity-stand-down-received.cs.json](guide-activity-stand-down-received.cs.json) | — |
 | [guide-activity-stand-down-received.en.json](guide-activity-stand-down-received.en.json) | — |
 | [guide-activity-window-closed.cs.json](guide-activity-window-closed.cs.json) | — |
@@ -291,6 +343,46 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [run-channel-outage.en.json](run-channel-outage.en.json) | — |
 | [run-conflicting-attestations.cs.json](run-conflicting-attestations.cs.json) | — |
 | [run-conflicting-attestations.en.json](run-conflicting-attestations.en.json) | — |
+| [run-defense-account-takeover.cs.json](run-defense-account-takeover.cs.json) | — |
+| [run-defense-account-takeover.en.json](run-defense-account-takeover.en.json) | — |
+| [run-defense-blackmail.cs.json](run-defense-blackmail.cs.json) | — |
+| [run-defense-blackmail.en.json](run-defense-blackmail.en.json) | — |
+| [run-defense-compromised-contact.cs.json](run-defense-compromised-contact.cs.json) | — |
+| [run-defense-compromised-contact.en.json](run-defense-compromised-contact.en.json) | — |
+| [run-defense-custodian-pressure.cs.json](run-defense-custodian-pressure.cs.json) | — |
+| [run-defense-custodian-pressure.en.json](run-defense-custodian-pressure.en.json) | — |
+| [run-defense-cut-off.cs.json](run-defense-cut-off.cs.json) | — |
+| [run-defense-cut-off.en.json](run-defense-cut-off.en.json) | — |
+| [run-defense-detention.cs.json](run-defense-detention.cs.json) | — |
+| [run-defense-detention.en.json](run-defense-detention.en.json) | — |
+| [run-defense-duress-reply.cs.json](run-defense-duress-reply.cs.json) | — |
+| [run-defense-duress-reply.en.json](run-defense-duress-reply.en.json) | — |
+| [run-defense-evidence-destruction.cs.json](run-defense-evidence-destruction.cs.json) | — |
+| [run-defense-evidence-destruction.en.json](run-defense-evidence-destruction.en.json) | — |
+| [run-defense-forced-disable.cs.json](run-defense-forced-disable.cs.json) | — |
+| [run-defense-forced-disable.en.json](run-defense-forced-disable.en.json) | — |
+| [run-defense-forged-reassurance.cs.json](run-defense-forged-reassurance.cs.json) | — |
+| [run-defense-forged-reassurance.en.json](run-defense-forged-reassurance.en.json) | — |
+| [run-defense-intimate-image-blackmail.cs.json](run-defense-intimate-image-blackmail.cs.json) | — |
+| [run-defense-intimate-image-blackmail.en.json](run-defense-intimate-image-blackmail.en.json) | — |
+| [run-defense-journalist-under-pressure.cs.json](run-defense-journalist-under-pressure.cs.json) | — |
+| [run-defense-journalist-under-pressure.en.json](run-defense-journalist-under-pressure.en.json) | — |
+| [run-defense-provider-blocked.cs.json](run-defense-provider-blocked.cs.json) | — |
+| [run-defense-provider-blocked.en.json](run-defense-provider-blocked.en.json) | — |
+| [run-defense-risky-meeting.cs.json](run-defense-risky-meeting.cs.json) | — |
+| [run-defense-risky-meeting.en.json](run-defense-risky-meeting.en.json) | — |
+| [run-defense-safe-departure-missed.cs.json](run-defense-safe-departure-missed.cs.json) | — |
+| [run-defense-safe-departure-missed.en.json](run-defense-safe-departure-missed.en.json) | — |
+| [run-defense-seized-phone.cs.json](run-defense-seized-phone.cs.json) | — |
+| [run-defense-seized-phone.en.json](run-defense-seized-phone.en.json) | — |
+| [run-defense-stalking.cs.json](run-defense-stalking.cs.json) | — |
+| [run-defense-stalking.en.json](run-defense-stalking.en.json) | — |
+| [run-defense-temporary-delegation.cs.json](run-defense-temporary-delegation.cs.json) | — |
+| [run-defense-temporary-delegation.en.json](run-defense-temporary-delegation.en.json) | — |
+| [run-defense-threatened-witness.cs.json](run-defense-threatened-witness.cs.json) | — |
+| [run-defense-threatened-witness.en.json](run-defense-threatened-witness.en.json) | — |
+| [run-defense-whistleblower.cs.json](run-defense-whistleblower.cs.json) | — |
+| [run-defense-whistleblower.en.json](run-defense-whistleblower.en.json) | — |
 | [run-early-stand-down.cs.json](run-early-stand-down.cs.json) | — |
 | [run-early-stand-down.en.json](run-early-stand-down.en.json) | — |
 | [run-evening-walk-missed.cs.json](run-evening-walk-missed.cs.json) | — |
