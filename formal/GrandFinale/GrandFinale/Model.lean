@@ -17,6 +17,9 @@ Modelling choices, stated once:
 * Ed25519 and the response code are not implemented in the model. `Crypto` is any verification
   function; every theorem holds for all of them. Where a theorem needs the cryptographic
   assumption that a signature binds one statement, it takes `Crypto.Binding` as a hypothesis.
+* The person's own response proofs (ADR 0020: a passkey assertion, an EIP-191 message signature,
+  an SSH-signed git commit) are one more abstract function, `Crypto.answer`. Their schemes, the
+  key's algorithm and a passkey channel's relying party are inside it and not modelled.
 -/
 
 namespace GrandFinale
@@ -56,9 +59,10 @@ inductive Vote
   | proceed | hold
   deriving DecidableEq, Repr
 
-/-- `plan.rs`, `ResponseProof`. -/
+/-- `plan.rs`, `ResponseProof`: a response code, an Ed25519 signature, or one of the person's own
+proofs (ADR 0020): a WebAuthn assertion, an EIP-191 signature, an SSH-signed git commit. -/
 inductive ResponseProof
-  | code | signature
+  | code | signature | webauthn | eip191 | gitCommit
   deriving DecidableEq, Repr
 
 /-- `plan.rs`, `CycleResult`: a cycle closes confirmed or missed. There is no value that asserts
@@ -82,12 +86,23 @@ inductive Statement
   deriving DecidableEq, Repr
 
 /-- Signature verification and the response code (`crypto.rs`: `verify_statement`,
-`response_code`), left abstract. -/
+`response_code`; `proofs/mod.rs`: `verify`), left abstract. -/
 structure Crypto where
   /-- `verify_statement(public_key, statement, signature).is_ok()`. -/
   verify : Key → Statement → Sig → Bool
   /-- `response_code(statement)`: the code a code-carrying channel expects. -/
   code : Statement → Nat
+  /-- `proofs::verify(..).is_ok()` for a WebAuthn, EIP-191 or git-commit proof by a key. -/
+  answer : ResponseProof → Key → Statement → Sig → Bool
+
+/-- `proofs::verify` on a channel whose proof needs a key: an Ed25519 signature is `verify`, the
+person's own proofs are `answer`. A code is no key's proof: the engine checks it without a key. -/
+def Crypto.proves (c : Crypto) : ResponseProof → Key → Statement → Sig → Bool
+  | .code => fun _ _ _ => false
+  | .signature => c.verify
+  | .webauthn => c.answer .webauthn
+  | .eip191 => c.answer .eip191
+  | .gitCommit => c.answer .gitCommit
 
 /-- The cryptographic assumption of the model: under one key a signature verifies for at most one
 statement (Ed25519 with strict verification over an injective canonical encoding). It is a
@@ -149,10 +164,12 @@ structure Verifier where
   pk : Key
   deriving DecidableEq, Repr
 
-/-- `plan.rs`, `Channel` (every carrier is simulated in this release). -/
+/-- `plan.rs`, `Channel` (every carrier is simulated in this release). `verifier` is the response
+key the channel names (ADR 0020); `none` means the principal's own key answers. -/
 structure Channel where
   id : Ident
   proof : ResponseProof
+  verifier : Option Ident
   deriving DecidableEq, Repr
 
 /-- `plan.rs`, `Document`. -/
@@ -254,6 +271,17 @@ def Plan.verifier? (p : Plan) (id : Ident) : Option Verifier :=
   p.verifiers.find? (fun v => v.id == id)
 /-- `Plan::channel`. -/
 def Plan.channel? (p : Plan) (id : Ident) : Option Channel := p.channels.find? (fun c => c.id == id)
+/-- `Plan::answering`: the key that answers on a channel, the principal's unless the channel names
+one of its own. -/
+def Plan.answering (p : Plan) (id : Ident) : Ident :=
+  match p.channel? id with
+  | some c => c.verifier.getD p.principal
+  | none => p.principal
+
+/-- A channel that names no key is answered by the principal. -/
+theorem Plan.answering_principal {p : Plan} {id : Ident} {c : Channel} (h : p.channel? id = some c)
+    (hv : c.verifier = none) : p.answering id = p.principal := by
+  simp [Plan.answering, h, hv]
 /-- `Plan::edge`: the edge taken from `n` on outcome `o`. -/
 def Plan.edge? (p : Plan) (n : Ident) (o : Outcome) : Option Edge :=
   p.edges.find? (fun e => e.src == n && e.on == o)
