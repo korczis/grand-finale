@@ -1,0 +1,69 @@
+{#- "Verification of this behaviour" on a rule page and on a use case's story and simulation pages
+    (I0446): one part for both, from the same model (status.json's `behaviour`, written by
+    xtask/src/verification_site.rs from the report of the built commit). `vb_kind` is "rules" or
+    "cases", `vb_id` the entry's id. It shows what the run said of the tests the registries declare
+    for the behaviour, each linked to its test page; the tested revision, its environment and date;
+    the implementation pinned to that revision; the simulations; the known gaps. A declared test no
+    result matched reads missing, never passed; without a report of this commit nothing is shown
+    as a result. -#}
+{%- set vst = load_data(path="static/verification/status.json", required=false) %}
+{%- if vst %}{% set vstate = vst.state %}{% else %}{% set vstate = "none" %}{% endif %}
+{%- set ventry = false %}
+{%- if vstate == "measured" %}{% set ventry = vst.behaviour[vb_kind] | get(key=vb_id, default=false) %}{% endif %}
+<section class="gf-section" id="verification" aria-labelledby="verification-h" data-behaviour-verification="{{ vstate }}">
+  <h2 id="verification-h" class="gf-h2 mb-3 flex flex-wrap items-center gap-3">{{ trans(key="verification_behaviour", lang=lang) }}
+    {%- if ventry %} {% set oc = ventry.outcome %}{% set ocl = trans(key="verification_outcome_" ~ oc, lang=lang) %}{% include "gf/parts/outcome.html" %}
+    {%- elif vstate == "measured" %} {% set oc = "missing" %}{% set ocl = trans(key="verification_outcome_missing", lang=lang) %}{% include "gf/parts/outcome.html" %}
+    {%- else %} {% set oc = "not_measured" %}{% set ocl = trans(key="verification_state_not_measured", lang=lang) %}{% include "gf/parts/outcome.html" %}{% endif %}</h2>
+  <div class="gf-card">
+  {%- if ventry and ventry.declared | length > 0 %}
+    {%- set rv = vst.rv %}{% set rn = vst.rn %}
+    <p class="text-base text-body">{{ trans(key="verification_behaviour_intro", lang=lang) }}</p>
+    <ul class="mt-3 divide-y divide-default rounded-base border border-default" data-behaviour-tests>
+      {%- for d in ventry.declared %}
+      <li class="p-3" data-declared="{{ d.reference }}" data-declared-outcome="{{ d.outcome }}">
+        <p class="flex flex-wrap items-center gap-2">{% set oc = d.outcome %}{% set ocl = trans(key="verification_outcome_" ~ oc, lang=lang) %}{% include "gf/parts/outcome.html" %}<code class="break-all text-sm text-heading">{{ d.reference }}</code></p>
+        {%- if d.total == 0 %}
+        <p class="mt-1 text-base sm:text-sm text-body" data-declared-unmatched>{{ trans(key="verification_behaviour_unmatched", lang=lang) }}</p>
+        {%- elif d.tests | length == 0 %}
+        <p class="mt-1 flex flex-wrap items-center gap-2 text-base sm:text-sm text-body" data-declared-many="{{ d.total }}"><span>{{ trans(key="verification_behaviour_many", lang=lang) | replace(from="{n}", to=d.total ~ "") }}</span>{% for c in d.counts %}{% set oc = c[0] %}{% set ocl = trans(key="verification_outcome_" ~ oc, lang=lang) ~ " " ~ c[1] %}{% include "gf/parts/outcome.html" %}{% endfor %}<a href="{{ base }}{{ trans(key='path_verification_run', lang=lang) }}{% if d.q %}?q={{ d.q | urlencode_strict }}{% endif %}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline" data-declared-run>{{ trans(key="verification_behaviour_open", lang=lang) }} <span aria-hidden="true">→</span></a></p>
+        {%- else %}
+        <ul class="mt-1 flex flex-wrap gap-2">
+          {%- for t in d.tests %}
+          <li><a href="{{ base }}{{ t.path[lang] }}" class="inline-flex min-h-11 items-center gap-2 break-all rounded-base border border-default px-3 text-base sm:text-sm text-fg-brand hover:bg-neutral-secondary-soft" data-behaviour-test="{{ t.outcome }}">{{ t.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="mt-4">{% include "gf/parts/verification_revision.html" %}</div>
+    {%- if vst.environment | length > 0 %}
+    <p class="mt-3 flex flex-wrap gap-2 text-base sm:text-sm text-body" data-behaviour-environment><span class="font-medium text-heading">{{ trans(key="verification_environment", lang=lang) }}:</span>{% for e in vst.environment %}<span class="font-mono">{{ e.key }} {{ e.value }}</span>{% endfor %}</p>
+    {%- endif %}
+    <ul class="mt-3 flex flex-wrap gap-3">
+      {%- if ventry.source %}
+      <li><a href="{{ ventry.source.url }}" class="inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-base border border-default px-4 py-2 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft" rel="noopener" data-behaviour-source><span>{{ trans(key="verification_behaviour_source", lang=lang) }}:</span> <code class="break-all text-sm">{{ ventry.source.path }}{% if ventry.source.function %} · {{ ventry.source.function }}{% endif %}</code></a></li>
+      {%- endif %}
+      {%- for s in ventry.simulations %}
+      <li><a href="{{ base }}{{ s.path[lang] }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft" data-behaviour-simulation="{{ s.id }}">{{ trans(key="verification_behaviour_simulation", lang=lang) }}: {{ s.title[lang] }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- if ventry.gaps | length > 0 %}
+    <h3 class="mt-4 text-lg font-bold text-heading">{{ trans(key="verification_behaviour_gaps", lang=lang) }}</h3>
+    <ul class="mt-2 space-y-2" data-behaviour-gaps>
+      {%- for g in ventry.gaps %}
+      <li class="text-base text-body" data-behaviour-gap="{{ g.id }}"><a href="{{ g.url }}" class="inline-flex min-h-11 items-center break-all font-mono text-sm text-fg-brand hover:underline" rel="noopener">{{ g.theorem }}</a> <span class="block">{{ g[lang] }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  {%- elif vstate == "measured" %}
+    <p class="text-base text-body" data-behaviour-none>{{ trans(key="verification_behaviour_none", lang=lang) }}</p>
+  {%- elif vstate == "mismatch" %}
+    <p class="text-base text-body" data-behaviour-mismatch>{{ trans(key="verification_behaviour_mismatch", lang=lang) }}</p>
+  {%- else %}
+    <p class="text-base text-body" data-behaviour-not-measured>{{ trans(key="verification_behaviour_not_measured", lang=lang) }}</p>
+  {%- endif %}
+    <p class="mt-3"><a href="{{ base }}{{ trans(key='path_verification', lang=lang) }}" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand hover:underline" data-behaviour-overview>{{ trans(key="verification_behaviour_overview", lang=lang) }} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>

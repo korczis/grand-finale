@@ -491,3 +491,155 @@ fn the_overview_names_every_rule_feature_and_invariant() {
     let tags = cs.extra["tags"].as_array().unwrap();
     assert!(!tags.is_empty(), "the overview inherits topics");
 }
+
+#[test]
+fn every_rule_and_use_case_says_what_the_run_said_of_its_tests() {
+    let (reg, _) = assembled();
+    let root = repo();
+    let ctx = Ctx {
+        reg: &reg,
+        root: &root,
+        sims: Default::default(),
+        problems: vec![],
+        paths: Default::default(),
+    };
+    let r = report();
+    let b = behaviour(&ctx, &r).unwrap();
+    let rules = b["rules"].as_object().unwrap();
+    assert_eq!(rules.len(), reg.rules.len());
+    // The rule the fixture's failed scenario test backs reads failed, its test page linked.
+    let rule = &rules["activity-is-not-confirmation"];
+    assert_eq!(rule["outcome"], "failed");
+    let named = &rule["declared"][0];
+    assert_eq!(named["total"], 1);
+    assert_eq!(
+        named["from"],
+        json!([{"kind": "rule", "id": "activity-is-not-confirmation"}])
+    );
+    let slug = "gf-engine-semantics-every-fixture-scenario-meets-its-expectation";
+    assert_eq!(
+        named["tests"][0]["path"]["en"],
+        format!("en/verification/run/{slug}/")
+    );
+    assert_eq!(
+        named["tests"][0]["path"]["cs"],
+        format!("overeni/beh/{slug}/")
+    );
+    let source = rule["source"]["url"].as_str().unwrap();
+    assert!(
+        source.contains(&format!("/blob/{SHA}/crates/gf-engine/src/eval.rs")),
+        "{source}"
+    );
+    assert!(!rule["simulations"].as_array().unwrap().is_empty());
+    // A reference no result matched is missing, never passed.
+    let unmatched: Vec<&Value> = rules
+        .values()
+        .flat_map(|v| v["declared"].as_array().unwrap())
+        .filter(|d| d["total"] == 0)
+        .collect();
+    assert!(!unmatched.is_empty());
+    assert!(unmatched.iter().all(|d| d["outcome"] == "missing"));
+    // A use case lists each reference once, naming every rule and invariant that declared it.
+    let cases = b["cases"].as_object().unwrap();
+    assert!(!cases.is_empty());
+    for case in cases.values() {
+        let refs: Vec<&Value> = case["declared"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|d| &d["reference"])
+            .collect();
+        let mut unique = refs.clone();
+        unique.dedup();
+        assert_eq!(refs.len(), unique.len());
+        assert!(case["declared"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|d| !d["from"].as_array().unwrap().is_empty()));
+    }
+    assert!(cases.values().any(
+        |c| c["declared"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|d| d["from"].as_array().unwrap().len() > 1)
+    ));
+    assert!(rules
+        .values()
+        .chain(cases.values())
+        .any(|v| !v["gaps"].as_array().unwrap().is_empty()));
+}
+
+#[test]
+fn a_reference_with_many_results_counts_them_and_opens_the_run() {
+    let (reg, _) = assembled();
+    let root = repo();
+    let ctx = Ctx {
+        reg: &reg,
+        root: &root,
+        sims: Default::default(),
+        problems: vec![],
+        paths: Default::default(),
+    };
+    let mut r = report();
+    let reference = r.links.rules[0].declared[0].reference.clone();
+    // Seven results under one reference: counted, not named; all of one binary, so the run opens
+    // filtered to it.
+    for n in 0..7 {
+        let mut t = r.tests[0].clone();
+        t.id = format!("{}::extra_{n}", t.binary);
+        t.name = format!("extra_{n}");
+        r.links.rules[0].declared[0].tests.push(t.id.clone());
+        r.tests.push(t);
+    }
+    r.links.rules[0].declared[0]
+        .tests
+        .retain(|id| id.contains("::extra_"));
+    let b = behaviour(&ctx, &r).unwrap();
+    let rule = &b["rules"][&r.links.rules[0].id];
+    let d = rule["declared"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["reference"] == reference)
+        .unwrap();
+    assert_eq!(d["total"], 7);
+    assert_eq!(d["tests"], json!([]));
+    assert_eq!(d["q"], r.tests[0].binary);
+    let counted: u64 = d["counts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c[1].as_u64().unwrap())
+        .sum();
+    assert_eq!(counted, 7);
+    // Results of two binaries name no one binary to filter by.
+    r.tests.last_mut().unwrap().binary = "other::binary".into();
+    let b = behaviour(&ctx, &r).unwrap();
+    let rule = &b["rules"][&r.links.rules[0].id];
+    let d = rule["declared"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["reference"] == reference)
+        .unwrap();
+    assert_eq!(d["q"], Value::Null);
+    // A use case no rule or invariant declares a test for reads missing, never passed.
+    let mut bare = report();
+    bare.links.rules.clear();
+    bare.links.invariants.clear();
+    let b = behaviour(&ctx, &bare).unwrap();
+    let cases = b["cases"].as_object().unwrap();
+    assert_eq!(cases.len(), reg.use_cases.len());
+    assert!(cases
+        .values()
+        .all(|c| c["outcome"] == "missing" && c["declared"] == json!([])));
+    // A broken invariants registry is refused.
+    let dir = scratch("behaviour");
+    let ctx = Ctx { root: &dir, ..ctx };
+    assert!(behaviour(&ctx, &r)
+        .unwrap_err()
+        .starts_with("formal/invariants.toml"));
+    std::fs::remove_dir_all(&dir).unwrap();
+}

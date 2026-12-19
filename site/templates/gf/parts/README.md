@@ -37,6 +37,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [tags.html](tags.html) | The page's topics (`ex.tags`, derived by xtask/src/topics.rs), each a link to its own page. |
 | [timeline.html](timeline.html) | The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.moments`, its moments in order, each with the steps it holds. |
 | [verification_bars.html](verification_bars.html) | Tests by outcome as horizontal bars: `bars` ([code, count]), `bar_max`, `bar_label` and `bar_kind`. |
+| [verification_behaviour.html](verification_behaviour.html) | "Verification of this behaviour" on a rule page and on a use case's story and simulation pages (I0446): one part for both, from the same model (status.json's `behaviour`, written by xtask/src/verification_site.rs from the report of the built commit). |
 | [verification_counts.html](verification_counts.html) | Tests by outcome: `counts` ([code, count]), `total` and `doctests` (the outcome of the documentation tests), drawn as bars beside the table that carries the same figures. |
 | [verification_parts.html](verification_parts.html) | What a run measured and what it did not, and why: `parts` ([{id, state, reason}] of the report's completeness). |
 | [verification_percent.html](verification_percent.html) | Coverage in per cent as horizontal bars: `pbars` ([part, ratio or null]) and `bar_label`. |

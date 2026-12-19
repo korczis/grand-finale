@@ -131,6 +131,7 @@
   <a href="{{ base }}{{ ex.prev.path }}" class="gf-card flex min-h-11 flex-col hover:border-brand" rel="prev"><span class="text-sm text-body-subtle">← {{ trans(key="story_prev", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.prev.title }}</span></a>
   <a href="{{ base }}{{ ex.next.path }}" class="gf-card flex min-h-11 flex-col sm:text-right hover:border-brand" rel="next"><span class="text-sm text-body-subtle">{{ trans(key="story_next", lang=lang) }} →</span><span class="font-semibold text-heading">{{ ex.next.title }}</span></a>
 </nav>
+{% set vb_kind = "cases" %}{% set vb_id = ex.id %}{% include "gf/parts/verification_behaviour.html" %}
 {% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = config.extra.atlas.case_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="simulation_connectors", lang=lang) %}{% set litems = config.extra.atlas.case_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% set lnote = trans(key="simulation_connectors_note", lang=lang) %}{% include "gf/parts/links.html" %}{% set lnote = "" %}{% set lindex = false %}
 {% include "gf/parts/follow.html" %}
