@@ -33,16 +33,22 @@ async function opens(box, detail, how = 'click') {
   } else if (how === 'tap') await summary.tap();
   else await summary.click();
   await expect(d).toHaveAttribute('open', '');
-  const facts = d.locator('[data-box-fact]');
-  await expect(facts).toHaveCount(detail.facts.length);
-  for (const [i, f] of detail.facts.entries()) {
-    const fact = facts.nth(i);
-    await expect(fact).toHaveAttribute('data-box-fact', f.id);
-    await expect(fact.locator('dt')).toHaveText(f.label);
-    await expect(fact.locator('li')).toHaveCount(f.items.length);
-    await expect(fact.locator('[data-box-source] code')).toHaveText(f.source);
-    await expect(fact.locator('li').first()).toBeVisible();
-  }
+  // Every fact read in one pass: a check per fact and field cost a round trip each, and a page
+  // of 22 cards ran past the 30 s a test has on CI's runner (run 50454263709).
+  const shown = await d.locator('[data-box-fact]').evaluateAll((facts) => facts.map((f) => {
+    const first = f.querySelector('li');
+    const box = first?.getBoundingClientRect();
+    return {
+      id: f.dataset.boxFact,
+      label: f.querySelector('dt')?.textContent.trim(),
+      items: f.querySelectorAll('li').length,
+      source: f.querySelector('[data-box-source] code')?.textContent.trim(),
+      visible: Boolean(box && box.width > 0 && box.height > 0 && getComputedStyle(first).visibility !== 'hidden'),
+    };
+  }));
+  expect(shown).toEqual(detail.facts.map((f) => ({
+    id: f.id, label: f.label, items: f.items.length, source: f.source, visible: true,
+  })));
   return d;
 }
 
