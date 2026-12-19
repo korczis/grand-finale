@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 67
+count = 66
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -387,11 +387,6 @@ title = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání"
 description = "Weby, příspěvky, dokumenty a archivy pro kohokoli. Zveřejnění nejde vzít zpět, proto má nejpřísnější podmínky. Konektory předání s touto hodnotou: 7."
 path = "konektory/predani/skupina/zverejneni/"
 title = "Skupina: Zveřejnění · Konektory předání"
-
-[[extra.groups.items]]
-description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
-path = "konektory/predani/co-dela/upozorneni/"
-title = "Co dělá: upozornění · Konektory předání"
 
 [[extra.groups.items]]
 description = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 12."

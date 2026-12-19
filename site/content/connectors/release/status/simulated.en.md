@@ -208,7 +208,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Team escalation"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -268,7 +268,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -288,7 +288,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -308,7 +308,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -328,7 +328,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -350,14 +350,14 @@ path = "en/connectors/release/status/documented/"
 value = "documented"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "own-rules"
@@ -410,6 +410,13 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.use_cases]]
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."

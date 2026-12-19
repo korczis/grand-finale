@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 67
+count = 66
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -387,11 +387,6 @@ title = "Group: Code, repositories and infrastructure · Release connectors"
 description = "Websites, posts, documents and archives for anyone. A publication cannot be taken back, so it has the strictest conditions. Release connectors with this value: 7."
 path = "en/connectors/release/group/publication/"
 title = "Group: Publication · Release connectors"
-
-[[extra.groups.items]]
-description = "Lets someone know that something is happening. It carries nothing sensitive. Release connectors with this value: 7."
-path = "en/connectors/release/role/notification/"
-title = "What it does: notification · Release connectors"
 
 [[extra.groups.items]]
 description = "Delivers content only to named recipients. Encrypting it for them is still a design. Release connectors with this value: 12."

@@ -298,7 +298,7 @@ sensitivity_label = "střední citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "E-mailová zpráva"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -394,7 +394,7 @@ sensitivity_label = "střední citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Oznámení v messengeru"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -508,6 +508,27 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "temporary-delegation"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 17
+offset = "+11d1h"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+step = "simulace/docasne-zastoupeni/?step=17#s17"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+watch = "Po lhůtě dostane Iveta jedinou zprávu s pokyny na 14 dní a s koncem jejich platnosti, v simulaci a bez přístupu či pravomoci."
 
 [[extra.walks]]
 coverage = "explains"

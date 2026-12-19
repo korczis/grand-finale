@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 116
+count = 117
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -576,6 +576,11 @@ title = "Group: Continuity and operations · Release connectors"
 description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: release connectors."
 path = "en/connectors/release/role/"
 title = "What it does · Release connectors"
+
+[[extra.groups.items]]
+description = "Lets someone know that something is happening. It carries nothing sensitive. Release connectors with this value: 7."
+path = "en/connectors/release/role/notification/"
+title = "What it does: notification · Release connectors"
 
 [[extra.groups.items]]
 description = "Delivers content only to named recipients. Encrypting it for them is still a design. Release connectors with this value: 12."

@@ -283,7 +283,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 

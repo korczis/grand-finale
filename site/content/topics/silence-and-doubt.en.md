@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 95
+count = 92
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -582,16 +582,6 @@ path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 
 [[extra.groups.items]]
-description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: release connectors."
-path = "en/connectors/release/sensitivity/"
-title = "Sensitivity · Release connectors"
-
-[[extra.groups.items]]
-description = "A leak would reveal something about your habits or contacts, but not the content you protect. Release connectors with this value: 5."
-path = "en/connectors/release/sensitivity/medium/"
-title = "Sensitivity: medium sensitivity · Release connectors"
-
-[[extra.groups.items]]
 description = "A leak would be irreversible and could endanger people or whole systems. So: the strictest conditions, the narrowest circle. Release connectors with this value: 13."
 path = "en/connectors/release/sensitivity/critical/"
 title = "Sensitivity: critical sensitivity · Release connectors"
@@ -610,11 +600,6 @@ title = "Reversibility · Release connectors"
 description = "Access or rights can be withdrawn later. What someone has already seen or downloaded does not disappear with it. Release connectors with this value: 9."
 path = "en/connectors/release/reversibility/revocable/"
 title = "Reversibility: revocable · Release connectors"
-
-[[extra.groups.items]]
-description = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold. Release connectors with this value: 30."
-path = "en/connectors/release/reversibility/irreversible/"
-title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
 description = "Proposed. The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."

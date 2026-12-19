@@ -598,7 +598,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Team escalation"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 

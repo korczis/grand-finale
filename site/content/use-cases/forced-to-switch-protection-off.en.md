@@ -25,7 +25,7 @@ readers = ["whistleblowers"]
 recipients = "Under the plan Vanda signed, only the trusted colleague receives one sentence, and only in a simulation: verify independently the change asked of this plan before it is applied. She does not learn who is pressing Vanda or where she is. Ana, Ben and Cyril receive only a request to confirm whether they reached her. No document moves and nothing is published."
 sim_path = "en/simulate/forced-to-switch-protection-off/"
 situation = "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down."
-table = [["Normal course", "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down.", "On the sealed track the stand-down is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated).", ["The handover happens (simulated)"]], ["Exception", "The duress reply comes by a way the challenge did not use, and then the coerced stand-down comes", "The reply is refused and the stand-down counts at once; the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "None of the friends signs that they could not reach Vanda", "Without the friends' quorum the sealed track pauses and no request to check is raised", ["The system stops and waits for a person"]], ["Exception", "Cyril and Ana back the stand-down during the hold", "The check is stopped and the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "Vanda signs a stand-down with no duress reply before it", "The stand-down counts at once; the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "Vanda answers only with the ordinary reply", "The cycle closes and nobody is told anything", ["The cycle closes calmly"]], ["Exception", "Two of three nodes do not answer in either round", "The sealed track pauses and no request to check is raised", ["The system stops and waits for a person"]]]
+table = [["Normal course", "Three hours after the challenge Vanda signs, in a Git repository, the reply agreed for duress. Her cycle closes as confirmed. Two hours later she is made to sign a stand-down.", "On the sealed track the stand-down is recorded, but it waits for two friends to back it. Meanwhile Ana and Ben sign that they could not reach Vanda. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 6 hours the colleague is asked to verify the change independently (simulated).", ["The handover happens (simulated)"]], ["Exception", "A duress reply on a way the challenge did not use, then the coerced stand-down", "Refused; the stand-down counts at once, the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "None of the friends signs that they could not reach Vanda", "No friends' quorum: the sealed track pauses, no request is raised", ["The system stops and waits for a person"]], ["Exception", "Cyril and Ana back the stand-down during the hold", "The check is stopped and the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "Vanda signs a stand-down with no duress reply", "The stand-down counts at once; the colleague learns nothing", ["Stopped in time, nothing goes out"]], ["Exception", "Vanda answers only with the ordinary reply", "The cycle closes and nobody is told anything", ["The cycle closes calmly"]], ["Exception", "Two of three nodes do not answer in either round", "The sealed track pauses and no request to check is raised", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Forced switch-off: a coerced stand-down is not enough"
 title_tag = "Forced switch-off: a coerced stand-down is not enough"
 view = "story"
@@ -902,11 +902,11 @@ name = "Vanda"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
-then = "The reply is refused and the stand-down counts at once; the colleague learns nothing"
-when = "The duress reply comes by a way the challenge did not use, and then the coerced stand-down comes"
+then = "Refused; the stand-down counts at once, the colleague learns nothing"
+when = "A duress reply on a way the challenge did not use, then the coerced stand-down"
 
 [[extra.sheet.else]]
-then = "Without the friends' quorum the sealed track pauses and no request to check is raised"
+then = "No friends' quorum: the sealed track pauses, no request is raised"
 when = "None of the friends signs that they could not reach Vanda"
 
 [[extra.sheet.else]]
@@ -915,7 +915,7 @@ when = "Cyril and Ana back the stand-down during the hold"
 
 [[extra.sheet.else]]
 then = "The stand-down counts at once; the colleague learns nothing"
-when = "Vanda signs a stand-down with no duress reply before it"
+when = "Vanda signs a stand-down with no duress reply"
 
 [[extra.sheet.else]]
 then = "The cycle closes and nobody is told anything"
@@ -1037,12 +1037,12 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vanda, a made-up character, is a lab technician of sixty-two. She pointed out errors in some measurements, and since then someone has been leaning on her. She has a plan that watches whether she checks in. That person knows about it, wants her to switch it off, and stands beside her while she does. Vanda fears that afterwards nobody would notice her silence."]
+text = ["Vanda, a made-up character, is a lab technician of sixty-two. She pointed out errors in some measurements, and since then someone has been leaning on her. That person knows about her check-in plan and stands beside her while she switches it off. She fears nobody would then notice her silence."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge goes out every 14 days in three ways, and Vanda has 7 days to answer. Besides the ordinary reply she knows a signed reply for duress. After it her phone looks as after the ordinary one, but a sealed track opens that trusts no stand-down on its own; two of Ana, Ben and Cyril must back it. Otherwise a trusted colleague gets one sentence: check the change before it is applied."]
+text = ["A challenge goes out every 14 days in three ways, with 7 days to answer. Besides the ordinary reply Vanda knows a signed reply for duress. Her phone then looks the same, but a sealed track opens that trusts no stand-down alone; two of Ana, Ben and Cyril must back it. Otherwise a trusted colleague gets one sentence: check the change before it is applied."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]

@@ -25,7 +25,7 @@ readers = ["journalists"]
 recipients = "The primary release is addressed to her lawyer and her editor: one made-up dossier with no real content, whose digest is written into the signed plan. The fallback may send only the same dossier and only to part of the recipients, here her lawyer. Nobody gets access, a password or authority. When the carrier cannot say whether a delivery went through, nothing is sent again. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/a-blocked-provider/"
 situation = "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed."
-table = [["Normal course", "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed.", "Right after the report the plan uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated.", ["The handover happens (simulated)"]], ["Exception", "Radmila answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "Radmila signs a stand-down during the hold", "The release is cancelled and the fallback is not used", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down is signed with a stranger's key", "The stand-down is rejected; the release goes ahead and after the failure only her lawyer gets the dossier", ["The handover happens (simulated)"]], ["Exception", "Only one friend signs", "Too few signatures: the plan pauses and nothing is released", ["The system stops and waits for a person"]], ["Exception", "Two of the three ways have no health reports", "Unknown: the plan pauses, asks no friends and releases nothing", ["The system stops and waits for a person"]], ["Exception", "The carrier cannot say whether the delivery went through", "An unclear delivery is recorded: nothing is sent again, the fallback is not used and the plan waits for evidence", ["The handover happens (simulated)"]], ["Exception", "Radmila signs a stand-down only after the release, before the failure is reported", "The release has happened and stands; after the failure the fallback is not used", ["The handover happens (simulated)"]]]
+table = [["Normal course", "Radmila does not answer for 7 days, although all three ways to her worked. Two of three friends sign that they could not reach her, the nodes agree and a 24-hour hold passes. The carrier then reports that handing the dossier to her lawyer and her editor failed.", "Right after the report the plan uses the fallback Radmila signed: the same dossier goes to her lawyer alone, and 10 minutes later that delivery is acknowledged. Her editor gets nothing from this run. All of it is simulated.", ["The handover happens (simulated)"]], ["Exception", "Radmila answers within the 7-day window", "The cycle closes and nobody receives anything", ["The cycle closes calmly"]], ["Exception", "Radmila signs a stand-down during the hold", "The release is cancelled and the fallback is not used", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down is signed with a stranger's key", "Rejected; the release goes ahead and after the failure only her lawyer gets the dossier", ["The handover happens (simulated)"]], ["Exception", "Only one friend signs", "Too few signatures: the plan pauses and nothing is released", ["The system stops and waits for a person"]], ["Exception", "Two of three ways have no health reports", "Unknown: the plan pauses, asks no friends and releases nothing", ["The system stops and waits for a person"]], ["Exception", "The carrier cannot say whether the delivery went through", "Recorded as unclear: nothing is resent, no fallback, the plan waits for evidence", ["The handover happens (simulated)"]], ["Exception", "Radmila's stand-down comes after the release, before the failure report", "The release stands; after the failure no fallback is used", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A blocked provider: when a delivery fails"
 title_tag = "A blocked provider: when a delivery fails · Grand Finale"
 view = "story"
@@ -815,7 +815,7 @@ then = "The release is cancelled and the fallback is not used"
 when = "Radmila signs a stand-down during the hold"
 
 [[extra.sheet.else]]
-then = "The stand-down is rejected; the release goes ahead and after the failure only her lawyer gets the dossier"
+then = "Rejected; the release goes ahead and after the failure only her lawyer gets the dossier"
 when = "A stand-down is signed with a stranger's key"
 
 [[extra.sheet.else]]
@@ -824,15 +824,15 @@ when = "Only one friend signs"
 
 [[extra.sheet.else]]
 then = "Unknown: the plan pauses, asks no friends and releases nothing"
-when = "Two of the three ways have no health reports"
+when = "Two of three ways have no health reports"
 
 [[extra.sheet.else]]
-then = "An unclear delivery is recorded: nothing is sent again, the fallback is not used and the plan waits for evidence"
+then = "Recorded as unclear: nothing is resent, no fallback, the plan waits for evidence"
 when = "The carrier cannot say whether the delivery went through"
 
 [[extra.sheet.else]]
-then = "The release has happened and stands; after the failure the fallback is not used"
-when = "Radmila signs a stand-down only after the release, before the failure is reported"
+then = "The release stands; after the failure no fallback is used"
+when = "Radmila's stand-down comes after the release, before the failure report"
 
 [[extra.sheet.moments]]
 label = "A new cycle opens"

@@ -414,7 +414,7 @@ sensitivity_label = "střední citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "E-mailová zpráva"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

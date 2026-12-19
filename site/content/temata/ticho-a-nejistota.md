@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 95
+count = 92
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
@@ -582,16 +582,6 @@ path = "konektory/predani/stav/simulovano/"
 title = "Stav: simulováno · Konektory předání"
 
 [[extra.groups.items]]
-description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory předání."
-path = "konektory/predani/citlivost/"
-title = "Citlivost · Konektory předání"
-
-[[extra.groups.items]]
-description = "Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který chráníš. Konektory předání s touto hodnotou: 5."
-path = "konektory/predani/citlivost/stredni-citlivost/"
-title = "Citlivost: střední citlivost · Konektory předání"
-
-[[extra.groups.items]]
 description = "Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto nejpřísnější podmínky a nejužší okruh. Konektory předání s touto hodnotou: 13."
 path = "konektory/predani/citlivost/kriticka-citlivost/"
 title = "Citlivost: kritická citlivost · Konektory předání"
@@ -610,11 +600,6 @@ title = "Vratnost · Konektory předání"
 description = "Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo stáhnout, tím ale nezmizí. Konektory předání s touto hodnotou: 9."
 path = "konektory/predani/vratnost/odvolatelne/"
 title = "Vratnost: odvolatelné · Konektory předání"
-
-[[extra.groups.items]]
-description = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta. Konektory předání s touto hodnotou: 30."
-path = "konektory/predani/vratnost/nevratne/"
-title = "Vratnost: nevratné · Konektory předání"
 
 [[extra.groups.items]]
 description = "Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."

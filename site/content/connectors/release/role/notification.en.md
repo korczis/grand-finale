@@ -188,7 +188,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Team escalation"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -208,7 +208,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -228,7 +228,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -248,7 +248,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -268,7 +268,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -343,14 +343,14 @@ path = "en/connectors/release/role/public-disclosure/"
 value = "public-disclosure"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [[extra.tags]]
 id = "stopping"
@@ -358,9 +358,9 @@ path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
 
 [[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
@@ -382,6 +382,13 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.use_cases]]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

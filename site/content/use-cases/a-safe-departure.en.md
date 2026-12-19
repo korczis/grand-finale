@@ -25,7 +25,7 @@ readers = ["family-friends"]
 recipients = "Only her sister Dana and her brother Luboš, and only one sentence: contact could not be established and the cause is unknown. Nobody gets her location, her route or anything from her phone. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/a-safe-departure/"
 situation = "Pavla walks out of the door at nine. She has 12 hours to confirm the agreed checkpoint. She does not answer, while all three ways to her verifiably work the whole time."
-table = [["Normal course", "Pavla walks out of the door at nine. She has 12 hours to confirm the agreed checkpoint. She does not answer, while all three ways to her verifiably work the whole time.", "At 21:00 the plan records verified silence, and two of three nodes confirm it at 22:00. Dana and Luboš get a simulated notice: contact could not be established and the cause is unknown.", ["The chosen people get a notice (simulated)"]], ["Exception", "Pavla confirms the checkpoint after 6 hours with the code from a text message", "The cycle closes as confirmed and her siblings learn nothing", ["The cycle closes calmly"]], ["Exception", "Pavla sends a signed SOS on the way", "The notice to both siblings is prepared at once, without waiting for the window to end", ["The chosen people get a notice (simulated)"]], ["Exception", "After the window, but before the notice goes out, Pavla signs an answer in Git", "The notice being prepared is cancelled and nobody learns anything", ["Stopped in time, nothing goes out"]], ["Exception", "After the window Pavla answers only with the code from a text message", "A code after the window stops nothing, because anyone holding the plan can compute it; her siblings get the notice", ["The chosen people get a notice (simulated)"]], ["Exception", "The answer carries another expiry and the text-message gateway reports an outage", "The answer is refused, silence cannot be shown and the plan stops", ["The system stops and waits for a person"]], ["Exception", "Pavla does not answer, the text-message gateway is down for the whole window and there is no report on the other ways", "Unknown: the plan stops and sends the siblings nothing", ["The system stops and waits for a person"]], ["Exception", "Only one node confirms the agreement", "After two rounds the plan stops and no notice is raised", ["The system stops and waits for a person"]]]
+table = [["Normal course", "Pavla walks out of the door at nine. She has 12 hours to confirm the agreed checkpoint. She does not answer, while all three ways to her verifiably work the whole time.", "At 21:00 the plan records verified silence, and two of three nodes confirm it at 22:00. Dana and Luboš get a simulated notice: contact could not be established and the cause is unknown.", ["The chosen people get a notice (simulated)"]], ["Exception", "Pavla confirms the checkpoint after 6 hours with the SMS code", "Confirmed; her siblings learn nothing", ["The cycle closes calmly"]], ["Exception", "Pavla sends a signed SOS on the way", "The notice to both siblings is prepared at once", ["The chosen people get a notice (simulated)"]], ["Exception", "After the window, before the notice, Pavla signs in Git", "The notice is cancelled; nobody learns anything", ["Stopped in time, nothing goes out"]], ["Exception", "After the window Pavla sends only the SMS code", "A late code stops nothing (anyone with the plan can compute it); her siblings get the notice", ["The chosen people get a notice (simulated)"]], ["Exception", "The answer has another expiry and the SMS gateway reports an outage", "Refused; silence cannot be shown, the plan stops", ["The system stops and waits for a person"]], ["Exception", "No answer, the SMS gateway down all window, no report on the other ways", "Unknown: the plan stops, the siblings get nothing", ["The system stops and waits for a person"]], ["Exception", "Only one node confirms the agreement", "After two rounds the plan stops and no notice is raised", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): A safe departure: a checkpoint and two helpers"
 title_tag = "A safe departure: a checkpoint and two helpers · Grand Finale"
 view = "story"
@@ -519,28 +519,28 @@ name = "Pavla"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
-then = "The cycle closes as confirmed and her siblings learn nothing"
-when = "Pavla confirms the checkpoint after 6 hours with the code from a text message"
+then = "Confirmed; her siblings learn nothing"
+when = "Pavla confirms the checkpoint after 6 hours with the SMS code"
 
 [[extra.sheet.else]]
-then = "The notice to both siblings is prepared at once, without waiting for the window to end"
+then = "The notice to both siblings is prepared at once"
 when = "Pavla sends a signed SOS on the way"
 
 [[extra.sheet.else]]
-then = "The notice being prepared is cancelled and nobody learns anything"
-when = "After the window, but before the notice goes out, Pavla signs an answer in Git"
+then = "The notice is cancelled; nobody learns anything"
+when = "After the window, before the notice, Pavla signs in Git"
 
 [[extra.sheet.else]]
-then = "A code after the window stops nothing, because anyone holding the plan can compute it; her siblings get the notice"
-when = "After the window Pavla answers only with the code from a text message"
+then = "A late code stops nothing (anyone with the plan can compute it); her siblings get the notice"
+when = "After the window Pavla sends only the SMS code"
 
 [[extra.sheet.else]]
-then = "The answer is refused, silence cannot be shown and the plan stops"
-when = "The answer carries another expiry and the text-message gateway reports an outage"
+then = "Refused; silence cannot be shown, the plan stops"
+when = "The answer has another expiry and the SMS gateway reports an outage"
 
 [[extra.sheet.else]]
-then = "Unknown: the plan stops and sends the siblings nothing"
-when = "Pavla does not answer, the text-message gateway is down for the whole window and there is no report on the other ways"
+then = "Unknown: the plan stops, the siblings get nothing"
+when = "No answer, the SMS gateway down all window, no report on the other ways"
 
 [[extra.sheet.else]]
 then = "After two rounds the plan stops and no notice is raised"

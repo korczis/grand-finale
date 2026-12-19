@@ -25,7 +25,7 @@ readers = ["journalists"]
 recipients = "Under the plan Ivana signed, only her lawyer receives the limited bundle, and only in a simulation. Its content is fixed in advance and its fingerprint is in the signed plan, so nobody can change it on the way. Ana, Ben and Cyril receive only a request to confirm whether they reached Ivana. They never see the bundle's content. Nothing is published."
 sim_path = "en/simulate/blackmail/"
 situation = "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply."
-table = [["Normal course", "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply.", "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published.", ["The handover happens (simulated)"]], ["Exception", "The duress reply is signed with another key", "Refused; with no verified ways the window ends unknown and the plan pauses", ["The system stops and waits for a person"]], ["Exception", "Ivana answers with the ordinary reply, not the agreed one", "The cycle closes and no sealed track opens", ["The cycle closes calmly"]], ["Exception", "Cyril signs that he reached Ivana", "The sealed track closes and nothing is handed over", ["The cycle closes calmly"]], ["Exception", "None of the friends signs that they could not reach her", "Without the friends' quorum the sealed track pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "Ivana signs a stand-down, but Ana and Ben do not back it", "The stand-down waits; after the hold the lawyer receives the bundle (simulated)", ["The handover happens (simulated)"]], ["Exception", "Ana and Ben both sign in the hold that they spoke to Ivana", "The handover stops and nothing is handed over", ["Stopped in time, nothing goes out"]], ["Exception", "Two of three nodes do not answer in either round", "The sealed track pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "Ivana is silent for 7 days, two ways verifiably work and two friends cannot reach her", "The plan pauses; silence alone hands no bundle over", ["The system stops and waits for a person"]]]
+table = [["Normal course", "Someone is blackmailing Ivana. A day after the challenge she signs, in a Git repository, the reply she agreed with her plan in advance for duress. Her cycle closes as confirmed, just as after an ordinary reply.", "The sealed track asks Ana, Ben and Cyril. Within two hours Ana and Ben sign that they could not reach Ivana. After 3 days the friends' quorum is met, two of three nodes agree within an hour, and after a hold of 24 hours her lawyer receives the limited bundle (simulated). Nothing is published.", ["The handover happens (simulated)"]], ["Exception", "The duress reply is signed with another key", "Refused; the window ends unknown and the plan pauses", ["The system stops and waits for a person"]], ["Exception", "Ivana answers with the ordinary reply, not the agreed one", "The cycle closes and no sealed track opens", ["The cycle closes calmly"]], ["Exception", "Cyril signs that he reached Ivana", "The sealed track closes and nothing is handed over", ["The cycle closes calmly"]], ["Exception", "None of the friends signs that they could not reach her", "No friends' quorum: the sealed track pauses", ["The system stops and waits for a person"]], ["Exception", "Ivana's stand-down without Ana and Ben", "Not enough; after the hold the lawyer gets the bundle (simulated)", ["The handover happens (simulated)"]], ["Exception", "In the hold Ana and Ben sign that they spoke to her", "The handover stops and nothing is handed over", ["Stopped in time, nothing goes out"]], ["Exception", "Two of three nodes do not answer in either round", "The sealed track pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "Ivana is silent 7 days, two ways work, two friends cannot reach her", "The plan pauses; silence alone hands nothing over", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Blackmail: a duress reply and a bundle for a lawyer"
 title_tag = "Blackmail: a duress reply and a bundle for a lawyer"
 view = "story"
@@ -849,7 +849,7 @@ name = "Ivana"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
-then = "Refused; with no verified ways the window ends unknown and the plan pauses"
+then = "Refused; the window ends unknown and the plan pauses"
 when = "The duress reply is signed with another key"
 
 [[extra.sheet.else]]
@@ -861,24 +861,24 @@ then = "The sealed track closes and nothing is handed over"
 when = "Cyril signs that he reached Ivana"
 
 [[extra.sheet.else]]
-then = "Without the friends' quorum the sealed track pauses and nothing is handed over"
+then = "No friends' quorum: the sealed track pauses"
 when = "None of the friends signs that they could not reach her"
 
 [[extra.sheet.else]]
-then = "The stand-down waits; after the hold the lawyer receives the bundle (simulated)"
-when = "Ivana signs a stand-down, but Ana and Ben do not back it"
+then = "Not enough; after the hold the lawyer gets the bundle (simulated)"
+when = "Ivana's stand-down without Ana and Ben"
 
 [[extra.sheet.else]]
 then = "The handover stops and nothing is handed over"
-when = "Ana and Ben both sign in the hold that they spoke to Ivana"
+when = "In the hold Ana and Ben sign that they spoke to her"
 
 [[extra.sheet.else]]
 then = "The sealed track pauses and nothing is handed over"
 when = "Two of three nodes do not answer in either round"
 
 [[extra.sheet.else]]
-then = "The plan pauses; silence alone hands no bundle over"
-when = "Ivana is silent for 7 days, two ways verifiably work and two friends cannot reach her"
+then = "The plan pauses; silence alone hands nothing over"
+when = "Ivana is silent 7 days, two ways work, two friends cannot reach her"
 
 [[extra.sheet.moments]]
 label = "A new cycle opens"

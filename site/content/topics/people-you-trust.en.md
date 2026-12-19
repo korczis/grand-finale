@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 151
+count = 152
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -815,6 +815,11 @@ title = "Reversibility · Release connectors"
 description = "Access or rights can be withdrawn later. What someone has already seen or downloaded does not disappear with it. Release connectors with this value: 9."
 path = "en/connectors/release/reversibility/revocable/"
 title = "Reversibility: revocable · Release connectors"
+
+[[extra.groups.items]]
+description = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold. Release connectors with this value: 30."
+path = "en/connectors/release/reversibility/irreversible/"
+title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
 description = "Simulated. Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."

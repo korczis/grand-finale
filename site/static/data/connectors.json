@@ -1303,7 +1303,8 @@
       "use_cases": [
         "archive-handover",
         "friend-confirmation",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "restricted"
     },
@@ -1719,7 +1720,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "recipients"
     },
@@ -1765,7 +1767,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "recipients"
     },
@@ -1808,7 +1811,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "recipients"
     },
@@ -1848,7 +1852,8 @@
       "use_cases": [
         "archive-handover",
         "no-node-agreement",
-        "cautious-policy"
+        "cautious-policy",
+        "temporary-delegation"
       ],
       "visibility": "restricted"
     },

@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 98
+count = 97
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
@@ -482,11 +482,6 @@ title = "Kdo uvidí · Konektory předání"
 description = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 16."
 path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 title = "Kdo uvidí: jen příjemci · Konektory předání"
-
-[[extra.groups.items]]
-description = "Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy veřejnost. Konektory předání s touto hodnotou: 14."
-path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
-title = "Kdo uvidí: omezený okruh · Konektory předání"
 
 [[extra.groups.items]]
 description = "Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství. Konektory předání s touto hodnotou: 9."

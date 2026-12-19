@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 116
+count = 117
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -576,6 +576,11 @@ title = "Skupina: Kontinuita a provoz · Konektory předání"
 description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory předání."
 path = "konektory/predani/co-dela/"
 title = "Co dělá · Konektory předání"
+
+[[extra.groups.items]]
+description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/co-dela/upozorneni/"
+title = "Co dělá: upozornění · Konektory předání"
 
 [[extra.groups.items]]
 description = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 12."

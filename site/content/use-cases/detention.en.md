@@ -25,7 +25,7 @@ readers = ["human-rights-defenders"]
 recipients = "Only his lawyer (made up), and only one document with limited instructions, prepared in advance. His friends get nothing of its content. Nothing is published. Today this is a simulation and nothing is sent."
 sim_path = "en/simulate/detention/"
 situation = "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him."
-table = [["Normal course", "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him.", "Two of three nodes agree, a hold of 24 hours passes, and his lawyer receives limited instructions (made up, simulated). Nobody else receives anything, and nothing is published.", ["The handover happens (simulated)"]], ["Exception", "Hynek answers within the 7-day window", "The cycle closes and nothing is handed over", ["The cycle closes calmly"]], ["Exception", "Two of the three ways cannot be shown to have worked", "Unknown: the plan stops and asks no friend", ["The system stops and waits for a person"]], ["Exception", "Both statements are signed with a stranger's key", "They are refused, the quorum is missing and the plan stops", ["The system stops and waits for a person"]], ["Exception", "Hynek signs a stand-down during the hold", "The stand-down wins and the instructions are not handed over", ["Stopped in time, nothing goes out"]], ["Exception", "Hynek signs, in Git, the reply agreed for duress, and Ana and Ben then sign that they could not reach him", "Hynek sees a confirmed cycle; on a separate track, once the nodes agree and a 24-hour hold passes, only the lawyer gets the instructions", ["The handover happens (simulated)"]], ["Exception", "After the duress reply only Ana signs", "The reply alone is not enough: the separate track pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "After the duress reply a stand-down comes on its own during the hold", "Not enough: without Ana and Ben confirming, the instructions go out after the hold", ["The handover happens (simulated)"]], ["Exception", "After the stand-down, Ana and Ben both confirm they reached Hynek", "The stand-down counts and the instructions are not handed over", ["Stopped in time, nothing goes out"]]]
+table = [["Normal course", "Hynek does not answer the challenge for 7 days. All three ways to him verifiably worked the whole time. Ana and Ben then sign that they could not reach him.", "Two of three nodes agree, a hold of 24 hours passes, and his lawyer receives limited instructions (made up, simulated). Nobody else receives anything, and nothing is published.", ["The handover happens (simulated)"]], ["Exception", "Hynek answers within the 7-day window", "The cycle closes and nothing is handed over", ["The cycle closes calmly"]], ["Exception", "Two of three ways cannot be shown to work", "Unknown: the plan stops and asks no friend", ["The system stops and waits for a person"]], ["Exception", "Both statements are signed with a stranger's key", "Refused: no quorum, the plan stops", ["The system stops and waits for a person"]], ["Exception", "Hynek signs a stand-down during the hold", "The stand-down wins; nothing is handed over", ["Stopped in time, nothing goes out"]], ["Exception", "Hynek signs the duress reply in Git; Ana and Ben cannot reach him", "He sees a confirmed cycle; on a sealed track, after node agreement and a 24-hour hold, only the lawyer gets the instructions", ["The handover happens (simulated)"]], ["Exception", "After the duress reply only Ana signs", "Not enough: the sealed track pauses, nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "After the duress reply, a stand-down alone during the hold", "Not enough without Ana and Ben; the instructions go out after the hold", ["The handover happens (simulated)"]], ["Exception", "Ana and Ben confirm the stand-down: they reached Hynek", "The stand-down counts; nothing is handed over", ["Stopped in time, nothing goes out"]]]
 timeline_alt = "Timeline (derived from the simulation): Detention: limited instructions for a lawyer"
 title_tag = "Detention: limited instructions for a lawyer · Grand Finale"
 view = "story"
@@ -727,31 +727,31 @@ when = "Hynek answers within the 7-day window"
 
 [[extra.sheet.else]]
 then = "Unknown: the plan stops and asks no friend"
-when = "Two of the three ways cannot be shown to have worked"
+when = "Two of three ways cannot be shown to work"
 
 [[extra.sheet.else]]
-then = "They are refused, the quorum is missing and the plan stops"
+then = "Refused: no quorum, the plan stops"
 when = "Both statements are signed with a stranger's key"
 
 [[extra.sheet.else]]
-then = "The stand-down wins and the instructions are not handed over"
+then = "The stand-down wins; nothing is handed over"
 when = "Hynek signs a stand-down during the hold"
 
 [[extra.sheet.else]]
-then = "Hynek sees a confirmed cycle; on a separate track, once the nodes agree and a 24-hour hold passes, only the lawyer gets the instructions"
-when = "Hynek signs, in Git, the reply agreed for duress, and Ana and Ben then sign that they could not reach him"
+then = "He sees a confirmed cycle; on a sealed track, after node agreement and a 24-hour hold, only the lawyer gets the instructions"
+when = "Hynek signs the duress reply in Git; Ana and Ben cannot reach him"
 
 [[extra.sheet.else]]
-then = "The reply alone is not enough: the separate track pauses and nothing is handed over"
+then = "Not enough: the sealed track pauses, nothing is handed over"
 when = "After the duress reply only Ana signs"
 
 [[extra.sheet.else]]
-then = "Not enough: without Ana and Ben confirming, the instructions go out after the hold"
-when = "After the duress reply a stand-down comes on its own during the hold"
+then = "Not enough without Ana and Ben; the instructions go out after the hold"
+when = "After the duress reply, a stand-down alone during the hold"
 
 [[extra.sheet.else]]
-then = "The stand-down counts and the instructions are not handed over"
-when = "After the stand-down, Ana and Ben both confirm they reached Hynek"
+then = "The stand-down counts; nothing is handed over"
+when = "Ana and Ben confirm the stand-down: they reached Hynek"
 
 [[extra.sheet.moments]]
 label = "A new cycle opens"
@@ -825,17 +825,17 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Hynek, a made-up character, is a chemist who teaches at a technical school. At demonstrations he stands aside with a notebook and writes down what he sees. He knows he may one day be held for a few days and have his phone taken. He does not want that to go unnoticed. Nor does he want every delay to send out his instructions."]
+text = ["Hynek, a made-up character, teaches chemistry at a technical school. At demonstrations he stands aside and writes down what he sees. He may one day be held for a few days and lose his phone. He wants that noticed, but he does not want every delay to send his instructions."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Every 14 days a challenge goes out by e-mail, text message and Git, with 7 days to answer. Silence counts only if at least two of the three ways worked the whole time. Then the plan asks Ana, Ben and Cyril and gives them 3 days. It goes on only if two of three friends sign that they could not reach him, and two of three nodes agree. Last comes a hold of 24 hours. Only the lawyer gets the instructions."]
+text = ["Every 14 days a challenge goes out by e-mail, text message and Git, with 7 days to answer. Silence counts only if two of the three ways worked the whole time. Then Ana, Ben and Cyril get 3 days. Two of the three must sign that they could not reach him, and two of three nodes must agree. A hold of 24 hours comes last. Only the lawyer gets the instructions."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Hynek did not answer for 7 days, and all three ways worked. The plan asked his friends. Ana signed that she could not reach him, and Ben joined her. Each kept the reason for their statement; the plan holds only its digest. Cyril did not reply and did not need to. Nodes A and B agreed within the hour. Nobody stopped the hold in 24 hours, and the lawyer received simulated instructions."]
+text = ["Hynek did not answer for 7 days, and all three ways worked. Ana signed that she could not reach him, and Ben joined her; the plan holds only the digest of their reasons. Cyril did not need to reply. Nodes A and B agreed within the hour. Nobody stopped the hold in 24 hours, and the lawyer received simulated instructions."]
 title = "What happened"
 
 [[extra.sheet.parts]]

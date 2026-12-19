@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 151
+count = 152
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -815,6 +815,11 @@ title = "Vratnost · Konektory předání"
 description = "Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo stáhnout, tím ale nezmizí. Konektory předání s touto hodnotou: 9."
 path = "konektory/predani/vratnost/odvolatelne/"
 title = "Vratnost: odvolatelné · Konektory předání"
+
+[[extra.groups.items]]
+description = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta. Konektory předání s touto hodnotou: 30."
+path = "konektory/predani/vratnost/nevratne/"
+title = "Vratnost: nevratné · Konektory předání"
 
 [[extra.groups.items]]
 description = "Simulováno. Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."

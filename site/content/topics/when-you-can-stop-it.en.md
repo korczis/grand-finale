@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 98
+count = 97
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -482,11 +482,6 @@ title = "Who can see it · Release connectors"
 description = "Only the people you named can see the result. Encrypting it for them is still a design. Release connectors with this value: 16."
 path = "en/connectors/release/visibility/recipients/"
 title = "Who can see it: recipients only · Release connectors"
-
-[[extra.groups.items]]
-description = "A restricted circle sees the result: a team, administrators or a service with access. Never the public. Release connectors with this value: 14."
-path = "en/connectors/release/visibility/restricted/"
-title = "Who can see it: restricted · Release connectors"
 
 [[extra.groups.items]]
 description = "Anyone can see the result. So it needs the strictest checks, and it never involves a secret. Release connectors with this value: 9."
