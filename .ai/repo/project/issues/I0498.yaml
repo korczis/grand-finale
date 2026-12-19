@@ -1,0 +1,27 @@
+id: "I0498"
+milestone: "M011"
+title: "The graph and the editor pass their production checks from a reader's network in the EU"
+slug: "production-checks-pass-from-the-eu"
+priority: "p1"
+profile: "implementation"
+parallel_safe: true
+objective: "graph.spec.mjs and findings.spec.mjs pass against https://ifever.dev/ from a host in the EU as they pass from GitHub's runner: each failure is traced to its cause and repaired where the cause lies, in the page when a reader could meet it, in the test when only the test races."
+why: "On 2026-12-19 production served 469f21e6, and its tests were run from a host in the EU, from the served commit's tree, with GF_LIVE=1 and GF_BASE=https://ifever.dev/. graph.spec.mjs:209 (the keyboard alone chooses every step and opens what is said about it): in the run that ended at 22:47:33Z, en/how-it-works/ and en/architecture/plan-model/ failed their first try and passed a retry; with one worker and no retry, 1 of the 3 pages failed in each of two runs (the first ended at 22:48:14Z), and with --repeat-each=3 and no retry 1 of 9 failed (ended 22:48:37Z). Every failure is the same: after Enter, [data-graph-inspector] is not focused within 5 s (line 235, received: inactive). Against a local build of 1cb1d842 the same test passed 12 of 12 with --repeat-each=4 and no retry. findings.spec.mjs, in the run that ended at 22:52:04Z: line 65 failed every try on 'cs bad_algorithm text', because the editor's explain() returned the raw message \"'x' is not in 1..=3\"; gf-sim.js:619 fetches gen/words.<lang>.json only while it explains a validation's findings, so the test's direct explain() call can come before any words exist. Line 87 (cs) failed (the finding's item not visible within 5 s, then the 30 s timeout); line 87 (en) and line 133 passed only on a retry. The verify job of run 50524884802 on GitHub's runner passed all of these. Production served gen/words.cs.json with the commit's own bytes (Last-Modified 21:12:55 GMT, cf-cache-status DYNAMIC), so no stale file was served; what differs is the time the network takes. Until this issue settles it, I0070 (keyboard alone opens every node) and I0211 (a file the engine cannot read says its place) are not proved for a reader in the EU and stay open."
+scope:
+  - "site/static/js/gf-graph.js"
+  - "site/static/js/gf-sim.js"
+  - "tests/e2e/graph.spec.mjs"
+  - "tests/e2e/findings.spec.mjs"
+  - "tests/e2e/fixtures.mjs"
+depends_on: []
+acceptance_criteria:
+  - "The cause of each failure named in why is found from a trace of a failing production run and written into this issue's evidence"
+  - "Each failure is repaired where its cause lies: a reader never sees an engine's raw message where the editor promises its own words, and Enter on a chosen step leaves the focus on what is said about it, however late the page's other parts arrive; a test that only races is made to wait for what a reader waits for"
+  - "A test delays the late parts (the words, the engine, the drawing's worker) with routes on a local build, reproduces each failure on the old code and passes on the new"
+  - "graph.spec.mjs and findings.spec.mjs pass ten runs in a row, without retries, against https://ifever.dev/ from a host in the EU"
+validation:
+  - "npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/graph.spec.mjs tests/e2e/findings.spec.mjs, then GF_LIVE=1 GF_BASE=https://ifever.dev/ with --retries=0 --repeat-each=10 from a host in the EU"
+evidence_required:
+  - "the merged commit, the delayed-route tests failing on the old code and passing on the new, and ten clean production runs from the EU with their times"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"
