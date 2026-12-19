@@ -231,14 +231,14 @@ class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-sos"
-recipients = ["Synthetic sister", "Synthetic brother"]
+recipients = ["Syntetická sestra", "Syntetický bratr"]
 
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-contact"
-recipients = ["Synthetic sister", "Synthetic brother"]
+recipients = ["Syntetická sestra", "Syntetický bratr"]
 
 [extra.defense.refused_run]
 ended = "paused"

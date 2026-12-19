@@ -212,7 +212,7 @@ status_label = "simulováno"
 trigger = "Okno skončí jako neznámé: prokazatelně fungovalo méně cest, než plán potřebuje, nebo o nich chybí hlášení. Igorův plán pro takový stav zvolil soukromé upozornění bratrovi. Výpadek přitom nikdy nepočítá jako ticho."
 trigger_kind = "outage"
 trigger_kind_label = "zaznamenaný výpadek nebo nejasné doručení"
-unknown = "Neznámý stav není ticho. Upozornění pro něj smí říct jen to, že kontakt nejde ověřit, nikdy že výzva zůstala bez odpovědi. Když o cestách nepřijde žádné hlášení, okno se rozhodne až hodinu po svém konci. Když se servery neshodnou, plán se zastaví. Výpadek není důkaz útoku ani nehody."
+unknown = "Neznámý stav není ticho. Upozornění pro něj smí říct jen to, že kontakt nejde ověřit, nikdy že výzva zůstala bez odpovědi. Když o cestách nepřijde žádné hlášení, okno se rozhodne až hodinu po svém konci. Když se servery neshodnou, plán se zastaví. Výpadek není důkaz útoku ani nehody. Ani to upozornění nemá zaručené doručení: jde cestou, jejíž stav nikdo neověřil, a plán jen zaznamená, co o doručení ohlásí doručovatel."
 withheld = ["Kde Igor je a proč se neozval: plán to neví a netvrdí", "Jakékoli tvrzení, že Igor nereagoval nebo že se mu něco stalo", "Žádný dokument, heslo ani přístup", "Obsah hlášení o výpadcích a odmítnuté pokusy"]
 
 [[extra.defense.adapters]]
@@ -236,14 +236,14 @@ class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-contact"
-recipients = ["Synthetic brother"]
+recipients = ["Syntetický bratr"]
 
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-unverified"
-recipients = ["Synthetic brother"]
+recipients = ["Syntetický bratr"]
 
 [extra.defense.refused_run]
 ended = "confirmed"

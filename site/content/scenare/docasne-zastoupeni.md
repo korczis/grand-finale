@@ -230,7 +230,7 @@ class = "C"
 class_label = "třída C: citlivé předání"
 hold = "24h"
 node = "release"
-recipients = ["Synthetic trusted colleague"]
+recipients = ["Syntetický důvěryhodný kolega"]
 
 [extra.defense.refused_run]
 ended = "paused"

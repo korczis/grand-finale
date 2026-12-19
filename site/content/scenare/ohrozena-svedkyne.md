@@ -235,10 +235,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic signed statement (no real content)"
+document = "Syntetické podepsané prohlášení (bez skutečného obsahu)"
 hold = "12h"
 node = "help"
-recipients = ["Synthetic lawyer"]
+recipients = ["Syntetický advokát"]
 
 [extra.defense.refused_run]
 ended = "paused"

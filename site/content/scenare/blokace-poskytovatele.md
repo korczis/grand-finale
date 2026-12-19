@@ -226,10 +226,10 @@ title = "Nejasné doručení se naslepo neopakuje"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic dossier (no real content)"
+document = "Syntetická složka podkladů (bez skutečného obsahu)"
 hold = "24h"
 node = "release"
-recipients = ["Synthetic lawyer", "Synthetic editor"]
+recipients = ["Syntetický advokát", "Syntetický redaktor"]
 
 [extra.defense.refused_run]
 ended = "paused"

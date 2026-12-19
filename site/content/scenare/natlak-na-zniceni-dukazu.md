@@ -227,10 +227,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic versioned evidence archive (no real content)"
+document = "Syntetický archiv důkazů s verzemi (bez skutečného obsahu)"
 hold = "72h"
 node = "release"
-recipients = ["Synthetic custodian"]
+recipients = ["Syntetický správce"]
 
 [extra.defense.refused_run]
 ended = "paused"

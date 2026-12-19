@@ -212,7 +212,7 @@ status_label = "simulated"
 trigger = "The window ends unknown: fewer ways verifiably worked than the plan needs, or reports on them are missing. For such a state Igor's plan chose a private notice to his brother. It never counts the outage as silence."
 trigger_kind = "outage"
 trigger_kind_label = "a recorded outage or an unclear delivery"
-unknown = "An unknown state is not silence. The notice for it may say only that contact cannot be verified, never that a check-in was missed. When no report on the ways comes in, the window is decided only an hour after it closes. When the nodes do not agree, the plan pauses. An outage is no proof of an attack or an accident."
+unknown = "An unknown state is not silence. The notice for it may say only that contact cannot be verified, never that a check-in was missed. When no report on the ways comes in, the window is decided only an hour after it closes. When the nodes do not agree, the plan pauses. An outage is no proof of an attack or an accident. Nor is the notice promised to arrive: it goes out on a way whose state nobody verified, and the plan only records what the carrier reports about its delivery."
 withheld = ["Where Igor is and why he did not answer: the plan does not know and claims nothing", "Any claim that Igor failed to answer or that anything happened to him", "Any document, password or access", "The content of the outage reports and the rejected attempts"]
 
 [[extra.defense.adapters]]

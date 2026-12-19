@@ -215,7 +215,7 @@ class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-sos"
-recipients = ["Synthetic safe contact"]
+recipients = ["Syntetický bezpečný kontakt"]
 
 [extra.defense.refused_run]
 ended = "paused"

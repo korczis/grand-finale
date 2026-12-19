@@ -229,7 +229,7 @@ class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "1h"
 node = "notice-duress"
-recipients = ["Synthetic sister", "Synthetic flatmate"]
+recipients = ["Syntetická sestra", "Syntetický spolubydlící"]
 
 [extra.defense.refused_run]
 ended = "confirmed"

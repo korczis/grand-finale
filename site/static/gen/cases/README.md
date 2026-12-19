@@ -25,44 +25,88 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [channel-outage.en.json](channel-outage.en.json) | A provider goes down |
 | [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přítel si protiřečí |
 | [conflicting-attestations.en.json](conflicting-attestations.en.json) | A friend contradicts themselves |
+| [defense-account-takeover-refused.cs.json](defense-account-takeover-refused.cs.json) | Jeden převzatý účet nestačí |
+| [defense-account-takeover-refused.en.json](defense-account-takeover-refused.en.json) | One taken-over account is not enough |
 | [defense-account-takeover.cs.json](defense-account-takeover.cs.json) | Potvrdí dva kanály a cyklus se zavře |
 | [defense-account-takeover.en.json](defense-account-takeover.en.json) | Two channels confirm and the cycle closes |
+| [defense-blackmail-refused.cs.json](defense-blackmail-refused.cs.json) | Odpověď pod nátlakem s cizím klíčem se odmítne |
+| [defense-blackmail-refused.en.json](defense-blackmail-refused.en.json) | A duress reply signed with another key is refused |
 | [defense-blackmail.cs.json](defense-blackmail.cs.json) | Odpověď pod nátlakem a shoda přátel předají balík právníkovi |
 | [defense-blackmail.en.json](defense-blackmail.en.json) | A duress reply and the friends' quorum hand the bundle to the lawyer |
+| [defense-compromised-contact-refused.cs.json](defense-compromised-contact-refused.cs.json) | Dva odvolaní přátelé: na potvrzení zbude málo lidí |
+| [defense-compromised-contact-refused.en.json](defense-compromised-contact-refused.en.json) | Two revoked friends leave too few to vouch |
 | [defense-compromised-contact.cs.json](defense-compromised-contact.cs.json) | Odvolaný přítel se nepočítá, shodu udělají dva další |
 | [defense-compromised-contact.en.json](defense-compromised-contact.en.json) | A revoked friend is left out and the other two make the quorum |
+| [defense-custodian-pressure-refused.cs.json](defense-custodian-pressure-refused.cs.json) | Dva odvolaní správci: žádná shoda |
+| [defense-custodian-pressure-refused.en.json](defense-custodian-pressure-refused.en.json) | Two revoked custodians: no agreement |
 | [defense-custodian-pressure.cs.json](defense-custodian-pressure.cs.json) | Odvolaný správce se nepočítá, shodnou se dva další |
 | [defense-custodian-pressure.en.json](defense-custodian-pressure.en.json) | A revoked custodian is left out and the other two agree |
+| [defense-cut-off-refused.cs.json](defense-cut-off-refused.cs.json) | Výpadek, podvržená odpověď a pak vlastní odpověď: žádné upozornění |
+| [defense-cut-off-refused.en.json](defense-cut-off-refused.en.json) | An outage, a forged reply, then the person's own reply: no notice |
 | [defense-cut-off.cs.json](defense-cut-off.cs.json) | Odříznutí na celé okno: stav neznámý a soukromé upozornění |
 | [defense-cut-off.en.json](defense-cut-off.en.json) | Cut off for the whole window: unknown, and a private notice |
+| [defense-detention-refused.cs.json](defense-detention-refused.cs.json) | Podvržená potvrzení přátel shodu nevytvoří |
+| [defense-detention-refused.en.json](defense-detention-refused.en.json) | Forged attestations do not make a quorum |
 | [defense-detention.cs.json](defense-detention.cs.json) | Ověřené ticho a dva přátelé předají pokyny právníkovi |
 | [defense-detention.en.json](defense-detention.en.json) | Verified silence and two friends hand the instructions to the lawyer |
+| [defense-duress-reply-refused.cs.json](defense-duress-reply-refused.cs.json) | Odpověď pod nátlakem k jiné výzvě se odmítne |
+| [defense-duress-reply-refused.en.json](defense-duress-reply-refused.en.json) | A duress reply to another challenge is refused |
 | [defense-duress-reply.cs.json](defense-duress-reply.cs.json) | Běžná odpověď po odpovědi pod nátlakem upozornění nesmaže |
 | [defense-duress-reply.en.json](defense-duress-reply.en.json) | An ordinary reply after a duress reply does not erase the notice |
+| [defense-evidence-destruction-refused.cs.json](defense-evidence-destruction-refused.cs.json) | Podvržená odpověď bez potvrzení přátel plán zastaví |
+| [defense-evidence-destruction-refused.en.json](defense-evidence-destruction-refused.en.json) | A forged reply and no attestations pause the plan |
 | [defense-evidence-destruction.cs.json](defense-evidence-destruction.cs.json) | Ověřené ticho uvolní archiv po lhůtě 72 hodin |
 | [defense-evidence-destruction.en.json](defense-evidence-destruction.en.json) | Verified silence releases the archive after a 72-hour hold |
+| [defense-forced-disable-refused.cs.json](defense-forced-disable-refused.cs.json) | Odpověď pod nátlakem jinou cestou se odmítne |
+| [defense-forced-disable-refused.en.json](defense-forced-disable-refused.en.json) | A duress reply on another way is refused |
 | [defense-forced-disable.cs.json](defense-forced-disable.cs.json) | Vynucené odvolání nezastaví nezávislé ověření |
 | [defense-forced-disable.en.json](defense-forced-disable.en.json) | A coerced stand-down does not stop the independent check |
+| [defense-forged-reassurance-refused.cs.json](defense-forged-reassurance-refused.cs.json) | Podvržené odpovědi bez údajů o cestách plán zastaví |
+| [defense-forged-reassurance-refused.en.json](defense-forged-reassurance-refused.en.json) | Forged replies without health data pause the plan |
 | [defense-forged-reassurance.cs.json](defense-forged-reassurance.cs.json) | Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící |
 | [defense-forged-reassurance.en.json](defense-forged-reassurance.en.json) | Forged reassurances are refused and verified silence tells the flatmate |
+| [defense-intimate-image-blackmail-refused.cs.json](defense-intimate-image-blackmail-refused.cs.json) | Žádost o pomoc s cizím klíčem se odmítne |
+| [defense-intimate-image-blackmail-refused.en.json](defense-intimate-image-blackmail-refused.en.json) | A request for help with another key is refused |
 | [defense-intimate-image-blackmail.cs.json](defense-intimate-image-blackmail.cs.json) | Podepsaná žádost o pomoc upozorní odbornou poradnu |
 | [defense-intimate-image-blackmail.en.json](defense-intimate-image-blackmail.en.json) | A signed request for help tells the specialist counsel |
+| [defense-journalist-under-pressure-refused.cs.json](defense-journalist-under-pressure-refused.cs.json) | Dvě cesty mimo provoz: ticho není ověřené |
+| [defense-journalist-under-pressure-refused.en.json](defense-journalist-under-pressure-refused.en.json) | Two ways down: no verified silence |
 | [defense-journalist-under-pressure.cs.json](defense-journalist-under-pressure.cs.json) | Ověřené ticho předá text a doručení se potvrdí |
 | [defense-journalist-under-pressure.en.json](defense-journalist-under-pressure.en.json) | Verified silence hands over the text and its delivery is acknowledged |
+| [defense-provider-blocked-refused.cs.json](defense-provider-blocked-refused.cs.json) | Podvržená potvrzení: nic se nepředá, není co nahradit |
+| [defense-provider-blocked-refused.en.json](defense-provider-blocked-refused.en.json) | Forged attestations: nothing is released, so nothing can fall back |
+| [defense-provider-blocked-unclear.cs.json](defense-provider-blocked-unclear.cs.json) | Nejasné doručení se naslepo neopakuje |
+| [defense-provider-blocked-unclear.en.json](defense-provider-blocked-unclear.en.json) | An unclear delivery is never retried blindly |
 | [defense-provider-blocked.cs.json](defense-provider-blocked.cs.json) | Selhané doručení nahradí předání jen právníkovi |
 | [defense-provider-blocked.en.json](defense-provider-blocked.en.json) | A failed delivery falls back to the lawyer alone |
+| [defense-risky-meeting-refused.cs.json](defense-risky-meeting-refused.cs.json) | Neúplná zpráva o cestách není ticho |
+| [defense-risky-meeting-refused.en.json](defense-risky-meeting-refused.en.json) | An incomplete health report is not silence |
 | [defense-risky-meeting.cs.json](defense-risky-meeting.cs.json) | Chybějící návrat ze schůzky upozorní doprovod |
 | [defense-risky-meeting.en.json](defense-risky-meeting.en.json) | A missed return from a meeting tells the companion |
 | [defense-safe-departure-missed.cs.json](defense-safe-departure-missed.cs.json) | Zmeškaný kontrolní bod upozorní dva pomocníky |
 | [defense-safe-departure-missed.en.json](defense-safe-departure-missed.en.json) | A missed checkpoint tells the two helpers |
+| [defense-safe-departure-refused.cs.json](defense-safe-departure-refused.cs.json) | Prošlá odpověď během výpadku plán zastaví |
+| [defense-safe-departure-refused.en.json](defense-safe-departure-refused.en.json) | An expired checkpoint reply during an outage pauses |
+| [defense-safe-departure.cs.json](defense-safe-departure.cs.json) | Kontrolní bod potvrzený včas cyklus zavře |
+| [defense-safe-departure.en.json](defense-safe-departure.en.json) | A checkpoint answered in time closes the cycle |
+| [defense-seized-phone-refused.cs.json](defense-seized-phone-refused.cs.json) | Odvolání podepsané cizím klíčem se odmítne |
+| [defense-seized-phone-refused.en.json](defense-seized-phone-refused.en.json) | A revocation signed by another key is refused |
 | [defense-seized-phone.cs.json](defense-seized-phone.cs.json) | Odvolaný klíč neuklidní, ověřené ticho upozorní sestru |
 | [defense-seized-phone.en.json](defense-seized-phone.en.json) | A revoked key cannot reassure; verified silence tells the sister |
+| [defense-stalking-refused.cs.json](defense-stalking-refused.cs.json) | Žádost o pomoc k jinému cyklu se odmítne |
+| [defense-stalking-refused.en.json](defense-stalking-refused.en.json) | An escalation for another cycle is refused |
 | [defense-stalking.cs.json](defense-stalking.cs.json) | Podepsaná žádost o pomoc upozorní bezpečný kontakt |
 | [defense-stalking.en.json](defense-stalking.en.json) | A signed escalation tells the safe contact |
+| [defense-temporary-delegation-refused.cs.json](defense-temporary-delegation-refused.cs.json) | Nedostupné servery: žádná shoda, žádné pověření |
+| [defense-temporary-delegation-refused.en.json](defense-temporary-delegation-refused.en.json) | Unreachable nodes: no agreement, no delegation |
 | [defense-temporary-delegation.cs.json](defense-temporary-delegation.cs.json) | Ověřené ticho předá omezené pokyny do práce |
 | [defense-temporary-delegation.en.json](defense-temporary-delegation.en.json) | Verified silence hands the bounded instructions to the colleague |
+| [defense-threatened-witness-refused.cs.json](defense-threatened-witness-refused.cs.json) | Odpověď pod nátlakem k jinému cyklu se odmítne |
+| [defense-threatened-witness-refused.en.json](defense-threatened-witness-refused.en.json) | A duress reply for another cycle is refused |
 | [defense-threatened-witness.cs.json](defense-threatened-witness.cs.json) | Odpověď svědkyně pod nátlakem předá výpověď právníkovi |
 | [defense-threatened-witness.en.json](defense-threatened-witness.en.json) | The witness's duress reply hands the statement to the lawyer |
+| [defense-whistleblower-refused.cs.json](defense-whistleblower-refused.cs.json) | Bez údajů o odvolání nejsou důkazy ověřené |
+| [defense-whistleblower-refused.en.json](defense-whistleblower-refused.en.json) | Without revocation data the evidence is unverified |
 | [defense-whistleblower.cs.json](defense-whistleblower.cs.json) | Důkazy ověřené proti odvolání předají balík právníkovi |
 | [defense-whistleblower.en.json](defense-whistleblower.en.json) | Revocation-checked evidence hands the bundle to counsel |
 | [early-stand-down.cs.json](early-stand-down.cs.json) | Odvolání pošleš předem a pak znovu včas |

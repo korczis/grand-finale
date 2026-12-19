@@ -226,10 +226,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic archive (no real content)"
+document = "Syntetický archiv (bez skutečného obsahu)"
 hold = "24h"
 node = "release"
-recipients = ["Synthetic trusted colleague"]
+recipients = ["Syntetický důvěryhodný kolega"]
 
 [extra.defense.refused_run]
 ended = "paused"

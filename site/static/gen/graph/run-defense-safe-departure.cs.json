@@ -1,0 +1,100 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "SMS: Vědomé potvrzení přijato",
+      "id": "step-3:window",
+      "outcome": "+6h",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Bezpečný odchod: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+6h",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "window",
+      "from_label": "Okno skončilo potvrzením",
+      "id": "window:confirmed",
+      "outcome": "+6h",
+      "to": "confirmed",
+      "to_label": "Cyklus se v klidu uzavřel"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Bezpečný odchod: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+6h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Bezpečný odchod: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "SMS: Vědomé potvrzení přijato",
+      "outcomes": [
+        "+6h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "SMS: Vědomé potvrzení přijato",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Okno skončilo potvrzením",
+      "outcomes": [
+        "+6h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno skončilo potvrzením",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus se v klidu uzavřel",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus se v klidu uzavřel",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-safe-departure",
+  "schema": "grand-finale.graph/v1"
+}

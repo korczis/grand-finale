@@ -229,10 +229,10 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic limited evidence bundle (no real content)"
+document = "Syntetický omezený balík důkazů (bez skutečného obsahu)"
 hold = "48h"
 node = "release"
-recipients = ["Synthetic independent counsel"]
+recipients = ["Syntetický nezávislý právník"]
 
 [extra.defense.refused_run]
 ended = "paused"

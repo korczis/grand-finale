@@ -227,18 +227,18 @@ status = "planned"
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic publishable text (no real content)"
+document = "Syntetický text ke zveřejnění (bez skutečného obsahu)"
 hold = "24h"
 node = "release"
-recipients = ["Synthetic editor", "Synthetic lawyer"]
+recipients = ["Syntetický redaktor", "Syntetický advokát"]
 
 [[extra.defense.effects]]
 class = "C"
 class_label = "třída C: citlivé předání"
-document = "Synthetic publishable text (no real content)"
+document = "Syntetický text ke zveřejnění (bez skutečného obsahu)"
 hold = "24h"
 node = "help"
-recipients = ["Synthetic editor"]
+recipients = ["Syntetický redaktor"]
 
 [extra.defense.refused_run]
 ended = "paused"

@@ -225,14 +225,14 @@ class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-sos"
-recipients = ["Synthetic companion"]
+recipients = ["Syntetický doprovod"]
 
 [[extra.defense.effects]]
 class = "A"
 class_label = "třída A: soukromé upozornění"
 hold = "0m"
 node = "notice-contact"
-recipients = ["Synthetic companion"]
+recipients = ["Syntetický doprovod"]
 
 [extra.defense.refused_run]
 ended = "paused"
