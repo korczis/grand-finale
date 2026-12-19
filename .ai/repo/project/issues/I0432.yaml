@@ -1,0 +1,45 @@
+id: I0432
+milestone: M009
+title: "Verification is reported from real test runs: one contract, honest verdicts, routable pages, pull request feedback"
+slug: verification-reporting
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "One documented entry point (cargo xtask verify) runs the producers (nextest, cargo-llvm-cov, Playwright, Lean and formal/check.py, the scenario fixtures), reads their own output through bounded adapters into the versioned contract grand-finale.verification/v1, judges it against an expected matrix declared before any result, and builds the report pages under /overeni/ and /en/verification/ in the site shell, its JSON under /api/v1/, a job summary and one pull request comment. CI produces the same report with the same code; a privileged publisher from the trusted revision consumes it as data."
+why: "The owner's mandate of 2026-12-19, 'Grand Finale — Complete Verification Reporting Implementation': reviewers and visitors must see outcomes, failures, coverage changes and source links from real runs, with tests, coverage, proofs, benchmarks and operational observations kept apart, and missing evidence, failed tests, stale revisions and incomplete runs never shown as green. Measured at 21c1656c: no Rust coverage, JUnit, benchmark or machine-readable Playwright report exists, formal/check.py prints text only, and every source link points at /blob/main/ instead of the tested commit."
+scope:
+  - "crates/gf-verify/"
+  - "xtask/"
+  - "registry/verification.toml"
+  - ".config/nextest.toml"
+  - "Cargo.toml"
+  - "Cargo.lock"
+  - "site/"
+  - "scripts/"
+  - "tests/e2e/"
+  - "formal/check.py"
+  - ".github/workflows/"
+  - "docs/"
+  - ".ai/repo/adrs/"
+  - ".ai/repo/rules/project/"
+  - ".ai/repo/project/issues/I0432.yaml"
+depends_on: []
+acceptance_criteria:
+  - "crates/gf-verify reads nextest JUnit and list output, cargo-llvm-cov JSON and LCOV, the Playwright JSON reporter and formal/check.py's JSON through bounded adapters that refuse a DTD, an unknown entity, an oversize input, an invalid path and an unknown format, checked against fixtures the real producers wrote"
+  - "the verdict is decided from registry/verification.toml's expected matrix: a known failure is failed, missing or partial evidence is incomplete, and only complete passing evidence is passed; a property test proves no failure is hidden and order does not matter"
+  - "coverage is stored as integer counts per file and metric, branches are never shown as measured when they are not, and patch coverage is computed against an exact base commit or shown as unavailable"
+  - "cargo xtask verify run|collect|validate|summarize|compare|render runs locally and in CI with the same code, marks a dirty tree, and writes a canonical digest for every snapshot"
+  - "the site serves /overeni/ and /en/verification/ with runs, tests, coverage per file and history in the shell, source links at the tested commit, complete without JavaScript, and their JSON under /api/v1/"
+  - "a pull request gets a job summary, uploaded artifacts and one updated comment from a publisher that never runs the pull request's code with write credentials"
+  - "crates/gf-verify is at 100 % of its lines under cargo-llvm-cov, and its parse, judge and serialize path has a benchmark"
+validation:
+  - "cargo test -p gf-verify --locked"
+  - "cargo llvm-cov -p gf-verify --locked --fail-under-lines 100"
+  - "cargo xtask verify run"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "a CI run of the pull request with its verification artifact and comment"
+  - "the served commit and the browser suite on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

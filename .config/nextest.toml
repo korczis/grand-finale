@@ -1,0 +1,15 @@
+# cargo-nextest profiles (ADR 0018). `ci` runs every test to the end and writes JUnit that
+# `cargo xtask verify` reads; the version is pinned in registry/verification.toml.
+[store]
+dir = "target/nextest"
+
+[profile.ci]
+fail-fast = false
+# A failure is retried once so a flaky test is named, never hidden: nextest reports both attempts.
+retries = 1
+slow-timeout = { period = "60s", terminate-after = 5 }
+
+[profile.ci.junit]
+path = "junit.xml"
+store-success-output = false
+store-failure-output = true
