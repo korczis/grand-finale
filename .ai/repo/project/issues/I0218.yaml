@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the served commit, and the card read from production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T19:05:02Z
+started_at: 2026-12-19T19:04:54Z
+started_event: sha256:1a34c215260e79860df1e24f6e7d3b168d705e8e185cc69f71870b47892cd604
+verified_at: 2026-12-19T19:04:57Z
+verified_event: sha256:51943c5506b727a668f3c59bcaf8a7b0684cb29278e6dd279704ef99f9520cfe
+completed_at: 2026-12-19T19:05:02Z
+completed_event: sha256:5831063756c9177244e09f33ae0856b43d5ac08142bdb83d761b0b018f4ae714
+evidence:
+  - covers: "the served commit, and the card read from production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/social.spec.mjs"
+    result: "production serves fae0009a (#168, from 18:54:58Z); social.spec.mjs of that commit against https://ifever.dev/: 5 passed, 0 failed, every card a 1200x630 JPEG as declared and within the size a messenger shows; read from production: the home card cs 74373 B and en 81919 B, image/jpeg, og:image:width 1200, height 630, type image/jpeg, both showing img/continuity-hero.webp. I0233 (#142) changes the card format to PNG and supersedes the JPEG criterion"
+    artifact: "https://ifever.dev/social/cs/page-home.jpg"
+    commit: fae0009a3c1b78b8c8207b6d7f9f94fee07db2ba
+    recorded_at: 2026-12-19T19:05:00Z
