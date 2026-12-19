@@ -217,6 +217,195 @@ fn an_acknowledgment_before_its_round_opens_is_named_and_counts_for_nothing() {
 }
 
 #[test]
+fn an_acknowledgment_in_the_second_its_round_opens_is_read() {
+    let (p, r) = ran("silent-release");
+    let (opened, cycle, action, held) = r
+        .trace
+        .requests
+        .iter()
+        .find_map(|q| match q {
+            gf_engine::eval::Request::Round {
+                cycle,
+                action,
+                round: 0,
+                opened_at,
+                evidence_position,
+                ..
+            } => Some((
+                parse_instant(opened_at).unwrap(),
+                *cycle,
+                action.clone(),
+                *evidence_position,
+            )),
+            _ => None,
+        })
+        .expect("round 0 opens");
+    let of_c = |e: &&LogEntry| match &e.evidence {
+        Evidence::Ack {
+            coordinator,
+            cycle: c,
+            action: a,
+            round: 0,
+            ..
+        } => coordinator == "coord.c" && *c == cycle && *a == action,
+        _ => false,
+    };
+    let c = r
+        .log
+        .iter()
+        .find(of_c)
+        .expect("coord.c acknowledges round 0");
+    assert!(parse_instant(&c.at).unwrap() > opened);
+    let Evidence::Ack {
+        evidence_position,
+        deadline,
+        vote,
+        ..
+    } = c.evidence.clone()
+    else {
+        unreachable!()
+    };
+    assert_eq!(evidence_position, held);
+    // coord.c acknowledges in the second its round opens. The position a round names counts every
+    // entry up to the end of that second (`position_at`), this acknowledgment included, so it is
+    // signed for one more than the run named.
+    let st = ack_statement(
+        &r.trace.plan_digest,
+        cycle,
+        &action,
+        0,
+        held + 1,
+        &deadline,
+        "coord.c",
+        vote,
+    );
+    let mut moved = c.clone();
+    moved.at = format_instant(opened);
+    moved.evidence = Evidence::Ack {
+        coordinator: "coord.c".into(),
+        cycle,
+        action: action.clone(),
+        round: 0,
+        evidence_position: held + 1,
+        deadline,
+        vote,
+        signature: sign_statement(&test_signing_key("coord.c"), &st),
+    };
+    let rest = r.log.iter().filter(|e| e.seq != c.seq).cloned();
+    let (t, log) = traced(&p, &r, rest.chain([moved]).collect());
+    assert!(before(&t).is_empty(), "{:?}", before(&t));
+    let entry = log.iter().find(of_c).unwrap();
+    assert_eq!(parse_instant(&entry.at).unwrap(), opened);
+    let read = t
+        .events
+        .iter()
+        .find(|e| e.evidence == Some(entry.seq))
+        .unwrap();
+    assert_eq!(
+        (read.kind.as_str(), read.rule.as_str()),
+        ("accepted", "coordination.ack")
+    );
+}
+
+#[test]
+fn an_acknowledgment_its_round_skips_in_the_second_it_opens_is_not_named_early() {
+    let (p, r) = ran("silent-release");
+    let (opened, cycle, action) = r
+        .trace
+        .requests
+        .iter()
+        .find_map(|q| match q {
+            gf_engine::eval::Request::Round {
+                cycle,
+                action,
+                round: 0,
+                opened_at,
+                ..
+            } => Some((parse_instant(opened_at).unwrap(), *cycle, action.clone())),
+            _ => None,
+        })
+        .expect("round 0 opens");
+    let action = action.as_str();
+    // An acknowledgment of round 0: coord.c's, or another coordinator's.
+    let by = |of_c: bool| {
+        move |e: &&LogEntry| match &e.evidence {
+            Evidence::Ack {
+                coordinator,
+                cycle: c,
+                action: a,
+                round: 0,
+                ..
+            } => (coordinator == "coord.c") == of_c && *c == cycle && *a == action,
+            _ => false,
+        }
+    };
+    let other = r
+        .log
+        .iter()
+        .find(by(false))
+        .expect("another coordinator acknowledges");
+    let c = r.log.iter().find(by(true)).expect("coord.c acknowledges");
+    assert!(parse_instant(&other.at).unwrap() > opened && parse_instant(&c.at).unwrap() > opened);
+    // Both come in the second round 0 opens. The first is signed for a position no count of the log
+    // gives, so the round is disputed and reads no other acknowledgment. coord.c's is unread, but
+    // its round was open when it came, so it is not named as one before its round.
+    let at_open = |e: &LogEntry| LogEntry {
+        at: format_instant(opened),
+        ..e.clone()
+    };
+    let Evidence::Ack {
+        coordinator,
+        evidence_position,
+        deadline,
+        vote,
+        ..
+    } = other.evidence.clone()
+    else {
+        unreachable!()
+    };
+    let wrong = evidence_position + 1000;
+    let st = ack_statement(
+        &r.trace.plan_digest,
+        cycle,
+        action,
+        0,
+        wrong,
+        &deadline,
+        &coordinator,
+        vote,
+    );
+    let mut first = at_open(other);
+    first.evidence = Evidence::Ack {
+        coordinator: coordinator.clone(),
+        cycle,
+        action: action.into(),
+        round: 0,
+        evidence_position: wrong,
+        deadline,
+        vote,
+        signature: sign_statement(&test_signing_key(&coordinator), &st),
+    };
+    let rest = r
+        .log
+        .iter()
+        .filter(|e| e.seq != other.seq && e.seq != c.seq)
+        .cloned();
+    let (t, log) = traced(&p, &r, rest.chain([first, at_open(c)]).collect());
+    assert!(before(&t).is_empty(), "{:?}", before(&t));
+    let named = |entry: &LogEntry| {
+        let of_it = t.events.iter().filter(|e| e.evidence == Some(entry.seq));
+        of_it
+            .map(|e| (e.kind.as_str(), e.rule.as_str()))
+            .collect::<Vec<_>>()
+    };
+    let other = log.iter().find(by(false)).unwrap();
+    assert_eq!(named(other), [("rejected", "coordination.disagreement")]);
+    let c = log.iter().find(by(true)).unwrap();
+    assert_eq!(parse_instant(&c.at).unwrap(), opened);
+    assert_eq!(named(c), []);
+}
+
+#[test]
 fn an_attestation_for_a_cycle_closed_already_is_named_so() {
     // Cycle 0 of `timely-confirmation` is confirmed in its window, so its friends are never asked.
     // An attestation for cycle 0 that comes while cycle 1 runs came after cycle 0 closed, not before
