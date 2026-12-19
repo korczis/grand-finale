@@ -293,7 +293,15 @@ mod tests {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
         let text = format!("use_case = \"u\"\nrow = \"r\"\n{extra}\n");
         let r: Run = toml::from_str(&text).unwrap();
-        replay(root, &[r], &[Table { id: "u", scenario, rows: vec!["r"] }])
+        replay(
+            root,
+            &[r],
+            &[Table {
+                id: "u",
+                scenario,
+                rows: vec!["r"],
+            }],
+        )
     }
 
     #[test]
@@ -305,7 +313,10 @@ mod tests {
         assert_eq!(p, Vec::<String>::new());
         assert_eq!(ends.into_values().collect::<Vec<_>>(), [["effected"]]);
         // The engine refuses a word it does not know.
-        let (_, p) = ends_of("defense-provider-blocked", "delivery = \"lost\"\nexpect = { state = \"effected\" }");
+        let (_, p) = ends_of(
+            "defense-provider-blocked",
+            "delivery = \"lost\"\nexpect = { state = \"effected\" }",
+        );
         assert!(!p.is_empty());
     }
 

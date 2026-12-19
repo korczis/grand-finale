@@ -106,7 +106,11 @@ const GROUPS: [(Group, &str); 4] = [
 ];
 
 pub fn group_key(g: Group) -> &'static str {
-    GROUPS.iter().find(|(x, _)| *x == g).map(|(_, k)| *k).unwrap_or("resilience")
+    GROUPS
+        .iter()
+        .find(|(x, _)| *x == g)
+        .map(|(_, k)| *k)
+        .unwrap_or("resilience")
 }
 
 pub fn purpose_key(p: Purpose) -> &'static str {
@@ -167,6 +171,23 @@ fn label(plan: &Value, list: &str, id: &str) -> String {
         .and_then(|x| x["label"].as_str())
         .unwrap_or(id)
         .to_string()
+}
+
+/// The registry key that words a plan's label in the reader's language: a plan is written in
+/// English, and a page says its recipients and documents in its own language.
+pub fn label_key(label: &str) -> String {
+    let slug: String = label
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_lowercase()
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let words: Vec<&str> = slug.split('_').filter(|w| !w.is_empty()).collect();
+    format!("defense_label_{}", words.join("_"))
 }
 
 /// The adapters a live run of this plan would need, with their registered status: what keeps it
@@ -274,9 +295,11 @@ pub fn page(
                 .into_iter()
                 .flatten()
                 .filter_map(|r| r.as_str())
-                .map(|r| label(plan, "recipients", r))
+                .map(|r| ui(&label_key(&label(plan, "recipients", r))))
                 .collect();
-            let doc = e["document"].as_str().map(|d| label(plan, "documents", d));
+            let doc = e["document"]
+                .as_str()
+                .map(|d| ui(&label_key(&label(plan, "documents", d))));
             let c = class(&e);
             json!({"node": node, "class": c, "class_label": ui(&format!("defense_class_{c}")),
                    "recipients": who, "document": doc, "hold": hold})
@@ -332,7 +355,12 @@ pub fn problems(
             match t {
                 None => p.push(format!("{at}: no {lang}.defense text")),
                 Some(t) => {
-                    for (what, v) in [("trigger", &t.trigger), ("refused", &t.refused), ("unknown", &t.unknown), ("recovery", &t.recovery)] {
+                    for (what, v) in [
+                        ("trigger", &t.trigger),
+                        ("refused", &t.refused),
+                        ("unknown", &t.unknown),
+                        ("recovery", &t.recovery),
+                    ] {
                         if v.trim().is_empty() {
                             p.push(format!("{at}: {lang}.defense.{what} is empty"));
                         }
@@ -341,14 +369,18 @@ pub fn problems(
                         p.push(format!("{at}: {lang}.defense.evidence lists no evidence"));
                     }
                     if t.withheld.is_empty() {
-                        p.push(format!("{at}: {lang}.defense.withheld says nothing is kept back"));
+                        p.push(format!(
+                            "{at}: {lang}.defense.withheld says nothing is kept back"
+                        ));
                     }
                 }
             }
         }
         if let [Some(a), Some(b)] = texts {
             if a.evidence.len() != b.evidence.len() || a.withheld.len() != b.withheld.len() {
-                p.push(format!("{at}: cs and en list a different number of evidence or withheld items"));
+                p.push(format!(
+                    "{at}: cs and en list a different number of evidence or withheld items"
+                ));
             }
         }
         let Some(sim) = sims.get(*scenario) else {
@@ -356,14 +388,25 @@ pub fn problems(
             continue;
         };
         if sim.plan_json["semantics"] != 2 {
-            p.push(format!("{at}: plan '{}' is not under semantics 2 (ADR 0019 §1)", sim.plan_json["id"].as_str().unwrap_or("?")));
+            p.push(format!(
+                "{at}: plan '{}' is not under semantics 2 (ADR 0019 §1)",
+                sim.plan_json["id"].as_str().unwrap_or("?")
+            ));
         }
-        let classes: Vec<&str> = actions(&sim.plan_json).iter().map(|(_, e, _)| class(e)).collect();
+        let classes: Vec<&str> = actions(&sim.plan_json)
+            .iter()
+            .map(|(_, e, _)| class(e))
+            .collect();
         if classes.contains(&"D") && d.purpose != Purpose::Publication {
-            p.push(format!("{at}: a class D effect in a plan whose purpose is not publication (ADR 0019 §5)"));
+            p.push(format!(
+                "{at}: a class D effect in a plan whose purpose is not publication (ADR 0019 §5)"
+            ));
         }
         match sims.get(&d.refused) {
-            None => p.push(format!("{at}: refused scenario '{}' does not run", d.refused)),
+            None => p.push(format!(
+                "{at}: refused scenario '{}' does not run",
+                d.refused
+            )),
             Some(r) if crate::site::ended_word(r) == "effected" => p.push(format!(
                 "{at}: refused scenario '{}' ended in an effect",
                 d.refused
@@ -378,7 +421,9 @@ pub fn problems(
                 p.push(format!("{at}: further run '{a}' does not run"));
             }
             if a == *scenario || *a == d.refused || d.also[..i].contains(a) {
-                p.push(format!("{at}: further run '{a}' repeats a run the page already shows"));
+                p.push(format!(
+                    "{at}: further run '{a}' repeats a run the page already shows"
+                ));
             }
         }
         if let Some(why) = photo_ready(&d.photo) {
@@ -423,9 +468,53 @@ mod tests {
         }
     }
 
+    /// A plan's English label is worded from the registry in each language, by a key that keeps
+    /// only its letters and digits.
+    #[test]
+    fn a_plan_label_is_worded_by_its_key_in_each_language() {
+        assert_eq!(
+            label_key("Synthetic instructions for the lawyer (no real content)"),
+            "defense_label_synthetic_instructions_for_the_lawyer_no_real_content"
+        );
+        assert_eq!(label_key("  A--b  "), "defense_label_a_b");
+        let site: super::super::SiteFile = toml::from_str(
+            &std::fs::read_to_string(
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../registry/site.toml"),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        for f in std::fs::read_dir(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../fixtures/plans"),
+        )
+        .unwrap()
+        {
+            let path = f.unwrap().path();
+            if !path.to_string_lossy().contains("/defense-") {
+                continue;
+            }
+            let plan: Value =
+                serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+            for list in ["recipients", "documents"] {
+                for x in plan[list].as_array().into_iter().flatten() {
+                    let key = label_key(x["label"].as_str().unwrap());
+                    for lang in ["cs", "en"] {
+                        let w = site.ui.get(lang).get(&key);
+                        assert!(w.is_some_and(|w| !w.trim().is_empty()), "{lang}: {key}");
+                    }
+                }
+            }
+        }
+    }
+
     #[test]
     fn every_kind_has_its_key() {
-        for g in [Group::PersonalProtection, Group::Evidence, Group::Identity, Group::Resilience] {
+        for g in [
+            Group::PersonalProtection,
+            Group::Evidence,
+            Group::Identity,
+            Group::Resilience,
+        ] {
             assert!(!group_key(g).is_empty());
         }
         let purposes = [
@@ -482,23 +571,39 @@ mod tests {
 
     #[test]
     fn the_page_carries_the_refused_run_and_every_further_run_with_its_editor_link() {
-        let (s, r) = (sim("defense-provider-blocked"), sim("defense-provider-blocked-refused"));
+        let (s, r) = (
+            sim("defense-provider-blocked"),
+            sim("defense-provider-blocked-refused"),
+        );
         let also = sim("defense-provider-blocked-unclear");
         let d = block("also = [\"defense-provider-blocked-unclear\"]");
         let p = page(&d, &words(), &s, Some(&r), &[&also], "simulace/", &ui);
         assert_eq!(p["code"], "D01");
-        assert_eq!(p["refused_run"]["scenario"], "defense-provider-blocked-refused");
-        assert_eq!(p["refused_run"]["title"], "<case_defense-provider-blocked-refused>");
+        assert_eq!(
+            p["refused_run"]["scenario"],
+            "defense-provider-blocked-refused"
+        );
+        assert_eq!(
+            p["refused_run"]["title"],
+            "<case_defense-provider-blocked-refused>"
+        );
         assert_eq!(
             p["refused_run"]["open"],
             "simulace/?template=defense-provider-blocked-refused#editor"
         );
         assert_ne!(p["refused_run"]["ended"], "effected");
         assert_eq!(p["also"][0]["scenario"], "defense-provider-blocked-unclear");
-        assert_eq!(p["also"][0]["open"], "simulace/?template=defense-provider-blocked-unclear#editor");
+        assert_eq!(
+            p["also"][0]["open"],
+            "simulace/?template=defense-provider-blocked-unclear#editor"
+        );
         assert_eq!(p["track"], Value::Null);
         assert_eq!(p["effects"][0]["class"], "C");
-        assert!(p["adapters"].as_array().unwrap().iter().any(|a| a["id"] == "action.encrypted_bundle"));
+        assert!(p["adapters"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|a| a["id"] == "action.encrypted_bundle"));
         assert_eq!(p["status"], "simulated");
         // Without a refused run the page names none, and the status is only proposed.
         let p = page(&d, &words(), &s, None, &[], "x/", &ui);
@@ -514,12 +619,25 @@ mod tests {
         }
         let t = words();
         let probs = |d: &Defense| {
-            problems(&[("blackmail", "defense-blackmail", d, [Some(&t), Some(&t)])], &sims, &|_| None)
+            problems(
+                &[("blackmail", "defense-blackmail", d, [Some(&t), Some(&t)])],
+                &sims,
+                &|_| None,
+            )
         };
         assert_eq!(probs(&block("")), Vec::<String>::new());
-        let p = probs(&block("also = [\"nowhere\", \"defense-blackmail\", \"defense-blackmail-refused\"]"));
-        assert!(p.iter().any(|x| x.contains("'nowhere' does not run")), "{p:?}");
-        assert_eq!(p.iter().filter(|x| x.contains("repeats a run")).count(), 2, "{p:?}");
+        let p = probs(&block(
+            "also = [\"nowhere\", \"defense-blackmail\", \"defense-blackmail-refused\"]",
+        ));
+        assert!(
+            p.iter().any(|x| x.contains("'nowhere' does not run")),
+            "{p:?}"
+        );
+        assert_eq!(
+            p.iter().filter(|x| x.contains("repeats a run")).count(),
+            2,
+            "{p:?}"
+        );
         let p = probs(&block("also = [\"nowhere\", \"nowhere\"]"));
         assert!(p.iter().any(|x| x.contains("repeats a run")), "{p:?}");
     }
@@ -537,25 +655,55 @@ mod tests {
         empty.evidence.clear();
         empty.withheld.clear();
         let t = words();
-        let p = problems(&[("blackmail", "defense-blackmail", &d, [Some(&empty), None])], &sims, &|_| {
-            Some("not ready".into())
-        });
-        for want in ["without a gap", "no en.defense", "trigger is empty", "lists no evidence", "nothing is kept back", "not ready"] {
+        let p = problems(
+            &[("blackmail", "defense-blackmail", &d, [Some(&empty), None])],
+            &sims,
+            &|_| Some("not ready".into()),
+        );
+        for want in [
+            "without a gap",
+            "no en.defense",
+            "trigger is empty",
+            "lists no evidence",
+            "nothing is kept back",
+            "not ready",
+        ] {
             assert!(p.iter().any(|x| x.contains(want)), "{want}: {p:?}");
         }
         let mut uneven = words();
         uneven.evidence.push("more".into());
         let mut d = block("");
         d.refused = "defense-blackmail".into();
-        let p = problems(&[("blackmail", "defense-blackmail", &d, [Some(&t), Some(&uneven)])], &sims, &|_| None);
+        let p = problems(
+            &[(
+                "blackmail",
+                "defense-blackmail",
+                &d,
+                [Some(&t), Some(&uneven)],
+            )],
+            &sims,
+            &|_| None,
+        );
         assert!(p.iter().any(|x| x.contains("different number")), "{p:?}");
         assert!(p.iter().any(|x| x.contains("ended in an effect")), "{p:?}");
         assert!(p.iter().any(|x| x.contains("the run itself")), "{p:?}");
-        let p = problems(&[("blackmail", "missing", &block(""), [Some(&t), Some(&t)])], &sims, &|_| None);
+        let p = problems(
+            &[("blackmail", "missing", &block(""), [Some(&t), Some(&t)])],
+            &sims,
+            &|_| None,
+        );
         assert!(p.iter().any(|x| x.contains("does not run")), "{p:?}");
         let mut d = block("");
         d.refused = "missing".into();
-        let p = problems(&[("blackmail", "defense-blackmail", &d, [Some(&t), Some(&t)])], &sims, &|_| None);
-        assert!(p.iter().any(|x| x.contains("refused scenario 'missing' does not run")), "{p:?}");
+        let p = problems(
+            &[("blackmail", "defense-blackmail", &d, [Some(&t), Some(&t)])],
+            &sims,
+            &|_| None,
+        );
+        assert!(
+            p.iter()
+                .any(|x| x.contains("refused scenario 'missing' does not run")),
+            "{p:?}"
+        );
     }
 }

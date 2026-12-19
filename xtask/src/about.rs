@@ -350,6 +350,10 @@ impl Writer<'_, '_> {
         if sims[id].trace.plan_digest == sims[REFERENCE].trace.plan_digest {
             return case_url(self.ctx.reg, self.lang, id);
         }
+        if let Some(editor) = cases::pinned_editor(self.ctx.reg, id, self.lang) {
+            let base = self.ctx.reg.site.base_url.trim_end_matches('/');
+            return format!("{base}/{editor}");
+        }
         let story = self.ctx.reg.use_cases.iter().find(|u| u.scenario == id);
         let u = story.expect("a situation on another plan comes from a lesson's use case");
         page_link(

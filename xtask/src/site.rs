@@ -2526,7 +2526,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                                   "state_label": summary["state_label"]}),
             );
             branches.push(sim_items[sim_items.len() - 1].clone());
-            for extra in u.defense.iter().flat_map(|d| std::iter::once(&d.refused).chain(&d.also)) {
+            for extra in u
+                .defense
+                .iter()
+                .flat_map(|d| std::iter::once(&d.refused).chain(&d.also))
+            {
                 if let Some(x) = ctx.sims.get(extra) {
                     branches.push(json!({"title": ui(&format!("case_{extra}")), "path": path,
                                          "scenario": extra, "plan": x.plan.id}));
@@ -3433,9 +3437,19 @@ fn social_photos(root: &Path) -> BTreeMap<String, String> {
         if a["status"] != "ready" {
             continue;
         }
-        let social = a["variant"].as_array().into_iter().flatten().find(|v| v["slot"] == "social");
-        if let (Some(id), Some(path)) = (a["asset_id"].as_str(), social.and_then(|v| v["path"].as_str())) {
-            out.insert(id.to_string(), path.trim_start_matches("site/static/").to_string());
+        let social = a["variant"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|v| v["slot"] == "social");
+        if let (Some(id), Some(path)) = (
+            a["asset_id"].as_str(),
+            social.and_then(|v| v["path"].as_str()),
+        ) {
+            out.insert(
+                id.to_string(),
+                path.trim_start_matches("site/static/").to_string(),
+            );
         }
     }
     out
@@ -3453,7 +3467,9 @@ fn images_ready(ctx: &Ctx) -> impl Fn(&str) -> Option<String> {
         let all = manifest["asset"].as_array().cloned().unwrap_or_default();
         match all.iter().find(|a| a["asset_id"] == id) {
             None => Some("not in registry/images/manifest.toml".into()),
-            Some(a) if a["status"] != "ready" => Some(format!("status {} is not ready", a["status"])),
+            Some(a) if a["status"] != "ready" => {
+                Some(format!("status {} is not ready", a["status"]))
+            }
             Some(_) => None,
         }
     }
@@ -3699,7 +3715,12 @@ fn check_registry(ctx: &mut Ctx) {
         .iter()
         .filter_map(|u| {
             u.defense.as_ref().map(|d| {
-                (u.id.as_str(), u.scenario.as_str(), d, [u.cs.defense.as_ref(), u.en.defense.as_ref()])
+                (
+                    u.id.as_str(),
+                    u.scenario.as_str(),
+                    d,
+                    [u.cs.defense.as_ref(), u.en.defense.as_ref()],
+                )
             })
         })
         .collect();
@@ -3707,7 +3728,10 @@ fn check_registry(ctx: &mut Ctx) {
     probs.extend(defense::problems(&family, &ctx.sims, &|id| photos(id)));
     for u in &reg.use_cases {
         if u.defense.is_none() && (u.cs.defense.is_some() || u.en.defense.is_some()) {
-            probs.push(format!("use case '{}': defense text without a defense block", u.id));
+            probs.push(format!(
+                "use case '{}': defense text without a defense block",
+                u.id
+            ));
         }
     }
     for s in &reg.stories {
@@ -4734,7 +4758,10 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                         || a.rules.iter().filter(|r| u.rules.contains(r)).count() >= 2)
             }));
             let t = u.get(lang);
-            let shot = u.defense.as_ref().and_then(|d| socials.get(&d.photo).cloned());
+            let shot = u
+                .defense
+                .as_ref()
+                .and_then(|d| socials.get(&d.photo).cloned());
             *own_photo.borrow_mut() = shot.clone();
             write(
                 lang,
@@ -4822,7 +4849,10 @@ mod tests {
     fn a_ready_photograph_lends_its_social_crop_and_a_missing_manifest_lends_none() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
         let all = social_photos(&root);
-        assert_eq!(all["defense-blackmail"], "img/defense-blackmail-social-600.webp");
+        assert_eq!(
+            all["defense-blackmail"],
+            "img/defense-blackmail-social-600.webp"
+        );
         assert_eq!(all.len(), 20, "{all:?}");
         assert!(social_photos(Path::new("/nonexistent")).is_empty());
     }

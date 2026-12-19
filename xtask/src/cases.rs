@@ -48,7 +48,30 @@ pub fn on_plan_of(ctx: &mut Ctx, reference: &str) -> Vec<String> {
 pub fn played(ctx: &mut Ctx, reference: &str) -> BTreeSet<String> {
     let mut all: BTreeSet<String> = on_plan_of(ctx, reference).into_iter().collect();
     all.extend(ctx.reg.use_cases.iter().map(|u| u.scenario.clone()));
+    // A defensive use case pins its refused run and its further runs: each is played too, so it
+    // has its flowchart, its case and its API document (I0402).
+    all.extend(pinned(ctx.reg).map(String::from));
     all
+}
+
+/// The runs the defensive use cases pin beside their own: each refused run and further run.
+pub fn pinned(reg: &Registry) -> impl Iterator<Item = &str> {
+    reg.use_cases
+        .iter()
+        .filter_map(|u| u.defense.as_ref())
+        .flat_map(|d| std::iter::once(&d.refused).chain(&d.also))
+        .map(String::as_str)
+}
+
+/// Where a reader replays a pinned defensive run: the editor, loaded with that run, since it has
+/// no page of its own.
+pub fn pinned_editor(reg: &Registry, id: &str, lang: &str) -> Option<String> {
+    pinned(reg).any(|p| p == id).then(|| {
+        format!(
+            "{}?template={id}#editor",
+            super::route(super::Kind::Simulate, lang, None)
+        )
+    })
 }
 
 /// The distinct graph projections of some case summaries, in their order.
@@ -385,6 +408,48 @@ mod tests {
                 assert!(known, "{id}: {edge} does not lead to {:?}", e.node);
             }
         }
+    }
+
+    /// Every run a defensive use case pins (its refused run, its further runs) is played, so the
+    /// site writes its case and its API document; the reference plan's runs stay played too.
+    #[test]
+    fn a_defensive_use_case_plays_its_refused_and_further_runs() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        let mut sims = std::collections::BTreeMap::new();
+        for e in std::fs::read_dir(root.join("fixtures/scenarios"))
+            .unwrap()
+            .flatten()
+        {
+            let name = e.file_name().to_string_lossy().into_owned();
+            if let Some(id) = name.strip_suffix(".scenario.json") {
+                sims.insert(id.to_string(), super::super::simulate(&root, id).unwrap());
+            }
+        }
+        let mut ctx = Ctx {
+            reg: &reg,
+            root: &root,
+            sims,
+            problems: Vec::new(),
+            paths: std::collections::BTreeMap::new(),
+        };
+        let all = played(&mut ctx, "silent-release");
+        assert!(all.contains("silent-release") && all.contains("timely-confirmation"));
+        let pinned: Vec<&String> = reg
+            .use_cases
+            .iter()
+            .filter_map(|u| u.defense.as_ref())
+            .flat_map(|d| std::iter::once(&d.refused).chain(&d.also))
+            .collect();
+        assert!(pinned.len() >= 22, "{pinned:?}");
+        assert!(pinned.iter().all(|s| all.contains(*s)), "{pinned:?}");
+        assert!(all.contains("defense-provider-blocked-unclear"));
+        assert!(ctx.problems.is_empty(), "{:?}", ctx.problems);
+        assert_eq!(
+            pinned_editor(&reg, "defense-blackmail-refused", "en").as_deref(),
+            Some("en/simulate/?template=defense-blackmail-refused#editor")
+        );
+        assert_eq!(pinned_editor(&reg, "defense-blackmail", "en"), None);
     }
 
     #[test]

@@ -477,11 +477,21 @@ mod tests {
         assert_eq!(m["audience"], "maintainers-founders");
         assert_eq!(m["fixture"], "sim/maintainer-handover.json");
         assert!(m["steps"]["release"]["cs"].as_str().unwrap().len() > 10);
+        // An audience can carry several templates (a defensive scenario joins its own); each is
+        // listed with the simulation of its use case.
         let page = for_audience(&ctx, "maintainers-founders", "en");
-        assert_eq!(page.len(), 1);
-        assert_eq!(page[0]["status"], STATUS);
+        let want = reg
+            .templates
+            .iter()
+            .filter(|t| t.audience == "maintainers-founders");
+        assert_eq!(page.len(), want.count());
+        let own = page
+            .iter()
+            .find(|t| t["id"] == m["id"])
+            .expect("the maintainer-founder template on its audience's page");
+        assert!(page.iter().all(|t| t["status"] == STATUS));
         assert_eq!(
-            page[0]["sim"]["path"],
+            own["sim"]["path"],
             "en/simulate/project-handover-to-successor/"
         );
     }
