@@ -1,0 +1,31 @@
+{#- The defensive family's facts on a use case page (ADR 0019): what starts it, the evidence it
+    needs, the one effect with its recipients and document, what is refused, what an outage does,
+    how it stops, what is never disclosed, and the status derived from the engine (xtask
+    defense::page). Set `d` (ex.defense). Nothing here is typed per scenario. -#}
+<div class="gf-panel mt-8" role="region" aria-labelledby="defense-h" data-defense="{{ d.code }}" data-defense-group="{{ d.group }}" data-defense-status="{{ d.status }}">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 font-mono text-sm font-semibold text-heading" data-defense-code>{{ d.code }}</span>
+    <span class="rounded-base bg-brand-softer px-2 py-0.5 text-sm font-medium text-fg-brand-strong" data-defense-group-label>{{ d.group_label }}</span>
+    <span class="rounded-base border border-default px-2 py-0.5 text-sm text-body" data-defense-purpose="{{ d.purpose }}">{{ d.purpose_label }}</span>
+    <span class="ms-auto rounded-base bg-warning-soft px-2 py-0.5 text-sm font-medium text-fg-warning" data-defense-status-label>{{ trans(key="defense_status", lang=lang) }}: {{ d.status_label }}</span>
+  </div>
+  <h3 id="defense-h" class="mt-3 text-xl font-bold text-heading">{{ trans(key="defense_h", lang=lang) }}</h3>
+  <dl class="mt-3 grid gap-x-6 gap-y-4 md:grid-cols-2">
+    <div><dt class="font-semibold text-heading">{{ trans(key="defense_trigger", lang=lang) }} <span class="text-sm font-normal text-body-subtle">({{ d.trigger_kind_label }})</span></dt><dd class="mt-1 text-body" data-defense-trigger="{{ d.trigger_kind }}">{{ d.trigger }}</dd></div>
+    <div><dt class="font-semibold text-heading">{{ trans(key="defense_evidence", lang=lang) }}</dt><dd class="mt-1"><ul class="list-disc ps-5 text-body" data-defense-evidence>{% for e in d.evidence %}<li>{{ e }}</li>{% endfor %}</ul></dd></div>
+    {%- for f in d.effects %}
+    <div class="md:col-span-2" data-defense-effect="{{ f.class }}"><dt class="font-semibold text-heading">{{ trans(key="defense_effect", lang=lang) }} <span class="text-sm font-normal text-body-subtle">({{ f.class_label }})</span></dt>
+      <dd class="mt-1 text-body">{% if f.document %}<span data-defense-document>{{ f.document }}</span> → {% endif %}<span data-defense-recipients>{% if f.recipients %}{{ f.recipients | join(sep=", ") }}{% else %}{{ trans(key="defense_nobody", lang=lang) }}{% endif %}</span>{% if f.hold %}; {{ trans(key="defense_hold", lang=lang) }} {{ f.hold }}{% endif %}</dd></div>
+    {%- endfor %}
+    <div><dt class="font-semibold text-heading">{{ trans(key="defense_refused", lang=lang) }}</dt><dd class="mt-1 text-body" data-defense-refused="{% if d.refused_run %}{{ d.refused_run.ended }}{% endif %}">{{ d.refused }}</dd></div>
+    <div><dt class="font-semibold text-heading">{{ trans(key="defense_unknown", lang=lang) }}</dt><dd class="mt-1 text-body">{{ d.unknown }}</dd></div>
+    <div><dt class="font-semibold text-heading">{{ trans(key="defense_recovery", lang=lang) }}</dt><dd class="mt-1 text-body">{{ d.recovery }}</dd></div>
+    <div><dt class="font-semibold text-heading">{{ trans(key="defense_withheld", lang=lang) }}</dt><dd class="mt-1"><ul class="list-disc ps-5 text-body" data-defense-withheld>{% for w in d.withheld %}<li>{{ w }}</li>{% endfor %}</ul></dd></div>
+  </dl>
+  <div class="mt-4 rounded-base border border-default bg-neutral-secondary-soft p-3 text-sm text-body" data-defense-limits>
+    <p class="font-semibold text-heading">{{ trans(key="defense_limits_h", lang=lang) }}</p>
+    <p class="mt-1">{{ trans(key="defense_limits", lang=lang) }}</p>
+    <p class="mt-2">{{ trans(key="defense_live", lang=lang) }}</p>
+    <ul class="mt-1 flex flex-wrap gap-2">{% for a in d.adapters %}<li class="rounded-sm bg-neutral-tertiary px-1.5 py-0.5 font-mono text-xs text-heading" data-adapter="{{ a.id }}" data-adapter-status="{{ a.status }}">{{ a.id }}: {{ a.status }}</li>{% endfor %}</ul>
+  </div>
+</div>

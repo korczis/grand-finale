@@ -21,6 +21,8 @@ mod cases;
 mod catalog;
 #[path = "connectors.rs"]
 mod connectors;
+#[path = "defense.rs"]
+mod defense;
 #[path = "exceptions.rs"]
 mod exceptions;
 #[path = "glossary.rs"]
@@ -370,6 +372,9 @@ struct UseCase {
     scenario: String,
     rules: Vec<String>,
     features: Vec<String>,
+    /// One of the defensive family D01-D20 (ADR 0019, xtask/src/defense.rs).
+    #[serde(default)]
+    defense: Option<defense::Defense>,
     cs: UseCaseText,
     en: UseCaseText,
 }
@@ -386,6 +391,9 @@ struct UseCaseText {
     /// The rows of the decision table: an id shared by both languages, the condition, the result.
     exceptions: Vec<[String; 3]>,
     recipients: String,
+    /// The defensive family's words: present exactly when the use case has a `defense` block.
+    #[serde(default)]
+    defense: Option<defense::DefenseText>,
 }
 
 #[derive(Deserialize)]
@@ -1096,6 +1104,10 @@ pub struct Sim {
 }
 
 /// How a run ended, in the engine's one word: what every page, card and picture says about it.
+pub fn ended_word(sim: &Sim) -> String {
+    ended(sim)
+}
+
 fn ended(sim: &Sim) -> String {
     gf_engine::sim::ending(&sim.plan, &sim.trace)
 }
@@ -2439,6 +2451,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("inputs".into(), json!(t.inputs));
             extra.insert("table".into(), json!(table));
             extra.insert("recipients".into(), json!(t.recipients));
+            if let (Some(d), Some(dt)) = (&u.defense, &t.defense) {
+                let refused = ctx.sims.get(&d.refused);
+                let sim = &ctx.sims[&u.scenario];
+                extra.insert("defense".into(), defense::page(d, dt, sim, refused, &ui));
+            }
             extra.insert(
                 "moments".into(),
                 json!(cases::by_moment(reg, &ctx.sims[&u.scenario], &st, lang)),
@@ -3355,6 +3372,24 @@ fn source_problems(q: &Faq, all: &articles::Articles) -> Vec<String> {
     out
 }
 
+/// Whether a photograph of registry/images/manifest.toml is ready to show: `None` when it is, or
+/// why not. Without a manifest nothing is ready.
+fn images_ready(ctx: &Ctx) -> impl Fn(&str) -> Option<String> {
+    let manifest: Value = std::fs::read_to_string(ctx.root.join("registry/images/manifest.toml"))
+        .ok()
+        .and_then(|t| toml::from_str::<toml::Value>(&t).ok())
+        .and_then(|v| serde_json::to_value(v).ok())
+        .unwrap_or(Value::Null);
+    move |id: &str| {
+        let all = manifest["asset"].as_array().cloned().unwrap_or_default();
+        match all.iter().find(|a| a["asset_id"] == id) {
+            None => Some("not in registry/images/manifest.toml".into()),
+            Some(a) if a["status"] != "ready" => Some(format!("status {} is not ready", a["status"])),
+            Some(_) => None,
+        }
+    }
+}
+
 fn check_registry(ctx: &mut Ctx) {
     let reg = ctx.reg;
     let mut probs = Vec::new();
@@ -3586,6 +3621,24 @@ fn check_registry(ctx: &mut Ctx) {
                 u.id,
                 all.len()
             )),
+        }
+    }
+    // The defensive family (ADR 0019): codes, texts in both languages, semantics 2, a refused run
+    // that ends without an effect, no publication outside its purpose, a photograph that is ready.
+    let family: Vec<_> = reg
+        .use_cases
+        .iter()
+        .filter_map(|u| {
+            u.defense.as_ref().map(|d| {
+                (u.id.as_str(), u.scenario.as_str(), d, [u.cs.defense.as_ref(), u.en.defense.as_ref()])
+            })
+        })
+        .collect();
+    let photos = images_ready(ctx);
+    probs.extend(defense::problems(&family, &ctx.sims, &|id| photos(id)));
+    for u in &reg.use_cases {
+        if u.defense.is_none() && (u.cs.defense.is_some() || u.en.defense.is_some()) {
+            probs.push(format!("use case '{}': defense text without a defense block", u.id));
         }
     }
     for s in &reg.stories {
