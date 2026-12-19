@@ -143,6 +143,15 @@ image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
+[extra.contract]
+issue = "I0337"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

@@ -23,7 +23,7 @@ readers = ["walking-home"]
 recipients = "Jen Maina sestra a spolubydlící, a to jedno upozornění bez polohy a bez dokumentu (simulace)."
 sim_path = "simulace/vecerni-cesta-domu/"
 situation = "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala."
-table = [["Běžný průběh", "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala.", "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. Přátel se plán neptá, protože nic nepředává.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Mai odpoví kódem během cesty", "Cyklus se zavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že SMS fungovaly", "Plán se zastaví a neupozorní nikoho", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Mai sama pošle tísňové volání", "Upozornění odejde hned, na konec okna se nečeká", ["Vybraní lidé dostanou upozornění (simulace)"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Večerní cesta domů: jedno upozornění a nic víc"
 title_tag = "Večerní cesta domů: jedno upozornění a nic víc · Grand Finale"
 view = "story"
@@ -206,6 +206,187 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "mai se v pátek vrací z práce pěšky. do 90 minut nepotvrdí, že je doma, a cesta přes sms po celou dobu prokazatelně fungovala."
+text = "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. přátel se plán neptá, protože nic nepředává."
+text = "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. Přátel se plán neptá, protože nic nepředává."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "mai odpoví kódem během cesty"
+text = "Mai odpoví kódem během cesty"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus se zavře a nikdo se nic nedozví"
+text = "Cyklus se zavře a nikdo se nic nedozví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nejde ověřit, že sms fungovaly"
+text = "Nejde ověřit, že SMS fungovaly"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "plán se zastaví a neupozorní nikoho"
+text = "Plán se zastaví a neupozorní nikoho"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "mai sama pošle tísňové volání"
+text = "Mai sama pošle tísňové volání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "upozornění odejde hned, na konec okna se nečeká"
+text = "Upozornění odejde hned, na konec okna se nečeká"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "vybraní lidé dostanou upozornění (simulace)"
+text = "Vybraní lidé dostanou upozornění (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

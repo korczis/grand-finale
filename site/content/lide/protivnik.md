@@ -23,7 +23,8 @@ motives = ["Někdo může chtít obsah dřív, než mu ho chceš dát: z chamtiv
 og_alt = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený…"
 og_image = "social/cs/people-adversary.jpg"
 path = "lide/protivnik/"
-portrait = "gen/person-adversary.svg"
+photo_caption = "Protivníka neukazujeme jako člověka, jen to, na co by mohl dosáhnout. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-adversary-detail-768.webp"
 position = [7, 7]
 readers = ["everyone"]
 steps = []
@@ -158,20 +159,20 @@ q = "Zastaví útočník plán tím, že vyřadí kanály?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-adversary.svg"
+src = "img/role-adversary-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [extra.prev]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 

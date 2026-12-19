@@ -143,6 +143,15 @@ image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[extra.contract]
+issue = "I0337"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

@@ -1,0 +1,2 @@
+{#- A row of a rule's table (`row`) opens to its derived detail, `ex.detail.rows[row.key]` (I0451). -#}
+{% set d = ex.detail.rows[row.key] %}{% set dsum = "" %}{% include "gf/parts/detail.html" %}

@@ -319,6 +319,840 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "3 · +1d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/forged-replies/?step=4#s4"
+text = "4 · +1d · The window ends confirmed"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/planned-absence/?step=3#s3"
+text = "3 · +1d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/planned-absence/?step=4#s4"
+text = "4 · +1d · The window ends confirmed"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.regular-check-in.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/regular-check-in/?step=3#s3"
+text = "3 · +2d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/regular-check-in/?step=4#s4"
+text = "4 · +2d · The window ends confirmed"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The window ends confirmed"
+path = "en/simulate/regular-check-in/?step=8#s8"
+text = "8 · +15d · Deliberate confirmation accepted"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/regular-check-in/?step=9#s9"
+text = "9 · +15d · The window ends confirmed"
+
+[[extra.detail.applied.regular-check-in.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "confirmed → confirmed"
+path = "en/simulate/regular-check-in/"
+text = "A regular check-in: you answer and nothing happens: Contact confirmed; the cycle has closed"
+
+[[extra.detail.engine]]
+id = "evidence.accepted.deliberate_confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Deliberate confirmation accepted"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1d)"
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Forged and replayed replies"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+2d), 8 (+15d)"
+path = "en/simulate/regular-check-in/?step=3#s3"
+text = "A regular check-in: you answer and nothing happens"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1d)"
+path = "en/simulate/planned-absence/?step=3#s3"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
+text = "crates/gf-engine/src/eval.rs:948"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L948"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
+text = "crates/gf-engine/tests/semantics.rs:2066"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2066"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates."
+text = "timely-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.engine]]
+id = "window.confirmed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "The window ends confirmed"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+1d)"
+path = "en/simulate/forged-replies/?step=4#s4"
+text = "Forged and replayed replies"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+2d), 9 (+15d)"
+path = "en/simulate/regular-check-in/?step=4#s4"
+text = "A regular check-in: you answer and nothing happens"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+1d)"
+path = "en/simulate/planned-absence/?step=4#s4"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"window.confirmed",'
+text = "crates/gf-engine/src/eval.rs:1044"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1044"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
+text = "crates/gf-engine/tests/semantics.rs:2065"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2065"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Garbage arrives, a health report is delivered twice and the e-mail code reply is delivered twice. Duplicates count once, garbage is never interpreted, the confirmation holds."
+text = "malformed-and-duplicates"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/malformed-and-duplicates.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates."
+text = "timely-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn check_response("
+text = "crates/gf-engine/src/eval.rs:629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.deliberate_confirmation"
+text = "crates/gf-engine/src/eval.rs:948"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L948"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/src/eval.rs:1044"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1044"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 2389 · functions: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
+text = "crates/gf-engine/tests/semantics.rs:2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+
+[[extra.detail.evidence.test.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "I1/I2/I3: whatever noise arrives, a release happens only on the full path, and invalid"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "evidence or activity never confirms."
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/tests/semantics.rs:2065"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2065"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.deliberate_confirmation"
+text = "crates/gf-engine/tests/semantics.rs:2066"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2066"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/timely-confirmation.scenario.json"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.deliberate_confirmation, window.confirmed"
+lang = "en"
+note = "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates."
+text = "The scenario expects the end: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cycle 0 · +2d"
+text = "Deliberate confirmation accepted"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "cycle 0 · +2d"
+text = "The window ends confirmed"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "cycle 1 · +1d"
+text = "Deliberate confirmation accepted"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "cycle 1 · +1d"
+text = "The window ends confirmed"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/regular-check-in/?step=3#s3"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cycle 0 · +1d"
+text = "Deliberate confirmation accepted"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "cycle 0 · +1d"
+text = "The window ends confirmed"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.sms rejected: bad_code"
+note = "cycle 1 · +2d"
+text = "Evidence rejected"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/forged-replies/?step=10#s10"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +1d · the principal's reply (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +1d · an earlier reply replayed (channel: ch.git, of_cycle: 0)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +1d1h · the principal's reply (channel: ch.git, tamper: wrong_key)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +2d · the principal's reply (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +3d · the principal's reply (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +4d · the principal's reply (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 1 · +5d · the principal's reply (channel: ch.git, tamper: wrong_digest)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Nobody: the cycle is closed; the next comes on schedule (8×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+text = "principal"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "deliberate-confirmation · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "3×"
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Forged and replayed replies · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.confirmed · 1 valid confirmation(s), 1 required"
+note = "4×"
+path = "en/simulate/forged-replies/?step=4#s4"
+text = "Forged and replayed replies · step 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "1×"
+path = "en/simulate/regular-check-in/?step=8#s8"
+text = "A regular check-in: you answer and nothing happens · step 8"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+text = "principal"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Anyone whose signed statements the plan accepts (principal, friend, coordinator), always with a registered public key and a role."
+text = "verifier"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "One repetition of the plan from the challenge to its close; the `schedule` node carries the repetition, never an edge of the graph."
+text = "cycle"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "deliberate-confirmation · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 3"
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Forged and replayed replies · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 4"
+path = "en/simulate/forged-replies/?step=4#s4"
+text = "Forged and replayed replies · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d · step 3"
+path = "en/simulate/regular-check-in/?step=3#s3"
+text = "A regular check-in: you answer and nothing happens · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d · step 4"
+path = "en/simulate/regular-check-in/?step=4#s4"
+text = "A regular check-in: you answer and nothing happens · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +15d · step 8"
+path = "en/simulate/regular-check-in/?step=8#s8"
+text = "A regular check-in: you answer and nothing happens · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +15d · step 9"
+path = "en/simulate/regular-check-in/?step=9#s9"
+text = "A regular check-in: you answer and nothing happens · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 3"
+path = "en/simulate/planned-absence/?step=3#s3"
+text = "A planned absence: a stand-down ahead is not enough · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 4"
+path = "en/simulate/planned-absence/?step=4#s4"
+text = "A planned absence: a stand-down ahead is not enough · step 4"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
+text = "stand-down"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "deliberate-confirmation · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 6"
+path = "en/rules/evidence-binding/"
+text = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 1"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/hold-and-stand-down/"
+text = "The hold and the stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 6"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "deliberate-confirmation · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation"
+note = "accepted"
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Deliberate confirmation accepted (4×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · window.confirmed"
+note = "outcome"
+path = "en/simulate/forged-replies/?step=4#s4"
+text = "The window ends confirmed (4×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "en/simulate/forged-replies/"
+text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → confirmed"
+path = "en/simulate/regular-check-in/"
+text = "A regular check-in: you answer and nothing happens: Contact confirmed; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The end of a cycle: `confirmed` resets the count of missed cycles, `missed` raises it."
+text = "complete"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "deliberate-confirmation · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
+path = "en/simulate/forged-replies/?step=3#s3"
+text = "Time to reply (8×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+text = "channel"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "deliberate-confirmation · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 629
 name = "check_response"
@@ -445,7 +1279,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

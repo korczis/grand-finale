@@ -40,6 +40,9 @@ imports and simulates. All decisions come from the module.
 | `{"op": "evaluate", "plan": {...}, "log": [...], "now": "..."}` | the trace of a plan over an evidence log, as `grand-finale evaluate` gives it |
 | `{"op": "statement", "plan": {...}, "evidence"?: {...}}` | who signs this evidence (or, without it, the plan) and the exact text to sign |
 | `{"op": "registry"}` | the adapter registry |
+| `{"op": "connectors"}` | every connector and where it stands in the connector contract, as `grand-finale connectors list` prints it |
+| `{"op": "connector", "id": "id-or-alias"}` | one connector's descriptor and state, as `grand-finale connectors describe` prints it |
+| `{"op": "binding_check", "plan": {...}, "binding": {...}}` | whether a binding fits its connector and this plan revision, as `grand-finale connectors check` judges it |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
 
 `words` are the site's strings for one language (`site/static/gen/words.<lang>.json`, generated from

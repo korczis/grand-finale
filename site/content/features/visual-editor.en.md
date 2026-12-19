@@ -108,6 +108,7 @@ path = "en/features/visual-editor/"
 readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
+tables = true
 title_tag = "Plan editor · Grand Finale"
 view = "reference"
 
@@ -383,6 +384,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Where to find it"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/"
+key = "feature"
+kind = "link"
+sort = "plan editor"
+text = "Plan editor"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#tests"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/visual-editor/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/visual-editor.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/visual-editor/"
 
 [[extra.questions]]
 path = "en/faq/#same"

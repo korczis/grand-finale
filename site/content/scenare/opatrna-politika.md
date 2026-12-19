@@ -23,7 +23,7 @@ readers = ["self-hosters"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/opatrna-politika/"
 situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
-table = [["Běžný průběh", "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious.", "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály", "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
 title_tag = "Stejné mlčení, opatrnější pravidlo · Grand Finale"
 view = "story"
@@ -710,6 +710,151 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = false
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
+text = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví."
+text = "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "pravidlo navrhne nižší práh"
+text = "Pravidlo navrhne nižší práh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "hostitel odmítne, pauza"
+text = "Hostitel odmítne, pauza"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály"
+text = "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "první cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá"
+text = "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."

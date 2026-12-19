@@ -23,7 +23,7 @@ readers = ["walking-home"]
 recipients = "Only Mai's sister and her flatmate, and only one notice with no position and no document (simulated)."
 sim_path = "en/simulate/evening-walk-home/"
 situation = "Mai walks home from work on a Friday. She does not confirm within 90 minutes that she is home, and the way by SMS verifiably worked the whole time."
-table = [["Normal course", "Mai walks home from work on a Friday. She does not confirm within 90 minutes that she is home, and the way by SMS verifiably worked the whole time.", "Her sister and her flatmate get one simulated notice that contact is lost. The plan asks no friends, because it hands nothing over.", ["The chosen people get a notice (simulated)"]], ["Exception", "Mai answers with the code on the way", "The cycle closes and nobody hears a thing", ["The cycle closes calmly"]], ["Exception", "It cannot be shown that SMS worked", "The plan stops and tells nobody", ["The system stops and waits for a person"]], ["Exception", "Mai sends a call for help herself", "The notice goes out at once, without waiting for the window to end", ["The chosen people get a notice (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): An evening walk home: one notice and nothing more"
 title_tag = "An evening walk home: one notice and nothing more · Grand Finale"
 view = "story"
@@ -206,6 +206,187 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "mai walks home from work on a friday. she does not confirm within 90 minutes that she is home, and the way by sms verifiably worked the whole time."
+text = "Mai walks home from work on a Friday. She does not confirm within 90 minutes that she is home, and the way by SMS verifiably worked the whole time."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "her sister and her flatmate get one simulated notice that contact is lost. the plan asks no friends, because it hands nothing over."
+text = "Her sister and her flatmate get one simulated notice that contact is lost. The plan asks no friends, because it hands nothing over."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "mai answers with the code on the way"
+text = "Mai answers with the code on the way"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody hears a thing"
+text = "The cycle closes and nobody hears a thing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "it cannot be shown that sms worked"
+text = "It cannot be shown that SMS worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan stops and tells nobody"
+text = "The plan stops and tells nobody"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "mai sends a call for help herself"
+text = "Mai sends a call for help herself"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the notice goes out at once, without waiting for the window to end"
+text = "The notice goes out at once, without waiting for the window to end"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the chosen people get a notice (simulated)"
+text = "The chosen people get a notice (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."

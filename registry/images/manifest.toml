@@ -3347,3 +3347,1172 @@ bytes = 31234
 sha256 = "3834f9f3e0464ace4d73296ae78533421065d6160799f2d8059651eb5f7cf919"
 crop = { x = 0.404792, y = 0, w = 0.595208, h = 0.998992 }
 focal = { x = 0.664, y = 0.2202 }
+
+[[asset]]
+asset_id = "role-principal"
+entities = ["people-principal"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:42:18Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.64, y = 0.2 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-principal.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show one fictional woman in her early fifties of North African descent, with short greying hair, in a navy sweater, sitting at a wooden kitchen table in an ordinary flat in morning daylight. She writes in a notebook whose page is turned away from the camera, so nothing written is visible; a closed laptop and a cup of tea stand beside it. She looks up from the page past the camera, calm and deliberate, thinking about whom she would trust: serious but at ease, never smiling broadly. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment, camera distance and restrained human tone: soft natural window daylight with at most one warm lamp, a muted slightly warm palette with navy or charcoal clothing as the dominant mass, lifted shadows, shallow depth of field with a recognisable but soft background, a medium shot at eye level, 16:10 landscape. Natural anatomy (five fingers on each hand, natural eyes and teeth) and a credible ordinary European environment. Compose for a 16:10 frame in which the main face sits slightly right of centre (about 60 % of the width, in the upper half) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter around the face at 320 px wide, and faded under text along its left edge. No readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface. The person is invented, not a real or recognisable individual. The scene illustrates a fictional situation; it is not evidence or a customer testimonial. Avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading, and any readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-principal.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 2070335
+sha256 = "aaf59be100d0096ec4a075d80f5816af5a0dc0197cf06d135225a4cee6b39c98"
+
+[asset.alt]
+cs = "Žena kolem padesáti let s prošedivělými vlasy píše u kuchyňského stolu do sešitu a zamyšleně hledí stranou; vedle leží zavřený notebook."
+en = "A woman of about fifty with greying hair writes in a notebook at a kitchen table and looks aside, thinking; a closed laptop lies beside it."
+
+[asset.caption]
+cs = "Autor plánu v klidu rozhoduje, komu svěří slovo. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "The plan's author calmly decides whom to trust. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "An invented person, matching the reference set; no readable text, logo or screen content found."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-principal-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 33586
+sha256 = "f9fae5f5df45fa8343e05cbb4442d8ad0cbae3640710ac82b63750aabeeb8b84"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5681, y = 0.2 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-principal-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 52860
+sha256 = "9aa27d64731a460469de9a6ab2a45fd81acccd118af2c5e6378e78add12026e1"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5681, y = 0.2 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-principal-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 13008
+sha256 = "95de136ebbaef3aef989e39f6ddfdbc371f0900561f23c1357dddd89862369d1"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5161, y = 0.2242 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-principal-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 25506
+sha256 = "e7b51b9ae1e65603683b76648c34d28f0dd6f54c5d8b6060207df051700491f3"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5161, y = 0.2242 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-principal-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 10672
+sha256 = "d873aeed1552fb7c25f938f46a7b733896ec0bb279fbd090f95b23c2078e9e27"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.64, y = 0.2002 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-principal-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 15194
+sha256 = "672a9181fcdf6cfbec56e5beeaff261d1da09d6e0dfe216b30b61196b5ee3e8e"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.64, y = 0.2002 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-principal-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 9432
+sha256 = "cc208457a559ae8ae07f8293745ef1f136cd703d4462875173cb9294f4c553cb"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5497, y = 0.2502 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-principal-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 18610
+sha256 = "144776f1c2f1924e589793d46f93b12067d8afae709e023ee1af8511c41a2805"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5497, y = 0.2502 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-principal-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 30390
+sha256 = "756f40e7f3effa23b72b8fd72d90a06434b38a2b75045221484c3f1e6cc0fa42"
+crop = { x = 0.271122, y = 0, w = 0.595208, h = 0.998992 }
+focal = { x = 0.6197, y = 0.2002 }
+
+[[asset]]
+asset_id = "role-trusted-friend"
+entities = ["people-trusted-friend"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:42:19Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.62, y = 0.25 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-trusted-friend.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show one fictional man in his early forties with a short dark beard, in a grey knit sweater under a charcoal coat, standing in the quiet stairwell of an ordinary apartment building in late-afternoon light. He holds his phone to his ear, its screen not visible, making a call to check that a friend is all right: attentive, calm concern, looking slightly past the camera. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment, camera distance and restrained human tone: soft natural window daylight with at most one warm lamp, a muted slightly warm palette with navy or charcoal clothing as the dominant mass, lifted shadows, shallow depth of field with a recognisable but soft background, a medium shot at eye level, 16:10 landscape. Natural anatomy (five fingers on each hand, natural eyes and teeth) and a credible ordinary European environment. Compose for a 16:10 frame in which the main face sits slightly right of centre (about 60 % of the width, in the upper half) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter around the face at 320 px wide, and faded under text along its left edge. No readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface. The person is invented, not a real or recognisable individual. The scene illustrates a fictional situation; it is not evidence or a customer testimonial. Avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading, and any readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-trusted-friend.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 2275923
+sha256 = "dacbc697e1b3b6b66b166704fb8155e9f1e8724b098fb6a11995cc60ca6feca3"
+
+[asset.alt]
+cs = "Muž kolem čtyřiceti let s plnovousem stojí na schodišti domu, telefonuje a soustředěně poslouchá."
+en = "A bearded man in his early forties stands in an apartment stairwell, on the phone, listening closely."
+
+[asset.caption]
+cs = "Přítel volá, aby ověřil, že jsi v pořádku. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "A friend calls to check that you are all right. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "An invented person, matching the reference set; no readable text, logo or screen content found."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-trusted-friend-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 39996
+sha256 = "81cffd31a21f7366fae5980e6b2a8008c7b1464ee400e522ee8f458696ef36f3"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5441, y = 0.25 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-trusted-friend-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 64740
+sha256 = "369cf1b791291383127a889f29c6b7b5ea7bd15014de530cb49f667adda04da4"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5441, y = 0.25 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-trusted-friend-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 12058
+sha256 = "6e0f978b9c295d6d37776fd2d9d17e8a591a29f9f4f341034eeb23e65193f5da"
+crop = { x = 0.247793, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5003, y = 0.2802 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-trusted-friend-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 29016
+sha256 = "acf351a632eaf557e32e3d1f430040b8cf1d13aadc8dc1aefd8be11fef454847"
+crop = { x = 0.247793, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5003, y = 0.2802 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-trusted-friend-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 8380
+sha256 = "7bd9c73512befe6117c360652b9d9eac2b47213c3040c06a8aee12cce24fa804"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.62, y = 0.2503 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-trusted-friend-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 13834
+sha256 = "a843412e7b5ae2c01716778037b02b449bae5bcb1c98273ec3b077fb8050e7d2"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.62, y = 0.2503 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-trusted-friend-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 9586
+sha256 = "83034f651096913374576351e0739165d3bb5f0992e1f5fb8ee9bf8a88267a82"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5247, y = 0.3127 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-trusted-friend-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 21992
+sha256 = "a3ae6a0b11acdbcda4f74280b14b34c0dbcde56ebbc8b4c92496aac5ea17b9da"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5247, y = 0.3127 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-trusted-friend-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 39128
+sha256 = "bbce3b2ea539ba3cd59d8a3e9c501f56d7a067ef9b68e57c6f6db78fa1e8d459"
+crop = { x = 0.250946, y = 0, w = 0.595208, h = 0.998992 }
+focal = { x = 0.62, y = 0.2503 }
+
+[[asset]]
+asset_id = "role-recipient"
+entities = ["people-recipient"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:42:21Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.66, y = 0.29 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-recipient.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show one fictional young man in his late twenties of West African descent, in a navy jacket, standing just inside the open door of his flat in soft daylight. He holds a plain sealed envelope he has just received, with no writing, stamp or logo visible, and looks at it thoughtfully, composed and sober: no distress, no tears, no smile. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment, camera distance and restrained human tone: soft natural window daylight with at most one warm lamp, a muted slightly warm palette with navy or charcoal clothing as the dominant mass, lifted shadows, shallow depth of field with a recognisable but soft background, a medium shot at eye level, 16:10 landscape. Natural anatomy (five fingers on each hand, natural eyes and teeth) and a credible ordinary European environment. Compose for a 16:10 frame in which the main face sits slightly right of centre (about 60 % of the width, in the upper half) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter around the face at 320 px wide, and faded under text along its left edge. No readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface. The person is invented, not a real or recognisable individual. The scene illustrates a fictional situation; it is not evidence or a customer testimonial. Avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading, and any readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-recipient.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 2060412
+sha256 = "03c6cbdece010a6e810ea282db1a5aef6f6f2c40a801d9c59b86ed4fe5f42951"
+
+[asset.alt]
+cs = "Mladý muž ve dveřích bytu drží zalepenou obálku, kterou právě dostal, a vážně se na ni dívá."
+en = "A young man at the door of his flat holds a sealed envelope he has just received and looks at it soberly."
+
+[asset.caption]
+cs = "Příjemce dostane jen to, co mu určí pravidlo účinku. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "A recipient receives only what an effect's rule assigns. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "An invented person, matching the reference set; no readable text, logo or screen content found."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-recipient-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 31214
+sha256 = "f4987a4845bddb7de2e73b3ffbf6d09916f28b0743901abf3c9ed0679c75da38"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5921, y = 0.29 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-recipient-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 50186
+sha256 = "e28274dec6556e41e4afcd962db3bf07a74728c971a20caa116466b510a787fe"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5921, y = 0.29 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-recipient-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 10452
+sha256 = "4ff6947dc4b6204cb8f5315962bcbd9febd8d6ea543b7ac94f91e215864dabab"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.543, y = 0.3251 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-recipient-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 21890
+sha256 = "9b460e123163c31c12933adb109405a3afb48a345404dd221f4b510f5ed1b6c4"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.543, y = 0.3251 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-recipient-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 7560
+sha256 = "a7ed63de9218eaa6f377958b9ab769d2c5ca020cd4c59d937be460b600591356"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.66, y = 0.2903 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-recipient-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 11426
+sha256 = "a6ed1f17d31175e69b32b67375572125e0ed6147f8712da9955dab82333d66df"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.66, y = 0.2903 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-recipient-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 8072
+sha256 = "a40fa82933e78b227a93aa0167c7de6bbc91127954afbd0a042b5bce2c52afce"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5747, y = 0.3628 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-recipient-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 16350
+sha256 = "f038d5c8124773371ef207b7cf7caad2dbe0c90bc35e021034c2d22d46944b57"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5747, y = 0.3628 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-recipient-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 30660
+sha256 = "94ff1902fe9f623992b4c87b3d200de7af0e9a3e0fbb870f3a53bcdd9cd61f04"
+crop = { x = 0.290668, y = 0, w = 0.595208, h = 0.998992 }
+focal = { x = 0.6205, y = 0.2903 }
+
+[[asset]]
+asset_id = "role-independent-witness"
+entities = ["people-independent-witness"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:42:23Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.66, y = 0.21 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-independent-witness.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show one fictional woman in her mid-sixties with silver hair tied back, in a charcoal cardigan, seated in an armchair by the window of her living room. She holds her phone in her lap with the screen dark and looks towards the camera with a calm, attentive and trustworthy expression, as someone asked to confirm plainly what she knows: composed, kind, never smiling broadly. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment, camera distance and restrained human tone: soft natural window daylight with at most one warm lamp, a muted slightly warm palette with navy or charcoal clothing as the dominant mass, lifted shadows, shallow depth of field with a recognisable but soft background, a medium shot at eye level, 16:10 landscape. Natural anatomy (five fingers on each hand, natural eyes and teeth) and a credible ordinary European environment. Compose for a 16:10 frame in which the main face sits slightly right of centre (about 60 % of the width, in the upper half) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter around the face at 320 px wide, and faded under text along its left edge. No readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface. The person is invented, not a real or recognisable individual. The scene illustrates a fictional situation; it is not evidence or a customer testimonial. Avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading, and any readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-independent-witness.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 2191985
+sha256 = "f3e5b5d025b704797f90210eeeac2733a127ba69db257193b2afa358d3fa53f5"
+
+[asset.alt]
+cs = "Žena kolem pětašedesáti let se šedivými vlasy sedí v křesle u okna s telefonem v klíně a klidně hledí do objektivu."
+en = "A woman in her mid-sixties with grey hair sits in an armchair by the window, a phone in her lap, looking calmly at the camera."
+
+[asset.caption]
+cs = "Svědkyně potvrdí, co ví, a sama nic nedostane. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "A witness confirms what she knows and receives nothing. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "An invented person, matching the reference set; no readable text, logo or screen content found."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-independent-witness-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 44824
+sha256 = "0c5fe9c122e28ca6ee7dad323fd2bdbb6c8e6c7d7fff1070b319ce4a0f0c49a9"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5921, y = 0.21 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-independent-witness-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 69118
+sha256 = "67962831f19d74d04d83180bfae599b05520e8a745755bcc1e9b8d9d42171401"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5921, y = 0.21 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-independent-witness-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 13042
+sha256 = "c0653aa8b712043c1b59e21061a314141a455d7b59d348e5fa8a03ecbb3adbf2"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.543, y = 0.2354 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-independent-witness-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 31864
+sha256 = "2cab53f9bcba01fe00789e599e9615a5e15e30d5c6533749b1e324e27e9c1234"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.543, y = 0.2354 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-independent-witness-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 9590
+sha256 = "2bc00684aa05f14c0d26b2bae54abc648f0fa80ab5b683b702eae4f3fd7a6435"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.66, y = 0.2102 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-independent-witness-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 15712
+sha256 = "4ef071c739c6e9e318bde90a3d2e9aa74aa68635db6373032b3cf6179a1bbfde"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.66, y = 0.2102 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-independent-witness-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 9476
+sha256 = "f2411b34053ad94220e065d4c2f3ab766f2f6cb3eaa9cda496b62a1c965181d9"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5747, y = 0.2627 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-independent-witness-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 24316
+sha256 = "ce3e241fca63e65d96c056545a6f5204094cd991f7ec4ba65b6a45f3ddf01e88"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5747, y = 0.2627 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-independent-witness-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 38588
+sha256 = "c3359bac14040ba5712aad83c3697f5e2ace04baed15bef7ae67e07b57264b03"
+crop = { x = 0.290668, y = 0, w = 0.595208, h = 0.998992 }
+focal = { x = 0.6205, y = 0.2102 }
+
+[[asset]]
+asset_id = "role-operator"
+entities = ["people-operator"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:42:26Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.66, y = 0.2 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-operator.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show one fictional woman in her late thirties with short dark hair and glasses, in a charcoal shirt, standing in a small, tidy back office beside a closed grey equipment cabinet with no logos, labels or screens. She holds a closed laptop under one arm and looks past the camera, matter-of-fact and attentive, as someone who keeps a service running without deciding what it does. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment, camera distance and restrained human tone: soft natural window daylight with at most one warm lamp, a muted slightly warm palette with navy or charcoal clothing as the dominant mass, lifted shadows, shallow depth of field with a recognisable but soft background, a medium shot at eye level, 16:10 landscape. Natural anatomy (five fingers on each hand, natural eyes and teeth) and a credible ordinary European environment. Compose for a 16:10 frame in which the main face sits slightly right of centre (about 60 % of the width, in the upper half) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter around the face at 320 px wide, and faded under text along its left edge. No readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface. The person is invented, not a real or recognisable individual. The scene illustrates a fictional situation; it is not evidence or a customer testimonial. Avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to avoid masked villains, hooded hackers, injuries, violence, tears, glamour, advertising smiles and dramatic colour grading, and any readable text, logos, brand marks, identifiable private information, visible screen content or fabricated application interface."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-operator.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 1823990
+sha256 = "0b8ad8eb0d296f7208c8d72a0ffd03614de8aef606c6bf913d838e4282a92e5a"
+
+[asset.alt]
+cs = "Žena kolem čtyřiceti let v brýlích stojí v malé kanceláři u zavřené skříně se zařízením a pod paží drží notebook."
+en = "A woman around forty in glasses stands in a small office beside a closed equipment cabinet, a laptop under her arm."
+
+[asset.caption]
+cs = "Provozovatelka plán hostuje, ale nerozhoduje o něm. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "The operator hosts the plan but does not decide. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "An invented person, matching the reference set; no readable text, logo or screen content found."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-operator-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 20818
+sha256 = "8d84d8d095f4412442aeff7c444c0ac980cef3a57daac311da68ae7b0eea2873"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5921, y = 0.2 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-operator-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 30740
+sha256 = "75f06021f8de43f291a5007cdfc7e7b097350919fa62a69ae9737e0adbb537ab"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.5921, y = 0.2 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-operator-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 8822
+sha256 = "4a9c0e4a58417e90857f837ff26908c07f3ea16449c03fbd4d62ee7bc3fa07d0"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.543, y = 0.2242 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-operator-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 15938
+sha256 = "bf4aa1f180bf27bfbaf3c61371d58aa995fb79fa145f6cf79b84d42e90d763cd"
+crop = { x = 0.25599, y = 0, w = 0.74401, h = 0.892137 }
+focal = { x = 0.543, y = 0.2242 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-operator-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 7866
+sha256 = "94504db055536c1b20fd3bbc6ab6b8d130d5b57e3b9a5682bef4dc827f410f83"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.66, y = 0.2002 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-operator-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 11112
+sha256 = "6c747e481f7dfa28f3a825b1ea18c990097bb8e0b280f1b0341790afbfd56b00"
+crop = { x = 0, y = 0, w = 1, h = 0.998992 }
+focal = { x = 0.66, y = 0.2002 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-operator-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 7398
+sha256 = "6c7df59090a5a1e70a39c2985d6f461c03e3d4f5dd4d7f1370556deaf8b55bcf"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5747, y = 0.2502 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-operator-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 12984
+sha256 = "90fa7e64e4f9ca388eb93f924f8499326fdbf585579d243f55a71cd9cceb78de"
+crop = { x = 0.200504, y = 0, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5747, y = 0.2502 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-operator-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 19212
+sha256 = "9745ae0ec17cbaa1af470e9f579e0e91cb80c62fd450a789336bb97c7c830f4c"
+crop = { x = 0.290668, y = 0, w = 0.595208, h = 0.998992 }
+focal = { x = 0.6205, y = 0.2002 }
+
+[[asset]]
+asset_id = "role-coordinator"
+entities = ["people-coordinator"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:42:28Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.7, y = 0.61 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-coordinator.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show a small, plain, fanless computer: a closed matte charcoal box with no logo, label, screen or cable clutter, one tiny soft green status light on its front, standing on a wooden shelf in an ordinary quiet study between a potted plant and a ceramic jar, in late-afternoon window light. It reads as a modest, independent machine that quietly keeps watch. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment and restrained tone (the references show people; this picture shows none): soft natural daylight with at most one warm lamp, a muted slightly warm palette with a charcoal or navy object as the dominant dark mass, lifted shadows, shallow depth of field with a recognisable but soft background, an eye-level camera at a conversational distance, 16:10 landscape, a credible ordinary European environment. Compose for a 16:10 frame in which the main subject sits slightly right of centre (about 60 % of the width) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter at 320 px wide, and faded under text along its left edge. No person anywhere: no figure, no face, no hands, no silhouette, reflection or shadow of a person. No readable text, labels, logos, brand marks, identifiable private information, screens or fabricated interfaces. The scene is an invented illustration, not evidence. Avoid anything dramatic, menacing or cinematic: no darkness for effect, no weapons, no broken locks, no dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to show no person, figure, hands, silhouette, reflection or shadow of a person, and to avoid readable text, labels, logos, brand marks, screens, fabricated interfaces, weapons, broken locks, darkness for effect and dramatic colour grading."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-coordinator.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 1716311
+sha256 = "d737490f3d87dfc694dd7e96bdb215ecb5257c1de3fa84e9b9cc0a1a78ec5c74"
+
+[asset.alt]
+cs = "Malý tmavý počítač bez obrazovky stojí na dřevěné poličce vedle květiny; svítí na něm jediná zelená kontrolka."
+en = "A small dark computer without a screen stands on a wooden shelf beside a plant, one green status light on."
+
+[asset.caption]
+cs = "Koordinátor je nezávislý počítač, ne člověk. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "The coordinator is an independent computer, not a person. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "No person anywhere in the frame, as the style contract requires for this role; no readable text or logo found (the book spines under the shelf carry faint marks that no served width makes readable)."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-coordinator-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 23198
+sha256 = "350ccd43a67dd764a0c1891a822662dcfc9d4f8c59e640b72564faff0eadfcf0"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.6401, y = 0.61 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-coordinator-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 35394
+sha256 = "7c80b9667ba4fceb02453b8bf5e5633c12ac27dcb0f70b3b7284b1e9ab2d1e4c"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.6401, y = 0.61 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-coordinator-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 9576
+sha256 = "edc2267028366aaf91f56ad614181c8a51a507703e9ef88ec74b345b63f8b6c4"
+crop = { x = 0.25599, y = 0.107863, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5968, y = 0.5628 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-coordinator-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 17158
+sha256 = "21ea10ee6d88311287503462f1636d437565faec3264f2bd7bd98d4cbfbfcdf5"
+crop = { x = 0.25599, y = 0.107863, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5968, y = 0.5628 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-coordinator-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 9062
+sha256 = "6861ad28e431a3301f37432164a23def8a7600c3623f400f27546c66482dcb29"
+crop = { x = 0, y = 0.001008, w = 1, h = 0.998992 }
+focal = { x = 0.7, y = 0.6096 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-coordinator-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 12812
+sha256 = "90e147a7eb599c7a1fd7b2c29fd9c50fde5c324182fc1b568e34e639b538c756"
+crop = { x = 0, y = 0.001008, w = 1, h = 0.998992 }
+focal = { x = 0.7, y = 0.6096 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-coordinator-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 8736
+sha256 = "a02b8a373965d59890d994b146c8832fd0b9127ef220653c8563193fd3d03d2c"
+crop = { x = 0.200504, y = 0.200605, w = 0.799496, h = 0.799395 }
+focal = { x = 0.6248, y = 0.5121 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-coordinator-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 15628
+sha256 = "542cdc5e33166267ff7a5847b7db54219641fa13fbbaa3f572af8bfefbe24c5c"
+crop = { x = 0.200504, y = 0.200605, w = 0.799496, h = 0.799395 }
+focal = { x = 0.6248, y = 0.5121 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-coordinator-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 19716
+sha256 = "7d5816c7b2d7bc7189705932ec72cedc6ef87d7f296befd3e18d61b4dd450dc6"
+crop = { x = 0.331021, y = 0.001008, w = 0.595208, h = 0.998992 }
+focal = { x = 0.6199, y = 0.6096 }
+
+[[asset]]
+asset_id = "role-adversary"
+entities = ["people-adversary"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "ready"
+created_at = "2026-12-19T05:43:00Z"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-living-alone.webp",
+]
+focal = { x = 0.68, y = 0.62 }
+prompt = "Use your image generation tool to create exactly one image from the description below, then save it as a PNG file named role-adversary.png in the current directory. Do nothing else: no other files, no edits, no commands beyond saving that image. Description: Show the closed front door of an ordinary apartment seen from the stairwell at dusk, a plain doormat in front of it, and the edge of a spare key just visible under the mat; cool evening light from a stairwell window and a faint warm glow under the door. The mood is quiet and slightly uneasy, a reminder of what someone else could reach, never threatening. Create an original photorealistic editorial photograph matching the four attached Grand Finale reference photographs in lighting, colour treatment and restrained tone (the references show people; this picture shows none): soft natural daylight with at most one warm lamp, a muted slightly warm palette with a charcoal or navy object as the dominant dark mass, lifted shadows, shallow depth of field with a recognisable but soft background, an eye-level camera at a conversational distance, 16:10 landscape, a credible ordinary European environment. Compose for a 16:10 frame in which the main subject sits slightly right of centre (about 60 % of the width) and the left third is calm, out-of-focus background without important detail, so that the picture can be shown whole at 640x400, cropped tighter at 320 px wide, and faded under text along its left edge. No person anywhere: no figure, no face, no hands, no silhouette, reflection or shadow of a person. No readable text, labels, logos, brand marks, identifiable private information, screens or fabricated interfaces. The scene is an invented illustration, not evidence. Avoid anything dramatic, menacing or cinematic: no darkness for effect, no weapons, no broken locks, no dramatic colour grading."
+negative = "Not a separate input: the prompt itself says to show no person, figure, hands, silhouette, reflection or shadow of a person, and to avoid readable text, labels, logos, brand marks, screens, fabricated interfaces, weapons, broken locks, darkness for effect and dramatic colour grading."
+
+[asset.provenance]
+tool = "codex-cli 0.177.4, codex exec with its image_generation feature"
+model = "not reported by the tool; the PNG carries a C2PA manifest naming gpt-image, and the agent that ran the tool was gpt-6-luna"
+seed = "not reported"
+session = "90751 (Claude Code); the codex run was --ephemeral"
+source = "the four references were attached as PNG conversions of the listed WebP files, scaled to 900 px wide (sips -Z 900)"
+
+[asset.master]
+path = "assets/photos/masters/role-adversary.png"
+mime = "image/png"
+width = 1586
+height = 992
+bytes = 2071825
+sha256 = "ca5716f226c9114a1a4d7ceacfd04c38b2ff5c633adb442fd04787cb59070fdf"
+
+[asset.alt]
+cs = "Zavřené dveře bytu na chodbě za soumraku; zpod rohožky před nimi vykukuje okraj náhradního klíče."
+en = "A closed flat door in a stairwell at dusk; the edge of a spare key shows from under the doormat in front of it."
+
+[asset.caption]
+cs = "Protivníka neukazujeme jako člověka, jen to, na co by mohl dosáhnout. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+en = "The adversary is never shown as a person, only what they could reach. An invented, illustrative scene; the photograph was made with AI."
+
+[asset.review]
+by = "Claude (session 90751): each master at 760 px, then hands, written surfaces, book spines and the key at full resolution on one detail sheet, and every served crop (card, detail, social) on a second sheet"
+at = "2026-12-19"
+checked = [
+  "anatomy",
+  "light",
+  "colour",
+  "text",
+  "logos",
+  "stereotype",
+  "tone",
+  "forbidden-motifs",
+  "distinct",
+  "crops",
+]
+verdict = "accepted"
+notes = "No person anywhere in the frame, as the style contract requires for this role; no readable text or logo found."
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-adversary-hero-960.webp"
+mime = "image/webp"
+width = 960
+height = 720
+bytes = 31716
+sha256 = "d9cc47502f39a0c06a8fc994ea91d3fa839fce0ab9144707d0901deb1acb7ccb"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.6161, y = 0.62 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "any"
+path = "site/static/img/role-adversary-hero-1280.webp"
+mime = "image/webp"
+width = 1280
+height = 960
+bytes = 52612
+sha256 = "87e1815ad1c782bd2de4d167625a65348657f1f6ab441ba7eb28242efae0c951"
+crop = { x = 0.166456, y = 0, w = 0.833544, h = 1 }
+focal = { x = 0.6161, y = 0.62 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-adversary-hero-phone-480.webp"
+mime = "image/webp"
+width = 480
+height = 360
+bytes = 8562
+sha256 = "26bb847eea68a99844edfea0839047180cc23206e7063cee0590e826b1ec0e90"
+crop = { x = 0.25599, y = 0.107863, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5699, y = 0.5741 }
+
+[[asset.variant]]
+slot = "hero"
+screen = "phone"
+path = "site/static/img/role-adversary-hero-phone-768.webp"
+mime = "image/webp"
+width = 768
+height = 576
+bytes = 22010
+sha256 = "61076addce86e7fdf12ad764b0a24701be740dc3cc2c8022fb94f7d45451cf14"
+crop = { x = 0.25599, y = 0.107863, w = 0.74401, h = 0.892137 }
+focal = { x = 0.5699, y = 0.5741 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-adversary-card-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 8098
+sha256 = "f3eab4bdca0028b2a72ce406aa5a8a56a157ee2b4f0c526554983217faf9b0e3"
+crop = { x = 0, y = 0.001008, w = 1, h = 0.998992 }
+focal = { x = 0.68, y = 0.6196 }
+
+[[asset.variant]]
+slot = "card"
+screen = "any"
+path = "site/static/img/role-adversary-card-640.webp"
+mime = "image/webp"
+width = 640
+height = 400
+bytes = 12318
+sha256 = "61b76e4898180a43082ceb68b9a5b8c28f2c74b2c528481dd52c8380bb821ad0"
+crop = { x = 0, y = 0.001008, w = 1, h = 0.998992 }
+focal = { x = 0.68, y = 0.6196 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-adversary-detail-480.webp"
+mime = "image/webp"
+width = 480
+height = 300
+bytes = 7178
+sha256 = "5a783589772a8456d966576baee1c16caf68a8803b28ef2b0730ec150dd328e7"
+crop = { x = 0.200504, y = 0.200605, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5997, y = 0.5246 }
+
+[[asset.variant]]
+slot = "detail"
+screen = "any"
+path = "site/static/img/role-adversary-detail-768.webp"
+mime = "image/webp"
+width = 768
+height = 480
+bytes = 18376
+sha256 = "54452677dbbfb786afc5de584db344745500f5db79783b302417a2e858a2b2a1"
+crop = { x = 0.200504, y = 0.200605, w = 0.799496, h = 0.799395 }
+focal = { x = 0.5997, y = 0.5246 }
+
+[[asset.variant]]
+slot = "social"
+screen = "any"
+path = "site/static/img/role-adversary-social-600.webp"
+mime = "image/webp"
+width = 600
+height = 630
+bytes = 22934
+sha256 = "d582537a2414ee53260e66ff3bb6352328d6db4f12c3c711d59a0a1be97127f1"
+crop = { x = 0.310845, y = 0.001008, w = 0.595208, h = 0.998992 }
+focal = { x = 0.6202, y = 0.6196 }

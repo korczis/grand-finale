@@ -1,0 +1,33 @@
+id: "I0307"
+milestone: "M020"
+title: "Connector sms-check-in: SMS check-in through the contract"
+slug: "connector-sms-check-in"
+priority: "p1"
+profile: "implementation"
+parallel_safe: true
+objective: "SMS check-in (detection, channels, transport, sensitivity low) runs through the connector contract as a deliberate reply with the code of this challenge (Evidence::Response, proof code); a delivery receipt is Evidence::Activity, carried by an SMS gateway's signed webhook, emulated locally, with every interface derived from the registry."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Source: registry/connectors/detection-channels.toml:106; engine adapter channel.sms.gateway (registered); simulated_by channel.sms.simulated, evidence.response."
+scope:
+  - "crates/"
+  - "registry/connectors/"
+  - "fixtures/"
+  - "tests/"
+  - "site/"
+depends_on: ["I0300"]
+acceptance_criteria:
+  - "Descriptor: id sms-check-in, role transport (inbound), aliases potvrzeni-sms, contract version, config schema and limits, registered once and loaded under every alias"
+  - "Meaning: a deliberate reply with the code of this challenge (Evidence::Response, proof code); a delivery receipt is Evidence::Activity"
+  - "Transport: an SMS gateway's signed webhook, emulated locally; the test configuration is proven to reach the emulator, never a provider"
+  - "Failure: validation, denied, transient, permanent, unavailable, rate limited, timed out and unknown outcome each have a test, and an unknown outcome is held, never retried blindly"
+  - "Inbound: replay, duplicate, other cycle, other purpose, late, expired, revoked and an unreliable sender clock are refused or held, and routine activity never counts as a confirmation"
+  - "Contract suite, unit, property and integration tests run every line and branch it adds, with the denominator recorded"
+  - "Lean: the obligations it instantiates are named and bound to the Rust transition by a shared trace"
+  - "Surfaces: CLI, API, MCP, WebMCP, editor palette and its documentation page show it from the registry, and a scenario uses it"
+  - "Verification: simulated, emulated, sandbox and live are recorded separately; live stays open without the owner's authorization"
+validation:
+  - "cargo test --workspace"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

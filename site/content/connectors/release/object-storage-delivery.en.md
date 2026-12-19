@@ -148,6 +148,15 @@ image = "gen/audience-station.svg"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
+[extra.contract]
+issue = "I0345"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

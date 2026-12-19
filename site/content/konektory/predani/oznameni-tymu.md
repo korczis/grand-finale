@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-team-notification.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "team-notification"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
@@ -134,6 +134,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"
