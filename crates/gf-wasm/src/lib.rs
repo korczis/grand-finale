@@ -30,6 +30,11 @@
 //! - `{"op": "geo_from_geojson", "geojson": {...}}`: `{"geofences", "problems"}`.
 //!
 //! Every response is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`.
+//!
+//! [`OPERATIONS`] lists every operation with its class ([`OpClass`]). The dispatcher runs that
+//! table and the site's generator reads it, so a public tool can only bind an operation that
+//! exists and that reads or simulates; one that signs with a test key never reaches a tool
+//! (ADR 0025).
 
 use gf_engine::adapters::REGISTRY;
 use gf_engine::eval::evaluate;
@@ -74,51 +79,52 @@ fn problem(p: Problem) -> String {
     format!("{}: {}", p.code, p.message)
 }
 
-fn safety(op: &str, req: &Value) -> Result<Value, String> {
-    match op {
-        "safety_validate" => {
-            let s = field!(req, "session", SafetySession);
-            let problems = s.validate();
-            Ok(json!({"ok": problems.is_empty(), "digest": s.digest(), "problems": problems}))
-        }
-        "safety_sign_test" => {
-            let s = field!(req, "session", SafetySession);
-            let by = req.get("by").and_then(Value::as_str).ok_or("missing by")?;
-            Ok(serde_json::to_value(approve(s, by, &test_signing_key(by))).unwrap())
-        }
-        "safety_simulate" => {
-            let s = field!(req, "session", SafetySession);
-            let sc = field!(req, "scenario", SafetyScenario);
-            Ok(serde_json::to_value(simulate(&s, &sc).map_err(problem)?).unwrap())
-        }
-        "geo_sign_test" => {
-            let o = field!(req, "observation", GeoObservation);
-            let key = test_signing_key(&o.observer);
-            Ok(serde_json::to_value(o.signed(&key)).unwrap())
-        }
-        "geo_evaluate" => {
-            let s = field!(req, "session", SafetySession);
-            let entries = field!(req, "entries", Vec<GeoEntry>);
-            let now = req
-                .get("now")
-                .and_then(Value::as_str)
-                .ok_or("missing now")?;
-            let trace = geo_evaluate(&s, &entries, now).map_err(problem)?;
-            Ok(serde_json::to_value(trace).unwrap())
-        }
-        "geo_to_geojson" => {
-            let fences = field!(req, "geofences", Vec<Geofence>);
-            Ok(fences_to_geojson(&fences))
-        }
-        "geo_from_geojson" => {
-            let geojson = field!(req, "geojson", Value);
-            let fences = fences_from_geojson(&geojson).map_err(problem)?;
-            let mut problems = Vec::new();
-            check_fences(&fences, "geofences", &mut problems);
-            Ok(json!({"geofences": fences, "problems": problems}))
-        }
-        _ => Err(format!("unknown op '{op}'")),
-    }
+fn safety_validate(req: &Value) -> Result<Value, String> {
+    let s = field!(req, "session", SafetySession);
+    let problems = s.validate();
+    Ok(json!({"ok": problems.is_empty(), "digest": s.digest(), "problems": problems}))
+}
+
+fn safety_sign_test(req: &Value) -> Result<Value, String> {
+    let s = field!(req, "session", SafetySession);
+    let by = req.get("by").and_then(Value::as_str).ok_or("missing by")?;
+    Ok(serde_json::to_value(approve(s, by, &test_signing_key(by))).unwrap())
+}
+
+fn safety_simulate(req: &Value) -> Result<Value, String> {
+    let s = field!(req, "session", SafetySession);
+    let sc = field!(req, "scenario", SafetyScenario);
+    Ok(serde_json::to_value(simulate(&s, &sc).map_err(problem)?).unwrap())
+}
+
+fn geo_sign_test(req: &Value) -> Result<Value, String> {
+    let o = field!(req, "observation", GeoObservation);
+    let key = test_signing_key(&o.observer);
+    Ok(serde_json::to_value(o.signed(&key)).unwrap())
+}
+
+fn geo_evaluate_op(req: &Value) -> Result<Value, String> {
+    let s = field!(req, "session", SafetySession);
+    let entries = field!(req, "entries", Vec<GeoEntry>);
+    let now = req
+        .get("now")
+        .and_then(Value::as_str)
+        .ok_or("missing now")?;
+    let trace = geo_evaluate(&s, &entries, now).map_err(problem)?;
+    Ok(serde_json::to_value(trace).unwrap())
+}
+
+fn geo_to_geojson(req: &Value) -> Result<Value, String> {
+    let fences = field!(req, "geofences", Vec<Geofence>);
+    Ok(fences_to_geojson(&fences))
+}
+
+fn geo_from_geojson(req: &Value) -> Result<Value, String> {
+    let geojson = field!(req, "geojson", Value);
+    let fences = fences_from_geojson(&geojson).map_err(problem)?;
+    let mut problems = Vec::new();
+    check_fences(&fences, "geofences", &mut problems);
+    Ok(json!({"geofences": fences, "problems": problems}))
 }
 
 /// The request's plan, when the engine can read it, with the validator's report either way.
@@ -170,111 +176,198 @@ fn worded(
     }
 }
 
-fn dispatch(req: &Value) -> Result<Value, String> {
-    match req.get("op").and_then(Value::as_str) {
-        Some("version") => Ok(json!({"abi": ABI_VERSION, "engine": env!("CARGO_PKG_VERSION")})),
-        Some("validate") => {
-            // A plan the engine cannot read is a finding too: the report names it.
-            let (_, r) = report_of(req)?;
-            Ok(serde_json::to_value(r).unwrap())
-        }
-        Some("sign_test") => {
-            let (p, _) = plan_of(req)?;
-            let key = test_signing_key(&p.principal.verifier);
-            Ok(serde_json::to_value(authorize(p, &key)).unwrap())
-        }
-        Some("simulate") => {
-            let (p, r) = plan_of(req)?;
-            if !r.ok {
-                return Err(format!(
-                    "invalid plan: {}",
-                    r.errors
-                        .iter()
-                        .map(|e| e.code.clone())
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ));
-            }
-            let s = match req.get("scenario") {
-                Some(Value::String(s)) => s.clone(),
-                Some(v) => v.to_string(),
-                None => return Err("missing scenario".into()),
-            };
-            let s = parse_scenario(&s)?;
-            let result = match req.get("until").and_then(Value::as_str) {
-                Some(u) => {
-                    let first = match &p.schedule().ok_or("no schedule")?.spec {
-                        NodeSpec::Schedule { first, .. } => {
-                            parse_instant(first).map_err(|e| e.0)?
-                        }
-                        _ => unreachable!(),
-                    };
-                    run_until(&p, &s, first + parse_span(u).map_err(|e| e.0)?)
-                }
-                None => run(&p, &s),
-            };
-            Ok(serde_json::to_value(result).unwrap())
-        }
-        Some("statement") => {
-            let (p, _) = plan_of(req)?;
-            let digest = plan_digest(&p);
-            let (signer, st) = match req.get("evidence") {
-                None => (
-                    p.principal.verifier.clone(),
-                    plan_statement(&p.id, p.revision, &digest),
-                ),
-                Some(_) => field!(req, "evidence", Evidence)
-                    .statement(&p, &digest)
-                    .ok_or("nobody signs this evidence")?,
-            };
-            let text = to_canonical(&st).map_err(|e| format!("statement: {e:?}"))?;
-            Ok(json!({"signer": signer, "digest": digest, "text": text}))
-        }
-        Some("evaluate") => {
-            let (p, _) = plan_of(req)?;
-            let log = field!(req, "log", Vec<LogEntry>);
-            let now = req
-                .get("now")
-                .and_then(Value::as_str)
-                .ok_or("missing now")?;
-            let now = parse_instant(now).map_err(|e| e.0)?;
-            Ok(serde_json::to_value(evaluate(&p, &log, now)).unwrap())
-        }
-        Some("project") => {
-            let (p, _) = plan_of(req)?;
-            let source = format!("{}.plan.json", p.id);
-            worded(req, |ui| project(&p, &plan_digest(&p), &source, ui))
-        }
-        Some("describe") => {
-            let (p, r) = plan_of(req)?;
-            worded(req, |ui| describe(&p, &r, &ui))
-        }
-        Some("registry") => {
-            Ok(json!({"node_kinds": NODE_KINDS, "adapters": REGISTRY, "limits": LIMITS}))
-        }
-        Some("connectors") => Ok(gf_connect::surface::list()),
-        Some("connector") => {
-            let name = req.get("id").and_then(Value::as_str).ok_or("missing id")?;
-            gf_connect::surface::describe(name).map_err(|e| e.to_string())
-        }
-        Some("binding_check") => {
-            let (p, _) = plan_of(req)?;
-            let b = req.get("binding").ok_or("missing binding")?;
-            let b: gf_connect::binding::Binding =
-                serde_json::from_value(b.clone()).map_err(|e| format!("binding: {e}"))?;
-            Ok(gf_connect::surface::check_binding(&p, &b))
-        }
-        Some("test_public_key") => {
-            let v = req
-                .get("verifier")
-                .and_then(Value::as_str)
-                .ok_or("missing verifier")?;
-            Ok(json!(test_public_key(v)))
-        }
-        Some(op) if op.starts_with("safety_") || op.starts_with("geo_") => safety(op, req),
-        Some(op) => Err(format!("unknown op '{op}'")),
-        None => Err("missing op".into()),
+fn version(_: &Value) -> Result<Value, String> {
+    Ok(json!({"abi": ABI_VERSION, "engine": env!("CARGO_PKG_VERSION")}))
+}
+
+fn validate(req: &Value) -> Result<Value, String> {
+    // A plan the engine cannot read is a finding too: the report names it.
+    let (_, r) = report_of(req)?;
+    Ok(serde_json::to_value(r).unwrap())
+}
+
+fn sign_test(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let key = test_signing_key(&p.principal.verifier);
+    Ok(serde_json::to_value(authorize(p, &key)).unwrap())
+}
+
+fn simulate_op(req: &Value) -> Result<Value, String> {
+    let (p, r) = plan_of(req)?;
+    if !r.ok {
+        return Err(format!(
+            "invalid plan: {}",
+            r.errors
+                .iter()
+                .map(|e| e.code.clone())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
     }
+    let s = match req.get("scenario") {
+        Some(Value::String(s)) => s.clone(),
+        Some(v) => v.to_string(),
+        None => return Err("missing scenario".into()),
+    };
+    let s = parse_scenario(&s)?;
+    let result = match req.get("until").and_then(Value::as_str) {
+        Some(u) => {
+            let first = match &p.schedule().ok_or("no schedule")?.spec {
+                NodeSpec::Schedule { first, .. } => parse_instant(first).map_err(|e| e.0)?,
+                _ => unreachable!(),
+            };
+            run_until(&p, &s, first + parse_span(u).map_err(|e| e.0)?)
+        }
+        None => run(&p, &s),
+    };
+    Ok(serde_json::to_value(result).unwrap())
+}
+
+fn statement(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let digest = plan_digest(&p);
+    let (signer, st) = match req.get("evidence") {
+        None => (
+            p.principal.verifier.clone(),
+            plan_statement(&p.id, p.revision, &digest),
+        ),
+        Some(_) => field!(req, "evidence", Evidence)
+            .statement(&p, &digest)
+            .ok_or("nobody signs this evidence")?,
+    };
+    let text = to_canonical(&st).map_err(|e| format!("statement: {e:?}"))?;
+    Ok(json!({"signer": signer, "digest": digest, "text": text}))
+}
+
+fn evaluate_op(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let log = field!(req, "log", Vec<LogEntry>);
+    let now = req
+        .get("now")
+        .and_then(Value::as_str)
+        .ok_or("missing now")?;
+    let now = parse_instant(now).map_err(|e| e.0)?;
+    Ok(serde_json::to_value(evaluate(&p, &log, now)).unwrap())
+}
+
+fn project_op(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let source = format!("{}.plan.json", p.id);
+    worded(req, |ui| project(&p, &plan_digest(&p), &source, ui))
+}
+
+fn describe_op(req: &Value) -> Result<Value, String> {
+    let (p, r) = plan_of(req)?;
+    worded(req, |ui| describe(&p, &r, &ui))
+}
+
+fn registry(_: &Value) -> Result<Value, String> {
+    Ok(json!({"node_kinds": NODE_KINDS, "adapters": REGISTRY, "limits": LIMITS}))
+}
+
+fn connectors(_: &Value) -> Result<Value, String> {
+    Ok(gf_connect::surface::list())
+}
+
+fn connector(req: &Value) -> Result<Value, String> {
+    let name = req.get("id").and_then(Value::as_str).ok_or("missing id")?;
+    gf_connect::surface::describe(name).map_err(|e| e.to_string())
+}
+
+fn binding_check(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let b = req.get("binding").ok_or("missing binding")?;
+    let b: gf_connect::binding::Binding =
+        serde_json::from_value(b.clone()).map_err(|e| format!("binding: {e}"))?;
+    Ok(gf_connect::surface::check_binding(&p, &b))
+}
+
+fn test_public_key_op(req: &Value) -> Result<Value, String> {
+    let v = req
+        .get("verifier")
+        .and_then(Value::as_str)
+        .ok_or("missing verifier")?;
+    Ok(json!(test_public_key(v)))
+}
+
+/// What an operation may be used for, and so where it may be offered (ADR 0025).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OpClass {
+    /// Reads its request and answers; it holds and uses no key.
+    Read,
+    /// Runs the engine over a plan and a scenario, a log or a track at an explicit time.
+    Simulate,
+    /// Signs with a published test key or hands one out: for the editor and the simulator only,
+    /// never for an assistant's tool. ADR 0025 also names a class `sign`, for a real key; this
+    /// engine holds none, so no operation has it.
+    TestSign,
+}
+
+impl OpClass {
+    /// The class's name in the generated registry.
+    pub fn name(self) -> &'static str {
+        match self {
+            OpClass::Read => "read",
+            OpClass::Simulate => "simulate",
+            OpClass::TestSign => "test_sign",
+        }
+    }
+
+    /// Whether a public tool may ask for an operation of this class.
+    pub fn public(self) -> bool {
+        self != OpClass::TestSign
+    }
+}
+
+/// One operation [`call`] answers.
+pub struct Operation {
+    pub name: &'static str,
+    pub class: OpClass,
+    run: fn(&Value) -> Result<Value, String>,
+}
+
+/// Every operation [`call`] answers, with its class: the one table the dispatcher runs and the
+/// generator reads, so a public tool can only bind an operation that exists and may be public.
+pub const OPERATIONS: &[Operation] = &[
+    op("version", OpClass::Read, version),
+    op("validate", OpClass::Read, validate),
+    op("sign_test", OpClass::TestSign, sign_test),
+    op("simulate", OpClass::Simulate, simulate_op),
+    op("statement", OpClass::Read, statement),
+    op("evaluate", OpClass::Simulate, evaluate_op),
+    op("project", OpClass::Read, project_op),
+    op("describe", OpClass::Read, describe_op),
+    op("registry", OpClass::Read, registry),
+    op("connectors", OpClass::Read, connectors),
+    op("connector", OpClass::Read, connector),
+    op("binding_check", OpClass::Read, binding_check),
+    op("test_public_key", OpClass::TestSign, test_public_key_op),
+    op("safety_validate", OpClass::Read, safety_validate),
+    op("safety_sign_test", OpClass::TestSign, safety_sign_test),
+    op("safety_simulate", OpClass::Simulate, safety_simulate),
+    op("geo_sign_test", OpClass::TestSign, geo_sign_test),
+    op("geo_evaluate", OpClass::Simulate, geo_evaluate_op),
+    op("geo_to_geojson", OpClass::Read, geo_to_geojson),
+    op("geo_from_geojson", OpClass::Read, geo_from_geojson),
+];
+
+const fn op(
+    name: &'static str,
+    class: OpClass,
+    run: fn(&Value) -> Result<Value, String>,
+) -> Operation {
+    Operation { name, class, run }
+}
+
+/// The operation a name stands for.
+pub fn operation(name: &str) -> Option<&'static Operation> {
+    OPERATIONS.iter().find(|o| o.name == name)
+}
+
+fn dispatch(req: &Value) -> Result<Value, String> {
+    let name = req.get("op").and_then(Value::as_str).ok_or("missing op")?;
+    let op = operation(name).ok_or_else(|| format!("unknown op '{name}'"))?;
+    (op.run)(req)
 }
 
 /// The one entry point, native or wasm.
@@ -322,6 +415,31 @@ pub unsafe extern "C" fn gf_call(ptr: *const u8, len: usize) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The table is the dispatcher: every operation it lists answers (with its own refusal of an
+    /// empty request, never "unknown op"), each name is listed once, and an operation whose name
+    /// names a key or a signature is never one a public tool may ask for.
+    #[test]
+    fn every_operation_is_listed_once_with_its_class() {
+        let mut names = BTreeSet::new();
+        for o in OPERATIONS {
+            assert!(names.insert(o.name), "{} is listed twice", o.name);
+            let v: Value = serde_json::from_str(&call(&json!({"op": o.name}).to_string())).unwrap();
+            let said = v["error"].as_str().unwrap_or("");
+            assert!(!said.contains("unknown op"), "{}: {said}", o.name);
+            let keyed = o.name.contains("sign") || o.name.contains("key");
+            assert_eq!(o.class.public(), !keyed, "{}", o.name);
+            assert_eq!(operation(o.name).map(|x| x.class), Some(o.class));
+        }
+        let classes: BTreeSet<&str> = OPERATIONS.iter().map(|o| o.class.name()).collect();
+        assert_eq!(
+            classes,
+            ["read", "simulate", "test_sign"].into_iter().collect()
+        );
+        assert!(operation("nope").is_none());
+        let v: Value = serde_json::from_str(&call(r#"{"op": 7}"#)).unwrap();
+        assert_eq!(v["error"], "missing op");
+    }
 
     #[test]
     fn ops() {

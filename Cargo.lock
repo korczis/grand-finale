@@ -1135,6 +1135,7 @@ dependencies = [
  "gf-connect",
  "gf-engine",
  "gf-model",
+ "gf-wasm",
  "schemars",
  "serde",
  "serde_json",

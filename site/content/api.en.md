@@ -253,6 +253,29 @@ path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
 [[extra.tools]]
+description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
+id = "gf.plan.validate_plan"
+name = "validate_plan"
+title = "Check a plan"
+version = 1
+
+[extra.tools.example]
+plan = "{}"
+
+[[extra.tools.params]]
+help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+required = true
+type = "plan"
+value = "{}"
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
 description = "Lists every entry of one kind (rules or connectors, say) with its title, description and the address of its page."
 name = "list_entities"
 title = "List the entries"
@@ -535,27 +558,6 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
-description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
-name = "validate_plan"
-title = "Check a plan"
-
-[extra.tools.example]
-plan = "{}"
-
-[[extra.tools.params]]
-help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
-label = "Plan (JSON)"
-max_length = 200000
-name = "plan"
-options = []
-required = true
-type = "plan"
-value = "{}"
-
-[extra.tools.types]
-plan = "plan"
-
-[[extra.tools]]
 description = "Runs one of the sample scenarios through the real engine. Returns how it ended, what the plan would do (simulated) and the digest of the run, which must equal the command line's. Nothing is sent anywhere."
 name = "simulate_scenario"
 title = "Run a scenario"
@@ -798,8 +800,10 @@ scenario = "string"
 [extra.words]
 any = "not chosen"
 call = "The call (JSON)"
+capability = "Capability"
 console = "Try the tools"
 console_text = "Each form calls exactly the tool an assistant gets. Everything runs in your browser, and every result is checked against the schema its tool promises; a broken one shows as a defect of the tool, not as an answer."
+contract_version = "contract version"
 differs = "The digest of the run differs from the one computed when the site was built."
 endpoints = "What the API holds"
 endpoints_text = "Every kind has a list and one document per entry in it. The counts are computed when the site is built."

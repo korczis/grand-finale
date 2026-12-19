@@ -1,15 +1,19 @@
-# The public tools and the page that explains them (I0065, I0080): one record per tool, read by
-# xtask/src/api.rs, which writes api/v1/<lang>/tools.json. The browser (WebMCP), the console on
-# the page and the MCP server (scripts/mcp-server.mjs) all read that file and run the same code
-# (site/static/js/gf-tools.js), so a tool exists on all three or on none.
+# The API page's words and the kinds the API publishes (I0065, I0080), read by xtask/src/api.rs.
 #
-# A tool only reads. `engine` lists the engine operations it may ask for, and the generator accepts
-# `validate` and `simulate` only; a tool that could release, sign, send or hand out a key is refused
-# by its name, its parameters or its operations (rule project.public-data-has-an-api).
+# The public tools are capabilities (ADR 0025): each is declared once in its module's contract file
+# under registry/capabilities/, composed by registry/capabilities.toml, and implemented by the export
+# of the same name in site/static/js/capabilities/<module>.js. The records below have not moved yet
+# (I0480 moves them all); their handlers are still in site/static/js/gf-tools.js.
+#
+# A tool only reads. `engine` lists the engine operations it may ask for, and the compiler accepts
+# only an operation the engine's own table (crates/gf-wasm OPERATIONS) classes as reading or
+# simulating; a tool that could release, sign, send or hand out a key is refused by its name, its
+# parameters or its operations (rule project.public-data-has-an-api).
 #
 # A parameter's `fill` takes its allowed values from the site: kinds, langs or scenarios.
-# `output` is the JSON Schema of the result. scripts/tool-outputs.mjs compiles it into
-# site/static/js/gen/tool-outputs.js, and gf-tools.js refuses a result outside it (I0471).
+# `output` is the JSON Schema of the result, the normative contract. scripts/tool-outputs.mjs
+# compiles it into site/static/js/gen/tool-outputs.js, and gf-tools.js refuses a result outside it
+# (I0471).
 
 [[tool]]
 name = "list_entities"
@@ -155,43 +159,6 @@ cs.label = "Jazyk"
 en.label = "Language"
 cs.help = "Jazyk textů; bez volby jazyk stránky."
 en.help = "The language of the texts; the page's own when left out."
-
-[[tool]]
-name = "validate_plan"
-engine = ["validate"]
-untrusted = true
-example = { plan = "{}" }
-cs.title = "Zkontrolovat plán"
-en.title = "Check a plan"
-cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
-en.description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
-output = '''
-{"type": "object", "required": ["ok", "digest", "authorization", "errors", "warnings", "soonest"], "additionalProperties": false,
- "properties": {
-  "ok": {"type": "boolean"}, "digest": {"type": ["string", "null"]},
-  "authorization": {"enum": ["valid", "missing", "invalid"]},
-  "errors": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
-  "warnings": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
-  "soonest": {"type": "array", "description": "For each effect, the least time after a due challenge: a lower bound, never a forecast.",
-   "items": {"type": "object", "required": ["action", "at_least", "route", "second_opinion"], "additionalProperties": false, "properties": {
-    "action": {"type": "string"}, "at_least": {"type": "string"},
-    "route": {"type": "array", "items": {"type": "object", "required": ["node", "at_least"], "additionalProperties": false,
-     "properties": {"node": {"type": "string"}, "on": {"type": "string"}, "at_least": {"type": "string"}}}},
-    "second_opinion": {"type": "object", "required": ["tool", "arguments"], "additionalProperties": false, "description": "The same question for AlgoGlyph's MCP server; its `cost` is in seconds.",
-     "properties": {"tool": {"const": "algoglyph_graph_dijkstra"}, "arguments": {"type": "object"}}}}}}},
- "$defs": {"issue": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
-  "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}
-'''
-
-[[tool.param]]
-name = "plan"
-type = "plan"
-required = true
-max_length = 200000
-cs.label = "Plán (JSON)"
-en.label = "Plan (JSON)"
-cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
-en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
 
 [[tool]]
 name = "simulate_scenario"
@@ -429,6 +396,10 @@ cs.example = "Ukázka"
 en.example = "Example"
 cs.console = "Vyzkoušej nástroje"
 en.console = "Try the tools"
+cs.capability = "Schopnost"
+en.capability = "Capability"
+cs.contract_version = "verze smlouvy"
+en.contract_version = "contract version"
 cs.console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči a každý výsledek se kontroluje proti schématu, které jeho nástroj slibuje; vadný se ukáže jako chyba nástroje, ne jako odpověď."
 en.console_text = "Each form calls exactly the tool an assistant gets. Everything runs in your browser, and every result is checked against the schema its tool promises; a broken one shows as a defect of the tool, not as an answer."
 cs.no_script = "Bez JavaScriptu nástroje nespustíš; soubory JSON výše fungují dál."

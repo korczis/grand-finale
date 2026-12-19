@@ -1,8 +1,12 @@
-// The public tools (rule project.public-data-has-an-api). registry/tools.toml declares them, the
-// generator writes api/v1/<lang>/tools.json, and this one module runs them: for WebMCP, for the
-// console on the API page and for the MCP server in Node. It holds no address, key or network call
-// of its own: the caller hands it `read(path)` for the site's public JSON and `engine()` for the
-// simulator, and each tool gets only the paths below and the engine operations its record declares.
+// The public tools (rule project.public-data-has-an-api). They are capabilities (ADR 0025): each
+// is declared once in its module under registry/capabilities/, the generator compiles them into
+// api/v1/<lang>/tools.json, and its handler is the export of the same name in
+// capabilities/<module>.js, composed by gen/capabilities.js. This one module runs them: for WebMCP,
+// for the console on the API page and for the MCP server in Node, each offering exactly what the
+// registry exposes on it. It holds no address, key or network call of its own: the caller hands it
+// `read(path)` for the site's public JSON and `engine()` for the simulator, and each tool gets only
+// the paths below and the engine operations its record declares.
+import { MODULES } from './gen/capabilities.js';
 
 // A refusal the caller can act on, as opposed to a defect.
 export class ToolError extends Error {}
@@ -79,14 +83,15 @@ async function playScenario(id, until, { read, ask }) {
 
 const item = async (kind, id, lang, read) => (await read(`api/v1/${lang}/${kind}/index.json`)).items.find((i) => i.id === id);
 
-const HANDLERS = {
+// The handlers not yet moved into their modules (I0480).
+const UNMOVED = {
   async list_entities({ kind, lang }, { read }) {
     const { count, items } = await read(`api/v1/${lang}/${kind}/index.json`);
     return { kind, lang, count, items };
   },
 
-  async get_entity({ kind, id, lang }, { read }) {
-    if (!await item(kind, id, lang, read)) throw new ToolError(`there is no '${id}' among ${kind}; list_entities gives their ids`);
+  async get_entity({ kind, id, lang }, { read, refuse }) {
+    if (!await item(kind, id, lang, read)) refuse(`there is no '${id}' among ${kind}; list_entities gives their ids`);
     return read(`api/v1/${lang}/${kind}/${id}.json`);
   },
 
@@ -98,26 +103,6 @@ const HANDLERS = {
       && words.every((w) => plain(`${i.title} ${i.description} ${i.id}`).includes(w)));
     const ranked = [...found.filter(inTitle), ...found.filter((i) => !inTitle(i))];
     return { query, lang, count: found.length, items: ranked.slice(0, limit) };
-  },
-
-  async validate_plan({ plan }, { ask }) {
-    const r = await ask('validate', { plan });
-    const issues = (list) => list.map(({ code, path, message }) => ({ code, path, message }));
-    const { soonest, waits } = r.inferred;
-    // The same question in the form AlgoGlyph's own server reads: a client that has it connected
-    // can ask there and compare. Nothing is called from here.
-    const question = ({ action, route }) => ({
-      tool: 'algoglyph_graph_dijkstra',
-      arguments: { input: { kind: 'graph', graph: { edges: waits } }, params: { start: route[0].node, target: action } },
-    });
-    return {
-      ok: r.ok,
-      digest: r.digest,
-      authorization: r.authorization.state,
-      errors: issues(r.errors),
-      warnings: issues(r.warnings),
-      soonest: soonest.map((s) => ({ ...s, second_opinion: question(s) })),
-    };
   },
 
   async simulate_scenario({ scenario, until, lang }, ctx) {
@@ -139,7 +124,7 @@ const HANDLERS = {
 
   async explain_run({ scenario, lang }, ctx) {
     const { trace, same } = await playScenario(scenario, '', ctx);
-    if (!same) throw new ToolError(`the run of ${scenario} differs from the explained one (${trace.trace_digest}), so its explanation does not apply`);
+    if (!same) ctx.refuse(`the run of ${scenario} differs from the explained one (${trace.trace_digest}), so its explanation does not apply`);
     const [told, shown, rules] = await Promise.all([
       ctx.read(`gen/cases/${scenario}.${lang}.json`),
       item('scenarios', scenario, lang, ctx.read),
@@ -156,15 +141,26 @@ const HANDLERS = {
   },
 };
 
-// The tools of one tools.json, ready to call. Every declared tool has its code and every piece of
-// code is declared, or nothing is offered at all.
-export function toolbox({ registry, read, engine }) {
+// Every handler by its capability's name: the composed modules' exports, then the unmoved ones.
+const handlersOf = (modules) => Object.assign({}, ...Object.values(modules), UNMOVED);
+
+// Whether the registry offers a tool on a surface. A record not yet moved into a module carries no
+// exposure and is offered on every surface, as before (I0480 moves them all).
+const offeredOn = (tool, surface) => !tool.exposure || tool.exposure.includes(surface);
+
+// The tools of one tools.json offered on one surface (`console`, `webmcp` or `mcp`), ready to call.
+// Every declared tool has its code and every piece of code is declared, or nothing is offered at
+// all. `modules` is the composition, given by the tests; a new capability changes no line here.
+export function toolbox({ registry, read, engine, surface, modules = MODULES }) {
+  if (!['console', 'webmcp', 'mcp'].includes(surface)) throw new Error(`gf-tools: no surface '${surface}'`);
+  const HANDLERS = handlersOf(modules);
   const declared = registry.tools.map((t) => t.name).sort().join(' ');
   const written = Object.keys(HANDLERS).sort().join(' ');
   if (declared !== written) throw new Error(`gf-tools: declared tools (${declared}) are not the written ones (${written})`);
+  const tools = registry.tools.filter((t) => offeredOn(t, surface));
   const call = async (name, args = {}, { signal } = {}) => {
-    const tool = registry.tools.find((t) => t.name === name);
-    if (!tool) throw new ToolError(`there is no tool '${name}'`);
+    const tool = tools.find((t) => t.name === name);
+    if (!tool) throw new ToolError(`there is no tool '${name}' here`);
     const wrong = problems(tool.inputSchema, args);
     if (wrong.length) throw new ToolError(wrong.join('; '));
     signal?.throwIfAborted();
@@ -177,11 +173,12 @@ export function toolbox({ registry, read, engine }) {
         if (!tool.engine.includes(op)) throw new Error(`gf-tools: ${name} may not ask the engine to ${op}`);
         return (await engine())({ op, ...request });
       },
+      refuse: (message) => { throw new ToolError(message); },
     });
     signal?.throwIfAborted();
     const broken = await outputProblem(tool, result);
     if (broken) throw new ContractError(broken);
     return result;
   };
-  return { tools: registry.tools, call };
+  return { tools, call };
 }

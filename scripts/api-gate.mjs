@@ -22,7 +22,6 @@ import { readRecords, textOf } from './page-inventory.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['cs', 'en'];
-const ENGINE = new Set(['validate', 'simulate']);
 export const REFUSED = /^(?:release|execut|sign|send|deliver|notify|publish|export|upload|download|fetch|write|delete|key|secret|token|password|authoriz)/i;
 export const PRIVATE = [
   ['a local path', /(?:\/Users\/|\/home\/|\/private\/|[A-Z]:\\\\Users)/],
@@ -92,6 +91,21 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
     const shown = page(want.rel.split('#')[0]) ?? '';
     if (want.own && !shown.includes(`href="${doc.api}"`)) say(file, 'its page does not point to it');
     if (want.own && !textOf(shown.match(/<main[\s>][\s\S]*<\/main>/i)?.[0] ?? '').includes(doc.title.replace(/\s+/g, ' ').trim())) say(file, 'its page does not show its title');
+  }
+
+  // The compiled capability registry (ADR 0025): its schema, and the fingerprint every language's
+  // tools.json repeats. The engine operations a tool may ask for are the ones its table makes public.
+  const registry = docs.get('capabilities.json');
+  if (!registry) say('capabilities.json', 'the site publishes no capability registry');
+  else valid('capabilities', 'capabilities.json', registry);
+  const ENGINE = new Set((registry?.operations ?? []).filter((o) => o.public).map((o) => o.op));
+  for (const lang of LANGS) {
+    const tools = docs.get(`${lang}/tools.json`);
+    if (registry && tools && tools.fingerprint !== registry.fingerprint) say(`${lang}/tools.json`, "its fingerprint is not the registry's");
+    for (const c of registry?.capabilities ?? []) {
+      const t = tools?.tools?.find((x) => x.name === c.name);
+      if (!t || t.id !== c.id || t.version !== c.version) say('capabilities.json', `${c.id} is no tool of ${lang}/tools.json`);
+    }
   }
 
   for (const [file, doc] of docs) {

@@ -253,6 +253,29 @@ path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
 
 [[extra.tools]]
+description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
+id = "gf.plan.validate_plan"
+name = "validate_plan"
+title = "Zkontrolovat plán"
+version = 1
+
+[extra.tools.example]
+plan = "{}"
+
+[[extra.tools.params]]
+help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
+label = "Plán (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+required = true
+type = "plan"
+value = "{}"
+
+[extra.tools.types]
+plan = "plan"
+
+[[extra.tools]]
 description = "Vypíše všechny záznamy jednoho druhu (třeba pravidla nebo konektory) s názvem, popisem a adresou stránky."
 name = "list_entities"
 title = "Vypsat záznamy"
@@ -535,27 +558,6 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
-description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
-name = "validate_plan"
-title = "Zkontrolovat plán"
-
-[extra.tools.example]
-plan = "{}"
-
-[[extra.tools.params]]
-help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
-label = "Plán (JSON)"
-max_length = 200000
-name = "plan"
-options = []
-required = true
-type = "plan"
-value = "{}"
-
-[extra.tools.types]
-plan = "plan"
-
-[[extra.tools]]
 description = "Přehraje jednu z ukázkových situací skutečným jádrem. Vrátí, jak skončila, co by plán simulovaně udělal, a otisk průběhu, který musí sedět s příkazovou řádkou. Nic se nikam neposílá."
 name = "simulate_scenario"
 title = "Přehrát situaci"
@@ -798,8 +800,10 @@ scenario = "string"
 [extra.words]
 any = "nevybráno"
 call = "Volání (JSON)"
+capability = "Schopnost"
 console = "Vyzkoušej nástroje"
 console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči a každý výsledek se kontroluje proti schématu, které jeho nástroj slibuje; vadný se ukáže jako chyba nástroje, ne jako odpověď."
+contract_version = "verze smlouvy"
 differs = "Otisk průběhu nesedí s tím, který vyšel při sestavení webu."
 endpoints = "Co je v API"
 endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Počty se počítají při sestavení webu."
