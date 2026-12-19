@@ -4436,7 +4436,6 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     connectors::write(root, &reg, out)?;
-    catalog::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(
             root,
@@ -4493,8 +4492,14 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
 /// derived from the registry, never chosen per card: an audience's own person; the audiences a
 /// lesson names; the audiences that cite a use case, rule, feature or connector, or share a rule
 /// with an architecture page. A page that concerns everyone (the home page, a section) shows a
-/// group of three, rotated through the audiences so neighbouring cards differ.
+/// group of three, rotated through the audiences so neighbouring cards differ. The people of a
+/// card are the page's, never the language's: both languages of a page show the same people.
 pub fn cards(root: &Path) -> Result<usize, String> {
+    cards_into(root, &root.join("site/static/social"))
+}
+
+/// [`cards`] written into `dir`, one folder per language. Returns how many.
+fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
     // The outcome on each simulation card is what the engine returns for its scenario.
     let mut sims = BTreeMap::new();
@@ -4510,8 +4515,12 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         return Err("registry/audiences.toml: no audience, so no card can show anyone".into());
     }
     let guide = catalog::people(&reg)?;
+    let guide_photos = catalog::photographs(root, &reg);
     let mut n = 0;
-    let dir = root.join("site/static/social");
+    // Where each card stands among the pages. Every page is named once per language and its first
+    // naming gives its place, so the rotation shows a page the same people in Czech and in English
+    // (a count of the cards written ran on through the second language and gave it others).
+    let mut places: BTreeMap<String, usize> = BTreeMap::new();
     let mut write = |lang: &str,
                      name: &str,
                      kicker: &str,
@@ -4530,10 +4539,12 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 shown.push(p);
             }
         }
+        let next = places.len();
+        let place = *places.entry(name.to_string()).or_insert(next);
         if shown.is_empty() {
-            front = Some(&people[n / 2 % people.len()].0);
+            front = Some(&people[place % people.len()].0);
             shown = (0..3.min(people.len()))
-                .map(|i| &people[(n / 2 + i) % people.len()].1)
+                .map(|i| &people[(place + i) % people.len()].1)
                 .collect();
         }
         let d = dir.join(lang);
@@ -4545,7 +4556,10 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             })
         } else {
             front
-                .map(photograph)
+                .map(|id| {
+                    let own = guide_photos.get(id).cloned();
+                    own.unwrap_or_else(|| photograph(id))
+                })
                 .map(|file| svg::Photo { file, left: 600 })
         }
         .filter(|p| root.join("site/static").join(&p.file).exists());
@@ -4713,6 +4727,72 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         catalog::cards(&reg, lang, &mut write)?;
     }
     Ok(n)
+}
+
+#[cfg(test)]
+mod card_people_tests {
+    use super::*;
+
+    /// A card without its words (its label and every line of text): what is left is its people,
+    /// their photograph or the drawn group, and the frame every card shares.
+    fn people_of(card: &str) -> String {
+        card.lines()
+            .filter(|l| !l.starts_with("<text"))
+            .map(|l| match l.split_once(" aria-label=\"") {
+                Some((head, rest)) => {
+                    format!(
+                        "{head}{}",
+                        rest.split_once('"').map_or("", |(_, tail)| tail)
+                    )
+                }
+                None => l.to_string(),
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    #[test]
+    fn both_languages_of_a_page_show_the_same_people_and_neighbours_differ() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let dir = std::env::temp_dir().join(format!("gf-cards-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let written = cards_into(root, &dir).unwrap();
+        let names = |lang: &str| -> BTreeSet<String> {
+            std::fs::read_dir(dir.join(lang))
+                .unwrap()
+                .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+                .collect()
+        };
+        let (cs, en) = (names("cs"), names("en"));
+        assert_eq!(cs, en, "every page has its card in both languages");
+        assert_eq!(written, cs.len() + en.len());
+        let read =
+            |lang: &str, name: &str| std::fs::read_to_string(dir.join(lang).join(name)).unwrap();
+        let mut photos = BTreeSet::new();
+        for name in &cs {
+            let (c, e) = (read("cs", name), read("en", name));
+            assert_ne!(c, e, "{name}: each language has its own words");
+            assert_eq!(
+                people_of(&c),
+                people_of(&e),
+                "{name}: one page, one set of people"
+            );
+            if let Some((_, rest)) = c.split_once("data-photo=\"") {
+                photos.insert(rest.split_once('"').unwrap().0.to_string());
+            }
+        }
+        // The sections concern everyone and show the audiences in turn: two neighbours differ.
+        let section = |name: &str| people_of(&read("cs", name));
+        assert_ne!(section("page-audiences.svg"), section("page-use_cases.svg"));
+        assert!(photos.len() > 10, "{photos:?}");
+        // The words are stripped and nothing else: the label goes, the photograph stays.
+        let card = r#"<svg data-photo="img/a.webp" aria-label="Lidé" font-family="x">"#;
+        assert_eq!(
+            people_of(card),
+            r#"<svg data-photo="img/a.webp" font-family="x">"#
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 }
 
 #[cfg(test)]

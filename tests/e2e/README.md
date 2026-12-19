@@ -47,6 +47,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [nav.spec.mjs](nav.spec.mjs) | Finding things (issue I0198, registry/navigation.toml, xtask/src/nav.rs): the sidebar's areas and task groups, the finder, the catalogue tree, its filters and comparison, the links from a feature or a connector to the simulation step that shows it, and the way back. |
 | [own-keys.spec.mjs](own-keys.spec.mjs) | One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified by the Rust engine; a forged one is refused; the command line reaches the same trace from the downloaded files; and nothing leaves the page. |
 | [partner.spec.mjs](partner.spec.mjs) | The call for design partners (I0093, ADR 0013): the landing and the maintainers' page lead to an issue form that exists in this repository, in the reader's language, and say that it is public. |
+| [people-photographs.spec.mjs](people-photographs.spec.mjs) | The people of the guide are photographs of invented people (I0452). |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
 | [prose.spec.mjs](prose.spec.mjs) | Prose is readable in both themes (I0027). |
