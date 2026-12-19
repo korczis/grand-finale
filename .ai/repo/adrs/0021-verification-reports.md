@@ -51,7 +51,10 @@ nothing, so a claim could be followed to a test but never to a result.
    as not measured by this run.
 6. **A seam per format.** `junit::TestResults` (nextest's JUnit), `junit::TestList` (nextest's
    list) and `coverage::CoverageFormat` (Cobertura, LLVM JSON) are traits; a new format is a new
-   implementation.
+   implementation. A producer of other evidence (the browser suite, the Lean proofs, the
+   scenarios: PR #157, ADR 0023) implements `verification::Producer`: it answers for one part,
+   and `verification::add` puts its evidence in, refusing a part already measured or a test
+   already held, with no change to the model or its schema.
 7. **Revisions are not mixed.** On a pull request the tested commit is GitHub's merge commit; the
    report keeps it apart from the head of the author's branch. `verification attach` refuses a
    report of another commit than the one being built, and `verification check-run` refuses one of

@@ -381,6 +381,89 @@ pub fn is_sha(s: &str) -> bool {
             .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
 }
 
+impl Counts {
+    /// The tests counted by outcome.
+    pub fn of(tests: &[TestResult]) -> Counts {
+        let count = |o: Outcome| tests.iter().filter(|t| t.outcome == o).count() as u64;
+        Counts {
+            total: tests.len() as u64,
+            passed: count(Outcome::Passed),
+            failed: count(Outcome::Failed),
+            passed_after_retry: count(Outcome::PassedAfterRetry),
+            skipped: count(Outcome::Skipped),
+            not_run: count(Outcome::NotRun),
+        }
+    }
+}
+
+/// What one producer of evidence measured: the part of the report it answers for, in what
+/// state and why, and its results in the report's own terms.
+#[allow(
+    dead_code,
+    reason = "the seam PR #157 plugs its producers into; tested here with one"
+)]
+pub struct Evidence {
+    pub state: PartState,
+    pub reason: String,
+    pub tests: Vec<TestResult>,
+}
+
+/// A producer of evidence beyond the native Rust run (ADR 0021: seams are traits): the browser
+/// suite, the Lean proofs, the scenarios. It answers for one part of the report, read from its
+/// own files at the boundary; `add` puts it in without a change to the model or its schema.
+#[allow(
+    dead_code,
+    reason = "the seam PR #157 plugs its producers into; tested here with one"
+)]
+pub trait Producer {
+    /// The part it answers for, a part id of the report (`browser`, `proofs`) or a new one.
+    fn part(&self) -> &str;
+    fn evidence(&self) -> Result<Evidence, String>;
+}
+
+/// Adds a producer's evidence to a report: its part replaces the one that said it was not
+/// measured, its results join the tests, and the counts and the outcome follow. A part another
+/// producer already measured and a test id the report already holds are refused, so evidence is
+/// never counted twice or overwritten.
+#[allow(
+    dead_code,
+    reason = "the seam PR #157 plugs its producers into; tested here with one"
+)]
+pub fn add(r: &mut Report, producer: &dyn Producer) -> Result<(), String> {
+    let id = producer.part();
+    let e = producer.evidence()?;
+    if let Some(p) = r.completeness.parts.iter().find(|p| p.id == id) {
+        if p.state == PartState::Measured {
+            return Err(format!("part '{id}' is measured already"));
+        }
+    }
+    if let Some(t) = e
+        .tests
+        .iter()
+        .find(|t| r.tests.iter().any(|x| x.id == t.id))
+    {
+        return Err(format!(
+            "part '{id}': test '{}' is in the report already",
+            t.id
+        ));
+    }
+    let new = part(id, e.state, &e.reason);
+    match r.completeness.parts.iter_mut().find(|p| p.id == id) {
+        Some(p) => *p = new,
+        None => r.completeness.parts.push(new),
+    }
+    let mut outcomes: Vec<Outcome> = e.tests.iter().map(|t| t.outcome).collect();
+    outcomes.push(r.summary.outcome);
+    if e.state == PartState::Missing {
+        outcomes.push(Outcome::Missing);
+    }
+    r.summary.outcome = Outcome::combine(outcomes);
+    r.tests.extend(e.tests);
+    r.tests.sort_by(|a, b| a.id.cmp(&b.id));
+    r.summary.counts = Counts::of(&r.tests);
+    Ok(())
+}
+
 fn part(id: &str, state: PartState, reason: &str) -> Part {
     Part {
         id: id.into(),
@@ -452,15 +535,7 @@ pub fn build(root: &Path, ctx: Context, inputs: &Inputs) -> Result<Report, Strin
     let doctests = Outcome::from_step(inputs.doctests.as_deref());
     let junit_present = inputs.junit.is_some();
     let links = product_links::Links::derive(root, &tests, junit_present)?;
-    let count = |o: Outcome| tests.iter().filter(|t| t.outcome == o).count() as u64;
-    let counts = Counts {
-        total: tests.len() as u64,
-        passed: count(Outcome::Passed),
-        failed: count(Outcome::Failed),
-        passed_after_retry: count(Outcome::PassedAfterRetry),
-        skipped: count(Outcome::Skipped),
-        not_run: count(Outcome::NotRun),
-    };
+    let counts = Counts::of(&tests);
     let measured_tests = tests_part.state == PartState::Measured;
     let outcome = overall(measured_tests, &tests, doctests);
 
@@ -562,17 +637,7 @@ pub fn problems(r: &Report) -> Vec<String> {
             r.revision.tested_sha
         ));
     }
-    let c = &r.summary.counts;
-    let count = |o: Outcome| r.tests.iter().filter(|t| t.outcome == o).count() as u64;
-    let expected = Counts {
-        total: r.tests.len() as u64,
-        passed: count(Outcome::Passed),
-        failed: count(Outcome::Failed),
-        passed_after_retry: count(Outcome::PassedAfterRetry),
-        skipped: count(Outcome::Skipped),
-        not_run: count(Outcome::NotRun),
-    };
-    if *c != expected {
+    if r.summary.counts != Counts::of(&r.tests) {
         out.push("summary.counts disagree with the tests".into());
     }
     let ratios = [

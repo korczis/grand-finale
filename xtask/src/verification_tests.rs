@@ -840,3 +840,104 @@ mod words {
         assert_eq!(reason_words("new_code"), "new_code");
     }
 }
+
+/// A producer as another suite would write one: the part it answers for and what it found.
+struct Fake {
+    part: &'static str,
+    state: PartState,
+    tests: Vec<&'static str>,
+    fails: bool,
+}
+
+impl Producer for Fake {
+    fn part(&self) -> &str {
+        self.part
+    }
+    fn evidence(&self) -> Result<Evidence, String> {
+        if self.fails {
+            return Err(format!("{}: its file is broken", self.part));
+        }
+        let tests = self
+            .tests
+            .iter()
+            .map(|id| TestResult {
+                id: id.to_string(),
+                binary: self.part.into(),
+                name: id.to_string(),
+                package: "site".into(),
+                file: None,
+                line: None,
+                outcome: Outcome::Passed,
+                duration_seconds: Some(0.1),
+                retries: 0,
+                message: None,
+            })
+            .collect();
+        Ok(Evidence {
+            state: self.state,
+            reason: "measured".into(),
+            tests,
+        })
+    }
+}
+
+#[test]
+fn another_producer_adds_its_part_without_a_change_to_the_model() {
+    let mut r = report(&full());
+    let before = r.summary.counts.total;
+    let browser = Fake {
+        part: "browser",
+        state: PartState::Measured,
+        tests: vec!["browser::routes::every_route_loads"],
+        fails: false,
+    };
+    add(&mut r, &browser).unwrap();
+    assert_eq!(
+        state(&r, "browser"),
+        (PartState::Measured, "measured".into())
+    );
+    assert_eq!(r.summary.counts.total, before + 1);
+    assert_eq!(r.summary.counts, Counts::of(&r.tests));
+    assert_eq!(
+        r.summary.outcome,
+        Outcome::Failed,
+        "a failure elsewhere still wins"
+    );
+    assert!(problems(&r).is_empty(), "{:?}", problems(&r));
+    // The same part twice, or a test the report holds, is refused: nothing counts twice.
+    assert_eq!(
+        add(&mut r, &browser).unwrap_err(),
+        "part 'browser' is measured already"
+    );
+    let twice = Fake {
+        part: "scenarios",
+        state: PartState::Measured,
+        tests: vec!["browser::routes::every_route_loads"],
+        fails: false,
+    };
+    assert_eq!(
+        add(&mut r, &twice).unwrap_err(),
+        "part 'scenarios': test 'browser::routes::every_route_loads' is in the report already"
+    );
+    let broken = Fake {
+        part: "proofs",
+        state: PartState::Measured,
+        tests: vec![],
+        fails: true,
+    };
+    assert_eq!(
+        add(&mut r, &broken).unwrap_err(),
+        "proofs: its file is broken"
+    );
+    // A new part whose producer found nothing makes a passing run missing, never passed.
+    r.summary.outcome = Outcome::Passed;
+    let missing = Fake {
+        part: "scenarios",
+        state: PartState::Missing,
+        tests: vec![],
+        fails: false,
+    };
+    add(&mut r, &missing).unwrap();
+    assert_eq!(state(&r, "scenarios").0, PartState::Missing);
+    assert_eq!(r.summary.outcome, Outcome::Missing);
+}
