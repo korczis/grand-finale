@@ -9,8 +9,12 @@
 //!   or after `end` never changes that decision (it is late for that node). What a node asks for at
 //!   its start is chosen from what was received before it, so no later entry takes a request back.
 //! - Entries received after `now` do not exist yet. An entry whose receive time is earlier than the
-//!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate
-//!   (a stand-down, an SOS and a health report are never counted, so a repeat of one is read).
+//!   entry before it is refused as `non_monotonic`. An identical entry seen before is a duplicate,
+//!   except what a step reads itself. A stand-down, an SOS and a health report are never counted,
+//!   so a repeat of one is read. What a person signs for one cycle (an answer, an attestation, an
+//!   acknowledgment) counts once: a copy of one a step accepted is read by no step, and a copy of
+//!   one no step accepted is judged by each step that reads it, so a window counts a refusal it
+//!   reads again, as it does an SOS refused in an earlier window (I0221).
 //! - Silence counts as an elapsed healthy observation only when channel health and completeness are
 //!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses. A report
 //!   vouches for no moment after it was received, so the window waits up to an hour for true ones.
@@ -402,13 +406,18 @@ impl<'p> Ev<'p> {
             .collect()
     }
 
-    /// Whether another copy of these words was accepted, or this step has read one: they count once.
-    /// A copy refused by another step, or read by none, silences none that comes in time (I0221).
+    /// Whether an earlier copy of these words was accepted: they counted once, and the copy stands
+    /// nothing down. The earlier copy is the original, as in the model's `hasHeard`.
+    fn counted_before(&self, i: usize) -> bool {
+        let e = &self.log[i];
+        counted_by_a_step(e.ev).is_some() && self.accepted.get(&e.first).is_some_and(|&j| j < i)
+    }
+
+    /// Whether this step skips the entry: its words counted before, or this step has read them. A
+    /// copy refused by another step, or read by none, silences none that comes in time (I0221).
     fn repeats(&self, i: usize, read: &mut BTreeSet<usize>) -> bool {
         let e = &self.log[i];
-        let accepted = self.accepted.get(&e.first);
-        counted_by_a_step(e.ev).is_some()
-            && (accepted.is_some_and(|&j| j != i) || !read.insert(e.first))
+        self.counted_before(i) || (counted_by_a_step(e.ev).is_some() && !read.insert(e.first))
     }
 
     fn accept(&mut self, i: usize) {
@@ -590,7 +599,7 @@ impl<'p> Ev<'p> {
         summary: &mut CycleSummary,
     ) -> Option<End> {
         for i in positions {
-            if let Some(at) = self.cancel_among(cycle, node, i..i + 1) {
+            if let Some(at) = self.cancel_at(cycle, node, i) {
                 return Some(End::Cancelled { at });
             }
             if let Some(paused) = self.outage(cycle, node, i, summary) {
@@ -600,38 +609,33 @@ impl<'p> Ev<'p> {
         None
     }
 
-    /// The first stand-down among these positions of the log.
-    fn cancel_among(
-        &mut self,
-        cycle: u32,
-        node: &str,
-        positions: std::ops::Range<usize>,
-    ) -> Option<Instant> {
-        let mut read = BTreeSet::new();
-        for i in positions {
-            if self.repeats(i, &mut read) {
-                continue;
-            }
-            let (seq, at) = (self.log[i].seq, self.log[i].at);
-            match self.stand_down(cycle, self.log[i].ev) {
-                Some(Ok((rule, detail))) => {
-                    self.accept(i);
-                    self.ev(
-                        at,
-                        Some(cycle),
-                        Some(node),
-                        "accepted",
-                        rule,
-                        detail,
-                        Some(seq),
-                    );
-                    return Some(at);
-                }
-                Some(Err(code)) => self.refuse_stand_down(cycle, node, i, &code),
-                None => {}
-            }
+    /// The stand-down at this position of the log, if it is one. The scans after a window and in the
+    /// hold read one entry at a time, and a copy of words that counted before stands nothing down.
+    fn cancel_at(&mut self, cycle: u32, node: &str, i: usize) -> Option<Instant> {
+        if self.counted_before(i) {
+            return None;
         }
-        None
+        let (seq, at) = (self.log[i].seq, self.log[i].at);
+        match self.stand_down(cycle, self.log[i].ev) {
+            Some(Ok((rule, detail))) => {
+                self.accept(i);
+                self.ev(
+                    at,
+                    Some(cycle),
+                    Some(node),
+                    "accepted",
+                    rule,
+                    detail,
+                    Some(seq),
+                );
+                Some(at)
+            }
+            Some(Err(code)) => {
+                self.refuse_stand_down(cycle, node, i, &code);
+                None
+            }
+            None => None,
+        }
     }
 
     /// A stand-down that does not verify stops nothing, and the trace says so in every step of the

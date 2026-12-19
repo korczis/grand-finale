@@ -363,10 +363,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 767
+line = 771
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L767"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L771"
 
 [extra.enforced.test]
 line = 60

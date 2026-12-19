@@ -290,10 +290,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 480
+line = 489
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L480"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L489"
 
 [extra.enforced.test]
 line = 1525

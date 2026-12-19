@@ -33,7 +33,10 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
   `evidence.duplicate`. For an answer, an attestation and an acknowledgment the earlier copy is one
   that was accepted, or one that the same step has read. One that came before its cycle opened
   (`evidence.ignored.cycle_not_open`), or that another step refused, silences no copy that comes in
-  time. A stand-down, an SOS and a health report are the exceptions: they are never counted,
+  time. Each step that reads such a copy judges it, so a window counts a copy that an earlier
+  window refused among its own refusals, as it does an SOS refused in an earlier window. A copy of
+  one that was accepted is read by no step: it counted once and stands nothing down, wherever it
+  comes. A stand-down, an SOS and a health report are the exceptions: they are never counted,
   so every copy is read. The earlier stand-down may have come before its cycle opened (scenario
   `early-stand-down`), and the earlier health report before the time it speaks about was over.
 - **Append-only storage.** A stored log accepts only an extension of itself; a log that would

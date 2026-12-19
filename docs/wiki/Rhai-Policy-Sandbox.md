@@ -35,7 +35,8 @@ an integer.
 
 `channels_healthy`, `channels_total`, `activity` and `rejected` describe the window that just
 ended: channels verified healthy for the whole window, channels challenged, activity entries
-seen and entries rejected. `missed_cycles` counts consecutive missed cycles; a confirmed or
+seen and entries rejected. A copy of an entry that an earlier window rejected is rejected again by
+each window that reads it; within one window it counts once. `missed_cycles` counts consecutive missed cycles; a confirmed or
 stood-down cycle resets it.
 
 Anything else becomes the outcome `unknown`, and unknown pauses: a compile error, a missing
