@@ -59,6 +59,11 @@ syntetickém souboru JUnit s 50 000 testy. Vypíše tabulku a zapíše `bench.js
 diagnostika, ne brána: časy na sdíleném stroji kolísají, takže na číslu nic neselže. Paměť se
 neměří.
 
+Samotný verdikt je modelovaný v Leanu (`formal/GrandFinale/GrandFinale/Verdict.lean`). Věty
+dokazují, že selhaný test, odmítnutý důkaz ani rozbitý běh nikdy nevedou na „prošlo“ a že povinné
+očekávání bez běhu také ne. Důkazy se týkají modelu; kód v Rustu k němu drží testy, které modul
+jmenuje, ne důkaz.
+
 ## V CI a v pull requestu
 
 Workflow `pages` běží jednou pro každý pull request a každý push do `main`. Volá `ci.yml` a `lean.yml`

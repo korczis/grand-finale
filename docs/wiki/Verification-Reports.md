@@ -62,6 +62,12 @@ The verdict is one of three, and only one is green:
   out, a listed test never ran, or a command failed while no test did. This is not a pass.
 - **Passed**: every expected producer ran to its end and nothing failed. A flaky test is listed.
 
+The verdict itself is modelled in Lean, in `formal/GrandFinale/GrandFinale/Verdict.lean`. Its theorems
+say that a failed test, a refused proof or a broken run is never `passed`, that a mandatory
+expectation with no run is never `passed`, and that `passed` has a complete run for every mandatory
+expectation. They also say that summed coverage counts never exceed their total. The proofs are about
+the model. The Rust `judge` is held to it by its tests, which the module names, not by a proof.
+
 The kinds of evidence are kept apart and never added together. A test is code run against expected
 results, coverage is the share of code those tests executed, a proof is a theorem about the formal
 model (not about the Rust code), a compile check proves the code builds with the oldest declared
