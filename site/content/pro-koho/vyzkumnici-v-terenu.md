@@ -324,6 +324,13 @@ path = "funkce/pravidelne-vyzvy/"
 text = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 title = "Pravidelné výzvy"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-researchers.webp"
+width = 768
+
 [extra.opens]
 label = "Rozhodnutí"
 path = "scenare/aktivita-neni-potvrzeni/?view=decisions"

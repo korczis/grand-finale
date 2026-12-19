@@ -329,6 +329,13 @@ path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-human-rights-defenders.webp"
+width = 768
+
 [extra.opens]
 label = "Story"
 path = "en/use-cases/forged-replies/?view=story"

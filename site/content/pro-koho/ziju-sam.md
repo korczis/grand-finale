@@ -331,6 +331,13 @@ path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-living-alone.webp"
+width = 768
+
 [extra.opens]
 label = "Časová osa"
 path = "scenare/bezne-potvrzeni/?view=timeline"

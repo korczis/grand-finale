@@ -339,6 +339,13 @@ path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-walking-home.webp"
+width = 768
+
 [extra.opens]
 label = "Časová osa"
 path = "scenare/vecerni-cesta-domu/?view=timeline"

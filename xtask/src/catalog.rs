@@ -22,6 +22,7 @@ use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
+use super::masthead::{Focus, Masthead, Picture};
 use crate::svg;
 use crate::util::Out;
 
@@ -395,6 +396,15 @@ fn portrait_file(id: &str) -> String {
     format!("gen/person-{id}.svg")
 }
 
+/// A person of the guide (an entry of a kind with portraits), whose page shows them in its head.
+struct Person<'a>(&'a Entry);
+
+impl Masthead for Person<'_> {
+    fn masthead(&self) -> Picture {
+        Picture::new(portrait_file(&self.0.id), None, Focus::Center, true)
+    }
+}
+
 /// Writes the portrait of every entry of a kind that has portraits.
 pub fn write(root: &Path, reg: &Registry, out: &mut Out) -> Result<(), String> {
     for kf in reg.catalog.kinds.iter().filter(|k| k.kind.portraits) {
@@ -632,6 +642,7 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
                 crumbs: vec![home.clone()],
                 social: social("page", &k.key, lang, kt.name.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
             for (i, e) in kf.entry.iter().enumerate() {
@@ -720,6 +731,7 @@ pub fn pages(ctx: &mut Ctx) -> Vec<Page> {
                     crumbs: vec![home.clone(), (kt.name.clone(), list_route(k, lang))],
                     social: social(&k.key, &e.id, lang, t.title.clone()),
                     extra,
+                    masthead: k.portraits.then(|| Person(e).masthead()),
                     body: format!("{}\n", t.body.trim()),
                 });
             }

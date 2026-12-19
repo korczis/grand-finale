@@ -12,7 +12,7 @@
         <span class="self-center px-1.5 text-xs text-body-subtle lg:px-0.5" x-show="m.waited" aria-hidden="true">—</span>
         <button type="button" @click="pause(); go(m.first)" :aria-current="step >= m.first && step <= m.last ? 'step' : false" :class="step >= m.first && step <= m.last ? 'border-brand bg-brand text-white' : step > m.last ? 'border-brand text-heading' : 'border-default text-body'" class="inline-flex min-h-11 min-w-11 flex-col items-start justify-center rounded-base border px-2.5 py-1 hover:border-brand lg:w-full lg:min-w-0" data-moment>
           <span class="font-mono text-sm font-semibold"><span x-text="m.offset"></span><span x-show="m.refused" class="ms-1" aria-hidden="true">✕</span><span x-show="m.refused" class="sr-only">{{ trans(key="how_refused", lang=lang) }}</span></span>
-          <span class="hidden max-w-44 text-left text-xs leading-tight sm:line-clamp-2" x-text="m.name"></span>
+          <span class="hidden max-w-44 text-left text-xs leading-tight sm:line-clamp-2 lg:max-w-full" x-text="m.name"></span>
         </button></li></template>
     </ol>
   </div>

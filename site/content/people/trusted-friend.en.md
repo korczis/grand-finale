@@ -96,6 +96,13 @@ q = "Will my friend learn what is in my plan?"
 a = 'Their silence does not count as "no contact". Only signed attestations count toward the quorum; if there are not enough by the deadline, the plan pauses.'
 q = "What if a friend does not answer at all?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-trusted-friend.svg"
+width = 768
+
 [extra.next]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
