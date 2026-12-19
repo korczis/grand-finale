@@ -17,6 +17,13 @@ readers = ["everyone"]
 title_tag = "About · Grand Finale"
 view = "story"
 
+[extra.author_link]
+description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+handle = "korczis"
+lead = "Grand Finale is written and kept by **korczis**. It is one of 21 projects korczis publishes: tools for AI-assisted development, sound and radio, a home network, maps and small utilities. Each one below leads to its own page."
+path = "en/about/author/"
+title = "The author"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

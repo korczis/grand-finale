@@ -33,8 +33,28 @@ function page(lang, p, alt, over = {}) {
   return `+++\n${[...head, ...scalar, ...lines.slice(lines.indexOf('[extra]') + 1)].join('\n')}\n+++\n\nBody.\n`;
 }
 
+// Every folder this file makes lives in one, removed when the tests end.
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-fm-test-'));
+test.after(() => fs.rmSync(TMP, { recursive: true, force: true }));
+
+// Runs `fn` with the temp folder pointed at a fresh one inside TMP, so whatever a failing test
+// leaves behind goes with TMP, and returns that folder for the test to look into.
+function inTemp(fn) {
+  const temp = fs.mkdtempSync(path.join(TMP, 'tmpdir-'));
+  const was = process.env.TMPDIR;
+  process.env.TMPDIR = temp;
+  try {
+    assert.equal(os.tmpdir(), temp);
+    fn(temp);
+  } finally {
+    if (was === undefined) delete process.env.TMPDIR;
+    else process.env.TMPDIR = was;
+  }
+  return temp;
+}
+
 function tree(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-fm-test-'));
+  const dir = fs.mkdtempSync(path.join(TMP, 'tree-'));
   for (const [f, text] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
     fs.writeFileSync(path.join(dir, f), text);
@@ -104,15 +124,35 @@ test('the command line prints the verdict and returns its exit code', () => {
   assert.match(err.join('\n'), /1 finding\(s\)[\s\S]*no TOML front matter/);
 });
 
-test('--index judges the staged tree, not the working tree', () => {
-  const repo = tree(Object.fromEntries(Object.entries(SOUND).map(([f, t]) => [`site/content/${f}`, t])));
+test('--index judges the staged tree, not the working tree, and copies its pages alone', () => {
+  const pages = Object.fromEntries(Object.entries(SOUND).map(([f, t]) => [`site/content/${f}`, t]));
+  const repo = tree({ ...pages, 'README.md': 'not a page', 'site/templates/base.html': '<html>' });
   const git = (...a) => execGit(repo, a);
   git('init', '-q');
   git('add', '.');
   fs.writeFileSync(path.join(repo, 'site/content/_index.md'), 'unstaged garbage');
-  const dir = staged(repo);
-  assert.deepEqual(check(dir).findings, []);
-  assert.equal(main(['--index'], () => {}, () => {}) >= 0, true);
+  inTemp(() => {
+    const dir = staged(repo);
+    assert.deepEqual(check(dir).findings, []);
+    // Nothing of the index but the pages: a whole checkout per commit filled the disk once.
+    const root = path.resolve(dir, '../..');
+    assert.deepEqual(fs.readdirSync(root), ['site']);
+    assert.deepEqual(fs.readdirSync(path.join(root, 'site')), ['content']);
+  });
+});
+
+test('--index removes its copy with the verdict, whichever it is', () => {
+  const temp = inTemp(() => {
+    const code = main(['--index'], () => {}, () => {});
+    assert.ok(code === 0 || code === 1, `exit ${code}`);
+  });
+  assert.deepEqual(fs.readdirSync(temp), []);
+});
+
+test('a copy that cannot be made is not left behind', () => {
+  const nowhere = tree({ 'site/content/_index.md': 'not in any repository' });
+  const temp = inTemp(() => assert.throws(() => staged(nowhere), /not a git repository/));
+  assert.deepEqual(fs.readdirSync(temp), []);
 });
 
 import { execFileSync } from 'node:child_process';

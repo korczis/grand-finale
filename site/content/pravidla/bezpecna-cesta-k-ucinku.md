@@ -414,8 +414,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:628"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L628"
+text = "crates/gf-model/src/validate.rs:859"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L859"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -483,8 +483,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:982"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L982"
+text = "crates/gf-model/src/validate.rs:1213"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1213"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -506,8 +506,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:628"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L628"
+text = "crates/gf-model/src/validate.rs:859"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L859"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -515,7 +515,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1027 · funkcí: 9"
+text = "řádků: 1258 · funkcí: 14"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -881,10 +881,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 982
+line = 1213
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L982"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1213"
 
 [extra.enforced.test]
 line = 1195

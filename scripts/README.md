@@ -20,10 +20,14 @@ Repository scripts: the README signpost generator, the site build and vendored t
 |---|---|
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
+| [author-projects.mjs](author-projects.mjs) | The author's other projects (I0472), taken from the author's own public CV data. |
+| [author-projects.test.mjs](author-projects.test.mjs) | scripts/author-projects.mjs (I0472): only projects leave the CV, and a project text that names the CV's person is refused. |
 | [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 PNG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
 | [containers.test.mjs](containers.test.mjs) | The container gate (rule project.one-container): the site passes, and each thing it must refuse is refused by name. |
+| [csp.mjs](csp.mjs) | Every page carries its own Content-Security-Policy (I0495). |
+| [csp.test.mjs](csp.test.mjs) | Every page carries its own Content-Security-Policy (I0495): the policy derived from a page's inline scripts, written before its first script, and each refusal of scripts/csp.mjs --check. |
 | [deploy-gates.test.mjs](deploy-gates.test.mjs) | Production gets nothing a gate refused (I0059): the deploy of pages.yml needs the job that built the site and every other workflow, each called from pages.yml, so it also runs once on main. |
 | [e2e-engine.test.mjs](e2e-engine.test.mjs) | Every job that runs the Playwright suite builds the engine it compares the views with and names it in GF_CLI (I0208). |
 | [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |

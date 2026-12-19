@@ -1,0 +1,50 @@
+{#- The author's page (I0472), below About: the handle and public links only, as the owner decided on
+    2026-12-19; the projects come from registry/author-projects.json, each marked by what it is to this
+    project (this one, built on, another), derived in xtask/src/about.rs. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+{%- set w = ex.words %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":{{ ctx.title | json_encode() | safe }},"description":{{ ctx.description | json_encode() | safe }},"inLanguage":"{{ lang }}","url":{{ here | json_encode() | safe }},"mainEntity":{"@type":"Person","name":{{ ex.handle | json_encode() | safe }},"alternateName":{{ ex.handle | json_encode() | safe }},"url":{{ ex.profile | json_encode() | safe }},"sameAs":[{{ ex.profile | json_encode() | safe }},{{ ex.site | json_encode() | safe }}]}}</script>
+<header class="mb-8" data-author>
+  <p class="gf-kicker">{{ ctx.title }}</p>
+  <h1 class="gf-title"><span class="font-mono">{{ ex.handle }}</span></h1>
+  <p class="mt-4 text-lg text-body" data-lead>{{ ex.lead | markdown(inline=true) | safe }}</p>
+  <nav class="mt-6" aria-label="{{ w.links }}">
+    <ul class="flex flex-wrap gap-3" data-links>
+      <li><a href="{{ ex.profile }}" rel="me noopener" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-link="profile">GitHub · {{ ex.handle }}</a></li>
+      <li><a href="{{ ex.site }}" rel="me noopener" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-neutral-tertiary" data-link="site">{{ ex.site_label }}</a></li>
+      <li><a href="{{ ex.repo }}" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-neutral-tertiary" data-link="repo">{{ config.extra.site_name }} · GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+{%- for g in ex.groups %}
+{%- if g.count > 0 %}
+<section class="gf-section" aria-labelledby="{{ g.role }}-h" data-projects="{{ g.role }}"{% if g.role == "other" %} x-data="{ q: '' }"{% endif %}>
+  <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <h2 id="{{ g.role }}-h" class="gf-h2">{{ g.title }}{% if g.role == "other" %} <span class="text-body-subtle">({{ g.count }})</span>{% endif %}</h2>
+    {%- if g.role == "other" %}
+    <label class="w-full sm:w-72"><span class="sr-only">{{ trans(key="search", lang=lang) }}</span><input type="search" x-model="q" placeholder="{{ trans(key='search', lang=lang) }}" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand" data-project-filter></label>
+    {%- endif %}
+  </div>
+  <ul class="grid gap-4 {% if g.role == "other" %}sm:grid-cols-2 lg:grid-cols-3{% else %}md:grid-cols-2{% endif %}">
+    {%- for p in g.items %}{% include "gf/parts/author-project.html" %}{% endfor %}
+  </ul>
+  {%- if g.role == "other" %}
+  <p class="mt-4 text-base sm:text-sm text-body-subtle" data-source data-source-url="{{ ex.source.url }}">{{ w.as_of }}: <a href="{{ ex.site }}" class="text-fg-brand underline hover:no-underline">{{ ex.site_label }}</a>{% if ex.source.modified %} · <time datetime="{{ ex.source.modified }}">{{ ex.source.modified | truncate(length=10, end="") }}</time>{% endif %}</p>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- endfor %}
+
+<section class="gf-panel gf-section border-brand bg-brand-softer" aria-labelledby="cta-h" data-cta>
+  <h2 id="cta-h" class="gf-h2">{{ w.cta }}</h2>
+  <p class="mt-2 text-base text-body">{{ w.cta_text }}</p>
+  <ul class="mt-4 flex flex-wrap gap-3">
+    {%- for n in ex.next %}
+    <li><a href="{{ base }}{{ n.path }}" class="inline-flex min-h-11 items-center rounded-base {% if loop.first %}bg-brand text-white hover:bg-brand-strong{% else %}border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary-soft{% endif %} px-4 text-base font-medium">{{ n.title }}{% if loop.first %} →{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endblock content %}

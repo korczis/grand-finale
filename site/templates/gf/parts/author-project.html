@@ -1,0 +1,13 @@
+{#- One project of the author (`p`): its name, what it does, its keywords, and for a project this one is
+    built on, the file of this repository that shows it. Hidden by the list's filter `q` when it is set. -#}
+{%- set words = p.name ~ " " ~ p.description ~ " " ~ p.keywords | join(sep=" ") %}
+<li class="flex" x-show="!q || $el.dataset.text.includes(q.toLowerCase())" data-text="{{ words | lower }}" data-project="{{ p.role }}">
+  <a href="{{ p.url }}" rel="noopener" class="gf-card group flex w-full flex-col gap-2 shadow-xs hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
+    <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ p.name }}</span>
+    <span class="text-base sm:text-sm text-body">{{ p.description }}</span>
+    {%- if p.evidence %}<span class="text-sm text-body-subtle" data-evidence><code class="rounded-base bg-neutral-secondary-medium px-1.5 py-0.5 text-heading">{{ p.evidence }}</code></span>{% endif %}
+    {%- if p.keywords | length > 0 %}
+    <span class="mt-auto flex flex-wrap gap-1.5 pt-1">{% for k in p.keywords %}<span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-sm text-heading">{{ k }}</span>{% endfor %}</span>
+    {%- endif %}
+  </a>
+</li>
