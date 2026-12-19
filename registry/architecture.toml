@@ -598,6 +598,24 @@ cs = "Kde geometrie platí"
 en = "Where the geometry holds"
 
 [[page.node]]
+id = "calendar"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/time.rs"
+algorithm = "civil-days"
+cs = "Kalendář časových okamžiků"
+en = "Calendar of instants"
+
+[[page.node]]
+id = "coverage"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+algorithm = "interval-cover"
+cs = "Pokrytí okna zprávami o stavu"
+en = "Coverage of a window by health reports"
+
+[[page.node]]
 id = "second-opinion"
 kind = "component"
 status = "implemented"
@@ -669,6 +687,18 @@ from = "algoglyph"
 to = "domain"
 cs = "kontrola tvaru"
 en = "check of the shape"
+
+[[page.edge]]
+from = "algoglyph"
+to = "calendar"
+cs = "dny z data a zpět"
+en = "days from a date and back"
+
+[[page.edge]]
+from = "algoglyph"
+to = "coverage"
+cs = "pokrytí intervaly"
+en = "cover by intervals"
 
 [[page.edge]]
 from = "soonest"

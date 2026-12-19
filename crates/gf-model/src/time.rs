@@ -6,6 +6,11 @@
 
 use std::fmt;
 
+// The calendar is AlgoGlyph's (rule project.algorithms-live-in-algoglyph): Hinnant's day number of
+// a proleptic Gregorian date and its inverse, proved inverse bijections in AlgoGlyph's Lean model
+// (algorithms/civil-days/algorithm.lean) and checked there against an independent oracle.
+use algoglyph_kernels::civil::{civil_from_days, days_from_civil, month_length};
+
 /// Seconds since 1970-01-01T00:00:00Z.
 pub type Instant = i64;
 
@@ -23,38 +28,6 @@ pub struct TimeError(pub String);
 impl fmt::Display for TimeError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
-    }
-}
-
-fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
-    let y = if m <= 2 { y - 1 } else { y };
-    let era = if y >= 0 { y } else { y - 399 } / 400;
-    let yoe = y - era * 400;
-    let mp = (m + 9) % 12;
-    let doy = (153 * mp + 2) / 5 + d - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146_097 + doe - 719_468
-}
-
-fn civil_from_days(z: i64) -> (i64, i64, i64) {
-    let z = z + 719_468;
-    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
-    let y = yoe + era * 400;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    (if m <= 2 { y + 1 } else { y }, m, d)
-}
-
-fn days_in_month(y: i64, m: i64) -> i64 {
-    match m {
-        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-        4 | 6 | 9 | 11 => 30,
-        _ if (y % 4 == 0 && y % 100 != 0) || y % 400 == 0 => 29,
-        _ => 28,
     }
 }
 
@@ -94,7 +67,7 @@ pub fn parse_instant(s: &str) -> Result<Instant, TimeError> {
     if !(1970..=9999).contains(&y)
         || !(1..=12).contains(&mo)
         || d < 1
-        || d > days_in_month(y, mo)
+        || d > month_length(y, mo)
         || h > 23
         || mi > 59
         || se > 59
