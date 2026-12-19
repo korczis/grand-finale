@@ -4,10 +4,14 @@
 // the console and imported into the editor, in both languages; every address the page writes
 // (pushState, replaceState, navigation) is recorded, and none may carry the marker. The same check
 // run on a console that keeps `plan` in its address must find it, or the check proves nothing.
+// A plan written encoded (base64, compressed) would not show the marker, so no query value or hash
+// of a recorded address may be longer than LONGEST either: a plan does not fit in it.
 import fs from 'node:fs';
 import { BASE, LIVE, expect, fileFor, test } from './fixtures.mjs';
 
 const MARKER = 'private-marker-q7x3';
+const LONGEST = 200;
+const KEY = 'grand-finale.editor.plan/v1';
 const PAGES = { cs: { api: 'api/', editor: 'simulace/#editor' }, en: { api: 'en/api/', editor: 'en/simulate/#editor' } };
 
 /** Records every address the page writes, from its first script on. */
@@ -46,6 +50,8 @@ async function useThePlan(page, lang) {
   await page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
   await expect(page.locator('[data-editor=status]')).toBeVisible();
   await page.locator('[data-editor=save]').click();
+  // the editor really holds the plan: its saved copy carries the marker (a refused import would not)
+  await expect.poll(() => page.evaluate((k) => localStorage.getItem(k) ?? '', KEY)).toContain(MARKER);
   return plan;
 }
 
@@ -57,6 +63,8 @@ for (const lang of ['cs', 'en']) {
     expect(all.length).toBeGreaterThan(2);
     expect(all.some((u) => /[?&]tool=validate_plan/.test(u)), 'the console wrote its call into the address').toBe(true);
     expect(all.filter((u) => decodeURIComponent(u).includes(MARKER))).toEqual([]);
+    const parts = (u) => { const url = new URL(u); return [...url.searchParams.values(), url.hash]; };
+    expect(all.flatMap(parts).filter((v) => v.length > LONGEST), 'no address part long enough to hold a plan').toEqual([]);
     expect(page.consoleErrors).toEqual([]);
   });
 }
