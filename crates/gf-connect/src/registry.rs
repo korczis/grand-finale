@@ -4,7 +4,9 @@
 //! there, a duplicate id or alias, and a role or direction that differs. A pending connector names
 //! the issue that builds it and what it waits for, and declares no capability.
 
-use crate::adapters::{channels, crypto, messages, observation, people, publication};
+use crate::adapters::{
+    channels, code, crypto, messages, observation, people, publication, secrets,
+};
 use crate::descriptor::{Descriptor, Direction, DEFAULT_LIMITS};
 use crate::{Inbound, Outbound, CONTRACT_VERSION};
 
@@ -40,9 +42,13 @@ impl Connector {
         matches!(self, Connector::Pending { blocker, .. } if blocker.starts_with("declined:"))
     }
 
-    /// `built`, or `pending` with its issue and blocker.
+    /// `built`, or `pending` with its issue and blocker. A built connector whose safety waits for
+    /// something says so, and that it is not operational.
     pub fn status(&self) -> serde_json::Value {
         match self {
+            Connector::Built { descriptor, .. } if !descriptor.awaits.is_empty() => {
+                serde_json::json!({"state": "built", "operational": false, "awaits": descriptor.awaits})
+            }
             Connector::Built { .. } => serde_json::json!({"state": "built"}),
             Connector::Pending { issue, blocker, .. } => {
                 serde_json::json!({"state": "pending", "issue": issue, "blocker": blocker})
@@ -75,6 +81,7 @@ const fn pending(
             idempotency_window: None,
             public: false,
             channels: false,
+            awaits: &[],
         },
         issue,
         blocker,
@@ -186,33 +193,18 @@ pub static ALL: &[Connector] = &[
         "I0326",
         "declined: an outside document is never evidence (ADR 0024, I0304)",
     ),
-    pending(
-        "repository-visibility",
-        "state-change",
-        Direction::Outbound,
-        &["repository-visibility-change", "zverejneni-repozitare"],
-        "I0327",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
-    pending(
-        "repository-succession",
-        "state-change",
-        Direction::Outbound,
-        &[
-            "predani-repozitare-nastupci",
-            "repository-transfer-to-successor",
-        ],
-        "I0328",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
-    pending(
-        "collaborator-access",
-        "controlled-access",
-        Direction::Outbound,
-        &["collaborator-access-grant", "pristup-spolupracovnika"],
-        "I0329",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
+    Connector::Built {
+        descriptor: code::REPOSITORY_VISIBILITY,
+        adapter: Adapter::Out(&code::REPOSITORY_VISIBILITY_CHANGER),
+    },
+    Connector::Built {
+        descriptor: code::REPOSITORY_SUCCESSION,
+        adapter: Adapter::Out(&code::REPOSITORY_SUCCESSION_TRANSFER),
+    },
+    Connector::Built {
+        descriptor: code::COLLABORATOR_ACCESS,
+        adapter: Adapter::Out(&code::COLLABORATOR_ACCESS_GRANTOR),
+    },
     Connector::Built {
         descriptor: publication::GITHUB_RELEASE,
         adapter: Adapter::Out(&publication::GITHUB_RELEASE_PUBLISHER),
@@ -229,14 +221,10 @@ pub static ALL: &[Connector] = &[
         descriptor: publication::PAGES,
         adapter: Adapter::Out(&publication::PAGES_PUBLISHER),
     },
-    pending(
-        "domain-dns-handover",
-        "delegation",
-        Direction::Outbound,
-        &["domain-and-dns-handover", "predani-domeny-a-dns"],
-        "I0333",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
+    Connector::Built {
+        descriptor: code::DOMAIN_DNS_HANDOVER,
+        adapter: Adapter::Out(&code::DOMAIN_DNS_TRANSFER),
+    },
     pending(
         "infrastructure-runbook",
         "private-delivery",
@@ -399,22 +387,14 @@ pub static ALL: &[Connector] = &[
         "I0359",
         "waits for ADR 0009's encrypted bundle (I0098) and bundle delivery (I0303)",
     ),
-    pending(
-        "api-token-handover",
-        "controlled-access",
-        Direction::Outbound,
-        &["predani-api-tokenu"],
-        "I0360",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
-    pending(
-        "ssh-key-handover",
-        "delegation",
-        Direction::Outbound,
-        &["predani-ssh-pristupu"],
-        "I0361",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
+    Connector::Built {
+        descriptor: secrets::API_TOKEN_HANDOVER,
+        adapter: Adapter::Out(&secrets::API_TOKEN_GRANTOR),
+    },
+    Connector::Built {
+        descriptor: secrets::SSH_KEY_HANDOVER,
+        adapter: Adapter::Out(&secrets::SSH_KEY_GRANTOR),
+    },
     pending(
         "crypto-key-handover",
         "private-delivery",
@@ -434,14 +414,10 @@ pub static ALL: &[Connector] = &[
         "I0363",
         "waits for ADR 0009's encrypted bundle (I0098) and bundle delivery (I0303)",
     ),
-    pending(
-        "password-manager-emergency-access",
-        "delegation",
-        Direction::Outbound,
-        &["nouzovy-pristup-spravce-hesel"],
-        "I0364",
-        "waits for effect types for delegation and state change (I0302)",
-    ),
+    Connector::Built {
+        descriptor: secrets::PASSWORD_MANAGER_EMERGENCY_ACCESS,
+        adapter: Adapter::Out(&secrets::EMERGENCY_ACCESS_GRANTOR),
+    },
     pending(
         "recovery-package",
         "private-delivery",

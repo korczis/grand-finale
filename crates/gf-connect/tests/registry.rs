@@ -2,7 +2,7 @@
 //! same role and direction, and every pending one with the issue that builds it.
 mod support;
 
-use gf_connect::descriptor::Direction;
+use gf_connect::descriptor::{Direction, Runtime};
 use gf_connect::registry::{self, Adapter, Connector, ALL};
 use gf_connect::{ConnectorError, CONTRACT_VERSION};
 use std::collections::{BTreeMap, BTreeSet};
@@ -105,7 +105,19 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
                 // A connector that states a proof reads replies on a channel.
                 assert!(d.proof.is_none() || reads && d.channels, "{}", d.id);
                 assert!(reads || !d.channels, "{}: a sender names no channels", d.id);
-                assert_eq!(c.status(), serde_json::json!({"state": "built"}));
+                if d.awaits.is_empty() {
+                    assert_eq!(c.status(), serde_json::json!({"state": "built"}));
+                } else {
+                    // What it waits for is said, it claims not to be operational, and nothing
+                    // runs it on a host.
+                    assert_eq!(
+                        c.status(),
+                        serde_json::json!({"state": "built", "operational": false, "awaits": ["signed-bindings"]}),
+                        "{}",
+                        d.id
+                    );
+                    assert_eq!(d.runtimes, [Runtime::Simulator], "{}", d.id);
+                }
             }
             Connector::Pending {
                 descriptor: d,
@@ -146,7 +158,7 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
         .iter()
         .filter(|c| matches!(c, Connector::Built { .. }))
         .count();
-    assert_eq!((built, ALL.len()), (31, 60));
+    assert_eq!((built, ALL.len()), (38, 60));
 }
 
 #[test]

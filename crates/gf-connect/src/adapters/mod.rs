@@ -3,12 +3,14 @@
 //! [`formats`].
 
 pub mod channels;
+pub mod code;
 pub mod crypto;
 pub mod formats;
 pub mod messages;
 pub mod observation;
 pub mod people;
 pub mod publication;
+pub mod secrets;
 
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime};
 use crate::CONTRACT_VERSION;
@@ -45,6 +47,7 @@ pub(crate) const fn reads(
         proof,
         idempotency_window: None,
         public: false,
+        awaits: &[],
         channels,
     }
 }

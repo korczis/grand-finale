@@ -1015,11 +1015,13 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0327",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1062,11 +1064,13 @@
         "maintainers-founders"
       ],
       "contract": {
-        "issue": "I0328",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": null,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1110,11 +1114,13 @@
         "maintainers-founders"
       ],
       "contract": {
-        "issue": "I0329",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -1299,11 +1305,13 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0333",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": null,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "code",
@@ -2580,11 +2588,13 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0360",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": null,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "secrets",
@@ -2625,11 +2635,13 @@
         "self-hosters"
       ],
       "contract": {
-        "issue": "I0361",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "secrets",
@@ -2766,11 +2778,13 @@
         "family-business"
       ],
       "contract": {
-        "issue": "I0364",
-        "state": "pending",
-        "waits_for": [
-          "I0302"
-        ]
+        "awaits": [
+          "signed-bindings"
+        ],
+        "idempotency_window": 9223372036854775807,
+        "operational": false,
+        "state": "built",
+        "verified": "emulator"
       },
       "family": "release",
       "group": "secrets",
