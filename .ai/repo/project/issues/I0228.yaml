@@ -10,6 +10,9 @@ why: "The owner, 2026-12-18, verbatim: 'vse co vola, musi byt full implementatio
 scope:
   - "crates/gf-model/src/safety/"
   - "crates/gf-model/src/validate.rs"
+  - "crates/gf-model/src/time.rs"
+  - "crates/gf-engine/src/eval.rs"
+  - "crates/gf-engine/Cargo.toml"
   - "registry/architecture.toml"
   - "registry/site.toml"
   - "xtask/src/site.rs"
@@ -22,6 +25,7 @@ scope:
 depends_on: [I0225, I0227]
 acceptance_criteria:
   - "trig.rs and the geometry of point.rs and contain.rs are AlgoGlyph's, and every recorded trace keeps its digest"
+  - "time.rs takes its calendar from AlgoGlyph's civil-days and eval.rs its window coverage from interval-cover (owner, 2026-12-19: merge AlgoGlyph #152 after green), and every recorded trace keeps its digest"
   - "A test refuses an algorithm in use whose package lacks a part at the pinned revision"
   - "Each part of the ecosystem page that uses an algorithm links to its page in AlgoGlyph"
   - "AlgoGlyph's main holds the revision that is pinned"
@@ -31,4 +35,4 @@ validation:
 evidence_required:
   - "the served commit and the ecosystem page in a real browser on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19
