@@ -562,6 +562,10 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   // The mark is a shape too, not only a colour: a double border on a step, a diamond at an outcome.
   expect(await canvas(page, "cy.$id('release').style('border-style')")).toBe('double');
   expect(await canvas(page, "cy.nodes('.port.bad').map((n) => n.style('shape'))")).toEqual(['diamond']);
+  // A marked connection ends in a diamond, any other in an arrow.
+  const heads = (of) => canvas(page, `[...new Set(cy.edges('${of}').map((x) => x.style('target-arrow-shape')))]`);
+  expect(await heads('.bad')).toEqual(['diamond']);
+  expect(await heads('[!none]').then((all) => all.sort())).toEqual(['diamond', 'triangle']);
   await figure.locator('[data-graph-text] summary').click();
   await expect(said.filter({ hasText: 'Fix: A route to the effect skips one of the safeguards' })).toHaveCount(1);
   await figure.locator('[data-graph-live]').getByRole('button', { name: /^A pre-approved effect/ }).click();
@@ -570,6 +574,7 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   // An outcome that leads nowhere is marked at its port, a leftover connection on its line.
   await elapsed.selectOption('');
   await expect.poll(() => marked('bad')).toEqual(['window', 'window:elapsed']);
+  await expect(said.filter({ hasText: /Fix: .*(leads nowhere|no route|no connection|outcome)/i })).not.toHaveCount(0);
   await elapsed.selectOption(before);
   await expect.poll(() => marked('bad')).toEqual([]);
   await expect(said).toHaveCount(0);
@@ -577,6 +582,7 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   // A warning has a mark of its own; a plan the engine cannot read is marked in the last drawing.
   await page.locator('[data-node-fields=window] [data-step-copy]').click();
   await expect.poll(() => marked('warn')).toEqual(['window-2']);
+  await expect(said.filter({ hasText: /^Note: \S+ .+/ })).toHaveCount(1);
   await put(page, 'quorum.threshold', '1.5');
   await expect.poll(() => marked('bad')).toEqual(['quorum']);
   await page.locator('[data-editor=reset]').click();

@@ -1,6 +1,8 @@
 // I0190: the project told at five lengths. The short ones are copied as plain text, the page and
 // the paper are read, and the paper's tables, figure, sources and links lead somewhere.
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { BASE, expect, ROOT, siteText, test } from './fixtures.mjs';
 
 const PAGES = {
   cs: { about: 'o-projektu/', paper: 'o-projektu/clanek/', title: 'O projektu', copied: 'Zkopírováno' },
@@ -47,6 +49,23 @@ for (const [lang, p] of Object.entries(PAGES)) {
       await page.goto(href);
       const hash = new URL(href).hash;
       if (hash) await expect(page.locator(hash)).toBeVisible();
+    }
+  });
+
+  // What the site calls proven leads to the theorem: as many links as the number says, each to the
+  // line of the Lean file where that theorem stands (I0053).
+  test(`about ${lang}: each invariant called proven links its theorem`, async ({ page }) => {
+    await page.goto(BASE + p.about);
+    const fact = page.locator('[data-facts] a[href$="#proofs"]');
+    const n = Number(await fact.locator('> :first-child').textContent());
+    await fact.click();
+    await expect(page.locator('#proofs')).toBeInViewport();
+    const links = await page.locator('[data-paper] article a[href*="/formal/"][href*="#L"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links).toHaveLength(n);
+    expect(new Set(links).size).toBe(n);
+    for (const href of links) {
+      const [, file, line] = href.match(/\/blob\/main\/([^#]+)#L(\d+)$/);
+      expect(readFileSync(path.join(ROOT, file), 'utf8').split('\n')[line - 1], href).toMatch(/^theorem inv0\d\d_/);
     }
   });
 

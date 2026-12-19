@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, readAhead, siteText, test } from './fixtures.mjs';
+import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, readAhead, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 // The promises of the registry, counted rather than typed.
 const PROMISES = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8').match(/^\[\[promise\]\]$/gm).length;
@@ -65,6 +65,16 @@ for (const [rules, faq, never] of [['pravidla/', 'otazky/', /nikdo neobejde/i], 
     expect(page.consoleErrors).toEqual([]);
   });
 }
+
+test('no page says that nobody can get past the system', () => {
+  const said = [];
+  for (const url of sitemapUrls()) {
+    const words = siteText(`${url.slice(BASE.length)}index.html`).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const found = words.match(/.{0,60}(?:nikdo neobejde|žádné pravidlo neobejde|nelze prolomit|nobody can bypass|unbypassable|out of any rule.{1,5}s reach|unbreakable).{0,30}/i);
+    if (found) said.push(`${url}: ${found[0]}`);
+  }
+  expect(said).toEqual([]);
+});
 
 // The production check of eb44d01a was red for one script the host refused once (I0212).
 test('a page is loaded again when the host refuses a file of it, also at an address with a #', async ({ page }) => {

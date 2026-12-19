@@ -399,6 +399,32 @@ test('filters: chips, one and all removed, Back and Forward, a shared address', 
   expect(page.consoleErrors).toEqual([]);
 });
 
+test('filters work by keyboard alone: open a menu, tick a box, close it, take the chip away', async ({ page }) => {
+  await page.goto(REL);
+  const all = await count(page).textContent();
+  const open = menu(page, 'visibility');
+  await open.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#dd-visibility')).toBeVisible();
+  const box = page.locator('[data-facet="visibility"] input').first();
+  for (let i = 0; i < 4 && !(await box.evaluate((x) => x === document.activeElement)); i += 1) await page.keyboard.press('Tab');
+  await expect(box).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#dd-visibility')).toBeHidden();
+  await expect(open).toBeFocused();
+  await expect(page).toHaveURL(/\?visibility=\w+$/);
+  await expect(count(page)).not.toHaveText(all);
+  const chip = page.locator('[data-chip]');
+  await chip.focus();
+  await page.keyboard.press('Enter');
+  await expect(chip).toHaveCount(0);
+  await expect(count(page)).toHaveText(all);
+  await expect(page).toHaveURL(REL);
+  expect(page.consoleErrors).toEqual([]);
+});
+
 test('sorting moves the cards themselves and returns them to their groups', async ({ page }) => {
   await page.goto(`${DET}?sort=name`);
   const flat = page.locator('[data-atlas-flat] > li');
@@ -407,6 +433,14 @@ test('sorting moves the cards themselves and returns them to their groups', asyn
   expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'cs')));
   await page.locator('#atlas-sort').selectOption('status');
   await expect(page).toHaveURL(/\?sort=status$/);
+  const byStatus = await flat.locator('a > span:nth-of-type(2)').allTextContents();
+  expect(byStatus).not.toEqual(names);
+  await page.goBack();
+  await expect(page.locator('#atlas-sort')).toHaveValue('name');
+  await expect(flat.locator('a > span:nth-of-type(2)')).toHaveText(names);
+  await page.goForward();
+  await expect(page.locator('#atlas-sort')).toHaveValue('status');
+  await expect(flat.locator('a > span:nth-of-type(2)')).toHaveText(byStatus);
   await page.locator('#atlas-sort').selectOption('group');
   await expect(page).toHaveURL(DET);
   await expect(flat).toHaveCount(0);

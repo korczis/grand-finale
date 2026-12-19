@@ -311,7 +311,7 @@
       const c = token(v, '#b91c1c');
       s.push({ selector: `node.node.${found}`, style: { 'border-width': 5, 'border-style': 'double', 'border-color': c } });
       s.push({ selector: `node.port.${found}`, style: { width: 11, height: 11, shape: 'diamond', 'background-color': c, color: c, opacity: 1 } });
-      s.push({ selector: `edge.${found}`, style: { width: 3, 'line-color': c, 'target-arrow-color': c, opacity: 1 } });
+      s.push({ selector: `edge.${found}`, style: { width: 3, 'line-color': c, 'target-arrow-color': c, 'target-arrow-shape': 'diamond', 'arrow-scale': 1.2, opacity: 1 } });
     }
     for (const [kind, v] of Object.entries(KIND_ACCENT)) {
       const c = token(v, brand);

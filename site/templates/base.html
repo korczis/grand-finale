@@ -105,7 +105,7 @@
 {% include "partials/sidebar.html" %}
 <div id="main-content" class="relative min-h-screen pt-16 lg:ms-64"{% if ex.kind is defined and ex.kind in ["simulation", "use_case"] %} data-thread="{{ ctx.title }}"{% endif %}>
 {% block layout %}
-<main id="main" tabindex="-1"{% if ex.readers is defined %} data-audience="{{ ex.readers | join(sep=" ") }}" data-page-view="{{ ex.view }}"{% endif %} class="gf-container min-w-0 pb-16 pt-6">
+<main id="main" tabindex="-1"{% block declares %}{% if ex.readers is defined %} data-audience="{{ ex.readers | join(sep=" ") }}" data-page-view="{{ ex.view }}"{% endif %}{% endblock declares %} class="gf-container min-w-0 pb-16 pt-6">
 {%- if ex.kind is defined and ex.kind in ["feature", "rule", "connector", "entry"] %}
   <p hidden class="mb-2 rounded-base border-s-4 border-brand bg-neutral-primary px-4 text-base" data-back="{{ trans(key='back_to', lang=lang) }}" data-back-step="{{ trans(key='back_to_step', lang=lang) }}"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline"></a></p>
 {%- endif %}

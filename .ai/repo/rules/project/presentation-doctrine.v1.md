@@ -38,7 +38,7 @@ specific reader, and never sells more than the evidence supports.
 | 9 | Continuity, not death: no funeral imagery, no death words in heroes or headings, no fear copy | `gf.no-death-imagery`, `gf.death-words-placed`, `gf.calm-copy` | I0050 |
 | 10 | Plain language by audience: LIX 40 on story, legal and family pages, terms link the glossary | `gf.reading-level-per-audience` | I0050 |
 | 11 | Bilingual parity of claims, views, formats and journeys; jurisdiction-specific legal notes | `gf.bilingual-parity`, `gf.journeys-walkable` | I0043 |
-| 12 | Enforced: each check runs before deploy and on production; a failure outside the shrink-only baseline refuses the publish | the runner of I0043 | I0043 |
+| 12 | Enforced: each check runs before deploy and on production; a failure outside the shrink-only baseline refuses the publish | `gf.doctrine-gates-the-publish` (the runner) | I0043 |
 
 # Source
 

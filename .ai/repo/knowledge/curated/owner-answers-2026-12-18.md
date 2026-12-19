@@ -331,6 +331,22 @@ between 20:35Z and 20:45Z, in Czech; quoted as asked.
 - Consequence: #129 lands after #128, and after #127, whose checks were green first. The site audit
   then runs on production for I0027.
 
+## Headings that lead to their pages: pull request #130
+
+Asked through the question dialog in session 0bc437c9-5443-4fc7-ac03-ca36a4d63752 on 2026-12-18
+at about 22:10Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit Grand Finale #130 do main a nasadit ji na korczis.github.io/grand-finale?
+  Všechny nadpisy simulací a přehledů konektorů vedou na vlastní stránku, výsledek pravidla se říká
+  slovy a tlačítka nezakrývají graf. CI je zelená a s main se slučuje bez konfliktu. Před ní jde v
+  pořadí #129."
+- Answer: "Ano, sloučit v pořadí (Recommended)"
+- What the option said: "Sloučím ji hned po #129, zkontroluji živý web a otevřu ti ho. Cena: další
+  nasazení, asi půl hodiny fronty pro ostatní větve."
+- Correction to the question: the check `site` was still running when it was asked; only `rust` and
+  `msrv` were green.
+- Consequence: #130 (I0217) lands after #129, once `site` is green too.
+
 ## The graph by keyboard and its look: pull request #131
 
 Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18

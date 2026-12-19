@@ -23,13 +23,16 @@ test('the story registry and the scenario pages cover each other', () => {
 });
 
 for (const [lang, list] of Object.entries(LIST)) {
-  test(`each length of a story is where a reader needs it (${lang})`, async ({ page }) => {
-    test.slow(); // walks a whole section of the site
+  test(`each card of the scenarios says the story in a sentence (${lang})`, async ({ page }) => {
     await page.goto(BASE + list);
     for (const c of cases) {
       await expect(page.locator(`main a[href$="/${c[lang]}/"]`).first(), c.id).toContainText(text(told[c.id], `${lang}.sentence`));
     }
-    for (const c of cases) {
+    expect(page.consoleErrors).toEqual([]);
+  });
+
+  for (const c of cases) {
+    test(`each length of a story is where a reader needs it (${lang}): ${c[lang]}`, async ({ page }) => {
       const t = (key) => text(told[c.id], `${lang}.${key}`);
       await page.goto(`${BASE}${list}${c[lang]}/`);
       await expect(page.locator('[data-perex]'), c.id).toHaveText(t('perex'));
@@ -45,17 +48,20 @@ for (const [lang, list] of Object.entries(LIST)) {
       for (const m of await page.locator('[data-sheet-moments] li > span:first-child').allTextContents()) {
         expect(times.some((x) => x.includes(m)), `${c.id} ${m}`).toBe(true);
       }
-    }
-    expect(page.consoleErrors).toEqual([]);
-  });
+      expect(page.consoleErrors).toEqual([]);
+    });
+  }
 
-  test(`an audience tells its own story of a run in the same four lengths (${lang})`, async ({ page }) => {
-    test.slow(); // walks a whole section of the site
+  test(`each card of the audiences says their story in a sentence (${lang})`, async ({ page }) => {
     await page.goto(BASE + HUB[lang]);
     for (const a of people) {
       await expect(page.locator(`main a[href$="/${a[lang]}/"]`).first(), a.id).toContainText(text(a.b, `${lang}.sentence`));
     }
-    for (const a of people) {
+    expect(page.consoleErrors).toEqual([]);
+  });
+
+  for (const a of people) {
+    test(`an audience tells its own story of a run in the same four lengths (${lang}): ${a[lang]}`, async ({ page }) => {
       const t = (key) => text(a.b, `${lang}.${key}`);
       await page.goto(`${BASE}${HUB[lang]}${a[lang]}/`);
       await expect(page.locator('[data-perex]'), a.id).toHaveText(t('perex'));
@@ -76,21 +82,36 @@ for (const [lang, list] of Object.entries(LIST)) {
       const mine = await run();
       await page.goto(`${BASE}${list}${cases.find((c) => c.id === a.use)[lang]}/`);
       expect(mine, a.id).toEqual(await run());
-    }
-    expect(page.consoleErrors).toEqual([]);
-  });
+      expect(page.consoleErrors).toEqual([]);
+    });
+  }
 
   // The site uses the reader's own system font, so the sheet must also fit in a wide one.
   for (const [font, css] of [['the system font', ''], ['a wide font', "* { font-family: Verdana, 'DejaVu Sans', sans-serif !important; }"]]) {
-    test(`every story prints on exactly one A4 page in ${font} (${lang})`, async ({ page }) => {
-      test.slow(); // walks every scenario and every audience
-      for (const [c, at] of [...cases.map((x) => [x, list]), ...people.map((x) => [x, HUB[lang]])]) {
-        await page.goto(`${BASE}${at}${c[lang]}/`);
+    for (const at of [...cases.map((x) => `${list}${x[lang]}/`), ...people.map((x) => `${HUB[lang]}${x[lang]}/`)]) {
+      test(`every story prints on exactly one A4 page in ${font}: ${at}`, async ({ page }) => {
+        await page.goto(BASE + at);
         if (css) await page.addStyleTag({ content: css });
         const pdf = await page.pdf({ preferCSSPageSize: true });
-        expect(pdfPages(pdf), c.id).toBe(1);
+        expect(pdfPages(pdf)).toBe(1);
         const [, w, h] = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
-        expect([Math.round(w), Math.round(h)], c.id).toEqual([595, 842]);
+        expect([Math.round(w), Math.round(h)]).toEqual([595, 842]);
+      });
+    }
+  }
+
+  // Whatever view the reader has open, in the dark theme too, the same single sheet is printed.
+  for (const at of [...cases.map((x) => `${list}${x[lang]}/`), ...people.map((x) => `${HUB[lang]}${x[lang]}/`)]) {
+    test(`a story prints as one page from every view in the dark theme: ${at}`, async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('color-theme', 'dark'));
+      await page.goto(BASE + at);
+      await expect(page.locator('html')).toHaveClass(/dark/);
+      const views = await page.locator('[data-tab]').evaluateAll((tabs) => tabs.map((x) => x.dataset.tab));
+      expect(views).toContain('a4');
+      for (const view of views) {
+        await page.locator(`[data-tab="${view}"]`).click();
+        await expect(page.locator(`[data-tab="${view}"]`)).toHaveAttribute('aria-selected', 'true');
+        expect(pdfPages(await page.pdf({ preferCSSPageSize: true })), view).toBe(1);
       }
     });
   }

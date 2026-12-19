@@ -20,10 +20,15 @@ The reader's version: [Architecture overview](https://korczis.github.io/grand-fi
 | [0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md) | Unknown is not silence; node agreement rounds bound to the evidence position; partitions. | accepted for the simulation; the production protocol is a design | simulated; network protocol proposed |
 | [0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md) | Per-recipient encryption, threshold release of the content key, no operator with a publishing credential. | proposed | proposed |
 | [0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md) | What is reused from AlgoGlyph, Majordomus and Prismatic, at which revision and licence. | accepted | see [[Ecosystem Dependencies]] |
+| [0011](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0011-ghost-mesh-no-central-authority.md) | Ghost Mesh: Grand Finale without a server or a central authority. | proposed | proposed |
+| [0012](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0012-graph-island-svelte-flow-and-elk.md) | Node graphs are Cytoscape.js laid out by ELK, projected from the plan, in the existing component layer. | accepted | implemented |
+| [0013](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0013-productization-maintainers-first-shadow-mode.md) | Productization: maintainers and founders first, one real path in shadow mode, open core. | proposed | — |
+| [0014](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0014-owner-design-principles-mapped.md) | The owner's succession design principles, mapped onto the invariants. | proposed | — |
+| [0015](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0015-safety-sessions-and-geofencing.md) | Safety Sessions and geofencing: time-bounded monitoring that never reads silence or a lost fix as an incident. | proposed | simulated |
 | [0016](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0016-a-health-report-vouches-only-for-the-past.md) | A health report counts only up to its receive time; a window that ended waits up to an hour for true reports. | accepted | simulated |
 | [0017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0017-a-late-outage-report-withdraws-the-silence.md) | An outage reported after the window decided takes the channel away; with too few left the cycle pauses before any effect. | accepted | simulated |
 
-"Record state" quotes the record's own field (accepted, proposed). "Capability status" uses the five
+"Record state" quotes the record's own field (accepted, proposed). "Capability status" uses the seven
 labels of `project.honest-status` for what the decision describes.
 
 ## The rules the decisions serve
@@ -45,6 +50,8 @@ explains the engine's own rules at <https://korczis.github.io/grand-finale/en/ru
 | 0008 | [[Coordination and Distribution]], [[Cycle Evaluation]] |
 | 0009 | [[Actions and Recovery]], [[Threat Model]] |
 | 0010 | [[Ecosystem Dependencies]] |
+| 0011 to 0014 | no page yet: read the record |
+| 0015 | [[Testing and Reproduction]], [[WASM and Browser Editor]] |
 | 0016 | [[Evidence and Trust]], [[Cycle Evaluation]] |
 | 0017 | [[Evidence and Trust]], [[Actions and Recovery]] |
 | 0001 to 0004 | [[Roadmap]] |

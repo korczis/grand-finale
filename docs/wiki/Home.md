@@ -48,9 +48,10 @@ The toolchain pin is `rust-toolchain.toml` (1.98.1, MSRV 1.90). The details are 
 
 ## Component status
 
-This table uses the five labels of
-[`project.honest-status`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/honest-status.v1.md):
-proposed, illustrated, simulated, implemented, operationally verified.
+This table uses the seven labels of
+[`project.honest-status`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/honest-status.v2.md):
+proposed, illustrated, documented, simulated, implemented, integration-tested, operationally
+verified.
 
 | Component | Status | Where |
 |---|---|---|
