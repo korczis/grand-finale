@@ -146,6 +146,19 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[extra.contract]
+issue = "I0359"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

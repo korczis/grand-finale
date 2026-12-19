@@ -132,6 +132,15 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[extra.contract]
+issue = "I0315"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0301"
+text = "další důkazy odpovědi kromě Ed25519 (passkey, PGP, blockchain)"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

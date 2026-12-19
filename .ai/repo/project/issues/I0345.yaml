@@ -1,0 +1,33 @@
+id: "I0345"
+milestone: "M020"
+title: "Connector object-storage-delivery: Object storage access through the contract"
+slug: "connector-object-storage-delivery"
+priority: "p2"
+profile: "implementation"
+parallel_safe: true
+objective: "Object storage access (release, documents, controlled-access, sensitivity high) runs through the connector contract as a delegation, access grant or state change: no effect type yet, carried by the provider's API, emulated locally, with every interface derived from the registry."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Source: registry/connectors/release-documents.toml:531; engine adapter none (unregistered); simulated_by nothing."
+scope:
+  - "crates/"
+  - "registry/connectors/"
+  - "fixtures/"
+  - "tests/"
+  - "site/"
+depends_on: ["I0300", "I0302"]
+acceptance_criteria:
+  - "Descriptor: id object-storage-delivery, role controlled-access (outbound), aliases pristup-k-objektovemu-ulozisti, contract version, config schema and limits, registered once and loaded under every alias"
+  - "Meaning: a delegation, access grant or state change: no effect type yet"
+  - "Transport: the provider's API, emulated locally; the test configuration is proven to reach the emulator, never a provider"
+  - "Failure: validation, denied, transient, permanent, unavailable, rate limited, timed out and unknown outcome each have a test, and an unknown outcome is held, never retried blindly"
+  - "Outbound: plan, pinned policy, recipient and purpose are checked when queued and again at the decisive moment; a cancel before that moment blocks the effect; a retry keeps the decision, the content and the recipients"
+  - "Contract suite, unit, property and integration tests run every line and branch it adds, with the denominator recorded"
+  - "Lean: the obligations it instantiates are named and bound to the Rust transition by a shared trace"
+  - "Surfaces: CLI, API, MCP, WebMCP, editor palette and its documentation page show it from the registry, and a scenario uses it"
+  - "Verification: simulated, emulated, sandbox and live are recorded separately; live stays open without the owner's authorization"
+validation:
+  - "cargo test --workspace"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

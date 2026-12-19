@@ -87,6 +87,37 @@ test('every connector page answers the same questions and shows a run only where
   expect(new Set([...asks.detection, ...asks.release]).size).toBe(4);
 });
 
+// The contract state comes from gf-connect's registry through the inventory, never typed: a built
+// connector says it was verified against an emulator, a pending one names its issue and every core
+// issue it waits for, in both languages, in a real browser (ADR 0018).
+test('every connector page says where it stands in the connector contract', async ({ page }) => {
+  const built = all.filter((c) => c.contract.state === 'built');
+  const pending = all.filter((c) => c.contract.state !== 'built');
+  expect(pending.filter((c) => c.contract.state === 'declined').map((c) => c.id).sort())
+    .toEqual(['death-record-evidence', 'legal-document-verification']);
+  expect(pending.every((c) => ['pending', 'declined'].includes(c.contract.state))).toBe(true);
+  expect(built.every((c) => c.contract.verified === 'emulator')).toBe(true);
+  for (const c of pending) expect(c.contract.waits_for.length, c.id).toBeGreaterThan(0);
+  for (const c of all) {
+    for (const lang of ['cs', 'en']) {
+      const html = siteText(`${c.url[lang].slice(BASE.length)}index.html`);
+      expect(html, `${c.id} ${lang}`).toContain(`data-contract="${c.contract.state}"`);
+      if (c.contract.state !== 'built') {
+        expect(html).toContain(`<code>${c.contract.issue}</code>`);
+        for (const i of c.contract.waits_for) expect(html, `${c.id} ${lang}`).toContain(`<code>${i}</code>`);
+      }
+      expect(html).not.toContain('[[missing');
+    }
+  }
+  const one = pending[0];
+  await page.goto(one.url.cs);
+  const said = page.locator('[data-contract="pending"]');
+  await expect(said).toBeVisible();
+  await expect(said).toContainText(one.contract.issue);
+  await page.goto(built.find((c) => c.family === 'release').url.en);
+  await expect(page.locator('[data-contract="built"]')).toContainText('emulator');
+});
+
 test('no built page carries a credential-shaped string', () => {
   test.skip(LIVE, 'scans the local build');
   const bad = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[bp]-[0-9A-Za-z-]{10,}/;
