@@ -18,7 +18,7 @@ id = "activity-is-not-confirmation"
 kind = "rule"
 lang = "en"
 og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale card picturing the made-up people the page is for: A commit, a scheduled post, a hashtag, a transaction or a mail scanner never…"
-og_image = "social/en/rule-activity-is-not-confirmation.jpg"
+og_image = "social/en/rule-activity-is-not-confirmation.png"
 path = "en/rules/activity-is-not-confirmation/"
 proposed = false
 readers = ["journalists", "researchers"]
@@ -213,8 +213,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.ignored.activity_is_not_confirmation",'
-text = "crates/gf-engine/src/eval.rs:1057"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1057"
+text = "crates/gf-engine/src/eval.rs:1060"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1060"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -255,8 +255,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.rejected.automated_link_fetch",'
-text = "crates/gf-engine/src/eval.rs:1043"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1043"
+text = "crates/gf-engine/src/eval.rs:1046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1046"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -316,8 +316,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:784"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L784"
+text = "crates/gf-engine/src/eval.rs:787"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L787"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -326,13 +326,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.rejected.automated_link_fetch"
-text = "crates/gf-engine/src/eval.rs:1043"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1043"
+text = "crates/gf-engine/src/eval.rs:1046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1046"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.ignored.activity_is_not_confirmation"
-text = "crates/gf-engine/src/eval.rs:1057"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1057"
+text = "crates/gf-engine/src/eval.rs:1060"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1060"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -340,7 +340,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2538 · functions: 38"
+text = "lines: 2545 · functions: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -712,10 +712,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 784
+line = 787
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L784"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L787"
 
 [extra.enforced.test]
 line = 60

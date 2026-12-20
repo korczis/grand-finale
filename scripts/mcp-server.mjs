@@ -35,7 +35,7 @@ export function open(site, lang) {
   const read = (file) => JSON.parse(fs.readFileSync(path.join(site, file), 'utf8'));
   let engine;
   const registry = read(`api/v1/${lang}/tools.json`);
-  const box = toolbox({ registry, read, engine: () => (engine ??= engineFrom(fs.readFileSync(path.join(site, 'wasm/gf_wasm.wasm')))) });
+  const box = toolbox({ registry, read, surface: 'mcp', engine: () => (engine ??= engineFrom(fs.readFileSync(path.join(site, 'wasm/gf_wasm.wasm')))) });
   return { registry, box };
 }
 

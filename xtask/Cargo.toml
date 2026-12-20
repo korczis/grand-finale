@@ -11,6 +11,8 @@ publish.workspace = true
 gf-model = { workspace = true, features = ["schema"] }
 gf-engine.workspace = true
 gf-connect.workspace = true
+# The engine's table of operations, which a capability may bind (ADR 0025).
+gf-wasm.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 schemars.workspace = true

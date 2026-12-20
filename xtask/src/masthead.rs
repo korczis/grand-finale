@@ -178,7 +178,7 @@ mod tests {
         assert_eq!(size("a.webp", &webp(b"ALPH")), None, "an unknown chunk");
         assert_eq!(size("a.webp", b"RIFF"), None, "too short");
         assert_eq!(
-            size("a.jpg", &[0xff, 0xd8, 0xff]),
+            size("a.gif", b"GIF89a"),
             None,
             "not a picture the site uses"
         );

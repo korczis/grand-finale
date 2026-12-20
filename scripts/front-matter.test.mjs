@@ -13,7 +13,7 @@ function page(lang, p, alt, over = {}) {
   const x = {
     kind: 'page', lang, alt_lang: lang === 'cs' ? 'en' : 'cs', path: p, alt,
     title_tag: `Title ${p || 'home'} · GF`, crumbs: [{ label: 'Home', path: '' }],
-    og_image: `social/${lang}/page-${(p || 'home').replace(/\W/g, '')}.jpg`,
+    og_image: `social/${lang}/page-${(p || 'home').replace(/\W/g, '')}.png`,
     og_alt: `The card of ${p || 'home'} in ${lang}`, tags: [{ id: 'topic', title: 'Topic', path: 'topics/topic/' }], readers: ['everyone'], view: 'reference', ...over.extra,
   };
   const top = { title: `Title ${p}`, description: `${DESC} ${lang} ${p}`, template: 'page.html', ...over.top };
@@ -83,7 +83,7 @@ test('each kind of bad page is refused with its reason', () => {
     [{ 'a.md': '+++\ntitle = \n+++\n' }, /not TOML/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { top: { description: 'short' } }) }, /description must NOT have fewer than 50/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { top: { surprise: 1 } }) }, /must NOT have additional properties 'surprise'/],
-    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { og_image: 'social/cs/X.jpg' } }) }, /og_image must match pattern/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { og_image: 'social/cs/X.png' } }) }, /og_image must match pattern/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: undefined } }) }, /must have required property 'tags'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { readers: undefined } }) }, /must have required property 'readers'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { view: 'poster' } }) }, /view must be equal to one of the allowed values/],
@@ -94,11 +94,11 @@ test('each kind of bad page is refused with its reason', () => {
     // page shows one, and only of the shape gf/parts/masthead.html draws.
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'simulation' } }) }, /must have required property 'masthead'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'entry', catalog_key: 'people' } }) }, /must have required property 'masthead'/],
-    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, src: 'img/a.jpg' } } }) }, /masthead\/src must match pattern/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, src: 'img/a.gif' } } }) }, /masthead\/src must match pattern/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, focus: 'left' } } }) }, /masthead\/focus must be equal to one of the allowed values/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { masthead: { ...HEAD, dark: 'img/a.webp' } } }) }, /masthead\/dark must match pattern/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { alt_lang: 'cs' } }), 'en/_index.md': page('en', 'en/', '') }, /alt_lang equals lang/],
-    [{ '_index.md': page('cs', '', 'en/', { extra: { og_image: 'social/en/x.jpg' } }), 'en/_index.md': page('en', 'en/', '') }, /not in the page's language/],
+    [{ '_index.md': page('cs', '', 'en/', { extra: { og_image: 'social/en/x.png' } }), 'en/_index.md': page('en', 'en/', '') }, /not in the page's language/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/', { top: { description: `${DESC} cs ` } }) }, /the same description as _index.md/],
     [{ '_index.md': page('cs', '', 'en/') }, /counterpart en\/ is no page/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/') }, /points to \/, not back to b\//],

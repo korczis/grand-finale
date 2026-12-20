@@ -16,7 +16,7 @@ export const COVERAGE_DIR = path.join(ROOT, 'test-results/coverage');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
 };
 
@@ -256,7 +256,8 @@ export const test = base.extend({
     // V8 keeps one document's counts: a navigation or reload drops them. So coverage is taken per
     // load: stopped and kept before every goto and reload, then restarted.
     const kept = [];
-    const mine = (e) => /\/js\/(gf-[a-z-]+|site)\.js/.test(e.url);
+    // The site's own scripts, the capability modules and the module that composes them among them.
+    const mine = (e) => /\/js\/(gf-[a-z-]+|site|capabilities\/[a-z0-9_]+|gen\/capabilities)\.js/.test(e.url);
     const flush = async (restart) => {
       kept.push(...(await page.coverage.stopJSCoverage()).filter(mine));
       if (restart) await page.coverage.startJSCoverage({ resetOnNavigation: false });

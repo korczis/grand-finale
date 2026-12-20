@@ -22,7 +22,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
 | [author-projects.mjs](author-projects.mjs) | The author's other projects (I0472), taken from the author's own public CV data. |
 | [author-projects.test.mjs](author-projects.test.mjs) | scripts/author-projects.mjs (I0472): only projects leave the CV, and a project text that names the CV's person is refused. |
-| [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 JPEG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
+| [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 PNG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
 | [containers.test.mjs](containers.test.mjs) | The container gate (rule project.one-container): the site passes, and each thing it must refuse is refused by name. |
@@ -47,12 +47,14 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [page-inventory.test.mjs](page-inventory.test.mjs) | node --test scripts/page-inventory.test.mjs: the page inventory on planted sites, each defect alone. |
 | [pages-address.mjs](pages-address.mjs) | The site's one address (I0473). |
 | [pages-address.test.mjs](pages-address.test.mjs) | The site's one address (I0473): each refusal of scripts/pages-address.mjs on a fixture, and the repository's own address accepted against the Pages address GitHub names for it. |
+| [pictures.mjs](pictures.mjs) | No picture of this site is a JPEG (owner order 2026-12-19: "nikde nechceme jpeh, chceme png"). |
+| [pictures.test.mjs](pictures.test.mjs) | A JPEG is refused by its name, by its bytes and where a text names one; a PNG and a record that only speaks about the format are not. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
 | [relativize.mjs](relativize.mjs) | Every link and asset of the built site is relative, so the same build works under any host and any path: korczis.github.io/grand-finale/, ifever.dev/, a local preview (I0490). |
 | [relativize.test.mjs](relativize.test.mjs) | — |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
-| [tool-outputs.mjs](tool-outputs.mjs) | The output contract of the public tools (I0471), compiled once from registry/tools.toml. |
+| [tool-outputs.mjs](tool-outputs.mjs) | The output contract of the public tools (I0471), compiled once from the capability registry (ADR 0025): the capabilities of the modules registry/capabilities.toml composes. |
 | [tools.test.mjs](tools.test.mjs) | The public tools over the built site (rule project.public-data-has-an-api): every tool does what its schemas say on every entry and every scenario, the command line gives the same digests, and no tool can reach further than its record. |
 | [typography.mjs](typography.mjs) | The site's typography, derived: typography.js (https://github.com/KyleAMathews/typography.js) over registry/typography.json writes site/styles/typography.gen.css. |
 | [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |

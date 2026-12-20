@@ -361,8 +361,11 @@ struct Ev<'p> {
     digest: String,
     policies: BTreeMap<String, Result<Policy, PolicyError>>,
     log: Vec<Entry<'p>>,
-    /// The receive time of every entry read, in log order, refused entries included: what
-    /// [`Ev::position_at`] counts.
+    /// The receive time of every entry read whose time is known, in log order (not necessarily
+    /// sorted: a misnumbered entry does not move the last accepted time), refused entries
+    /// included: what [`Ev::position_at`] counts. An entry without a valid time, or one earlier
+    /// than the entry accepted before it (refused as out of order), has no known receive time and
+    /// is not here (I0494).
     raw_times: Vec<Instant>,
     events: Vec<Event>,
     intents: Vec<Intent>,
@@ -434,8 +437,8 @@ impl<'p> Ev<'p> {
     /// The evidence position a round that opens at `t` announces: the log entries received before
     /// the second `t`, refused ones included. An entry of that second may come after the round
     /// opened, an acknowledgment of the round among them, so it never changes what the round
-    /// announced (I0493). An entry refused as out of order counts by the time it claims, so one
-    /// that comes later with a claim before `t` still changes it (I0494).
+    /// announced (I0493). An entry refused as out of order has no known receive time and never
+    /// counts, so it cannot change it either (I0494).
     fn position_at(&self, t: Instant) -> u64 {
         self.raw_times.iter().filter(|&&x| x < t).count() as u64
     }
@@ -2192,7 +2195,11 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             if at > now {
                 break;
             }
-            ev.raw_times.push(at);
+            // An entry earlier than the one accepted before it has no known receive time, as one
+            // without a valid time has none: it never counts in an evidence position (I0494).
+            if at >= last {
+                ev.raw_times.push(at);
+            }
             if e.seq != i as u64 {
                 ev.ev(
                     at,

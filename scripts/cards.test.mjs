@@ -28,10 +28,10 @@ async function colour(file, left) {
 test('a photograph fills its frame, the card lies over it and the SVG is gone', async () => {
   const dir = await site({ 'a.svg': svg(PHOTO, box), 'b.svg': svg('', box) });
   assert.equal(await main(dir), 2);
-  const [a, b] = ['a.jpg', 'b.jpg'].map((f) => path.join(dir, 'social/cs', f));
-  assert.deepEqual(fs.readdirSync(path.dirname(a)), ['a.jpg', 'b.jpg']);
+  const [a, b] = ['a.png', 'b.png'].map((f) => path.join(dir, 'social/cs', f));
+  assert.deepEqual(fs.readdirSync(path.dirname(a)), ['a.png', 'b.png']);
   const { width, height, format } = await sharp(a).metadata();
-  assert.deepEqual([width, height, format], [1200, 630, 'jpeg']);
+  assert.deepEqual([width, height, format], [1200, 630, 'png']);
   assert.deepEqual([await colour(a, 100), await colour(a, 450), await colour(a, 900)], ['010', '000', '100']);
   assert.equal(await colour(b, 900), '000');
   fs.rmSync(dir, { recursive: true });

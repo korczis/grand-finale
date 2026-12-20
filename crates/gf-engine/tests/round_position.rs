@@ -91,6 +91,48 @@ fn a_round_announces_the_same_position_whatever_comes_later_in_its_second() {
     assert_eq!(at_open(&after), announced);
 }
 
+/// An entry refused as out of order has no known receive time, so it never counts in an evidence
+/// position: one that comes after a round was announced, claiming a time before the round opened,
+/// leaves the announcement as it was (I0494).
+#[test]
+fn an_entry_refused_out_of_order_never_changes_what_a_round_announced() {
+    let (p, r) = ran("silent-release");
+    let opened = r.trace.requests.iter().find_map(|q| match q {
+        Request::Round {
+            round: 0,
+            opened_at,
+            ..
+        } => Some(parse_instant(opened_at).unwrap()),
+        _ => None,
+    });
+    let opened = opened.expect("round 0 opens");
+    // Every entry before the round opened, so nothing of the opening second stops the count.
+    let before = in_order(
+        r.log
+            .iter()
+            .filter(|e| parse_instant(&e.at).unwrap() < opened)
+            .cloned()
+            .collect(),
+    );
+    let first = parse_instant(&before[0].at).unwrap();
+    let mut after = before.clone();
+    after.push(LogEntry {
+        at: format_instant(first - 1),
+        seq: before.len() as u64,
+        ..before[0].clone()
+    });
+    let announced = rounds(&evaluate(&p, &before, opened).requests);
+    assert_eq!(announced.len(), 1, "{announced:?}");
+    let late = evaluate(&p, &after, opened);
+    let refused = late
+        .events
+        .iter()
+        .filter(|e| e.rule == "evidence.rejected.non_monotonic")
+        .count();
+    assert_eq!(refused, 1, "the late entry is refused as out of order");
+    assert_eq!(rounds(&late.requests), announced);
+}
+
 /// A coordinator with a divided view acknowledges another position than the one announced, also
 /// when the round announces 0 and there is no smaller one: its acknowledgment is a disagreement,
 /// never an agreement by accident (I0493).
