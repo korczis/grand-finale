@@ -74,7 +74,7 @@
        * They ask by an event, because a component nested in this one that called `go` itself would
        * run it against its own `mark` and `now`. */
       hear() {
-        window.addEventListener('gf:go', (ev) => this.go(this.step + ev.detail.by));
+        window.addEventListener('gf:go', (ev) => this.go(ev.detail.n ?? this.step + ev.detail.by));
       },
       /** The step an address asks for: a whole number inside the run, else the nearest one, and
        * then the reader is told (`adjusted`) and the address is put right. */
@@ -193,10 +193,11 @@
       },
       /** ← and → move a step, the space bar plays and pauses; never while typing, inside the
        * graph (its arrows pan), over a control that the space bar already presses, in a region
-       * that scrolls by these keys, or while the player is out of sight. */
+       * that scrolls by these keys, or while the player is out of sight; never a key another
+       * control already took (the timeline's arrows choose a step themselves). */
       key(ev) {
         const t = ev.target;
-        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || t.isContentEditable) return;
+        if (ev.defaultPrevented || !this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || t.isContentEditable) return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
         const box = this.place()?.getBoundingClientRect();
         if (!box || box.bottom < 0 || box.top > innerHeight) return;
@@ -255,6 +256,8 @@
           this.mark(Boolean(asked()));
           // A link to a step opens on the player, wherever the browser put the anchor.
           if (asked()) this.focus(false, true);
+          // A link that asks to play (the home page's prepared run, I0432) starts the run.
+          if (new URLSearchParams(location.search).has('play')) this.play();
         });
       },
     }));

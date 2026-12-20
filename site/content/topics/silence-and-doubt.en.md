@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 86
+count = 85
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -401,11 +401,6 @@ title = "Mechanisms and principles"
 
 [[extra.groups]]
 at = "en/academy/"
-title = "Academy"
-
-[[extra.groups.items]]
-description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
-path = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]

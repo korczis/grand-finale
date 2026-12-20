@@ -2129,7 +2129,6 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "silent-release"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
-timeline = "gen/timeline-silent-release.svg"
 trace_digest = "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8"
 worded = "effected"
 

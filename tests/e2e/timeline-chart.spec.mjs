@@ -1,0 +1,296 @@
+// The timeline chart (rule project.timelines-are-one-component, js/gf-timeline.js): one generic
+// component draws every run's steps on a time axis. The owner, 2026-12-19, verbatim: "je hnusna
+// komponenta, neumime neco lepsiho pomoci knihoven ... ale at je to komponenta, obecna,
+// parametrizoana, respektuje light/dark, dase chainovat / ovladat ... vse pokryj 100 % test
+// coverage + benchmark + enforce for future". Each part of that order is a test here; the budgets
+// of the benchmark at the end are measured, and the coverage gate keeps every line run.
+import { BASE, expect, fileFor, test } from './fixtures.mjs';
+
+const ARCHIVE = { cs: 'scenare/predani-digitalniho-archivu/', en: 'en/use-cases/digital-archive-handover/' };
+const HOW = ['jak-to-funguje/', 'en/how-it-works/'];
+const chart = '[data-timeline-chart]';
+const tl = (page, fn, arg) => page.locator(chart).first().evaluate(fn, arg);
+const ready = (page) => expect(page.locator(chart).first()).toHaveAttribute('data-ready', '');
+const step = (page) => page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].step);
+// Every step is on the chart: a mark holds one step, or the steps of one lane at one instant.
+const marks = (page) => tl(page, (el) => el.__gfTimeline.chart.getOption().series.reduce((n, x) => n + x.data.reduce((k, d) => k + d.ids.length, 0), 0));
+// Where the mark of step n is: its series (one per kind) and its place in it.
+const where = (page, n) => tl(page, (el, id) => {
+  const all = el.__gfTimeline.chart.getOption().series;
+  const seriesIndex = all.findIndex((x) => x.data.some((d) => d.id === id));
+  return { seriesIndex, dataIndex: all[seriesIndex].data.findIndex((d) => d.id === id) };
+}, n);
+
+async function timeline(page, url, query = '') {
+  await page.goto(`${BASE}${url}?view=timeline${query}`);
+  await ready(page);
+}
+
+for (const [lang, url] of Object.entries(ARCHIVE)) {
+  test(`a scenario's timeline is the chart, one mark per step, lanes named in its language: ${lang}`, async ({ page }) => {
+    await timeline(page, url);
+    // The run's steps, as the text timeline of the same page lists them.
+    const steps = await page.locator('#view-flow [data-timeline] [data-step]').count();
+    expect(steps).toBeGreaterThan(5);
+    expect(await marks(page)).toBe(steps);
+    const lanes = await tl(page, (el) => el.__gfTimeline.chart.getOption().yAxis[0].data);
+    const kinds = await tl(page, (el) => [...new Set(el.__gfTimeline.events.map((e) => e.node_kind))]);
+    expect(lanes).toHaveLength(kinds.length);
+    // Every lane has a word from the words file, never the engine's kind.
+    for (const [i, k] of kinds.entries()) expect(lanes[i], k).not.toBe(k);
+    await expect(page.locator(`${chart} svg`).first()).toBeVisible();
+    await expect(page.locator(`${chart} [data-tl-canvas]`)).toHaveAttribute('aria-label', /.+/);
+  });
+}
+
+test('the chart follows the theme, light and dark, without a reload', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const look = () => tl(page, (el) => ({
+    label: el.__gfTimeline.chart.getOption().yAxis[0].axisLabel.color,
+    heading: getComputedStyle(document.documentElement).getPropertyValue('--color-heading').trim(),
+  }));
+  await page.evaluate(() => document.documentElement.classList.remove('dark'));
+  const light = await look();
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect.poll(async () => (await look()).label).not.toBe(light.label);
+  const dark = await look();
+  expect(dark.label).toBe(dark.heading);
+  expect(light.label).toBe(light.heading);
+});
+
+test('chained with the player both ways: a step marks the chart, a mark moves the player', async ({ page }) => {
+  await timeline(page, ARCHIVE.en, '&step=3');
+  await expect.poll(() => tl(page, (el) => el.__gfTimeline.now)).toBe(3);
+  // A reader chooses step 7 on the chart: the player goes there, and anyone else is told.
+  const told = page.evaluate(() => new Promise((ok) => window.addEventListener('gf:timeline', (e) => ok(e.detail.n), { once: true })));
+  await page.locator('[data-tl-canvas]').scrollIntoViewIfNeeded();
+  // A step whose mark no other mark covers, so the click lands on it.
+  const free = await tl(page, (el) => {
+    const c = el.__gfTimeline.chart;
+    const pts = c.getOption().series.flatMap((x, i) => x.data.map((d) => ({ id: d.id, p: c.convertToPixel({ seriesIndex: i }, d.value) })));
+    return pts.find((a) => a.id > 3 && pts.every((b) => b === a || Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) > 26)).id;
+  });
+  const seven = await where(page, free);
+  const at = await tl(page, (el, w) => {
+    const c = el.__gfTimeline.chart;
+    const [x, y] = c.convertToPixel({ seriesIndex: w.seriesIndex }, c.getOption().series[w.seriesIndex].data[w.dataIndex].value);
+    const r = el.querySelector('[data-tl-canvas]').getBoundingClientRect();
+    return { x: r.left + x, y: r.top + y };
+  }, seven);
+  await page.mouse.click(at.x, at.y);
+  expect(await told).toBe(free);
+  await expect.poll(() => step(page)).toBe(free);
+  await expect.poll(() => tl(page, (el) => el.__gfTimeline.now)).toBe(free);
+  // The marked step stands out: a bigger mark with a thicker border.
+  const sizes = await tl(page, (el) => Object.fromEntries(el.__gfTimeline.chart.getOption().series.flatMap((x) => x.data).map((d) => [d.id, d.symbolSize])));
+  expect(sizes[free]).toBeGreaterThan(sizes[1]);
+});
+
+test('zoomed by its buttons, the window kept in the address and opened from it', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  await page.locator('[data-tl-in]').click();
+  await expect.poll(() => new URL(page.url()).searchParams.get('tl')).toMatch(/^\d+-\d+$/);
+  const narrowed = new URL(page.url()).searchParams.get('tl').split('-').map(Number);
+  expect(narrowed[1] - narrowed[0]).toBeLessThan(100);
+  await page.locator('[data-tl-out]').click();
+  await page.locator('[data-tl-out]').click();
+  await expect.poll(() => new URL(page.url()).searchParams.get('tl')).toBeNull();
+  await page.goto(`${BASE}${ARCHIVE.en}?view=timeline&tl=20-60`);
+  await ready(page);
+  expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([20, 60]);
+  // A step outside the window brings the window to it.
+  await tl(page, (el) => el.__gfTimeline.mark(1));
+  expect((await tl(page, (el) => el.__gfTimeline.current()))[0]).toBe(0);
+  await page.locator('[data-tl-reset]').click();
+  expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 100]);
+  expect(new URL(page.url()).searchParams.get('tl')).toBeNull();
+  // A window that is no window is the whole run.
+  await page.goto(`${BASE}${ARCHIVE.en}?view=timeline&tl=70-10`);
+  await ready(page);
+  expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 100]);
+});
+
+test('a drag on the slider moves the window, and the address follows', async ({ page }) => {
+  await timeline(page, ARCHIVE.en, '&tl=0-40');
+  await tl(page, (el) => el.__gfTimeline.chart.dispatchAction({ type: 'dataZoom', start: 30, end: 70 }));
+  await expect.poll(() => new URL(page.url()).searchParams.get('tl')).toBe('30-70');
+  // Once the reader stops, the marks are grouped again for the new window.
+  await expect.poll(() => tl(page, (el) => el.__gfTimeline.window)).toEqual([30, 70]);
+});
+
+test('full screen fills the window and Escape leaves it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await timeline(page, ARCHIVE.en);
+  await page.locator('[data-tl-full]').click();
+  await expect(page.locator(chart)).toHaveAttribute('role', 'dialog');
+  await expect.poll(() => page.locator('[data-tl-canvas]').evaluate((c) => c.getBoundingClientRect().height)).toBeGreaterThan(600);
+  await page.keyboard.press('Escape');
+  await expect(page.locator(chart)).not.toHaveAttribute('role', 'dialog');
+  await expect.poll(() => page.locator('[data-tl-canvas]').evaluate((c) => c.getBoundingClientRect().height)).toBeLessThan(400);
+});
+
+test('generic: any events with the same fields, drawn by a script, calls chained', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const events = [
+    { n: 1, at: '2027-01-01T00:00:00Z', node_kind: 'lane-a', kind: 'accepted', kind_label: 'A', label: 'first <b>', offset: '+0' },
+    { n: 2, at: '2027-01-03T00:00:00Z', node_kind: 'lane-b', kind: 'unknown-kind', kind_label: 'B', label: 'second', offset: '+2d' },
+  ];
+  const drawn = await tl(page, (el, list) => {
+    const t = el.__gfTimeline;
+    const same = t.show(list).mark(2).zoom(0.5).reset().toggleFull().toggleFull().remember();
+    const o = t.chart.getOption();
+    return { same: same === t, n: o.series.reduce((k, x) => k + x.data.length, 0), lanes: o.yAxis[0].data };
+  }, events);
+  expect(drawn).toEqual({ same: true, n: 2, lanes: ['lane-a', 'lane-b'] });
+  // One event alone sits in the middle of its window.
+  expect(await tl(page, (el, one) => el.__gfTimeline.show(one).mark(1).current(), [events[0]])).toEqual([0, 100]);
+  // The tooltip says the label as text, never as markup.
+  const tip = await tl(page, (el) => el.__gfTimeline.chart.getOption().tooltip[0].formatter({ data: { id: 1, steps: [{ id: 1, label: 'x <b>' }], kindLabel: 'k', offset: '+1' } }));
+  expect(tip).toContain('x &lt;b&gt;');
+  expect(tip).not.toContain('<a');
+  // A kind's legend shows its label.
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].formatter('accepted'))).toBe('A');
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].formatter('none'))).toBe('none');
+  expect(await tl(page, (el) => el.__gfTimeline.choose(1) === el.__gfTimeline)).toBe(true);
+});
+
+test('the library loads on use: not before the view opens, a failure says so and retries', async ({ page }) => {
+  const asked = [];
+  page.on('request', (r) => { if (r.url().includes('vendor/echarts')) asked.push(r.url()); });
+  let fail = true;
+  await page.route('**/vendor/echarts.min.js', (route) => (fail ? route.abort() : route.fallback()));
+  await page.route('**/gen/words.en.json', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.goto(`${BASE}${ARCHIVE.en}`);
+  await page.waitForLoadState('networkidle');
+  expect(asked, 'no chart library for a hidden timeline').toEqual([]);
+  await page.locator('[data-tab="timeline"]').click();
+  await expect(page.locator('[data-tl-error]')).toBeVisible();
+  await expect(page.locator('[data-tl-error]')).toContainText('echarts');
+  fail = false;
+  await page.locator('[data-tl-retry]').click();
+  await ready(page);
+  // Without its words a lane keeps the engine's name, and the chart still draws.
+  const lanes = await tl(page, (el) => el.__gfTimeline.chart.getOption().yAxis[0].data);
+  expect(lanes.length).toBeGreaterThan(0);
+});
+
+test('every mark leads on: its tooltip links the rule that decided the step, and the page exists', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const ruled = await tl(page, (el) => el.__gfTimeline.events.filter((e) => e.rule).map((e) => e.n));
+  expect(ruled.length, 'steps with a rule').toBeGreaterThan(0);
+  const w = await where(page, ruled[0]);
+  await tl(page, (el, x) => el.__gfTimeline.chart.dispatchAction({ type: 'showTip', ...x }), w);
+  const link = page.locator(`${chart} a.gf-tl-link`);
+  await expect(link).toBeVisible();
+  const href = await link.getAttribute('href');
+  expect(fileFor(new URL(href, BASE).href), href).not.toBeNull();
+  // Every step's rule, not only the first, is a page of the site.
+  const all = await tl(page, (el) => el.__gfTimeline.events.filter((e) => e.rule).map((e) => e.rule.path));
+  for (const p of all) expect(fileFor(BASE + p), p).not.toBeNull();
+});
+
+test('the legend filters kinds, and the filter is kept in the address', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const kinds = await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].data.map((d) => d.name));
+  expect(kinds.length).toBeGreaterThan(1);
+  await tl(page, (el, k) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: k }), kinds[0]);
+  await expect.poll(() => new URL(page.url()).searchParams.get('tlhide')).toBe(kinds[0]);
+  await page.reload();
+  await ready(page);
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].selected)).toEqual({ [kinds[0]]: false });
+  await tl(page, (el, k) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: k }), kinds[0]);
+  await expect.poll(() => new URL(page.url()).searchParams.get('tlhide')).toBeNull();
+});
+
+test('the keyboard drives it: arrows, Home and End choose a step; a key with Ctrl stays the browser\'s', async ({ page }) => {
+  await timeline(page, ARCHIVE.en, '&step=4');
+  await expect.poll(() => tl(page, (el) => el.__gfTimeline.now)).toBe(4);
+  await page.locator('[data-tl-canvas]').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => step(page)).toBe(5);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => step(page)).toBe(4);
+  await page.keyboard.press('End');
+  const last = await tl(page, (el) => el.__gfTimeline.events.at(-1).n);
+  await expect.poll(() => step(page)).toBe(last);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => step(page)).toBe(last);
+  await page.keyboard.press('Home');
+  await expect.poll(() => step(page)).toBe(1);
+  await page.keyboard.press('Control+End');
+  await page.keyboard.press('x');
+  expect(await step(page)).toBe(1);
+  await expect(page.locator('[data-tl-canvas]')).toHaveAttribute('aria-describedby', /-keys$/);
+});
+
+test('an arrow on the timeline moves one step even while the player beside it is in sight', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 4000 });
+  await timeline(page, ARCHIVE.en, '&step=4');
+  await expect.poll(() => step(page)).toBe(4);
+  const canvas = page.locator('[data-tl-canvas]');
+  await canvas.focus();
+  const sight = await page.evaluate(() => {
+    const box = document.querySelector('[data-scenario-views]').getBoundingClientRect();
+    return box.bottom > 0 && box.top < innerHeight;
+  });
+  expect(sight, 'the player is in sight, so its own arrows listen').toBe(true);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => step(page)).toBe(5);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => step(page)).toBe(4);
+});
+
+test('reduced motion draws without animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await timeline(page, ARCHIVE.en);
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().animation)).toBe(false);
+});
+
+for (const url of HOW) {
+  test(`how it works: the reference run is the chart, beside its list: ${url}`, async ({ page }) => {
+    await page.goto(BASE + url);
+    await page.locator('[data-how-timeline]').scrollIntoViewIfNeeded();
+    await ready(page);
+    expect(await marks(page)).toBe(await page.locator('[data-reference] [data-step]').count());
+  });
+}
+
+test('a lesson of the academy proves its point on the chart of its run', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${BASE}en/academy/plan-ahead/`);
+  // The proof stands in the right answer: it is drawn when the reader opens it, not before.
+  await page.locator('[data-academy-choice=right] summary').click();
+  const fig = page.locator(chart).first();
+  await fig.scrollIntoViewIfNeeded();
+  await ready(page);
+  expect(await marks(page)).toBeGreaterThan(3);
+});
+
+// The benchmark. Budgets measured on 2026-12-19 on an M-series Mac (ready 120-250 ms, 2,000
+// events painted in 60-110 ms) with room for a loaded CI runner; the numbers go to the report.
+const READY_MS = 3000;
+const PAINT_2000_MS = 1500;
+test('benchmark: ready soon after it is opened, and 2,000 events paint within budget', async ({ page }, info) => {
+  await page.goto(`${BASE}${ARCHIVE.en}`);
+  await page.waitForLoadState('networkidle');
+  const t0 = Date.now();
+  await page.locator('[data-tab="timeline"]').click();
+  await ready(page);
+  const readyMs = Date.now() - t0;
+  const paintMs = await tl(page, (el) => {
+    const t = el.__gfTimeline;
+    const kinds = ['accepted', 'rejected', 'intent', 'request', 'policy'];
+    const list = Array.from({ length: 2000 }, (_, i) => ({
+      n: i + 1, at: new Date(Date.UTC(2027, 0, 1) + i * 3600e3).toISOString(), node_kind: `lane-${i % 8}`,
+      kind: kinds[i % kinds.length], kind_label: 'k', label: `event ${i + 1}`, offset: `+${i}h`,
+    }));
+    const s = performance.now();
+    t.show(list).mark(1000);
+    t.chart.getZr().refreshImmediately();
+    return performance.now() - s;
+  });
+  info.annotations.push({ type: 'benchmark', description: JSON.stringify({ readyMs, paintMs: Math.round(paintMs) }) });
+  console.log(`timeline benchmark: ready ${readyMs} ms, 2000 events ${Math.round(paintMs)} ms`);
+  expect(readyMs).toBeLessThan(READY_MS);
+  expect(paintMs).toBeLessThan(PAINT_2000_MS);
+});

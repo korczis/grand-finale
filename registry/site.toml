@@ -1,5 +1,5 @@
-# Site-wide text: the home page, section pages, FAQ and UI strings. Every key exists in both
-# languages; the generator refuses a key present in one only.
+# Site-wide text: the home page (its demonstration, needs and pilot form), section pages, FAQ and UI strings.
+# Every key exists in both languages; the generator refuses a key present in one only.
 
 # Where the site is served. GitHub Pages carries the custom domain ifever.dev (owner, 2026-12-19,
 # I0473); the pages workflow refuses a build when the Pages setting names another host.
@@ -17,10 +17,10 @@ cs.lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, kd
 en.lead = "Prepare what family, friends or colleagues should receive if they cannot reach you. You choose who, when and under what conditions. Rehearse everything safely in the simulator first."
 cs.description = "Grand Finale: předem autorizované kroky pro případ, že přestaneš být dosažitelný. Výzvy, přátelé, ochranné lhůty a ověřitelná pravidla. Simulace v prohlížeči."
 en.description = "Actions you authorize in advance for when you can no longer be reached: check-ins, friends, grace periods and verifiable rules, simulated in your browser."
-cs.cta_primary = "Najít svůj scénář"
-en.cta_primary = "Find your scenario"
-cs.cta_secondary = "Vyzkoušet simulaci"
-en.cta_secondary = "Try the simulation"
+cs.cta_primary = "Přehrát ukázkový plán"
+en.cta_primary = "Play the sample plan"
+cs.cta_secondary = "Vybrat jinou situaci"
+en.cta_secondary = "Choose another situation"
 cs.timeline_title = "Od výzvy k rozhodnutí"
 en.timeline_title = "From check-in to decision"
 cs.audiences_title = "Pro koho to je"
@@ -37,6 +37,117 @@ cs.connectors_lead = "Konektory detekce sbírají signály, konektory předání
 en.connectors_lead = "Detection connectors collect signals, release connectors deliver. Each comes with its story, its risks and an honest status."
 cs.not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
 en.not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
+cs.demo_title = "Jeden plán, tři průběhy"
+en.demo_title = "One plan, three runs"
+cs.demo_lead = "Stejný plán a stejná pravidla jako v plné simulaci. Vyber, co se stane, a uvidíš, jak plán rozhodne."
+en.demo_lead = "The same plan and the same rules as the full simulation. Choose what happens and see how the plan decides."
+cs.demo_note = "Veřejná ukázka s vymyšlenými daty: neposílá žádné zprávy a nic nepředává."
+en.demo_note = "A public demo with made-up data: it sends no messages and hands nothing over."
+cs.needs_title = "Co potřebuješ ty?"
+en.needs_title = "What do you need?"
+cs.needs_lead = "Tři výchozí body. Každý vede k příběhům lidí v podobné situaci a k jejich simulaci."
+en.needs_lead = "Three starting points. Each leads to stories of people in a similar situation and to their simulation."
+cs.control_title = "Plán máš pod kontrolou"
+en.control_title = "You stay in control of the plan"
+cs.control_lead = "Pozdní odpověď, nejistý stav, ochranná lhůta, odvolání. Každá karta je jeden přehraný běh: co se stalo a jak plán rozhodl."
+en.control_lead = "A late reply, an uncertain state, the hold, a stand-down. Each card is one replayed run: what happened and how the plan decided."
+cs.trust_title = "Důvěra, stav a otázky"
+en.trust_title = "Trust, status and questions"
+cs.pilot_title = "Chceš si to ověřit na svém případu?"
+en.pilot_title = "Want to check it against your own case?"
+cs.pilot_text = "Grand Finale je zatím simulace: nic neodesílá a nic skutečného nepředává. Pilot dnes znamená, že na GitHubu popíšeš svou situaci obecnými slovy, autor projektu ji s tebou veřejně projde v simulaci a zapíše, co v plánu chybí. Nic se neplatí a nic nepodepisuješ. Tento web nemá žádný formulář a nesbírá e-maily: co napíšeš na GitHub, uvidí každý."
+en.pilot_text = "Grand Finale is a simulation for now: it sends nothing and hands nothing real over. A pilot today means you describe your situation on GitHub in general words, the project's author walks it through the simulation with you in public and writes down what the plan lacks. You pay nothing and sign nothing. This site has no form and collects no e-mail: whatever you write on GitHub, everyone can read."
+cs.pilot_cta = "Požádat o pilot na GitHubu"
+en.pilot_cta = "Ask for a pilot on GitHub"
+
+# The demonstration the home page opens with (I0432): one plan played as the runs that show what it
+# does when you answer, when a person you trust reaches you and when a channel goes down. A variant
+# names a use case; its outcome, steps and simulation come from that use case and the engine's run.
+# `cargo xtask gen` refuses a variant whose run plays another plan than the others, and a `play`
+# that is not one of the variants: the hero's button plays that run.
+[demo]
+play = "friend-confirmation"
+
+[[demo.variant]]
+use_case = "regular-check-in"
+cs.choice = "Odpovím na výzvu"
+en.choice = "I answer the challenge"
+
+[[demo.variant]]
+use_case = "friend-confirmation"
+cs.choice = "Neodpovím, ale zastihne mě blízký člověk"
+en.choice = "I do not answer, but someone close reaches me"
+
+[[demo.variant]]
+use_case = "contact-outage"
+cs.choice = "Vypadne kanál"
+en.choice = "A channel goes down"
+
+# The three needs the home page starts a visitor from (I0432). Every audience of
+# registry/audiences.toml belongs to exactly one; `cargo xtask gen` refuses one in none, in two, or
+# unknown. The order of `audiences` is the order of their links.
+[[need]]
+id = "reach-me"
+audiences = ["away-for-a-while", "living-alone", "solo-travellers", "walking-home", "motorcycle-riders", "family-friends"]
+cs.title = "Chci, aby se někdo ozval, když budu nedostupný"
+en.title = "I want someone to get in touch when I cannot be reached"
+cs.text = "Výzva, odpověď a lidé, které vybereš. Když neodpovíš a cesty k tobě fungovaly, plán je požádá, aby se ti ozvali."
+en.text = "A challenge, your answer and the people you choose. If you do not answer and the ways to you worked, the plan asks them to get in touch."
+
+[[need]]
+id = "hand-over"
+audiences = ["digital-legacy", "journalists", "whistleblowers", "researchers", "human-rights-defenders", "conflict-zones"]
+cs.title = "Chci připravit předání důležitých věcí"
+en.title = "I want to prepare a handover of what matters"
+cs.text = "Komu co připadne, za jakých podmínek a do kdy se předání dá ještě zastavit. Ticho samo nestačí."
+en.text = "Who receives what, under which conditions and until when the handover can still be stopped. Silence alone is never enough."
+
+[[need]]
+id = "keep-going"
+audiences = ["maintainers-founders", "family-business", "self-hosters"]
+cs.title = "Chci, aby projekt nebo firma mohly pokračovat"
+en.title = "I want a project or a company to carry on"
+cs.text = "Jmenovaný nástupce, postup předání a servery, které se musí shodnout, než se cokoli stane."
+en.text = "A named successor, a handover runbook and nodes that must agree before anything happens."
+
+# The runs of the home page's "control" section (I0432): each a use case whose replayed run shows
+# a late reply, an uncertain state, the hold or a stand-down. Titles and outcomes come from
+# registry/use_cases.toml; `cargo xtask gen` refuses an unknown one.
+[control]
+use_cases = ["late-reply", "no-node-agreement", "confidential-bundle", "planned-absence"]
+
+# The questions the home page's trust section answers, in this order (ids of [[faq]] below).
+[trust]
+faq = ["ready", "death", "data", "hosting"]
+
+# The pilot request (owner decision 2026-12-19, ADR 0022): a public issue form on GitHub, written by
+# `cargo xtask gen` from this table and the needs above into .github/ISSUE_TEMPLATE/pilot.yml (en)
+# and pilot-cs.yml (cs). The site itself has no form and collects nothing.
+[pilot]
+cs.form = "pilot-cs.yml"
+en.form = "pilot.yml"
+cs.name = "Chci pilot / ověřit svůj případ"
+en.name = "I want a pilot / to check my case"
+cs.about = "Chceš si plán Grand Finale vyzkoušet na své situaci. Projekt je ve fázi simulace."
+en.about = "You want to try a Grand Finale plan on your own situation. The project is at the simulation stage."
+cs.issue_title = "Pilot: "
+en.issue_title = "Pilot: "
+cs.intro = "**Toto issue je veřejné.** Nepiš jména jiných lidí, klíče, hesla, adresy ani nic, co by mohl zneužít útočník. Situaci popiš obecnými slovy.\n\nGrand Finale dnes jen simuluje: nic neodesílá a nic nepředává. Pilot znamená, že autor projektu tvou situaci veřejně projde v simulaci a zapíše, co v plánu chybí. Nic se neplatí, žádná smlouva, žádný slib termínu."
+en.intro = "**This issue is public.** Write no names of other people, no keys, passwords, addresses or anything an attacker could use. Describe the situation in general words.\n\nGrand Finale only simulates today: it sends nothing and hands nothing over. A pilot means the project's author walks your situation through the simulation in public and writes down what the plan lacks. There is nothing to pay, no contract and no promise of a date."
+cs.need = "Co potřebuješ?"
+en.need = "What do you need?"
+cs.other = "Něco jiného"
+en.other = "Something else"
+cs.situation = "Jakou situaci chceš ověřit?"
+en.situation = "Which situation do you want to check?"
+cs.situation_hint = "Obecnými slovy. Kdo by si všiml první, že se neozýváš, a co by se mělo stát?"
+en.situation_hint = "In general words. Who would notice first that you do not answer, and what should happen?"
+cs.tried = "Prošel jsi ukázku nebo simulaci? Co chybělo nebo nebylo jasné?"
+en.tried = "Did you play the demo or a simulation? What was missing or unclear?"
+cs.public = "Než odešleš"
+en.public = "Before you send it"
+cs.public_ok = "Vím, že toto issue je veřejné a neobsahuje klíče, hesla ani soukromé údaje jiných lidí."
+en.public_ok = "I know this issue is public, and it contains no keys, passwords or private details of other people."
 
 # The promises every plan keeps, shown as cards on the home page. Each card leads to the
 # one rule or feature whose page explains it.
@@ -1837,6 +1948,8 @@ cs.graph_toolbar = "Ovládání grafu"
 cs.graph_zoom_in = "Přiblížit"
 cs.graph_zoom_out = "Oddálit"
 cs.graph_fit = "Celý graf"
+cs.timeline_whole = "Celý běh"
+cs.timeline_keys = "Šipky vyberou předchozí a další krok, Home a End první a poslední; legenda skryje nebo ukáže druh událostí."
 cs.graph_full = "Na celou obrazovku"
 cs.graph_exit_full = "Zavřít celou obrazovku"
 cs.graph_gestures = "Dva prsty, Ctrl + kolečko nebo tažení myší: přiblížení a posun."
@@ -1856,6 +1969,8 @@ en.graph_toolbar = "Graph controls"
 en.graph_zoom_in = "Zoom in"
 en.graph_zoom_out = "Zoom out"
 en.graph_fit = "Fit"
+en.timeline_whole = "Whole run"
+en.timeline_keys = "The arrows choose the step before and after, Home and End the first and last; the legend hides or shows a kind of event."
 en.graph_full = "Full screen"
 en.graph_exit_full = "Exit full screen"
 en.graph_gestures = "Two fingers, Ctrl + wheel or a mouse drag: zoom and pan."
@@ -2979,6 +3094,15 @@ cs.q = "Platí GDPR i pro údaje člověka, který zemřel?"
 en.q = "Does the GDPR cover the data of someone who died?"
 cs.a = "Samotné nařízení ne: [podle bodu 27 odůvodnění](out:gdpr-recital-27-cs) se na údaje zesnulých nevztahuje a vlastní pravidla si mohou stanovit jednotlivé státy. Plán ale nikdy netvrdí, že někdo zemřel. Ví jen to, že nepřišla odpověď, a kdo se neozývá, o ochranu svých údajů nepřichází. Nepřicházejí o ni ani živí lidé, o kterých se v předávaných dokumentech píše."
 en.a = "The regulation itself does not: [recital 27](out:gdpr-recital-27-en) leaves the data of deceased persons out, and each member state may set rules of its own. A plan, though, never claims that anyone died. It only knows that no reply came, and a person who does not answer does not lose the protection of their data. Neither do the living people the handed-over documents speak of."
+
+[[faq]]
+id = "data"
+rules = []
+features = ["simulator", "visual-editor"]
+cs.q = "Sbírá tento web nějaké údaje o mně?"
+en.q = "Does this site collect anything about me?"
+cs.a = "Ne. Web nemá žádný formulář, nesbírá e-maily a nepoužívá analytiku. Simulace běží v tvém prohlížeči; ten si pamatuje jen motiv, stav menu, scénář, ze kterého přicházíš, a plán rozpracovaný v editoru. Zpětná vazba a žádost o pilot vedou na GitHub, kde je vše, co napíšeš, veřejné."
+en.a = "No. The site has no form, collects no e-mail and runs no analytics. The simulation runs in your browser, which keeps only the theme, the state of the menu, the scenario you came from and a plan you are editing. Feedback and a pilot request go to GitHub, where everything you write is public."
 
 [[faq]]
 id = "hosting"

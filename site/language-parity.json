@@ -9,6 +9,11 @@
       "reason": "One issue form for design partners, written in the reader's language."
     },
     {
+      "cs": "https://github.com/korczis/grand-finale/issues/new?template=pilot-cs.yml",
+      "en": "https://github.com/korczis/grand-finale/issues/new?template=pilot.yml",
+      "reason": "One issue form for a pilot request, written in the reader's language (I0432)."
+    },
+    {
       "cs": "https://gdpr-text.com/cs/read/recital-27/",
       "en": "https://gdpr-text.com/read/recital-27",
       "reason": "Recital 27 of the GDPR, one text of the law in two languages."

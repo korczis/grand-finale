@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 65
+count = 66
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -343,6 +343,11 @@ title = "Academy"
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[[extra.groups.items]]
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
 
 [[extra.groups]]
 at = "en/faq/"

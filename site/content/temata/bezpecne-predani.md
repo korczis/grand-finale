@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 56
+count = 55
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -318,11 +318,6 @@ title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
 [[extra.groups]]
 at = "akademie/"
-title = "Akademie"
-
-[[extra.groups.items]]
-description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
-path = "akademie/"
 title = "Akademie"
 
 [[extra.groups.items]]

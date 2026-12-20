@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 93
+count = 92
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -195,15 +195,6 @@ path = "en/"
 [[extra.crumbs]]
 label = "Topics"
 path = "en/topics/"
-
-[[extra.groups]]
-at = "en/"
-title = "Grand Finale: if you stop checking in, what should happen?"
-
-[[extra.groups.items]]
-description = "Actions you authorize in advance for when you can no longer be reached: check-ins, friends, grace periods and verifiable rules, simulated in your browser."
-path = "en/"
-title = "Grand Finale: if you stop checking in, what should happen?"
 
 [[extra.groups]]
 at = "en/for/"

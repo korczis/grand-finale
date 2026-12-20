@@ -306,8 +306,391 @@ alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshod
 label = "Simulovaný účinek (nic se neodešle)"
 offset = "+12d1h"
 path = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
-timeline = "gen/timeline-partition-recovery.svg"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[[extra.proof.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
+then = "Pravidlo vybralo další krok"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[extra.proof.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo vybralo další krok"
+n = 4
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+said = "Pravidlo vybralo další krok"
+then = "Pravidlo určilo, jak dlouho čekat na přátele"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[extra.proof.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Pravidlo určilo, jak dlouho čekat na přátele"
+then = "Požádáni registrovaní přátelé"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[extra.proof.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.proof.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Požádáni registrovaní přátelé"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Požádáni registrovaní přátelé"
+then = "Přítel potvrzuje: nezastihl/a (Ana)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[[extra.proof.steps]]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "Přítel potvrzuje: nezastihl/a"
+then = "Přítel potvrzuje: nezastihl/a (Ben)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
+
+[extra.proof.steps.rule]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.proof.steps]]
+at = "2027-01-12T15:00:00Z"
+cycle = 0
+detail = "friend.ben attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+node = "friends"
+node_kind = "attestation"
+offset = "+8d6h"
+said = "Přítel potvrzuje: nezastihl/a"
+then = "Okno přátel skončilo"
+waiting = "Okno přátel skončilo (+10d)"
+
+[extra.proof.steps.rule]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno přátel skončilo"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+said = "Okno přátel skončilo"
+then = "Pravidlo určilo, kolik přátel se musí shodnout"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "Pravidlo určilo, kolik přátel se musí shodnout"
+then = "Shoda přátel splněna"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[extra.proof.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 distinct friends of 2 required attest no contact"
+engine_rule = "quorum.met"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel splněna"
+n = 11
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "Shoda přátel splněna"
+then = "Začíná kolo shody serverů"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[extra.proof.steps.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.proof.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Začíná kolo shody serverů"
+n = 12
+node = "release"
+node_kind = "action"
+offset = "+10d"
+said = "Začíná kolo shody serverů"
+then = "Server plánu potvrzuje stejný stav (server A)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "Server plánu potvrzuje stejný stav"
+then = "Server plánu vidí jiný stav (server B)"
+waiting = "Kolo bez shody (+11d)"
+
+[[extra.proof.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.b acknowledged position 4, the host holds 5: views differ"
+engine_rule = "coordination.disagreement"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Server plánu vidí jiný stav (server B)"
+n = 14
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "Server plánu vidí jiný stav"
+then = "Kolo bez shody (server B)"
+waiting = "Kolo bez shody (+11d)"
+
+[extra.proof.steps.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.proof.steps]]
+at = "2027-01-15T09:00:00Z"
+cycle = 0
+detail = "round 0 failed: coord.b saw a different evidence position"
+engine_rule = "coordination.round_failed"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Kolo bez shody (server B)"
+n = 15
+node = "release"
+node_kind = "action"
+offset = "+11d"
+said = "Kolo bez shody"
+then = "Začíná kolo shody serverů"
+waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
+
+[extra.proof.steps.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.proof.steps]]
+at = "2027-01-15T09:00:00Z"
+cycle = 0
+detail = "round 1: coordinators must acknowledge evidence position 7 by 2027-01-16T09:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Začíná kolo shody serverů"
+n = 16
+node = "release"
+node_kind = "action"
+offset = "+11d"
+said = "Začíná kolo shody serverů"
+then = "Server plánu potvrzuje stejný stav (server A)"
+waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 17
+node = "release"
+node_kind = "action"
+offset = "+11d1h"
+said = "Server plánu potvrzuje stejný stav"
+then = "Server plánu potvrzuje stejný stav (server B)"
+waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 18
+node = "release"
+node_kind = "action"
+offset = "+11d1h"
+said = "Server plánu potvrzuje stejný stav"
+then = "Servery plánu se shodly, běží ochranná lhůta"
+waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
+
+[[extra.proof.steps]]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-16T10:00:00Z"
+engine_rule = "coordination.agreed"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+node = "release"
+node_kind = "action"
+offset = "+11d1h"
+said = "Servery plánu se shodly, běží ochranná lhůta"
+then = "Simulovaný účinek (nic se neodešle)"
+waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
+
+[extra.proof.steps.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.proof.steps]]
+at = "2027-01-16T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+engine_rule = "effect.simulated_release"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 20
+node = "release"
+node_kind = "action"
+offset = "+12d1h"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.proof.steps.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
 
 [[extra.read_in]]
 path = "pro-koho/rodinna-firma/"
@@ -362,9 +745,9 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "rehearsal"
-path = "temata/zkouska-nanecisto/"
-title = "Zkouška nanečisto"
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++
 ## Testuj i to, co nechceš zažít
 

@@ -1,5 +1,9 @@
 {#- Customer-first landing. Product data comes from generated front matter; editorial copy is
-    localized in landing.toml. Photography is decorative and never represents real customers. -#}
+    localized in landing.toml. Photography is decorative and never represents real customers.
+    The order follows the first decision a visitor makes (I0432): the hero plays one prepared run,
+    the demonstration shows the same plan ending three ways, how it works, three needs to start
+    from, control over the plan, trust and status, the next step (a pilot on GitHub), and only then
+    the details: the catalogue of stories, connectors, the academy and every section. -#}
 {% extends "base.html" %}
 {% block layout %}
 {% set editorial = load_data(path="landing.toml") %}
@@ -17,86 +21,159 @@
       <h1 id="hero-h" class="gf-hero-title font-bold tracking-tight">{{ ex.h1 }}</h1>
       <p class="gf-hero-lead">{{ ex.lead }}</p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-hero-actions>
-        <a href="{{ base }}{{ ex.cta_primary.path }}" class="inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 text-base font-semibold text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta_primary.label }} <span class="ms-2" aria-hidden="true">→</span></a>
-        <a href="{{ base }}{{ ex.cta_secondary.path }}" class="gf-hero-secondary inline-flex min-h-12 items-center justify-center rounded-base border px-6 py-3 text-base font-semibold focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta_secondary.label }}</a>
+        <a href="{{ base }}{{ ex.cta_primary.path }}" class="inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 text-base font-semibold text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-hero-play>{{ ex.cta_primary.label }} <span class="ms-2" aria-hidden="true">▶</span></a>
+        <a href="{{ base }}{{ ex.cta_secondary.path }}" class="gf-hero-secondary inline-flex min-h-12 items-center justify-center rounded-base border px-6 py-3 text-base font-semibold focus:outline-none focus:ring-4 focus:ring-brand-medium" data-hero-choose>{{ ex.cta_secondary.label }}</a>
       </div>
       <p class="gf-hero-note mt-5 flex items-start gap-2 text-base"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-amber-300" aria-hidden="true"></span>{{ copy.hero_note }}</p>
     </div>
   </section>
-  <section class="gf-confidence border-b border-default" aria-label="{{ copy.confidence_title }}">
-    <div class="gf-container grid gap-2 py-5 sm:grid-cols-3 sm:gap-4">
-      {% for point in copy.confidence %}<p class="flex items-center gap-3 font-medium text-heading"><span class="gf-check" aria-hidden="true">✓</span>{{ point }}</p>{% endfor %}
-    </div>
-  </section>
-  <section id="stories" class="gf-band bg-neutral-primary" aria-labelledby="aud-h">
+  {#- The demonstration (I0432): one plan, the runs that show what it does when you answer, when a
+      person you trust reaches you and when a channel goes down, each derived from its use case
+      and the engine's run (registry/site.toml [demo]). The chosen run is kept in the address
+      (`?run=`, js/gf-home.js gfDemo); the one the hero plays is shown first. -#}
+  <section id="demo" class="gf-band border-b border-default bg-neutral-primary" aria-labelledby="demo-h" x-data="gfDemo([{% for v in ex.demo.variants %}'{{ v.id }}'{% if not loop.last %}, {% endif %}{% endfor %}], '{{ ex.demo.play }}')" data-demo>
     <div class="gf-container">
       <div class="gf-section-head">
-        <p class="gf-kicker">{{ copy.audiences_kicker }}</p>
-        <h2 id="aud-h" class="gf-heading text-heading"><a href="{{ base }}{{ ex.cta_primary.path }}" class="gf-heading-link">{{ ex.audiences_title }}</a></h2>
-        <p class="gf-section-lead text-body">{{ copy.audiences_intro }}</p>
+        <p class="gf-kicker">{{ copy.demo_kicker }}</p>
+        <h2 id="demo-h" class="gf-heading text-heading"><a href="{{ base }}{{ ex.demo.path }}" class="gf-heading-link">{{ ex.demo.title }}</a></h2>
+        <p class="gf-section-lead text-body">{{ ex.demo.lead }}</p>
       </div>
-      {% for a in ex.audiences %}
-        {% if loop.first %}
-        <article class="gf-featured-story overflow-hidden rounded-base border border-default bg-neutral-primary-soft" data-persona="{{ a.id }}">
-          <a href="{{ base }}{{ a.path }}" class="gf-featured-photo block overflow-hidden focus:ring-4 focus:ring-brand-medium" aria-label="{{ a.title }}">
-            <img src="{{ base }}{{ a.portrait }}" alt="" width="960" height="720" loading="lazy" decoding="async">
-          </a>
-          <div class="gf-featured-content flex flex-col justify-center p-6 sm:p-9 lg:p-12">
-            <p class="gf-kicker mb-4">{{ copy.fiction }}</p>
-            <h3 class="text-2xl font-bold leading-tight tracking-tight text-heading md:text-3xl"><a href="{{ base }}{{ a.path }}" class="gf-heading-link">{{ a.title }}</a></h3>
-            <p class="mt-4 text-base leading-relaxed text-body md:text-lg">{{ a.situation }}</p>
-            <p class="mt-5 border-s-2 border-brand ps-4 text-base text-heading">{{ a.description }}</p>
-            <div class="mt-6 flex flex-wrap gap-x-6"><a href="{{ base }}{{ a.path }}" class="gf-text-link inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline" data-read-story>{{ copy.read_story }} <span aria-hidden="true">→</span></a><a href="{{ base }}{{ a.opens.path }}" class="inline-flex min-h-11 items-center gap-2 text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a></div>
-          </div>
-        </article>
-        {% endif %}
-      {% endfor %}
-      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-personas>
-        {% for a in ex.audiences %}{% if not loop.first %}
-        <li class="flex" data-persona="{{ a.id }}">
-          <article class="gf-story-card group relative flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs transition hover:border-brand hover:shadow-md has-[[data-read-story]:focus-visible]:ring-4 has-[[data-read-story]:focus-visible]:ring-brand-medium motion-reduce:transition-none">
-            <div class="gf-story-photo overflow-hidden"><img src="{{ base }}{{ a.portrait }}" alt="" width="768" height="480" loading="lazy" decoding="async"></div>
-            <div class="flex flex-1 flex-col p-5 sm:p-6">
-              <p class="gf-kicker mb-3">{{ copy.fiction }}</p>
-              <h3 class="text-xl font-bold leading-snug text-heading group-hover:text-fg-brand"><a href="{{ base }}{{ a.path }}" class="after:absolute after:inset-0 focus:outline-none" data-read-story>{{ a.title }}</a></h3>
-              <p class="mt-3 text-base leading-relaxed text-body">{{ a.situation }}</p>
-              <span class="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 font-semibold text-fg-brand" aria-hidden="true">{{ copy.read_story }} →</span>
-              <a href="{{ base }}{{ a.opens.path }}" class="relative z-10 inline-flex min-h-11 items-center gap-2 self-start text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a>
-            </div>
+      <div class="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div class="flex min-w-0 flex-col gap-2" role="tablist" aria-label="{{ copy.demo_choices }}" @keydown="keys($event)" data-js data-demo-choices>
+          {%- for v in ex.demo.variants %}
+          <button type="button" role="tab" id="demo-tab-{{ v.id }}" aria-controls="demo-{{ v.id }}" aria-selected="{% if v.id == ex.demo.play %}true{% else %}false{% endif %}" :aria-selected="now === '{{ v.id }}'" :tabindex="now === '{{ v.id }}' ? 0 : -1" @click="choose('{{ v.id }}')" :class="now === '{{ v.id }}' ? 'border-brand bg-brand-softer' : 'border-default bg-neutral-primary-soft'" class="flex min-h-12 w-full items-center gap-3 rounded-base border px-4 py-3 text-start text-base font-semibold text-heading hover:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium" data-demo-choice="{{ v.id }}"><span class="gf-step inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" aria-hidden="true">{{ loop.index }}</span><span class="min-w-0">{{ v.choice }}</span></button>
+          {%- endfor %}
+        </div>
+        <div class="min-w-0">
+          {%- for v in ex.demo.variants %}
+          <article id="demo-{{ v.id }}" role="tabpanel" aria-labelledby="demo-tab-{{ v.id }}" class="gf-panel" {% if v.id != ex.demo.play %}x-cloak {% endif %}x-show="now === '{{ v.id }}'" data-demo-variant="{{ v.id }}">
+            <h3 class="gf-h2-box"><a href="{{ base }}{{ v.path }}" class="gf-heading-link">{{ v.title }}</a></h3>
+            <p class="mt-2 text-base leading-relaxed text-body">{{ v.outcome }}</p>
+            {% set r = v.run %}{% include "gf/parts/run_facts.html" %}
+            <a href="{{ base }}{{ v.play }}" class="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-base bg-brand px-5 text-base font-semibold text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-demo-play>{{ copy.demo_play }} <span aria-hidden="true">▶</span></a>
           </article>
-        </li>{% endif %}{% endfor %}
-      </ul>
-      <a href="{{ base }}{{ ex.cta_primary.path }}" class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.all_audiences }} <span aria-hidden="true">→</span></a>
+          {%- endfor %}
+          <p class="mt-3 flex items-start gap-2 text-sm text-body" data-demo-note><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-warning" aria-hidden="true"></span>{{ ex.demo.note }}</p>
+        </div>
+      </div>
     </div>
   </section>
-  <section id="how" class="gf-band border-y border-default bg-neutral-primary-soft" aria-labelledby="timeline-h">
+  <section class="gf-confidence border-b border-default" aria-label="{{ copy.confidence_title }}">
+    {#- The page's own sections, around the first decision; the sidebar keeps every page of the
+        site (owner decision 2026-12-18, one shell on every page). -#}
+    <nav class="border-b border-default" aria-label="{{ copy.jump_label }}" data-home-jump>
+      <ul class="gf-container flex flex-wrap gap-x-1 py-1">
+        {%- for j in copy.jump %}<li><a href="#{{ j[0] }}" class="inline-flex min-h-11 items-center rounded-base px-3 text-base font-medium text-heading hover:bg-neutral-secondary-soft hover:text-fg-brand" data-jump="{{ j[0] }}">{{ j[1] }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+    <div class="gf-container grid gap-2 py-4 sm:grid-cols-3 sm:gap-4">
+      {% for point in copy.confidence %}<p class="flex items-center gap-3 font-medium text-heading"><span class="gf-check" aria-hidden="true">✓</span>{{ point }}</p>{% endfor %}
+    </div>
+    {#- The live band: what this page was built from and how long ago, counted in the reader's
+        browser, and a newer deploy announced without a reload (js/gf-home.js, gfLive). -#}
+    {%- if build %}
+    <div class="border-t border-default bg-neutral-secondary-soft">
+      <div class="gf-container flex flex-wrap items-center gap-x-5 gap-y-1 py-2 text-sm text-body" x-data="gfLive('{{ build.commit }}', '{{ build.built_at }}')" data-live>
+        <span class="inline-flex items-center gap-2 font-semibold text-heading"><span class="relative flex size-2.5" aria-hidden="true"><span class="absolute inline-flex h-full w-full rounded-full bg-success opacity-75 motion-safe:animate-ping"></span><span class="relative inline-flex size-2.5 rounded-full bg-success"></span></span>{{ copy.live_label }}</span>
+        <span>{{ copy.live_built }} <time datetime="{{ build.built_at }}" x-text="ago" data-live-ago>{{ build.built_at | date(format="%Y-%m-%d %H:%M") }} UTC</time> · {{ copy.live_commit }} <a class="inline-flex min-h-11 items-center font-mono text-fg-brand hover:underline" href="{{ config.extra.repo_url }}/commit/{{ build.commit }}">{{ build.commit | truncate(length=7, end="") }}</a></span>
+        {%- for n in ex.live_counts %}<span><strong class="font-semibold text-heading">{{ n }}</strong> {{ copy.live_counts[loop.index0] }}</span>{% endfor %}
+        <button type="button" x-cloak x-show="newer" @click="location.reload()" class="inline-flex min-h-11 items-center rounded-base bg-brand px-3 font-semibold text-white hover:bg-brand-strong" data-live-newer>{{ copy.live_newer }} <span class="ms-1" aria-hidden="true">↻</span></button>
+      </div>
+    </div>
+    {%- endif %}
+  </section>
+  <section id="how" class="gf-band border-b border-default bg-neutral-primary-soft" aria-labelledby="timeline-h">
     <div class="gf-container">
       <div class="gf-section-head">
         <p class="gf-kicker">{{ copy.workflow_label }}</p>
         <h2 id="timeline-h" class="gf-heading text-heading"><a href="{{ base }}{{ trans(key='path_how', lang=lang) }}" class="gf-heading-link">{{ ex.timeline_title }}</a></h2>
         <p class="gf-section-lead text-body">{{ copy.workflow_intro }}</p>
       </div>
-      <ol class="gf-timeline grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        {% for s in ex.timeline %}
-        <li class="relative flex min-w-0" data-step="{{ s.engine_rule }}">
-          <a href="{{ base }}{% if s.rule %}{{ s.rule.path }}{% else %}{{ ex.timeline_sim }}#s{{ s.n }}{% endif %}" class="gf-panel group flex w-full min-w-0 flex-col hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium"{% if s.rule %} title="{{ s.rule.title }}"{% endif %}>
-            <span class="gf-step mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full font-bold" aria-hidden="true">{{ loop.index }}</span>
-            <span class="font-mono font-semibold text-fg-brand">{{ s.offset }}</span>
-            <span class="mt-2 font-medium leading-snug text-heading group-hover:text-fg-brand">{{ s.label }}</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ol>
-      <div class="mt-7 flex flex-wrap items-center gap-4">
+      {#- The six steps that decide the reference run, beside its whole timeline: a step chosen
+          here is marked on the chart, a mark chosen on the chart is chosen here, and play walks the
+          steps (js/gf-home.js gfRunSteps, js/gf-timeline.js). -#}
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" x-data="gfRunSteps([{% for s in ex.timeline %}{{ s.n }}{% if not loop.last %}, {% endif %}{% endfor %}])" data-how-steps>
+        <div class="min-w-0">
+          <div class="mb-2 flex items-center gap-2">
+            <button type="button" @click="play()" :aria-pressed="playing" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-how-play><svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" x-show="!playing"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg><svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" x-cloak x-show="playing"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span x-text="playing ? '{{ copy.how_pause }}' : '{{ copy.how_play }}'">{{ copy.how_play }}</span></button>
+          </div>
+          <ol class="gf-timeline divide-y divide-default overflow-hidden rounded-base border border-default bg-neutral-primary">
+            {% for s in ex.timeline %}
+            <li class="min-w-0" data-step="{{ s.engine_rule }}" data-step-n="{{ s.n }}" :class="now === {{ s.n }} && 'bg-brand-softer'" :aria-current="now === {{ s.n }} ? 'step' : false">
+              <button type="button" @click="pick({{ s.n }})" class="flex min-h-11 w-full items-center gap-3 px-3 py-2 text-start hover:bg-neutral-secondary-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-medium">
+                <span class="gf-step inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" aria-hidden="true">{{ loop.index }}</span>
+                <span class="w-16 shrink-0 font-mono text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
+                <span class="min-w-0 text-sm font-medium leading-snug text-heading">{{ s.label }}</span>
+              </button>
+              <div class="px-3 pb-3 ps-14 text-sm text-body" x-cloak x-show="now === {{ s.n }}">
+                {%- if s.intervene %}<p><span class="text-body-subtle">{{ copy.how_who }}:</span> {{ s.intervene }}</p>{% endif %}
+                <p class="mt-1 flex flex-wrap gap-x-4">{% if s.rule %}<a class="inline-flex min-h-11 items-center font-semibold text-fg-brand hover:underline" href="{{ base }}{{ s.rule.path }}">{{ copy.how_rule }}: {{ s.rule.title }} →</a>{% else %}<a class="inline-flex min-h-11 items-center text-fg-brand hover:underline" href="{{ base }}{{ ex.timeline_sim }}#s{{ s.n }}">{{ trans(key="open_simulation", lang=lang) }} →</a>{% endif %}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="min-w-0">{% set tc_steps = ex.run_steps %}{% set tc_label = ex.run_label %}{% include "gf/parts/timeline_chart.html" %}</div>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center gap-4">
         <a href="{{ base }}{{ ex.timeline_sim }}" class="inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">{{ trans(key="open_simulation", lang=lang) }} <span class="ms-2" aria-hidden="true">→</span></a>
         <a href="{{ base }}{{ trans(key='path_how', lang=lang) }}" class="inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.learn_more }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
+  {#- Three needs to start from (I0432, registry/site.toml [[need]]): each names the stories that
+      answer it and narrows the catalogue below to them (`?need=`, js/gf-home.js gfStories). -#}
+  <section id="needs" class="gf-band bg-neutral-primary" aria-labelledby="needs-h" x-data>
+    <div class="gf-container">
+      <div class="gf-section-head">
+        <p class="gf-kicker">{{ copy.needs_kicker }}</p>
+        <h2 id="needs-h" class="gf-heading text-heading"><a href="{{ base }}{{ trans(key='path_audiences', lang=lang) }}" class="gf-heading-link">{{ ex.needs_title }}</a></h2>
+        <p class="gf-section-lead text-body">{{ ex.needs_lead }}</p>
+      </div>
+      <ul class="grid gap-4 md:grid-cols-3" data-needs>
+        {%- for n in ex.needs %}
+        <li class="flex min-w-0" data-need-entry="{{ n.id }}">
+          <article class="gf-panel flex w-full flex-col">
+            <h3 class="gf-h2-box"><a href="{{ base }}{{ n.path }}" @click.prevent="$dispatch('gf:need', '{{ n.id }}')" class="gf-heading-link" data-need-link>{{ n.title }}</a></h3>
+            <p class="mt-2 text-base leading-relaxed text-body">{{ n.text }}</p>
+            <ul class="mt-3 flex flex-wrap gap-2" aria-label="{{ copy.needs_people }}">
+              {%- for a in n.people %}<li><a href="{{ base }}{{ a.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-sm font-medium text-heading hover:border-brand hover:text-fg-brand" data-need-person="{{ a.id }}">{{ a.persona }}</a></li>{% endfor %}
+            </ul>
+            <a href="{{ base }}{{ n.path }}" @click.prevent="$dispatch('gf:need', '{{ n.id }}')" class="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 font-semibold text-fg-brand hover:underline" data-need-show>{{ copy.needs_show }} <span class="font-mono">{{ n.people | length }}</span> <span aria-hidden="true">→</span></a>
+          </article>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {#- Control over the plan (I0432, registry/site.toml [control]): one replayed run each, its title
+      and outcome from the use case, its shape from the engine's run. -#}
+  <section id="control" class="gf-band border-y border-default bg-neutral-primary-soft" aria-labelledby="control-h">
+    <div class="gf-container">
+      <div class="gf-section-head">
+        <p class="gf-kicker">{{ copy.control_kicker }}</p>
+        <h2 id="control-h" class="gf-heading text-heading"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="gf-heading-link">{{ ex.control.title }}</a></h2>
+        <p class="gf-section-lead text-body">{{ ex.control.lead }}</p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-control>
+        {%- for c in ex.control.runs %}
+        <li class="flex min-w-0" data-control-run="{{ c.id }}">
+          <article class="gf-card flex w-full flex-col">
+            <h3 class="text-base font-bold leading-snug text-heading"><a href="{{ base }}{{ c.path }}" class="gf-heading-link">{{ c.title }}</a></h3>
+            <p class="mt-2 text-sm leading-relaxed text-body">{{ c.outcome }}</p>
+            {% set r = c.run %}{% include "gf/parts/run_facts.html" %}
+            <a href="{{ base }}{{ c.sim }}" class="mt-auto inline-flex min-h-11 items-center gap-2 pt-2 text-sm font-semibold text-fg-brand hover:underline">{{ copy.control_play }} <span aria-hidden="true">→</span></a>
+          </article>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
   <section id="trust" class="gf-band bg-neutral-primary" aria-labelledby="promises-h">
     <div class="gf-container">
       <div class="gf-section-head">
-        <h2 id="promises-h" class="gf-heading text-heading"><a href="{{ base }}{{ trans(key='path_rules', lang=lang) }}" class="gf-heading-link">{{ ex.promises_title }}</a></h2>
+        <p class="gf-kicker">{{ copy.trust_kicker }}</p>
+        <h2 id="promises-h" class="gf-heading text-heading"><a href="{{ base }}{{ trans(key='path_rules', lang=lang) }}" class="gf-heading-link">{{ ex.trust.title }}</a></h2>
         <p class="gf-section-lead text-body">{{ copy.trust_intro }}</p>
       </div>
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-promises>
@@ -112,7 +189,106 @@
         </li>
         {% endfor %}
       </ul>
-      <a href="{{ base }}{{ trans(key='path_rules', lang=lang) }}" class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.trust_cta }} <span aria-hidden="true">→</span></a>
+      <a href="{{ base }}{{ trans(key='path_rules', lang=lang) }}" class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.trust_cta }} <span aria-hidden="true">→</span></a>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <aside class="gf-panel border-warning-subtle bg-warning-soft" aria-labelledby="note-h" data-trust-status>
+          <h3 id="note-h" class="gf-h2-box"><a href="{{ base }}{{ trans(key='path_faq', lang=lang) }}#ready" class="gf-heading-link">{{ trans(key="status", lang=lang) }}</a></h3>
+          <p class="mt-2 text-base leading-relaxed text-body">{{ ex.status_note }}</p>
+        </aside>
+        <div class="gf-panel" data-trust-about>
+          <h3 class="gf-h2-box"><a href="{{ base }}{{ ex.trust.about.path }}" class="gf-heading-link">{{ ex.trust.about.title }}</a></h3>
+          <p class="mt-2 text-base leading-relaxed text-body">{{ ex.trust.about.text }}</p>
+          <p class="mt-2 text-sm leading-relaxed text-body">{{ copy.feedback_text }}</p>
+        </div>
+      </div>
+      <ul class="mt-5 grid gap-4 md:grid-cols-2" data-trust-questions>
+        {%- for q in ex.trust.questions %}
+        <li class="flex min-w-0" data-question="{{ q.id }}">
+          <a href="{{ base }}{{ q.path }}" class="gf-card group flex w-full flex-col hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
+            <span class="font-semibold text-heading group-hover:text-fg-brand">{{ q.q }}</span>
+            <span class="mt-1.5 text-sm leading-relaxed text-body">{{ q.a }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {#- The next step for a future customer (owner decision 2026-12-19, ADR 0022): a pilot asked for
+      in a public issue form on GitHub, written from registry/site.toml [pilot]. The site has no
+      form and collects nothing. The call for design partners (ADR 0013) stays beside it. -#}
+  <section id="pilot" class="gf-band border-y border-default bg-neutral-primary-soft" aria-labelledby="pilot-h">
+    <div class="gf-container">
+      <div class="gf-panel border-s-4 border-s-brand" data-pilot>
+        <p class="gf-kicker">{{ copy.pilot_kicker }}</p>
+        <h2 id="pilot-h" class="gf-h2 mt-2"><a href="{{ ex.pilot.url }}" class="gf-heading-link">{{ ex.pilot.title }}</a></h2>
+        <p class="mt-3 text-base leading-relaxed text-body">{{ ex.pilot.text }}</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a href="{{ ex.pilot.url }}" class="inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 text-base font-semibold text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-pilot-request>{{ ex.pilot.cta }} <span class="ms-2" aria-hidden="true">→</span></a>
+          <a href="{{ base }}{{ trans(key='path_simulate', lang=lang) }}" class="inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.pilot_simulate }} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      {% include "gf/parts/partner.html" %}
+    </div>
+  </section>
+  <section id="stories" class="gf-band bg-neutral-primary" aria-labelledby="aud-h">
+    <div class="gf-container">
+      <div class="gf-section-head">
+        <p class="gf-kicker">{{ copy.audiences_kicker }}</p>
+        <h2 id="aud-h" class="gf-heading text-heading"><a href="{{ base }}{{ trans(key='path_audiences', lang=lang) }}" class="gf-heading-link">{{ ex.audiences_title }}</a></h2>
+        <p class="gf-section-lead text-body">{{ copy.audiences_intro }}</p>
+      </div>
+      <div x-data="gfStories" @gf:need.window="pick($event.detail, true)">
+      <div class="mb-2 flex flex-wrap items-center gap-2" role="group" aria-label="{{ copy.need_label }}" data-need-filter>
+        <span class="me-1 text-sm text-body-subtle">{{ copy.need_label }}:</span>
+        <button type="button" @click="pick('')" :aria-pressed="!need" :class="!need ? 'bg-brand text-white border-brand' : 'bg-neutral-primary text-heading border-default'" class="inline-flex min-h-11 items-center rounded-base border px-3 text-sm font-medium hover:border-brand" data-need-chip="">{{ copy.outcome_all }}</button>
+        {%- for n in ex.needs %}
+        <button type="button" @click="pick('{{ n.id }}')" :aria-pressed="need === '{{ n.id }}'" :class="need === '{{ n.id }}' ? 'bg-brand text-white border-brand' : 'bg-neutral-primary text-heading border-default'" class="inline-flex min-h-11 items-center rounded-base border px-3 text-start text-sm font-medium hover:border-brand" data-need-chip="{{ n.id }}">{{ n.title }} <span class="ms-1.5 font-mono opacity-80">{{ n.people | length }}</span></button>
+        {%- endfor %}
+      </div>
+      <div class="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="{{ copy.outcome_label }}" data-outcome-filter>
+        <span class="me-1 text-sm text-body-subtle">{{ copy.outcome_label }}:</span>
+        <button type="button" @click="choose('')" :aria-pressed="!outcome" :class="!outcome ? 'bg-brand text-white border-brand' : 'bg-neutral-primary text-heading border-default'" class="inline-flex min-h-11 items-center rounded-base border px-3 text-sm font-medium hover:border-brand" data-outcome="">{{ copy.outcome_all }} <span class="ms-1.5 font-mono opacity-80">{{ ex.audiences | length }}</span></button>
+        {%- for o in ex.outcomes %}
+        <button type="button" @click="choose('{{ o.state }}')" :aria-pressed="outcome === '{{ o.state }}'" :class="outcome === '{{ o.state }}' ? 'bg-brand text-white border-brand' : 'bg-neutral-primary text-heading border-default'" class="inline-flex min-h-11 items-center rounded-base border px-3 text-sm font-medium hover:border-brand" data-outcome="{{ o.state }}">{{ o.label }} <span class="ms-1.5 font-mono opacity-80">{{ o.count }}</span></button>
+        {%- endfor %}
+      </div>
+      {% for a in ex.audiences %}
+        {% if loop.first %}
+        <article class="gf-featured-story overflow-hidden rounded-base border border-default bg-neutral-primary-soft" data-persona="{{ a.id }}" data-need="{{ a.need }}" x-show="shown('{{ a.run.state }}', '{{ a.need }}')">
+          <a href="{{ base }}{{ a.path }}" class="gf-featured-photo block overflow-hidden focus:ring-4 focus:ring-brand-medium" aria-label="{{ a.title }}">
+            <img src="{{ base }}{{ a.portrait }}" alt="" width="960" height="720" loading="lazy" decoding="async">
+          </a>
+          <div class="gf-featured-content flex flex-col justify-center p-5 sm:p-7">
+            <p class="gf-kicker mb-2">{{ copy.fiction }}</p>
+            <h3 class="text-xl font-bold leading-tight tracking-tight text-heading md:text-2xl"><a href="{{ base }}{{ a.path }}" class="gf-heading-link">{{ a.title }}</a></h3>
+            <p class="mt-3 text-base leading-relaxed text-body">{{ a.situation }}</p>
+            <p class="mt-3 border-s-2 border-brand ps-3 text-base text-heading">{{ a.description }}</p>
+            {% set r = a.run %}{% include "gf/parts/run_facts.html" %}
+            <div class="mt-3 flex flex-wrap gap-x-6"><a href="{{ base }}{{ a.path }}" class="gf-text-link inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline" data-read-story>{{ copy.read_story }} <span aria-hidden="true">→</span></a><a href="{{ base }}{{ a.opens.path }}" class="inline-flex min-h-11 items-center gap-2 text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+      <ul class="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" data-personas>
+        {% for a in ex.audiences %}{% if not loop.first %}
+        <li class="flex min-w-0" data-persona="{{ a.id }}" data-need="{{ a.need }}" x-show="shown('{{ a.run.state }}', '{{ a.need }}')">
+          <article class="gf-story-card gf-card group relative flex w-full flex-col shadow-xs transition hover:border-brand hover:shadow-md has-[[data-read-story]:focus-visible]:ring-4 has-[[data-read-story]:focus-visible]:ring-brand-medium motion-reduce:transition-none" x-data="{ open: false }">
+            <div class="flex items-start gap-3">
+              <div class="gf-story-photo size-16 shrink-0 overflow-hidden rounded-base sm:size-20"><img src="{{ base }}{{ a.portrait }}" alt="" width="768" height="480" loading="lazy" decoding="async" class="h-full w-full object-cover"></div>
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-fg-brand">{{ copy.fiction }}</p>
+                <h3 class="mt-0.5 text-base font-bold leading-snug text-heading group-hover:text-fg-brand"><a href="{{ base }}{{ a.path }}" class="after:absolute after:inset-0 focus:outline-none" data-read-story>{{ a.title }}</a></h3>
+              </div>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-body" :class="open ? '' : 'line-clamp-3'">{{ a.situation }}</p>
+            <button type="button" @click="open = !open" :aria-expanded="open" class="relative z-10 inline-flex min-h-11 min-w-11 items-center self-start text-sm font-medium text-fg-brand hover:underline" data-story-more><span x-text="open ? '{{ copy.less }}' : '{{ copy.more }}'">{{ copy.more }}</span></button>
+            {% set r = a.run %}{% include "gf/parts/run_facts.html" %}
+            <a href="{{ base }}{{ a.opens.path }}" class="relative z-10 mt-1 inline-flex min-h-11 items-center gap-2 self-start text-sm text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a>
+          </article>
+        </li>{% endif %}{% endfor %}
+      </ul>
+      </div>
+      <a href="{{ base }}{{ trans(key='path_audiences', lang=lang) }}" class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.all_audiences }} <span aria-hidden="true">→</span></a>
     </div>
   </section>
   {% if ex.connector_families is defined %}
@@ -147,26 +323,6 @@
       <ul class="gf-academy-list overflow-hidden rounded-base border border-slate-600">
         {% for lesson in ex.academy_lessons %}<li><a href="{{ base }}{{ lesson.path }}" class="group flex min-h-14 items-center gap-4 p-5 text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:p-6" data-home-lesson="{{ lesson.id }}"><span class="gf-academy-number" aria-hidden="true">{{ loop.index }}</span><span class="flex flex-1 flex-col gap-1"><span class="font-medium group-hover:underline">{{ lesson.title }}</span><span class="text-base text-slate-200">{{ lesson.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span></span><span aria-hidden="true">→</span></a></li>{% endfor %}
       </ul>
-    </div>
-  </section>
-  <section class="gf-band bg-neutral-primary" aria-labelledby="feedback-h">
-    <div class="gf-container grid gap-7 md:grid-cols-2 md:items-start">
-      <div><h2 id="feedback-h" class="gf-heading text-heading"><a href="{{ config.extra.repo_url }}/issues" class="gf-heading-link">{{ copy.feedback_title }}</a></h2><p class="gf-section-lead text-body">{{ copy.feedback_text }}</p><a href="{{ config.extra.repo_url }}/issues" class="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.feedback_cta }} <span aria-hidden="true">→</span></a></div>
-      <aside class="gf-panel border-warning-subtle bg-warning-soft" aria-labelledby="note-h">
-        <h3 id="note-h" class="text-xl font-bold text-heading"><a href="{{ base }}{{ trans(key='path_faq', lang=lang) }}" class="gf-heading-link">{{ trans(key="status", lang=lang) }}</a></h3>
-        <p class="mt-3 text-base leading-relaxed text-body">{{ ex.status_note }}</p>
-        <a href="{{ base }}{{ trans(key='path_faq', lang=lang) }}" class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline dark:text-blue-300">{{ trans(key='nav_faq', lang=lang) }} <span aria-hidden="true">→</span></a>
-      </aside>
-    </div>
-    <div class="gf-container">{% include "gf/parts/partner.html" %}</div>
-  </section>
-  <section class="gf-band border-y border-default bg-neutral-primary-soft" aria-labelledby="closing-h">
-    <div class="gf-container">
-      <div class="rounded-base border border-default bg-neutral-primary p-7 text-center sm:p-12">
-        <h2 id="closing-h" class="gf-heading text-heading"><a href="{{ base }}{{ ex.cta_secondary.path }}" class="gf-heading-link">{{ copy.closing_title }}</a></h2>
-        <p class="mt-5 text-lg leading-relaxed text-body">{{ copy.closing_text }}</p>
-        <a href="{{ base }}{{ ex.cta_secondary.path }}" class="mt-7 inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">{{ ex.cta_secondary.label }} <span class="ms-2" aria-hidden="true">→</span></a>
-      </div>
     </div>
   </section>
   <section class="gf-band bg-neutral-primary" aria-labelledby="more-h" data-link-index>

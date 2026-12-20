@@ -101,6 +101,7 @@ for (const [from, to] of [
   ['cytoscape/dist/cytoscape.min.js', 'cytoscape.min.js'],
   ['elkjs/lib/elk-api.js', 'elk-api.js'],
   ['elkjs/lib/elk-worker.min.js', 'elk-worker.min.js'],
+  ['echarts/dist/echarts.common.min.js', 'echarts.min.js'],
 ]) {
   fs.copyFileSync(path.join(ROOT, 'node_modules', from), path.join(vendor, to));
 }

@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 93
+count = 92
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
@@ -195,15 +195,6 @@ path = ""
 [[extra.crumbs]]
 label = "Témata"
 path = "temata/"
-
-[[extra.groups]]
-at = ""
-title = "Grand Finale: když se neozveš, co se má stát?"
-
-[[extra.groups.items]]
-description = "Grand Finale: předem autorizované kroky pro případ, že přestaneš být dosažitelný. Výzvy, přátelé, ochranné lhůty a ověřitelná pravidla. Simulace v prohlížeči."
-path = ""
-title = "Grand Finale: když se neozveš, co se má stát?"
 
 [[extra.groups]]
 at = "pro-koho/"

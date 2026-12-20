@@ -1,10 +1,8 @@
-//! The site's pictures, drawn from data: the plan graph (layered by longest path), a simulation's
-//! timeline (one marker per trace event), the hero and audience illustrations (one shared visual
-//! language: a connection that breaks and a pre-agreed path that continues it) and the social
-//! cards. Deterministic text output, so `gen --check` can refuse a stale picture.
+//! The site's pictures, drawn from data: the plan graph (layered by longest path), the hero and
+//! audience illustrations (one shared visual language: a connection that breaks and a pre-agreed
+//! path that continues it) and the social cards. A run's timeline is no picture: the page draws
+//! it from the run's steps (js/gf-timeline.js). Deterministic text output, so `gen --check` can refuse a stale picture.
 
-use crate::site::Sim;
-use gf_model::time::parse_instant;
 use gf_model::Plan;
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -115,118 +113,6 @@ fn wrap(text: &str, width: usize, max_lines: usize) -> Vec<String> {
         last.push('…');
     }
     lines
-}
-
-fn kind_color(kind: &str) -> &'static str {
-    match kind {
-        "accepted" => GREEN,
-        "rejected" => RED,
-        "ignored" | "status" => MUTED,
-        "policy" => VIOLET,
-        "intent" | "late" => AMBER,
-        "request" => BRAND,
-        _ => INK,
-    }
-}
-
-/// A simulation's events on a time axis from the first cycle's opening. Markers carry the step
-/// number the page lists; colours follow the event kind and the shape repeats it (a square for a
-/// rejection, a diamond for an effect) so the meaning never rests on colour alone.
-pub fn timeline(sim: &Sim) -> String {
-    let events = &sim.trace.events;
-    let t0 = sim.opened;
-    let last = events
-        .iter()
-        .filter_map(|e| parse_instant(&e.at).ok())
-        .max()
-        .unwrap_or(t0);
-    // A run shorter than a day (a walk home) is read in hours, every other one in days.
-    let (unit, mark) = if last - t0 < 86_400 {
-        (3_600, "h")
-    } else {
-        (86_400, "d")
-    };
-    let units = ((last - t0).max(unit) as f64 / unit as f64).ceil() as i64;
-    let (w, left, right) = (960.0_f64, 40.0_f64, 30.0_f64);
-    let x = |t: i64| left + (t - t0) as f64 / (units * unit) as f64 * (w - left - right);
-    // Each marker takes the lowest row whose previous marker is at least one marker width away, so
-    // events hours apart never print over each other (they did at d7 and d10 of the reference).
-    const GAP: f64 = 30.0;
-    let mut row_x: Vec<f64> = Vec::new();
-    let mut row_of: Vec<usize> = Vec::with_capacity(events.len());
-    for e in events {
-        let cx = x(parse_instant(&e.at).unwrap_or(t0));
-        let r = match row_x.iter().position(|last| cx - last >= GAP) {
-            Some(r) => r,
-            None => {
-                row_x.push(f64::NEG_INFINITY);
-                row_x.len() - 1
-            }
-        };
-        row_x[r] = cx;
-        row_of.push(r);
-    }
-    let rows = row_x.len().max(1);
-    let h = 70.0 + rows as f64 * 30.0 + 34.0;
-    let axis = h - 34.0;
-    let mut s = open(w as u32, h as u32, &format!("timeline {}", sim.scenario));
-    let _ = writeln!(
-        s,
-        "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>"
-    );
-    let _ = writeln!(s, "<line x1=\"{left}\" y1=\"{axis}\" x2=\"{}\" y2=\"{axis}\" stroke=\"{MUTED}\" stroke-width=\"2\"/>", w - right);
-    let step = if units <= 16 {
-        1
-    } else if units <= 40 {
-        2
-    } else {
-        7
-    };
-    let mut d = 0;
-    while d <= units {
-        let xx = x(t0 + d * unit);
-        let _ = writeln!(
-            s,
-            "<line x1=\"{xx:.1}\" y1=\"{axis}\" x2=\"{xx:.1}\" y2=\"{}\" stroke=\"{MUTED}\"/>",
-            axis + 6.0
-        );
-        let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"14\" fill=\"{MUTED}\" text-anchor=\"middle\">{mark}{d}</text>", axis + 24.0);
-        d += step;
-    }
-    // Cycle openings as bands.
-    for c in &sim.trace.cycles {
-        if let Ok(t) = parse_instant(&c.opened_at) {
-            let xx = x(t);
-            let _ = writeln!(s, "<line x1=\"{xx:.1}\" y1=\"20\" x2=\"{xx:.1}\" y2=\"{axis}\" stroke=\"{BRAND}\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/>");
-            let _ = writeln!(
-                s,
-                "<text x=\"{:.1}\" y=\"16\" font-size=\"14\" fill=\"{BRAND}\">#{}</text>",
-                xx + 4.0,
-                c.cycle
-            );
-        }
-    }
-    for (i, e) in events.iter().enumerate() {
-        let t = parse_instant(&e.at).unwrap_or(t0);
-        let cy = axis - 24.0 - row_of[i] as f64 * 30.0;
-        let cx = x(t);
-        let col = kind_color(&e.kind);
-        let _ = writeln!(s, "<line x1=\"{cx:.1}\" y1=\"{:.1}\" x2=\"{cx:.1}\" y2=\"{axis}\" stroke=\"{col}\" opacity=\"0.25\"/>", cy + 11.0);
-        match e.kind.as_str() {
-            "rejected" | "ignored" => {
-                let _ = writeln!(s, "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"22\" height=\"22\" rx=\"4\" fill=\"{CARD}\" stroke=\"{col}\" stroke-width=\"2\"/>", cx - 11.0, cy - 11.0);
-            }
-            "intent" | "late" => {
-                let _ = writeln!(s, "<path d=\"M{cx:.1} {:.1} l13 13 l-13 13 l-13 -13 z\" fill=\"{CARD}\" stroke=\"{col}\" stroke-width=\"2\"/>", cy - 13.0);
-            }
-            _ => {
-                let _ = writeln!(s, "<circle cx=\"{cx:.1}\" cy=\"{cy:.1}\" r=\"12\" fill=\"{CARD}\" stroke=\"{col}\" stroke-width=\"2\"/>");
-            }
-        }
-        let _ = writeln!(s, "<text x=\"{cx:.1}\" y=\"{:.1}\" font-size=\"13\" font-weight=\"700\" fill=\"{col}\" text-anchor=\"middle\">{}</text>", cy + 4.5, i + 1);
-    }
-    s.push_str("</svg>\n");
-    themed(s)
 }
 
 /// The plan graph: layers by longest path from the entry, edges labelled with their outcome.

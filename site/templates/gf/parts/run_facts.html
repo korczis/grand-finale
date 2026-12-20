@@ -1,0 +1,16 @@
+{#- What a story's run did, before anyone opens it: how many steps, how long it lasted, how many
+    cycles and rules, how it ended, and one mark per step on a strip that opens the run's flow.
+    Set `r` (an audience's `run`, xtask home_run) and `copy` (the landing's words). Hovering the strip
+    names the step under the pointer (Alpine `hint`). -#}
+<div class="mt-3" x-data="{ hint: '' }" data-run data-run-steps="{{ r.steps }}" data-run-span="{{ r.span }}" data-run-cycles="{{ r.cycles }}" data-run-rules="{{ r.rules }}">
+  <dl class="grid grid-cols-4 divide-x divide-default rounded-base border border-default bg-neutral-secondary-soft text-center">
+    <div class="px-1 py-1.5"><dt class="text-xs text-body-subtle">{{ copy.run_steps }}</dt><dd class="font-mono text-sm font-semibold text-heading">{{ r.steps }}</dd></div>
+    <div class="px-1 py-1.5"><dt class="text-xs text-body-subtle">{{ copy.run_span }}</dt><dd class="font-mono text-sm font-semibold text-heading">{{ r.span }}</dd></div>
+    <div class="px-1 py-1.5"><dt class="text-xs text-body-subtle">{{ copy.run_cycles }}</dt><dd class="font-mono text-sm font-semibold text-heading">{{ r.cycles }}</dd></div>
+    <div class="px-1 py-1.5"><dt class="text-xs text-body-subtle">{{ copy.run_rules }}</dt><dd class="font-mono text-sm font-semibold text-heading">{{ r.rules }}</dd></div>
+  </dl>
+  <a href="{{ base }}{{ r.flow }}" class="relative z-10 mt-2 flex min-h-11 min-w-0 items-center gap-px overflow-hidden rounded-base focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium" aria-label="{{ copy.run_strip }}: {{ r.state_label }}" @mouseleave="hint = ''" data-run-strip>
+    {%- for m in r.marks %}<span class="h-2.5 min-w-0 flex-1 rounded-full {% if m.kind == 'accepted' %}bg-success{% elif m.kind == 'rejected' %}bg-danger{% elif m.kind == 'intent' or m.kind == 'late' %}bg-warning{% elif m.kind == 'request' %}bg-brand{% else %}bg-neutral-quaternary{% endif %}" data-label="{{ m.n }}. {{ m.offset }} {{ m.label }}" @mouseenter="hint = $el.dataset.label" aria-hidden="true"></span>{% endfor %}
+  </a>
+  <p class="flex min-h-5 min-w-0 items-center justify-between gap-2 text-xs text-body-subtle"><span class="min-w-0 flex-1 truncate" x-text="hint || '{{ copy.run_hint }}'">{{ copy.run_hint }}</span><span class="min-w-0 truncate rounded-sm bg-neutral-tertiary px-1.5 py-0.5 font-medium text-heading" data-run-state="{{ r.state }}">{{ r.state_label }}</span></p>
+</div>

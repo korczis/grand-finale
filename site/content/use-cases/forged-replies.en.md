@@ -1279,7 +1279,6 @@ released = []
 scenario = "forged-and-replayed"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
-timeline = "gen/timeline-forged-and-replayed.svg"
 trace_digest = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
 worded = "paused"
 

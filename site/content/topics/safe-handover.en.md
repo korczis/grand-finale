@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 56
+count = 55
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -318,11 +318,6 @@ title = "What you declare, what is inferred and what the runtime enforces"
 
 [[extra.groups]]
 at = "en/academy/"
-title = "Academy"
-
-[[extra.groups.items]]
-description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
-path = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]

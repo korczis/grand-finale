@@ -39,7 +39,9 @@ pub struct AboutFile {
 pub struct AboutText {
     pub title: String,
     pub description: String,
-    sentence: String,
+    /// The project in one sentence; the home page's trust section shows it when it carries no
+    /// token to expand.
+    pub sentence: String,
     perex: String,
     paragraph: String,
     page: String,

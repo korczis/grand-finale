@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 99
+count = 104
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -222,6 +222,15 @@ label = "Topics"
 path = "en/topics/"
 
 [[extra.groups]]
+at = "en/"
+title = "Grand Finale: if you stop checking in, what should happen?"
+
+[[extra.groups.items]]
+description = "Actions you authorize in advance for when you can no longer be reached: check-ins, friends, grace periods and verifiable rules, simulated in your browser."
+path = "en/"
+title = "Grand Finale: if you stop checking in, what should happen?"
+
+[[extra.groups]]
 at = "en/how-it-works/"
 title = "How it works"
 
@@ -397,6 +406,26 @@ title = "What you declare, what is inferred and what the runtime enforces"
 [[extra.groups]]
 at = "en/academy/"
 title = "Academy"
+
+[[extra.groups.items]]
+description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
+path = "en/academy/"
+title = "Academy"
+
+[[extra.groups.items]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.groups.items]]
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
+[[extra.groups.items]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.groups.items]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
