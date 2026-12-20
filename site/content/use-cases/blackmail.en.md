@@ -1343,17 +1343,17 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ivana, a made-up character, keeps the accounts of a small sports club and is forty-five. For weeks someone has been writing to her, demanding something she refuses to do and threatening a twisted story. She keeps the messages. She wants her lawyer to have the evidence in time, even if she cannot speak freely."]
+text = ["Ivana, a made-up character, keeps the accounts of a small sports club and is forty-five. For weeks someone has been demanding something she refuses to do, threatening a twisted story. She wants her lawyer to have the evidence in time, even if she cannot speak freely."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge goes out every 14 days in three ways, and Ivana has 7 days to answer. She knows two replies. The other one, agreed for duress, counts only when signed. On her phone it ends like the ordinary one, but it opens a sealed track. That track hands the bundle over only if two of three friends sign that they could not reach her. She can stop it only with Ana's and Ben's signatures that they spoke to her."]
+text = ["A challenge goes out every 14 days in three ways, with 7 days to answer. Her second reply, agreed for duress, counts only when signed: on her phone it ends like the ordinary one, but it opens a sealed track. That track hands the bundle over only if two of three friends sign they could not reach her; only Ana's and Ben's signatures that they spoke to her stop it."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["A day after the challenge Ivana signed the agreed reply. The plan closed her cycle as confirmed, and the sealed track asked the friends. Ana and Ben signed that they could not reach her. After 3 days the friends' quorum closed and two of three nodes agreed. The hold of 24 hours ended with no stand-down. The plan recorded a simulated handover to the lawyer, and nobody else got anything."]
+text = ["A day after the challenge Ivana signed the agreed reply: her cycle closed as confirmed and the sealed track asked the friends. Ana and Ben signed they could not reach her; after 3 days the friends' quorum closed and two of three nodes agreed. The 24-hour hold ended with no stand-down, and the plan recorded a simulated handover to the lawyer alone."]
 title = "What happened"
 
 [[extra.sheet.parts]]

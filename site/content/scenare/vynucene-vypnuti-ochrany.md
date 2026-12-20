@@ -1326,12 +1326,12 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vanda, vymyšlená postava, je laborantka a je jí šedesát dva let. Upozornila na chyby v měřeních a od té doby na ni někdo tlačí. Ten člověk ví o jejím plánu, který hlídá, jestli se ozývá, a stojí u ní, když ho Vanda musí vypnout. Vanda se bojí, že pak už si jejího ticha nikdo nevšimne."]
+text = ["Vanda, vymyšlená postava, je laborantka a je jí šedesát dva let. Od chvíle, kdy upozornila na chyby v měřeních, na ni někdo tlačí. Ví o jejím plánu, který hlídá, jestli se ozývá, a stojí u ní, když ho musí vypnout. Bojí se, že pak si jejího ticha nikdo nevšimne."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Výzva odchází každých 14 dní třemi cestami a Vanda má 7 dní na odpověď. Vedle běžné odpovědi zná podepsanou odpověď pro nátlak. Telefon pak vypadá jako po běžné, ale otevře se skrytá větev, která samotnému odvolání neuvěří. Musí ho podpořit dva z jejích přátel Any, Bena a Cyrila. Jinak po shodě přátel a lhůtě dostane důvěryhodná kolegyně jedinou větu: ověř změnu, než se použije."]
+text = ["Výzva odchází každých 14 dní třemi cestami, na odpověď má Vanda 7 dní. Kromě běžné zná podepsanou odpověď pro nátlak: telefon vypadá jako po běžné, ale otevře se skrytá větev, která samotnému odvolání neuvěří. Musí ho podpořit dva z přátel Any, Bena a Cyrila, jinak po shodě přátel a lhůtě dostane důvěryhodná kolegyně jedinou větu: ověř změnu, než se použije."]
 title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]

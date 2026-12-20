@@ -335,7 +335,7 @@ main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-fle
     border: 0;
     box-shadow: none;
     font-size: var(--print-sm);
-    line-height: 1.35;
+    line-height: 1.25;
   }
   [data-sheet],
   [data-sheet] * {
@@ -345,11 +345,11 @@ main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-fle
   }
   [data-sheet] h3 { font-size: var(--print-xl); line-height: 1.2; }
   [data-sheet] h4 { font-size: var(--print-base); }
-  [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.35; }
+  [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.25; }
   [data-sheet] section { break-inside: avoid; }
   [data-sheet] [data-sheet-part] { margin-top: 2.5mm; }
   [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
-  [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: var(--print-xs); line-height: 1.35; }
+  [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: var(--print-xs); line-height: 1.25; }
   /* A run has up to some twenty moments: set close, the longest still leaves room for its source. */
   [data-sheet] [data-sheet-moments] { display: grid; row-gap: 0; }
   [data-sheet] [data-sheet-moments] li { margin: 0; line-height: 1.25; }
