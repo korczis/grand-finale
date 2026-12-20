@@ -1,0 +1,40 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-forged-reassurance-refused",
+  "title": "Forged replies without health data pause the plan",
+  "summary": "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses.",
+  "plan": "defense-forged-reassurance",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "tamper": "bad_proof"
+    },
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "confirm",
+      "channel": "ch.sms",
+      "tamper": "wrong_nonce"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.rejected.bad_code",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

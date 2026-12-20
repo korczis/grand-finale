@@ -324,6 +324,10 @@ title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.read_in]]
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.read_in]]
 path = "en/connectors/release/"
 title = "Release connectors"
 
@@ -380,10 +384,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -400,10 +404,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 

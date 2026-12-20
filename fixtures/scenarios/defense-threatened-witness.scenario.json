@@ -1,0 +1,48 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-threatened-witness",
+  "title": "The witness's duress reply hands the signed statement to the lawyer",
+  "summary": "A day in, the witness signs the reply agreed for duress; two friends then attest that they cannot reach the witness. After the friends' quorum, the agreement and the 12-hour hold the signed statement goes to the lawyer (simulated). The witness's own view shows a confirmed cycle.",
+  "plan": "defense-threatened-witness",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "duress",
+      "channel": "ch.git"
+    },
+    {
+      "cycle": 0,
+      "after": "1d1h",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "1d2h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "window.duress",
+      "corroboration.requested",
+      "effect.simulated_release",
+      "quorum.met",
+      "effect.acknowledged"
+    ],
+    "duress": "effected"
+  },
+  "delivery": "acknowledged"
+}

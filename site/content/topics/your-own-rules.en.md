@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 99
+count = 118
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -299,6 +299,61 @@ path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups.items]]
+description = "Blackmail: a duress reply and a bundle for a lawyer: 23 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/blackmail/"
+title = "Simulation: Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.groups.items]]
+description = "Forced switch-off: a coerced stand-down is not enough: 25 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/forced-to-switch-protection-off/"
+title = "Simulation: Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.groups.items]]
+description = "Detention: limited instructions for a lawyer: 18 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/detention/"
+title = "Simulation: Detention: limited instructions for a lawyer"
+
+[[extra.groups.items]]
+description = "Journalist under pressure: text to the editor: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/journalist-under-pressure/"
+title = "Simulation: Journalist under pressure: text to the editor"
+
+[[extra.groups.items]]
+description = "Whistleblower: one bundle to independent counsel: 23 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/whistleblower/"
+title = "Simulation: Whistleblower: one bundle to independent counsel"
+
+[[extra.groups.items]]
+description = "Pressure to destroy evidence: archive in custody: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/pressure-to-destroy-evidence/"
+title = "Simulation: Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "Threatened witness: statement to the lawyer: 24 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/threatened-witness/"
+title = "Simulation: Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "A contact at risk: a revoked key keeps the threshold: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/trusted-contact-at-risk/"
+title = "Simulation: A contact at risk: a revoked key keeps the threshold"
+
+[[extra.groups.items]]
+description = "A blocked provider: when a delivery fails: 21 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/a-blocked-provider/"
+title = "Simulation: A blocked provider: when a delivery fails"
+
+[[extra.groups.items]]
+description = "Pressure on a custodian: the threshold does not drop: 22 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/pressure-on-a-custodian/"
+title = "Simulation: Pressure on a custodian: the threshold does not drop"
+
+[[extra.groups.items]]
+description = "Temporary delegation: instructions with an end date: 18 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/temporary-delegation/"
+title = "Simulation: Temporary delegation: instructions with an end date"
+
+[[extra.groups.items]]
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
@@ -351,6 +406,36 @@ title = "Handing a project to a named successor"
 description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.items]]
+description = "If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody."
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.groups.items]]
+description = "Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys."
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.groups.items]]
+description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.groups.items]]
+description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.groups.items]]
+description = "When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority."
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.groups]]
 at = "en/features/"
@@ -493,6 +578,11 @@ path = "en/connectors/release/role/"
 title = "What it does · Release connectors"
 
 [[extra.groups.items]]
+description = "Lets someone know that something is happening. It carries nothing sensitive. Release connectors with this value: 7."
+path = "en/connectors/release/role/notification/"
+title = "What it does: notification · Release connectors"
+
+[[extra.groups.items]]
 description = "Delivers content only to named recipients. Encrypting it for them is still a design. Release connectors with this value: 12."
 path = "en/connectors/release/role/private-delivery/"
 title = "What it does: private delivery · Release connectors"
@@ -528,7 +618,12 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 7."
+path = "en/connectors/release/status/documented/"
+title = "Status: documented · Release connectors"
+
+[[extra.groups.items]]
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 8."
 path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 

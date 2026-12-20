@@ -1,0 +1,71 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-journalist-under-pressure",
+  "title": "Verified silence releases the text, and its delivery is acknowledged",
+  "summary": "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the hold the text goes to the editor and the lawyer (simulated), and the simulated carrier acknowledges it.",
+  "plan": "defense-journalist-under-pressure",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "delivery": "acknowledged",
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1,
+      "simulated_fallback": 0
+    },
+    "rules": [
+      "quorum.met",
+      "effect.prepared",
+      "effect.started",
+      "effect.acknowledged"
+    ],
+    "absent_rules": [
+      "effect.fallback"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "outcome_name": "due",
+      "to": "challenge",
+      "to_label": "A check-in request"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "outcome_name": "sent",
+      "to": "window",
+      "to_label": "Time to reply"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "outcome_name": "unclear",
+      "to": "review",
+      "to_label": "Pause"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "outcome_name": "you reply",
+      "to": "confirmed",
+      "to_label": "End of the cycle"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "outcome_name": "unclear",
+      "to": "review",
+      "to_label": "Pause"
+    },
+    {
+      "from": "window",
+      "id": "window:duress",
+      "outcome": "duress",
+      "outcome_name": "duress",
+      "to": "notice-duress",
+      "to_label": "A pre-approved effect"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "outcome_name": "silence",
+      "to": "review",
+      "to_label": "Pause"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "Every 14 days",
+      "outcome_names": [
+        "due"
+      ],
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "once every 14 days",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Check-in challenge",
+      "outcome_names": [
+        "sent",
+        "unclear"
+      ],
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "on 3 channels",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "1d answer window",
+      "outcome_names": [
+        "you reply",
+        "silence",
+        "unclear",
+        "SOS",
+        "duress"
+      ],
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos",
+        "duress"
+      ],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "1 day to answer",
+      "terminal": false,
+      "unwired": [
+        "sos"
+      ]
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "Human review",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/3",
+      "status": "implemented",
+      "sub": "waits safely",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Cycle confirmed",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/4",
+      "status": "implemented",
+      "sub": "confirmed, cycle closes",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Tell the sister and the flatmate about the duress reply",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/5",
+      "status": "simulated",
+      "sub": "hold 1 hour, 2 recipients",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "defense-duress-reply",
+  "plan_digest": "sha256:1c1b2ed9f737cd7169ab1bf97cfe519ccc9e3755b0a6d65da15813200c02f7d5",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/defense-duress-reply.plan.json",
+  "title": "Synthetic duress reply: one private notice, not erased by an ordinary check-in"
+}

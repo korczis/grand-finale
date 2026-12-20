@@ -269,7 +269,7 @@ title = "Trusted friend attestation"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [extra.other_family]
-count = 3
+count = 8
 path = "en/connectors/release/status/simulated/"
 title = "Release connectors"
 

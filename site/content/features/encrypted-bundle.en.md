@@ -263,7 +263,7 @@ href = "en/features/encrypted-bundle/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 1
+count = 3
 href = "en/features/encrypted-bundle/#use-cases"
 surface = "situations"
 
@@ -397,8 +397,8 @@ away = false
 href = "en/features/encrypted-bundle/#use-cases"
 key = "situations"
 kind = "number"
-sort = "1"
-text = "1"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -548,6 +548,20 @@ path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
 [[extra.walks]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
@@ -561,5 +575,33 @@ sim = "en/simulate/confidential-bundle-release/"
 step = "en/simulate/confidential-bundle-release/?step=16#s16"
 title = "A confidential bundle and a stand-down in the hold"
 watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "whistleblower"
+label = "Revocation data missing: unverified (server A)"
+n = 13
+offset = "+10d1h"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+step = "en/simulate/whistleblower/?step=13#s13"
+title = "Whistleblower: one bundle to independent counsel"
+watch = "The nodes acknowledge, but their signatures wait until complete data on revoked keys covers them."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "custodian-pressure"
+label = "Evidence rejected (server A)"
+n = 14
+offset = "+10d1h"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+step = "en/simulate/pressure-on-a-custodian/?step=14#s14"
+title = "Pressure on a custodian: the threshold does not drop"
+watch = "Node A acknowledges, but its key is revoked: the plan refuses the acknowledgment and waits for two valid nodes."
 +++
 A k-of-n [quorum](/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).

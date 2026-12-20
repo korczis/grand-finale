@@ -19,6 +19,48 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [cautious-policy.scenario.json](cautious-policy.scenario.json) | Same silence, cautious policy |
 | [channel-outage.scenario.json](channel-outage.scenario.json) | Channel outage: unknown, not silence |
 | [conflicting-attestations.scenario.json](conflicting-attestations.scenario.json) | Conflicting attestations |
+| [defense-account-takeover-refused.scenario.json](defense-account-takeover-refused.scenario.json) | One taken-over account is not enough |
+| [defense-account-takeover.scenario.json](defense-account-takeover.scenario.json) | Two channels confirm: the cycle closes |
+| [defense-blackmail-refused.scenario.json](defense-blackmail-refused.scenario.json) | A duress reply signed with another key is refused |
+| [defense-blackmail.scenario.json](defense-blackmail.scenario.json) | A signed duress reply and the friends' quorum hand the limited bundle to the lawyer |
+| [defense-compromised-contact-refused.scenario.json](defense-compromised-contact-refused.scenario.json) | Two revoked friends leave too few to vouch |
+| [defense-compromised-contact.scenario.json](defense-compromised-contact.scenario.json) | A revoked friend is excluded and the two others make the quorum |
+| [defense-custodian-pressure-refused.scenario.json](defense-custodian-pressure-refused.scenario.json) | Two revoked custodians: no agreement |
+| [defense-custodian-pressure.scenario.json](defense-custodian-pressure.scenario.json) | A revoked custodian is excluded and the two others agree |
+| [defense-cut-off-refused.scenario.json](defense-cut-off-refused.scenario.json) | An outage, a forged reply, then the principal's own reply: no notice |
+| [defense-cut-off.scenario.json](defense-cut-off.scenario.json) | Cut off for the whole window: unknown, and a private notice that contact cannot be verified |
+| [defense-detention-refused.scenario.json](defense-detention-refused.scenario.json) | Forged attestations do not make a quorum |
+| [defense-detention.scenario.json](defense-detention.scenario.json) | Verified silence and two friends hand the instructions to the lawyer |
+| [defense-duress-reply-refused.scenario.json](defense-duress-reply-refused.scenario.json) | A duress reply with the wrong nonce is refused, and the check-in confirms |
+| [defense-duress-reply.scenario.json](defense-duress-reply.scenario.json) | An ordinary check-in after a duress reply does not erase the notice |
+| [defense-evidence-destruction-refused.scenario.json](defense-evidence-destruction-refused.scenario.json) | A forged reply and no attestations pause the plan |
+| [defense-evidence-destruction.scenario.json](defense-evidence-destruction.scenario.json) | Verified silence releases the pinned archive after a 72-hour hold |
+| [defense-forced-disable-refused.scenario.json](defense-forced-disable-refused.scenario.json) | A duress reply on a channel the challenge did not use is refused |
+| [defense-forced-disable.scenario.json](defense-forced-disable.scenario.json) | A coerced stand-down does not stop the independent verification |
+| [defense-forged-reassurance-refused.scenario.json](defense-forged-reassurance-refused.scenario.json) | Forged replies without health data pause the plan |
+| [defense-forged-reassurance.scenario.json](defense-forged-reassurance.scenario.json) | Forged reassurances are refused and verified silence tells the flatmate |
+| [defense-intimate-image-blackmail-refused.scenario.json](defense-intimate-image-blackmail-refused.scenario.json) | A request for help from another key is refused |
+| [defense-intimate-image-blackmail.scenario.json](defense-intimate-image-blackmail.scenario.json) | A signed request for help tells the specialist counsel |
+| [defense-journalist-under-pressure-refused.scenario.json](defense-journalist-under-pressure-refused.scenario.json) | Two channels down: no verified silence |
+| [defense-journalist-under-pressure.scenario.json](defense-journalist-under-pressure.scenario.json) | Verified silence releases the text, and its delivery is acknowledged |
+| [defense-provider-blocked-refused.scenario.json](defense-provider-blocked-refused.scenario.json) | Forged attestations: nothing is released, so nothing can fall back |
+| [defense-provider-blocked-unclear.scenario.json](defense-provider-blocked-unclear.scenario.json) | An unclear delivery is never retried blindly |
+| [defense-provider-blocked.scenario.json](defense-provider-blocked.scenario.json) | A failed delivery falls back to the lawyer alone |
+| [defense-risky-meeting-refused.scenario.json](defense-risky-meeting-refused.scenario.json) | An incomplete health report is not silence |
+| [defense-risky-meeting.scenario.json](defense-risky-meeting.scenario.json) | A missed return from a risky meeting tells the companion |
+| [defense-safe-departure-missed.scenario.json](defense-safe-departure-missed.scenario.json) | A missed checkpoint tells the two helpers |
+| [defense-safe-departure-refused.scenario.json](defense-safe-departure-refused.scenario.json) | An expired checkpoint reply during an outage pauses |
+| [defense-safe-departure.scenario.json](defense-safe-departure.scenario.json) | A checkpoint answered in time closes the cycle |
+| [defense-seized-phone-refused.scenario.json](defense-seized-phone-refused.scenario.json) | A revocation signed by another key is refused |
+| [defense-seized-phone.scenario.json](defense-seized-phone.scenario.json) | A revoked key cannot reassure; verified silence tells the sister |
+| [defense-stalking-refused.scenario.json](defense-stalking-refused.scenario.json) | An escalation for another cycle is refused |
+| [defense-stalking.scenario.json](defense-stalking.scenario.json) | A signed escalation tells the safe contact |
+| [defense-temporary-delegation-refused.scenario.json](defense-temporary-delegation-refused.scenario.json) | Unreachable nodes: no agreement, no delegation |
+| [defense-temporary-delegation.scenario.json](defense-temporary-delegation.scenario.json) | Verified silence hands the bounded instructions to the colleague |
+| [defense-threatened-witness-refused.scenario.json](defense-threatened-witness-refused.scenario.json) | A duress reply for another cycle is refused |
+| [defense-threatened-witness.scenario.json](defense-threatened-witness.scenario.json) | The witness's duress reply hands the signed statement to the lawyer |
+| [defense-whistleblower-refused.scenario.json](defense-whistleblower-refused.scenario.json) | Without revocation data the evidence is unverified |
+| [defense-whistleblower.scenario.json](defense-whistleblower.scenario.json) | Revocation-checked evidence releases the bundle to the counsel |
 | [early-stand-down.scenario.json](early-stand-down.scenario.json) | A stand-down sent early and again during the hold |
 | [evening-walk-missed.scenario.json](evening-walk-missed.scenario.json) | A missed check-in on an evening walk raises one safety notice |
 | [family-archive-handover.scenario.json](family-archive-handover.scenario.json) | A family archive reaches the brother after verified silence |

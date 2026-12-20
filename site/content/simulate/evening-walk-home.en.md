@@ -231,10 +231,10 @@ then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
 [extra.next]
-path = "en/simulate/a-trusted-person-gets-in-touch/"
+path = "en/simulate/blackmail/"
 state = "awaiting"
-state_label = "Closed"
-title = "Someone you trust gets in touch"
+state_label = "Handed over"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]

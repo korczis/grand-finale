@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 65
+count = 76
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -259,6 +259,41 @@ description = "Nejčastější průběh: plán pošle výzvu, odpovíš kódem n
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.groups.items]]
+description = "Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná odpověď upozornění nezastaví. Po shodě serverů a lhůtě se to dozví sestra a spolubydlící."
+path = "scenare/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.groups.items]]
+description = "Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil."
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.groups.items]]
+description = "Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak po shodě serverů dostanou sestra a bratr v simulaci krátkou zprávu, že kontakt se ztratil."
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.groups.items]]
+description = "Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin."
+path = "scenare/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.groups.items]]
+description = "Irena si domluví odpověď pro nátlak. Když ji pošle, telefon ukáže potvrzení. Po shodě přátel, serverů a lhůtě 12 hodin dostane její výpověď advokát (simulace)."
+path = "scenare/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.groups.items]]
+description = "Leošův plán chce odpovědi dvěma různými cestami. Kdo ovládne jen jeho e-mail, cyklus sám nezavře; e-mail a podpis v Gitu ho zavřou."
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.groups.items]]
+description = "Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé a bratr dostane jen upozornění, že kontakt nejde ověřit (simulace)."
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
 [[extra.groups]]
 at = "simulace/"
 title = "Simulace"
@@ -272,6 +307,31 @@ title = "Simulace: Aktivita není potvrzení"
 description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.items]]
+description = "Vydírání: odpověď pro nátlak a balík pro právníka: počet kroků 23, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vydirani/"
+title = "Simulace: Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.groups.items]]
+description = "Odpověď pod nátlakem: telefon ukáže potvrzení: počet kroků 17, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/odpoved-pod-natlakem/"
+title = "Simulace: Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.groups.items]]
+description = "Vynucené vypnutí: odvolání nezastaví ověření: počet kroků 25, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vynucene-vypnuti-ochrany/"
+title = "Simulace: Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.groups.items]]
+description = "Ohrožená svědkyně: výpověď advokátovi: počet kroků 24, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/ohrozena-svedkyne/"
+title = "Simulace: Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.groups.items]]
+description = "Převzatý účet: jedna cesta nestačí: počet kroků 6, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/prevzaty-ucet/"
+title = "Simulace: Převzatý účet: jedna cesta nestačí"
 
 [[extra.groups]]
 at = "funkce/"
@@ -478,12 +538,12 @@ path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.groups.items]]
-description = "Popsáno. Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
+description = "Simulováno. Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
 path = "konektory/predani/e-mailova-zprava/"
 title = "Automatický e-mail blízkým, když se přestaneš ozývat"
 
 [[extra.groups.items]]
-description = "Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
+description = "Simulováno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
 path = "konektory/predani/oznameni-tymu/"
 title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
@@ -563,11 +623,6 @@ at = "udalosti/"
 title = "Události"
 
 [[extra.groups.items]]
-description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
-path = "udalosti/"
-title = "Události"
-
-[[extra.groups.items]]
 description = "Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je v rozhodovací stopě první řádek toho cyklu a od něj se odvíjí vše další."
 path = "udalosti/novy-cyklus/"
 title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
@@ -634,6 +689,18 @@ title = "Digitální pozůstalost, kterou máš pod kontrolou"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.read_in]]
+path = "scenare/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.read_in]]
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
 
 [[extra.read_in]]
 path = "konektory/detekce/podepsany-webhook/"

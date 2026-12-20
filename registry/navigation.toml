@@ -476,3 +476,127 @@ sms-check-in = "regular-check-in"
 encrypted-archive = "archive-handover"
 repository-succession = "maintainer-handover"
 operational-handover = "maintainer-handover"
+
+# --- defensive scenarios D01-D20 (I0402), merged from their staging files: begin ---
+
+[[moment]]
+scenario = "blackmail"
+rule = "evidence.accepted.duress_reply"
+cs = "Podepsaná odpověď domluvená pro nátlak se přijme. Dokazuje jen to, že k této výzvě přišel domluvený signál, a otevře skrytou větev."
+en = "The signed reply agreed for duress is accepted. It proves only that the agreed signal came for this challenge, and it opens a sealed track."
+
+[[moment]]
+scenario = "intimate-image-blackmail"
+rule = "effect.simulated_safety_notice"
+cs = "Simulované soukromé upozornění jediné poradkyni: Dominik žádá o pomoc. Žádný obrázek ani dokument se nepředá."
+en = "The simulated private notice to one counsel: Dominik asks for help. No image or document moves."
+
+[[moment]]
+scenario = "duress-reply"
+rule = "cancel.awaiting_corroboration"
+cs = "Běžná odpověď po odpovědi pro nátlak upozornění nezruší: zapíše se jako odvolání, které čeká na podpisy dvou přátel."
+en = "An ordinary reply after the duress reply does not cancel the notice: it is recorded as a stand-down that waits for two friends' signatures."
+
+[[moment]]
+scenario = "forced-disable"
+rule = "cancel.awaiting_corroboration"
+cs = "Vynucené odvolání se po odpovědi pro nátlak na skryté větvi jen zapíše a čeká na podpisy dvou přátel. Žádost o ověření tím nezmizí."
+en = "After the duress reply, the coerced stand-down is only recorded on the sealed track and waits for two friends' signatures. The request to check does not go away."
+
+[[moment]]
+scenario = "risky-meeting"
+rule = "window.elapsed_healthy"
+cs = "Okno skončí bez odpovědi a cesta přes SMS prokazatelně fungovala: plán zapíše ověřené ticho, nic víc."
+en = "The window ends without an answer while the text-message way verifiably worked: the plan records verified silence, nothing more."
+
+[[moment]]
+scenario = "detention"
+rule = "quorum.met"
+cs = "Dva ze tří přátel podepíšou, že Hynka nezastihli: kvórum platí, ale nic se zatím nepředává."
+en = "Two of three friends sign that they could not reach Hynek: the quorum is met, but nothing is handed over yet."
+
+[[moment]]
+scenario = "stalking"
+rule = "sos.verified"
+cs = "Podepsané SOS patří Nikolinu klíči a tomuto cyklu: plán ho přijme a na konec okna nečeká."
+en = "The signed SOS belongs to Nikola's key and to this cycle: the plan accepts it and does not wait for the window to end."
+
+[[moment]]
+scenario = "safe-departure"
+rule = "effect.simulated_safety_notice"
+cs = "Dana a Luboš dostanou simulovanou zprávu: kontakt se nepodařilo navázat a příčina není známá. Nic víc, ani polohu, ani důvod."
+en = "Dana and Luboš get a simulated notice: contact could not be established and the cause is unknown. Nothing more, neither a location nor a reason."
+
+[[moment]]
+scenario = "journalist-under-pressure"
+rule = "effect.acknowledged"
+cs = "Simulovaný doručovatel potvrdí předání textu editorce a právníkovi. Neříká to, že ho někdo četl."
+en = "The simulated carrier acknowledges handing the text to the editor and the lawyer. It does not say that anyone read it."
+
+[[moment]]
+scenario = "whistleblower"
+rule = "evidence.revocation_unverified"
+cs = "Servery potvrdí, ale jejich podpisy počkají, dokud je nepokryjí úplná data o odvolaných klíčích."
+en = "The nodes acknowledge, but their signatures wait until complete data on revoked keys covers them."
+
+[[moment]]
+scenario = "evidence-destruction"
+rule = "coordination.agreed"
+cs = "Dva servery se shodnou a začne lhůta 72 hodin. Do jejího konce stačí Šimonovo podepsané odvolání nebo jeho podepsaná odpověď, aby se nic nepředalo."
+en = "Two nodes agree and a 72-hour hold begins. Until it ends, Šimon's signed stand-down or his signed answer is enough for nothing to be handed over."
+
+[[moment]]
+scenario = "threatened-witness"
+rule = "window.duress"
+cs = "Přijde podepsaná odpověď domluvená pro nátlak. Plán z ní bere jen to, že signál přišel, otevře skrytou větev a ta smí vést nanejvýš k předání advokátovi po shodě přátel, nikdy ke zveřejnění."
+en = "The signed reply agreed for duress comes. The plan takes from it only that the signal came and opens a sealed track, which may lead at most to a handover to the lawyer after the friends' quorum, never to a publication."
+
+[[moment]]
+scenario = "seized-phone"
+rule = "evidence.rejected.revoked"
+cs = "Odpověď z telefonu nese podpis zneplatněného klíče, a proto se odmítne. Cyklus neuklidní."
+en = "The reply from the phone carries the signature of a revoked key, so it is refused. It calms nothing."
+
+[[moment]]
+scenario = "account-takeover"
+rule = "window.confirmed"
+cs = "Druhá platná odpověď jinou cestou zavře cyklus. Samotný e-mail by na to nestačil."
+en = "The second valid answer, on another way, closes the cycle. The e-mail alone would not have been enough."
+
+[[moment]]
+scenario = "compromised-contact"
+rule = "quorum.met"
+cs = "Ben a Cyril podepíšou, že Miroslava nezastihli. Práh dvou platí dál, i když Ana už nepočítá."
+en = "Ben and Cyril sign that they could not reach Miroslav. The threshold of two still holds, although Ana no longer counts."
+
+[[moment]]
+scenario = "forged-reassurance"
+rule = "window.elapsed_healthy"
+cs = "Pět podvrhů se nepočítá. Okno skončí jako ověřené ticho, jako by nepřišlo vůbec nic."
+en = "Five forgeries count for nothing. The window ends as verified silence, as if nothing had come at all."
+
+[[moment]]
+scenario = "cut-off"
+rule = "window.unknown_observation"
+cs = "Fungovala jen jedna cesta ze dvou potřebných. Okno skončí jako neznámé, ne jako ticho."
+en = "Only one of the two ways needed worked. The window ends unknown, not as silence."
+
+[[moment]]
+scenario = "provider-blocked"
+rule = "effect.fallback"
+cs = "Dopravce nahlásí selhání a plán pošle tutéž složku jen právničce, jak Radmila předem podepsala."
+en = "The carrier reports a failure, and the plan sends the same dossier to her lawyer alone, as Radmila signed beforehand."
+
+[[moment]]
+scenario = "custodian-pressure"
+rule = "evidence.rejected.revoked"
+cs = "Server A potvrdí, ale jeho klíč je odvolaný: plán potvrzení odmítne a čeká na dva platné servery."
+en = "Node A acknowledges, but its key is revoked: the plan refuses the acknowledgment and waits for two valid nodes."
+
+[[moment]]
+scenario = "temporary-delegation"
+rule = "effect.simulated_notify"
+cs = "Po lhůtě dostane Iveta jedinou zprávu s pokyny na 14 dní a s koncem jejich platnosti, v simulaci a bez přístupu či pravomoci."
+en = "After the hold Iveta gets one message with instructions for 14 days and their end date, simulated, with no access and no authority."
+
+# --- defensive scenarios D01-D20 (I0402): end ---

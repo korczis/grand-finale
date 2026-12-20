@@ -269,7 +269,7 @@ title = "Potvrzení od důvěryhodných přátel"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [extra.other_family]
-count = 3
+count = 8
 path = "konektory/predani/stav/simulovano/"
 title = "Konektory předání"
 

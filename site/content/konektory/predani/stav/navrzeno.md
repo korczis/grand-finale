@@ -700,13 +700,13 @@ path = "konektory/detekce/stav/navrzeno/"
 title = "Konektory detekce"
 
 [[extra.siblings]]
-count = 12
+count = 7
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
 value = "documented"
 
 [[extra.siblings]]
-count = 3
+count = 8
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 value = "simulated"

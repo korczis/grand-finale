@@ -289,7 +289,7 @@ href = "en/features/self-hosting/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 2
+count = 3
 href = "en/features/self-hosting/#use-cases"
 surface = "situations"
 
@@ -423,8 +423,8 @@ away = false
 href = "en/features/self-hosting/#use-cases"
 key = "situations"
 kind = "number"
-sort = "2"
-text = "2"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -558,6 +558,13 @@ path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
 [[extra.walks]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
@@ -585,5 +592,19 @@ sim = "en/simulate/recovery-after-lost-connection/"
 step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
 title = "Recovery after a lost connection"
 watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "custodian-pressure"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+10d2h"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+step = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+title = "Pressure on a custodian: the threshold does not drop"
+watch = "The plan's nodes agree; the hold runs"
 +++
 The `grand-finale` CLI validates, signs and replays a [plan](/en/glossary/#plan) locally and stores the log, [trace](/en/glossary/#trace) and [effect](/en/glossary/#action) outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones.

@@ -108,9 +108,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "popsáno"
-path = "konektory/predani/stav/popsano/"
-value = "documented"
+label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -301,10 +301,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -401,10 +401,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -515,11 +515,6 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
@@ -568,6 +563,13 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.use_cases]]
 description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."

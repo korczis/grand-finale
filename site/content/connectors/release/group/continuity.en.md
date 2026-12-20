@@ -66,10 +66,16 @@ path = "en/connectors/release/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 2
+count = 1
 label = "documented"
 path = "en/connectors/release/status/documented/"
 value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
+label = "simulated"
+path = "en/connectors/release/status/simulated/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -217,10 +223,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team escalation"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -375,6 +381,13 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.use_cases]]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

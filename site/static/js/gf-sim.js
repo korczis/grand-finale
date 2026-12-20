@@ -123,8 +123,10 @@
         };
         inside();
         if (shown()) return;
+        // A player below the header comes up under it; one already above it holds a drawing taller
+        // than the screen, scrolled to its current step, so the page only moves what is missing.
         const player = document.querySelector('#player');
-        if (Math.abs(player.getBoundingClientRect().top - pad) > 1) {
+        if (player.getBoundingClientRect().top - pad > 1) {
           player.scrollIntoView({ block: 'start', behavior: 'instant' });
           inside();
           if (shown()) return;

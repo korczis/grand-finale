@@ -193,6 +193,193 @@ label = "A friend attests: no contact (Ben)"
 n = 14
 offset = "+22d6h"
 
+[[extra.applied]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 10
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 11
+offset = "+1d2h"
+
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 12
+offset = "+6h"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 13
+offset = "+7h"
+
+[[extra.applied]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 10
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 11
+offset = "+1d2h"
+
+[[extra.applied]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Cyril)"
+n = 9
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 8
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 9
+offset = "+8d6h"
+
+[[extra.applied]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
 [[extra.audiences]]
 description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
 id = "away-for-a-while"
@@ -410,6 +597,33 @@ code = "effected"
 path = "en/simulate/digital-archive-handover/"
 text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
 
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: A friend attests: no contact (Ben)"
+path = "en/simulate/blackmail/?step=10#s10"
+text = "10 · +1d1h · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The friends' window ends"
+path = "en/simulate/blackmail/?step=11#s11"
+text = "11 · +1d2h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.cautious-policy.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -436,6 +650,33 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "missed → paused"
 path = "en/simulate/cautious-policy/"
 text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Cyril)"
+path = "en/simulate/trusted-contact-at-risk/?step=8#s8"
+text = "8 · +8d · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "accepted · attestation.no_contact · friend.cyril attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/trusted-contact-at-risk/?step=9#s9"
+text = "9 · +8d6h · A friend attests: no contact (Cyril)"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
 
 [[extra.detail.applied.confidential-bundle.facts]]
 id = "steps"
@@ -464,6 +705,114 @@ code = "cancelled"
 path = "en/simulate/confidential-bundle-release/"
 text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
 
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/pressure-on-a-custodian/?step=8#s8"
+text = "8 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/pressure-on-a-custodian/?step=9#s9"
+text = "9 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/detention/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/detention/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/pressure-to-destroy-evidence/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: A friend attests: no contact (Ben)"
+path = "en/simulate/forced-to-switch-protection-off/?step=12#s12"
+text = "12 · +6h · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The friends' window ends"
+path = "en/simulate/forced-to-switch-protection-off/?step=13#s13"
+text = "13 · +7h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.friend-confirmation.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -484,6 +833,33 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "confirmed"
 path = "en/simulate/friend-confirmation/"
 text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/journalist-under-pressure/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/journalist-under-pressure/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
 
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
@@ -587,6 +963,33 @@ code = "confirmed → cancelled"
 path = "en/simulate/planned-absence/"
 text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
 
+[[extra.detail.applied.provider-blocked.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/a-blocked-provider/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/a-blocked-provider/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.recovery-after-outage.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -614,6 +1017,60 @@ code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
 text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
 
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/temporary-delegation/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/temporary-delegation/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: A friend attests: no contact (Ben)"
+path = "en/simulate/threatened-witness/?step=10#s10"
+text = "10 · +1d1h · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The friends' window ends"
+path = "en/simulate/threatened-witness/?step=11#s11"
+text = "11 · +1d2h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.trusted-person-reaches.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -634,6 +1091,33 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "confirmed"
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 text = "Someone you trust gets in touch: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/whistleblower/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/whistleblower/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
 
 [[extra.detail.engine]]
 id = "attestation.contact_confirmed"
@@ -668,8 +1152,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"attestation.contact_confirmed",'
-text = "crates/gf-engine/src/eval.rs:1450"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1450"
+text = "crates/gf-engine/src/eval.rs:1810"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1810"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -750,6 +1234,61 @@ note = "steps: 13 (+22d), 14 (+22d6h)"
 path = "en/simulate/planned-absence/?step=13#s13"
 text = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 10 (+1d1h), 11 (+1d2h)"
+path = "en/simulate/blackmail/?step=10#s10"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 12 (+6h), 13 (+7h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=12#s12"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/detention/?step=7#s7"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/journalist-under-pressure/?step=7#s7"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/whistleblower/?step=7#s7"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=7#s7"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 10 (+1d1h), 11 (+1d2h)"
+path = "en/simulate/threatened-witness/?step=10#s10"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+8d), 9 (+8d6h)"
+path = "en/simulate/trusted-contact-at-risk/?step=8#s8"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/a-blocked-provider/?step=7#s7"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+8d), 9 (+8d6h)"
+path = "en/simulate/pressure-on-a-custodian/?step=8#s8"
+text = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/temporary-delegation/?step=7#s7"
+text = "Temporary delegation: instructions with an end date"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -757,8 +1296,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "accepted", "attestation.no_contact", format!("{friend} attests no contact (basis recorded as digest only)"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1422"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1422"
+text = "crates/gf-engine/src/eval.rs:1782"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1782"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -789,8 +1328,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "rejected", "attestation.conflicting", format!("{friend} attested both contact and no contact; counted as abstention and flagged"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1415"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1415"
+text = "crates/gf-engine/src/eval.rs:1774"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1774"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -872,8 +1411,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:787"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L787"
+text = "crates/gf-engine/src/eval.rs:1093"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -882,18 +1421,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.conflicting"
-text = "crates/gf-engine/src/eval.rs:1415"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1415"
+text = "crates/gf-engine/src/eval.rs:1774"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1774"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.no_contact"
-text = "crates/gf-engine/src/eval.rs:1422"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1422"
+text = "crates/gf-engine/src/eval.rs:1782"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1782"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.contact_confirmed"
-text = "crates/gf-engine/src/eval.rs:1450"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1450"
+text = "crates/gf-engine/src/eval.rs:1810"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1810"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -901,7 +1440,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2545 · functions: 38"
+text = "lines: 3933 · functions: 56"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1088,12 +1627,12 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.authority.facts.items]]
 code = "friend.ana"
 path = "en/simulate/digital-archive-handover/?step=7#s7"
-text = "Ana (7×)"
+text = "Ana (17×)"
 
 [[extra.detail.rows.authority.facts.items]]
 code = "friend.ben"
 path = "en/simulate/digital-archive-handover/?step=8#s8"
-text = "Ben (6×)"
+text = "Ben (17×)"
 
 [[extra.detail.rows.authority.facts.items]]
 code = "friend.eva"
@@ -1105,6 +1644,11 @@ code = "friend.filip"
 path = "en/simulate/project-handover-to-successor/?step=8#s8"
 text = "Filip (1×)"
 
+[[extra.detail.rows.authority.facts.items]]
+code = "friend.cyril"
+path = "en/simulate/trusted-contact-at-risk/?step=9#s9"
+text = "Cyril (1×)"
+
 [[extra.detail.rows.authority.facts]]
 id = "intervene"
 label = "Who could still act afterwards"
@@ -1112,11 +1656,11 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
-text = "Nobody: the cycle is closed; the next comes on schedule (2×)"
+text = "Nobody: the cycle is closed; the next comes on schedule (8×)"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "en/simulate/digital-archive-handover/?step=7#s7"
-text = "You (late reply or stand-down) and the registered friends (attestation) (15×)"
+text = "You (late reply or stand-down) and the registered friends (attestation) (31×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -1150,13 +1694,13 @@ text = "Someone you trust gets in touch · step 6"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
-note = "7×"
+note = "17×"
 path = "en/simulate/digital-archive-handover/?step=7#s7"
 text = "Passing a digital archive to a designated recipient · step 7"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
-note = "6×"
+note = "17×"
 path = "en/simulate/digital-archive-handover/?step=8#s8"
 text = "Passing a digital archive to a designated recipient · step 8"
 
@@ -1171,6 +1715,12 @@ code = "attestation.no_contact · friend.filip attests no contact (basis recorde
 note = "1×"
 path = "en/simulate/project-handover-to-successor/?step=8#s8"
 text = "Handing a project to a named successor · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.no_contact · friend.cyril attests no contact (basis recorded as digest only)"
+note = "1×"
+path = "en/simulate/trusted-contact-at-risk/?step=9#s9"
+text = "A contact at risk: a revoked key keeps the threshold · step 9"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1285,6 +1835,116 @@ note = "cycle 1 · +22d6h · step 14"
 path = "en/simulate/planned-absence/?step=14#s14"
 text = "A planned absence: a stand-down ahead is not enough · step 14"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d1h · step 10"
+path = "en/simulate/blackmail/?step=10#s10"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d2h · step 11"
+path = "en/simulate/blackmail/?step=11#s11"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +6h · step 12"
+path = "en/simulate/forced-to-switch-protection-off/?step=12#s12"
+text = "Forced switch-off: a coerced stand-down is not enough · step 12"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7h · step 13"
+path = "en/simulate/forced-to-switch-protection-off/?step=13#s13"
+text = "Forced switch-off: a coerced stand-down is not enough · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/detention/?step=7#s7"
+text = "Detention: limited instructions for a lawyer · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/detention/?step=8#s8"
+text = "Detention: limited instructions for a lawyer · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/journalist-under-pressure/?step=7#s7"
+text = "Journalist under pressure: text to the editor · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/journalist-under-pressure/?step=8#s8"
+text = "Journalist under pressure: text to the editor · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/whistleblower/?step=7#s7"
+text = "Whistleblower: one bundle to independent counsel · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/whistleblower/?step=8#s8"
+text = "Whistleblower: one bundle to independent counsel · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/pressure-to-destroy-evidence/?step=7#s7"
+text = "Pressure to destroy evidence: archive in custody · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/pressure-to-destroy-evidence/?step=8#s8"
+text = "Pressure to destroy evidence: archive in custody · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d1h · step 10"
+path = "en/simulate/threatened-witness/?step=10#s10"
+text = "Threatened witness: statement to the lawyer · step 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d2h · step 11"
+path = "en/simulate/threatened-witness/?step=11#s11"
+text = "Threatened witness: statement to the lawyer · step 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 8"
+path = "en/simulate/trusted-contact-at-risk/?step=8#s8"
+text = "A contact at risk: a revoked key keeps the threshold · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 9"
+path = "en/simulate/trusted-contact-at-risk/?step=9#s9"
+text = "A contact at risk: a revoked key keeps the threshold · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/a-blocked-provider/?step=7#s7"
+text = "A blocked provider: when a delivery fails · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/a-blocked-provider/?step=8#s8"
+text = "A blocked provider: when a delivery fails · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 8"
+path = "en/simulate/pressure-on-a-custodian/?step=8#s8"
+text = "Pressure on a custodian: the threshold does not drop · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 9"
+path = "en/simulate/pressure-on-a-custodian/?step=9#s9"
+text = "Pressure on a custodian: the threshold does not drop · step 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/temporary-delegation/?step=7#s7"
+text = "Temporary delegation: instructions with an end date · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/temporary-delegation/?step=8#s8"
+text = "Temporary delegation: instructions with an end date · step 8"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Glossary terms in this text"
@@ -1329,37 +1989,37 @@ label = "Rules that decided in the same runs"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 8"
 path = "en/rules/deliberate-confirmation/"
 text = "A deliberate confirmation closes the cycle"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 11"
+note = "Steps in these runs: 19"
 path = "en/rules/unknown-is-not-silence/"
 text = "Unknown is not silence"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 7"
+note = "Steps in these runs: 18"
 path = "en/rules/friends-quorum/"
 text = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 10"
+note = "Steps in these runs: 21"
 path = "en/rules/node-agreement/"
 text = "Node agreement on the same state"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 4"
+note = "Steps in these runs: 5"
 path = "en/rules/hold-and-stand-down/"
 text = "The hold and the stand-down"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 3"
+note = "Steps in these runs: 12"
 path = "en/rules/safe-path-to-an-effect/"
 text = "A safe path to an effect"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 26"
+note = "Steps in these runs: 56"
 path = "en/rules/policy-proposes-host-enforces/"
 text = "The policy proposes, the host enforces"
 
@@ -1401,7 +2061,7 @@ text = "A friend confirmed contact; the cycle closes (2×)"
 code = "accepted · attestation.no_contact"
 note = "accepted"
 path = "en/simulate/digital-archive-handover/?step=7#s7"
-text = "A friend attests: no contact (Ana) (15×)"
+text = "A friend attests: no contact (Ana) (37×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1458,6 +2118,61 @@ code = "confirmed → cancelled"
 path = "en/simulate/planned-absence/"
 text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
 
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/temporary-delegation/"
+text = "Temporary delegation: instructions with an end date: The simulated effect ran; the plan has ended"
+
 [[extra.detail.rows.result.facts]]
 id = "terms"
 label = "Glossary terms in this text"
@@ -1490,7 +2205,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "friends"
 note = "Escalates to registered friends and collects their signed attestations."
 path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
-text = "Friends are asked (17×)"
+text = "Friends are asked (39×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1520,10 +2235,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 787
+line = 1093
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L787"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [extra.enforced.test]
 line = 60
@@ -1765,6 +2480,27 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
 
 [extra.words]
 accepts = "Accepts"

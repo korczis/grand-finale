@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 65
+count = 76
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -259,6 +259,41 @@ description = "The most common path: the plan sends a challenge, you answer with
 path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.groups.items]]
+description = "Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told."
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.groups.items]]
+description = "Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost."
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.groups.items]]
+description = "Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact."
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.groups.items]]
+description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated)."
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it."
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.groups.items]]
+description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -272,6 +307,31 @@ title = "Simulation: Activity is not confirmation"
 description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
+
+[[extra.groups.items]]
+description = "Blackmail: a duress reply and a bundle for a lawyer: 23 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/blackmail/"
+title = "Simulation: Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.groups.items]]
+description = "A reply under duress: the phone shows a confirmation: 17 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-reply-under-duress/"
+title = "Simulation: A reply under duress: the phone shows a confirmation"
+
+[[extra.groups.items]]
+description = "Forced switch-off: a coerced stand-down is not enough: 25 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/forced-to-switch-protection-off/"
+title = "Simulation: Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.groups.items]]
+description = "Threatened witness: statement to the lawyer: 24 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/threatened-witness/"
+title = "Simulation: Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "A taken-over account: one way is not enough: 6 steps, outcome “closed”. The command line's engine, in your browser."
+path = "en/simulate/taken-over-account/"
+title = "Simulation: A taken-over account: one way is not enough"
 
 [[extra.groups]]
 at = "en/features/"
@@ -478,12 +538,12 @@ path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.groups.items]]
-description = "Documented. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
+description = "Simulated. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 path = "en/connectors/release/email-message/"
 title = "An automatic email to your people if you stop checking in"
 
 [[extra.groups.items]]
-description = "Documented. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+description = "Simulated. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
 
@@ -563,11 +623,6 @@ at = "en/activity/"
 title = "Activity"
 
 [[extra.groups.items]]
-description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
-path = "en/activity/"
-title = "Activity"
-
-[[extra.groups.items]]
 description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
 path = "en/activity/cycle-opened/"
 title = "A new cycle opens: the plan checks in on schedule"
@@ -634,6 +689,18 @@ title = "A digital legacy you stay in control of"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.read_in]]
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.read_in]]
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
 
 [[extra.read_in]]
 path = "en/connectors/detection/signed-webhook/"

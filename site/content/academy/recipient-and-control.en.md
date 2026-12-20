@@ -327,6 +327,18 @@ path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.read_in]]
+path = "en/use-cases/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.read_in]]
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.read_in]]
 path = "en/connectors/release/"
 title = "Release connectors"
 

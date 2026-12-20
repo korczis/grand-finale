@@ -378,6 +378,14 @@ path = "pro-koho/motorkari/"
 title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.read_in]]
 path = "konektory/predani/kody-pro-obnovu/"
 title = "Kódy pro obnovu a záložní klíče pro blízké"
 

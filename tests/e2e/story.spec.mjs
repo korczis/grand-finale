@@ -57,10 +57,13 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
 // plan down. Until 2026-12-18 these pages said "Waiting. Nothing has happened yet."
 for (const lang of ['cs', 'en']) {
   test(`a run whose cycle closed says how it closed, in the words of the engine (${lang})`, async ({ page }) => {
-    test.slow(); // walks every simulation in one language
+    const urls = simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'));
+    // It walks every simulation in one language and replays each in the engine, so its time grows
+    // with them: the 90 s of test.slow() ran out on CI once the 20 defensive runs came (run 50472974628).
+    test.setTimeout(30_000 + urls.length * 4_000);
     const ends = new Set();
     const words = JSON.parse(siteText(`gen/words.${lang}.json`));
-    for (const url of simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'))) {
+    for (const url of urls) {
       await page.goto(url);
       const scenario = (await page.locator('[data-scenario]').textContent()).trim();
       const { ending, trace } = await page.evaluate(async (src) => {
@@ -99,7 +102,13 @@ for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'Peopl
       const scenario = (await page.locator('[data-scenario]').textContent()).trim();
       const { plan, expect: end } = JSON.parse(siteText(`sim/${scenario}.json`));
       const effects = plan.nodes.filter((n) => n.spec.type === 'action').map((n) => n.spec.effect);
-      const only = end.state === 'effected' && effects.every((e) => e.type === 'safety_notice');
+      // How the run ended as the page words it: a duress reply's sealed track can tell people while
+      // the person's own plan still awaits the next cycle (ADR 0019).
+      const ended = await page.locator('[data-verdict]').getAttribute('data-ended');
+      const warns = effects.every((e) => e.type === 'safety_notice');
+      if (end.state === 'effected' && warns) expect(ended, url).toBe('notified');
+      const only = ended === 'notified';
+      if (only) expect(warns, url).toBe(true);
       const verdict = page.locator('[data-verdict] [data-state]');
       if (!only) {
         await expect(verdict, url).not.toContainText(title);

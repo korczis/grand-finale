@@ -66,10 +66,16 @@ path = "konektory/predani/stav/navrzeno/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 2
+count = 1
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
 value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
+label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
+value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -217,10 +223,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -375,6 +381,13 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.use_cases]]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

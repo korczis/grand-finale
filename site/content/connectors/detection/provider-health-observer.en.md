@@ -401,6 +401,10 @@ path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
 
 [[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.read_in]]
 path = "en/connectors/detection/"
 title = "Detection connectors"
 

@@ -1,0 +1,187 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "outcome_name": "je čas",
+      "to": "challenge",
+      "to_label": "Výzva k ozvání"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "outcome_name": "odesláno",
+      "to": "window",
+      "to_label": "Čas na odpověď"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "outcome_name": "ozveš se",
+      "to": "confirmed",
+      "to_label": "Konec cyklu"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "window",
+      "id": "window:duress",
+      "outcome": "duress",
+      "outcome_name": "duress",
+      "to": "notice-duress",
+      "to_label": "Předem schválený účinek"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "outcome_name": "mlčíš",
+      "to": "review",
+      "to_label": "Pauza"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Every 14 days",
+      "outcome_names": [
+        "je čas"
+      ],
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "jednou za 14 dní",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Check-in challenge",
+      "outcome_names": [
+        "odesláno",
+        "nevíme"
+      ],
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "na 3 kanály",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "1d answer window",
+      "outcome_names": [
+        "ozveš se",
+        "mlčíš",
+        "nevíme",
+        "SOS",
+        "duress"
+      ],
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos",
+        "duress"
+      ],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "1 den na odpověď",
+      "terminal": false,
+      "unwired": [
+        "sos"
+      ]
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Human review",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/3",
+      "status": "implemented",
+      "sub": "bezpečně čeká",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cycle confirmed",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/4",
+      "status": "implemented",
+      "sub": "potvrzeno, cyklus končí",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Tell the sister and the flatmate about the duress reply",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/defense-duress-reply.plan.json#/nodes/5",
+      "status": "simulated",
+      "sub": "lhůta 1 hodina, 2 příjemci",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "defense-duress-reply",
+  "plan_digest": "sha256:1c1b2ed9f737cd7169ab1bf97cfe519ccc9e3755b0a6d65da15813200c02f7d5",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/defense-duress-reply.plan.json",
+  "title": "Synthetic duress reply: one private notice, not erased by an ordinary check-in"
+}

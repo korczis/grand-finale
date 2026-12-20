@@ -146,6 +146,8 @@
     },
     {
       "by": [
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/riskantni-schuzka/",
         "scenare/"
       ],
       "path": "scenare/po-jizde-se-neozval/"
@@ -169,6 +171,7 @@
         "scenare/opatrna-politika/",
         "scenare/predani-projektu-nastupci/",
         "scenare/planovana-nepritomnost/",
+        "scenare/rizikovy-duveryhodny-kontakt/",
         "scenare/",
         "konektory/",
         "slovnik/"
@@ -231,6 +234,8 @@
         "scenare/opatrna-politika/",
         "scenare/planovana-nepritomnost/",
         "scenare/vecerni-cesta-domu/",
+        "scenare/novinar-pod-tlakem/",
+        "scenare/odriznuti-od-spojeni/",
         "scenare/",
         "slovnik/"
       ],
@@ -254,6 +259,10 @@
         "scenare/podvrzene-odpovedi/",
         "scenare/predani-projektu-nastupci/",
         "scenare/planovana-nepritomnost/",
+        "scenare/vydirani/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/zadrzeni/",
+        "scenare/blokace-poskytovatele/",
         "scenare/"
       ],
       "path": "scenare/predani-duverneho-balicku/"
@@ -282,6 +291,7 @@
         "pro-koho/integratori/",
         "scenare/predani-digitalniho-archivu/",
         "scenare/nedosazena-shoda-uzlu/",
+        "scenare/odriznuti-od-spojeni/",
         "scenare/",
         "konektory/predani/",
         "konektory/predani/webhook-externiho-workflow/"
@@ -303,6 +313,7 @@
         "scenare/po-jizde-se-neozval/",
         "scenare/obnova-po-ztrate-spojeni/",
         "scenare/vecerni-cesta-domu/",
+        "scenare/natlak-na-spravce-uschovy/",
         "scenare/"
       ],
       "path": "scenare/nedosazena-shoda-uzlu/"
@@ -333,6 +344,8 @@
         "scenare/nedosazena-shoda-uzlu/",
         "scenare/bezne-potvrzeni/",
         "scenare/planovana-nepritomnost/",
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/bezpecny-odchod/",
         "scenare/",
         "konektory/predani/prispevek-na-socialni-siti/",
         "slovnik/"
@@ -351,6 +364,7 @@
       "by": [
         "scenare/predani-duverneho-balicku/",
         "scenare/bezne-potvrzeni/",
+        "scenare/podvrzene-ujisteni/",
         "scenare/"
       ],
       "path": "scenare/podvrzene-odpovedi/"
@@ -435,6 +449,7 @@
     },
     {
       "by": [
+        "scenare/docasne-zastoupeni/",
         "scenare/"
       ],
       "path": "scenare/predani-projektu-nastupci/"
@@ -453,6 +468,7 @@
         "scenare/ozve-se-ti-blizky-clovek/",
         "scenare/predani-duverneho-balicku/",
         "scenare/bezne-potvrzeni/",
+        "scenare/docasne-zastoupeni/",
         "scenare/",
         "konektory/predani/pristup-spolupracovnika/",
         "konektory/predani/oznameni-tymu/"
@@ -468,6 +484,8 @@
     },
     {
       "by": [
+        "scenare/pronasledovani/",
+        "scenare/podvrzene-ujisteni/",
         "scenare/",
         "konektory/predani/",
         "konektory/predani/upozorneni-tymu/"
@@ -480,6 +498,253 @@
         "scenare/vecerni-cesta-domu/"
       ],
       "path": "simulace/vecerni-cesta-domu/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/vydirani/"
+    },
+    {
+      "by": [
+        "scenare/vydirani/"
+      ],
+      "path": "simulace/vydirani/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/vydirani-intimnim-obsahem/"
+    },
+    {
+      "by": [
+        "scenare/vydirani-intimnim-obsahem/"
+      ],
+      "path": "simulace/vydirani-intimnim-obsahem/"
+    },
+    {
+      "by": [
+        "scenare/vydirani/",
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/"
+      ],
+      "path": "scenare/odpoved-pod-natlakem/"
+    },
+    {
+      "by": [
+        "scenare/odpoved-pod-natlakem/"
+      ],
+      "path": "simulace/odpoved-pod-natlakem/"
+    },
+    {
+      "by": [
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/"
+      ],
+      "path": "scenare/vynucene-vypnuti-ochrany/"
+    },
+    {
+      "by": [
+        "scenare/vynucene-vypnuti-ochrany/"
+      ],
+      "path": "simulace/vynucene-vypnuti-ochrany/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/riskantni-schuzka/"
+    },
+    {
+      "by": [
+        "scenare/riskantni-schuzka/"
+      ],
+      "path": "simulace/riskantni-schuzka/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/zadrzeni/"
+    },
+    {
+      "by": [
+        "scenare/zadrzeni/"
+      ],
+      "path": "simulace/zadrzeni/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/pronasledovani/"
+    },
+    {
+      "by": [
+        "scenare/pronasledovani/"
+      ],
+      "path": "simulace/pronasledovani/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/bezpecny-odchod/"
+    },
+    {
+      "by": [
+        "scenare/bezpecny-odchod/"
+      ],
+      "path": "simulace/bezpecny-odchod/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/novinar-pod-tlakem/"
+    },
+    {
+      "by": [
+        "scenare/novinar-pod-tlakem/"
+      ],
+      "path": "simulace/novinar-pod-tlakem/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/oznamovatel/"
+    },
+    {
+      "by": [
+        "scenare/oznamovatel/"
+      ],
+      "path": "simulace/oznamovatel/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/natlak-na-zniceni-dukazu/"
+    },
+    {
+      "by": [
+        "scenare/natlak-na-zniceni-dukazu/"
+      ],
+      "path": "simulace/natlak-na-zniceni-dukazu/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/ohrozena-svedkyne/"
+    },
+    {
+      "by": [
+        "scenare/ohrozena-svedkyne/"
+      ],
+      "path": "simulace/ohrozena-svedkyne/"
+    },
+    {
+      "by": [
+        "scenare/prevzaty-ucet/",
+        "scenare/rizikovy-duveryhodny-kontakt/",
+        "scenare/"
+      ],
+      "path": "scenare/odcizeny-nebo-zabaveny-telefon/"
+    },
+    {
+      "by": [
+        "scenare/odcizeny-nebo-zabaveny-telefon/"
+      ],
+      "path": "simulace/odcizeny-nebo-zabaveny-telefon/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/prevzaty-ucet/"
+    },
+    {
+      "by": [
+        "scenare/prevzaty-ucet/"
+      ],
+      "path": "simulace/prevzaty-ucet/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/rizikovy-duveryhodny-kontakt/"
+    },
+    {
+      "by": [
+        "scenare/rizikovy-duveryhodny-kontakt/"
+      ],
+      "path": "simulace/rizikovy-duveryhodny-kontakt/"
+    },
+    {
+      "by": [
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/"
+      ],
+      "path": "scenare/podvrzene-ujisteni/"
+    },
+    {
+      "by": [
+        "scenare/podvrzene-ujisteni/"
+      ],
+      "path": "simulace/podvrzene-ujisteni/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/odriznuti-od-spojeni/"
+    },
+    {
+      "by": [
+        "scenare/odriznuti-od-spojeni/"
+      ],
+      "path": "simulace/odriznuti-od-spojeni/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/blokace-poskytovatele/"
+    },
+    {
+      "by": [
+        "scenare/blokace-poskytovatele/"
+      ],
+      "path": "simulace/blokace-poskytovatele/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/natlak-na-spravce-uschovy/"
+    },
+    {
+      "by": [
+        "scenare/natlak-na-spravce-uschovy/"
+      ],
+      "path": "simulace/natlak-na-spravce-uschovy/"
+    },
+    {
+      "by": [
+        "scenare/"
+      ],
+      "path": "scenare/docasne-zastoupeni/"
+    },
+    {
+      "by": [
+        "scenare/docasne-zastoupeni/"
+      ],
+      "path": "simulace/docasne-zastoupeni/"
     },
     {
       "by": [
@@ -686,6 +951,7 @@
         "pro-koho/konfliktni-oblasti/",
         "pro-koho/integratori/",
         "scenare/nedosazena-shoda-uzlu/",
+        "scenare/natlak-na-spravce-uschovy/",
         "konektory/detekce/shoda-nezavislych-uzlu/",
         "konektory/predani/spusteni-postupu-obnovy/"
       ],
@@ -698,6 +964,16 @@
         "pro-koho/",
         "scenare/obnova-po-ztrate-spojeni/",
         "scenare/podvrzene-odpovedi/",
+        "scenare/vydirani/",
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/oznamovatel/",
+        "scenare/ohrozena-svedkyne/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/prevzaty-ucet/",
+        "scenare/rizikovy-duveryhodny-kontakt/",
+        "scenare/podvrzene-ujisteni/",
         "konektory/",
         "konektory/detekce/",
         "konektory/detekce/podepsana-zprava-na-blockchainu/",
@@ -720,6 +996,7 @@
       "by": [
         "pro-koho/na-cestach-bez-doprovodu/",
         "pro-koho/",
+        "scenare/docasne-zastoupeni/",
         "konektory/detekce/pozorovatel-okna/",
         "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
         "konektory/predani/balicek-pro-obnovu/"
@@ -731,13 +1008,16 @@
         "pro-koho/spravci-a-zakladatele/",
         "pro-koho/ziju-sam/",
         "pro-koho/obhajci-lidskych-prav/",
-        "scenare/bezne-potvrzeni/"
+        "scenare/bezne-potvrzeni/",
+        "scenare/natlak-na-zniceni-dukazu/"
       ],
       "path": "akademie/vedome-potvrzeni/"
     },
     {
       "by": [
         "pro-koho/motorkari/",
+        "scenare/riskantni-schuzka/",
+        "scenare/ohrozena-svedkyne/",
         "konektory/predani/kody-pro-obnovu/",
         "slovnik/"
       ],
@@ -750,6 +1030,8 @@
         "pro-koho/vyzkumnici-v-terenu/",
         "scenare/ozve-se-ti-blizky-clovek/",
         "scenare/planovana-nepritomnost/",
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/oznamovatel/",
         "konektory/detekce/"
       ],
       "path": "akademie/duveryhodni-lide/"
@@ -757,6 +1039,9 @@
     {
       "by": [
         "pro-koho/na-cestach-bez-doprovodu/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/pronasledovani/",
+        "scenare/blokace-poskytovatele/",
         "konektory/predani/",
         "konektory/detekce/overeni-pravniho-dokumentu/",
         "konektory/predani/zverejneni-repozitare/",
@@ -925,6 +1210,8 @@
     },
     {
       "by": [
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/a-risky-meeting/",
         "en/use-cases/"
       ],
       "path": "en/use-cases/no-answer-after-a-ride/"
@@ -948,6 +1235,7 @@
         "en/use-cases/cautious-policy/",
         "en/use-cases/project-handover-to-successor/",
         "en/use-cases/planned-absence/",
+        "en/use-cases/trusted-contact-at-risk/",
         "en/use-cases/",
         "en/connectors/",
         "en/glossary/"
@@ -1010,6 +1298,8 @@
         "en/use-cases/cautious-policy/",
         "en/use-cases/planned-absence/",
         "en/use-cases/evening-walk-home/",
+        "en/use-cases/journalist-under-pressure/",
+        "en/use-cases/cut-off-from-communication/",
         "en/use-cases/",
         "en/glossary/"
       ],
@@ -1033,6 +1323,10 @@
         "en/use-cases/forged-replies/",
         "en/use-cases/project-handover-to-successor/",
         "en/use-cases/planned-absence/",
+        "en/use-cases/blackmail/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/detention/",
+        "en/use-cases/a-blocked-provider/",
         "en/use-cases/"
       ],
       "path": "en/use-cases/confidential-bundle-release/"
@@ -1061,6 +1355,7 @@
         "en/for/self-hosters/",
         "en/use-cases/digital-archive-handover/",
         "en/use-cases/no-node-agreement/",
+        "en/use-cases/cut-off-from-communication/",
         "en/use-cases/",
         "en/connectors/release/",
         "en/connectors/release/external-workflow-webhook/"
@@ -1082,6 +1377,7 @@
         "en/use-cases/no-answer-after-a-ride/",
         "en/use-cases/recovery-after-lost-connection/",
         "en/use-cases/evening-walk-home/",
+        "en/use-cases/pressure-on-a-custodian/",
         "en/use-cases/"
       ],
       "path": "en/use-cases/no-node-agreement/"
@@ -1112,6 +1408,8 @@
         "en/use-cases/no-node-agreement/",
         "en/use-cases/regular-check-in/",
         "en/use-cases/planned-absence/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/a-safe-departure/",
         "en/use-cases/",
         "en/connectors/release/social-media-post/",
         "en/glossary/"
@@ -1130,6 +1428,7 @@
       "by": [
         "en/use-cases/confidential-bundle-release/",
         "en/use-cases/regular-check-in/",
+        "en/use-cases/forged-reassurance/",
         "en/use-cases/"
       ],
       "path": "en/use-cases/forged-replies/"
@@ -1214,6 +1513,7 @@
     },
     {
       "by": [
+        "en/use-cases/temporary-delegation/",
         "en/use-cases/"
       ],
       "path": "en/use-cases/project-handover-to-successor/"
@@ -1232,6 +1532,7 @@
         "en/use-cases/a-trusted-person-gets-in-touch/",
         "en/use-cases/confidential-bundle-release/",
         "en/use-cases/regular-check-in/",
+        "en/use-cases/temporary-delegation/",
         "en/use-cases/",
         "en/connectors/release/collaborator-access-grant/",
         "en/connectors/release/team-notification/"
@@ -1247,6 +1548,8 @@
     },
     {
       "by": [
+        "en/use-cases/stalking/",
+        "en/use-cases/forged-reassurance/",
         "en/use-cases/",
         "en/connectors/release/",
         "en/connectors/release/team-escalation/"
@@ -1259,6 +1562,253 @@
         "en/use-cases/evening-walk-home/"
       ],
       "path": "en/simulate/evening-walk-home/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/blackmail/"
+    },
+    {
+      "by": [
+        "en/use-cases/blackmail/"
+      ],
+      "path": "en/simulate/blackmail/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/blackmail-with-intimate-images/"
+    },
+    {
+      "by": [
+        "en/use-cases/blackmail-with-intimate-images/"
+      ],
+      "path": "en/simulate/blackmail-with-intimate-images/"
+    },
+    {
+      "by": [
+        "en/use-cases/blackmail/",
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/a-reply-under-duress/"
+    },
+    {
+      "by": [
+        "en/use-cases/a-reply-under-duress/"
+      ],
+      "path": "en/simulate/a-reply-under-duress/"
+    },
+    {
+      "by": [
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/forced-to-switch-protection-off/"
+    },
+    {
+      "by": [
+        "en/use-cases/forced-to-switch-protection-off/"
+      ],
+      "path": "en/simulate/forced-to-switch-protection-off/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/a-risky-meeting/"
+    },
+    {
+      "by": [
+        "en/use-cases/a-risky-meeting/"
+      ],
+      "path": "en/simulate/a-risky-meeting/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/detention/"
+    },
+    {
+      "by": [
+        "en/use-cases/detention/"
+      ],
+      "path": "en/simulate/detention/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/stalking/"
+    },
+    {
+      "by": [
+        "en/use-cases/stalking/"
+      ],
+      "path": "en/simulate/stalking/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/a-safe-departure/"
+    },
+    {
+      "by": [
+        "en/use-cases/a-safe-departure/"
+      ],
+      "path": "en/simulate/a-safe-departure/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/journalist-under-pressure/"
+    },
+    {
+      "by": [
+        "en/use-cases/journalist-under-pressure/"
+      ],
+      "path": "en/simulate/journalist-under-pressure/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/whistleblower/"
+    },
+    {
+      "by": [
+        "en/use-cases/whistleblower/"
+      ],
+      "path": "en/simulate/whistleblower/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/pressure-to-destroy-evidence/"
+    },
+    {
+      "by": [
+        "en/use-cases/pressure-to-destroy-evidence/"
+      ],
+      "path": "en/simulate/pressure-to-destroy-evidence/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/threatened-witness/"
+    },
+    {
+      "by": [
+        "en/use-cases/threatened-witness/"
+      ],
+      "path": "en/simulate/threatened-witness/"
+    },
+    {
+      "by": [
+        "en/use-cases/taken-over-account/",
+        "en/use-cases/trusted-contact-at-risk/",
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/stolen-or-seized-phone/"
+    },
+    {
+      "by": [
+        "en/use-cases/stolen-or-seized-phone/"
+      ],
+      "path": "en/simulate/stolen-or-seized-phone/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/taken-over-account/"
+    },
+    {
+      "by": [
+        "en/use-cases/taken-over-account/"
+      ],
+      "path": "en/simulate/taken-over-account/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/trusted-contact-at-risk/"
+    },
+    {
+      "by": [
+        "en/use-cases/trusted-contact-at-risk/"
+      ],
+      "path": "en/simulate/trusted-contact-at-risk/"
+    },
+    {
+      "by": [
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/forged-reassurance/"
+    },
+    {
+      "by": [
+        "en/use-cases/forged-reassurance/"
+      ],
+      "path": "en/simulate/forged-reassurance/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/cut-off-from-communication/"
+    },
+    {
+      "by": [
+        "en/use-cases/cut-off-from-communication/"
+      ],
+      "path": "en/simulate/cut-off-from-communication/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/a-blocked-provider/"
+    },
+    {
+      "by": [
+        "en/use-cases/a-blocked-provider/"
+      ],
+      "path": "en/simulate/a-blocked-provider/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/pressure-on-a-custodian/"
+    },
+    {
+      "by": [
+        "en/use-cases/pressure-on-a-custodian/"
+      ],
+      "path": "en/simulate/pressure-on-a-custodian/"
+    },
+    {
+      "by": [
+        "en/use-cases/"
+      ],
+      "path": "en/use-cases/temporary-delegation/"
+    },
+    {
+      "by": [
+        "en/use-cases/temporary-delegation/"
+      ],
+      "path": "en/simulate/temporary-delegation/"
     },
     {
       "by": [
@@ -1465,6 +2015,7 @@
         "en/for/conflict-zones/",
         "en/for/self-hosters/",
         "en/use-cases/no-node-agreement/",
+        "en/use-cases/pressure-on-a-custodian/",
         "en/connectors/detection/distributed-node-agreement/",
         "en/connectors/release/recovery-procedure-activation/"
       ],
@@ -1477,6 +2028,16 @@
         "en/for/",
         "en/use-cases/recovery-after-lost-connection/",
         "en/use-cases/forged-replies/",
+        "en/use-cases/blackmail/",
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/whistleblower/",
+        "en/use-cases/threatened-witness/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/use-cases/taken-over-account/",
+        "en/use-cases/trusted-contact-at-risk/",
+        "en/use-cases/forged-reassurance/",
         "en/connectors/",
         "en/connectors/detection/",
         "en/connectors/detection/blockchain-signed-message/",
@@ -1499,6 +2060,7 @@
       "by": [
         "en/for/solo-travellers/",
         "en/for/",
+        "en/use-cases/temporary-delegation/",
         "en/connectors/detection/check-in-window-observer/",
         "en/connectors/detection/trusted-friend-attestation/",
         "en/connectors/release/recovery-package/"
@@ -1510,13 +2072,16 @@
         "en/for/maintainers-and-founders/",
         "en/for/living-alone/",
         "en/for/human-rights-defenders/",
-        "en/use-cases/regular-check-in/"
+        "en/use-cases/regular-check-in/",
+        "en/use-cases/pressure-to-destroy-evidence/"
       ],
       "path": "en/academy/deliberate-check-ins/"
     },
     {
       "by": [
         "en/for/motorcycle-riders/",
+        "en/use-cases/a-risky-meeting/",
+        "en/use-cases/threatened-witness/",
         "en/connectors/release/recovery-codes/",
         "en/glossary/"
       ],
@@ -1529,6 +2094,8 @@
         "en/for/field-researchers/",
         "en/use-cases/a-trusted-person-gets-in-touch/",
         "en/use-cases/planned-absence/",
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/whistleblower/",
         "en/connectors/detection/"
       ],
       "path": "en/academy/trusted-people/"
@@ -1536,6 +2103,9 @@
     {
       "by": [
         "en/for/solo-travellers/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/stalking/",
+        "en/use-cases/a-blocked-provider/",
         "en/connectors/release/",
         "en/connectors/detection/legal-document-verification/",
         "en/connectors/release/repository-visibility-change/",
@@ -1564,6 +2134,7 @@
         "pro-koho/obhajci-lidskych-prav/",
         "pro-koho/na-cestach-bez-doprovodu/",
         "scenare/vecerni-cesta-domu/",
+        "scenare/prevzaty-ucet/",
         "konektory/",
         "konektory/detekce/",
         "konektory/detekce/telegram-bot/",
@@ -1580,6 +2151,10 @@
         "pro-koho/motorkari/",
         "pro-koho/novinari/",
         "pro-koho/vyzkumnici-v-terenu/",
+        "scenare/riskantni-schuzka/",
+        "scenare/bezpecny-odchod/",
+        "scenare/prevzaty-ucet/",
+        "scenare/podvrzene-ujisteni/",
         "konektory/detekce/",
         "konektory/detekce/telegram-bot/",
         "konektory/detekce/pravidelny-heartbeat/"
@@ -1589,6 +2164,9 @@
     {
       "by": [
         "scenare/aktivita-neni-potvrzeni/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/prevzaty-ucet/",
+        "scenare/odriznuti-od-spojeni/",
         "konektory/",
         "konektory/detekce/",
         "konektory/detekce/potvrzeni-pres-matrix/"
@@ -1627,6 +2205,7 @@
     {
       "by": [
         "scenare/po-jizde-se-neozval/",
+        "scenare/odriznuti-od-spojeni/",
         "konektory/detekce/"
       ],
       "path": "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
@@ -1639,6 +2218,7 @@
     },
     {
       "by": [
+        "scenare/rizikovy-duveryhodny-kontakt/",
         "konektory/detekce/",
         "konektory/detekce/overeni-pravniho-dokumentu/"
       ],
@@ -1690,6 +2270,7 @@
     },
     {
       "by": [
+        "scenare/docasne-zastoupeni/",
         "konektory/predani/provozni-prirucka-infrastruktury/"
       ],
       "path": "konektory/predani/provozni-predani/"
@@ -1710,6 +2291,7 @@
     },
     {
       "by": [
+        "scenare/blokace-poskytovatele/",
         "konektory/predani/",
         "konektory/predani/osobni-nahravka/",
         "konektory/predani/clanek-na-blogu/",
@@ -1807,6 +2389,7 @@
         "en/for/human-rights-defenders/",
         "en/for/solo-travellers/",
         "en/use-cases/evening-walk-home/",
+        "en/use-cases/taken-over-account/",
         "en/connectors/",
         "en/connectors/detection/",
         "en/connectors/detection/telegram-bot-check-in/",
@@ -1823,6 +2406,10 @@
         "en/for/motorcycle-riders/",
         "en/for/journalists/",
         "en/for/field-researchers/",
+        "en/use-cases/a-risky-meeting/",
+        "en/use-cases/a-safe-departure/",
+        "en/use-cases/taken-over-account/",
+        "en/use-cases/forged-reassurance/",
         "en/connectors/detection/",
         "en/connectors/detection/telegram-bot-check-in/",
         "en/connectors/detection/scheduled-heartbeat/"
@@ -1832,6 +2419,9 @@
     {
       "by": [
         "en/use-cases/activity-is-not-proof/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/use-cases/taken-over-account/",
+        "en/use-cases/cut-off-from-communication/",
         "en/connectors/",
         "en/connectors/detection/",
         "en/connectors/detection/matrix-check-in/"
@@ -1870,6 +2460,7 @@
     {
       "by": [
         "en/use-cases/no-answer-after-a-ride/",
+        "en/use-cases/cut-off-from-communication/",
         "en/connectors/detection/"
       ],
       "path": "en/connectors/detection/provider-health-observer/"
@@ -1882,6 +2473,7 @@
     },
     {
       "by": [
+        "en/use-cases/trusted-contact-at-risk/",
         "en/connectors/detection/",
         "en/connectors/detection/legal-document-verification/"
       ],
@@ -1933,6 +2525,7 @@
     },
     {
       "by": [
+        "en/use-cases/temporary-delegation/",
         "en/connectors/release/infrastructure-runbook-handover/"
       ],
       "path": "en/connectors/release/operational-handover/"
@@ -1953,6 +2546,7 @@
     },
     {
       "by": [
+        "en/use-cases/a-blocked-provider/",
         "en/connectors/release/",
         "en/connectors/release/personal-recording/",
         "en/connectors/release/blog-post-publication/",
@@ -2047,6 +2641,7 @@
     {
       "by": [
         "pro-koho/novinari/",
+        "scenare/ohrozena-svedkyne/",
         "konektory/detekce/oznameni-v-telefonu/",
         "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
       ],
@@ -2055,6 +2650,7 @@
     {
       "by": [
         "pro-koho/integratori/",
+        "scenare/natlak-na-spravce-uschovy/",
         "konektory/detekce/shoda-nezavislych-uzlu/",
         "slovnik/"
       ],
@@ -2068,6 +2664,8 @@
         "pro-koho/spravci-a-zakladatele/",
         "pro-koho/cesta-domu-v-noci/",
         "scenare/predani-projektu-nastupci/",
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/novinar-pod-tlakem/",
         "scenare/",
         "konektory/predani/",
         "konektory/detekce/nezavisly-svedek/",
@@ -2122,9 +2720,17 @@
     },
     {
       "by": [
+        "scenare/rizikovy-duveryhodny-kontakt/"
+      ],
+      "path": "akce/atestovat-nezastizeni/"
+    },
+    {
+      "by": [
         "pro-koho/na-cas-mimo-kontakt/",
         "pro-koho/vyzkumnici-v-terenu/",
         "scenare/potvrzeni-pritelem/",
+        "scenare/zadrzeni/",
+        "scenare/oznamovatel/",
         "scenare/",
         "konektory/detekce/obecny-webhook-udalosti/",
         "konektory/detekce/nouzovy-kontakt/",
@@ -2140,6 +2746,8 @@
         "pro-koho/na-cestach-bez-doprovodu/",
         "scenare/predani-duverneho-balicku/",
         "scenare/aktivita-neni-potvrzeni/",
+        "scenare/natlak-na-zniceni-dukazu/",
+        "scenare/blokace-poskytovatele/",
         "konektory/predani/vydani-na-githubu/",
         "konektory/predani/webhook-externiho-workflow/",
         "slovnik/"
@@ -2150,6 +2758,9 @@
       "by": [
         "pro-koho/rodina-a-pratele/",
         "scenare/podvrzene-odpovedi/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/natlak-na-spravce-uschovy/",
         "konektory/detekce/",
         "konektory/detekce/oznameni-v-telefonu/",
         "konektory/detekce/podepsany-git-commit/",
@@ -2183,6 +2794,9 @@
         "scenare/pozdni-odpoved/",
         "scenare/predani-projektu-nastupci/",
         "scenare/planovana-nepritomnost/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/rizikovy-duveryhodny-kontakt/",
         "konektory/",
         "konektory/detekce/potvrzeni-e-mailem/",
         "konektory/detekce/potvrzeni-pres-matrix/",
@@ -2205,6 +2819,7 @@
     },
     {
       "by": [
+        "scenare/odriznuti-od-spojeni/",
         "konektory/detekce/pravidelny-heartbeat/"
       ],
       "path": "akce/nahlasit-stav-kanalu/"
@@ -2228,6 +2843,8 @@
     {
       "by": [
         "pro-koho/cesta-domu-v-noci/",
+        "scenare/riskantni-schuzka/",
+        "scenare/odriznuti-od-spojeni/",
         "konektory/detekce/",
         "konektory/detekce/potvrzeni-sms/"
       ],
@@ -2250,13 +2867,17 @@
     },
     {
       "by": [
-        "scenare/predani-digitalniho-archivu/"
+        "scenare/predani-digitalniho-archivu/",
+        "scenare/docasne-zastoupeni/"
       ],
       "path": "zpetna-vazba/ochranna-lhuta-bezi/"
     },
     {
       "by": [
-        "scenare/predani-projektu-nastupci/"
+        "scenare/predani-projektu-nastupci/",
+        "scenare/riskantni-schuzka/",
+        "scenare/bezpecny-odchod/",
+        "scenare/blokace-poskytovatele/"
       ],
       "path": "zpetna-vazba/simulovany-ucinek/"
     },
@@ -2264,7 +2885,11 @@
       "by": [
         "pro-koho/obhajci-lidskych-prav/",
         "scenare/podvrzene-odpovedi/",
-        "scenare/bezne-potvrzeni/"
+        "scenare/bezne-potvrzeni/",
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/pronasledovani/",
+        "scenare/natlak-na-zniceni-dukazu/",
+        "scenare/podvrzene-ujisteni/"
       ],
       "path": "zpetna-vazba/vysvetlene-odmitnuti/"
     },
@@ -2277,6 +2902,10 @@
         "scenare/nedosazena-shoda-uzlu/",
         "scenare/pozdni-odpoved/",
         "scenare/bezne-potvrzeni/",
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/bezpecny-odchod/",
+        "scenare/prevzaty-ucet/",
+        "scenare/odriznuti-od-spojeni/",
         "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
         "konektory/detekce/doklad-o-umrti/",
         "konektory/predani/predani-domeny-a-dns/",
@@ -2309,6 +2938,8 @@
       "by": [
         "pro-koho/novinari/",
         "scenare/vypadek-kontaktu/",
+        "scenare/podvrzene-ujisteni/",
+        "scenare/odriznuti-od-spojeni/",
         "konektory/detekce/potvrzeni-pres-matrix/",
         "konektory/detekce/pozorovatel-zdravi-poskytovatele/",
         "slovnik/"
@@ -2319,6 +2950,8 @@
       "by": [
         "pro-koho/cesta-domu-v-noci/",
         "scenare/po-jizde-se-neozval/",
+        "scenare/riskantni-schuzka/",
+        "scenare/bezpecny-odchod/",
         "scenare/",
         "konektory/detekce/pozorovatel-okna/"
       ],
@@ -2334,6 +2967,7 @@
       "by": [
         "pro-koho/konfliktni-oblasti/",
         "scenare/obnova-po-ztrate-spojeni/",
+        "scenare/natlak-na-spravce-uschovy/",
         "konektory/detekce/shoda-nezavislych-uzlu/"
       ],
       "path": "udalosti/kolo-shody-uzlu/"
@@ -2341,6 +2975,7 @@
     {
       "by": [
         "scenare/planovana-nepritomnost/",
+        "scenare/docasne-zastoupeni/",
         "konektory/predani/provozni-predani/"
       ],
       "path": "udalosti/odvolani-prijato/"
@@ -2348,6 +2983,8 @@
     {
       "by": [
         "scenare/podvrzene-odpovedi/",
+        "scenare/zadrzeni/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
         "konektory/detekce/podepsany-webhook/"
       ],
       "path": "udalosti/dukaz-odmitnut/"
@@ -2355,6 +2992,7 @@
     {
       "by": [
         "en/for/journalists/",
+        "en/use-cases/threatened-witness/",
         "en/connectors/detection/mobile-push-check-in/",
         "en/connectors/detection/provider-health-observer/"
       ],
@@ -2363,6 +3001,7 @@
     {
       "by": [
         "en/for/self-hosters/",
+        "en/use-cases/pressure-on-a-custodian/",
         "en/connectors/detection/distributed-node-agreement/",
         "en/glossary/"
       ],
@@ -2376,6 +3015,8 @@
         "en/for/maintainers-and-founders/",
         "en/for/walking-home-at-night/",
         "en/use-cases/project-handover-to-successor/",
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/journalist-under-pressure/",
         "en/use-cases/",
         "en/connectors/release/",
         "en/connectors/detection/independent-witness/",
@@ -2430,9 +3071,17 @@
     },
     {
       "by": [
+        "en/use-cases/trusted-contact-at-risk/"
+      ],
+      "path": "en/actions/attest-no-contact/"
+    },
+    {
+      "by": [
         "en/for/away-for-a-while/",
         "en/for/field-researchers/",
         "en/use-cases/friend-confirmation/",
+        "en/use-cases/detention/",
+        "en/use-cases/whistleblower/",
         "en/use-cases/",
         "en/connectors/detection/generic-event-webhook/",
         "en/connectors/detection/emergency-contact/",
@@ -2448,6 +3097,8 @@
         "en/for/solo-travellers/",
         "en/use-cases/confidential-bundle-release/",
         "en/use-cases/activity-is-not-proof/",
+        "en/use-cases/pressure-to-destroy-evidence/",
+        "en/use-cases/a-blocked-provider/",
         "en/connectors/release/github-release-publication/",
         "en/connectors/release/external-workflow-webhook/",
         "en/glossary/"
@@ -2458,6 +3109,9 @@
       "by": [
         "en/for/family-and-friends/",
         "en/use-cases/forged-replies/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/use-cases/pressure-on-a-custodian/",
         "en/connectors/detection/",
         "en/connectors/detection/mobile-push-check-in/",
         "en/connectors/detection/signed-git-commit/",
@@ -2491,6 +3145,9 @@
         "en/use-cases/late-reply/",
         "en/use-cases/project-handover-to-successor/",
         "en/use-cases/planned-absence/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/use-cases/trusted-contact-at-risk/",
         "en/connectors/",
         "en/connectors/detection/email-check-in/",
         "en/connectors/detection/matrix-check-in/",
@@ -2513,6 +3170,7 @@
     },
     {
       "by": [
+        "en/use-cases/cut-off-from-communication/",
         "en/connectors/detection/scheduled-heartbeat/"
       ],
       "path": "en/actions/report-channel-health/"
@@ -2536,6 +3194,8 @@
     {
       "by": [
         "en/for/walking-home-at-night/",
+        "en/use-cases/a-risky-meeting/",
+        "en/use-cases/cut-off-from-communication/",
         "en/connectors/detection/",
         "en/connectors/detection/sms-check-in/"
       ],
@@ -2558,13 +3218,17 @@
     },
     {
       "by": [
-        "en/use-cases/digital-archive-handover/"
+        "en/use-cases/digital-archive-handover/",
+        "en/use-cases/temporary-delegation/"
       ],
       "path": "en/feedback/hold-started/"
     },
     {
       "by": [
-        "en/use-cases/project-handover-to-successor/"
+        "en/use-cases/project-handover-to-successor/",
+        "en/use-cases/a-risky-meeting/",
+        "en/use-cases/a-safe-departure/",
+        "en/use-cases/a-blocked-provider/"
       ],
       "path": "en/feedback/effect-simulated/"
     },
@@ -2572,7 +3236,11 @@
       "by": [
         "en/for/human-rights-defenders/",
         "en/use-cases/forged-replies/",
-        "en/use-cases/regular-check-in/"
+        "en/use-cases/regular-check-in/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/stalking/",
+        "en/use-cases/pressure-to-destroy-evidence/",
+        "en/use-cases/forged-reassurance/"
       ],
       "path": "en/feedback/refusal-explained/"
     },
@@ -2585,6 +3253,10 @@
         "en/use-cases/no-node-agreement/",
         "en/use-cases/late-reply/",
         "en/use-cases/regular-check-in/",
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/a-safe-departure/",
+        "en/use-cases/taken-over-account/",
+        "en/use-cases/cut-off-from-communication/",
         "en/connectors/detection/trusted-friend-attestation/",
         "en/connectors/detection/death-record-evidence/",
         "en/connectors/release/domain-and-dns-handover/",
@@ -2617,6 +3289,8 @@
       "by": [
         "en/for/journalists/",
         "en/use-cases/contact-outage/",
+        "en/use-cases/forged-reassurance/",
+        "en/use-cases/cut-off-from-communication/",
         "en/connectors/detection/matrix-check-in/",
         "en/connectors/detection/provider-health-observer/",
         "en/glossary/"
@@ -2627,6 +3301,8 @@
       "by": [
         "en/for/walking-home-at-night/",
         "en/use-cases/no-answer-after-a-ride/",
+        "en/use-cases/a-risky-meeting/",
+        "en/use-cases/a-safe-departure/",
         "en/use-cases/",
         "en/connectors/detection/check-in-window-observer/"
       ],
@@ -2642,6 +3318,7 @@
       "by": [
         "en/for/conflict-zones/",
         "en/use-cases/recovery-after-lost-connection/",
+        "en/use-cases/pressure-on-a-custodian/",
         "en/connectors/detection/distributed-node-agreement/"
       ],
       "path": "en/activity/coordination-round/"
@@ -2649,6 +3326,7 @@
     {
       "by": [
         "en/use-cases/planned-absence/",
+        "en/use-cases/temporary-delegation/",
         "en/connectors/release/operational-handover/"
       ],
       "path": "en/activity/stand-down-received/"
@@ -2656,6 +3334,8 @@
     {
       "by": [
         "en/use-cases/forged-replies/",
+        "en/use-cases/detention/",
+        "en/use-cases/stolen-or-seized-phone/",
         "en/connectors/detection/signed-webhook/"
       ],
       "path": "en/activity/evidence-rejected/"
@@ -2664,6 +3344,9 @@
       "by": [
         "pro-koho/digitalni-pozustalost/",
         "pro-koho/",
+        "scenare/bezpecny-odchod/",
+        "scenare/ohrozena-svedkyne/",
+        "scenare/prevzaty-ucet/",
         "konektory/detekce/podepsany-webhook/"
       ],
       "path": "temata/potvrzeni/"
@@ -2671,6 +3354,7 @@
     {
       "by": [
         "pro-koho/",
+        "scenare/riskantni-schuzka/",
         "konektory/detekce/pravidelny-heartbeat/"
       ],
       "path": "temata/ticho-a-nejistota/"
@@ -2679,6 +3363,7 @@
       "by": [
         "pro-koho/rodina-a-pratele/",
         "scenare/predani-projektu-nastupci/",
+        "scenare/rizikovy-duveryhodny-kontakt/",
         "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
         "konektory/predani/pristup-spolupracovnika/",
         "konektory/predani/delegace-cloudoveho-disku/"
@@ -2689,6 +3374,10 @@
       "by": [
         "pro-koho/obhajci-lidskych-prav/",
         "scenare/potvrzeni-pritelem/",
+        "scenare/pronasledovani/",
+        "scenare/oznamovatel/",
+        "scenare/natlak-na-zniceni-dukazu/",
+        "scenare/podvrzene-ujisteni/",
         "konektory/detekce/oznameni-v-telefonu/",
         "konektory/detekce/vyzva-podepsana-pgp/"
       ],
@@ -2701,6 +3390,10 @@
         "pro-koho/na-cestach-bez-doprovodu/",
         "scenare/po-jizde-se-neozval/",
         "scenare/predani-duverneho-balicku/",
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/zadrzeni/",
+        "scenare/novinar-pod-tlakem/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
         "konektory/predani/",
         "konektory/detekce/nouzovy-kontakt/",
         "konektory/predani/sifrovany-archiv/",
@@ -2723,6 +3416,7 @@
       "by": [
         "pro-koho/digitalni-pozustalost/",
         "pro-koho/novinari/",
+        "scenare/vydirani/",
         "konektory/",
         "konektory/detekce/doklad-o-umrti/",
         "konektory/predani/archiv-zdrojoveho-kodu/",
@@ -2752,6 +3446,9 @@
       "by": [
         "en/for/digital-legacy/",
         "en/for/",
+        "en/use-cases/a-safe-departure/",
+        "en/use-cases/threatened-witness/",
+        "en/use-cases/taken-over-account/",
         "en/connectors/detection/signed-webhook/"
       ],
       "path": "en/topics/confirmation/"
@@ -2759,6 +3456,7 @@
     {
       "by": [
         "en/for/",
+        "en/use-cases/a-risky-meeting/",
         "en/connectors/detection/scheduled-heartbeat/"
       ],
       "path": "en/topics/silence-and-doubt/"
@@ -2767,6 +3465,7 @@
       "by": [
         "en/for/family-and-friends/",
         "en/use-cases/project-handover-to-successor/",
+        "en/use-cases/trusted-contact-at-risk/",
         "en/connectors/detection/trusted-friend-attestation/",
         "en/connectors/release/collaborator-access-grant/",
         "en/connectors/release/cloud-drive-delegation/"
@@ -2777,6 +3476,10 @@
       "by": [
         "en/for/human-rights-defenders/",
         "en/use-cases/friend-confirmation/",
+        "en/use-cases/stalking/",
+        "en/use-cases/whistleblower/",
+        "en/use-cases/pressure-to-destroy-evidence/",
+        "en/use-cases/forged-reassurance/",
         "en/connectors/detection/mobile-push-check-in/",
         "en/connectors/detection/pgp-signed-challenge/"
       ],
@@ -2789,6 +3492,10 @@
         "en/for/solo-travellers/",
         "en/use-cases/no-answer-after-a-ride/",
         "en/use-cases/confidential-bundle-release/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/detention/",
+        "en/use-cases/journalist-under-pressure/",
+        "en/use-cases/stolen-or-seized-phone/",
         "en/connectors/release/",
         "en/connectors/detection/emergency-contact/",
         "en/connectors/release/encrypted-archive/",
@@ -2811,6 +3518,7 @@
       "by": [
         "en/for/digital-legacy/",
         "en/for/journalists/",
+        "en/use-cases/blackmail/",
         "en/connectors/",
         "en/connectors/detection/death-record-evidence/",
         "en/connectors/release/source-code-archive/",
@@ -4409,6 +5117,894 @@
       "twin": "en/use-cases/evening-walk-home/"
     },
     {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "funkce/overeni-dukazu/",
+        "pravidla/shoda-pratel/",
+        "pravidla/shoda-uzlu/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/novinari/",
+        "temata/bezpecne-predani/",
+        "pravidla/neznamy-stav/",
+        "scenare/predani-duverneho-balicku/",
+        "scenare/odpoved-pod-natlakem/",
+        "architektura/model-hrozeb/",
+        "simulace/vydirani/",
+        "funkce/simulator/"
+      ],
+      "outside": [],
+      "path": "scenare/vydirani/",
+      "questions": [
+        "Pozná plán, že mě někdo vydírá?",
+        "Může ten, kdo mi drží telefon, poznat, kterou odpověď jsem poslala?",
+        "Proč nestačí, když odvolání podepíšu sama?",
+        "Co když přijde podvržená odpověď pro nátlak?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Odpověď, po které telefon ukáže totéž",
+        "Proč skrytá větev čekala a na koho",
+        "Co se kdo dozvěděl",
+        "Jedna změna a jiný konec",
+        "Jak si takový plán nastavit"
+      ],
+      "twin": "en/use-cases/blackmail/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "funkce/overeni-dukazu/",
+        "pravidla/shoda-uzlu/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "lide/prijemce/",
+        "pro-koho/cesta-domu-v-noci/",
+        "pravidla/neznamy-stav/",
+        "zpetna-vazba/plan-pozastaven/",
+        "scenare/po-jizde-se-neozval/",
+        "scenare/odpoved-pod-natlakem/",
+        "akademie/duveryhodni-lide/",
+        "architektura/model-hrozeb/",
+        "simulace/vydirani-intimnim-obsahem/",
+        "funkce/simulator/"
+      ],
+      "outside": [],
+      "path": "scenare/vydirani-intimnim-obsahem/",
+      "questions": [
+        "Uvidí poradkyně moje fotografie?",
+        "Zastaví plán šíření fotografií?",
+        "Co když žádost podepíšu omylem?",
+        "Musím v žádosti popsat, co se stalo?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Žádost, která nic nenese",
+        "Proč plán nečekal na konec okna",
+        "Kdo co uviděl a kdo nic",
+        "Co by běh změnilo",
+        "Komu dát upozornění a co v něm nechat"
+      ],
+      "twin": "en/use-cases/blackmail-with-intimate-images/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "pravidla/vedome-potvrzeni/",
+        "pravidla/shoda-uzlu/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "zpetna-vazba/vysvetlene-odmitnuti/",
+        "funkce/overeni-dukazu/",
+        "scenare/pozdni-odpoved/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "funkce/pravidelne-vyzvy/",
+        "temata/kdy-jde-vse-zastavit/",
+        "architektura/model-hrozeb/",
+        "simulace/odpoved-pod-natlakem/",
+        "funkce/simulator/"
+      ],
+      "outside": [],
+      "path": "scenare/odpoved-pod-natlakem/",
+      "questions": [
+        "Pozná někdo, kdo mi drží telefon, že jsem poslal odpověď pro nátlak?",
+        "Proč nestačí, když hned potom napíšu, že je všechno v pořádku?",
+        "Co se dozví moje sestra?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Dvě zprávy za půl hodiny",
+        "Co plán věděl a co si nedovolil",
+        "Komu se co dostalo do ruky",
+        "Kdyby se ozvali oba přátelé",
+        "Jak to nastavit pro sebe"
+      ],
+      "twin": "en/use-cases/a-reply-under-duress/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "pravidla/shoda-pratel/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "pravidla/shoda-uzlu/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/whistlebloweri/",
+        "akce/upravit-plan/",
+        "pravidla/neznamy-stav/",
+        "funkce/overeni-dukazu/",
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/predani-duverneho-balicku/",
+        "architektura/model-hrozeb/",
+        "akademie/prijemce-a-kontrola/",
+        "akce/zaregistrovat-klic/",
+        "simulace/vynucene-vypnuti-ochrany/",
+        "funkce/simulator/"
+      ],
+      "outside": [],
+      "path": "scenare/vynucene-vypnuti-ochrany/",
+      "questions": [
+        "Co když odpověď pro nátlak nestihnu poslat?",
+        "Co přesně kolegyně dostane?",
+        "Zastaví plán zveřejnění, které jsem připravila?",
+        "Proč musí odvolání potvrdit dva přátelé, a ne jen jeden?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Pořadí dvou podpisů",
+        "Co plán udělal a proč nic víc",
+        "Co viděla kolegyně a co ten druhý",
+        "Kde by to dopadlo jinak",
+        "Čemu plán nezabrání"
+      ],
+      "twin": "en/use-cases/forced-to-switch-protection-off/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "funkce/pravidelne-vyzvy/",
+        "pravidla/neznamy-stav/",
+        "pravidla/vedome-potvrzeni/",
+        "udalosti/okno-skoncilo/",
+        "pravidla/shoda-uzlu/",
+        "zpetna-vazba/simulovany-ucinek/",
+        "pro-koho/cesta-domu-v-noci/",
+        "simulace/riskantni-schuzka/",
+        "funkce/simulator/",
+        "scenare/po-jizde-se-neozval/",
+        "zpetna-vazba/neznamy-stav/",
+        "konektory/detekce/potvrzeni-sms/",
+        "temata/ticho-a-nejistota/",
+        "funkce/samostatne-podminky-ucinku/",
+        "akademie/ticho-a-nejistota/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "scenare/riskantni-schuzka/",
+      "questions": [
+        "Znamená zpráva, že se mi něco stalo?",
+        "Může zprávu zastavit člověk, se kterým se scházím?",
+        "Co když se mi v kavárně vybije telefon?",
+        "Posílá se dnes doopravdy něco?",
+        "Musím mít zapnuté všechny tři cesty?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Hodina, kterou plán počkal",
+        "Co plán věděl krok za krokem",
+        "Co se Olga dozvěděla a co ne",
+        "Jedna změna, jiný konec",
+        "Jak si nastavit vlastní plán na schůzku"
+      ],
+      "twin": "en/use-cases/a-risky-meeting/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/shoda-pratel/",
+        "pravidla/atestace-pritele/",
+        "pravidla/neznamy-stav/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "funkce/samostatne-podminky-ucinku/",
+        "simulace/zadrzeni/",
+        "scenare/predani-duverneho-balicku/",
+        "udalosti/dukaz-odmitnut/",
+        "akce/atestovat-kontakt/",
+        "temata/kdy-jde-vse-zastavit/"
+      ],
+      "outside": [],
+      "path": "scenare/zadrzeni/",
+      "questions": [
+        "Znamená zmeškaná výzva, že mě zadrželi?",
+        "Můžou se pokyny dostat na veřejnost?",
+        "Co když mě někdo donutí na výzvu odpovědět?",
+        "Je to právní ochrana?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Dva podpisy, ne ticho",
+        "Co plán věděl den po dni",
+        "Kdo co viděl",
+        "Kde se běh mohl stočit jinam",
+        "Než půjdeš pozorovat"
+      ],
+      "twin": "en/use-cases/detention/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "scenare/vecerni-cesta-domu/",
+        "funkce/overeni-dukazu/",
+        "pravidla/shoda-uzlu/",
+        "funkce/samostatne-podminky-ucinku/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/ziju-sam/",
+        "zpetna-vazba/vysvetlene-odmitnuti/",
+        "pravidla/neznamy-stav/",
+        "simulace/pronasledovani/",
+        "temata/dukazy-a-podpisy/",
+        "akademie/prijemce-a-kontrola/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "scenare/pronasledovani/",
+      "questions": [
+        "Dokazuje SOS, že mě někdo pronásleduje?",
+        "Uvidí člověk, který mě sleduje, že jsem poslal SOS?",
+        "Dostane sestra někdy deník?",
+        "Posílá se dnes zpráva doopravdy?",
+        "Co když se servery neshodnou?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Podpis, který patří tomuto cyklu",
+        "Co plán s SOS udělal",
+        "Co se dozvěděla Iva",
+        "Co se nestane ani po týdnu ticha",
+        "Jak si vést vlastní záznam"
+      ],
+      "twin": "en/use-cases/stalking/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/neznamy-stav/",
+        "pravidla/vedome-potvrzeni/",
+        "funkce/overeni-dukazu/",
+        "pravidla/vazba-dukazu/",
+        "udalosti/okno-skoncilo/",
+        "funkce/pravidelne-vyzvy/",
+        "zpetna-vazba/simulovany-ucinek/",
+        "pro-koho/rodina-a-pratele/",
+        "scenare/pozdni-odpoved/",
+        "zpetna-vazba/plan-pozastaven/",
+        "simulace/bezpecny-odchod/",
+        "funkce/simulator/",
+        "konektory/detekce/potvrzeni-sms/",
+        "temata/potvrzeni/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "scenare/bezpecny-odchod/",
+      "questions": [
+        "Znamená zpráva, že se mi něco stalo?",
+        "Uvidí pomocníci, kde jsem?",
+        "Co když mi cestou vezmou telefon?",
+        "Může plán zastavit člověk, od kterého odcházím?",
+        "Odejde dnes skutečně nějaká zpráva?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Jedna věta v deset večer",
+        "Co plán věděl krok za krokem",
+        "Co se pomocníci dozvěděli a co ne",
+        "Kdyby smluvený bod dopadl jinak",
+        "Jak naplánovat vlastní odchod"
+      ],
+      "twin": "en/use-cases/a-safe-departure/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/neznamy-stav/",
+        "scenare/vypadek-kontaktu/",
+        "funkce/pravidelne-vyzvy/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "pravidla/shoda-pratel/",
+        "lide/prijemce/",
+        "simulace/novinar-pod-tlakem/",
+        "pravidla/vazba-dukazu/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "temata/kdy-jde-vse-zastavit/",
+        "funkce/simulator/",
+        "pro-koho/novinari/"
+      ],
+      "outside": [],
+      "path": "scenare/novinar-pod-tlakem/",
+      "questions": [
+        "Zveřejní plán Radkův článek?",
+        "Pozná plán, že je Radek pod nátlakem?",
+        "Co když přátelé Radka znají jen z redakce?",
+        "Proč nestačí, když Radek po odpovědi pro nátlak sám odvolá?",
+        "Co když editorka mezitím z redakce odejde?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Ticho na cestách, které fungovaly",
+        "Co plán věděl krok za krokem",
+        "Kdo co uviděl a co ne",
+        "Jedna změna, jiný konec",
+        "Jak si to nastavit sám"
+      ],
+      "twin": "en/use-cases/journalist-under-pressure/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/atestace-pritele/",
+        "funkce/duveryhodne-kontakty/",
+        "pravidla/shoda-pratel/",
+        "pravidla/shoda-uzlu/",
+        "funkce/overeni-dukazu/",
+        "akce/atestovat-kontakt/",
+        "simulace/oznamovatel/",
+        "architektura/model-hrozeb/",
+        "funkce/sifrovany-balik/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "akademie/duveryhodni-lide/",
+        "pro-koho/whistlebloweri/",
+        "temata/dukazy-a-podpisy/"
+      ],
+      "outside": [],
+      "path": "scenare/oznamovatel/",
+      "questions": [
+        "Chrání Bohdanu to, že balík dostane advokát?",
+        "Co dokazuje otisk balíku?",
+        "Proč plán nečeká, až se Bohdana ozve?",
+        "Může Bohdana balík předat i bez plánu?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Podpis platí, jen když klíč platil",
+        "Co plán věděl a kdy",
+        "Kdo se co dozvěděl",
+        "Bez dat se nic nepředá",
+        "Jak si plán postavit"
+      ],
+      "twin": "en/use-cases/whistleblower/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "funkce/overeni-dukazu/",
+        "funkce/pravidelne-vyzvy/",
+        "pravidla/bezpecna-cesta-k-ucinku/",
+        "temata/dukazy-a-podpisy/",
+        "pravidla/vedome-potvrzeni/",
+        "simulace/natlak-na-zniceni-dukazu/",
+        "pravidla/vazba-dukazu/",
+        "zpetna-vazba/vysvetlene-odmitnuti/",
+        "akce/odvolat/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "funkce/simulator/",
+        "akademie/vedome-potvrzeni/",
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "outside": [],
+      "path": "scenare/natlak-na-zniceni-dukazu/",
+      "questions": [
+        "Zabrání plán tomu, aby někdo záznamy smazal?",
+        "Dokazuje otisk, že vedoucí jednal špatně?",
+        "Co když Šimon odvolá a pak toho lituje?",
+        "Proč má lhůta zrovna 72 hodin?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Verze zapečetěná podpisem",
+        "Proč plán postupoval tak pomalu",
+        "Co se kdo dozvěděl",
+        "Podvrh nic nezmění, donucení ano",
+        "Jak si nastavit vlastní úschovu"
+      ],
+      "twin": "en/use-cases/pressure-to-destroy-evidence/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/bezpecna-cesta-k-ucinku/",
+        "funkce/pravidelne-vyzvy/",
+        "pravidla/vazba-dukazu/",
+        "pravidla/shoda-pratel/",
+        "pravidla/shoda-uzlu/",
+        "funkce/duveryhodne-kontakty/",
+        "lide/duveryhodny-pritel/",
+        "akademie/ticho-a-nejistota/",
+        "simulace/ohrozena-svedkyne/",
+        "architektura/model-hrozeb/",
+        "temata/potvrzeni/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "funkce/simulator/",
+        "pro-koho/ziju-sam/"
+      ],
+      "outside": [],
+      "path": "scenare/ohrozena-svedkyne/",
+      "questions": [
+        "Pozná plán, že Irena odpovídá pod nátlakem?",
+        "Dokazuje odpověď pro nátlak, že jí někdo vyhrožoval?",
+        "Proč nestačí, když Irena sama odvolá?",
+        "Co když Irena pošle odpověď pro nátlak omylem?"
+      ],
+      "steps": 4,
+      "titles": [
+        "Odpověď, která vypadá jako každá jiná",
+        "Co plán udělal a proč tak rychle",
+        "Kdo co viděl u dveří i jinde",
+        "Kdy by se nestalo nic",
+        "Jak si takový plán připravit"
+      ],
+      "twin": "en/use-cases/threatened-witness/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "udalosti/dukaz-odmitnut/",
+        "funkce/pravidelne-vyzvy/",
+        "pravidla/neznamy-stav/",
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "simulace/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/podvrzene-ujisteni/",
+        "pravidla/autorizovana-revize/",
+        "akce/upravit-plan/",
+        "akce/zaregistrovat-klic/",
+        "konektory/detekce/podepsany-git-commit/",
+        "funkce/overeni-dukazu/",
+        "pravidla/vazba-dukazu/",
+        "architektura/model-hrozeb/",
+        "temata/kdy-jde-vse-zastavit/"
+      ],
+      "outside": [],
+      "path": "scenare/odcizeny-nebo-zabaveny-telefon/",
+      "questions": [
+        "Pozná plán, že mi telefon někdo vzal?",
+        "Můžu po zneplatnění upozornění sestře ještě zastavit?",
+        "Co když zneplatnění pošle někdo jiný?",
+        "Dozví se sestra, co se stalo s mým telefonem?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Pravý podpis, který už neplatí",
+        "Co plán věděl krok za krokem",
+        "Kdo co viděl a co se nedozvěděl",
+        "Kdyby klíč nikdo nezneplatnil",
+        "Záložní klíč a cena zneplatnění"
+      ],
+      "twin": "en/use-cases/stolen-or-seized-phone/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vedome-potvrzeni/",
+        "funkce/pravidelne-vyzvy/",
+        "pravidla/neznamy-stav/",
+        "pro-koho/spravci-a-zakladatele/",
+        "zpetna-vazba/plan-pozastaven/",
+        "pravidla/shoda-pratel/",
+        "simulace/prevzaty-ucet/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "konektory/detekce/potvrzeni-e-mailem/",
+        "konektory/detekce/podepsany-git-commit/",
+        "konektory/detekce/potvrzeni-sms/",
+        "funkce/duveryhodne-kontakty/",
+        "architektura/model-hrozeb/",
+        "temata/potvrzeni/"
+      ],
+      "outside": [],
+      "path": "scenare/prevzaty-ucet/",
+      "questions": [
+        "Stačí útočníkovi, že ovládne můj e-mail?",
+        "Co když jednou odpovím jen e-mailem?",
+        "Pozná plán, že můj účet převzal někdo jiný?",
+        "Kdo může dostat balík podkladů?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Druhá cesta, ne druhá odpověď",
+        "Co plán věděl a proč čekal",
+        "Co kdo viděl a co mu zůstalo skryté",
+        "Kdyby přišla jen jedna cesta",
+        "Dvě cesty, které nepadnou spolu"
+      ],
+      "twin": "en/use-cases/taken-over-account/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/shoda-pratel/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "pravidla/atestace-pritele/",
+        "akce/atestovat-nezastizeni/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "simulace/rizikovy-duveryhodny-kontakt/",
+        "scenare/predani-digitalniho-archivu/",
+        "funkce/duveryhodne-kontakty/",
+        "temata/lide-kterym-veris/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "akce/upravit-plan/",
+        "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
+        "architektura/model-hrozeb/"
+      ],
+      "outside": [],
+      "path": "scenare/rizikovy-duveryhodny-kontakt/",
+      "questions": [
+        "Proč plán nesníží práh, když jeden přítel vypadne?",
+        "Dozví se zneplatněný přítel, že mlčím?",
+        "Může zneplatnit přítele někdo jiný než já?",
+        "Co když se zneplatnění později ukáže jako zbytečné?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Práh, který se nesníží",
+        "Co plán věděl v každém kroku",
+        "Co viděla Ana a co ostatní",
+        "Kdyby vypadli dva přátelé",
+        "Rezerva v lidech, ne v prahu"
+      ],
+      "twin": "en/use-cases/trusted-contact-at-risk/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "funkce/overeni-dukazu/",
+        "pravidla/neznamy-stav/",
+        "pravidla/shoda-uzlu/",
+        "pro-koho/rodina-a-pratele/",
+        "scenare/vecerni-cesta-domu/",
+        "udalosti/stav-kanalu/",
+        "simulace/podvrzene-ujisteni/",
+        "scenare/podvrzene-odpovedi/",
+        "konektory/detekce/potvrzeni-sms/",
+        "zpetna-vazba/vysvetlene-odmitnuti/",
+        "architektura/model-hrozeb/",
+        "temata/dukazy-a-podpisy/"
+      ],
+      "outside": [],
+      "path": "scenare/podvrzene-ujisteni/",
+      "questions": [
+        "Spustí podvržená odpověď upozornění dřív?",
+        "Varuje mě plán, že mi někdo podvrhuje odpovědi?",
+        "Co když podvodník zná správný kód?",
+        "Dozví se spolubydlící, že přišly podvrhy?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Pět odpovědí, které nic neváží",
+        "Proč plán každou odpověď odmítl",
+        "Spolubydlící ví jen to podstatné",
+        "Kdyby chyběla hlášení o cestách",
+        "Kód, podpis a domluva doma"
+      ],
+      "twin": "en/use-cases/forged-reassurance/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/neznamy-stav/",
+        "simulace/odriznuti-od-spojeni/",
+        "funkce/pravidelne-vyzvy/",
+        "udalosti/stav-kanalu/",
+        "pravidla/vedome-potvrzeni/",
+        "funkce/overeni-dukazu/",
+        "pravidla/shoda-uzlu/",
+        "pro-koho/vyzkumnici-v-terenu/",
+        "zpetna-vazba/neznamy-stav/",
+        "zpetna-vazba/plan-pozastaven/",
+        "scenare/vypadek-kontaktu/",
+        "konektory/detekce/podepsany-git-commit/",
+        "konektory/detekce/pozorovatel-zdravi-poskytovatele/",
+        "akce/nahlasit-stav-kanalu/",
+        "funkce/simulator/",
+        "scenare/obnova-po-ztrate-spojeni/"
+      ],
+      "outside": [],
+      "path": "scenare/odriznuti-od-spojeni/",
+      "questions": [
+        "Počítá se mi výpadek někdy k tíži?",
+        "Může někdo bratra vyděsit tím, že mi přeruší spojení?",
+        "Řekne upozornění, kde jsem?",
+        "Co tahle verze doopravdy pošle?",
+        "Proč upozornění nemá ochrannou lhůtu?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Výpadek, který se nikdy nestal tichem",
+        "Co plán věděl a proč nevyvodil víc",
+        "Co viděl Pavel a co servery",
+        "Kdyby Igor odpověděl, nebo cesty fungovaly",
+        "Jak si nastavit vlastní cesty do terénu"
+      ],
+      "twin": "en/use-cases/cut-off-from-communication/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "simulace/blokace-poskytovatele/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "pravidla/shoda-uzlu/",
+        "pravidla/bezpecna-cesta-k-ucinku/",
+        "pro-koho/novinari/",
+        "zpetna-vazba/simulovany-ucinek/",
+        "akce/odvolat/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "scenare/predani-duverneho-balicku/",
+        "funkce/samostatne-podminky-ucinku/",
+        "konektory/predani/predani-soukromych-dokumentu/",
+        "akademie/prijemce-a-kontrola/",
+        "funkce/simulator/"
+      ],
+      "outside": [],
+      "path": "scenare/blokace-poskytovatele/",
+      "questions": [
+        "Může právnička dostat složku dvakrát?",
+        "Proč to plán prostě nezkusí ještě jednou?",
+        "Znamená zablokovaný poskytovatel, že mě někdo napadl?",
+        "Posílá se dnes doopravdy něco?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Selhání, které se neopakovalo",
+        "Proč se plán k předání vůbec dostal",
+        "Co viděla právnička, redaktor a Radmila",
+        "Kdyby dopravce neřekl nic jasného",
+        "Jak si zvolit vlastní zálohu"
+      ],
+      "twin": "en/use-cases/a-blocked-provider/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "simulace/natlak-na-spravce-uschovy/",
+        "pravidla/shoda-uzlu/",
+        "pravidla/autorizovana-revize/",
+        "lide/koordinator/",
+        "funkce/sifrovany-balik/",
+        "pro-koho/integratori/",
+        "udalosti/kolo-shody-uzlu/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "scenare/nedosazena-shoda-uzlu/",
+        "funkce/samohostovani/",
+        "akce/zaregistrovat-klic/",
+        "funkce/simulator/",
+        "architektura/distribuovana-koordinace/"
+      ],
+      "outside": [],
+      "path": "scenare/natlak-na-spravce-uschovy/",
+      "questions": [
+        "Může odvolaný správce předání ještě zastavit?",
+        "Pozná plán, že je správce pod tlakem?",
+        "Proč práh prostě nesnížit na jednoho?",
+        "Je z toho dnes něco skutečné?",
+        "Dozví se správce serveru A, že jsem ho odvolal?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Podpis, který se už nepočítal",
+        "Co plán věděl před každým krokem",
+        "Co viděli správci, Jitka a přátelé",
+        "Kdyby padl i druhý správce",
+        "Jak vybrat správce, které jde nahradit"
+      ],
+      "twin": "en/use-cases/pressure-on-a-custodian/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "cs",
+      "links": [
+        "simulace/docasne-zastoupeni/",
+        "funkce/duveryhodne-kontakty/",
+        "pravidla/shoda-pratel/",
+        "pravidla/shoda-uzlu/",
+        "zpetna-vazba/ochranna-lhuta-bezi/",
+        "pro-koho/rodinna-firma/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "udalosti/odvolani-prijato/",
+        "scenare/predani-projektu-nastupci/",
+        "konektory/predani/provozni-predani/",
+        "akademie/plan-predem/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "funkce/simulator/",
+        "scenare/planovana-nepritomnost/"
+      ],
+      "outside": [],
+      "path": "scenare/docasne-zastoupeni/",
+      "questions": [
+        "Dostane Iveta přístup k účtům dílny?",
+        "Co se stane, když těch 14 dní uplyne?",
+        "Je to plná moc?",
+        "Může zprávu spustit jediný přítel?",
+        "Proč tu není přímé tlačítko „jsem pryč, zastup mě“?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Zpráva, která má vlastní konec",
+        "Proč Iveta dostala zprávu až teď",
+        "Co viděla Iveta, přátelé a zákazníci",
+        "Kdyby Teodora zavolala během lhůty",
+        "Jak psát pokyny, které skončí"
+      ],
+      "twin": "en/use-cases/temporary-delegation/"
+    },
+    {
       "family": "hub",
       "ids": [
         "article-why",
@@ -4436,6 +6032,26 @@
         "scenare/obnova-po-ztrate-spojeni/",
         "scenare/vecerni-cesta-domu/",
         "scenare/po-jizde-se-neozval/",
+        "scenare/vydirani/",
+        "scenare/vydirani-intimnim-obsahem/",
+        "scenare/odpoved-pod-natlakem/",
+        "scenare/riskantni-schuzka/",
+        "scenare/zadrzeni/",
+        "scenare/pronasledovani/",
+        "scenare/bezpecny-odchod/",
+        "scenare/novinar-pod-tlakem/",
+        "scenare/oznamovatel/",
+        "scenare/natlak-na-zniceni-dukazu/",
+        "scenare/ohrozena-svedkyne/",
+        "scenare/vynucene-vypnuti-ochrany/",
+        "scenare/odcizeny-nebo-zabaveny-telefon/",
+        "scenare/prevzaty-ucet/",
+        "scenare/rizikovy-duveryhodny-kontakt/",
+        "scenare/podvrzene-ujisteni/",
+        "scenare/odriznuti-od-spojeni/",
+        "scenare/blokace-poskytovatele/",
+        "scenare/natlak-na-spravce-uschovy/",
+        "scenare/docasne-zastoupeni/",
         "funkce/simulator/",
         "udalosti/okno-skoncilo/",
         "lide/prijemce/",
@@ -5993,6 +7609,894 @@
       "twin": "scenare/vecerni-cesta-domu/"
     },
     {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/features/evidence-verification/",
+        "en/rules/friends-quorum/",
+        "en/rules/node-agreement/",
+        "en/rules/hold-and-stand-down/",
+        "en/features/trusted-contacts/",
+        "en/for/journalists/",
+        "en/topics/safe-handover/",
+        "en/rules/unknown-is-not-silence/",
+        "en/use-cases/confidential-bundle-release/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/architecture/threat-model/",
+        "en/simulate/blackmail/",
+        "en/features/simulator/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/blackmail/",
+      "questions": [
+        "Does the plan detect that someone is blackmailing me?",
+        "Can whoever holds my phone tell which reply I sent?",
+        "Why is it not enough if I sign the stand-down myself?",
+        "What if a forged duress reply comes in?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A reply after which the phone shows the same",
+        "Why the sealed track waited, and for whom",
+        "Who learned what",
+        "One change and another ending",
+        "How to set up such a plan"
+      ],
+      "twin": "scenare/vydirani/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/features/evidence-verification/",
+        "en/rules/node-agreement/",
+        "en/rules/hold-and-stand-down/",
+        "en/people/recipient/",
+        "en/for/walking-home-at-night/",
+        "en/rules/unknown-is-not-silence/",
+        "en/feedback/plan-paused/",
+        "en/use-cases/no-answer-after-a-ride/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/academy/trusted-people/",
+        "en/architecture/threat-model/",
+        "en/simulate/blackmail-with-intimate-images/",
+        "en/features/simulator/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/blackmail-with-intimate-images/",
+      "questions": [
+        "Will the counsel see my photographs?",
+        "Does the plan stop the photographs from spreading?",
+        "What if I sign the request by mistake?",
+        "Do I have to describe in the request what happened?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A request that carries nothing",
+        "Why the plan did not wait for the window to end",
+        "Who saw what, and who saw nothing",
+        "What would have changed the run",
+        "Whom to tell, and what to leave out"
+      ],
+      "twin": "scenare/vydirani-intimnim-obsahem/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/rules/deliberate-confirmation/",
+        "en/rules/node-agreement/",
+        "en/rules/hold-and-stand-down/",
+        "en/features/trusted-contacts/",
+        "en/for/human-rights-defenders/",
+        "en/feedback/refusal-explained/",
+        "en/features/evidence-verification/",
+        "en/use-cases/late-reply/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/features/regular-check-ins/",
+        "en/topics/when-you-can-stop-it/",
+        "en/architecture/threat-model/",
+        "en/simulate/a-reply-under-duress/",
+        "en/features/simulator/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/a-reply-under-duress/",
+      "questions": [
+        "Can someone holding my phone tell that I sent the duress reply?",
+        "Why is it not enough if I write right afterwards that all is well?",
+        "What will my sister learn?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Two messages in half an hour",
+        "What the plan knew and what it did not presume",
+        "What reached whose hands",
+        "If both friends had come forward",
+        "How to set it up for yourself"
+      ],
+      "twin": "scenare/odpoved-pod-natlakem/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/rules/friends-quorum/",
+        "en/rules/hold-and-stand-down/",
+        "en/rules/node-agreement/",
+        "en/features/trusted-contacts/",
+        "en/for/whistleblowers/",
+        "en/actions/revise-a-plan/",
+        "en/rules/unknown-is-not-silence/",
+        "en/features/evidence-verification/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/confidential-bundle-release/",
+        "en/architecture/threat-model/",
+        "en/academy/recipient-and-control/",
+        "en/actions/register-a-key/",
+        "en/simulate/forced-to-switch-protection-off/",
+        "en/features/simulator/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/forced-to-switch-protection-off/",
+      "questions": [
+        "What if I do not manage to send the duress reply?",
+        "What exactly does the colleague receive?",
+        "Does the plan stop a publication I prepared?",
+        "Why must two friends back the stand-down, and not just one?"
+      ],
+      "steps": 5,
+      "titles": [
+        "The order of two signatures",
+        "What the plan did, and why nothing more",
+        "What the colleague saw, and what the other man saw",
+        "Where it would have ended otherwise",
+        "What the plan does not prevent"
+      ],
+      "twin": "scenare/vynucene-vypnuti-ochrany/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/features/regular-check-ins/",
+        "en/rules/unknown-is-not-silence/",
+        "en/rules/deliberate-confirmation/",
+        "en/activity/window-closed/",
+        "en/rules/node-agreement/",
+        "en/feedback/effect-simulated/",
+        "en/for/walking-home-at-night/",
+        "en/simulate/a-risky-meeting/",
+        "en/features/simulator/",
+        "en/use-cases/no-answer-after-a-ride/",
+        "en/feedback/unknown-state/",
+        "en/connectors/detection/sms-check-in/",
+        "en/topics/silence-and-doubt/",
+        "en/features/separate-effect-conditions/",
+        "en/academy/silence-and-uncertainty/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "en/use-cases/a-risky-meeting/",
+      "questions": [
+        "Does the notice mean that something happened to me?",
+        "Can the person I am meeting stop the notice?",
+        "What if my phone battery runs flat in the café?",
+        "Is anything really sent today?",
+        "Do all three ways have to be on?"
+      ],
+      "steps": 5,
+      "titles": [
+        "The hour the plan waited",
+        "What the plan knew, step by step",
+        "What Olga learned, and what she did not",
+        "One change, another ending",
+        "Setting up your own meeting plan"
+      ],
+      "twin": "scenare/riskantni-schuzka/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/friends-quorum/",
+        "en/rules/friend-attestation/",
+        "en/rules/unknown-is-not-silence/",
+        "en/features/escalation-and-grace/",
+        "en/rules/hold-and-stand-down/",
+        "en/features/trusted-contacts/",
+        "en/for/human-rights-defenders/",
+        "en/features/separate-effect-conditions/",
+        "en/simulate/detention/",
+        "en/use-cases/confidential-bundle-release/",
+        "en/activity/evidence-rejected/",
+        "en/actions/attest-contact/",
+        "en/topics/when-you-can-stop-it/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/detention/",
+      "questions": [
+        "Does a missed check-in mean that I was detained?",
+        "Can the instructions end up in public?",
+        "What if someone forces me to answer the check-in?",
+        "Is this legal protection?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Two signatures, not the silence",
+        "What the plan knew, day by day",
+        "Who saw what",
+        "Where the run could have turned",
+        "Before you go out to observe"
+      ],
+      "twin": "scenare/zadrzeni/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/use-cases/evening-walk-home/",
+        "en/features/evidence-verification/",
+        "en/rules/node-agreement/",
+        "en/features/separate-effect-conditions/",
+        "en/features/trusted-contacts/",
+        "en/for/living-alone/",
+        "en/feedback/refusal-explained/",
+        "en/rules/unknown-is-not-silence/",
+        "en/simulate/stalking/",
+        "en/topics/evidence-and-signatures/",
+        "en/academy/recipient-and-control/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "en/use-cases/stalking/",
+      "questions": [
+        "Does the SOS prove that I am being stalked?",
+        "Can the person following me see that I sent an SOS?",
+        "Will my sister ever get the diary?",
+        "Is the notice really sent today?",
+        "What if the nodes cannot agree?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A signature that belongs to this cycle",
+        "What the plan did with the SOS",
+        "What Iva learned",
+        "What does not happen even after a week of silence",
+        "Keeping your own record"
+      ],
+      "twin": "scenare/pronasledovani/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/unknown-is-not-silence/",
+        "en/rules/deliberate-confirmation/",
+        "en/features/evidence-verification/",
+        "en/rules/evidence-binding/",
+        "en/activity/window-closed/",
+        "en/features/regular-check-ins/",
+        "en/feedback/effect-simulated/",
+        "en/for/family-and-friends/",
+        "en/use-cases/late-reply/",
+        "en/feedback/plan-paused/",
+        "en/simulate/a-safe-departure/",
+        "en/features/simulator/",
+        "en/connectors/detection/sms-check-in/",
+        "en/topics/confirmation/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "en/use-cases/a-safe-departure/",
+      "questions": [
+        "Does the notice mean that something happened to me?",
+        "Will my helpers see where I am?",
+        "What if my phone is taken away on the way?",
+        "Can the person I am leaving stop the plan?",
+        "Does any real message go out today?"
+      ],
+      "steps": 5,
+      "titles": [
+        "One sentence at ten in the evening",
+        "What the plan knew, step by step",
+        "What the helpers learned, and what they did not",
+        "If the checkpoint had gone another way",
+        "Planning your own departure"
+      ],
+      "twin": "scenare/bezpecny-odchod/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/unknown-is-not-silence/",
+        "en/use-cases/contact-outage/",
+        "en/features/regular-check-ins/",
+        "en/features/escalation-and-grace/",
+        "en/rules/friends-quorum/",
+        "en/people/recipient/",
+        "en/simulate/journalist-under-pressure/",
+        "en/rules/evidence-binding/",
+        "en/rules/hold-and-stand-down/",
+        "en/topics/when-you-can-stop-it/",
+        "en/features/simulator/",
+        "en/for/journalists/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/journalist-under-pressure/",
+      "questions": [
+        "Does the plan publish Radek's story?",
+        "Can the plan tell that Radek is under pressure?",
+        "What if the friends know Radek only from the newsroom?",
+        "Why is Radek's own stand-down not enough after a duress reply?",
+        "What if the editor leaves the newsroom in the meantime?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Silence on ways that worked",
+        "What the plan knew at each step",
+        "Who saw what, and what not",
+        "One change, another ending",
+        "How to set it up for yourself"
+      ],
+      "twin": "scenare/novinar-pod-tlakem/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/friend-attestation/",
+        "en/features/trusted-contacts/",
+        "en/rules/friends-quorum/",
+        "en/rules/node-agreement/",
+        "en/features/evidence-verification/",
+        "en/actions/attest-contact/",
+        "en/simulate/whistleblower/",
+        "en/architecture/threat-model/",
+        "en/features/encrypted-bundle/",
+        "en/rules/hold-and-stand-down/",
+        "en/academy/trusted-people/",
+        "en/for/whistleblowers/",
+        "en/topics/evidence-and-signatures/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/whistleblower/",
+      "questions": [
+        "Does it protect Bohdana that a lawyer gets the bundle?",
+        "What does the bundle's digest prove?",
+        "Why does the plan not wait until Bohdana gets in touch?",
+        "Can Bohdana hand over the bundle without the plan?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A signature counts only if the key was valid",
+        "What the plan knew, and when",
+        "Who learned what",
+        "Without the data nothing goes",
+        "How to build your own plan"
+      ],
+      "twin": "scenare/oznamovatel/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/features/evidence-verification/",
+        "en/features/regular-check-ins/",
+        "en/rules/safe-path-to-an-effect/",
+        "en/topics/evidence-and-signatures/",
+        "en/rules/deliberate-confirmation/",
+        "en/simulate/pressure-to-destroy-evidence/",
+        "en/rules/evidence-binding/",
+        "en/feedback/refusal-explained/",
+        "en/actions/stand-down/",
+        "en/rules/hold-and-stand-down/",
+        "en/features/simulator/",
+        "en/academy/deliberate-check-ins/",
+        "en/for/field-researchers/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/pressure-to-destroy-evidence/",
+      "questions": [
+        "Does the plan stop anyone from deleting the records?",
+        "Does the digest prove that the manager did wrong?",
+        "What if Šimon stands it down and then regrets it?",
+        "Why is the hold exactly 72 hours?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A version sealed by a signature",
+        "Why the plan moved so slowly",
+        "What each person found out",
+        "A forgery changes nothing, coercion does",
+        "How to set up your own custody"
+      ],
+      "twin": "scenare/natlak-na-zniceni-dukazu/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/safe-path-to-an-effect/",
+        "en/features/regular-check-ins/",
+        "en/rules/evidence-binding/",
+        "en/rules/friends-quorum/",
+        "en/rules/node-agreement/",
+        "en/features/trusted-contacts/",
+        "en/people/trusted-friend/",
+        "en/academy/silence-and-uncertainty/",
+        "en/simulate/threatened-witness/",
+        "en/architecture/threat-model/",
+        "en/topics/confirmation/",
+        "en/rules/hold-and-stand-down/",
+        "en/features/simulator/",
+        "en/for/living-alone/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/threatened-witness/",
+      "questions": [
+        "Can the plan tell that Irena is answering under pressure?",
+        "Does the duress reply prove that someone threatened her?",
+        "Why is Irena's own stand-down not enough?",
+        "What if Irena sends the duress reply by mistake?"
+      ],
+      "steps": 4,
+      "titles": [
+        "A reply that looks like any other",
+        "What the plan did, and why so fast",
+        "Who saw what, at the door and elsewhere",
+        "When nothing would have happened",
+        "How to prepare such a plan"
+      ],
+      "twin": "scenare/ohrozena-svedkyne/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/activity/evidence-rejected/",
+        "en/features/regular-check-ins/",
+        "en/rules/unknown-is-not-silence/",
+        "en/for/solo-travellers/",
+        "en/simulate/stolen-or-seized-phone/",
+        "en/use-cases/forged-reassurance/",
+        "en/rules/authorized-revision/",
+        "en/actions/revise-a-plan/",
+        "en/actions/register-a-key/",
+        "en/connectors/detection/signed-git-commit/",
+        "en/features/evidence-verification/",
+        "en/rules/evidence-binding/",
+        "en/architecture/threat-model/",
+        "en/topics/when-you-can-stop-it/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/stolen-or-seized-phone/",
+      "questions": [
+        "Does the plan notice that someone took my phone?",
+        "Can I still stop the notice to my sister after the revocation?",
+        "What if someone else sends a revocation?",
+        "Will my sister learn what happened to my phone?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A genuine signature that no longer counts",
+        "What the plan knew, step by step",
+        "Who saw what, and what they never learned",
+        "If nobody had revoked the key",
+        "A spare key and the price of a revocation"
+      ],
+      "twin": "scenare/odcizeny-nebo-zabaveny-telefon/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/deliberate-confirmation/",
+        "en/features/regular-check-ins/",
+        "en/rules/unknown-is-not-silence/",
+        "en/for/maintainers-and-founders/",
+        "en/feedback/plan-paused/",
+        "en/rules/friends-quorum/",
+        "en/simulate/taken-over-account/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/connectors/detection/email-check-in/",
+        "en/connectors/detection/signed-git-commit/",
+        "en/connectors/detection/sms-check-in/",
+        "en/features/trusted-contacts/",
+        "en/architecture/threat-model/",
+        "en/topics/confirmation/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/taken-over-account/",
+      "questions": [
+        "Is it enough for an attacker to control my e-mail?",
+        "What if I answer by e-mail only, just once?",
+        "Does the plan notice that someone else took over my account?",
+        "Who can receive the bundle of material?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A second way, not a second answer",
+        "What the plan knew and why it waited",
+        "What each person saw and what stayed hidden",
+        "If only one way had answered",
+        "Two ways that do not fall together"
+      ],
+      "twin": "scenare/prevzaty-ucet/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/friends-quorum/",
+        "en/features/escalation-and-grace/",
+        "en/rules/hold-and-stand-down/",
+        "en/rules/friend-attestation/",
+        "en/actions/attest-no-contact/",
+        "en/for/human-rights-defenders/",
+        "en/simulate/trusted-contact-at-risk/",
+        "en/use-cases/digital-archive-handover/",
+        "en/features/trusted-contacts/",
+        "en/topics/people-you-trust/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/actions/revise-a-plan/",
+        "en/connectors/detection/trusted-friend-attestation/",
+        "en/architecture/threat-model/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/trusted-contact-at-risk/",
+      "questions": [
+        "Why does the plan not lower the threshold when one friend drops out?",
+        "Will a revoked friend learn that I am silent?",
+        "Can anyone but me revoke a friend?",
+        "What if the revocation later turns out to be unnecessary?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A threshold that is never lowered",
+        "What the plan knew at each step",
+        "What Ana saw, and what the others saw",
+        "If two friends had dropped out",
+        "Spare people, not a lower threshold"
+      ],
+      "twin": "scenare/rizikovy-duveryhodny-kontakt/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/features/evidence-verification/",
+        "en/rules/unknown-is-not-silence/",
+        "en/rules/node-agreement/",
+        "en/for/family-and-friends/",
+        "en/use-cases/evening-walk-home/",
+        "en/activity/channel-health-recorded/",
+        "en/simulate/forged-reassurance/",
+        "en/use-cases/forged-replies/",
+        "en/connectors/detection/sms-check-in/",
+        "en/feedback/refusal-explained/",
+        "en/architecture/threat-model/",
+        "en/topics/evidence-and-signatures/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/forged-reassurance/",
+      "questions": [
+        "Can a forged answer bring the notice forward?",
+        "Does the plan warn me that someone is forging my answers?",
+        "What if the forger knows the right code?",
+        "Will my flatmate learn that forgeries came in?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Five answers that weigh nothing",
+        "Why the plan refused each answer",
+        "The flatmate knows only what matters",
+        "If the reports on the ways had been missing",
+        "A code, a signature and an agreement at home"
+      ],
+      "twin": "scenare/podvrzene-ujisteni/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/unknown-is-not-silence/",
+        "en/simulate/cut-off-from-communication/",
+        "en/features/regular-check-ins/",
+        "en/activity/channel-health-recorded/",
+        "en/rules/deliberate-confirmation/",
+        "en/features/evidence-verification/",
+        "en/rules/node-agreement/",
+        "en/for/field-researchers/",
+        "en/feedback/unknown-state/",
+        "en/feedback/plan-paused/",
+        "en/use-cases/contact-outage/",
+        "en/connectors/detection/signed-git-commit/",
+        "en/connectors/detection/provider-health-observer/",
+        "en/actions/report-channel-health/",
+        "en/features/simulator/",
+        "en/use-cases/recovery-after-lost-connection/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/cut-off-from-communication/",
+      "questions": [
+        "Does an outage ever count against me?",
+        "Can someone alarm my brother by cutting my connections?",
+        "Does the notice say where I am?",
+        "What does this version really send?",
+        "Why does the notice have no hold?"
+      ],
+      "steps": 5,
+      "titles": [
+        "An outage that never became silence",
+        "What the plan knew and why it concluded no more",
+        "What Pavel saw, and what the nodes saw",
+        "If Igor had answered, or the ways had worked",
+        "How to set up your own ways into the field"
+      ],
+      "twin": "scenare/odriznuti-od-spojeni/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/simulate/a-blocked-provider/",
+        "en/features/escalation-and-grace/",
+        "en/rules/node-agreement/",
+        "en/rules/safe-path-to-an-effect/",
+        "en/for/journalists/",
+        "en/feedback/effect-simulated/",
+        "en/actions/stand-down/",
+        "en/rules/hold-and-stand-down/",
+        "en/use-cases/confidential-bundle-release/",
+        "en/features/separate-effect-conditions/",
+        "en/connectors/release/private-document-handover/",
+        "en/academy/recipient-and-control/",
+        "en/features/simulator/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/a-blocked-provider/",
+      "questions": [
+        "Can the lawyer get the dossier twice?",
+        "Why does the plan not simply try once more?",
+        "Does a blocked provider mean that someone is attacking me?",
+        "Is anything really sent today?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A failure that was not repeated",
+        "Why the plan reached a release at all",
+        "What the lawyer, the editor and Radmila saw",
+        "If the carrier had said nothing clear",
+        "How to choose your own fallback"
+      ],
+      "twin": "scenare/blokace-poskytovatele/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/simulate/pressure-on-a-custodian/",
+        "en/rules/node-agreement/",
+        "en/rules/authorized-revision/",
+        "en/people/coordinator/",
+        "en/features/encrypted-bundle/",
+        "en/for/self-hosters/",
+        "en/activity/coordination-round/",
+        "en/rules/hold-and-stand-down/",
+        "en/use-cases/no-node-agreement/",
+        "en/features/self-hosting/",
+        "en/actions/register-a-key/",
+        "en/features/simulator/",
+        "en/architecture/distributed-coordination/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/pressure-on-a-custodian/",
+      "questions": [
+        "Can a revoked custodian still stop the handover?",
+        "Does the plan notice that a custodian is under pressure?",
+        "Why not simply lower the threshold to one?",
+        "Is any of this real today?",
+        "Will the custodian of node A learn that I revoked him?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A signature that no longer counted",
+        "What the plan knew before each step",
+        "What the custodians, Jitka and the friends saw",
+        "If a second custodian had fallen too",
+        "How to choose custodians who can be replaced"
+      ],
+      "twin": "scenare/natlak-na-spravce-uschovy/"
+    },
+    {
+      "family": "use_case",
+      "ids": [
+        "article-point",
+        "article-reasons",
+        "article-seen",
+        "article-otherwise",
+        "article-yours"
+      ],
+      "lang": "en",
+      "links": [
+        "en/simulate/temporary-delegation/",
+        "en/features/trusted-contacts/",
+        "en/rules/friends-quorum/",
+        "en/rules/node-agreement/",
+        "en/feedback/hold-started/",
+        "en/for/family-business/",
+        "en/rules/hold-and-stand-down/",
+        "en/activity/stand-down-received/",
+        "en/use-cases/project-handover-to-successor/",
+        "en/connectors/release/operational-handover/",
+        "en/academy/plan-ahead/",
+        "en/features/escalation-and-grace/",
+        "en/features/simulator/",
+        "en/use-cases/planned-absence/"
+      ],
+      "outside": [],
+      "path": "en/use-cases/temporary-delegation/",
+      "questions": [
+        "Does Iveta get access to the workshop's accounts?",
+        "What happens when the 14 days are over?",
+        "Is this a power of attorney?",
+        "Can one friend start the message alone?",
+        "Why is there no direct switch saying I am away, take over?"
+      ],
+      "steps": 5,
+      "titles": [
+        "A message with an end of its own",
+        "Why Iveta got the message only then",
+        "What Iveta, the friends and the customers saw",
+        "If Teodora had called during the hold",
+        "How to write instructions that end"
+      ],
+      "twin": "scenare/docasne-zastoupeni/"
+    },
+    {
       "family": "hub",
       "ids": [
         "article-why",
@@ -6020,6 +8524,26 @@
         "en/use-cases/recovery-after-lost-connection/",
         "en/use-cases/evening-walk-home/",
         "en/use-cases/no-answer-after-a-ride/",
+        "en/use-cases/blackmail/",
+        "en/use-cases/blackmail-with-intimate-images/",
+        "en/use-cases/a-reply-under-duress/",
+        "en/use-cases/a-risky-meeting/",
+        "en/use-cases/detention/",
+        "en/use-cases/stalking/",
+        "en/use-cases/a-safe-departure/",
+        "en/use-cases/journalist-under-pressure/",
+        "en/use-cases/whistleblower/",
+        "en/use-cases/pressure-to-destroy-evidence/",
+        "en/use-cases/threatened-witness/",
+        "en/use-cases/forced-to-switch-protection-off/",
+        "en/use-cases/stolen-or-seized-phone/",
+        "en/use-cases/taken-over-account/",
+        "en/use-cases/trusted-contact-at-risk/",
+        "en/use-cases/forged-reassurance/",
+        "en/use-cases/cut-off-from-communication/",
+        "en/use-cases/a-blocked-provider/",
+        "en/use-cases/pressure-on-a-custodian/",
+        "en/use-cases/temporary-delegation/",
         "en/features/simulator/",
         "en/activity/window-closed/",
         "en/people/recipient/",

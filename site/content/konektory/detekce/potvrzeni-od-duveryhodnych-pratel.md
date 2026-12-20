@@ -421,10 +421,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Upozornění týmu"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -581,10 +581,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -601,10 +601,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -621,10 +621,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení v messengeru"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -641,10 +641,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -967,6 +967,10 @@ title = "Balíček pro obnovu"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
+
+[[extra.read_in]]
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
 
 [[extra.read_in]]
 path = "konektory/detekce/"

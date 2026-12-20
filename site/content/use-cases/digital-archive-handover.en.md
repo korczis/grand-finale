@@ -511,8 +511,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 family = "release"
 group = "continuity"
@@ -525,10 +525,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team escalation"
-use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -643,8 +643,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 family = "release"
 group = "messages"
@@ -657,16 +657,16 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 family = "release"
 group = "messages"
@@ -679,16 +679,16 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "SMS retrieval notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 family = "release"
 group = "messages"
@@ -701,16 +701,16 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 family = "release"
 group = "messages"
@@ -723,10 +723,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -1750,6 +1750,10 @@ title = "Handing a project to a named successor"
 [[extra.read_in]]
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
 
 [[extra.read_in]]
 path = "en/use-cases/"

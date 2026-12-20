@@ -15,6 +15,17 @@ const PARTS = ['stakes', 'setup', 'course', 'limit'];
 const people = blocks('registry/audiences.toml', 'audience').map((b) => ({ id: text(b, 'id'), cs: text(b, 'slug_cs'), en: text(b, 'slug_en'), use: text(b, 'use_case'), b }));
 const HUB = { cs: 'pro-koho/', en: 'en/for/' };
 const steps = (b, lang) => JSON.parse(b.match(new RegExp(`^${lang}\\.steps = (.*)$`, 'm'))[1]);
+// How much of the A4 page's printable height the sheet fills, laid out as print lays it out:
+// 210 mm less 2 x 14 mm wide, 297 mm less 2 x 11 mm tall (styles/app.css, @page sheet).
+const sheetFill = async (page) => {
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 688, height: 1039 });
+  await page.emulateMedia({ media: 'print' });
+  const height = await page.locator('[data-sheet]').evaluate((e) => e.getBoundingClientRect().height);
+  await page.emulateMedia({ media: null });
+  await page.setViewportSize(size);
+  return height / 1039;
+};
 const pdfPages = (pdf) => (pdf.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
 
 test('the story registry and the scenario pages cover each other', () => {
@@ -89,6 +100,9 @@ for (const [lang, list] of Object.entries(LIST)) {
         if (css) await page.addStyleTag({ content: css });
         const pdf = await page.pdf({ preferCSSPageSize: true });
         expect(pdfPages(pdf), c.id).toBe(1);
+        // The sheet keeps room for a font a little taller than this machine's: Linux's system font
+        // took D05's English sheet onto a second page that macOS fitted at 96 % (run 50472974628).
+        if (!css) expect(await sheetFill(page), `${c.id} leaves room on its page`).toBeLessThanOrEqual(0.95);
         const [, w, h] = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
         expect([Math.round(w), Math.round(h)], c.id).toEqual([595, 842]);
       }

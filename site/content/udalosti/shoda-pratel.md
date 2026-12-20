@@ -24,7 +24,7 @@ motives = ["Jeden člověk se může mýlit nebo být pod tlakem; několik nezá
 og_alt = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po okně přátel plán spočítá, kolik různých přátel s různými klíči…"
 og_image = "social/cs/activity-quorum-evaluated.png"
 path = "udalosti/shoda-pratel/"
-position = [8, 12]
+position = [8, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
@@ -171,6 +171,12 @@ description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři 
 id = "coordination-round"
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
+[[extra.related.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
 
 [[extra.related]]
 key = "academy"

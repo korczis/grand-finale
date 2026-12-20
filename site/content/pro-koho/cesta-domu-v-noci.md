@@ -35,6 +35,20 @@ path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.also]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.also]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
 [extra.article]
 characters = 7548
 checklist = ["Několik pátků si zapisuj, kdy opravdu odcházíš a kdy zamykáš doma. Podle toho nastav čas otázky i okno.", "Vyber dva lidi, kteří v tu hodinu zvednou telefon a nebývají spolu na stejném místě.", "Sepište si společně, kdo co udělá po upozornění a kdy se volá 112.", "Domluv si větu, která znamená „nemůžu mluvit“.", "Zvykni si odpovídat až za zamčenými dveřmi, nikdy ne cestou.", "Projdi si v simulaci večer s odpovědí i bez ní, nejlépe s oběma blízkými."]
@@ -261,10 +275,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -557,6 +571,118 @@ kind = "complete"
 kind_name = "Konec cyklu"
 node = "confirmed"
 text = "Mai odpověděla: cyklus se zavře a nikdo se nic nedozví."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-intimate-image-blackmail#editor"
+id = "defense-intimate-image-blackmail"
+persona = "Dominik (vymyšlená postava) je vydíraný intimními fotografiemi. Podepsaná žádost o pomoc upozorní jen jeho poradkyni. Plán nemá žádný dokument a nic nezveřejní. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Vydírání intimním obsahem: žádost o pomoc"
+
+[extra.templates.plan]
+id = "defense-intimate-image-blackmail"
+path = "fixtures/plans/defense-intimate-image-blackmail.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-intimate-image-blackmail.plan.json"
+
+[extra.templates.sim]
+path = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Dominikovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 3 dny. Běžná odpověď cyklus zavře, podepsaná žádost o pomoc vede k upozornění. Ticho samo nikomu nic neřekne."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav i ověřené ticho jsou pauza: plán se zastaví a čeká na Dominika nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Dominik odpověděl běžně: cyklus se zavře a nikdo se nic nedozví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-sos"
+text = "Po shodě dvou ze tří serverů dostane poradkyně soukromé upozornění, že Dominik žádá o pomoc a příčina není známá (simulace). Žádný obsah, nic se nezveřejní."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-risky-meeting#editor"
+id = "defense-risky-meeting"
+persona = "Kristýna (vymyšlená postava) se schází s cizím prodejcem v kavárně. Když do 3 hodin nepotvrdí návrat, dozví se kamarádka Olga jedinou větu: kontakt se ztratil a příčina není známá. Dnes jen v simulaci."
+status = "simulated"
+status_label = "simulováno"
+title = "Riziková schůzka"
+
+[extra.templates.plan]
+id = "defense-risky-meeting"
+path = "fixtures/plans/defense-risky-meeting.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-risky-meeting.plan.json"
+
+[extra.templates.sim]
+path = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Vzorový plán otevře cyklus každých 14 dní. Pro Kristýnu je důležitý ten první: začne v devět, kdy začíná schůzka."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Kristýně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 3 hodiny na odpověď kódem. Ticho platí, jen když aspoň jedna cesta k ní celou dobu prokazatelně fungovala."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Kristýnu nebo na novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Kristýna potvrdila návrat: cyklus se zavře a Olga se nic nedozví."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-sos"
+text = "Kristýna poslala podepsané SOS: po shodě dvou ze tří serverů vznikne simulovaná zpráva pro Olgu, že požádala o pomoc. Na konec okna se nečeká."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "notice-contact"
+text = "Kristýna se neozvala: po shodě dvou ze tří serverů dostane Olga simulovanou zprávu, že kontakt se nepodařilo navázat a příčina není známá."
 
 [extra.use_case]
 description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."

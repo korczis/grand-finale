@@ -79,6 +79,18 @@ label = "You stand down: nothing happens"
 n = 22
 offset = "+24d12h"
 
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 10
+offset = "+5h"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -310,6 +322,27 @@ code = "cancelled"
 path = "en/simulate/confidential-bundle-release/"
 text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
 
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "ignored · cancel.cycle_not_open · the principal's signed stand-down for cycle 0, which is closed already: the cycle stays as it closed"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The stand-down waits for the friends: alone it stops nothing"
+path = "en/simulate/forced-to-switch-protection-off/?step=10#s10"
+text = "10 · +5h · Stand-down for a cycle that is not running: it stops nothing"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -391,13 +424,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:514"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L514"
+text = "crates/gf-engine/src/eval.rs:683"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L683"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:936"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L936"
+text = "crates/gf-engine/src/eval.rs:1274"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1274"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -406,13 +439,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(r#""do": "cancel""#, "cancel.stand_down"),'
-text = "crates/gf-engine/tests/semantics.rs:845"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+text = "crates/gf-engine/tests/semantics.rs:847"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L847"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");'
-text = "crates/gf-engine/tests/semantics.rs:1388"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+text = "crates/gf-engine/tests/semantics.rs:1422"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1422"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -452,6 +485,11 @@ note = "steps: 6 (+2d)"
 path = "en/simulate/planned-absence/?step=6#s6"
 text = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 10 (+5h)"
+path = "en/simulate/forced-to-switch-protection-off/?step=10#s10"
+text = "Forced switch-off: a coerced stand-down is not enough"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -459,8 +497,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'Some((i, "ignored", "cancel.cycle_not_open".into(), said))'
-text = "crates/gf-engine/src/eval.rs:2474"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2474"
+text = "crates/gf-engine/src/eval.rs:3862"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3862"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -469,8 +507,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const RULE: &str = "cancel.cycle_not_open";'
-text = "crates/gf-engine/tests/semantics.rs:1361"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+text = "crates/gf-engine/tests/semantics.rs:1386"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1386"
 
 [[extra.detail.engine]]
 id = "cancel.after_effect"
@@ -490,8 +528,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2074"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2074"
+text = "crates/gf-engine/src/eval.rs:2724"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2724"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -500,8 +538,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.after_effect"));'
-text = "crates/gf-engine/tests/semantics.rs:1322"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+text = "crates/gf-engine/tests/semantics.rs:1347"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1347"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -513,6 +551,17 @@ lang = "en"
 note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
 text = "cancel-after-effect"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scenarios where it must not appear"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "After a signed duress reply the principal is made to send a signed stand-down. On the duress reply's track it counts only with two of three friends' confirmed contact; none come, so it waits for corroboration. Two friends attest that they cannot reach the principal, the quorum is met, and after the agreement and the 6-hour hold the colleague is asked to verify the change (simulated). The principal's own view shows a confirmed cycle."
+text = "defense-forced-disable"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forced-disable.scenario.json"
 
 [[extra.detail.engine]]
 id = "evidence.accepted.late_confirmation"
@@ -541,9 +590,14 @@ label = "Where the code names it"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
-code = """Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
-text = "crates/gf-engine/src/eval.rs:528"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L528"
+code = """return Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down".to_string())));"""
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'Some(Ok(("evidence.accepted.late_confirmation", detail)))'
+text = "crates/gf-engine/src/eval.rs:723"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L723"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -552,8 +606,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_confirmation",'
-text = "crates/gf-engine/tests/semantics.rs:848"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+text = "crates/gf-engine/tests/semantics.rs:850"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L850"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -613,8 +667,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn stand_down("
-text = "crates/gf-engine/src/eval.rs:506"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L506"
+text = "crates/gf-engine/src/eval.rs:674"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L674"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -648,28 +702,33 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:514"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L514"
+text = "crates/gf-engine/src/eval.rs:683"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L683"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/src/eval.rs:528"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L528"
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/src/eval.rs:723"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L723"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:936"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L936"
+text = "crates/gf-engine/src/eval.rs:1274"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1274"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/src/eval.rs:2074"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2074"
+text = "crates/gf-engine/src/eval.rs:2724"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2724"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:2474"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2474"
+text = "crates/gf-engine/src/eval.rs:3862"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3862"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -677,7 +736,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2545 · functions: 38"
+text = "lines: 3933 · functions: 56"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -687,8 +746,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
-text = "crates/gf-engine/tests/semantics.rs:1525"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+text = "crates/gf-engine/tests/semantics.rs:1561"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -726,28 +785,28 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:845"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+text = "crates/gf-engine/tests/semantics.rs:847"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L847"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:848"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+text = "crates/gf-engine/tests/semantics.rs:850"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L850"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/tests/semantics.rs:1322"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+text = "crates/gf-engine/tests/semantics.rs:1347"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1347"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/tests/semantics.rs:1361"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+text = "crates/gf-engine/tests/semantics.rs:1386"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1386"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:1388"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+text = "crates/gf-engine/tests/semantics.rs:1422"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1422"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -924,7 +983,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "en/simulate/confidential-bundle-release/?step=16#s16"
-text = "Nobody: the cycle is closed; the next comes on schedule (4×)"
+text = "Nobody: the cycle is closed; the next comes on schedule (5×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -967,6 +1026,12 @@ code = "cancel.cycle_not_open · the principal's signed stand-down for cycle 1, 
 note = "1×"
 path = "en/simulate/planned-absence/?step=6#s6"
 text = "A planned absence: a stand-down ahead is not enough · step 6"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "cancel.cycle_not_open · the principal's signed stand-down for cycle 0, which is closed already: the cycle stays as it closed"
+note = "1×"
+path = "en/simulate/forced-to-switch-protection-off/?step=10#s10"
+text = "Forced switch-off: a coerced stand-down is not enough · step 10"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1024,6 +1089,11 @@ note = "cycle 1 · +24d12h · step 22"
 path = "en/simulate/planned-absence/?step=22#s22"
 text = "A planned absence: a stand-down ahead is not enough · step 22"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +5h · step 10"
+path = "en/simulate/forced-to-switch-protection-off/?step=10#s10"
+text = "Forced switch-off: a coerced stand-down is not enough · step 10"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Glossary terms in this text"
@@ -1063,7 +1133,7 @@ label = "Rules that decided in the same runs"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 4"
 path = "en/rules/deliberate-confirmation/"
 text = "A deliberate confirmation closes the cycle"
 
@@ -1073,22 +1143,22 @@ path = "en/rules/unknown-is-not-silence/"
 text = "Unknown is not silence"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 5"
+note = "Steps in these runs: 7"
 path = "en/rules/friend-attestation/"
 text = "A friend attests under their own identity"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 3"
 path = "en/rules/friends-quorum/"
 text = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 2"
+note = "Steps in these runs: 3"
 path = "en/rules/node-agreement/"
 text = "Node agreement on the same state"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 8"
+note = "Steps in these runs: 10"
 path = "en/rules/policy-proposes-host-enforces/"
 text = "The policy proposes, the host enforces"
 
@@ -1144,7 +1214,7 @@ text = "Valid late reply: stand-down (1×)"
 code = "ignored · cancel.cycle_not_open"
 note = "ignored"
 path = "en/simulate/planned-absence/?step=6#s6"
-text = "Stand-down for a cycle that is not running: it stops nothing (1×)"
+text = "Stand-down for a cycle that is not running: it stops nothing (2×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1165,6 +1235,11 @@ text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
 code = "confirmed → cancelled"
 path = "en/simulate/planned-absence/"
 text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/forced-to-switch-protection-off/"
+text = "Forced switch-off: a coerced stand-down is not enough: The simulated effect ran; the plan has ended"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"
@@ -1209,7 +1284,7 @@ text = "Friends are asked (1×)"
 [[extra.detail.rows.trigger.facts.items]]
 note = "Opens every cycle on the recurrence it declares."
 path = "en/simulate/planned-absence/?step=6#s6"
-text = "The schedule (1×)"
+text = "The schedule (2×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1231,16 +1306,16 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 506
+line = 674
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L506"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L674"
 
 [extra.enforced.test]
-line = 1525
+line = 1561
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
 
 [[extra.examples]]
 changes = []
@@ -1414,6 +1489,18 @@ description = "Your signed stand-down, or a valid late reply, stops the cycle at
 id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
+
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.questions]]
 path = "en/faq/#late"
@@ -1592,6 +1679,97 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [extra.words]
 accepts = "Accepts"

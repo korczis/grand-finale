@@ -160,6 +160,234 @@ label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 7
 offset = "+1h32m"
 
+[[extra.applied]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+4d1h"
+
+[[extra.applied]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 8
+offset = "+3h"
+
+[[extra.applied]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 13
+offset = "+3h"
+
+[[extra.applied]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 21
+offset = "+3d4h"
+
+[[extra.applied]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+5h"
+
+[[extra.applied]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 8
+offset = "+1d1h"
+
+[[extra.applied]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+13h"
+
+[[extra.applied]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+10d2h"
+
+[[extra.applied]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+4d1h"
+
+[[extra.applied]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 9
+offset = "+7d1h"
+
+[[extra.applied]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 16
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 13
+offset = "+7d1h"
+
+[[extra.applied]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+2d1h"
+
+[[extra.applied]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+id = "provider-blocked"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.applied]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+10d2h"
+
+[[extra.applied]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
 [[extra.audiences]]
 description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
 id = "motorcycle-riders"
@@ -393,6 +621,48 @@ code = "effected"
 path = "simulace/predani-digitalniho-archivu/"
 text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
 
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-09T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Účinek připraven (simulovaně)"
+path = "simulace/vydirani/?step=19#s19"
+text = "19 · +4d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "simulace/vydirani/"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=16#s16"
+text = "16 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.applied.confidential-bundle.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -414,6 +684,90 @@ code = "cancelled"
 path = "simulace/predani-duverneho-balicku/"
 text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
 
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T11:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+text = "19 · +10d2h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-spravce-uschovy/"
+text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.cut-off.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cut-off.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-06T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/odriznuti-od-spojeni/?step=7#s7"
+text = "7 · +2d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.cut-off.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cut-off.facts.items]]
+code = "effected"
+path = "simulace/odriznuti-od-spojeni/"
+text = "Odříznutí od spojení: výpadek není ticho: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/zadrzeni/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "simulace/zadrzeni/"
+text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T13:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Účinek připraven (simulovaně)"
+path = "simulace/odpoved-pod-natlakem/?step=13#s13"
+text = "13 · +3h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.duress-reply.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.duress-reply.facts.items]]
+code = "confirmed"
+path = "simulace/odpoved-pod-natlakem/"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+
 [[extra.detail.applied.evening-walk.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -434,6 +788,111 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "effected"
 path = "simulace/vecerni-cesta-domu/"
 text = "Večerní cesta domů: jedno upozornění a nic víc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-zniceni-dukazu/"
+text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-07T19:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Účinek připraven (simulovaně)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=21#s21"
+text = "21 · +3d4h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-11T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/podvrzene-ujisteni/?step=13#s13"
+text = "13 · +7d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "effected"
+path = "simulace/podvrzene-ujisteni/"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.intimate-image-blackmail.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.intimate-image-blackmail.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T12:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/vydirani-intimnim-obsahem/?step=8#s8"
+text = "8 · +3h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.intimate-image-blackmail.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.intimate-image-blackmail.facts.items]]
+code = "effected"
+path = "simulace/vydirani-intimnim-obsahem/"
+text = "Vydírání intimním obsahem: jen žádost o pomoc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/novinar-pod-tlakem/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "simulace/novinar-pod-tlakem/"
+text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl, plán skončil"
 
 [[extra.detail.applied.maintainer-handover.facts]]
 id = "steps"
@@ -510,6 +969,27 @@ code = "confirmed → cancelled"
 path = "simulace/planovana-nepritomnost/"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
 
+[[extra.detail.applied.provider-blocked.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/blokace-poskytovatele/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "effected"
+path = "simulace/blokace-poskytovatele/"
+text = "Blokace poskytovatele: když předání selže: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.applied.recovery-after-outage.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -564,6 +1044,153 @@ code = "effected"
 path = "simulace/po-jizde-se-neozval/"
 text = "Po jízdě na motorce se neozval: Simulované upozornění proběhlo, plán skončil"
 
+[[extra.detail.applied.risky-meeting.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.risky-meeting.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T14:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/riskantni-schuzka/?step=7#s7"
+text = "7 · +5h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.risky-meeting.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.risky-meeting.facts.items]]
+code = "effected"
+path = "simulace/riskantni-schuzka/"
+text = "Riziková schůzka: když se po ní neozveš: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.safe-departure.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.safe-departure.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-04T22:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/bezpecny-odchod/?step=7#s7"
+text = "7 · +13h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.safe-departure.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.safe-departure.facts.items]]
+code = "effected"
+path = "simulace/bezpecny-odchod/"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.seized-phone.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.seized-phone.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-11T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/?step=9#s9"
+text = "9 · +7d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.seized-phone.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.seized-phone.facts.items]]
+code = "effected"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+text = "Zabavený telefon: jeho klíč už nic neuklidní: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.stalking.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.stalking.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-05T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Účinek připraven (simulovaně)"
+path = "simulace/pronasledovani/?step=8#s8"
+text = "8 · +1d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.stalking.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.stalking.facts.items]]
+code = "effected"
+path = "simulace/pronasledovani/"
+text = "Pronásledování: žádost o pomoc a deník u tebe: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/docasne-zastoupeni/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.temporary-delegation.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.temporary-delegation.facts.items]]
+code = "effected"
+path = "simulace/docasne-zastoupeni/"
+text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-08T22:00:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Účinek připraven (simulovaně)"
+path = "simulace/ohrozena-svedkyne/?step=19#s19"
+text = "19 · +4d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "simulace/ohrozena-svedkyne/"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-16T11:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Účinek připraven (simulovaně)"
+path = "simulace/oznamovatel/?step=19#s19"
+text = "19 · +10d2h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "simulace/oznamovatel/"
+text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.engine]]
 id = "coordination.agreed"
 
@@ -615,6 +1242,101 @@ note = "kroky: 7 (+1h32m)"
 path = "simulace/vecerni-cesta-domu/?step=7#s7"
 text = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 19 (+4d1h)"
+path = "simulace/vydirani/?step=19#s19"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+3h)"
+path = "simulace/vydirani-intimnim-obsahem/?step=8#s8"
+text = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 13 (+3h)"
+path = "simulace/odpoved-pod-natlakem/?step=13#s13"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 21 (+3d4h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=21#s21"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+5h)"
+path = "simulace/riskantni-schuzka/?step=7#s7"
+text = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/zadrzeni/?step=15#s15"
+text = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+1d1h)"
+path = "simulace/pronasledovani/?step=8#s8"
+text = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+13h)"
+path = "simulace/bezpecny-odchod/?step=7#s7"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/novinar-pod-tlakem/?step=15#s15"
+text = "Novinář pod tlakem: text pro editorku"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 19 (+10d2h)"
+path = "simulace/oznamovatel/?step=19#s19"
+text = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/natlak-na-zniceni-dukazu/?step=15#s15"
+text = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 19 (+4d1h)"
+path = "simulace/ohrozena-svedkyne/?step=19#s19"
+text = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 9 (+7d1h)"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/?step=9#s9"
+text = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 16 (+10d1h)"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=16#s16"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 13 (+7d1h)"
+path = "simulace/podvrzene-ujisteni/?step=13#s13"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+2d1h)"
+path = "simulace/odriznuti-od-spojeni/?step=7#s7"
+text = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/blokace-poskytovatele/?step=15#s15"
+text = "Blokace poskytovatele: když předání selže"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 19 (+10d2h)"
+path = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+text = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/docasne-zastoupeni/?step=15#s15"
+text = "Dočasné zastoupení: pokyny s koncem platnosti"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -622,8 +1344,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.agreed",'
-text = "crates/gf-engine/src/eval.rs:1990"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1990"
+text = "crates/gf-engine/src/eval.rs:2553"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2553"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -632,8 +1354,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"coordination.agreed"));'
-text = "crates/gf-engine/tests/semantics.rs:2059"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
+text = "crates/gf-engine/tests/semantics.rs:2180"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2180"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -645,6 +1367,66 @@ lang = "en"
 note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
 text = "cancel-during-hold"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A day into the window the principal signs the reply agreed for duress on the signature channel (a code could be computed by whoever holds the plan, so a duress reply counts only as a signature). The principal's own device then shows what a confirmation shows: the cycle closes confirmed and the next challenge will come. Apart from that view, the reply's track asks the friends; two attest that they cannot reach the principal, the quorum is met, the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published, and no other route of this plan hands anything over."
+text = "defense-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal revokes node A, whose operator is under pressure. After verified silence and two attestations, nodes B and C agree and after the hold the archive goes to the trusted colleague (simulated). Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the nodes agree and the hold passes: the limited instructions go to the lawyer (simulated)."
+text = "defense-detention"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Two hours in, the principal signs the reply agreed for duress. Half an hour later a signed ordinary check-in arrives. On the duress reply's track it is a stand-down, and this plan's stand-down needs two friends' confirmed contact; without them it is recorded as awaiting corroboration and the private notice goes to the sister and the flatmate (simulated). The principal's own view closes the cycle confirmed, as after any check-in."
+text = "defense-duress-reply"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the 72-hour hold the pinned archive goes to the custodian (simulated)."
+text = "defense-evidence-destruction"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "After a signed duress reply the principal is made to send a signed stand-down. On the duress reply's track it counts only with two of three friends' confirmed contact; none come, so it waits for corroboration. Two friends attest that they cannot reach the principal, the quorum is met, and after the agreement and the 6-hour hold the colleague is asked to verify the change (simulated). The principal's own view shows a confirmed cycle."
+text = "defense-forced-disable"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forced-disable.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Two hours in, the principal signs a request for help. Once two of three nodes agree, a private notice goes to the specialist counsel (simulated). No document exists in this plan and nothing can be published."
+text = "defense-intimate-image-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-intimate-image-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The text-message channel is verified healthy for the whole three hours and the principal does not check in. Two nodes agree and the companion gets a private notice that contact is lost and the cause is unknown (simulated)."
+text = "defense-risky-meeting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-risky-meeting.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the hold the colleague is told the bounded instructions and their expiry (simulated)."
+text = "defense-temporary-delegation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-temporary-delegation.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact. Complete revocation data covers their attestations and later the nodes' acknowledgments, so the agreement stands and after the 48-hour hold the bundle goes to the counsel (simulated)."
+text = "defense-whistleblower"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-whistleblower.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -682,6 +1464,35 @@ note = "Every channel is verified healthy for the whole window, nobody confirms,
 text = "silent-release"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scénáře, kde se objevit nesmí"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over."
+text = "defense-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over. Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both attestations of no contact are signed with another key. They are refused, the friends' time ends without a verified quorum and the plan pauses: nothing is released, no delivery is attempted and the fallback is never used."
+text = "defense-provider-blocked-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-provider-blocked-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same silence, but every node is unreachable in both rounds. No round agrees and the plan pauses; the colleague is told nothing."
+text = "defense-temporary-delegation-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-temporary-delegation-refused.scenario.json"
+
 [[extra.detail.engine]]
 id = "coordination.disagreement"
 
@@ -710,8 +1521,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1894"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1894"
+text = "crates/gf-engine/src/eval.rs:2436"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2436"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -720,8 +1531,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'let dispute = at(&full.trace, "coordination.disagreement").remove(0);'
-text = "crates/gf-engine/tests/semantics.rs:1750"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1750"
+text = "crates/gf-engine/tests/semantics.rs:1871"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1871"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -767,8 +1578,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.round_failed",'
-text = "crates/gf-engine/src/eval.rs:1952"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1952"
+text = "crates/gf-engine/src/eval.rs:2515"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2515"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -777,13 +1588,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'at(&full.trace, "coordination.round_failed"),'
-text = "crates/gf-engine/tests/semantics.rs:1743"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1743"
+text = "crates/gf-engine/tests/semantics.rs:1864"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1864"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(at(&t, "coordination.round_failed").is_empty());'
-text = "crates/gf-engine/tests/semantics.rs:1763"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1763"
+text = "crates/gf-engine/tests/semantics.rs:1884"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1884"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -830,8 +1641,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.pause",'
-text = "crates/gf-engine/src/eval.rs:1969"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1969"
+text = "crates/gf-engine/src/eval.rs:2532"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2532"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -840,13 +1651,25 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(at(&full.trace, "coordination.pause"), [deadline(1)]);'
-text = "crates/gf-engine/tests/semantics.rs:1746"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1746"
+text = "crates/gf-engine/tests/semantics.rs:1867"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1867"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scénáře, které ho očekávají"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over. Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same silence, but every node is unreachable in both rounds. No round agrees and the plan pauses; the colleague is told nothing."
+text = "defense-temporary-delegation-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-temporary-delegation-refused.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -893,8 +1716,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn action("
-text = "crates/gf-engine/src/eval.rs:1733"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1733"
+text = "crates/gf-engine/src/eval.rs:2141"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2141"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -903,23 +1726,23 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.disagreement"
-text = "crates/gf-engine/src/eval.rs:1894"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1894"
+text = "crates/gf-engine/src/eval.rs:2436"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2436"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/src/eval.rs:1952"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1952"
+text = "crates/gf-engine/src/eval.rs:2515"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2515"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.pause"
-text = "crates/gf-engine/src/eval.rs:1969"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1969"
+text = "crates/gf-engine/src/eval.rs:2532"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2532"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.agreed"
-text = "crates/gf-engine/src/eval.rs:1990"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1990"
+text = "crates/gf-engine/src/eval.rs:2553"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2553"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -927,7 +1750,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2545 · funkcí: 38"
+text = "řádků: 3933 · funkcí: 56"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -951,28 +1774,28 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/tests/semantics.rs:1743"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1743"
+text = "crates/gf-engine/tests/semantics.rs:1864"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1864"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.pause"
-text = "crates/gf-engine/tests/semantics.rs:1746"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1746"
+text = "crates/gf-engine/tests/semantics.rs:1867"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1867"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.disagreement"
-text = "crates/gf-engine/tests/semantics.rs:1750"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1750"
+text = "crates/gf-engine/tests/semantics.rs:1871"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1871"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/tests/semantics.rs:1763"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1763"
+text = "crates/gf-engine/tests/semantics.rs:1884"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1884"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.agreed"
-text = "crates/gf-engine/tests/semantics.rs:2059"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
+text = "crates/gf-engine/tests/semantics.rs:2180"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2180"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1151,11 +1974,11 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/po-jizde-se-neozval/?step=7#s7"
-text = "Nikdo: účinek proběhl a historie se nepřepisuje (2×)"
+text = "Nikdo: účinek proběhl a historie se nepřepisuje (9×)"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/predani-digitalniho-archivu/?step=15#s15"
-text = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) (5×)"
+text = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) (13×)"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
@@ -1164,6 +1987,10 @@ text = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo poz
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
 text = "Jen ty, novou autorizovanou revizí plánu (2×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/vydirani/?step=19#s19"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (4×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -1197,7 +2024,7 @@ text = "Po jízdě na motorce se neozval · krok 7"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
-note = "2×"
+note = "7×"
 path = "simulace/predani-digitalniho-archivu/?step=15#s15"
 text = "Předání digitálního archivu určenému příjemci · krok 15"
 
@@ -1239,7 +2066,7 @@ text = "Nedosažená shoda serverů vede na pauzu · krok 18"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
-note = "1×"
+note = "2×"
 path = "simulace/predani-projektu-nastupci/?step=15#s15"
 text = "Předání projektu jmenovanému nástupci · krok 15"
 
@@ -1254,6 +2081,78 @@ code = "coordination.agreed · coordinators agree; hold until 2027-03-06T00:02:0
 note = "1×"
 path = "simulace/vecerni-cesta-domu/?step=7#s7"
 text = "Večerní cesta domů: jedno upozornění a nic víc · krok 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-09T10:00:00Z"
+note = "1×"
+path = "simulace/vydirani/?step=19#s19"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka · krok 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T12:00:00Z"
+note = "1×"
+path = "simulace/vydirani-intimnim-obsahem/?step=8#s8"
+text = "Vydírání intimním obsahem: jen žádost o pomoc · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T13:00:00Z"
+note = "1×"
+path = "simulace/odpoved-pod-natlakem/?step=13#s13"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení · krok 13"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-07T19:00:00Z"
+note = "1×"
+path = "simulace/vynucene-vypnuti-ochrany/?step=21#s21"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T14:00:00Z"
+note = "1×"
+path = "simulace/riskantni-schuzka/?step=7#s7"
+text = "Riziková schůzka: když se po ní neozveš · krok 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-05T10:00:00Z"
+note = "1×"
+path = "simulace/pronasledovani/?step=8#s8"
+text = "Pronásledování: žádost o pomoc a deník u tebe · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-04T22:00:00Z"
+note = "1×"
+path = "simulace/bezpecny-odchod/?step=7#s7"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci · krok 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-16T11:00:00Z"
+note = "1×"
+path = "simulace/oznamovatel/?step=19#s19"
+text = "Oznamovatel: jeden balík nezávislému advokátovi · krok 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-08T22:00:00Z"
+note = "1×"
+path = "simulace/ohrozena-svedkyne/?step=19#s19"
+text = "Ohrožená svědkyně: výpověď advokátovi · krok 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-11T10:00:00Z"
+note = "2×"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/?step=9#s9"
+text = "Zabavený telefon: jeho klíč už nic neuklidní · krok 9"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-06T10:00:00Z"
+note = "1×"
+path = "simulace/odriznuti-od-spojeni/?step=7#s7"
+text = "Odříznutí od spojení: výpadek není ticho · krok 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-15T11:00:00Z"
+note = "1×"
+path = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+text = "Nátlak na správce úschovy: práh se nesnižuje · krok 19"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1339,6 +2238,101 @@ note = "cyklus 0 · +1h32m · krok 7"
 path = "simulace/vecerni-cesta-domu/?step=7#s7"
 text = "Večerní cesta domů: jedno upozornění a nic víc · krok 7"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +4d1h · krok 19"
+path = "simulace/vydirani/?step=19#s19"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka · krok 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h · krok 8"
+path = "simulace/vydirani-intimnim-obsahem/?step=8#s8"
+text = "Vydírání intimním obsahem: jen žádost o pomoc · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h · krok 13"
+path = "simulace/odpoved-pod-natlakem/?step=13#s13"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení · krok 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3d4h · krok 21"
+path = "simulace/vynucene-vypnuti-ochrany/?step=21#s21"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +5h · krok 7"
+path = "simulace/riskantni-schuzka/?step=7#s7"
+text = "Riziková schůzka: když se po ní neozveš · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/zadrzeni/?step=15#s15"
+text = "Zadržení: omezené pokyny pro advokáta · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d1h · krok 8"
+path = "simulace/pronasledovani/?step=8#s8"
+text = "Pronásledování: žádost o pomoc a deník u tebe · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +13h · krok 7"
+path = "simulace/bezpecny-odchod/?step=7#s7"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/novinar-pod-tlakem/?step=15#s15"
+text = "Novinář pod tlakem: text pro editorku · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d2h · krok 19"
+path = "simulace/oznamovatel/?step=19#s19"
+text = "Oznamovatel: jeden balík nezávislému advokátovi · krok 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/natlak-na-zniceni-dukazu/?step=15#s15"
+text = "Nátlak na zničení důkazů: archiv v úschově · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +4d1h · krok 19"
+path = "simulace/ohrozena-svedkyne/?step=19#s19"
+text = "Ohrožená svědkyně: výpověď advokátovi · krok 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d1h · krok 9"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/?step=9#s9"
+text = "Zabavený telefon: jeho klíč už nic neuklidní · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 16"
+path = "simulace/rizikovy-duveryhodny-kontakt/?step=16#s16"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží · krok 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d1h · krok 13"
+path = "simulace/podvrzene-ujisteni/?step=13#s13"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d1h · krok 7"
+path = "simulace/odriznuti-od-spojeni/?step=7#s7"
+text = "Odříznutí od spojení: výpadek není ticho · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/blokace-poskytovatele/?step=15#s15"
+text = "Blokace poskytovatele: když předání selže · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d2h · krok 19"
+path = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+text = "Nátlak na správce úschovy: práh se nesnižuje · krok 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/docasne-zastoupeni/?step=15#s15"
+text = "Dočasné zastoupení: pokyny s koncem platnosti · krok 15"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Pojmy ze slovníku v tomto textu"
@@ -1364,37 +2358,42 @@ label = "Pravidla, která rozhodla ve stejných bězích"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 10"
 path = "pravidla/vedome-potvrzeni/"
 text = "Vědomé potvrzení uzavře cyklus"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 8"
+note = "Kroků v těchto bězích: 5"
+path = "pravidla/vazba-dukazu/"
+text = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 21"
 path = "pravidla/neznamy-stav/"
 text = "Neznámý stav není mlčení"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 12"
+note = "Kroků v těchto bězích: 34"
 path = "pravidla/atestace-pritele/"
 text = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 6"
+note = "Kroků v těchto bězích: 17"
 path = "pravidla/shoda-pratel/"
 text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 3"
+note = "Kroků v těchto bězích: 4"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 text = "Ochranná lhůta a odvolání"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 3"
+note = "Kroků v těchto bězích: 12"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 text = "Bezpečná cesta k účinku"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 18"
+note = "Kroků v těchto bězích: 48"
 path = "pravidla/politika-navrhuje/"
 text = "Politika navrhuje, hostitel rozhoduje"
 
@@ -1417,7 +2416,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "outcome · coordination.agreed"
 note = "výsledek"
 path = "simulace/po-jizde-se-neozval/?step=7#s7"
-text = "Servery plánu se shodly, běží ochranná lhůta (7×)"
+text = "Servery plánu se shodly, běží ochranná lhůta (26×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · coordination.disagreement"
@@ -1482,6 +2481,101 @@ code = "effected"
 path = "simulace/vecerni-cesta-domu/"
 text = "Večerní cesta domů: jedno upozornění a nic víc: Simulované upozornění proběhlo, plán skončil"
 
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vydirani/"
+text = "Vydírání: odpověď pro nátlak a balík pro právníka: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/vydirani-intimnim-obsahem/"
+text = "Vydírání intimním obsahem: jen žádost o pomoc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/odpoved-pod-natlakem/"
+text = "Odpověď pod nátlakem: telefon ukáže potvrzení: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/riskantni-schuzka/"
+text = "Riziková schůzka: když se po ní neozveš: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/zadrzeni/"
+text = "Zadržení: omezené pokyny pro advokáta: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/pronasledovani/"
+text = "Pronásledování: žádost o pomoc a deník u tebe: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/bezpecny-odchod/"
+text = "Bezpečný odchod: smluvený bod a dva pomocníci: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/novinar-pod-tlakem/"
+text = "Novinář pod tlakem: text pro editorku: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/oznamovatel/"
+text = "Oznamovatel: jeden balík nezávislému advokátovi: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-zniceni-dukazu/"
+text = "Nátlak na zničení důkazů: archiv v úschově: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/ohrozena-svedkyne/"
+text = "Ohrožená svědkyně: výpověď advokátovi: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+text = "Zabavený telefon: jeho klíč už nic neuklidní: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+text = "Rizikový kontakt: odvolaný podpis práh nesníží: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/podvrzene-ujisteni/"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/odriznuti-od-spojeni/"
+text = "Odříznutí od spojení: výpadek není ticho: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/blokace-poskytovatele/"
+text = "Blokace poskytovatele: když předání selže: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/natlak-na-spravce-uschovy/"
+text = "Nátlak na správce úschovy: práh se nesnižuje: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/docasne-zastoupeni/"
+text = "Dočasné zastoupení: pokyny s koncem platnosti: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.rows.result.facts]]
 id = "terms"
 label = "Pojmy ze slovníku v tomto textu"
@@ -1514,7 +2608,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "notice-contact"
 note = "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě."
 path = "simulace/po-jizde-se-neozval/?step=7#s7"
-text = "Předem schválený účinek (12×)"
+text = "Předem schválený účinek (31×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1536,10 +2630,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1733
+line = 2141
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1733"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2141"
 
 [extra.enforced.test]
 line = 60
@@ -1826,6 +2920,97 @@ id = "evening-walk"
 path = "scenare/vecerni-cesta-domu/"
 sim = "simulace/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.use_cases]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.use_cases]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.use_cases]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+id = "provider-blocked"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [extra.words]
 accepts = "Přijme"

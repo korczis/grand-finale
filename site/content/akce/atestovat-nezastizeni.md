@@ -126,6 +126,10 @@ id = "confirm-check-in"
 path = "akce/potvrdit-vyzvu/"
 title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
 
+[[extra.read_in]]
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

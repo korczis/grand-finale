@@ -1,0 +1,67 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-evidence-destruction",
+  "title": "Verified silence releases the pinned archive after a 72-hour hold",
+  "summary": "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the 72-hour hold the pinned archive goes to the custodian (simulated).",
+  "plan": "defense-evidence-destruction",
+  "until": "14d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "quorum.met",
+      "coordination.agreed",
+      "effect.simulated_release",
+      "effect.acknowledged"
+    ]
+  },
+  "delivery": "acknowledged"
+}

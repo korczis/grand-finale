@@ -440,8 +440,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
 family = "release"
 group = "messages"
@@ -454,10 +454,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení týmu"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

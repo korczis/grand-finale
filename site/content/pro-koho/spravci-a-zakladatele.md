@@ -43,6 +43,13 @@ path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
+[[extra.also]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
 [extra.article]
 characters = 7727
 checklist = ["Vypiš všechna místa, kde máš práva jen ty: repozitář, registr, doména, nasazení, platby.", "Zeptej se nástupce, jestli to chce dělat, a ověř si s ním jeho účet osobně.", "Vyber strážce tak, aby tě aspoň jeden znal i mimo projekt a žádný z nich nebyl nástupce.", "Napiš předávací postup bez hesel a nech podle něj někoho připravit zkušební vydání.", "Nastav nástupce a druhého vlastníka přímo tam, kde projekt žije.", "Přidej do projektu větu o tom, že předání má pravidla a žádost v diskusi na ně nestačí."]
@@ -681,6 +688,83 @@ kind = "complete"
 kind_name = "Konec cyklu"
 node = "missed"
 text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
+
+[[extra.templates]]
+editor = "simulace/?template=defense-account-takeover#editor"
+id = "defense-account-takeover"
+persona = "Leoš (vymyšlená postava) se stará o knihovnu otevřeného kódu a bojí se převzetí e-mailu. Plán proto chce odpovědi dvěma různými cestami. Jedna převzatá cesta cyklus nezavře."
+status = "simulated"
+status_label = "simulováno"
+title = "Převzatý účet"
+
+[extra.templates.plan]
+id = "defense-account-takeover"
+path = "fixtures/plans/defense-account-takeover.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-account-takeover.plan.json"
+
+[extra.templates.sim]
+path = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Leošovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má 7 dní a potřebuje dvě platné odpovědi, každou jinou cestou. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Jeho pravidlo rozhodne: zeptat se přátel, zkusit to znovu v dalším cyklu, nebo předat člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení (jen v simulaci) a mají na ni 3 dny. Jeden podpis „zastihl jsem ho“ cyklus zavře."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Kvórum: dva ze tří musí podepsat, že Leoše nezastihli. Bez toho plán nic nepředá."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Leoše nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Leoš odpověděl dvěma cestami, nebo ho přítel prokazatelně zastihl: cyklus se zavře."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Zmeškaný cyklus bez dalšího kroku: plán to zkusí znovu v dalším cyklu."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Teprve po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostane právník omezený balík podkladů (simulace). Leošovo podepsané odvolání v lhůtě vyhraje."
 
 [extra.use_case]
 description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."

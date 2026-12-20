@@ -1,0 +1,252 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "Signed SOS verified",
+      "id": "step-3:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "SOS: a private notice only"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Stalking: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "SOS: a private notice only"
+    },
+    {
+      "from": "window",
+      "from_label": "SOS: a private notice only",
+      "id": "window:notice-sos",
+      "outcome": "+1d",
+      "to": "notice-sos",
+      "to_label": "A node-agreement round opens"
+    },
+    {
+      "from": "step-6",
+      "from_label": "Server A: A node acknowledges the same state",
+      "id": "step-6:notice-sos.2",
+      "outcome": "+1d1h",
+      "to": "notice-sos.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-7",
+      "from_label": "Server B: A node acknowledges the same state",
+      "id": "step-7:notice-sos.2",
+      "outcome": "+1d1h",
+      "to": "notice-sos.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-sos",
+      "from_label": "A node-agreement round opens",
+      "id": "notice-sos:notice-sos.2",
+      "outcome": "+1d1h",
+      "to": "notice-sos.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-sos.2",
+      "from_label": "The plan's nodes agree; the hold runs",
+      "id": "notice-sos.2:notice-sos.3",
+      "outcome": "+1d1h",
+      "to": "notice-sos.3",
+      "to_label": "Effect prepared (simulated)"
+    },
+    {
+      "from": "notice-sos.3",
+      "from_label": "Effect prepared (simulated)",
+      "id": "notice-sos.3:notice-sos.4",
+      "outcome": "+1d1h",
+      "to": "notice-sos.4",
+      "to_label": "A safety notice (simulated): the sister"
+    },
+    {
+      "from": "notice-sos.4",
+      "from_label": "A safety notice (simulated): the sister",
+      "id": "notice-sos.4:notice-sos.5",
+      "outcome": "+1d1h",
+      "to": "notice-sos.5",
+      "to_label": "Delivery started (simulated)"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Stalking: Challenge issued (simulated)",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Stalking: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Signed SOS verified",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Signed SOS verified",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "SOS: a private notice only",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "SOS: a private notice only",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos",
+      "kind": "component",
+      "kind_name": "Servers are asked",
+      "kind_text": "The plan's servers confirm whether they see the same state. Without their agreement nothing happens.",
+      "label": "A node-agreement round opens",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A node-agreement round opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-sos",
+      "id": "step-6",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server A: A node acknowledges the same state",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server A: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-sos",
+      "id": "step-7",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server B: A node acknowledges the same state",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server B: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.2",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The plan's nodes agree; the hold runs",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan's nodes agree; the hold runs",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.3",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Effect prepared (simulated)",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Effect prepared (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.4",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "A safety notice (simulated): the sister",
+      "outcomes": [
+        "+1d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A safety notice (simulated): the sister",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos.5",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Delivery started (simulated)",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Delivery started (simulated)",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-stalking",
+  "schema": "grand-finale.graph/v1"
+}

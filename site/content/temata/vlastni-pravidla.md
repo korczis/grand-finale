@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 99
+count = 118
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -299,6 +299,61 @@ path = "simulace/planovana-nepritomnost/"
 title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.items]]
+description = "Vydírání: odpověď pro nátlak a balík pro právníka: počet kroků 23, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vydirani/"
+title = "Simulace: Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.groups.items]]
+description = "Vynucené vypnutí: odvolání nezastaví ověření: počet kroků 25, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vynucene-vypnuti-ochrany/"
+title = "Simulace: Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.groups.items]]
+description = "Zadržení: omezené pokyny pro advokáta: počet kroků 18, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/zadrzeni/"
+title = "Simulace: Zadržení: omezené pokyny pro advokáta"
+
+[[extra.groups.items]]
+description = "Novinář pod tlakem: text pro editorku: počet kroků 19, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/novinar-pod-tlakem/"
+title = "Simulace: Novinář pod tlakem: text pro editorku"
+
+[[extra.groups.items]]
+description = "Oznamovatel: jeden balík nezávislému advokátovi: počet kroků 23, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/oznamovatel/"
+title = "Simulace: Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.groups.items]]
+description = "Nátlak na zničení důkazů: archiv v úschově: počet kroků 19, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/natlak-na-zniceni-dukazu/"
+title = "Simulace: Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.groups.items]]
+description = "Ohrožená svědkyně: výpověď advokátovi: počet kroků 24, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/ohrozena-svedkyne/"
+title = "Simulace: Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.groups.items]]
+description = "Rizikový kontakt: odvolaný podpis práh nesníží: počet kroků 19, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Simulace: Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.groups.items]]
+description = "Blokace poskytovatele: když předání selže: počet kroků 21, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/blokace-poskytovatele/"
+title = "Simulace: Blokace poskytovatele: když předání selže"
+
+[[extra.groups.items]]
+description = "Nátlak na správce úschovy: práh se nesnižuje: počet kroků 22, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/natlak-na-spravce-uschovy/"
+title = "Simulace: Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.groups.items]]
+description = "Dočasné zastoupení: pokyny s koncem platnosti: počet kroků 18, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/docasne-zastoupeni/"
+title = "Simulace: Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.groups.items]]
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
@@ -351,6 +406,36 @@ title = "Předání projektu jmenovanému nástupci"
 description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.items]]
+description = "Když Radek mlčí na ověřených cestách a dva přátelé to podepíšou, dostane hotový text editorka a právník. Zdroje nedostane nikdo."
+path = "scenare/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.groups.items]]
+description = "Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen po ověřeném tichu, dvou podpisech a kontrole odvolaných klíčů."
+path = "scenare/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.groups.items]]
+description = "Šimon uloží podepsanou verzi záznamů měření. Správce úschovy ji dostane jen po ověřeném tichu, dvou podpisech a lhůtě 72 hodin."
+path = "scenare/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.groups.items]]
+description = "Když dopravce nahlásí, že předání selhalo, plán nic neopakuje naslepo. Pošle jen to, co Radmila předem podepsala jako zálohu: tutéž složku jen právničce."
+path = "scenare/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.groups.items]]
+description = "Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních."
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.groups.items]]
+description = "Když se Teodora prokazatelně neozve, kolegyně Iveta dostane jednu zprávu s ohraničenými pokyny na 14 dní a s tím, kdy skončí. Plán jí nedává žádný přístup ani pravomoc."
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.groups]]
 at = "funkce/"
@@ -493,6 +578,11 @@ path = "konektory/predani/co-dela/"
 title = "Co dělá · Konektory předání"
 
 [[extra.groups.items]]
+description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/co-dela/upozorneni/"
+title = "Co dělá: upozornění · Konektory předání"
+
+[[extra.groups.items]]
 description = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 12."
 path = "konektory/predani/co-dela/soukrome-doruceni/"
 title = "Co dělá: soukromé doručení · Konektory předání"
@@ -528,7 +618,12 @@ path = "konektory/predani/stav/navrzeno/"
 title = "Stav: navrženo · Konektory předání"
 
 [[extra.groups.items]]
-description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 3."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/stav/popsano/"
+title = "Stav: popsáno · Konektory předání"
+
+[[extra.groups.items]]
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 8."
 path = "konektory/predani/stav/simulovano/"
 title = "Stav: simulováno · Konektory předání"
 

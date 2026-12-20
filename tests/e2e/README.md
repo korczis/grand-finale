@@ -25,6 +25,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage, so the gate judges this run only, and its copy of the live site. |
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [csp.spec.mjs](csp.spec.mjs) | Every page carries its own Content-Security-Policy (I0495). |
+| [defense.spec.mjs](defense.spec.mjs) | The defensive family D01-D20 (ADR 0019, xtask/src/defense.rs, gf/parts/defense.html): every use case page that carries a defense block shows it at a phone, a tablet and two desktop widths, in light and dark: its code, its honest status (simulated, derived from the engine and the adapter registry), its editorial photograph loaded in the manifest's crop, a duress reply's sealed track with what the person's device shows beside where the track ends and the limit that the reply is not undetectable, the pinned runs, and no sideways scroll. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
 | [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |

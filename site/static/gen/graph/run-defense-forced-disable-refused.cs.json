@@ -1,0 +1,100 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "Fax: kanál, kterým výzva nešla",
+      "id": "step-3:window",
+      "outcome": "+3h",
+      "to": "window",
+      "to_label": "Neznámý stav: pozorování neúplné"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Vynucené vypnutí ochrany: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+7d1h",
+      "to": "window",
+      "to_label": "Neznámý stav: pozorování neúplné"
+    },
+    {
+      "from": "window",
+      "from_label": "Neznámý stav: pozorování neúplné",
+      "id": "window:review",
+      "outcome": "+7d1h",
+      "to": "review",
+      "to_label": "Plán pozastaven"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Vynucené vypnutí ochrany: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vynucené vypnutí ochrany: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "threat",
+      "kind_name": "Odmítnuto",
+      "kind_text": "Důkaz, který neprošel kontrolou. Nic nemění.",
+      "label": "Fax: kanál, kterým výzva nešla",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Fax: kanál, kterým výzva nešla",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Neznámý stav: pozorování neúplné",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Neznámý stav: pozorování neúplné",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Plán pozastaven",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Plán pozastaven",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-forced-disable-refused",
+  "schema": "grand-finale.graph/v1"
+}

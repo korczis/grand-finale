@@ -121,6 +121,14 @@ path = "en/use-cases/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.read_in]]
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.read_in]]
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

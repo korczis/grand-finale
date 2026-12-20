@@ -238,6 +238,147 @@ cs = "Invariant R1 odmítl akci"
 en = "Invariant R1 refused the action"
 
 [[label]]
+id = "sos.verified"
+cs = "Podepsané SOS ověřeno"
+en = "Signed SOS verified"
+
+[[label]]
+id = "window.sos"
+cs = "SOS: jen soukromé upozornění"
+en = "SOS: a private notice only"
+
+[[label]]
+id = "evidence.accepted.duress_reply"
+cs = "Domluvená odpověď pod nátlakem přijata"
+en = "The reply agreed for duress accepted"
+
+[[label]]
+id = "window.duress"
+cs = "Odpověď pod nátlakem: jen soukromá pomoc"
+en = "Reply under duress: private help only"
+
+[[label]]
+id = "corroboration.requested"
+cs = "Odvolání bude potřebovat potvrzení přátel (simulovaně)"
+en = "A stand-down will need the friends' confirmation (simulated)"
+
+[[label]]
+id = "cancel.awaiting_corroboration"
+cs = "Odvolání čeká na potvrzení přátel: samo nic nezastaví"
+en = "The stand-down waits for the friends: alone it stops nothing"
+
+[[label]]
+id = "cancel.corroborated"
+cs = "Odvolání potvrzené přáteli: nic se nestane"
+en = "Stand-down confirmed by the friends: nothing happens"
+
+[[label]]
+id = "cancel.corroboration_impossible"
+cs = "Odvolání už nemá kdo potvrdit: pauza"
+en = "Nobody left to confirm the stand-down: pause"
+
+[[label]]
+id = "attestation.corroborates"
+cs = "Přítel potvrzuje kontakt pro odvolání"
+en = "A friend confirms contact for the stand-down"
+
+[[label]]
+id = "evidence.ignored.not_contact"
+cs = "Nejde o potvrzení kontaktu: nepočítá se"
+en = "Not a confirmation of contact: not counted"
+
+[[label]]
+id = "evidence.ignored.needs_semantics_2"
+cs = "Platí jen pro sémantiku 2: zaznamenáno, nic nemění"
+en = "Only semantics 2 reads this: recorded, changes nothing"
+
+[[label]]
+id = "revocation.accepted"
+cs = "Klíč odvolán: od teď nic nepodepíše"
+en = "Key revoked: it signs nothing from now on"
+
+[[label]]
+id = "evidence.revocation_unverified"
+cs = "Chybí údaje o odvolání klíčů: neověřeno"
+en = "Revocation data missing: unverified"
+
+[[label]]
+id = "quorum.too_few_eligible"
+cs = "Po odvolání zbývá málo přátel: práh se nesnižuje"
+en = "Too few friends left after revocation: the threshold stays"
+
+[[label]]
+id = "invariant.r1a"
+cs = "Invariant R1a odmítl upozornění"
+en = "Invariant R1a refused the notice"
+
+[[label]]
+id = "invariant.r1b"
+cs = "Invariant R1b: odpověď pod nátlakem nevede ke zveřejnění"
+en = "Invariant R1b: a duress reply never leads to publication"
+
+[[label]]
+id = "invariant.r1.class_d"
+cs = "Zveřejnění odmítnuto: chybí politika nebo čistý cyklus"
+en = "Publication refused: no policy or no clean cycle"
+
+[[label]]
+id = "effect.prepared"
+cs = "Účinek připraven (simulovaně)"
+en = "Effect prepared (simulated)"
+
+[[label]]
+id = "effect.started"
+cs = "Doručování začalo (simulovaně)"
+en = "Delivery started (simulated)"
+
+[[label]]
+id = "effect.acknowledged"
+cs = "Doručení potvrzeno (simulovaně)"
+en = "Delivery acknowledged (simulated)"
+
+[[label]]
+id = "effect.delivery_failed"
+cs = "Doručení selhalo (simulovaně)"
+en = "Delivery failed (simulated)"
+
+[[label]]
+id = "effect.delivery_unclear"
+cs = "Doručení nejasné: nic se znovu neposílá"
+en = "Delivery unclear: nothing is sent again"
+
+[[label]]
+id = "effect.delivered_twice"
+cs = "Pozdní potvrzení: doručeno dvakrát"
+en = "Late acknowledgment: delivered twice"
+
+[[label]]
+id = "effect.reconciled"
+cs = "Pozdní zpráva o doručení: srovnáno"
+en = "Late delivery report: reconciled"
+
+[[label]]
+id = "effect.fallback"
+cs = "Záložní doručení stejného obsahu (simulovaně)"
+en = "Fallback delivery of the same content (simulated)"
+
+[[label]]
+id = "effect.fallback_"
+match = "prefix"
+cs = "Záložní doručení: výsledek"
+en = "Fallback delivery: its result"
+
+[[label]]
+id = "evidence.ignored.delivery_repeated"
+cs = "Opakovaná zpráva o doručení: nic nemění"
+en = "Repeated delivery report: changes nothing"
+
+[[label]]
+id = "evidence.ignored.unknown_effect"
+cs = "Zpráva o neznámém účinku: nic nemění"
+en = "Report about an unknown effect: changes nothing"
+
+[[label]]
 id = "plan.unauthorized"
 cs = "Neautorizovaná revize: pauza"
 en = "Unauthorized revision: pause"
@@ -246,3 +387,24 @@ en = "Unauthorized revision: pause"
 id = "plan.invalid"
 cs = "Neplatný plán: pauza"
 en = "Invalid plan: pause"
+
+[[label]]
+id = "principal.revoked"
+cs = "Klíč dotyčného je odvolaný: ticho nic nedokazuje, pauza"
+en = "The principal's key is revoked: silence proves nothing, pause"
+
+[[label]]
+id = "duress.track_"
+match = "prefix"
+cs = "Zapečetěná stopa odpovědi pod nátlakem: kde skončila"
+en = "The duress reply's sealed track: where it ended"
+
+[[label]]
+id = "evidence.ignored.sos_not_routed"
+cs = "Žádost o pomoc, kterou plán nikam nevede: nic nemění"
+en = "A call for help the plan routes nowhere: changes nothing"
+
+[[label]]
+id = "invariant.class_boundary"
+cs = "Hranice tříd účinku: akce odmítnuta"
+en = "Effect class boundary: action refused"

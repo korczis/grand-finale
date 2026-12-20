@@ -332,6 +332,14 @@ path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.read_in]]
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.read_in]]
+path = "scenare/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.read_in]]
 path = "konektory/detekce/"
 title = "Konektory detekce"
 

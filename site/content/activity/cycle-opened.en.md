@@ -23,7 +23,7 @@ motives = ["A fixed rhythm means nobody has to guess when the plan will ask: the
 og_alt = "A new cycle opens: the plan checks in on schedule – A Grand Finale card picturing the made-up people the page is for: Every cycle opens at the moment your plan sets. Its opening is that cycle's first…"
 og_image = "social/en/activity-cycle-opened.png"
 path = "en/activity/cycle-opened/"
-position = [1, 12]
+position = [1, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "A new cycle opens: the plan checks in on schedule · Grand Finale"
@@ -107,10 +107,10 @@ path = "en/activity/challenge-issued/"
 title = "Challenge issued: the plan asks whether you are well"
 
 [extra.prev]
-description = "An answer for another cycle, someone else's signature, a damaged entry or one with an impossible time is rejected, and the trace says why."
-id = "evidence-rejected"
-path = "en/activity/evidence-rejected/"
-title = "Evidence rejected: an entry the plan does not count"
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
 
 [[extra.read_in]]
 path = "en/for/solo-travellers/"

@@ -61,7 +61,21 @@ fn beats(sim: &Sim) -> (Vec<Beat>, Vec<(usize, Option<usize>)>) {
     let mut out: Vec<Beat> = Vec::new();
     let mut waiting: Vec<usize> = Vec::new();
     let mut entered: Vec<(usize, Option<usize>)> = Vec::new();
-    for (i, e) in events.iter().enumerate() {
+    // A duress reply's track (ADR 0019 decision 3) is drawn after what the principal saw, as its
+    // own way on: its evidence enters its own decisions, never the principal's.
+    let order = (0..events.len())
+        .filter(|i| !events[*i].sealed)
+        .chain((0..events.len()).filter(|i| events[*i].sealed));
+    let mut sealed = false;
+    for i in order {
+        let e = &events[i];
+        if e.sealed && !sealed {
+            sealed = true;
+            entered.extend(waiting.drain(..).map(|w| (w, out.len().checked_sub(1))));
+            if let Some(b) = out.last_mut() {
+                b.closed = true;
+            }
+        }
         if is_evidence(e) {
             waiting.push(i);
             continue;
@@ -386,9 +400,11 @@ pub fn problems(graphs: &[(String, Value)]) -> Vec<String> {
     let mut out = Vec::new();
     let mut seen: BTreeMap<String, &str> = BTreeMap::new();
     for (name, g) in graphs {
-        if g.to_string().contains("[[missing ui.") {
+        let text = g.to_string();
+        if let Some(rest) = text.split("[[missing ui.").nth(1) {
+            let key = rest.split("]]").next().unwrap_or_default();
             out.push(format!(
-                "{name}: its flowchart lacks words in registry/site.toml"
+                "{name}: its flowchart lacks words in registry/site.toml ({key})"
             ));
         }
         if let Some(other) = seen.insert(picture(g), name) {
@@ -711,7 +727,11 @@ mod tests {
         assert!(said.contains("b and a draw the same flowchart"), "{said}");
         let mut lost = one;
         lost["nodes"][0]["sub"] = json!("[[missing ui.en.x]]");
-        assert!(problems(&[("a".into(), lost)])[0].contains("lacks words"));
+        let said = &problems(&[("a".into(), lost)])[0];
+        assert!(
+            said.contains("lacks words") && said.ends_with("(en.x)"),
+            "{said}"
+        );
     }
 
     #[test]

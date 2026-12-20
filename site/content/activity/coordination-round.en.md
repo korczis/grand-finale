@@ -23,7 +23,7 @@ motives = ["One coordinator can hold a delayed or damaged log; agreement among s
 og_alt = "A coordinators' round: each confirms the same state – A Grand Finale card picturing the made-up people the page is for: Before an effect comes anywhere near, independent coordinators must confirm in…"
 og_image = "social/en/activity-coordination-round.png"
 path = "en/activity/coordination-round/"
-position = [9, 12]
+position = [9, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "A coordinators' round: each confirms the same state"
@@ -219,6 +219,10 @@ path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.read_in]]
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.read_in]]
 path = "en/connectors/detection/distributed-node-agreement/"
 title = "Independent node agreement: one failed server decides nothing"
 
@@ -280,6 +284,12 @@ description = "After the friends' window the plan counts how many distinct frien
 id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
+[[extra.related.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
 
 [[extra.related]]
 key = "academy"

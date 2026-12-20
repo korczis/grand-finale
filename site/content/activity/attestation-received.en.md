@@ -24,7 +24,7 @@ motives = ["People who know you tell a holiday from real trouble better than any
 og_alt = "A friend's attestation: did they reach you or not? – A Grand Finale card picturing the made-up people the page is for: After verified silence the plan asks your friends for a signed attestation. One…"
 og_image = "social/en/activity-attestation-received.png"
 path = "en/activity/attestation-received/"
-position = [7, 12]
+position = [7, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "A friend's attestation: did they reach you or not? · Grand Finale"
@@ -166,6 +166,18 @@ title = "Friends asked: try to reach them and sign the result"
 [[extra.related]]
 key = "activity"
 title = "Activity"
+
+[[extra.related.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.related.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
 
 [[extra.related.items]]
 description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."

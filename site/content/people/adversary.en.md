@@ -239,6 +239,12 @@ path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
 
 [[extra.related.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.related.items]]
 description = "An answer for another cycle, someone else's signature, a damaged entry or one with an impossible time is rejected, and the trace says why."
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"

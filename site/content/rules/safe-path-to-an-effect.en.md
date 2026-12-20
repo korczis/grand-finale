@@ -81,6 +81,114 @@ label = "Simulated effect (nothing is sent)"
 n = 16
 offset = "+13d1h"
 
+[[extra.applied]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 21
+offset = "+5d1h"
+
+[[extra.applied]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 17
+offset = "+11d1h"
+
+[[extra.applied]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 17
+offset = "+11d1h"
+
+[[extra.applied]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 21
+offset = "+12d2h"
+
+[[extra.applied]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 17
+offset = "+13d1h"
+
+[[extra.applied]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 21
+offset = "+4d13h"
+
+[[extra.applied]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 18
+offset = "+11d1h"
+
+[[extra.applied]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 17
+offset = "+11d1h"
+
+[[extra.applied]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 21
+offset = "+11d2h"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -313,6 +421,132 @@ code = "effected"
 path = "en/simulate/digital-archive-handover/"
 text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
 
+[[extra.detail.applied.blackmail.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "intent · effect.simulated_release · fx-b4bdc2bd6a28f799: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/blackmail/?step=21#s21"
+text = "21 · +5d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.blackmail.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.blackmail.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "intent · effect.simulated_release · fx-c091a1866e5969a6: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
+text = "18 · +11d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.compromised-contact.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.compromised-contact.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "intent · effect.simulated_release · fx-0da05d61d18c6d5e: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/pressure-on-a-custodian/?step=21#s21"
+text = "21 · +11d2h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.custodian-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.custodian-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.detention.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "intent · effect.simulated_release · fx-a21a7b26c5b0dd31: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/detention/?step=17#s17"
+text = "17 · +11d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.detention.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.detention.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "intent · effect.simulated_release · fx-6717a81aa02aaa42: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
+text = "17 · +13d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.evidence-destruction.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evidence-destruction.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "intent · effect.simulated_release · fx-00c378682785d2df: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/journalist-under-pressure/?step=17#s17"
+text = "17 · +11d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.journalist-under-pressure.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.journalist-under-pressure.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
 [[extra.detail.applied.maintainer-handover.facts]]
 id = "steps"
 label = "Steps where it decided"
@@ -333,6 +567,27 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
 text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "intent · effect.simulated_release · fx-bb76e91873ce7cea: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/a-blocked-provider/?step=17#s17"
+text = "17 · +11d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.provider-blocked.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.provider-blocked.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
 
 [[extra.detail.applied.recovery-after-outage.facts]]
 id = "steps"
@@ -355,6 +610,48 @@ code = "effected"
 path = "en/simulate/recovery-after-lost-connection/"
 text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
 
+[[extra.detail.applied.threatened-witness.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "intent · effect.simulated_release · fx-823110d4c92df8a0: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/threatened-witness/?step=21#s21"
+text = "21 · +4d13h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.threatened-witness.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.threatened-witness.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "intent · effect.simulated_release · fx-06594ac8def6a383: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: Delivery started (simulated)"
+path = "en/simulate/whistleblower/?step=21#s21"
+text = "21 · +12d2h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.whistleblower.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.whistleblower.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
 [[extra.detail.engine]]
 id = "invariant.r1"
 
@@ -373,8 +670,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'rules(&trace).contains(&"invariant.r1"),'
-text = "crates/gf-engine/tests/semantics.rs:1209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+text = "crates/gf-engine/tests/semantics.rs:1234"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1234"
 
 [[extra.detail.engine]]
 id = "effect.simulated_release"
@@ -407,6 +704,51 @@ note = "steps: 16 (+13d1h)"
 path = "en/simulate/project-handover-to-successor/?step=16#s16"
 text = "Handing a project to a named successor"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 21 (+5d1h)"
+path = "en/simulate/blackmail/?step=21#s21"
+text = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/detention/?step=17#s17"
+text = "Detention: limited instructions for a lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/journalist-under-pressure/?step=17#s17"
+text = "Journalist under pressure: text to the editor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 21 (+12d2h)"
+path = "en/simulate/whistleblower/?step=21#s21"
+text = "Whistleblower: one bundle to independent counsel"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 17 (+13d1h)"
+path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
+text = "Pressure to destroy evidence: archive in custody"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 21 (+4d13h)"
+path = "en/simulate/threatened-witness/?step=21#s21"
+text = "Threatened witness: statement to the lawyer"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 18 (+11d1h)"
+path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
+text = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 17 (+11d1h)"
+path = "en/simulate/a-blocked-provider/?step=17#s17"
+text = "A blocked provider: when a delivery fails"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 21 (+11d2h)"
+path = "en/simulate/pressure-on-a-custodian/?step=21#s21"
+text = "Pressure on a custodian: the threshold does not drop"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -414,13 +756,55 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(recipients, "effect.simulated_release")'
-text = "crates/gf-model/src/validate.rs:903"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L903"
+text = "crates/gf-model/src/validate.rs:1017"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1017"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scenarios that expect it"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A day into the window the principal signs the reply agreed for duress on the signature channel (a code could be computed by whoever holds the plan, so a duress reply counts only as a signature). The principal's own device then shows what a confirmation shows: the cycle closes confirmed and the next challenge will come. Apart from that view, the reply's track asks the friends; two attest that they cannot reach the principal, the quorum is met, the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published, and no other route of this plan hands anything over."
+text = "defense-blackmail"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal revokes Ana's key. The channels are healthy, Ben and Cyril attest no contact and make the quorum of two; after the hold the dossier goes to the editor (simulated)."
+text = "defense-compromised-contact"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-compromised-contact.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal revokes node A, whose operator is under pressure. After verified silence and two attestations, nodes B and C agree and after the hold the archive goes to the trusted colleague (simulated). Under this plan every signed statement counts only once complete revocation data covers it."
+text = "defense-custodian-pressure"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-custodian-pressure.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the nodes agree and the hold passes: the limited instructions go to the lawyer (simulated)."
+text = "defense-detention"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact and the nodes agree. After the 72-hour hold the pinned archive goes to the custodian (simulated)."
+text = "defense-evidence-destruction"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A day in, the witness signs the reply agreed for duress; two friends then attest that they cannot reach the witness. After the friends' quorum, the agreement and the 12-hour hold the signed statement goes to the lawyer (simulated). The witness's own view shows a confirmed cycle."
+text = "defense-threatened-witness"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-threatened-witness.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is healthy, nobody confirms, two friends attest no contact. Complete revocation data covers their attestations and later the nodes' acknowledgments, so the agreement stands and after the 48-hour hold the bundle goes to the counsel (simulated)."
+text = "defense-whistleblower"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-whistleblower.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -483,8 +867,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1257"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1257"
+text = "crates/gf-model/src/validate.rs:1586"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1586"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -493,11 +877,15 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may"
+text = "Why a schedule-to-action path with these flags may not reach `effect` (S1, S1a and S1b), if it"
 
 [[extra.detail.evidence.function.facts.items]]
 lang = "en"
-text = "not. Flags: 1 window→elapsed, 2 quorum→met, 4 an unknown edge, 8 window→sos."
+text = "may not. Flags: 1 window→elapsed, 2 quorum→met, 4 an unknown edge, 8 window→sos,"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "16 window→duress (semantics 2)."
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -506,8 +894,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "effect.simulated_release"
-text = "crates/gf-model/src/validate.rs:903"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L903"
+text = "crates/gf-model/src/validate.rs:1017"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1017"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -515,7 +903,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1302 · functions: 18"
+text = "lines: 1721 · functions: 22"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -525,8 +913,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn runtime_invariant_r1_holds_even_if_validation_is_bypassed()"
-text = "crates/gf-engine/tests/semantics.rs:1195"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+text = "crates/gf-engine/tests/semantics.rs:1220"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1220"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -539,8 +927,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "invariant.r1"
-text = "crates/gf-engine/tests/semantics.rs:1209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+text = "crates/gf-engine/tests/semantics.rs:1234"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1234"
 
 [[extra.detail.examples]]
 
@@ -681,7 +1069,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "en/simulate/digital-archive-handover/?step=16#s16"
-text = "Nobody: the effect ran and history is not rewritten (3×)"
+text = "Nobody: the effect ran and history is not rewritten (12×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "source"
@@ -716,6 +1104,60 @@ note = "1×"
 path = "en/simulate/project-handover-to-successor/?step=16#s16"
 text = "Handing a project to a named successor · step 16"
 
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-b4bdc2bd6a28f799: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/blackmail/?step=21#s21"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-a21a7b26c5b0dd31: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/detention/?step=17#s17"
+text = "Detention: limited instructions for a lawyer · step 17"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-00c378682785d2df: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/journalist-under-pressure/?step=17#s17"
+text = "Journalist under pressure: text to the editor · step 17"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-06594ac8def6a383: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/whistleblower/?step=21#s21"
+text = "Whistleblower: one bundle to independent counsel · step 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-6717a81aa02aaa42: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
+text = "Pressure to destroy evidence: archive in custody · step 17"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-823110d4c92df8a0: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/threatened-witness/?step=21#s21"
+text = "Threatened witness: statement to the lawyer · step 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-c091a1866e5969a6: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
+text = "A contact at risk: a revoked key keeps the threshold · step 18"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-bb76e91873ce7cea: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/a-blocked-provider/?step=17#s17"
+text = "A blocked provider: when a delivery fails · step 17"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-0da05d61d18c6d5e: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/pressure-on-a-custodian/?step=21#s21"
+text = "Pressure on a custodian: the threshold does not drop · step 21"
+
 [[extra.detail.rows.conditions.facts]]
 id = "source"
 label = "The rule's text"
@@ -746,6 +1188,51 @@ note = "cycle 0 · +13d1h · step 16"
 path = "en/simulate/project-handover-to-successor/?step=16#s16"
 text = "Handing a project to a named successor · step 16"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +5d1h · step 21"
+path = "en/simulate/blackmail/?step=21#s21"
+text = "Blackmail: a duress reply and a bundle for a lawyer · step 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d1h · step 17"
+path = "en/simulate/detention/?step=17#s17"
+text = "Detention: limited instructions for a lawyer · step 17"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d1h · step 17"
+path = "en/simulate/journalist-under-pressure/?step=17#s17"
+text = "Journalist under pressure: text to the editor · step 17"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +12d2h · step 21"
+path = "en/simulate/whistleblower/?step=21#s21"
+text = "Whistleblower: one bundle to independent counsel · step 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +13d1h · step 17"
+path = "en/simulate/pressure-to-destroy-evidence/?step=17#s17"
+text = "Pressure to destroy evidence: archive in custody · step 17"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d13h · step 21"
+path = "en/simulate/threatened-witness/?step=21#s21"
+text = "Threatened witness: statement to the lawyer · step 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d1h · step 18"
+path = "en/simulate/trusted-contact-at-risk/?step=18#s18"
+text = "A contact at risk: a revoked key keeps the threshold · step 18"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d1h · step 17"
+path = "en/simulate/a-blocked-provider/?step=17#s17"
+text = "A blocked provider: when a delivery fails · step 17"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d2h · step 21"
+path = "en/simulate/pressure-on-a-custodian/?step=21#s21"
+text = "Pressure on a custodian: the threshold does not drop · step 21"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Glossary terms in this text"
@@ -771,27 +1258,32 @@ label = "Rules that decided in the same runs"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 3"
+note = "Steps in these runs: 4"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
 path = "en/rules/unknown-is-not-silence/"
 text = "Unknown is not silence"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 6"
+note = "Steps in these runs: 24"
 path = "en/rules/friend-attestation/"
 text = "A friend attests under their own identity"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 3"
+note = "Steps in these runs: 12"
 path = "en/rules/friends-quorum/"
 text = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 5"
+note = "Steps in these runs: 14"
 path = "en/rules/node-agreement/"
 text = "Node agreement on the same state"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 9"
+note = "Steps in these runs: 34"
 path = "en/rules/policy-proposes-host-enforces/"
 text = "The policy proposes, the host enforces"
 
@@ -814,7 +1306,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "intent · effect.simulated_release"
 note = "effect intent"
 path = "en/simulate/digital-archive-handover/?step=16#s16"
-text = "Simulated effect (nothing is sent) (3×)"
+text = "Simulated effect (nothing is sent) (12×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -835,6 +1327,51 @@ text = "Recovery after a lost connection: The simulated effect ran; the plan has
 code = "effected"
 path = "en/simulate/project-handover-to-successor/"
 text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/blackmail/"
+text = "Blackmail: a duress reply and a bundle for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/detention/"
+text = "Detention: limited instructions for a lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/journalist-under-pressure/"
+text = "Journalist under pressure: text to the editor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/whistleblower/"
+text = "Whistleblower: one bundle to independent counsel: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-to-destroy-evidence/"
+text = "Pressure to destroy evidence: archive in custody: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/threatened-witness/"
+text = "Threatened witness: statement to the lawyer: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/trusted-contact-at-risk/"
+text = "A contact at risk: a revoked key keeps the threshold: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/a-blocked-provider/"
+text = "A blocked provider: when a delivery fails: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/pressure-on-a-custodian/"
+text = "Pressure on a custodian: the threshold does not drop: The simulated effect ran; the plan has ended"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"
@@ -868,7 +1405,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "release"
 note = "A pre-authorized simulated effect behind node agreement and a hold."
 path = "en/simulate/digital-archive-handover/?step=16#s16"
-text = "A pre-approved effect (3×)"
+text = "A pre-approved effect (12×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -894,16 +1431,16 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1257
+line = 1586
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1257"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1586"
 
 [extra.enforced.test]
-line = 1195
+line = 1220
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1220"
 
 [[extra.examples]]
 changes = []
@@ -1091,6 +1628,30 @@ id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
 
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.guide.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
+
+[[extra.guide.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
+
 [[extra.read_in]]
 path = "en/use-cases/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
@@ -1170,6 +1731,27 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
 
 [extra.words]
 accepts = "Accepts"

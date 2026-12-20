@@ -24,7 +24,7 @@ motives = ["One person can be wrong or under pressure; several independent peopl
 og_alt = "The friends' quorum is evaluated: met, unmet, or in conflict – A Grand Finale card picturing the made-up people the page is for: After the friends' window the plan counts how many distinct friends…"
 og_image = "social/en/activity-quorum-evaluated.png"
 path = "en/activity/quorum-evaluated/"
-position = [8, 12]
+position = [8, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "The friends' quorum is evaluated: met, unmet, or in conflict"
@@ -171,6 +171,12 @@ description = "Before an effect comes anywhere near, independent coordinators mu
 id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
+
+[[extra.related.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
 
 [[extra.related]]
 key = "academy"

@@ -242,3 +242,128 @@ gap = "Modelled extension: the engine has no classification, connector audience 
 cs.gap = "Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Ani jeho část v enginu, odmítnutí skutečného dokumentu ve validate.rs (real_document, unknown_document), nemá test v Rustu ani scénář."
 # documented: written and proved over the model only.
 status = "documented"
+
+# Plan semantics 2 (ADR 0019): formal/GrandFinale/GrandFinale/Defense.lean, a self-contained model
+# of the decisions semantics 2 adds. Its module comment states the assumptions and what it leaves out.
+
+[[invariant]]
+id = "INV-016"
+title = "No defensive effect without its authorization, its path and its hold"
+cs.title = "Žádný obranný účinek bez autorizace, cesty a lhůty"
+theorem = "GrandFinale.inv016_no_defensive_effect_without_authorization"
+rust_tests = [
+  "no_effect_without_its_authorization_and_full_path",
+  "content_and_recipients_are_pinned_by_the_authorization",
+  "runtime_r1b_holds_even_if_validation_is_bypassed",
+]
+scenarios = ["defense-blackmail", "defense-detention", "defense-temporary-delegation-refused"]
+# simulated: synthetic plans and logs, every carrier simulated.
+status = "simulated"
+
+[[invariant]]
+id = "INV-017"
+title = "A duress reply never publishes and hands over only after a quorum, an SOS only warns, unknown only says so"
+cs.title = "Odpověď pod nátlakem nikdy nezveřejňuje a předává jen po kvoru, SOS jen varuje, neznámý stav to jen oznámí"
+theorem = "GrandFinale.inv017_duress_never_publishes"
+rust_tests = [
+  "static_s1b_refuses_publication_and_unguarded_paths_from_duress",
+  "review_b2_a_duress_reply_reaches_class_c_only_through_the_friends_quorum",
+  "review_d17_a_notice_of_an_unverified_state_follows_only_unknown",
+  "a_forgery_an_outage_or_an_undelivered_notice_never_yields_class_d",
+  "no_fixture_plan_carries_a_class_d_effect",
+  "a_publication_never_follows_a_forgery_or_an_outage",
+]
+scenarios = ["defense-duress-reply", "defense-intimate-image-blackmail", "defense-cut-off"]
+# simulated: the static rule and its runtime twin, on synthetic plans.
+status = "simulated"
+
+[[invariant]]
+id = "INV-018"
+title = "A reply for a wrong context is refused"
+cs.title = "Odpověď pro chybný kontext se odmítne"
+theorem = "GrandFinale.inv018_wrong_context_is_refused"
+rust_tests = [
+  "a_duress_reply_is_refused_like_a_confirmation",
+  "a_duress_reply_counts_only_where_it_was_agreed",
+  "review_b1_a_duress_reply_is_refused_on_a_code_channel",
+]
+scenarios = [
+  "defense-blackmail-refused",
+  "defense-duress-reply-refused",
+  "defense-threatened-witness-refused",
+  "defense-forged-reassurance",
+]
+# simulated: the bindings are checked on synthetic replies; unforgeability is assumed.
+status = "simulated"
+
+[[invariant]]
+id = "INV-019"
+title = "A missing required piece of evidence blocks the effect"
+cs.title = "Chybějící povinný důkaz účinek zablokuje"
+theorem = "GrandFinale.inv019_missing_required_evidence_blocks"
+rust_tests = [
+  "a_quorum_is_never_lowered_after_revocation",
+  "required_revocation_data_covers_attestations_and_acknowledgments",
+]
+scenarios = ["defense-whistleblower-refused", "defense-compromised-contact-refused"]
+# simulated: the model covers the quorum; the acknowledgments' coverage is tested in Rust only.
+status = "simulated"
+
+[[invariant]]
+id = "INV-020"
+title = "A valid plain stand-down before the decisive moment wins"
+cs.title = "Platné prosté odvolání před rozhodným okamžikem vítězí"
+theorem = "GrandFinale.inv020_plain_stand_down_before_the_decisive_moment_wins"
+rust_tests = [
+  "a_plain_stand_down_wins_at_or_before_the_hold_end",
+  "a_valid_stand_down_at_or_before_the_hold_end_wins_under_plain",
+  "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release",
+]
+scenarios = ["defense-evidence-destruction"]
+# simulated: swept over synthetic runs and proved over the model.
+status = "simulated"
+
+[[invariant]]
+id = "INV-021"
+title = "A corroborated stand-down needs its friends"
+cs.title = "Potvrzované odvolání potřebuje své přátele"
+theorem = "GrandFinale.inv021_corroborated_stand_down_needs_its_friends"
+rust_tests = [
+  "a_corroborated_stand_down_waits_for_the_listed_friends",
+  "a_stand_down_that_can_no_longer_be_corroborated_pauses",
+  "review_b3_coerced_revocations_never_stop_a_duress_action",
+  "review_m3_a_corroboration_is_its_own_statement",
+]
+scenarios = ["defense-duress-reply", "defense-forced-disable"]
+# simulated: synthetic runs in both orders, on the tie and late.
+status = "simulated"
+
+[[invariant]]
+id = "INV-022"
+title = "A revoked key signs nothing after its revocation"
+cs.title = "Odvolaný klíč po odvolání nic nepodepíše"
+theorem = "GrandFinale.inv022_revoked_key_is_refused"
+rust_tests = [
+  "a_revoked_key_is_refused_for_the_rest_of_the_plan",
+  "review_wip_a_revoked_principal_revokes_nobody",
+  "review_m3_a_revocation_signed_long_ago_fires_nothing",
+  "review_m1_silence_after_a_self_revocation_releases_nothing",
+  "review_m3_a_corroboration_waits_for_revocation_data_and_never_counts_a_revoked_key",
+]
+scenarios = ["defense-seized-phone", "defense-custodian-pressure", "defense-custodian-pressure-refused"]
+# simulated: revocations of synthetic keys.
+status = "simulated"
+
+[[invariant]]
+id = "INV-023"
+title = "No blind retry: a fallback follows only a failed delivery"
+cs.title = "Žádné slepé opakování: záloha jen po selhání doručení"
+theorem = "GrandFinale.inv023_no_blind_retry"
+rust_tests = [
+  "delivery_states_are_recorded_and_unclear_is_never_retried",
+  "replaying_the_log_never_runs_an_effect_twice",
+  "review_m5_a_fallback_has_a_deadline_and_reads_stand_downs",
+]
+scenarios = ["defense-provider-blocked", "defense-provider-blocked-refused", "defense-provider-blocked-unclear"]
+# simulated: the carrier is the simulator; no real delivery exists.
+status = "simulated"

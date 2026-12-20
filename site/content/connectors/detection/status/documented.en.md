@@ -203,7 +203,7 @@ title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 
 [extra.other_family]
-count = 12
+count = 7
 path = "en/connectors/release/status/documented/"
 title = "Release connectors"
 

@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -48,7 +49,10 @@ class CheckTest(unittest.TestCase):
     def test_repository_passes(self):
         proc = self.run_check()
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertIn("15 invariants", proc.stdout)
+        with open(self.toml, "rb") as f:
+            rows = tomllib.load(f)["invariant"]
+        self.assertGreaterEqual(len(rows), 15)
+        self.assertIn(f"{len(rows)} invariants", proc.stdout)
 
     def test_proved_row_claiming_operationally_verified(self):
         self.edit('status = "simulated"', 'status = "operationally verified"')

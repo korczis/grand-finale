@@ -1,0 +1,225 @@
+{
+  "data": "sim/defense-safe-departure-refused.json",
+  "decided": {
+    "at": "2027-01-04T22:00:00Z",
+    "cycle": 0,
+    "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (1 needed); activity 0, rejected 1; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+    "edge": "challenge:window",
+    "engine_rule": "window.unknown_observation",
+    "gate": "stopped",
+    "gate_label": "No, the cycle ended without it",
+    "intervene": "Only you, with a new authorized plan revision",
+    "kind": "outcome",
+    "kind_label": "outcome",
+    "label": "Unknown: the observation is incomplete",
+    "n": 4,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Time to reply",
+    "offset": "+13h",
+    "rule": {
+      "path": "en/rules/unknown-is-not-silence/",
+      "title": "Unknown is not silence"
+    },
+    "said": "Unknown: the observation is incomplete",
+    "then": "The plan pauses",
+    "waiting": "Paused: waiting for a person and a new authorized revision"
+  },
+  "end": "paused",
+  "end_label": "The system stops and waits for a person",
+  "graph": "gen/graph/run-defense-safe-departure-refused.en.json",
+  "id": "defense-safe-departure-refused",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-04T15:00:00Z",
+      "first": 3,
+      "last": 3,
+      "name": "Evidence rejected",
+      "offset": "+6h",
+      "refused": true,
+      "waited": "6h"
+    },
+    {
+      "at": "2027-01-04T22:00:00Z",
+      "first": 4,
+      "last": 5,
+      "name": "Unknown: the observation is incomplete",
+      "offset": "+13h",
+      "refused": false,
+      "waited": "7h"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/defense-safe-departure.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "Pause"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:faf13342ceb03a55fc80730d7c4fde00de2fd6b11ac72ff36bc3f8f21845a15a",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "A new cycle opens",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Evidence rejected (+6h)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "Challenge issued (simulated)",
+      "then": "Evidence rejected",
+      "waiting": "Evidence rejected (+6h)"
+    },
+    {
+      "at": "2027-01-04T15:00:00Z",
+      "cycle": 0,
+      "detail": "response on ch.sms rejected: wrong_expiry",
+      "edge": "step-3:window",
+      "engine_rule": "evidence.rejected.wrong_expiry",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with a code, a signature or a stand-down until the window ends)",
+      "kind": "rejected",
+      "kind_label": "rejected",
+      "label": "Evidence rejected",
+      "n": 3,
+      "node": "step-3",
+      "node_kind": "window",
+      "node_name": "Refused",
+      "offset": "+6h",
+      "said": "Evidence rejected",
+      "then": "Unknown: the observation is incomplete",
+      "waiting": "Unknown: the observation is incomplete (+13h)"
+    },
+    {
+      "at": "2027-01-04T22:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (1 needed); activity 0, rejected 1; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+      "edge": "challenge:window",
+      "engine_rule": "window.unknown_observation",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Unknown: the observation is incomplete",
+      "n": 4,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+13h",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "said": "Unknown: the observation is incomplete",
+      "then": "The plan pauses",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-04T22:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "window:review",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "The plan pauses",
+      "n": 5,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pause",
+      "offset": "+13h",
+      "said": "The plan pauses",
+      "then": "Paused: waiting for a person and a new authorized revision",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    }
+  ],
+  "title": "An expired checkpoint reply during an outage pauses",
+  "trace_digest": "sha256:8e706e82126e91e0993e850b76eb48666a6fcb19fed592dde373ca7a4828b130"
+}

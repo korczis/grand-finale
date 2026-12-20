@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 72
+count = 96
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -264,6 +264,66 @@ description = "A stand-down signed before its cycle begins stops nothing. The sa
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.groups.items]]
+description = "Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated)."
+path = "en/use-cases/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.groups.items]]
+description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.groups.items]]
+description = "Vašek signs the duress reply and his phone shows a confirmation. A later ordinary reply does not stop it. After the nodes and a hold, his sister and flatmate are told."
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.groups.items]]
+description = "Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated)."
+path = "en/use-cases/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.groups.items]]
+description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.groups.items]]
+description = "Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the nodes agree, her sister and brother get a short simulated notice of lost contact."
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.groups.items]]
+description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated)."
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "From a backup tablet Ema revokes her own key. A reply signed on the phone is then refused, and after 7 days of verified silence her sister gets a simulated notice."
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.groups.items]]
+description = "Leoš's plan wants answers on two different ways. Whoever controls only his e-mail cannot close a cycle alone; an e-mail plus a signature in Git closes it."
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.groups.items]]
+description = "Five answers that do not fit come in Věra's name. The plan refuses them, the window ends as verified silence and her flatmate gets one simulated notice."
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.groups.items]]
+description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -287,6 +347,51 @@ title = "Simulation: A regular check-in: you answer and nothing happens"
 description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.items]]
+description = "Blackmail: a duress reply and a bundle for a lawyer: 23 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/blackmail/"
+title = "Simulation: Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.groups.items]]
+description = "A reply under duress: the phone shows a confirmation: 17 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-reply-under-duress/"
+title = "Simulation: A reply under duress: the phone shows a confirmation"
+
+[[extra.groups.items]]
+description = "Forced switch-off: a coerced stand-down is not enough: 25 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/forced-to-switch-protection-off/"
+title = "Simulation: Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.groups.items]]
+description = "A safe departure: a checkpoint and two helpers: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-safe-departure/"
+title = "Simulation: A safe departure: a checkpoint and two helpers"
+
+[[extra.groups.items]]
+description = "Threatened witness: statement to the lawyer: 24 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/threatened-witness/"
+title = "Simulation: Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "A taken-over account: one way is not enough: 6 steps, outcome “closed”. The command line's engine, in your browser."
+path = "en/simulate/taken-over-account/"
+title = "Simulation: A taken-over account: one way is not enough"
+
+[[extra.groups.items]]
+description = "A forged reassurance: a false answer calms nothing: 16 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/forged-reassurance/"
+title = "Simulation: A forged reassurance: a false answer calms nothing"
+
+[[extra.groups.items]]
+description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
+path = "en/simulate/"
+title = "Simulation"
+
+[[extra.groups.items]]
+description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
 
 [[extra.groups]]
 at = "en/features/"
@@ -508,7 +613,7 @@ path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.groups.items]]
-description = "Documented. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
+description = "Simulated. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 path = "en/connectors/release/email-message/"
 title = "An automatic email to your people if you stop checking in"
 
@@ -627,6 +732,21 @@ description = "An answer for another cycle, someone else's signature, a damaged 
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.groups.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.groups.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.groups.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
 [[extra.groups]]
 at = "en/api/"
 title = "API and tools for AI assistants"
@@ -683,6 +803,22 @@ title = "Human rights defenders: a forged answer does not pass"
 [[extra.read_in]]
 path = "en/use-cases/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.read_in]]
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.read_in]]
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
 
 [[extra.read_in]]
 path = "en/connectors/detection/mobile-push-check-in/"

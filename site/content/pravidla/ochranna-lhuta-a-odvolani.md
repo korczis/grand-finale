@@ -79,6 +79,18 @@ label = "Tvoje odvolání: nic se nestane"
 n = 22
 offset = "+24d12h"
 
+[[extra.applied]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.applied.steps]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 10
+offset = "+5h"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -310,6 +322,27 @@ code = "cancelled"
 path = "simulace/predani-duverneho-balicku/"
 text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
 
+[[extra.detail.applied.forced-disable.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "ignored · cancel.cycle_not_open · the principal's signed stand-down for cycle 0, which is closed already: the cycle stays as it closed"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Odvolání čeká na potvrzení přátel: samo nic nezastaví"
+path = "simulace/vynucene-vypnuti-ochrany/?step=10#s10"
+text = "10 · +5h · Odvolání pro cyklus, který neběží: nic nezastaví"
+
+[[extra.detail.applied.forced-disable.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forced-disable.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
+
 [[extra.detail.applied.late-reply.facts]]
 id = "steps"
 label = "Kroky, ve kterých rozhodlo"
@@ -391,13 +424,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:514"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L514"
+text = "crates/gf-engine/src/eval.rs:683"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L683"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.stand_down",'
-text = "crates/gf-engine/src/eval.rs:936"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L936"
+text = "crates/gf-engine/src/eval.rs:1274"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1274"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -406,13 +439,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '(r#""do": "cancel""#, "cancel.stand_down"),'
-text = "crates/gf-engine/tests/semantics.rs:845"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+text = "crates/gf-engine/tests/semantics.rs:847"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L847"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");'
-text = "crates/gf-engine/tests/semantics.rs:1388"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+text = "crates/gf-engine/tests/semantics.rs:1422"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1422"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -452,6 +485,11 @@ note = "kroky: 6 (+2d)"
 path = "simulace/planovana-nepritomnost/?step=6#s6"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 10 (+5h)"
+path = "simulace/vynucene-vypnuti-ochrany/?step=10#s10"
+text = "Vynucené vypnutí: odvolání nezastaví ověření"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Kde ho jmenuje kód"
@@ -459,8 +497,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'Some((i, "ignored", "cancel.cycle_not_open".into(), said))'
-text = "crates/gf-engine/src/eval.rs:2474"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2474"
+text = "crates/gf-engine/src/eval.rs:3862"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3862"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -469,8 +507,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const RULE: &str = "cancel.cycle_not_open";'
-text = "crates/gf-engine/tests/semantics.rs:1361"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+text = "crates/gf-engine/tests/semantics.rs:1386"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1386"
 
 [[extra.detail.engine]]
 id = "cancel.after_effect"
@@ -490,8 +528,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"cancel.after_effect",'
-text = "crates/gf-engine/src/eval.rs:2074"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2074"
+text = "crates/gf-engine/src/eval.rs:2724"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2724"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -500,8 +538,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.after_effect"));'
-text = "crates/gf-engine/tests/semantics.rs:1322"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+text = "crates/gf-engine/tests/semantics.rs:1347"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1347"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -513,6 +551,17 @@ lang = "en"
 note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
 text = "cancel-after-effect"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scénáře, kde se objevit nesmí"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "After a signed duress reply the principal is made to send a signed stand-down. On the duress reply's track it counts only with two of three friends' confirmed contact; none come, so it waits for corroboration. Two friends attest that they cannot reach the principal, the quorum is met, and after the agreement and the 6-hour hold the colleague is asked to verify the change (simulated). The principal's own view shows a confirmed cycle."
+text = "defense-forced-disable"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forced-disable.scenario.json"
 
 [[extra.detail.engine]]
 id = "evidence.accepted.late_confirmation"
@@ -541,9 +590,14 @@ label = "Kde ho jmenuje kód"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
-code = """Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
-text = "crates/gf-engine/src/eval.rs:528"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L528"
+code = """return Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down".to_string())));"""
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'Some(Ok(("evidence.accepted.late_confirmation", detail)))'
+text = "crates/gf-engine/src/eval.rs:723"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L723"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -552,8 +606,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"evidence.accepted.late_confirmation",'
-text = "crates/gf-engine/tests/semantics.rs:848"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+text = "crates/gf-engine/tests/semantics.rs:850"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L850"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -613,8 +667,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn stand_down("
-text = "crates/gf-engine/src/eval.rs:506"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L506"
+text = "crates/gf-engine/src/eval.rs:674"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L674"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -648,28 +702,33 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:514"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L514"
+text = "crates/gf-engine/src/eval.rs:683"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L683"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/src/eval.rs:528"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L528"
+text = "crates/gf-engine/src/eval.rs:704"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L704"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/src/eval.rs:723"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L723"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/src/eval.rs:936"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L936"
+text = "crates/gf-engine/src/eval.rs:1274"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1274"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/src/eval.rs:2074"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2074"
+text = "crates/gf-engine/src/eval.rs:2724"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2724"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/src/eval.rs:2474"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2474"
+text = "crates/gf-engine/src/eval.rs:3862"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L3862"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -677,7 +736,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2545 · funkcí: 38"
+text = "řádků: 3933 · funkcí: 56"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -687,8 +746,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
-text = "crates/gf-engine/tests/semantics.rs:1525"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+text = "crates/gf-engine/tests/semantics.rs:1561"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -726,28 +785,28 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:845"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+text = "crates/gf-engine/tests/semantics.rs:847"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L847"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.late_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:848"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+text = "crates/gf-engine/tests/semantics.rs:850"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L850"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/tests/semantics.rs:1322"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+text = "crates/gf-engine/tests/semantics.rs:1347"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1347"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/tests/semantics.rs:1361"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+text = "crates/gf-engine/tests/semantics.rs:1386"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1386"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:1388"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+text = "crates/gf-engine/tests/semantics.rs:1422"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1422"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -924,7 +983,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "simulace/predani-duverneho-balicku/?step=16#s16"
-text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (4×)"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (5×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "terms"
@@ -967,6 +1026,12 @@ code = "cancel.cycle_not_open · the principal's signed stand-down for cycle 1, 
 note = "1×"
 path = "simulace/planovana-nepritomnost/?step=6#s6"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 6"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "cancel.cycle_not_open · the principal's signed stand-down for cycle 0, which is closed already: the cycle stays as it closed"
+note = "1×"
+path = "simulace/vynucene-vypnuti-ochrany/?step=10#s10"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 10"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -1024,6 +1089,11 @@ note = "cyklus 1 · +24d12h · krok 22"
 path = "simulace/planovana-nepritomnost/?step=22#s22"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 22"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +5h · krok 10"
+path = "simulace/vynucene-vypnuti-ochrany/?step=10#s10"
+text = "Vynucené vypnutí: odvolání nezastaví ověření · krok 10"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Pojmy ze slovníku v tomto textu"
@@ -1063,7 +1133,7 @@ label = "Pravidla, která rozhodla ve stejných bězích"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 4"
 path = "pravidla/vedome-potvrzeni/"
 text = "Vědomé potvrzení uzavře cyklus"
 
@@ -1073,22 +1143,22 @@ path = "pravidla/neznamy-stav/"
 text = "Neznámý stav není mlčení"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 5"
+note = "Kroků v těchto bězích: 7"
 path = "pravidla/atestace-pritele/"
 text = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 3"
 path = "pravidla/shoda-pratel/"
 text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 2"
+note = "Kroků v těchto bězích: 3"
 path = "pravidla/shoda-uzlu/"
 text = "Shoda serverů na stejném stavu"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Kroků v těchto bězích: 8"
+note = "Kroků v těchto bězích: 10"
 path = "pravidla/politika-navrhuje/"
 text = "Politika navrhuje, hostitel rozhoduje"
 
@@ -1144,7 +1214,7 @@ text = "Pozdní platná odpověď: odvolání (1×)"
 code = "ignored · cancel.cycle_not_open"
 note = "ignorováno"
 path = "simulace/planovana-nepritomnost/?step=6#s6"
-text = "Odvolání pro cyklus, který neběží: nic nezastaví (1×)"
+text = "Odvolání pro cyklus, který neběží: nic nezastaví (2×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -1165,6 +1235,11 @@ text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
 code = "confirmed → cancelled"
 path = "simulace/planovana-nepritomnost/"
 text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/vynucene-vypnuti-ochrany/"
+text = "Vynucené vypnutí: odvolání nezastaví ověření: Simulovaný účinek proběhl, plán skončil"
 
 [[extra.detail.rows.result.facts]]
 id = "terms"
@@ -1209,7 +1284,7 @@ text = "Dotaz na přátele (1×)"
 [[extra.detail.rows.trigger.facts.items]]
 note = "Otevře každý cyklus podle deklarovaného opakování."
 path = "simulace/planovana-nepritomnost/?step=6#s6"
-text = "Plán kontrol (1×)"
+text = "Plán kontrol (2×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1231,16 +1306,16 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 506
+line = 674
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L506"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L674"
 
 [extra.enforced.test]
-line = 1525
+line = 1561
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
 
 [[extra.examples]]
 changes = []
@@ -1414,6 +1489,18 @@ description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastav�
 id = "stand-down-received"
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
+
+[[extra.guide.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.guide.items]]
+description = "Na cestě po odpovědi pod nátlakem zastaví odvolání předání jen spolu s potvrzením přátel, kteří s dotyčným mluvili. Samotné čeká."
+id = "stand-down-corroborated"
+path = "udalosti/potvrzene-odvolani/"
+title = "Odvolání, které musí potvrdit přátelé"
 
 [[extra.questions]]
 path = "otazky/#late"
@@ -1592,6 +1679,97 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+id = "compromised-contact"
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+sim = "simulace/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.use_cases]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+id = "provider-blocked"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.use_cases]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+id = "temporary-delegation"
+path = "scenare/docasne-zastoupeni/"
+sim = "simulace/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [extra.words]
 accepts = "Přijme"

@@ -101,7 +101,7 @@ name = "Feedback"
 path = "en/feedback/"
 
 [[extra.kinds]]
-count = 12
+count = 18
 key = "activity"
 name = "Activity"
 path = "en/activity/"

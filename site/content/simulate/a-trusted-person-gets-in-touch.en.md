@@ -213,10 +213,10 @@ nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
 
 [extra.prev]
-path = "en/simulate/evening-walk-home/"
+path = "en/simulate/temporary-delegation/"
 state = "effected"
-state_label = "People told"
-title = "An evening walk home: one notice and nothing more"
+state_label = "Handed over"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.read_in]]
 path = "en/for/away-for-a-while/"

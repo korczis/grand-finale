@@ -24,7 +24,7 @@ motives = ["Lidé, kteří tě znají, poznají rozdíl mezi dovolenou a skuteč
 og_alt = "Svědectví přítele: zastihl tě, nebo nezastihl? – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po ověřeném mlčení plán požádá tvé přátele o podepsané svědectví. Jedno platné…"
 og_image = "social/cs/activity-attestation-received.png"
 path = "udalosti/svedectvi-pritele/"
-position = [7, 12]
+position = [7, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Svědectví přítele: zastihl tě, nebo nezastihl? · Grand Finale"
@@ -166,6 +166,18 @@ title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
 [[extra.related]]
 key = "activity"
 title = "Události"
+
+[[extra.related.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.related.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
 
 [[extra.related.items]]
 description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."

@@ -384,16 +384,46 @@ path = "en/activity/challenge-issued/"
 title = "Challenge issued: the plan asks whether you are well"
 
 [[extra.related.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.related.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.related.items]]
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
 
 [[extra.related.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
+[[extra.related.items]]
 description = "A signed answer to a fresh challenge that arrives inside the window confirms that window. What counts is when the plan received it, not the sender's clock."
 id = "response-received"
 path = "en/activity/response-received/"
 title = "Response received: your deliberate answer to the challenge"
+
+[[extra.related.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
+
+[[extra.related.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.related.items]]
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."

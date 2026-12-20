@@ -183,6 +183,22 @@ title = "Forged and replayed replies"
 path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.read_in]]
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.read_in]]
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

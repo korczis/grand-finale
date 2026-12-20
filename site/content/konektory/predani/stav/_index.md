@@ -92,14 +92,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.values]]
 count = 24
@@ -110,7 +110,7 @@ text = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor d
 value = "proposed"
 
 [[extra.values]]
-count = 12
+count = 7
 explore = "konektory/predani/?status=documented"
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
@@ -124,7 +124,7 @@ text = "Ukázáno na obrázku nebo v ukázce, ne jádrem. Pomáhá pochopit, ale
 value = "illustrated"
 
 [[extra.values]]
-count = 3
+count = 8
 explore = "konektory/predani/?status=simulated"
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"

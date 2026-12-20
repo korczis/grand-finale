@@ -171,6 +171,10 @@ path = "akce/vyzkouset-plan/"
 title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 
 [[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.read_in]]
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 

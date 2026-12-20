@@ -1,0 +1,557 @@
+{
+  "edges": [
+    {
+      "from": "step-7",
+      "from_label": "Git: Vědomé potvrzení přijato",
+      "id": "step-7:window",
+      "outcome": "+3h",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Vynucené vypnutí ochrany: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+3h",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "step-10",
+      "from_label": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "id": "step-10:confirmed",
+      "outcome": "+5h",
+      "to": "confirmed",
+      "to_label": "Cyklus se v klidu uzavřel"
+    },
+    {
+      "from": "window",
+      "from_label": "Okno skončilo potvrzením",
+      "id": "window:confirmed",
+      "outcome": "+3h",
+      "to": "confirmed",
+      "to_label": "Cyklus se v klidu uzavřel"
+    },
+    {
+      "from": "step-3",
+      "from_label": "Git: Domluvená odpověď pod nátlakem přijata",
+      "id": "step-3:window.2",
+      "outcome": "+3h",
+      "to": "window.2",
+      "to_label": "Odpověď pod nátlakem: jen soukromá pomoc"
+    },
+    {
+      "from": "confirmed",
+      "from_label": "Cyklus se v klidu uzavřel",
+      "id": "confirmed:window.2",
+      "outcome": "+3h",
+      "to": "window.2",
+      "to_label": "Odpověď pod nátlakem: jen soukromá pomoc"
+    },
+    {
+      "from": "window.2",
+      "from_label": "Odpověď pod nátlakem: jen soukromá pomoc",
+      "id": "window.2:friends-d",
+      "outcome": "+3h",
+      "to": "friends-d",
+      "to_label": "Požádáni registrovaní přátelé"
+    },
+    {
+      "from": "step-11",
+      "from_label": "Odvolání čeká na potvrzení přátel: samo nic nezastaví",
+      "id": "step-11:friends-d.2",
+      "outcome": "+5h",
+      "to": "friends-d.2",
+      "to_label": "Okno přátel skončilo"
+    },
+    {
+      "from": "step-12",
+      "from_label": "Ana: Přítel potvrzuje: nezastihl/a",
+      "id": "step-12:friends-d.2",
+      "outcome": "+6h",
+      "to": "friends-d.2",
+      "to_label": "Okno přátel skončilo"
+    },
+    {
+      "from": "step-13",
+      "from_label": "Ben: Přítel potvrzuje: nezastihl/a",
+      "id": "step-13:friends-d.2",
+      "outcome": "+7h",
+      "to": "friends-d.2",
+      "to_label": "Okno přátel skončilo"
+    },
+    {
+      "from": "friends-d",
+      "from_label": "Požádáni registrovaní přátelé",
+      "id": "friends-d:friends-d.2",
+      "outcome": "+3d3h",
+      "to": "friends-d.2",
+      "to_label": "Okno přátel skončilo"
+    },
+    {
+      "from": "friends-d.2",
+      "from_label": "Okno přátel skončilo",
+      "id": "friends-d.2:quorum-d",
+      "outcome": "+3d3h",
+      "to": "quorum-d",
+      "to_label": "Shoda přátel splněna (potvrzení: 2, potřeba: 2)"
+    },
+    {
+      "from": "quorum-d",
+      "from_label": "Shoda přátel splněna (potvrzení: 2, potřeba: 2)",
+      "id": "quorum-d:verify",
+      "outcome": "+3d3h",
+      "to": "verify",
+      "to_label": "Odvolání bude potřebovat potvrzení přátel (simulovaně)"
+    },
+    {
+      "from": "verify",
+      "from_label": "Odvolání bude potřebovat potvrzení přátel (simulovaně)",
+      "id": "verify:verify.2",
+      "outcome": "+3d3h",
+      "to": "verify.2",
+      "to_label": "Začíná kolo shody serverů"
+    },
+    {
+      "from": "step-19",
+      "from_label": "Server A: Server plánu potvrzuje stejný stav",
+      "id": "step-19:verify.3",
+      "outcome": "+3d4h",
+      "to": "verify.3",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "step-20",
+      "from_label": "Server B: Server plánu potvrzuje stejný stav",
+      "id": "step-20:verify.3",
+      "outcome": "+3d4h",
+      "to": "verify.3",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "verify.2",
+      "from_label": "Začíná kolo shody serverů",
+      "id": "verify.2:verify.3",
+      "outcome": "+3d4h",
+      "to": "verify.3",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "verify.3",
+      "from_label": "Servery plánu se shodly, běží ochranná lhůta",
+      "id": "verify.3:verify.4",
+      "outcome": "+3d4h",
+      "to": "verify.4",
+      "to_label": "Účinek připraven (simulovaně)"
+    },
+    {
+      "from": "verify.4",
+      "from_label": "Účinek připraven (simulovaně)",
+      "id": "verify.4:verify.5",
+      "outcome": "+3d10h",
+      "to": "verify.5",
+      "to_label": "Upozornění (simulovaně): nástupce"
+    },
+    {
+      "from": "verify.5",
+      "from_label": "Upozornění (simulovaně): nástupce",
+      "id": "verify.5:verify.6",
+      "outcome": "+3d10h",
+      "to": "verify.6",
+      "to_label": "Doručování začalo (simulovaně)"
+    },
+    {
+      "from": "verify.6",
+      "from_label": "Doručování začalo (simulovaně)",
+      "id": "verify.6:verify.7",
+      "outcome": "+3d10h",
+      "to": "verify.7",
+      "to_label": "Zapečetěná stopa odpovědi pod nátlakem: kde skončila"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Vynucené vypnutí ochrany: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vynucené vypnutí ochrany: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-7",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Git: Vědomé potvrzení přijato",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Git: Vědomé potvrzení přijato",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Okno skončilo potvrzením",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno skončilo potvrzením",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "window",
+      "id": "step-10",
+      "kind": "pause",
+      "kind_name": "Nepočítá se",
+      "kind_text": "Záznam, který plán vidí, ale neodpovídá jím na výzvu.",
+      "label": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "outcomes": [
+        "+5h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus se v klidu uzavřel",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus se v klidu uzavřel",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "confirmed",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Git: Domluvená odpověď pod nátlakem přijata",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Git: Domluvená odpověď pod nátlakem přijata",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window.2",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Odpověď pod nátlakem: jen soukromá pomoc",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odpověď pod nátlakem: jen soukromá pomoc",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends-d",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Požádáni registrovaní přátelé",
+      "outcomes": [
+        "+3d3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Požádáni registrovaní přátelé",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "friends-d",
+      "id": "step-11",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Odvolání čeká na potvrzení přátel: samo nic nezastaví",
+      "outcomes": [
+        "+5h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odvolání čeká na potvrzení přátel: samo nic nezastaví",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "friends-d",
+      "id": "step-12",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Ana: Přítel potvrzuje: nezastihl/a",
+      "outcomes": [
+        "+6h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ana: Přítel potvrzuje: nezastihl/a",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "friends-d",
+      "id": "step-13",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Ben: Přítel potvrzuje: nezastihl/a",
+      "outcomes": [
+        "+7h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ben: Přítel potvrzuje: nezastihl/a",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends-d.2",
+      "kind": "attestation",
+      "kind_name": "Odpovědi přátel",
+      "kind_text": "Co vyšlo z odpovědí přátel, které přišly včas.",
+      "label": "Okno přátel skončilo",
+      "outcomes": [
+        "+3d3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno přátel skončilo",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum-d",
+      "kind": "quorum",
+      "kind_name": "Potvrdil dost přátel?",
+      "kind_text": "Plán spočítá přátele, kteří tě podle svého podpisu nezastihli. Kolik jich stačí, určuje plán a jeho pravidlo.",
+      "label": "Shoda přátel splněna (potvrzení: 2, potřeba: 2)",
+      "outcomes": [
+        "+3d3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Shoda přátel splněna (potvrzení: 2, potřeba: 2)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Odvolání bude potřebovat potvrzení přátel (simulovaně)",
+      "outcomes": [
+        "+3d3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odvolání bude potřebovat potvrzení přátel (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify.2",
+      "kind": "component",
+      "kind_name": "Dotaz na servery",
+      "kind_text": "Servery plánu potvrdí, jestli vidí stejný stav. Bez jejich shody se nic nestane.",
+      "label": "Začíná kolo shody serverů",
+      "outcomes": [
+        "+3d4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná kolo shody serverů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "verify.2",
+      "id": "step-19",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Server A: Server plánu potvrzuje stejný stav",
+      "outcomes": [
+        "+3d4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server A: Server plánu potvrzuje stejný stav",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "verify.2",
+      "id": "step-20",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Server B: Server plánu potvrzuje stejný stav",
+      "outcomes": [
+        "+3d4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server B: Server plánu potvrzuje stejný stav",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify.3",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Servery plánu se shodly, běží ochranná lhůta",
+      "outcomes": [
+        "+3d4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Servery plánu se shodly, běží ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify.4",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Účinek připraven (simulovaně)",
+      "outcomes": [
+        "+3d10h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Účinek připraven (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify.5",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Upozornění (simulovaně): nástupce",
+      "outcomes": [
+        "+3d10h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Upozornění (simulovaně): nástupce",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify.6",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Doručování začalo (simulovaně)",
+      "outcomes": [
+        "+3d10h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Doručování začalo (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "verify.7",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Zapečetěná stopa odpovědi pod nátlakem: kde skončila",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Zapečetěná stopa odpovědi pod nátlakem: kde skončila",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-forced-disable",
+  "schema": "grand-finale.graph/v1"
+}

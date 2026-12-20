@@ -898,6 +898,10 @@ nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "st
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
 
 [[extra.read_in]]
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 

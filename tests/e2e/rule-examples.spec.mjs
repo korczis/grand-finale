@@ -145,7 +145,7 @@ test('a proposed rule says it has no run and offers none, in both languages', as
     const site = path.join(dir, 'site');
     // Every static file but the ones a build reads would only be copied to the output. The build
     // reads the social cards: each card's URL carries the digest of its bytes (I0470).
-    const read = ['css', 'js', 'gen', 'social'].map((d) => path.join(ROOT, 'site/static', d));
+    const read = ['css', 'js', 'gen', 'data', 'social'].map((d) => path.join(ROOT, 'site/static', d));
     fs.cpSync(path.join(ROOT, 'site'), site, {
       recursive: true,
       filter: (f) => f !== PUBLIC && (path.dirname(f) !== path.join(ROOT, 'site/static') || read.includes(f)),

@@ -1,0 +1,160 @@
+# Forced to switch protection off (D04): the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Nacvič si pořadí: nejdřív odpověď pro nátlak, teprve potom cokoli, co po tobě kdo chce.",
+  "Vyber kolegyni nebo kolegu, kteří tě znají a kteří změnu ověří osobně, ne jen zprávou.",
+  "Domluv se se třemi přáteli, že dva z nich musí potvrdit každé odvolání po odpovědi pro nátlak.",
+  "Měj záložní klíč jinde než u sebe, abys po nátlaku mohla podepsat novou verzi plánu sama.",
+  "Projdi si v simulaci odvolání s odpovědí pro nátlak i bez ní a podívej se, čím se liší.",
+]
+en.checklist = [
+  "Practise the order: the duress reply first, and only then whatever anyone wants from you.",
+  "Choose a colleague who knows you and who will check the change in person, not just by message.",
+  "Agree with three friends that two of them must back any stand-down after the duress reply.",
+  "Keep a spare key somewhere other than on you, so that after the pressure you can sign a new revision yourself.",
+  "Go through the stand-down with and without the duress reply in the simulation, and see how they differ.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Pořadí dvou podpisů"
+en.title = "The order of two signatures"
+cs.body = """
+O všem rozhodne pořadí. Muž, který na Vandu tlačí, chce jedinou věc: aby podepsala odvolání a plán ztichl. Vanda mu vyhoví. Ale tři hodiny po výzvě, ještě předtím, pošle do Git repozitáře podepsanou odpověď pro nátlak, na které se s plánem dohodla. Na obrazovce pak vidí uzavřený cyklus, přesně jako kdyby odpověděla obyčejně. Stranou se otevře skrytá větev. Teprve o dvě hodiny později Vanda podepíše odvolání, ke kterému ji nutí.
+
+Obojí nese její klíč a patří k této výzvě a tomuto plánu. To prověřuje [vazba na jednu výzvu](rule:evidence-binding). Rozdíl dělá jen to, co přišlo dřív. Na skryté větvi už plán samotnému odvolání nevěří. Zapíše ho a čeká, jestli ho podpisem podpoří dva Vandini přátelé.
+
+Kdyby Vanda pořadí otočila nebo odpověď pro nátlak vůbec neposlala, odvolání by platilo hned. Plán by se zastavil a nikdo by se nic nedozvěděl. Celá ochrana tak stojí na jednom kroku, který musí Vanda udělat sama a včas.
+"""
+en.body = """
+Everything turns on the order. The man leaning on Vanda wants one thing: for her to sign a stand-down so the plan goes quiet. Vanda gives in. But three hours after the challenge, before that, she puts into the Git repository a signed duress reply, the one she settled with the plan. Her screen then shows a closed cycle, exactly as if she had answered normally. Apart from it, a sealed track opens. Only two hours later does Vanda sign the stand-down she is being forced to sign.
+
+Both carry her key and belong to this challenge and this plan. That is checked by [the tie to one challenge](rule:evidence-binding). The only difference is what came first. On the sealed track the plan no longer trusts a stand-down on its own. It records it and waits to see whether two of Vanda's friends back it with their signatures.
+
+Had Vanda reversed the order, or not sent the duress reply at all, the stand-down would have counted at once. The plan would have stopped and nobody would have learned anything. So the whole protection rests on one step that Vanda must take herself, and in time.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán udělal a proč nic víc"
+en.title = "What the plan did, and why nothing more"
+cs.body = """
+Samotná odpověď pro nátlak nic nespustí. Skrytá větev nejdřív požádala Anu, Bena a Cyrila, aby do 3 dnů podepsali, jestli Vandu zastihli. Ana s Benem během pár hodin odpověděli, že se jim to nepovedlo. Po třech dnech se tak sešla [shoda přátel](rule:quorum-of-friends), dva hlasy ze tří. Stačilo by přitom jediné podepsané „mluvil jsem s ní“ a větev by skončila.
+
+Vynucené odvolání přišlo mezitím. Plán ho neodmítl, je přece podepsané Vandou. Zapsal ho jako čekající. Obyčejný plán by ho přijal hned, jak to popisuje [pravidlo o lhůtě a odvolání](rule:hold-and-stand-down). Na skryté větvi na odvolání čekají ještě podpisy dvou přátel, že s Vandou mluvili.
+
+Pak plán požádal tři servery o potvrzení a za hodinu se shodly dva. Bez [shody serverů](rule:node-agreement) by nevznikla ani tahle jediná zpráva. Potom začala ochranná lhůta 6 hodin. Přátelé jsou v plánu jako [blízcí lidé s vlastním klíčem](feature:trusted-contacts). Odvolání nikdo z nich nepodpořil.
+
+Lhůta uplynula a plán zapsal simulovanou zprávu pro kolegyni. Nic nepředal, nic neodemkl a nic nezveřejnil. Plán totiž žádný dokument ani zveřejnění nemá. Jeden běh má jeden účinek a tady je to jediná věta: ověř změnu, než se použije.
+"""
+en.body = """
+The duress reply alone starts nothing. The sealed track first asked Ana, Ben and Cyril to sign within 3 days whether they had reached Vanda. Within a few hours Ana and Ben answered that they had failed. After three days a [friends' quorum](rule:quorum-of-friends) of two votes out of three therefore stood. A single signed "I spoke to her" would have been enough to end the track.
+
+The coerced stand-down came in meanwhile. The plan did not refuse it; after all, Vanda signed it. It recorded it as waiting. An ordinary plan would have accepted it at once, as [the rule on holds and stand-downs](rule:hold-and-stand-down) describes. On the sealed track a stand-down still waits for two friends to sign that they spoke to Vanda.
+
+Then the plan asked three nodes to confirm, and within an hour two of them agreed. Without [the agreement of the nodes](rule:node-agreement) not even this single message would have been raised. Then a hold of 6 hours began. The friends are in the plan as [close people with keys of their own](feature:trusted-contacts). None of them backed the stand-down.
+
+The hold ran out, and the plan recorded a simulated message for the colleague. It handed nothing over, unlocked nothing and published nothing. This plan holds no document and no publication at all. One run has one effect, and here it is a single sentence: check the change before it is applied.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co viděla kolegyně a co ten druhý"
+en.title = "What the colleague saw, and what the other man saw"
+cs.body = """
+Kolegyně dostala jedinou krátkou prosbu: ať změnu plánu prověří sama, dřív než ji někdo použije. Nedozvěděla se, kdo Vandu nutí, kde je, ani co se stalo. Ví jen, že má něco prověřit dřív, než to vezme za hotové. Jak to udělá, je na ní. Zavolá Vandě, zastaví se u ní nebo se zeptá přátel. Zpráva navíc vznikla jen v simulaci.
+
+Proč zrovna kolegyně? Vanda s ní léta pracuje. Ví, jak Vanda píše, kdy bývá v laboratoři a s kým mluví. Když se jí na změnu zeptá, pozná, jestli odpověď zní jako Vanda. Žádný podpis tohle nenahradí.
+
+Muž, který Vandu nutil, viděl potvrzený cyklus a podepsané odvolání. Mohl odejít s pocitem, že je plán vypnutý. Jistota to ale není. Kdo zná plán, pozná z odeslané zprávy, kterou odpověď Vanda podepsala, protože podpis odpovídá jen jednomu znění. Všimnout si může i toho, že plán žádá přátele nebo že se kolegyně začala ptát. Plán neslibuje, že ho nic neprozradí.
+
+Takový strach dobře znají lidé, kteří upozorňují na nekalé jednání. O jejich situaci a o tom, jak plán chrání jejich podklady, píše stránka pro [oznamovatele](audience:whistleblowers).
+
+Vanda sama si později přečte zapečetěný záznam skryté větve: obě své zprávy i čekající odvolání. Po nátlaku může podepsat [novou verzi plánu](guide:revise-plan) a nastavit si všechno znovu.
+"""
+en.body = """
+The colleague received one short request: to look into the plan's change herself before anyone relies on it. She did not learn who is pressing Vanda, where she is, or what happened. She knows only that she should check something before taking it as done. How she does it is up to her. She calls Vanda, drops by, or asks the friends. The message, too, was only simulated.
+
+Why the colleague? Vanda has worked with her for years. She knows how Vanda writes, when she is usually in the lab and whom she talks to. When she asks about the change, she can tell whether the answer sounds like Vanda. No signature replaces that.
+
+The man who pressed Vanda saw a confirmed cycle and a signed stand-down. He may have left thinking the plan was switched off. That is no certainty, though. Anyone who knows the plan can learn from the sent message which reply Vanda signed, because the signature matches only one wording. He may also notice the plan asking the friends, or the colleague starting to ask questions. The plan does not promise that nothing will give it away.
+
+People who speak up about wrongdoing know such fear well. Their situation, and how a plan guards their records, is described on the page for [whistleblowers](audience:whistleblowers).
+
+Vanda herself can later read the sealed record of the track: both of her messages and the waiting stand-down. After the pressure she can sign a [new revision of the plan](guide:revise-plan) and set everything up again.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kde by to dopadlo jinak"
+en.title = "Where it would have ended otherwise"
+cs.body = """
+Kdyby Cyril a Ana během lhůty podepsali, že s Vandou mluvili, odvolání by platilo a kolegyně by nic nedostala. Je to cesta pro případ, kdy je nátlak pryč a Vanda chce plán opravdu zastavit.
+
+Kdyby odpověď pro nátlak přišla cestou, kterou výzva vůbec nepoužila, plán by ji odmítl. Vynucené odvolání by pak platilo hned. Bez odvolání by okno po 7 dnech skončilo jako neznámé, protože v simulaci nejde ověřit žádnou cestu, a plán by se zastavil. Platí totiž, že [neznámý stav není ticho](rule:unknown-is-not-silence), takže se nic nespustí. Proč se co odmítá, popisuje [ověření důkazů](feature:evidence-verification).
+
+Kdyby se nikdo z přátel neozval s tím, že se k Vandě nedostal, shoda by chyběla a skrytá větev by se zastavila. Kdyby se dva servery v obou kolech neozvaly, stalo by se totéž. Ani v jednom případě by žádost nevznikla.
+
+A nejobyčejnější změna? Kdyby Vanda odpověděla jen běžnou odpovědí, cyklus by se zavřel a kolegyně by o ničem nevěděla. Plán by neměl důvod cokoli hlídat. Kdyby pak Vandu někdo donutil podepsat odvolání, platilo by bez potíží. Odpověď pro nátlak je jediné místo, kde plán zjistí, že má být opatrnější.
+
+Stejný princip, kdy běžná zpráva po odpovědi pro nátlak nic nesmaže, ukazuje [odpověď pod nátlakem](use_case:duress-reply). Obyčejné odvolání, které v lhůtě vyhraje bez dalších podmínek, ukazuje příběh o [důvěrném balíku](use_case:confidential-bundle).
+"""
+en.body = """
+Had Cyril and Ana signed during the hold that they had spoken to Vanda, the stand-down would have counted and the colleague would have received nothing. That path is for when the pressure is gone and Vanda truly wants to stop the plan.
+
+Had the duress reply come by a way the challenge never used, the plan would have refused it. The coerced stand-down would then have counted at once. With no stand-down, the window would have ended unknown after 7 days, because no way can be verified in the simulation, and the plan would have paused. That follows from the rule that [unknown is not silence](rule:unknown-is-not-silence); nothing starts. Why anything is refused is described under [evidence verification](feature:evidence-verification).
+
+Had no friend come forward to say they could not get through to Vanda, the quorum would have been missing and the sealed track would have paused. Had two nodes not answered in either round, the same would have happened. Neither way would a request have been raised.
+
+And the most ordinary change? Had Vanda answered with only the ordinary reply, the cycle would have closed and the colleague would have known nothing. The plan would have had no reason to watch anything. Had someone then forced Vanda to sign a stand-down, it would have counted without trouble. The duress reply is the one place where the plan learns that it should be more careful.
+
+The same principle, where an ordinary message after the duress reply erases nothing, is shown in [a reply under duress](use_case:duress-reply). A plain stand-down that wins in the hold with no further conditions is shown in the story of a [confidential bundle](use_case:confidential-bundle).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Čemu plán nezabrání"
+en.title = "What the plan does not prevent"
+cs.body = """
+Buď k sobě poctivá v tom, co plán neumí. Nátlak nepozná. Odpověď pro nátlak funguje, jen když ji pošleš ty a včas. Kdo drží tvůj klíč i tebe, může podepsat novou verzi plánu, ve které žádná odpověď pro nátlak není. Plán to nepozná. Proč to žádný podpis nerozliší, vysvětluje [model hrozeb](architecture:threat-model).
+
+Proto je kolegyně tak důležitá. Ověření změny je lidský krok a plán ho za ni neudělá. Vyber člověka, který tě zná a kterého nikdo snadno neobejde. Jak rozdělit, kdo co dostane a kdo co smí, rozebírá lekce [o příjemci a kontrole](lesson:recipient-and-control).
+
+Měj také cestu zpátky. Záložní klíč ulož jinde než u sebe a po nátlaku si v nové podepsané verzi plánu [zaregistruj nový klíč](guide:register-key).
+
+Dnes nic z toho neopustí simulaci. Skutečné adaptéry jsou nečinné a žádná zpráva nikomu nepřijde. Vandin běh si můžeš [projít od výzvy po žádost](simulation:forced-disable) a vyzkoušet, co udělají podpisy dvou přátel. Jak [simulátor](feature:simulator) běhy přehrává, je popsané samostatně.
+"""
+en.body = """
+Be honest with yourself about what the plan cannot do. It does not detect pressure. The duress reply works only if you send it, and in time. Whoever holds both your key and you can sign a new revision of the plan with no duress reply in it. The plan will not notice. Why no signature can tell the difference is explained in the [threat model](architecture:threat-model).
+
+That is why the colleague matters so much. Checking the change is a human step, and the plan does not take it for her. Choose someone who knows you and whom nobody can easily get around. How to divide who gets what and who may do what is the subject of the lesson [on the recipient and control](lesson:recipient-and-control).
+
+Keep a way back as well. Store a spare key somewhere other than on you, and after the pressure [register a new key](guide:register-key) in a new signed revision of the plan.
+
+Today none of this leaves the simulation. The real adapters are inert, and no message reaches anyone. You can [follow Vanda's run from challenge to request](simulation:forced-disable) and try what two friends' signatures do. How the [simulator](feature:simulator) replays runs is described on its own.
+"""
+
+[[question]]
+cs.q = "Co když odpověď pro nátlak nestihnu poslat?"
+en.q = "What if I do not manage to send the duress reply?"
+cs.a = "Pak plán nic nepozná. Odvolání, které podepíšeš, platí hned a cyklus se zastaví. Kolegyně ani přátelé se nic nedozvědí. Proto je dobré si pořadí nacvičit a mít odpověď pro nátlak co nejjednodušší."
+en.a = "Then the plan notices nothing. The stand-down you sign counts at once and the cycle stops. Neither the colleague nor the friends learn anything. That is why it pays to practise the order and keep the duress reply as simple as possible."
+
+[[question]]
+cs.q = "Co přesně kolegyně dostane?"
+en.q = "What exactly does the colleague receive?"
+cs.a = "Jen prosbu o kontrolu: než se změna plánu použije, má ji prověřit nezávisle na Vandě. Žádný dokument, žádný přístup, žádné jméno. Co udělá, je na ní. Dnes je to navíc jen simulace a nic jí nepřijde."
+en.a = "Only a request to check: before the change to the plan is used, she should look into it without relying on Vanda. No document, no access, no name. What she does is up to her. Today, besides, it is only a simulation and nothing reaches her."
+
+[[question]]
+cs.q = "Zastaví plán zveřejnění, které jsem připravila?"
+en.q = "Does the plan stop a publication I prepared?"
+cs.a = "Tento plán žádné zveřejnění nemá, takže nic zastavovat nemusí. Zveřejnění by byl samostatný plán s vlastním schválením a s vlastním způsobem, jak ho zastavit. Odpověď pro nátlak z tohoto plánu do něj nezasahuje."
+en.a = "This plan holds no publication, so it has nothing to stop. A publication would be a separate plan with its own approval and its own way of being stopped. The duress reply of this plan does not reach into it."
+
+[[question]]
+cs.q = "Proč musí odvolání potvrdit dva přátelé, a ne jen jeden?"
+en.q = "Why must two friends back the stand-down, and not just one?"
+cs.a = "Protože i jednoho člověka může někdo přimět k podpisu nebo ho oklamat. Dva lidé, kteří s Vandou mluvili každý zvlášť, jsou silnější záruka. Cenou je, že když se ozve jen jeden, žádost o ověření kolegyni stejně přijde. To je v pořádku: kolegyně jen něco prověří, nic nepředává."
+en.a = "Because one person, too, can be pushed into signing or be deceived. Two people who each spoke to Vanda on their own are a stronger assurance. The price is that if only one comes forward, the request to check still reaches the colleague. That is fine: the colleague only looks into something; she hands nothing over."

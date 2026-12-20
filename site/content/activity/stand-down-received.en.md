@@ -24,7 +24,7 @@ motives = ["You want to be sure your one signature has the last word over the wh
 og_alt = "Stand-down received: your signature stops the cycle – A Grand Finale card picturing the made-up people the page is for: Your signed stand-down, or a valid late reply, stops the cycle at any point up…"
 og_image = "social/en/activity-stand-down-received.png"
 path = "en/activity/stand-down-received/"
-position = [11, 12]
+position = [11, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Stand-down received: your signature stops the cycle"
@@ -237,6 +237,10 @@ path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.read_in]]
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.read_in]]
 path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
@@ -292,6 +296,12 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.related.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.related]]
 key = "academy"

@@ -328,6 +328,962 @@
           "en": "She has 90 minutes to answer with the code. Silence counts only when the way by SMS verifiably worked the whole time."
         }
       }
+    },
+    {
+      "audience": "journalists",
+      "fixture": "sim/defense-blackmail.json",
+      "id": "defense-blackmail",
+      "persona": {
+        "cs": "Ivana (vymyšlená postava) je vydíraná. Domluvila si podepsanou odpověď pro nátlak. Po ní a po shodě přátel dostane omezený balík důkazů jen její právník. Nic se nezveřejní. Dnes jen v simulaci.",
+        "en": "Ivana (a made-up character) is being blackmailed. She agreed a signed reply for duress. After it, and after her friends agree, only her lawyer receives a limited bundle of evidence. Nothing is published. Only simulated today."
+      },
+      "plan": "defense-blackmail",
+      "steps": {
+        "challenge": {
+          "cs": "Ivaně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Ivana by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Ivana odpověděla, nebo ji někdo z přátel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Ivana answered, or a friend verifiably reached her: the cycle closes."
+        },
+        "friends": {
+          "cs": "Po tichu dostanou Ana, Ben a Cyril žádost o potvrzení (jen v simulaci). Jeden podpis „zastihl jsem ji“ cyklus zavře.",
+          "en": "After silence, Ana, Ben and Cyril are asked to confirm (only simulated). One signed \"I reached her\" closes the cycle."
+        },
+        "friends-d": {
+          "cs": "Skrytá větev požádá Anu, Bena a Cyrila, aby do 3 dnů potvrdili, zda Ivanu zastihli. Jeden podpis „zastihl jsem ji“ větev ukončí.",
+          "en": "The sealed track asks Ana, Ben and Cyril to confirm within 3 days whether they reached Ivana. One signed \"I reached her\" ends the track."
+        },
+        "help": {
+          "cs": "Po shodě přátel a dvou ze tří serverů běží lhůta 24 hodin, pak dostane balík jen právník (simulace). Odvolání platí jen s podpisy Any a Bena.",
+          "en": "After the friends' quorum and two of three nodes agreeing, a 24-hour hold runs; then only the lawyer receives the bundle (simulated). A stand-down counts only with Ana's and Ben's signatures."
+        },
+        "missed": {
+          "cs": "Pravidlo zvolilo počkat: cyklus skončí jako zmeškaný a další přijde podle plánu.",
+          "en": "The rule chose to wait: the cycle ends as missed and the next one comes as planned."
+        },
+        "policy": {
+          "cs": "Po ověřeném tichu její pravidlo rozhodne: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku.",
+          "en": "After verified silence her rule decides: ask the friends, check again next cycle, or hand it to a person."
+        },
+        "quorum": {
+          "cs": "Dva ze tří přátel podepíšou, že ji po tichu nezastihli. Ani pak se nic nepředá: plán se zastaví.",
+          "en": "Two of three friends sign that they could not reach her after the silence. Even then nothing is handed over: the plan pauses."
+        },
+        "quorum-d": {
+          "cs": "Dva ze tří přátel musí podepsat, že ji nezastihli. Bez nich se skrytá větev zastaví.",
+          "en": "Two of three friends must sign that they could not reach her. Without them the sealed track pauses."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Ivanu nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Ivana or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale otevře skrytou větev. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly.",
+          "en": "She has 7 days. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but opens a sealed track. Silence counts only when at least two of three ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "walking-home",
+      "fixture": "sim/defense-intimate-image-blackmail.json",
+      "id": "defense-intimate-image-blackmail",
+      "persona": {
+        "cs": "Dominik (vymyšlená postava) je vydíraný intimními fotografiemi. Podepsaná žádost o pomoc upozorní jen jeho poradkyni. Plán nemá žádný dokument a nic nezveřejní. Dnes jen v simulaci.",
+        "en": "Dominik (a made-up character) is being blackmailed with intimate photographs. A signed request for help tells only his counsel. The plan holds no document and publishes nothing. Only simulated today."
+      },
+      "plan": "defense-intimate-image-blackmail",
+      "steps": {
+        "challenge": {
+          "cs": "Dominikovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Dominik by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Dominik odpověděl běžně: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "Dominik gave the ordinary reply: the cycle closes and nobody is told anything."
+        },
+        "notice-sos": {
+          "cs": "Po shodě dvou ze tří serverů dostane poradkyně soukromé upozornění, že Dominik žádá o pomoc a příčina není známá (simulace). Žádný obsah, nic se nezveřejní.",
+          "en": "Once two of three nodes agree, the counsel receives a private notice that Dominik asks for help and the cause is unknown (simulated). No content, nothing published."
+        },
+        "review": {
+          "cs": "Neznámý stav i ověřené ticho jsou pauza: plán se zastaví a čeká na Dominika nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state and verified silence are both a pause: the plan stops and waits for Dominik or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 3 dny. Běžná odpověď cyklus zavře, podepsaná žádost o pomoc vede k upozornění. Ticho samo nikomu nic neřekne.",
+          "en": "He has 3 days. The ordinary reply closes the cycle; a signed request for help leads to the notice. Silence alone tells nobody anything."
+        }
+      }
+    },
+    {
+      "audience": "human-rights-defenders",
+      "fixture": "sim/defense-duress-reply.json",
+      "id": "defense-duress-reply",
+      "persona": {
+        "cs": "Vašek (vymyšlená postava) má dvě odpovědi: běžnou a podepsanou pro nátlak. Po té druhé mu telefon ukáže potvrzení, sestra se spolubydlícím se to soukromě dozvědí a běžná odpověď to sama nezruší. Dnes jen v simulaci.",
+        "en": "Vašek (a made-up character) has two replies: an ordinary one and a signed one for duress. After the second his phone shows a confirmation, his sister and his flatmate learn of it privately, and an ordinary reply alone does not cancel it. Only simulated today."
+      },
+      "plan": "defense-duress-reply",
+      "steps": {
+        "challenge": {
+          "cs": "Vaškovi odejde jednorázová výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A one-time challenge goes out to Vašek by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Vašek odpověděl: cyklus se zavře. Po odpovědi pro nátlak to vypadá úplně stejně.",
+          "en": "Vašek answered: the cycle closes. After the duress reply it looks exactly the same."
+        },
+        "notice-duress": {
+          "cs": "Po shodě dvou ze tří serverů a hodinové lhůtě dostanou sestra a spolubydlící soukromé upozornění (simulace). Odvolání platí jen s podpisy Any a Bena.",
+          "en": "Once two of three nodes agree and a one-hour hold ends, his sister and his flatmate receive a private notice (simulated). A stand-down counts only with Ana's and Ben's signatures."
+        },
+        "review": {
+          "cs": "Neznámý stav i zmeškané okno jsou pauza: plán se zastaví a čeká na Vaška nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state and a missed window are both a pause: the plan stops and waits for Vašek or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 1 den. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale stranou vede k upozornění. Ticho se počítá, jen když aspoň dvě ze tří cest prokazatelně fungovaly.",
+          "en": "He has 1 day. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but apart from it leads to the notice. Silence counts only when at least two of three ways verifiably worked."
+        }
+      }
+    },
+    {
+      "audience": "whistleblowers",
+      "fixture": "sim/defense-forced-disable.json",
+      "id": "defense-forced-disable",
+      "persona": {
+        "cs": "Vanda (vymyšlená postava) je nucena vypnout svůj plán. Po podepsané odpovědi pro nátlak platí odvolání jen s podpisy dvou přátel; jinak po shodě přátel kolegyně dostane žádost, aby změnu nezávisle ověřila. Dnes jen v simulaci.",
+        "en": "Vanda (a made-up character) is being forced to switch her plan off. After the signed duress reply a stand-down counts only with two friends' signatures; otherwise, after the friends' quorum, a colleague is asked to verify the change independently. Only simulated today."
+      },
+      "plan": "defense-forced-disable",
+      "steps": {
+        "challenge": {
+          "cs": "Vandě odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Vanda by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Vanda odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "Vanda answered, or a friend verifiably reached her: the cycle closes and nobody is told anything."
+        },
+        "friends-d": {
+          "cs": "Skrytá větev požádá Anu, Bena a Cyrila, aby do 3 dnů potvrdili, zda Vandu zastihli. Jeden podpis „zastihl jsem ji“ větev ukončí.",
+          "en": "The sealed track asks Ana, Ben and Cyril to confirm within 3 days whether they reached Vanda. One signed \"I reached her\" ends the track."
+        },
+        "quorum-d": {
+          "cs": "Dva ze tří přátel musí podepsat, že ji nezastihli. Bez nich se skrytá větev zastaví.",
+          "en": "Two of three friends must sign that they could not reach her. Without them the sealed track pauses."
+        },
+        "review": {
+          "cs": "Neznámý stav i zmeškané okno jsou pauza: plán se zastaví a čeká na Vandu nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state and a missed window are both a pause: the plan stops and waits for Vanda or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "verify": {
+          "cs": "Po shodě přátel, dvou ze tří serverů a 6hodinové lhůtě dostane kolegyně žádost, aby změnu plánu nezávisle ověřila (simulace). Odvolání platí jen s podpisy dvou přátel.",
+          "en": "After the friends' quorum, two of three nodes agreeing and a 6-hour hold, the colleague is asked to verify the change to the plan independently (simulated). A stand-down counts only with two friends' signatures."
+        },
+        "window": {
+          "cs": "Má 7 dní. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale otevře skrytou větev. Ticho se počítá, jen když aspoň dvě ze tří cest prokazatelně fungovaly.",
+          "en": "She has 7 days. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but opens a sealed track. Silence counts only when at least two of three ways verifiably worked."
+        }
+      }
+    },
+    {
+      "audience": "walking-home",
+      "fixture": "sim/defense-risky-meeting.json",
+      "id": "defense-risky-meeting",
+      "persona": {
+        "cs": "Kristýna (vymyšlená postava) se schází s cizím prodejcem v kavárně. Když do 3 hodin nepotvrdí návrat, dozví se kamarádka Olga jedinou větu: kontakt se ztratil a příčina není známá. Dnes jen v simulaci.",
+        "en": "Kristýna (a made-up character) meets a stranger selling a van in a café. If she does not confirm her return within 3 hours, her friend Olga learns one sentence: contact was lost and the cause is unknown. Only simulated today."
+      },
+      "plan": "defense-risky-meeting",
+      "steps": {
+        "challenge": {
+          "cs": "Kristýně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Kristýna by e-mail, text message and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Kristýna potvrdila návrat: cyklus se zavře a Olga se nic nedozví.",
+          "en": "Kristýna confirmed her return: the cycle closes and Olga learns nothing."
+        },
+        "notice-contact": {
+          "cs": "Kristýna se neozvala: po shodě dvou ze tří serverů dostane Olga simulovanou zprávu, že kontakt se nepodařilo navázat a příčina není známá.",
+          "en": "Kristýna did not check in: once two of three nodes agree, Olga gets a simulated notice that contact could not be established and the cause is unknown."
+        },
+        "notice-sos": {
+          "cs": "Kristýna poslala podepsané SOS: po shodě dvou ze tří serverů vznikne simulovaná zpráva pro Olgu, že požádala o pomoc. Na konec okna se nečeká.",
+          "en": "Kristýna sent a signed SOS: once two of three nodes agree, a simulated notice tells Olga that she asked for help, without waiting for the window to end."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Kristýnu nebo na novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Kristýna or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Vzorový plán otevře cyklus každých 14 dní. Pro Kristýnu je důležitý ten první: začne v devět, kdy začíná schůzka.",
+          "en": "The sample plan opens a cycle every 14 days. For Kristýna the first one matters: it opens at nine, when the meeting starts."
+        },
+        "window": {
+          "cs": "Má 3 hodiny na odpověď kódem. Ticho platí, jen když aspoň jedna cesta k ní celou dobu prokazatelně fungovala.",
+          "en": "She has 3 hours to answer with the code. Silence counts only when at least one way to her verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "human-rights-defenders",
+      "fixture": "sim/defense-detention.json",
+      "id": "defense-detention",
+      "persona": {
+        "cs": "Hynek (vymyšlená postava) pozoruje demonstrace a bojí se, že by ho mohli zadržet bez telefonu. Po ověřeném tichu a potvrzení dvou přátel dostane jeho advokát omezené pokyny. Nic se nezveřejní. Dnes jen v simulaci.",
+        "en": "Hynek (a made-up character) observes demonstrations and fears being held without his phone. After verified silence and two friends' statements his lawyer gets limited instructions. Nothing is published. Only simulated today."
+      },
+      "plan": "defense-detention",
+      "steps": {
+        "challenge": {
+          "cs": "Hynkovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Hynek by e-mail, text message and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Hynek odpověděl, nebo ho někdo z přátel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Hynek answered, or one of his friends verifiably reached him: the cycle closes."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou prosbu, aby se mu ozvali, a mají na to 3 dny. Každý podepisuje svým klíčem.",
+          "en": "Ana, Ben and Cyril are asked to get in touch with him and have 3 days. Each signs with their own key."
+        },
+        "friends-d": {
+          "cs": "Po odpovědi pro nátlak, na oddělené stopě: Ana, Ben a Cyril dostanou prosbu, aby se mu ozvali, a mají na to 3 dny. Kdo ho zastihne, stopu zavře.",
+          "en": "After the duress reply, on a separate track: Ana, Ben and Cyril are asked to get in touch with him and have 3 days. Whoever reaches him closes the track."
+        },
+        "help": {
+          "cs": "Po kvóru přátel, shodě serverů a lhůtě 24 hodin dostane tytéž pokyny jen advokát (simulace). Odvolání v lhůtě platí jen s potvrzením Any i Bena. Nic se nezveřejní.",
+          "en": "After the friends' quorum, the nodes agreeing and a 24-hour hold, the same instructions go to the lawyer alone (simulated). A stand-down in the hold counts only with Ana and Ben both confirming. Nothing is published."
+        },
+        "missed": {
+          "cs": "Zmeškáno: plán to zkusí znovu v dalším cyklu a nic nepředá.",
+          "en": "Missed: the plan checks again next cycle and hands nothing over."
+        },
+        "policy": {
+          "cs": "Jeho pravidlo rozhodne: zeptat se přátel, zkusit to znovu v dalším cyklu, nebo předat věc člověku k posouzení.",
+          "en": "His rule decides: ask the friends, check again next cycle, or hand the matter to a person to review."
+        },
+        "quorum": {
+          "cs": "Kvórum: dva ze tří musí podepsat, že Hynka nezastihli. Jedno potvrzené setkání cyklus uzavře.",
+          "en": "The quorum: two of three must sign that they could not reach Hynek. One confirmed contact closes the cycle."
+        },
+        "quorum-d": {
+          "cs": "Dva ze tří přátel musí podepsat, že Hynka nezastihli. Samotná odpověď pro nátlak bez nich nic nepředá.",
+          "en": "Two of three friends must sign that they could not reach Hynek. The duress reply alone hands nothing over without them."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů a ochranné lhůtě 24 hodin dostane advokát omezené pokyny (simulace). Odvolání v lhůtě vždy vyhraje.",
+          "en": "Once two of three nodes agree and a 24-hour hold passes, the lawyer gets the limited instructions (simulated). A stand-down during the hold always wins."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Hynka nebo na novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Hynek or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď. Ticho platí, jen když aspoň dvě ze tří cest celou dobu prokazatelně fungovaly. Odpověď domluvená pro nátlak musí být podepsaná v Gitu; Hynek pak uvidí totéž co po běžné odpovědi, ale kdo drží jeho zařízení a plán, obě odpovědi rozliší.",
+          "en": "He has 7 days to answer. Silence counts only when at least two of the three ways verifiably worked the whole time. The reply agreed for duress must be signed in Git; Hynek then sees the same as after an ordinary answer, but whoever holds his device and the plan can tell the two replies apart."
+        }
+      }
+    },
+    {
+      "audience": "living-alone",
+      "fixture": "sim/defense-stalking.json",
+      "id": "defense-stalking",
+      "persona": {
+        "cs": "Nikola (vymyšlená postava) si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře Ivě; deník zůstane jen u ní. Dnes jen v simulaci.",
+        "en": "Nikola (a made-up character) keeps a diary of encounters with a person who follows her. A signed SOS lets her sister Iva know; the diary stays with her alone. Only simulated today."
+      },
+      "plan": "defense-stalking",
+      "steps": {
+        "challenge": {
+          "cs": "Nikole odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Nikola by e-mail, text message and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Nikola odpověděla, nebo ji někdo z přátel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Nikola answered, or one of her friends verifiably reached her: the cycle closes."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou prosbu, aby se jí ozvali, a mají na to 3 dny.",
+          "en": "Ana, Ben and Cyril are asked to get in touch with her and have 3 days."
+        },
+        "missed": {
+          "cs": "Zmeškáno: plán to zkusí znovu v dalším cyklu a nic nepředá.",
+          "en": "Missed: the plan checks again next cycle and hands nothing over."
+        },
+        "notice-sos": {
+          "cs": "Nikola poslala podepsané SOS: po shodě dvou ze tří serverů dostane Iva simulovanou zprávu, že požádala o pomoc. Deník zůstane u Nikoly.",
+          "en": "Nikola sent a signed SOS: once two of three nodes agree, Iva gets a simulated message that she asked for help. The diary stays with Nikola."
+        },
+        "policy": {
+          "cs": "Její pravidlo rozhodne: zeptat se přátel, zkusit to znovu v dalším cyklu, nebo předat věc člověku k posouzení.",
+          "en": "Her rule decides: ask the friends, check again next cycle, or hand the matter to a person to review."
+        },
+        "quorum": {
+          "cs": "Kvórum: dva ze tří musí podepsat, že Nikolu nezastihli. Ani pak plán nic nepředá: zastaví se a čeká. Jedno potvrzené setkání cyklus uzavře.",
+          "en": "The quorum: two of three must sign that they could not reach Nikola. Even then the plan hands nothing over: it pauses and waits. One confirmed contact closes the cycle."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Nikolu nebo na novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Nikola or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď. Kdykoli v okně může poslat podepsané SOS. Ticho platí, jen když aspoň dvě ze tří cest celou dobu prokazatelně fungovaly.",
+          "en": "She has 7 days to answer. At any time in the window she may send a signed SOS. Silence counts only when at least two of the three ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "family-friends",
+      "fixture": "sim/defense-safe-departure-missed.json",
+      "id": "defense-safe-departure",
+      "persona": {
+        "cs": "Pavla (vymyšlená postava) odchází z domova, kde se už necítí bezpečně. Když do 12 hodin nepotvrdí smluvený bod, dozví se sestra Dana a bratr Luboš jedinou větu. Polohu nedostane nikdo. Dnes jen v simulaci.",
+        "en": "Pavla (a made-up character) leaves a home where she no longer feels safe. If she does not confirm the agreed checkpoint within 12 hours, her sister Dana and her brother Luboš learn one sentence. Nobody gets her location. Only simulated today."
+      },
+      "plan": "defense-safe-departure",
+      "steps": {
+        "challenge": {
+          "cs": "Pavle odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Pavla by e-mail, text message and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Pavla smluvený bod potvrdila: cyklus se zavře a sourozenci se nic nedozvědí.",
+          "en": "Pavla confirmed the agreed checkpoint: the cycle closes and her siblings learn nothing."
+        },
+        "notice-contact": {
+          "cs": "Pavla bod nepotvrdila: po shodě dvou ze tří serverů dostanou Dana a Luboš simulovanou zprávu, že kontakt se nepodařilo navázat a příčina není známá.",
+          "en": "Pavla did not confirm the checkpoint: once two of three nodes agree, Dana and Luboš get a simulated notice that contact could not be established and the cause is unknown."
+        },
+        "notice-sos": {
+          "cs": "Pavla poslala podepsané SOS: po shodě dvou ze tří serverů dostanou Dana a Luboš simulovanou zprávu, že požádala o pomoc. Na konec okna se nečeká.",
+          "en": "Pavla sent a signed SOS: once two of three nodes agree, Dana and Luboš get a simulated notice that she asked for help, without waiting for the window to end."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Pavlu nebo na novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Pavla or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Vzorový plán otevře cyklus každých 14 dní. Pro Pavlu je důležitý ten první: začne v devět, kdy vyjde z domu.",
+          "en": "The sample plan opens a cycle every 14 days. For Pavla the first one matters: it opens at nine, when she walks out of the door."
+        },
+        "window": {
+          "cs": "Má 12 hodin, aby smluvený bod potvrdila kódem. Ticho platí, jen když aspoň jedna cesta k ní celou dobu prokazatelně fungovala.",
+          "en": "She has 12 hours to confirm the agreed checkpoint with the code. Silence counts only when at least one way to her verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "journalists",
+      "fixture": "sim/defense-journalist-under-pressure.json",
+      "id": "defense-journalist-under-pressure",
+      "persona": {
+        "cs": "Radek (vymyšlená postava) píše o zakázkách stavební firmy a dostává výhrůžky. Když bude mlčet na ověřených cestách, má hotový text dostat editorka a právník. Zdroje v plánu nejsou. Dnes jen v simulaci.",
+        "en": "Radek (a made-up character) is writing about a building firm's contracts and is being threatened. If he falls silent on ways shown to work, an editor and a lawyer should get the finished text. His sources are not in the plan. Only simulated today."
+      },
+      "plan": "defense-journalist-under-pressure",
+      "steps": {
+        "challenge": {
+          "cs": "Radkovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Radek by e-mail, SMS and to a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Radek odpověděl, nebo ho někdo z přátel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Radek answered, or one of his friends verifiably reached him: the cycle closes."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou prosbu, aby se mu ozvali (jen v simulaci). Mají na to 3 dny.",
+          "en": "Ana, Ben and Cyril are asked to get in touch with him (only simulated). They have 3 days."
+        },
+        "friends-d": {
+          "cs": "Po odpovědi pro nátlak ukáže Radkův telefon běžné potvrzení. Zvlášť dostanou Ana, Ben a Cyril prosbu, aby se mu ozvali (jen v simulaci). Mají na to 3 dny.",
+          "en": "After a duress reply Radek's phone shows an ordinary confirmation. Separately, Ana, Ben and Cyril are asked to get in touch with him (only simulated). They have 3 days."
+        },
+        "help": {
+          "cs": "Po shodě serverů a lhůtě 24 hodin dostane text jen editorka (simulace). Radkovo odvolání to zastaví, jen když Ana i Ben potvrdí, že s ním mluvili.",
+          "en": "Once the nodes agree and a 24-hour hold passes, the editor alone gets the text (simulated). Radek's stand-down stops it only when both Ana and Ben confirm that they spoke to him."
+        },
+        "missed": {
+          "cs": "Pravidlo zvolilo počkat: cyklus se zavře jako zmeškaný a další výzva odejde podle plánu.",
+          "en": "The rule chose to wait: the cycle closes as missed and the next challenge goes out on schedule."
+        },
+        "policy": {
+          "cs": "Jeho pravidlo navrhne další krok: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku.",
+          "en": "His rule proposes the next step: ask the friends, try again next cycle, or hand it to a person."
+        },
+        "quorum": {
+          "cs": "Dva ze tří musí podepsat, že ho nezastihli. Jedno potvrzené setkání cyklus zavře.",
+          "en": "Two of the three must sign that they could not reach him. One confirmed contact closes the cycle."
+        },
+        "quorum-d": {
+          "cs": "Dva ze tří musí podepsat, že ho nezastihli. Když ho někdo z nich zastihne, cesta se zavře.",
+          "en": "Two of the three must sign that they could not reach him. If one of them reaches him, the path closes."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů a lhůtě 24 hodin dostane text editorka a právník (simulace). Podepsané odvolání v lhůtě vyhraje.",
+          "en": "Once two of three nodes agree and a 24-hour hold passes, the editor and the lawyer get the text (simulated). A signed stand-down in the hold wins."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Radka nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Radek or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď. Ticho se počítá, jen když aspoň dvě cesty celé okno prokazatelně fungovaly. Domluvená odpověď pro nátlak, podepsaná v Gitu, vede jinam.",
+          "en": "He has 7 days to answer. Silence counts only when at least two ways verifiably worked for the whole window. The reply agreed for duress, signed in Git, leads elsewhere."
+        }
+      }
+    },
+    {
+      "audience": "whistleblowers",
+      "fixture": "sim/defense-whistleblower.json",
+      "id": "defense-whistleblower",
+      "persona": {
+        "cs": "Bohdana (vymyšlená postava) našla ve firmě podezřelé faktury. Omezený balík kopií má dostat jen nezávislý advokát, a to jen na ověřené doklady. Dnes jen v simulaci.",
+        "en": "Bohdana (a made-up character) found suspicious invoices at her firm. Only an independent lawyer should get a limited bundle of copies, and only on verified evidence. Only simulated today."
+      },
+      "plan": "defense-whistleblower",
+      "steps": {
+        "challenge": {
+          "cs": "Bohdaně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Bohdana by e-mail, SMS and to a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Bohdana odpověděla, nebo ji někdo z přátel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Bohdana answered, or one of her friends verifiably reached her: the cycle closes."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou prosbu, aby se jí ozvali (jen v simulaci). Mají na to 3 dny.",
+          "en": "Ana, Ben and Cyril are asked to get in touch with her (only simulated). They have 3 days."
+        },
+        "missed": {
+          "cs": "Pravidlo zvolilo počkat: cyklus se zavře jako zmeškaný a další výzva odejde podle plánu.",
+          "en": "The rule chose to wait: the cycle closes as missed and the next challenge goes out on schedule."
+        },
+        "policy": {
+          "cs": "Její pravidlo navrhne další krok: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku.",
+          "en": "Her rule proposes the next step: ask the friends, try again next cycle, or hand it to a person."
+        },
+        "quorum": {
+          "cs": "Dva ze tří musí podepsat, že ji nezastihli. Podpis platí, jen když ho pokryjí úplná data o odvolaných klíčích.",
+          "en": "Two of the three must sign that they failed to reach her. A signature counts only when complete data on revoked keys covers it."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů, ověřené daty o klíčích, a po lhůtě 48 hodin dostane balík nezávislý advokát (simulace). Podepsané odvolání v lhůtě vyhraje.",
+          "en": "Once two of three nodes agree, checked against data on keys, and a 48-hour hold passes, the independent lawyer gets the bundle (simulated). A signed stand-down in the hold wins."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Bohdanu nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Bohdana or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď. Ticho se počítá, jen když aspoň dvě cesty celé okno prokazatelně fungovaly.",
+          "en": "She has 7 days to answer. Silence counts only when at least two ways verifiably worked for the whole window."
+        }
+      }
+    },
+    {
+      "audience": "researchers",
+      "fixture": "sim/defense-evidence-destruction.json",
+      "id": "defense-evidence-destruction",
+      "persona": {
+        "cs": "Šimon (vymyšlená postava) vede záznamy měření ve vodárně a má smazat jedno překročení limitu. Podepsanou verzi archivu má dostat správce úschovy, jen na ověřené doklady. Dnes jen v simulaci.",
+        "en": "Šimon (a made-up character) keeps measurement records at a water works and is told to delete one exceeded limit. A custodian should get the signed version of the archive, only on verified evidence. Only simulated today."
+      },
+      "plan": "defense-evidence-destruction",
+      "steps": {
+        "challenge": {
+          "cs": "Šimonovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Šimon by e-mail, SMS and to a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Šimon odpověděl, nebo ho někdo z přátel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Šimon answered, or one of his friends verifiably reached him: the cycle closes."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou prosbu, aby se mu ozvali (jen v simulaci). Mají na to 3 dny.",
+          "en": "Ana, Ben and Cyril are asked to get in touch with him (only simulated). They have 3 days."
+        },
+        "missed": {
+          "cs": "Pravidlo zvolilo počkat: cyklus se zavře jako zmeškaný a další výzva odejde podle plánu.",
+          "en": "The rule chose to wait: the cycle closes as missed and the next challenge goes out on schedule."
+        },
+        "policy": {
+          "cs": "Jeho pravidlo navrhne další krok: požádat přátele, zkusit to v dalším cyklu, nebo předat věc člověku.",
+          "en": "His rule proposes the next step: ask the friends, try again next cycle, or hand it to a person."
+        },
+        "quorum": {
+          "cs": "Dva ze tří musí podepsat, že ho nezastihli. Jedno potvrzené setkání cyklus zavře.",
+          "en": "Two of the three must sign that they failed to reach him. One confirmed contact closes the cycle."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů a lhůtě 72 hodin dostane správce úschovy podepsanou verzi archivu (simulace). Podepsané odvolání nebo odpověď podepsaná jeho klíčem v lhůtě vyhraje. Kód nestačí.",
+          "en": "Once two of three nodes agree and a 72-hour hold passes, the custodian gets the signed version of the archive (simulated). A signed stand-down or an answer signed with his key in the hold wins. A code is not enough."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Šimona nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Šimon or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď. Ticho se počítá, jen když aspoň dvě cesty celé okno prokazatelně fungovaly. Odpověď s neplatným kódem se odmítne.",
+          "en": "He has 7 days to answer. Silence counts only when at least two ways verifiably worked for the whole window. A reply with an invalid code is refused."
+        }
+      }
+    },
+    {
+      "audience": "living-alone",
+      "fixture": "sim/defense-threatened-witness.json",
+      "id": "defense-threatened-witness",
+      "persona": {
+        "cs": "Irena (vymyšlená postava) viděla nehodu, při které řidič ujel, a jeho příbuzní na ni tlačí. Když podepíše odpověď domluvenou pro nátlak, dostane po shodě přátel její podepsanou výpověď advokát. Dnes jen v simulaci.",
+        "en": "Irena (a made-up character) saw a hit-and-run, and the driver's relatives are pressing her. If she signs the reply agreed for duress, her lawyer gets her signed statement once her friends agree. Only simulated today."
+      },
+      "plan": "defense-threatened-witness",
+      "steps": {
+        "challenge": {
+          "cs": "Ireně odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Irena by e-mail, SMS and to a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Irena odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a nikdo nic nedostane.",
+          "en": "Irena answered, or a friend verifiably reached her: the cycle closes and nobody receives anything."
+        },
+        "friends-d": {
+          "cs": "Skrytá větev požádá Anu, Bena a Cyrila, aby do 3 dnů potvrdili, zda Irenu zastihli. Jeden podpis „zastihl jsem ji“ větev ukončí.",
+          "en": "The sealed track asks Ana, Ben and Cyril to confirm within 3 days whether they reached Irena. One signed \"I reached her\" ends the track."
+        },
+        "help": {
+          "cs": "Po shodě přátel a dvou ze tří serverů dostane advokát po lhůtě 12 hodin podepsanou výpověď (simulace). Zastaví to jen Irenino odvolání s Cyrilovým podpisem.",
+          "en": "After the friends' quorum and two of three nodes agreeing, the lawyer gets the signed statement after a 12-hour hold (simulated). Only Irena's stand-down backed by Cyril's signature stops it."
+        },
+        "quorum-d": {
+          "cs": "Dva ze tří přátel musí podepsat, že ji nezastihli. Bez nich se skrytá větev zastaví.",
+          "en": "Two of three friends must sign that they could not reach her. Without them the sealed track pauses."
+        },
+        "review": {
+          "cs": "Ticho nebo neznámý stav je pauza: plán se zastaví a čeká na Irenu nebo novou podepsanou verzi plánu.",
+          "en": "Silence or an unknown state is a pause: the plan stops and waits for Irena or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď. Běžná odpověď cyklus zavře. Podepsaná odpověď pro nátlak ho zavře stejně, ale otevře skrytou větev. Samo ticho vede jen k pauze.",
+          "en": "She has 7 days to answer. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but opens a sealed track. Silence alone leads only to a pause."
+        }
+      }
+    },
+    {
+      "audience": "solo-travellers",
+      "fixture": "sim/defense-seized-phone.json",
+      "id": "defense-seized-phone",
+      "persona": {
+        "cs": "Ema (vymyšlená postava) drží kopii svého klíče na záložním tabletu. Když přijde o telefon, klíč zneplatní, a odpověď z telefonu pak plán neuklidní. Plán smí jen upozornit její sestru.",
+        "en": "Ema (a made-up character) keeps a copy of her key on a backup tablet. If she loses the phone, she revokes the key, and a reply from the phone then calms nothing. The plan may only notify her sister."
+      },
+      "plan": "defense-seized-phone",
+      "steps": {
+        "challenge": {
+          "cs": "Emě odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Ema by e-mail, by SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Přišla platná odpověď s klíčem, který nikdo nezneplatnil: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "A valid reply came with a key nobody has revoked: the cycle closes and nobody is told anything."
+        },
+        "notice-contact": {
+          "cs": "Po ověřeném tichu a shodě dvou ze tří serverů dostane sestra jedno upozornění, že kontakt se ztratil a příčina není známá (simulace). Ochranná lhůta tu není.",
+          "en": "After verified silence and once two of three nodes agree, her sister gets one notice that contact is lost and the cause is unknown (simulated). There is no hold."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví, sestře nic nepošle a čeká na Emu nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops, sends her sister nothing and waits for Ema or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď kódem nebo podpisem. Odpověď se zneplatněným klíčem se odmítne. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly.",
+          "en": "She has 7 days to answer with a code or a signature. A reply with a revoked key is refused. Silence counts only when at least two ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "maintainers-founders",
+      "fixture": "sim/defense-account-takeover.json",
+      "id": "defense-account-takeover",
+      "persona": {
+        "cs": "Leoš (vymyšlená postava) se stará o knihovnu otevřeného kódu a bojí se převzetí e-mailu. Plán proto chce odpovědi dvěma různými cestami. Jedna převzatá cesta cyklus nezavře.",
+        "en": "Leoš (a made-up character) looks after an open-source library and fears that his e-mail could be taken over. So the plan wants answers on two different ways. One taken-over way never closes a cycle."
+      },
+      "plan": "defense-account-takeover",
+      "steps": {
+        "challenge": {
+          "cs": "Leošovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Leoš by e-mail, by SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Leoš odpověděl dvěma cestami, nebo ho přítel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Leoš answered on two ways, or a friend verifiably reached him: the cycle closes."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou žádost o potvrzení (jen v simulaci) a mají na ni 3 dny. Jeden podpis „zastihl jsem ho“ cyklus zavře.",
+          "en": "Ana, Ben and Cyril are asked to confirm (only simulated) and have 3 days. One signed \"I reached him\" closes the cycle."
+        },
+        "missed": {
+          "cs": "Zmeškaný cyklus bez dalšího kroku: plán to zkusí znovu v dalším cyklu.",
+          "en": "A missed cycle with no further step: the plan checks again next cycle."
+        },
+        "policy": {
+          "cs": "Jeho pravidlo rozhodne: zeptat se přátel, zkusit to znovu v dalším cyklu, nebo předat člověku k posouzení.",
+          "en": "His rule decides: ask the friends, check again next cycle, or hand it to a person to review."
+        },
+        "quorum": {
+          "cs": "Kvórum: dva ze tří musí podepsat, že Leoše nezastihli. Bez toho plán nic nepředá.",
+          "en": "The quorum: two of three must sign that they could not reach Leoš. Without it the plan hands nothing over."
+        },
+        "release": {
+          "cs": "Teprve po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostane právník omezený balík podkladů (simulace). Leošovo podepsané odvolání v lhůtě vyhraje.",
+          "en": "Only after two of three nodes agree and a 24-hour hold does the lawyer receive the limited bundle (simulated). Leoš's signed stand-down during the hold wins."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Leoše nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Leoš or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní a potřebuje dvě platné odpovědi, každou jinou cestou. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly.",
+          "en": "He has 7 days and needs two valid answers, each on a different way. Silence counts only when at least two ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "human-rights-defenders",
+      "fixture": "sim/defense-compromised-contact.json",
+      "id": "defense-compromised-contact",
+      "persona": {
+        "cs": "Miroslav (vymyšlená postava) sbírá podklady pro editora a ručí za něj tři přátelé. Když jedna z nich přijde o klíč, Miroslav ho zneplatní. Práh dvou podpisů zůstane stejný.",
+        "en": "Miroslav (a made-up character) gathers material for an editor, and three friends vouch for him. When one of them loses her key, Miroslav revokes it. The threshold of two signatures stays the same."
+      },
+      "plan": "defense-compromised-contact",
+      "steps": {
+        "challenge": {
+          "cs": "Miroslavovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Miroslav by e-mail, by SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Miroslav odpověděl, nebo ho platný přítel prokazatelně zastihl: cyklus se zavře.",
+          "en": "Miroslav answered, or a valid friend verifiably reached him: the cycle closes."
+        },
+        "friends": {
+          "cs": "Přátelé s platným klíčem dostanou žádost o potvrzení (jen v simulaci) a mají na ni 3 dny. Zneplatněné přítelkyně se plán už neptá a její podpis odmítne.",
+          "en": "The friends whose keys are valid are asked to confirm (only simulated) and have 3 days. The plan asks a revoked friend nothing more and refuses her signature."
+        },
+        "missed": {
+          "cs": "Zmeškaný cyklus bez dalšího kroku: plán to zkusí znovu v dalším cyklu.",
+          "en": "A missed cycle with no further step: the plan checks again next cycle."
+        },
+        "policy": {
+          "cs": "Jeho pravidlo rozhodne: zeptat se přátel, zkusit to znovu v dalším cyklu, nebo předat člověku k posouzení.",
+          "en": "His rule decides: ask the friends, check again next cycle, or hand it to a person to review."
+        },
+        "quorum": {
+          "cs": "Kvórum: dva ze tří musí podepsat, že Miroslava nezastihli. Po zneplatnění se práh nesníží; když zbude méně přátel, plán se zastaví.",
+          "en": "The quorum: two of three must sign that they could not reach Miroslav. A revocation never lowers the threshold; if too few friends remain, the plan stops."
+        },
+        "release": {
+          "cs": "Teprve po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostane editor vymyšlenou složku (simulace). Miroslavovo podepsané odvolání v lhůtě vyhraje.",
+          "en": "Only after two of three nodes agree and a 24-hour hold does the editor receive the made-up dossier (simulated). Miroslav's signed stand-down during the hold wins."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Miroslava nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Miroslav or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly.",
+          "en": "He has 7 days to answer with a code or a signature. Silence counts only when at least two ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "family-friends",
+      "fixture": "sim/defense-forged-reassurance.json",
+      "id": "defense-forged-reassurance",
+      "persona": {
+        "cs": "Věra (vymyšlená postava) jezdí v zimě sama na chalupu bez stálého signálu. Když se neozve, má to vědět její spolubydlící. Falešná odpověď jejím jménem plán neuklidní.",
+        "en": "Věra (a made-up character) spends winters alone at a cottage without steady signal. If she goes quiet, her flatmate should know. A false answer in her name calms nothing."
+      },
+      "plan": "defense-forged-reassurance",
+      "steps": {
+        "challenge": {
+          "cs": "Věře odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Věra by e-mail, by SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Věra platně odpověděla: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "Věra gave a valid answer: the cycle closes and nobody is told anything."
+        },
+        "notice-contact": {
+          "cs": "Po ověřeném tichu a shodě dvou ze tří serverů dostane spolubydlící jedno upozornění, že kontakt se ztratil a příčina není známá (simulace). Ochranná lhůta tu není.",
+          "en": "After verified silence and once two of three nodes agree, the flatmate gets one notice that contact is lost and the cause is unknown (simulated). There is no hold."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví, spolubydlící nic nepošle a čeká na Věru nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops, sends the flatmate nothing and waits for Věra or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď kódem nebo podpisem. Odpověď se špatným kódem, k jiné výzvě, k jinému cyklu, se změněnou platností nebo s cizím klíčem se odmítne. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly.",
+          "en": "She has 7 days to answer with a code or a signature. An answer with a wrong code, for another challenge or cycle, with an altered expiry or with a stranger's key is refused. Silence counts only when at least two ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "researchers",
+      "fixture": "sim/defense-cut-off.json",
+      "id": "defense-cut-off",
+      "persona": {
+        "cs": "Igor (vymyšlená postava) jezdí po odlehlých měřicích stanicích, kde často vypadne signál. Výpadek se nepočítá jako ticho. Bratr Pavel smí dostat jen upozornění, že kontakt nejde ověřit, nebo po ověřeném tichu, že se ztratil. Dnes jen v simulaci.",
+        "en": "Igor (a made-up character) travels between remote measuring stations where the signal often drops. An outage does not count as silence. His brother Pavel may get only a notice that contact cannot be verified, or, after verified silence, that it was lost. Only simulated today."
+      },
+      "plan": "defense-cut-off",
+      "steps": {
+        "challenge": {
+          "cs": "Igorovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Igor by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Igor odpověděl na kterékoli cestě: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "Igor answered on any of the ways: the cycle closes and nobody is told anything."
+        },
+        "notice-contact": {
+          "cs": "Ověřené ticho: po shodě dvou ze tří serverů dostane bratr simulované upozornění, že kontakt se ztratil a příčina není známá. Nic dalšího nedostane.",
+          "en": "Verified silence: once two of three nodes agree, his brother gets a simulated notice that contact was lost and the cause is unknown. He gets nothing else."
+        },
+        "notice-unverified": {
+          "cs": "Neznámé okno: po shodě dvou ze tří serverů dostane bratr simulované upozornění, že kontakt nejde ověřit. Neříká, že Igor nereagoval.",
+          "en": "An unknown window: once two of three nodes agree, his brother gets a simulated notice that contact cannot be verified. It does not say that Igor failed to answer."
+        },
+        "review": {
+          "cs": "Když výzva neodejde, je stav neznámý: plán se zastaví, nikoho neosloví a čeká na Igora nebo novou podepsanou verzi plánu.",
+          "en": "If the challenge cannot go out, the state is unknown: the plan pauses, tells nobody and waits for Igor or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 2 dny na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celé okno prokazatelně fungovaly. Jinak je okno neznámé.",
+          "en": "He has 2 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked for the whole window. Otherwise the window is unknown."
+        }
+      }
+    },
+    {
+      "audience": "journalists",
+      "fixture": "sim/defense-provider-blocked.json",
+      "id": "defense-provider-blocked",
+      "persona": {
+        "cs": "Radmila (vymyšlená postava) koordinuje rešerše v malé redakci. Když se odmlčí, má její složku dostat právnička a redaktor. Když dopravce předání zablokuje, smí plán poslat jen jedinou zálohu, kterou Radmila podepsala. Dnes jen v simulaci.",
+        "en": "Radmila (a made-up character) coordinates research at a small newsroom. If she goes silent, her lawyer and her editor should get her dossier. If a carrier blocks that delivery, the plan may send only the one fallback Radmila signed. Only simulated today."
+      },
+      "plan": "defense-provider-blocked",
+      "steps": {
+        "challenge": {
+          "cs": "Radmile odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Radmila by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Radmila odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a nic se nepředá.",
+          "en": "Radmila answered, or a friend verifiably reached her: the cycle closes and nothing is released."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou žádost o potvrzení s platností 3 dny (jen v simulaci).",
+          "en": "Ana, Ben and Cyril receive a request to confirm, valid for 3 days (only simulated)."
+        },
+        "missed": {
+          "cs": "Cyklus se uzavře jako zmeškaný a plán se zeptá znovu v dalším cyklu.",
+          "en": "The cycle closes as missed and the plan asks again in the next cycle."
+        },
+        "policy": {
+          "cs": "Její pravidlo rozhodne: eskalovat, počkat na další cyklus, nebo předat člověku k posouzení.",
+          "en": "Her rule decides: escalate, wait for the next cycle, or hand it to a person to review."
+        },
+        "quorum": {
+          "cs": "Dva ze tří musí podepsat, že Radmilu nezastihli. Jedno potvrzené setkání cyklus zavře.",
+          "en": "Two of the three must sign that they could not reach Radmila. One confirmed contact closes the cycle."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostanou právnička a redaktor vymyšlenou složku (simulace). Když dopravce do jednoho dne nahlásí selhání, odejde tatáž složka jen právničce. Při nejasném výsledku se nic neposílá znovu.",
+          "en": "After two of three nodes agree and a 24-hour hold, her lawyer and her editor get the made-up dossier (simulated). If the carrier reports a failure within one day, the same dossier goes to her lawyer alone. After an unclear result nothing is sent again."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Radmilu nebo novou podepsanou verzi plánu. Nic se nepředá.",
+          "en": "An unknown state is a pause: the plan stops and waits for Radmila or a new signed revision of the plan. Nothing is released."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly.",
+          "en": "She has 7 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "self-hosters",
+      "fixture": "sim/defense-custodian-pressure.json",
+      "id": "defense-custodian-pressure",
+      "persona": {
+        "cs": "Zdeněk (vymyšlená postava) chystá archiv pro kolegyni Jitku. Shodu potvrzují tři servery tří různých správců. Když je jeden z nich pod tlakem, Zdeněk jeho klíč odvolá a práh dvou ze tří platí dál. Dnes jen v simulaci.",
+        "en": "Zdeněk (a made-up character) keeps an archive for his colleague Jitka. Three nodes kept by three different custodians confirm agreement. When one of them is under pressure, Zdeněk revokes that custodian's key and the threshold of two of three still holds. Only simulated today."
+      },
+      "plan": "defense-custodian-pressure",
+      "steps": {
+        "challenge": {
+          "cs": "Zdeňkovi odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Zdeněk by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Zdeněk odpověděl, nebo ho přítel prokazatelně zastihl: cyklus se zavře a nic se nepředá.",
+          "en": "Zdeněk answered, or a friend verifiably reached him: the cycle closes and nothing is handed over."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou žádost o potvrzení s platností 3 dny (jen v simulaci).",
+          "en": "Ana, Ben and Cyril receive a request to confirm, valid for 3 days (only simulated)."
+        },
+        "missed": {
+          "cs": "Cyklus se uzavře jako zmeškaný a plán se zeptá znovu v dalším cyklu.",
+          "en": "The cycle closes as missed and the plan asks again in the next cycle."
+        },
+        "policy": {
+          "cs": "Jeho pravidlo rozhodne: eskalovat, počkat na další cyklus, nebo předat člověku k posouzení.",
+          "en": "His rule decides: escalate, wait for the next cycle, or hand it to a person to review."
+        },
+        "quorum": {
+          "cs": "Dva ze tří musí podepsat, že Zdeňka nezastihli, a jejich podpisy musí pokrýt úplná data o odvoláních. Jedno potvrzené setkání cyklus zavře.",
+          "en": "Two of the three must sign that they could not reach Zdeněk, and complete revocation data must cover their signatures. One confirmed contact closes the cycle."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů s platným klíčem a 24hodinové ochranné lhůtě dostane kolegyně Jitka vymyšlený archiv (simulace). Potvrzení odvolaného serveru se nepočítá, potvrzení bez dat o odvoláních čeká a práh se nesníží.",
+          "en": "After two of three nodes with valid keys agree and a 24-hour hold, his colleague Jitka gets the made-up archive (simulated). A revoked node's acknowledgment does not count, one without revocation data waits, and the threshold does not drop."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Zdeňka nebo novou podepsanou verzi plánu. Nic se nepředá.",
+          "en": "An unknown state is a pause: the plan stops and waits for Zdeněk or a new signed revision of the plan. Nothing is handed over."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly.",
+          "en": "He has 7 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked the whole time."
+        }
+      }
+    },
+    {
+      "audience": "family-business",
+      "fixture": "sim/defense-temporary-delegation.json",
+      "id": "defense-temporary-delegation",
+      "persona": {
+        "cs": "Teodora (vymyšlená postava) vede rodinnou dílnu a odjíždí. Když se prokazatelně neozve, má kolegyně Iveta dostat jedinou zprávu s pokyny na 14 dní, které pak skončí. Žádný přístup ani pravomoc. Dnes jen v simulaci.",
+        "en": "Teodora (a made-up character) runs a family workshop and is going away. If she verifiably does not answer, her colleague Iveta should get one message with instructions for 14 days, which then end. No access and no authority. Only simulated today."
+      },
+      "plan": "defense-temporary-delegation",
+      "steps": {
+        "challenge": {
+          "cs": "Teodoře odejde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).",
+          "en": "A challenge goes out to Teodora by e-mail, SMS and in a Git repository (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Teodora odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se zavře a Iveta nedostane nic.",
+          "en": "Teodora answered, or a friend verifiably reached her: the cycle closes and Iveta gets nothing."
+        },
+        "friends": {
+          "cs": "Ana, Ben a Cyril dostanou žádost o potvrzení s platností 3 dny (jen v simulaci).",
+          "en": "Ana, Ben and Cyril receive a request to confirm, valid for 3 days (only simulated)."
+        },
+        "missed": {
+          "cs": "Cyklus se uzavře jako zmeškaný a plán se zeptá znovu v dalším cyklu.",
+          "en": "The cycle closes as missed and the plan asks again in the next cycle."
+        },
+        "policy": {
+          "cs": "Její pravidlo rozhodne: eskalovat, počkat na další cyklus, nebo předat člověku k posouzení.",
+          "en": "Her rule decides: escalate, wait for the next cycle, or hand it to a person to review."
+        },
+        "quorum": {
+          "cs": "Dva ze tří musí podepsat, že Teodoru nezastihli. Jedno potvrzené setkání cyklus zavře.",
+          "en": "Two of the three must sign that they could not reach Teodora. One confirmed contact closes the cycle."
+        },
+        "release": {
+          "cs": "Po shodě dvou ze tří serverů a 24hodinové ochranné lhůtě dostane kolegyně Iveta jedinou zprávu s pokyny na 14 dní a s koncem jejich platnosti (simulace). Žádný přístup ani pravomoc.",
+          "en": "After two of three nodes agree and a 24-hour hold, her colleague Iveta gets one message with instructions for 14 days and their end date (simulated). No access and no authority."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Teodoru nebo novou podepsanou verzi plánu. Iveta nedostane nic.",
+          "en": "An unknown state is a pause: the plan stops and waits for Teodora or a new signed revision of the plan. Iveta gets nothing."
+        },
+        "schedule": {
+          "cs": "Každých 14 dní začne nový cyklus.",
+          "en": "Every 14 days a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 7 dní na odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly.",
+          "en": "She has 7 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked the whole time."
+        }
+      }
     }
   ]
 }

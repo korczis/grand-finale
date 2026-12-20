@@ -700,13 +700,13 @@ path = "en/connectors/detection/status/proposed/"
 title = "Detection connectors"
 
 [[extra.siblings]]
-count = 12
+count = 7
 label = "documented"
 path = "en/connectors/release/status/documented/"
 value = "documented"
 
 [[extra.siblings]]
-count = 3
+count = 8
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 value = "simulated"

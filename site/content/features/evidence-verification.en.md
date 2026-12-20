@@ -338,13 +338,31 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.guide.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
 [[extra.presence]]
 count = 3
 href = "en/features/evidence-verification/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 4
+count = 15
 href = "en/features/evidence-verification/#use-cases"
 surface = "situations"
 
@@ -478,8 +496,8 @@ away = false
 href = "en/features/evidence-verification/#use-cases"
 key = "situations"
 kind = "number"
-sort = "4"
-text = "4"
+sort = "15"
+text = "15"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -637,6 +655,83 @@ path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.use_cases]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.use_cases]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -692,5 +787,159 @@ sim = "en/simulate/regular-check-in/"
 step = "en/simulate/regular-check-in/?step=3#s3"
 title = "A regular check-in: you answer and nothing happens"
 watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "blackmail"
+label = "The reply agreed for duress accepted"
+n = 3
+offset = "+1d"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+step = "en/simulate/blackmail/?step=3#s3"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+watch = "The signed reply agreed for duress is accepted. It proves only that the agreed signal came for this challenge, and it opens a sealed track."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "intimate-image-blackmail"
+label = "Simulated effect (nothing is sent)"
+n = 10
+offset = "+3h"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+step = "en/simulate/blackmail-with-intimate-images/?step=10#s10"
+title = "Blackmail with intimate images: a call for help only"
+watch = "The simulated private notice to one counsel: Dominik asks for help. No image or document moves."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "duress-reply"
+label = "The stand-down waits for the friends: alone it stops nothing"
+n = 10
+offset = "+2h30m"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+step = "en/simulate/a-reply-under-duress/?step=10#s10"
+title = "A reply under duress: the phone shows a confirmation"
+watch = "An ordinary reply after the duress reply does not cancel the notice: it is recorded as a stand-down that waits for two friends' signatures."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "forced-disable"
+label = "The stand-down waits for the friends: alone it stops nothing"
+n = 11
+offset = "+5h"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+step = "en/simulate/forced-to-switch-protection-off/?step=11#s11"
+title = "Forced switch-off: a coerced stand-down is not enough"
+watch = "After the duress reply, the coerced stand-down is only recorded on the sealed track and waits for two friends' signatures. The request to check does not go away."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "stalking"
+label = "Signed SOS verified"
+n = 3
+offset = "+1d"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+step = "en/simulate/stalking/?step=3#s3"
+title = "Stalking: a call for help, a diary that stays"
+watch = "The signed SOS belongs to Nikola's key and to this cycle: the plan accepts it and does not wait for the window to end."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "safe-departure"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+12h"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+step = "en/simulate/a-safe-departure/?step=3#s3"
+title = "A safe departure: a checkpoint and two helpers"
+watch = "Verified silence: channels healthy all window"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "whistleblower"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+step = "en/simulate/whistleblower/?step=3#s3"
+title = "Whistleblower: one bundle to independent counsel"
+watch = "Verified silence: channels healthy all window"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "evidence-destruction"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+step = "en/simulate/pressure-to-destroy-evidence/?step=3#s3"
+title = "Pressure to destroy evidence: archive in custody"
+watch = "Verified silence: channels healthy all window"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "seized-phone"
+label = "Verified silence: channels healthy all window"
+n = 5
+offset = "+7d"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+step = "en/simulate/stolen-or-seized-phone/?step=5#s5"
+title = "A seized phone: its key can no longer reassure"
+watch = "Verified silence: channels healthy all window"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "forged-reassurance"
+label = "Verified silence: channels healthy all window"
+n = 9
+offset = "+7d"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+step = "en/simulate/forged-reassurance/?step=9#s9"
+title = "A forged reassurance: a false answer calms nothing"
+watch = "Five forgeries count for nothing. The window ends as verified silence, as if nothing had come at all."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "cut-off"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+2d"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+step = "en/simulate/cut-off-from-communication/?step=3#s3"
+title = "Cut off from communication: an outage is not silence"
+watch = "Only one of the two ways needed worked. The window ends unknown, not as silence."
 +++
 Every reply belongs to one specific [challenge](/en/glossary/#challenge), so nobody can copy it into another [cycle](/en/glossary/#cycle) or someone else's [plan](/en/glossary/#plan). Through Git you sign it with your key. By email or SMS you answer with a code derived from the challenge, and anyone who reads the message can copy that code. A reply's time is the moment the plan received it; a date the sender writes is never used.

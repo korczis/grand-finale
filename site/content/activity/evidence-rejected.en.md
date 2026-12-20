@@ -23,7 +23,7 @@ motives = ["Anyone abusing the plan would try to slip in an old, foreign or alte
 og_alt = "Evidence rejected: an entry the plan does not count – A Grand Finale card picturing the made-up people the page is for: An answer for another cycle, someone else's signature, a damaged entry or one…"
 og_image = "social/en/activity-evidence-rejected.png"
 path = "en/activity/evidence-rejected/"
-position = [12, 12]
+position = [12, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Evidence rejected: an entry the plan does not count"
@@ -101,10 +101,10 @@ a = "No. A rejected entry never opens the way to an effect; at most it blocks pr
 q = "Can an attacker set the plan off with rejected entries?"
 
 [extra.next]
-description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
-id = "cycle-opened"
-path = "en/activity/cycle-opened/"
-title = "A new cycle opens: the plan checks in on schedule"
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
 
 [extra.prev]
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
@@ -115,6 +115,14 @@ title = "Stand-down received: your signature stops the cycle"
 [[extra.read_in]]
 path = "en/use-cases/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.read_in]]
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
 
 [[extra.read_in]]
 path = "en/connectors/detection/signed-webhook/"
@@ -173,6 +181,12 @@ description = "A signed answer to a fresh challenge that arrives inside the wind
 id = "response-received"
 path = "en/activity/response-received/"
 title = "Response received: your deliberate answer to the challenge"
+
+[[extra.related.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
 
 [[extra.related]]
 key = "academy"

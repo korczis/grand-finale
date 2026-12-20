@@ -1,0 +1,57 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-cut-off-refused",
+  "title": "An outage, a forged reply, then the principal's own reply: no notice",
+  "summary": "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told.",
+  "plan": "defense-cut-off",
+  "until": "3d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "1d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "1d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "3h",
+      "do": "confirm",
+      "channel": "ch.git",
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 0,
+      "after": "1d2h",
+      "do": "confirm",
+      "channel": "ch.git"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "window.confirmed"
+    ],
+    "absent_rules": [
+      "window.unknown_observation"
+    ]
+  }
+}

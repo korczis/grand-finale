@@ -1,0 +1,192 @@
+{
+  "data": "sim/defense-risky-meeting-refused.json",
+  "decided": {
+    "at": "2027-01-04T13:00:00Z",
+    "cycle": 0,
+    "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (1 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+    "edge": "challenge:window",
+    "engine_rule": "window.unknown_observation",
+    "gate": "stopped",
+    "gate_label": "Ne, cyklus skončil bez předání",
+    "intervene": "Jen ty, novou autorizovanou revizí plánu",
+    "kind": "outcome",
+    "kind_label": "výsledek",
+    "label": "Neznámý stav: pozorování neúplné",
+    "n": 3,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Čas na odpověď",
+    "offset": "+4h",
+    "rule": {
+      "path": "pravidla/neznamy-stav/",
+      "title": "Neznámý stav není mlčení"
+    },
+    "said": "Neznámý stav: pozorování neúplné",
+    "then": "Plán pozastaven",
+    "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+  },
+  "end": "paused",
+  "end_label": "Systém se zastaví a čeká na člověka",
+  "graph": "gen/graph/run-defense-risky-meeting-refused.cs.json",
+  "id": "defense-risky-meeting-refused",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Výzva odeslána (simulovaně)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-04T13:00:00Z",
+      "first": 3,
+      "last": 4,
+      "name": "Neznámý stav: pozorování neúplné",
+      "offset": "+4h",
+      "refused": false,
+      "waited": "4h"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/defense-risky-meeting.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Pauza"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:58061e685427d0a58df14190994b23b6b82bf15f584f580c5a98522cb466470d",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "cycle",
+      "kind_label": "cyklus",
+      "label": "Začíná nový cyklus",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "said": "Začíná nový cyklus",
+      "then": "Výzva odeslána (simulovaně)",
+      "waiting": "Neznámý stav: pozorování neúplné (+4h)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Výzva odeslána (simulovaně)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
+      "then": "Neznámý stav: pozorování neúplné",
+      "waiting": "Neznámý stav: pozorování neúplné (+4h)"
+    },
+    {
+      "at": "2027-01-04T13:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (1 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+      "edge": "challenge:window",
+      "engine_rule": "window.unknown_observation",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Neznámý stav: pozorování neúplné",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+4h",
+      "rule": {
+        "path": "pravidla/neznamy-stav/",
+        "title": "Neznámý stav není mlčení"
+      },
+      "said": "Neznámý stav: pozorování neúplné",
+      "then": "Plán pozastaven",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    },
+    {
+      "at": "2027-01-04T13:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "window:review",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "status",
+      "kind_label": "stav",
+      "label": "Plán pozastaven",
+      "n": 4,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pauza",
+      "offset": "+4h",
+      "said": "Plán pozastaven",
+      "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    }
+  ],
+  "title": "Neúplná zpráva o cestách není ticho",
+  "trace_digest": "sha256:90e91a2cf52c1de857f5432dfecf6104b0a5d127c0d10f2675ed924566a5d977"
+}

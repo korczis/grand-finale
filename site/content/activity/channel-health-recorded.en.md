@@ -23,7 +23,7 @@ motives = ["A dead phone or a failing mail server must never look like your sile
 og_alt = "Channel health recorded: could you be reached at all? – A Grand Finale card picturing the made-up people the page is for: A record of whether a channel worked and delivered everything. Only with it…"
 og_image = "social/en/activity-channel-health-recorded.png"
 path = "en/activity/channel-health-recorded/"
-position = [5, 12]
+position = [5, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Channel health recorded: could you be reached at all?"
@@ -114,6 +114,14 @@ title = "A journalist in the field: a gateway outage is not silence"
 [[extra.read_in]]
 path = "en/use-cases/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
 
 [[extra.read_in]]
 path = "en/connectors/detection/matrix-check-in/"

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" width="960" height="284" role="img" aria-label="timeline defense-intimate-image-blackmail" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" rx="12" fill="var(--gf-paper, #f6f8fc)"/>
+<line x1="40" y1="250" x2="930" y2="250" stroke="var(--gf-muted, #64748b)" stroke-width="2"/>
+<line x1="40.0" y1="250" x2="40.0" y2="256" stroke="var(--gf-muted, #64748b)"/>
+<text x="40.0" y="274" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">h0</text>
+<line x1="336.7" y1="250" x2="336.7" y2="256" stroke="var(--gf-muted, #64748b)"/>
+<text x="336.7" y="274" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">h1</text>
+<line x1="633.3" y1="250" x2="633.3" y2="256" stroke="var(--gf-muted, #64748b)"/>
+<text x="633.3" y="274" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">h2</text>
+<line x1="930.0" y1="250" x2="930.0" y2="256" stroke="var(--gf-muted, #64748b)"/>
+<text x="930.0" y="274" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">h3</text>
+<line x1="40.0" y1="20" x2="40.0" y2="250" stroke="var(--gf-brand, #1d4ed8)" stroke-dasharray="4 4" opacity="0.5"/>
+<text x="44.0" y="16" font-size="14" fill="var(--gf-brand, #1d4ed8)">#0</text>
+<line x1="40.0" y1="237.0" x2="40.0" y2="250" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="40.0" cy="226.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="40.0" y="230.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">1</text>
+<line x1="40.0" y1="207.0" x2="40.0" y2="250" stroke="var(--gf-brand, #1d4ed8)" opacity="0.25"/>
+<circle cx="40.0" cy="196.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-brand, #1d4ed8)" stroke-width="2"/>
+<text x="40.0" y="200.5" font-size="13" font-weight="700" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle">2</text>
+<line x1="633.3" y1="237.0" x2="633.3" y2="250" stroke="var(--gf-green, #047857)" opacity="0.25"/>
+<circle cx="633.3" cy="226.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-green, #047857)" stroke-width="2"/>
+<text x="633.3" y="230.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">3</text>
+<line x1="633.3" y1="207.0" x2="633.3" y2="250" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="633.3" cy="196.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="633.3" y="200.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">4</text>
+<line x1="633.3" y1="177.0" x2="633.3" y2="250" stroke="var(--gf-brand, #1d4ed8)" opacity="0.25"/>
+<circle cx="633.3" cy="166.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-brand, #1d4ed8)" stroke-width="2"/>
+<text x="633.3" y="170.5" font-size="13" font-weight="700" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle">5</text>
+<line x1="930.0" y1="237.0" x2="930.0" y2="250" stroke="var(--gf-green, #047857)" opacity="0.25"/>
+<circle cx="930.0" cy="226.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-green, #047857)" stroke-width="2"/>
+<text x="930.0" y="230.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">6</text>
+<line x1="930.0" y1="207.0" x2="930.0" y2="250" stroke="var(--gf-green, #047857)" opacity="0.25"/>
+<circle cx="930.0" cy="196.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-green, #047857)" stroke-width="2"/>
+<text x="930.0" y="200.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">7</text>
+<line x1="930.0" y1="177.0" x2="930.0" y2="250" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="930.0" cy="166.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="930.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">8</text>
+<line x1="930.0" y1="147.0" x2="930.0" y2="250" stroke="var(--gf-muted, #64748b)" opacity="0.25"/>
+<circle cx="930.0" cy="136.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-muted, #64748b)" stroke-width="2"/>
+<text x="930.0" y="140.5" font-size="13" font-weight="700" fill="var(--gf-muted, #64748b)" text-anchor="middle">9</text>
+<line x1="930.0" y1="117.0" x2="930.0" y2="250" stroke="var(--gf-amber, #b45309)" opacity="0.25"/>
+<path d="M930.0 93.0 l13 13 l-13 13 l-13 -13 z" fill="var(--gf-card, #ffffff)" stroke="var(--gf-amber, #b45309)" stroke-width="2"/>
+<text x="930.0" y="110.5" font-size="13" font-weight="700" fill="var(--gf-amber, #b45309)" text-anchor="middle">10</text>
+<line x1="930.0" y1="87.0" x2="930.0" y2="250" stroke="var(--gf-muted, #64748b)" opacity="0.25"/>
+<circle cx="930.0" cy="76.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-muted, #64748b)" stroke-width="2"/>
+<text x="930.0" y="80.5" font-size="13" font-weight="700" fill="var(--gf-muted, #64748b)" text-anchor="middle">11</text>
+</svg>

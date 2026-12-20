@@ -23,7 +23,7 @@ motives = ["Jeden koordinátor může mít zpožděný nebo poškozený deník; 
 og_alt = "Kolo shody koordinátorů: všichni musí vidět totéž – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným…"
 og_image = "social/cs/activity-coordination-round.png"
 path = "udalosti/kolo-shody-uzlu/"
-position = [9, 12]
+position = [9, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Kolo shody koordinátorů: všichni musí vidět totéž · Grand Finale"
@@ -219,6 +219,10 @@ path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.read_in]]
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.read_in]]
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
 
@@ -280,6 +284,12 @@ description = "Po okně přátel plán spočítá, kolik různých přátel s r�
 id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
+[[extra.related.items]]
+description = "Engine odmítne akci, které cesta nebo třída účinku nedovoluje to, co chce: upozornění po neověřeném stavu, zveřejnění bez politiky, předání přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
 
 [[extra.related]]
 key = "academy"

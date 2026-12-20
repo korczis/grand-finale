@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 28
+count = 43
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -253,6 +253,31 @@ description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dos
 path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[[extra.groups.items]]
+description = "Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen poradkyně, kterou si vybral. Plán nemá dokument, takže nic nepředá ani nezveřejní."
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.groups.items]]
+description = "Kristýna jde na schůzku s cizím člověkem. Když se do 3 hodin neozve a cesta k ní fungovala, dostane její kamarádka v simulaci zprávu, že kontakt se ztratil."
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.groups.items]]
+description = "Nikola si vede deník setkání s člověkem, který ji sleduje. Podepsaným SOS dá vědět sestře. Deník zůstane jen u ní: plán ho nedrží a samotné ticho nic nespustí."
+path = "scenare/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.groups.items]]
+description = "Když nefunguje e-mail ani SMS, plán to nepočítá jako mlčení. Okno skončí jako neznámé a bratr dostane jen upozornění, že kontakt nejde ověřit (simulace)."
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.groups.items]]
+description = "Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních."
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
 [[extra.groups]]
 at = "simulace/"
 title = "Simulace"
@@ -276,6 +301,56 @@ title = "Simulace: Nedosažená shoda serverů vede na pauzu"
 description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/vecerni-cesta-domu/"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.items]]
+description = "Vydírání intimním obsahem: jen žádost o pomoc: počet kroků 11, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vydirani-intimnim-obsahem/"
+title = "Simulace: Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.groups.items]]
+description = "Odpověď pod nátlakem: telefon ukáže potvrzení: počet kroků 17, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/odpoved-pod-natlakem/"
+title = "Simulace: Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.groups.items]]
+description = "Riziková schůzka: když se po ní neozveš: počet kroků 10, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/riskantni-schuzka/"
+title = "Simulace: Riziková schůzka: když se po ní neozveš"
+
+[[extra.groups.items]]
+description = "Pronásledování: žádost o pomoc a deník u tebe: počet kroků 11, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/pronasledovani/"
+title = "Simulace: Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.groups.items]]
+description = "Bezpečný odchod: smluvený bod a dva pomocníci: počet kroků 10, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/bezpecny-odchod/"
+title = "Simulace: Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.groups.items]]
+description = "Zabavený telefon: jeho klíč už nic neuklidní: počet kroků 12, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Simulace: Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.groups.items]]
+description = "Odříznutí od spojení: výpadek není ticho: počet kroků 10, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/odriznuti-od-spojeni/"
+title = "Simulace: Odříznutí od spojení: výpadek není ticho"
+
+[[extra.groups.items]]
+description = "Blokace poskytovatele: když předání selže: počet kroků 21, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/blokace-poskytovatele/"
+title = "Simulace: Blokace poskytovatele: když předání selže"
+
+[[extra.groups.items]]
+description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
+path = "simulace/"
+title = "Simulace"
+
+[[extra.groups.items]]
+description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
 
 [[extra.groups]]
 at = "funkce/"

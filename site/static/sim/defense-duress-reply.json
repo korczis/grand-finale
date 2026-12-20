@@ -1,0 +1,293 @@
+{
+  "expect": {
+    "state": "awaiting",
+    "trace_digest": "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
+  },
+  "plan": {
+    "authorization": {
+      "digest": "sha256:1c1b2ed9f737cd7169ab1bf97cfe519ccc9e3755b0a6d65da15813200c02f7d5",
+      "signature": "d255ceb73902f76e50e3ce9a29df681ce0fff7dc8c1a7458217315893882640e31cb68dfacfd8e04e4d23d09a0e9f403a8fe1e47c2549a311bd130caf9b9e90b",
+      "verifier": "key.principal"
+    },
+    "channels": [
+      {
+        "carrier": "simulated",
+        "id": "ch.email",
+        "kind": "email",
+        "label": "E-mail reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.sms",
+        "kind": "sms",
+        "label": "SMS reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.git",
+        "kind": "git",
+        "label": "Signed response in a Git repository",
+        "proof": "signature"
+      }
+    ],
+    "documents": [],
+    "edges": [
+      {
+        "from": "schedule",
+        "on": "due",
+        "to": "challenge"
+      },
+      {
+        "from": "challenge",
+        "on": "issued",
+        "to": "window"
+      },
+      {
+        "from": "challenge",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "confirmed",
+        "to": "confirmed"
+      },
+      {
+        "from": "window",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "duress",
+        "to": "notice-duress"
+      },
+      {
+        "from": "window",
+        "on": "elapsed",
+        "to": "review"
+      }
+    ],
+    "id": "defense-duress-reply",
+    "nodes": [
+      {
+        "id": "schedule",
+        "label": "Every 14 days",
+        "spec": {
+          "every": "14d",
+          "first": "2027-01-04T09:00:00Z",
+          "type": "schedule"
+        },
+        "ui": {
+          "x": 40,
+          "y": 200
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Check-in challenge",
+        "spec": {
+          "channels": [
+            "ch.email",
+            "ch.sms",
+            "ch.git"
+          ],
+          "purpose": "liveness",
+          "type": "challenge"
+        },
+        "ui": {
+          "x": 220,
+          "y": 200
+        }
+      },
+      {
+        "id": "window",
+        "label": "1d answer window",
+        "spec": {
+          "challenge": "challenge",
+          "duration": "1d",
+          "duress": true,
+          "min_healthy_channels": 2,
+          "required_confirmations": 1,
+          "type": "window"
+        },
+        "ui": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "review",
+        "label": "Human review",
+        "spec": {
+          "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 760,
+          "y": 460
+        }
+      },
+      {
+        "id": "confirmed",
+        "label": "Cycle confirmed",
+        "spec": {
+          "result": "confirmed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 760,
+          "y": 60
+        }
+      },
+      {
+        "id": "notice-duress",
+        "label": "Tell the sister and the flatmate about the duress reply",
+        "spec": {
+          "coordination": {
+            "ack_window": "1d",
+            "coordinators": [
+              "coord.a",
+              "coord.b",
+              "coord.c"
+            ],
+            "rounds": 2,
+            "threshold": 2
+          },
+          "effect": {
+            "reason": "duress",
+            "recipients": [
+              "rcpt.sister",
+              "rcpt.flatmate"
+            ],
+            "type": "safety_notice"
+          },
+          "hold": "1h",
+          "stand_down": {
+            "friends": [
+              "friend.ana",
+              "friend.ben"
+            ],
+            "threshold": 2,
+            "type": "corroborated"
+          },
+          "type": "action"
+        }
+      }
+    ],
+    "policies": [],
+    "principal": {
+      "label": "Synthetic principal (answering under duress)",
+      "verifier": "key.principal"
+    },
+    "recipients": [
+      {
+        "id": "rcpt.sister",
+        "label": "Synthetic sister"
+      },
+      {
+        "id": "rcpt.flatmate",
+        "label": "Synthetic flatmate"
+      }
+    ],
+    "revision": 1,
+    "schema": "grand-finale.plan/v1",
+    "semantics": 2,
+    "title": "Synthetic duress reply: one private notice, not erased by an ordinary check-in",
+    "verifiers": [
+      {
+        "algorithm": "ed25519",
+        "id": "key.principal",
+        "label": "Principal's signing key",
+        "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+        "role": "principal"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ana",
+        "label": "Ana (synthetic friend)",
+        "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ben",
+        "label": "Ben (synthetic friend)",
+        "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.cyril",
+        "label": "Cyril (synthetic friend)",
+        "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.a",
+        "label": "Node A (simulated)",
+        "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.b",
+        "label": "Node B (simulated)",
+        "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.c",
+        "label": "Node C (simulated)",
+        "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+        "role": "coordinator"
+      }
+    ]
+  },
+  "scenario": {
+    "events": [
+      {
+        "after": "2h",
+        "channel": "ch.git",
+        "cycle": 0,
+        "do": "duress"
+      },
+      {
+        "after": "2h30m",
+        "channel": "ch.git",
+        "cycle": 0,
+        "do": "confirm"
+      }
+    ],
+    "expect": {
+      "absent_rules": [
+        "cancel.corroborated"
+      ],
+      "cycles": [
+        "confirmed"
+      ],
+      "duress": "effected",
+      "intents": {
+        "simulated_safety_notice": 1
+      },
+      "rules": [
+        "cancel.awaiting_corroboration",
+        "coordination.agreed",
+        "effect.simulated_safety_notice",
+        "window.duress"
+      ],
+      "state": "awaiting"
+    },
+    "id": "defense-duress-reply",
+    "plan": "defense-duress-reply",
+    "schema": "grand-finale.scenario/v1",
+    "summary": "Two hours in, the principal signs the reply agreed for duress. Half an hour later a signed ordinary check-in arrives. On the duress reply's track it is a stand-down, and this plan's stand-down needs two friends' confirmed contact; without them it is recorded as awaiting corroboration and the private notice goes to the sister and the flatmate (simulated). The principal's own view closes the cycle confirmed, as after any check-in.",
+    "title": "An ordinary check-in after a duress reply does not erase the notice",
+    "until": "1d"
+  },
+  "schema": "grand-finale.site-sim/v1"
+}

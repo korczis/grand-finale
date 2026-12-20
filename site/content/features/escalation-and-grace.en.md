@@ -351,7 +351,7 @@ href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 5
+count = 10
 href = "en/features/escalation-and-grace/#use-cases"
 surface = "situations"
 
@@ -485,8 +485,8 @@ away = false
 href = "en/features/escalation-and-grace/#use-cases"
 key = "situations"
 kind = "number"
-sort = "5"
-text = "5"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -666,6 +666,41 @@ path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -735,5 +770,75 @@ sim = "en/simulate/planned-absence/"
 step = "en/simulate/planned-absence/?step=22#s22"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "detention"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+step = "en/simulate/detention/?step=4#s4"
+title = "Detention: limited instructions for a lawyer"
+watch = "The policy chose the next step"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "journalist-under-pressure"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+step = "en/simulate/journalist-under-pressure/?step=4#s4"
+title = "Journalist under pressure: text to the editor"
+watch = "The policy chose the next step"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "compromised-contact"
+label = "The policy chose the next step"
+n = 5
+offset = "+7d"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+step = "en/simulate/trusted-contact-at-risk/?step=5#s5"
+title = "A contact at risk: a revoked key keeps the threshold"
+watch = "The policy chose the next step"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "provider-blocked"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+step = "en/simulate/a-blocked-provider/?step=4#s4"
+title = "A blocked provider: when a delivery fails"
+watch = "The policy chose the next step"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "temporary-delegation"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+step = "en/simulate/temporary-delegation/?step=4#s4"
+title = "Temporary delegation: instructions with an end date"
+watch = "The policy chose the next step"
 +++
 When you go quiet, the [plan](/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/en/glossary/#hold) runs, and your signed stop during it wins over everything else.

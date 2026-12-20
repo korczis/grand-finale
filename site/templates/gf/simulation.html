@@ -24,7 +24,7 @@
     {%- endif %}
     <h1 class="gf-title">{{ ex.use_case.title }}</h1>
     <p class="mt-3 text-lg text-body">{{ ex.story.situation }}</p>
-    <p class="mt-4 flex flex-wrap items-center gap-2 text-base text-body" data-verdict>{% set svl = trans(key="story_" ~ sw ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}<span>{{ trans(key="story_" ~ sw ~ "_line", lang=lang) }}</span></p>
+    <p class="mt-4 flex flex-wrap items-center gap-2 text-base text-body" data-verdict data-ended="{{ sw }}">{% set svl = trans(key="story_" ~ sw ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}<span>{{ trans(key="story_" ~ sw ~ "_line", lang=lang) }}</span></p>
     <div class="mt-5 flex flex-wrap gap-3">
       <button type="button" @click="play()" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-play x-cloak x-show="ready">
         <span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span><span x-text="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'">{{ trans(key="story_play", lang=lang) }}</span>

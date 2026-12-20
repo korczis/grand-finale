@@ -120,6 +120,18 @@ title = "Hold started: the last moment to stop everything"
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
+[[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.read_in]]
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -151,6 +163,12 @@ title = "Simulate a plan: a whole cycle as a dry run, step by step"
 [[extra.related]]
 key = "activity"
 title = "Activity"
+
+[[extra.related.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
 
 [[extra.related.items]]
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."

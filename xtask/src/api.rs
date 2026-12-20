@@ -401,7 +401,8 @@ fn scenario_page(ctx: &Ctx, scenario: &str, lang: &str) -> String {
             lang,
             Some(slug(lang, &u.slug_cs, &u.slug_en)),
         ),
-        None => format!("{}?case={scenario}", route(Kind::How, lang, None)),
+        None => cases::pinned_editor(reg, scenario, lang)
+            .unwrap_or_else(|| format!("{}?case={scenario}", route(Kind::How, lang, None))),
     }
 }
 

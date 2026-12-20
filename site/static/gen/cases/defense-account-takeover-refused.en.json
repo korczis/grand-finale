@@ -1,0 +1,229 @@
+{
+  "data": "sim/defense-account-takeover-refused.json",
+  "decided": {
+    "at": "2027-01-11T10:00:00Z",
+    "cycle": 0,
+    "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (2 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.sms has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+    "edge": "challenge:window",
+    "engine_rule": "window.unknown_observation",
+    "gate": "stopped",
+    "gate_label": "No, the cycle ended without it",
+    "intervene": "Only you, with a new authorized plan revision",
+    "kind": "outcome",
+    "kind_label": "outcome",
+    "label": "Unknown: the observation is incomplete",
+    "n": 4,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Time to reply",
+    "offset": "+7d1h",
+    "rule": {
+      "path": "en/rules/unknown-is-not-silence/",
+      "title": "Unknown is not silence"
+    },
+    "said": "Unknown: the observation is incomplete",
+    "then": "The plan pauses",
+    "waiting": "Paused: waiting for a person and a new authorized revision"
+  },
+  "end": "paused",
+  "end_label": "The system stops and waits for a person",
+  "graph": "gen/graph/run-defense-account-takeover-refused.en.json",
+  "id": "defense-account-takeover-refused",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "first": 3,
+      "last": 3,
+      "name": "Deliberate confirmation accepted",
+      "offset": "+1d",
+      "refused": false,
+      "waited": "1d"
+    },
+    {
+      "at": "2027-01-11T10:00:00Z",
+      "first": 4,
+      "last": 5,
+      "name": "Unknown: the observation is incomplete",
+      "offset": "+7d1h",
+      "refused": false,
+      "waited": "6d1h"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/defense-account-takeover.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "Pause"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:8f51f57715f03354c4d15b1b7f9e333aee938c14f09a20501975cf3935e71965",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "A new cycle opens",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Deliberate confirmation accepted (+1d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "Challenge issued (simulated)",
+      "then": "Deliberate confirmation accepted",
+      "waiting": "Deliberate confirmation accepted (+1d)"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "deliberate response on ch.email answers this cycle's challenge",
+      "edge": "step-3:window",
+      "engine_rule": "evidence.accepted.deliberate_confirmation",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with a code, a signature or a stand-down until the window ends)",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "Deliberate confirmation accepted",
+      "n": 3,
+      "node": "step-3",
+      "node_kind": "window",
+      "node_name": "Accepted",
+      "offset": "+1d",
+      "rule": {
+        "path": "en/rules/deliberate-confirmation/",
+        "title": "A deliberate confirmation closes the cycle"
+      },
+      "said": "Deliberate confirmation accepted",
+      "then": "Unknown: the observation is incomplete",
+      "waiting": "Unknown: the observation is incomplete (+7d1h)"
+    },
+    {
+      "at": "2027-01-11T10:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 0/3 (2 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.sms has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+      "edge": "challenge:window",
+      "engine_rule": "window.unknown_observation",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Unknown: the observation is incomplete",
+      "n": 4,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+7d1h",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "said": "Unknown: the observation is incomplete",
+      "then": "The plan pauses",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-11T10:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "window:review",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "The plan pauses",
+      "n": 5,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pause",
+      "offset": "+7d1h",
+      "said": "The plan pauses",
+      "then": "Paused: waiting for a person and a new authorized revision",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    }
+  ],
+  "title": "One taken-over account is not enough",
+  "trace_digest": "sha256:bf38c40a3b23e345618a9d552b2892a3371b8ba460012c38493aae24b4c84801"
+}

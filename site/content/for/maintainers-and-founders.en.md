@@ -43,6 +43,13 @@ path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
+[[extra.also]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
 [extra.article]
 characters = 9128
 checklist = ["List every place where only you hold the rights: repository, registry, domain, deployment, payments.", "Ask your successor whether they want to do it, and check their account with them in person.", "Choose trusted contacts so that at least one knows you outside the project and none of them is the successor.", "Write a handover runbook without passwords, and have somebody prepare a trial release by it.", "Set a successor and a second owner in the very places where the project lives.", "Add a sentence to the project saying that a handover has rules and that asking in a thread does not meet them."]
@@ -681,6 +688,83 @@ kind = "complete"
 kind_name = "End of the cycle"
 node = "missed"
 text = "The cycle closes as missed and the plan tries again next cycle."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-account-takeover#editor"
+id = "defense-account-takeover"
+persona = "Leoš (a made-up character) looks after an open-source library and fears that his e-mail could be taken over. So the plan wants answers on two different ways. One taken-over way never closes a cycle."
+status = "simulated"
+status_label = "simulated"
+title = "A taken-over account"
+
+[extra.templates.plan]
+id = "defense-account-takeover"
+path = "fixtures/plans/defense-account-takeover.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-account-takeover.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Leoš by e-mail, by SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 7 days and needs two valid answers, each on a different way. Silence counts only when at least two ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule decides: ask the friends, check again next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = 'Ana, Ben and Cyril are asked to confirm (only simulated) and have 3 days. One signed "I reached him" closes the cycle.'
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: two of three must sign that they could not reach Leoš. Without it the plan hands nothing over."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Leoš or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Leoš answered on two ways, or a friend verifiably reached him: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "A missed cycle with no further step: the plan checks again next cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Only after two of three nodes agree and a 24-hour hold does the lawyer receive the limited bundle (simulated). Leoš's signed stand-down during the hold wins."
 
 [extra.use_case]
 description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."

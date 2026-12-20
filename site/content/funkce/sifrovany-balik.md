@@ -263,7 +263,7 @@ href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 1
+count = 3
 href = "funkce/sifrovany-balik/#use-cases"
 surface = "situations"
 
@@ -397,8 +397,8 @@ away = false
 href = "funkce/sifrovany-balik/#use-cases"
 key = "situations"
 kind = "number"
-sort = "1"
-text = "1"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -548,6 +548,20 @@ path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
+[[extra.use_cases]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+id = "whistleblower"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
 [[extra.walks]]
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
@@ -561,5 +575,33 @@ sim = "simulace/predani-duverneho-balicku/"
 step = "simulace/predani-duverneho-balicku/?step=16#s16"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "whistleblower"
+label = "Chybí údaje o odvolání klíčů: neověřeno (server A)"
+n = 13
+offset = "+10d1h"
+path = "scenare/oznamovatel/"
+sim = "simulace/oznamovatel/"
+step = "simulace/oznamovatel/?step=13#s13"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+watch = "Servery potvrdí, ale jejich podpisy počkají, dokud je nepokryjí úplná data o odvolaných klíčích."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "custodian-pressure"
+label = "Důkaz odmítnut (server A)"
+n = 14
+offset = "+10d1h"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+step = "simulace/natlak-na-spravce-uschovy/?step=14#s14"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+watch = "Server A potvrdí, ale jeho klíč je odvolaný: plán potvrzení odmítne a čeká na dva platné servery."
 +++
 Shoda k z n existuje jen jako kontrola v softwaru, který provozovatel spouští. Kdo drží čitelný obsah a publikační oprávnění, publikuje bez ní. Návrh: šifrování na straně uživatele pro každého příjemce, klíč obsahu rozdělený mezi přátele nebo nezávislé servery, provozovatel bez publikačního oprávnění (ADR 0009).

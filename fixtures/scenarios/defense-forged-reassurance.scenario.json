@@ -1,0 +1,95 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-forged-reassurance",
+  "title": "Forged reassurances are refused and verified silence tells the flatmate",
+  "summary": "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published.",
+  "plan": "defense-forged-reassurance",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "tamper": "bad_proof",
+      "repeat": 2
+    },
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "confirm",
+      "channel": "ch.sms",
+      "tamper": "wrong_nonce"
+    },
+    {
+      "cycle": 0,
+      "after": "3d",
+      "do": "confirm",
+      "channel": "ch.git",
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 0,
+      "after": "4d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "tamper": "wrong_cycle"
+    },
+    {
+      "cycle": 0,
+      "after": "5d",
+      "do": "confirm",
+      "channel": "ch.sms",
+      "tamper": "wrong_expiry"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "evidence.rejected.bad_code",
+      "evidence.rejected.wrong_nonce",
+      "evidence.rejected.signature_mismatch",
+      "window.elapsed_healthy",
+      "effect.simulated_safety_notice",
+      "evidence.rejected.wrong_cycle",
+      "evidence.rejected.wrong_expiry",
+      "evidence.duplicate"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

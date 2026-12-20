@@ -13,7 +13,7 @@ examples_data = "sim/rule/evidence-binding.json"
 graph_alt = "How it decides: Evidence is bound to plan, cycle, purpose and challenge"
 graph_focus = ""
 graph_src = "gen/graph/rule-evidence-binding.en.json"
-graphs = ["gen/graph/run-forged-and-replayed.en.json"]
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-defense-forged-reassurance.en.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "en"
@@ -75,6 +75,38 @@ offset = "+18d"
 label = "Evidence rejected"
 n = 13
 offset = "+19d"
+
+[[extra.applied]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.applied.steps]]
+label = "Duplicate entry counted once"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 4
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 5
+offset = "+2d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 6
+offset = "+3d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 7
+offset = "+4d"
 
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
@@ -156,6 +188,70 @@ path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-defense-forged-reassurance.en.json"
+id = "defense-forged-reassurance"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/defense-forged-reassurance.en.json"
+start = 3
+title = "Forged reassurances are refused and verified silence tells the flatmate"
+
+[extra.cases.decided]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "fx-673b76aee50d4235: simulated effect (inert)"
+edge = "notice-contact.3:notice-contact.4"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 15
+node = "notice-contact.4"
+node_kind = "action"
+node_name = "Effect"
+offset = "+7d1h"
+said = "Simulated effect (nothing is sent)"
+then = "Delivery started (simulated)"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "Duplicate entry counted once"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Evidence rejected"
+n = 4
+offset = "+1d"
+
+[[extra.cases.released]]
+at = "2027-01-11T10:00:00Z"
+effect_id = "fx-673b76aee50d4235"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+7d1h"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["the flatmate"]
+recipients = ["rcpt.flatmate"]
+
+[extra.cases.story]
+path = "en/simulate/forged-reassurance/"
+state = "effected"
+state_label = "People told"
+title = "A forged reassurance: a false answer calms nothing"
+
+[extra.cases.use_case]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -163,6 +259,51 @@ path = "en/"
 [[extra.crumbs]]
 label = "Rules"
 path = "en/rules/"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): it adds nothing"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Evidence rejected"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "3 · +1d · Duplicate entry counted once"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.email rejected: bad_code"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Evidence rejected"
+path = "en/simulate/forged-reassurance/?step=4#s4"
+text = "4 · +1d · Evidence rejected"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.wrong_nonce · response on ch.sms rejected: wrong_nonce"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Evidence rejected"
+path = "en/simulate/forged-reassurance/?step=5#s5"
+text = "5 · +2d · Evidence rejected"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Evidence rejected"
+path = "en/simulate/forged-reassurance/?step=6#s6"
+text = "6 · +3d · Evidence rejected"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "rejected · evidence.rejected.wrong_cycle · response on ch.email rejected: wrong_cycle"
+note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Evidence rejected"
+path = "en/simulate/forged-reassurance/?step=7#s7"
+text = "7 · +4d · Evidence rejected"
+
+[[extra.detail.applied.forged-reassurance.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-reassurance.facts.items]]
+code = "effected"
+path = "en/simulate/forged-reassurance/"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
 
 [[extra.detail.applied.forged-replies.facts]]
 id = "steps"
@@ -236,10 +377,27 @@ note = "steps: 11 (+17d)"
 path = "en/simulate/forged-replies/?step=11#s11"
 text = "Forged and replayed replies"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 5 (+2d)"
+path = "en/simulate/forged-reassurance/?step=5#s5"
+text = "A forged reassurance: a false answer calms nothing"
+
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scenarios that expect it"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to another nonce is refused and takes no duress route. The principal's ordinary check-in an hour later confirms the cycle; nobody is told."
+text = "defense-duress-reply-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-duress-reply-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -268,6 +426,11 @@ note = "steps: 12 (+18d)"
 path = "en/simulate/forged-replies/?step=12#s12"
 text = "Forged and replayed replies"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+4d)"
+path = "en/simulate/forged-reassurance/?step=7#s7"
+text = "A forged reassurance: a false answer calms nothing"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -275,18 +438,30 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);'
-text = "crates/gf-engine/tests/semantics.rs:1446"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1446"
+text = "crates/gf-engine/tests/semantics.rs:1482"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1482"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.wrong_cycle"] => of_cycle == 1,'
-text = "crates/gf-engine/tests/semantics.rs:1617"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1617"
+text = "crates/gf-engine/tests/semantics.rs:1738"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1738"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scenarios that expect it"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A duress reply bound to the next cycle is refused in this one; the window ends unknown without health data and the plan pauses."
+text = "defense-threatened-witness-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-threatened-witness-refused.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -315,6 +490,11 @@ note = "steps: 9 (+15d1h), 13 (+19d)"
 path = "en/simulate/forged-replies/?step=9#s9"
 text = "Forged and replayed replies"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 6 (+3d)"
+path = "en/simulate/forged-reassurance/?step=6#s6"
+text = "A forged reassurance: a false answer calms nothing"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -322,8 +502,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.signature_mismatch"] => true,'
-text = "crates/gf-engine/tests/semantics.rs:1615"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1615"
+text = "crates/gf-engine/tests/semantics.rs:1736"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1736"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -335,6 +515,54 @@ lang = "en"
 note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
 text = "cancel-after-effect"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over."
+text = "defense-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told."
+text = "defense-cut-off-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-cut-off-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both no-contact attestations are signed by another key. They are refused, the quorum is not met and the plan pauses; the lawyer is told nothing."
+text = "defense-detention-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-detention-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help signed by another key is refused. Without verified channel health the three-day window ends unknown and the plan pauses; nobody is told and nothing is handed over."
+text = "defense-intimate-image-blackmail-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-intimate-image-blackmail-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The channels are healthy and nobody confirms, but both attestations of no contact are signed with another key. They are refused, the friends' time ends without a verified quorum and the plan pauses: nothing is released, no delivery is attempted and the fallback is never used."
+text = "defense-provider-blocked-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-provider-blocked-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone else signs a revocation of the principal's key. It is refused, so the principal's later reply still counts and the cycle closes as confirmed."
+text = "defense-seized-phone-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-seized-phone-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A request for help bound to the next cycle is refused in this one. Without verified channel health the window ends unknown and the plan pauses."
+text = "defense-stalking-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-stalking-refused.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -369,10 +597,33 @@ note = "steps: 10 (+16d)"
 path = "en/simulate/forged-replies/?step=10#s10"
 text = "Forged and replayed replies"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 4 (+1d)"
+path = "en/simulate/forged-reassurance/?step=4#s4"
+text = "A forged reassurance: a false answer calms nothing"
+
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scenarios that expect it"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A reply without a valid code is refused. The channels are healthy and the window elapses, but no friend attests no contact, so the quorum is not met and the plan pauses."
+text = "defense-evidence-destruction-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-evidence-destruction-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same forged replies are refused, but no channel health is reported. Silence is not verified, the window ends unknown and the plan pauses."
+text = "defense-forged-reassurance-refused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance-refused.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -401,6 +652,11 @@ note = "steps: 8 (+15d)"
 path = "en/simulate/forged-replies/?step=8#s8"
 text = "Forged and replayed replies"
 
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 3 (+1d)"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "A forged reassurance: a false answer calms nothing"
+
 [[extra.detail.engine.detail.facts]]
 id = "code"
 label = "Where the code names it"
@@ -413,13 +669,19 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&t).contains(&"evidence.duplicate"));'
-text = "crates/gf-engine/tests/semantics.rs:1352"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1352"
+text = "crates/gf-engine/tests/semantics.rs:1377"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1377"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
 label = "Scenarios that expect it"
 source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Someone answers in the principal's name: a code with a bad proof (sent twice, counted once), a reply bound to another nonce, one signed with another key, one bound to another cycle and one with an altered expiry. Every one is refused and none stands for the principal. The channels are healthy, the window elapses with five refusals counted, and the flatmate gets a private notice that contact is lost (simulated); nothing is released or published."
+text = "defense-forged-reassurance"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/defense-forged-reassurance.scenario.json"
 
 [[extra.detail.engine.detail.facts.items]]
 lang = "en"
@@ -491,8 +753,8 @@ source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn response_statement("
-text = "crates/gf-model/src/evidence.rs:210"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
+text = "crates/gf-model/src/evidence.rs:319"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L319"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -509,7 +771,7 @@ label = "The file"
 source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 272 · functions: 8"
+text = "lines: 471 · functions: 14"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -538,23 +800,23 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.duplicate"
-text = "crates/gf-engine/tests/semantics.rs:1352"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1352"
+text = "crates/gf-engine/tests/semantics.rs:1377"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1377"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1446"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1446"
+text = "crates/gf-engine/tests/semantics.rs:1482"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1482"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.signature_mismatch"
-text = "crates/gf-engine/tests/semantics.rs:1615"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1615"
+text = "crates/gf-engine/tests/semantics.rs:1736"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1736"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1617"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1617"
+text = "crates/gf-engine/tests/semantics.rs:1738"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1738"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -796,7 +1058,7 @@ text = "You (with the code or a signature) (1×)"
 
 [[extra.detail.rows.authority.facts.items]]
 path = "en/simulate/forged-replies/?step=9#s9"
-text = "You (with a code, a signature or a stand-down until the window ends) (5×)"
+text = "You (with a code, a signature or a stand-down until the window ends) (10×)"
 
 [[extra.detail.rows.authority.facts]]
 id = "source"
@@ -821,7 +1083,7 @@ text = "Forged and replayed replies · step 8"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.rejected.signature_mismatch · response on ch.git rejected: signature_mismatch"
-note = "2×"
+note = "3×"
 path = "en/simulate/forged-replies/?step=9#s9"
 text = "Forged and replayed replies · step 9"
 
@@ -842,6 +1104,30 @@ code = "evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycl
 note = "1×"
 path = "en/simulate/forged-replies/?step=12#s12"
 text = "Forged and replayed replies · step 12"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.duplicate · identical to an earlier entry (response): it adds nothing"
+note = "1×"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "A forged reassurance: a false answer calms nothing · step 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.bad_code · response on ch.email rejected: bad_code"
+note = "1×"
+path = "en/simulate/forged-reassurance/?step=4#s4"
+text = "A forged reassurance: a false answer calms nothing · step 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_nonce · response on ch.sms rejected: wrong_nonce"
+note = "1×"
+path = "en/simulate/forged-reassurance/?step=5#s5"
+text = "A forged reassurance: a false answer calms nothing · step 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.wrong_cycle · response on ch.email rejected: wrong_cycle"
+note = "1×"
+path = "en/simulate/forged-reassurance/?step=7#s7"
+text = "A forged reassurance: a false answer calms nothing · step 7"
 
 [[extra.detail.rows.conditions.facts]]
 id = "terms"
@@ -901,6 +1187,31 @@ note = "cycle 1 · +19d · step 13"
 path = "en/simulate/forged-replies/?step=13#s13"
 text = "Forged and replayed replies · step 13"
 
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 3"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "A forged reassurance: a false answer calms nothing · step 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +1d · step 4"
+path = "en/simulate/forged-reassurance/?step=4#s4"
+text = "A forged reassurance: a false answer calms nothing · step 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d · step 5"
+path = "en/simulate/forged-reassurance/?step=5#s5"
+text = "A forged reassurance: a false answer calms nothing · step 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +3d · step 6"
+path = "en/simulate/forged-reassurance/?step=6#s6"
+text = "A forged reassurance: a false answer calms nothing · step 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +4d · step 7"
+path = "en/simulate/forged-reassurance/?step=7#s7"
+text = "A forged reassurance: a false answer calms nothing · step 7"
+
 [[extra.detail.rows.deadline.facts]]
 id = "terms"
 label = "Glossary terms in this text"
@@ -931,7 +1242,7 @@ path = "en/rules/deliberate-confirmation/"
 text = "A deliberate confirmation closes the cycle"
 
 [[extra.detail.rows.exceptions.facts.items]]
-note = "Steps in these runs: 1"
+note = "Steps in these runs: 2"
 path = "en/rules/unknown-is-not-silence/"
 text = "Unknown is not silence"
 
@@ -939,6 +1250,11 @@ text = "Unknown is not silence"
 note = "Steps in these runs: 1"
 path = "en/rules/friends-quorum/"
 text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 1"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
 
 [[extra.detail.rows.exceptions.facts.items]]
 note = "Steps in these runs: 3"
@@ -964,31 +1280,31 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "ignored · evidence.duplicate"
 note = "ignored"
 path = "en/simulate/forged-replies/?step=8#s8"
-text = "Duplicate entry counted once (1×)"
+text = "Duplicate entry counted once (2×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.signature_mismatch"
 note = "rejected"
 path = "en/simulate/forged-replies/?step=9#s9"
-text = "Evidence rejected (2×)"
+text = "Evidence rejected (3×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.bad_code"
 note = "rejected"
 path = "en/simulate/forged-replies/?step=10#s10"
-text = "Evidence rejected (1×)"
+text = "Evidence rejected (2×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.wrong_nonce"
 note = "rejected"
 path = "en/simulate/forged-replies/?step=11#s11"
-text = "Evidence rejected (1×)"
+text = "Evidence rejected (2×)"
 
 [[extra.detail.rows.result.facts.items]]
 code = "rejected · evidence.rejected.wrong_cycle"
 note = "rejected"
 path = "en/simulate/forged-replies/?step=12#s12"
-text = "Evidence rejected (1×)"
+text = "Evidence rejected (2×)"
 
 [[extra.detail.rows.result.facts]]
 id = "ends"
@@ -999,6 +1315,11 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 code = "confirmed → paused"
 path = "en/simulate/forged-replies/"
 text = "Forged and replayed replies: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/forged-reassurance/"
+text = "A forged reassurance: a false answer calms nothing: The simulated notice ran; the plan has ended"
 
 [[extra.detail.rows.result.facts]]
 id = "source"
@@ -1018,13 +1339,13 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 [[extra.detail.rows.trigger.facts.items]]
 note = "Opens every cycle on the recurrence it declares."
 path = "en/simulate/forged-replies/?step=8#s8"
-text = "The schedule (1×)"
+text = "The schedule (2×)"
 
 [[extra.detail.rows.trigger.facts.items]]
 code = "window"
 note = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
 path = "en/simulate/forged-replies/?step=9#s9"
-text = "Time to reply (5×)"
+text = "Time to reply (9×)"
 
 [[extra.detail.rows.trigger.facts]]
 id = "terms"
@@ -1050,10 +1371,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 210
+line = 319
 name = "response_statement"
 path = "crates/gf-model/src/evidence.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L319"
 
 [extra.enforced.test]
 line = 60
@@ -1285,6 +1606,24 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.guide.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
 [[extra.read_in]]
 path = "en/use-cases/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
@@ -1376,6 +1715,83 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.use_cases]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
 
 [extra.words]
 accepts = "Accepts"

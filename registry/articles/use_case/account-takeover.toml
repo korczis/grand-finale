@@ -1,0 +1,160 @@
+# A taken-over account: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber dvě cesty, které neovládá jediné zařízení ani jediné heslo.",
+  "Klíč k podpisu drž na jiném zařízení, než kde čteš poštu.",
+  "Zkus si v simulaci, co se stane, když odpovíš jen jednou cestou.",
+  "Domluv se s přáteli, co znamená žádost o potvrzení a jak tě zkusí zastihnout.",
+  "Zkus si podepsat odvolání dřív, než ho budeš opravdu potřebovat.",
+]
+en.checklist = [
+  "Pick two ways that no single device and no single password controls.",
+  "Keep your signing key on a different device from the one where you read mail.",
+  "Try out in the simulation what happens when you answer on one way only.",
+  "Agree with your friends what a request to confirm means and how they will try to reach you.",
+  "Practise signing a stand-down before you really need one.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Druhá cesta, ne druhá odpověď"
+en.title = "A second way, not a second answer"
+cs.body = """
+Rozhoduje odpověď, která přijde hodinu po té první. Leoš v úterý ráno opíše kód z e-mailu. Plán ho přijme, ale cyklus nezavře. Čeká na další cestu. Za hodinu Leoš podepíše odpověď v Gitu a teprve tahle druhá cesta cyklus zavře.
+
+Proč je to důležité? Převzatý e-mail je jedna z nejčastějších věcí, které se lidem s veřejným kódem stávají. Kdo se do schránky dostane, vidí výzvu i kód a může odpovědět. V běžném plánu by tím cyklus zavřel a nikdo by nic nepoznal. Tady získá jen jednu cestu ze dvou potřebných.
+
+Plán přitom nepočítá odpovědi, ale cesty. Druhá odpověď ze stejné schránky by mu nepomohla. Proto si Leoš vybral cesty, které nepadnou najednou: poštu čte na notebooku a klíč k podpisu drží jinde. Co plán ověřuje u každé odpovědi, popisuje pravidlo o [vědomé odpovědi](rule:deliberate-confirmation).
+"""
+en.body = """
+The answer that decides it comes an hour after the first. On Tuesday morning Leoš copies the code from his e-mail. The plan accepts it but does not close the cycle. It waits for another way. An hour later Leoš signs an answer in Git, and only this second way closes the cycle.
+
+Why does that matter? A taken-over mailbox is one of the most common things that happen to people who publish code. Whoever gets into it sees the check-in and its code, and can answer. In an ordinary plan that would close the cycle and nobody would notice. Here it gains them one way out of the two needed.
+
+The plan counts ways, not answers. A second answer from the same mailbox would not help. That is why Leoš chose ways that do not fall together: he reads his mail on a laptop and keeps his signing key elsewhere. What the plan checks in every answer is described in the rule on a [deliberate answer](rule:deliberate-confirmation).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl a proč čekal"
+en.title = "What the plan knew and why it waited"
+cs.body = """
+Plán postupoval jen podle toho, co mu přišlo podepsané nebo s kódem:
+
+1. **Pondělí ráno.** Výzva odešla všemi třemi cestami: e-mailem, zprávou SMS i do Gitu. Nový cyklus začíná každých 14 dní, viz [pravidelné výzvy](feature:regular-challenges).
+2. **Úterý ráno.** Přišel správný kód z e-mailu pro tento cyklus. Plán ho zapsal jako první platnou cestu. Jedna cesta ale nestačí, a tak čekal dál.
+3. **Za hodinu.** Přišel podpis v Gitu Leošovým klíčem, vázaný na stejnou výzvu. Byla to jiná cesta, takže plán měl dvě ze dvou potřebných a cyklus zavřel.
+
+Proč nepotřeboval hlášení o cestách? Protože dostal, co chtěl. Hlášení rozhodují, až když okno skončí bez dvou cest. Pak teprve platí [pravidlo o neznámém stavu](rule:unknown-is-not-silence): bez důkazu, že cesty fungovaly, se plán zastaví. S takovým důkazem to bere jako ticho.
+
+Proč nic víc? Přátelé, servery a právník přicházejí na řadu jen po tichu. Tady ticho nebylo. Plán nikoho neoslovil a nic nepředal. Další výzva odejde podle plánu za 14 dní.
+
+Všimni si i toho, co plán nepotřeboval. Nevěděl, kde Leoš je, z jakého zařízení píše ani jestli mu někdo účet převzal. Nic z toho nezjišťuje. Stačí mu, že dvě odpovědi sedí na tutéž výzvu a přišly dvěma cestami. Proto mu nikdo nenamluví víc, než kolik odpovědi skutečně dokazují.
+"""
+en.body = """
+The plan went only by what came to it signed or with a code:
+
+1. **Monday morning.** The check-in went out on all three ways: e-mail, text message and Git. A new cycle starts every 14 days; see [regular check-ins](feature:regular-challenges).
+2. **Tuesday morning.** The right code for this cycle came from the e-mail. The plan recorded it as the first valid way. But one way is not enough, so it kept waiting.
+3. **An hour later.** A signature in Git came with Leoš's key, bound to the same check-in. That was another way, so the plan held two of the two it needs and closed the cycle.
+
+Why did it need no reports on the ways? Because it got what it wanted. Reports decide only when the window ends without two ways. Only then does the [rule on unknown states](rule:unknown-is-not-silence) apply: without proof that the ways worked, the plan stops. With such proof, it takes it as silence.
+
+Why nothing more? The friends, the nodes and the lawyer come in only after silence. There was no silence here. The plan asked nobody and handed nothing over. The next check-in goes out on schedule in 14 days.
+
+Notice also what the plan did not need. It did not know where Leoš was, which device he wrote from, or whether anyone had taken over his account. It finds out none of that. It is enough that two answers fit the same check-in and came on two ways. That is why nobody can talk it into more than the answers really prove.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co kdo viděl a co mu zůstalo skryté"
+en.title = "What each person saw and what stayed hidden"
+cs.body = """
+Leoš viděl v záznamu obě své odpovědi a zavřený cyklus. Nic dalšího se mu neozvalo. Plán ho nevaroval, že by e-mail mohl být cizí, protože to nepozná. Pozná jen to, jestli kód a podpis sedí.
+
+Ana, Ben a Cyril nedostali nic. Žádost o potvrzení by jim přišla až po tichu, a to nenastalo. Stejně tak servery neměly o čem hlasovat. Právník o plánu neví vůbec nic. Omezený balík podkladů zůstal na svém místě a nikdo ho neotevřel.
+
+Leoš by se o pokusu z převzatého účtu dozvěděl jen ze záznamu. Kdyby v něm našel kód, který sám neposlal, je to důvod změnit heslo i cesty v plánu. Plán sám nic nezamkne a nikoho nevaruje.
+
+A kdo by Leošův e-mail ovládal? Viděl by výzvu a kód. Dozvěděl by se tedy, že nějaký plán existuje a zhruba kdy se znovu zeptá. To je cena e-mailu jako cesty: prozrazuje rytmus. Nezíská ale nic, co by plán uklidnilo nebo popohnalo. O podpisu v Gitu se z e-mailu nedozví. Proč je tohle rozdělení pro správce kódu rozumné, rozebírá stránka pro [správce a zakladatele](audience:maintainers-founders).
+"""
+en.body = """
+Leoš saw both his answers and the closed cycle in the record. Nothing else came his way. The plan did not warn him that the e-mail might be in someone else's hands, because it cannot tell. It can tell only whether the code and the signature fit.
+
+Ana, Ben and Cyril got nothing. A request to confirm would have come to them only after silence, and there was none. Nor did the nodes have anything to vote on. The lawyer knows nothing at all about the plan. The limited bundle stayed where it was, and nobody opened it.
+
+Leoš would learn of an attempt from a taken-over account only from the record. If he found a code there that he had not sent, that would be a reason to change his password and the ways in the plan. The plan locks nothing and warns nobody by itself.
+
+And whoever might control Leoš's e-mail? They would see the check-in and the code. So they would learn that a plan exists and roughly when it asks again. That is the price of e-mail as a way: it gives away the rhythm. But they gain nothing that could calm the plan or hurry it. The e-mail tells them nothing about the signature in Git. Why this split makes sense for people who look after code is covered on the page for [maintainers and founders](audience:maintainers-founders).
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby přišla jen jedna cesta"
+en.title = "If only one way had answered"
+cs.body = """
+Jediná změna stačí: podpis v Gitu nepřijde. Plán má pak jen kód z e-mailu. Když o cestách nedostane žádná hlášení, okno skončí jako neznámé a plán se zastaví. To je běh, který stránka ukazuje jako odmítnutý. Co pauza znamená a jak z ní ven, popisuje [plán pozastaven](guide:plan-paused).
+
+Když hlášení přijdou a ukážou, že všechny cesty fungovaly, je to jiné. Jedna platná odpověď z dvou potřebných se počítá jako ticho. Plán se zeptá Any, Bena a Cyrila a dá jim 3 dny. Když nikdo nepodepíše, zastaví se. Když dva podepíšou, že Leoše nezastihli, platí [kvórum přátel](rule:quorum-of-friends). Po shodě dvou ze tří serverů běží ochranná lhůta 24 hodin. Pak dostane právník omezený balík, dnes jen v simulaci. Leošovo podepsané odvolání ho do konce lhůty zastaví.
+
+Třetí varianta je podvrh. Druhá odpověď v Gitu nese cizí podpis. Plán ji odmítne a zůstane mu jedna cesta. Všechny varianty si můžeš [projít v simulaci](simulation:account-takeover). Jak dopadne telefon, o který člověk přijde i s klíčem, ukazuje [odcizený telefon](use_case:seized-phone).
+"""
+en.body = """
+A single change is enough: the signature in Git does not come. The plan then holds only the code from the e-mail. If it gets no reports on the ways, the window ends as unknown and the plan stops. That is the run the page shows as refused. What a pause means and how to get out of it is described under [plan paused](guide:plan-paused).
+
+If reports come and show that every way worked, it is different. One valid answer out of the two needed counts as silence. The plan asks Ana, Ben and Cyril and gives them 3 days. If nobody signs, it stops. If two of them sign that they could not reach Leoš, the [friends' quorum](rule:quorum-of-friends) holds. Once two of the three nodes agree, a hold of 24 hours runs. Then the lawyer gets the limited bundle, only simulated today. Leoš's signed stand-down stops it until the hold ends.
+
+The third variant is a forgery. The second answer in Git carries a stranger's signature. The plan refuses it and is left with one way. You can [walk through every variant in the simulation](simulation:account-takeover). How things go with a phone lost together with its key is shown in [a stolen phone](use_case:seized-phone).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Dvě cesty, které nepadnou spolu"
+en.title = "Two ways that do not fall together"
+cs.body = """
+Dvě cesty pomohou, jen když je nejde převzít naráz. E-mail a SMS v jednom telefonu padnou spolu. Kód z [výzvy e-mailem](connector:email-check-in) a [podepsaný commit](connector:git-signed-commit) s klíčem na jiném zařízení spolu nepadnou tak snadno. [SMS](connector:sms-check-in) je třetí možnost, ale sdílí osud s telefonem.
+
+Počítej s cenou. Každý cyklus tě stojí dvě odpovědi. Když odpovíš jen jednou cestou a cesty fungují, plán to bere jako ticho a ptá se přátel. Řekni jim předem, co taková žádost znamená. Jak plán s blízkými lidmi pracuje, popisují [důvěryhodné kontakty](feature:trusted-contacts).
+
+Když tušíš, že účet už není tvůj, nespoléhej na něj. Odvolání podepisuješ klíčem, ne heslem k poště. Plán po pauze čeká na tebe nebo na novou podepsanou verzi, třeba s jinými cestami.
+
+Promysli i to, co je v balíku. Plán ho drží pod otiskem, takže po podpisu ho nikdo potichu nezmění. Jiný obsah nebo jiný příjemce znamená novou podepsanou verzi plánu. Dej do balíku jen to, co má právník opravdu dostat, a nic, co by mohlo ublížit někomu dalšímu. Nic z toho se nezveřejňuje, ani když všechno ostatní selže.
+
+Všechno je dnes simulace a žádná skutečná zpráva neodejde. Plán nepozná, kdo e-mail čte, a neodhalí, jestli tě někdo k odpovědi nutí. Proti komu plán obstojí a proti komu ne, ukazuje [model hrozeb](architecture:threat-model). Co je vlastně odpověď, vysvětluje téma [potvrzení](topic:confirmation).
+"""
+en.body = """
+Two ways help only if nobody can take them over at once. E-mail and SMS on one phone fall together. A code from a [check-in by e-mail](connector:email-check-in) and a [signed commit](connector:git-signed-commit) made with a key on another device do not fall together so easily. [SMS](connector:sms-check-in) is a third option, but it shares the phone's fate.
+
+Count the cost. Every cycle takes two answers from you. If you answer on one way only while the ways work, the plan takes it as silence and asks the friends. Tell them in advance what such a request means. How the plan works with the people close to you is described under [trusted contacts](feature:trusted-contacts).
+
+If you suspect the account is no longer yours, do not rely on it. You sign a stand-down with your key, not with your mail password. After a pause the plan waits for you or for a new signed version, perhaps with other ways.
+
+Think about what is in the bundle too. The plan holds it under a digest, so once signed nobody can quietly change it. Other content or another recipient means a new signed version of the plan. Put in only what the lawyer should really get, and nothing that could harm anyone else. None of it is published, even if everything else fails.
+
+Everything is a simulation today, and no real message goes out. The plan cannot tell who reads the e-mail, and it cannot detect whether someone forces you to answer. The [threat model](architecture:threat-model) lists what the plan can and cannot do against whom. What an answer really is, the topic of [confirmation](topic:confirmation) explains.
+"""
+
+[[question]]
+cs.q = "Stačí útočníkovi, že ovládne můj e-mail?"
+en.q = "Is it enough for an attacker to control my e-mail?"
+cs.a = "Ne. Získá jednu cestu ze dvou a cyklus sám nezavře. Uvidí ale, že plán běží a kdy přijde další výzva. Kdyby ovládl i druhou cestu, plán by ho od tebe nerozeznal. Proto volíš cesty, které nepadnou spolu."
+en.a = "No. They gain one way out of two and cannot close a cycle alone. But they will see that the plan runs and when the next check-in comes. If they controlled the second way as well, the plan could not tell them from you. That is why you choose ways that do not fall together."
+
+[[question]]
+cs.q = "Co když jednou odpovím jen e-mailem?"
+en.q = "What if I answer by e-mail only, just once?"
+cs.a = "Záleží na hlášeních o cestách. Bez nich okno skončí jako neznámé a plán se zastaví. S nimi to plán bere jako ticho a požádá přátele, aby tě zkusili zastihnout. Jeden podpis přítele, že tě zastihl, cyklus zavře."
+en.a = "It depends on the reports on the ways. Without them the window ends as unknown and the plan stops. With them the plan takes it as silence and asks your friends to try to reach you. One friend's signature that they reached you closes the cycle."
+
+[[question]]
+cs.q = "Pozná plán, že můj účet převzal někdo jiný?"
+en.q = "Does the plan notice that someone else took over my account?"
+cs.a = "Ne. Vidí jen kód nebo podpis a to, kterou cestou přišly. Hlášení o převzetí účtu do tohoto plánu nevstupuje. Ochrana je v tom, že jeden účet nestačí, ne v tom, že by plán převzetí odhalil."
+en.a = "No. It sees only a code or a signature and which way it came by. A report that the account was taken over does not enter this plan. The protection is that one account is not enough, not that the plan would detect a takeover."
+
+[[question]]
+cs.q = "Kdo může dostat balík podkladů?"
+en.q = "Who can receive the bundle of material?"
+cs.a = "Jen právník uvedený v plánu. Předcházet tomu musí ověřené ticho, dva podpisy přátel, shoda serverů a uplynulá ochranná lhůta. Balík je omezený a dnes vymyšlený. Nic se nezveřejňuje a nikdo jiný nedostane nic."
+en.a = "Only the lawyer named in the plan. Before that must come verified silence, two friends' signatures, the nodes' consent and a finished hold. The bundle is limited and made up today. Nothing is published and nobody else receives anything."

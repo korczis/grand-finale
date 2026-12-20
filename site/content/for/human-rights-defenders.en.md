@@ -24,7 +24,6 @@ path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
 readers = ["human-rights-defenders"]
 steps = ["Lucía signs the first challenge within 1 day and the cycle closes. The next one begins after 14 days.", "Someone repeats her old answer, signs with another key and guesses the code. None of it counts.", "The window ends after 7 days with no valid answer. The plan asks the friends and nobody signs anything within 3 days.", "Without the friends agreeing, the plan stops and waits for a person. Nobody gets anything."]
-templates = []
 title_tag = "Human rights defenders: a forged answer does not pass"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,27 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.also]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.also]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.also]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
 
 [extra.article]
 characters = 8454
@@ -260,10 +280,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -552,6 +572,231 @@ title = "Evidence and signatures"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-duress-reply#editor"
+id = "defense-duress-reply"
+persona = "Vašek (a made-up character) has two replies: an ordinary one and a signed one for duress. After the second his phone shows a confirmation, his sister and his flatmate learn of it privately, and an ordinary reply alone does not cancel it. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A reply under duress"
+
+[extra.templates.plan]
+id = "defense-duress-reply"
+path = "fixtures/plans/defense-duress-reply.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-duress-reply.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A one-time challenge goes out to Vašek by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 1 day. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but apart from it leads to the notice. Silence counts only when at least two of three ways verifiably worked."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state and a missed window are both a pause: the plan stops and waits for Vašek or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Vašek answered: the cycle closes. After the duress reply it looks exactly the same."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-duress"
+text = "Once two of three nodes agree and a one-hour hold ends, his sister and his flatmate receive a private notice (simulated). A stand-down counts only with Ana's and Ben's signatures."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-detention#editor"
+id = "defense-detention"
+persona = "Hynek (a made-up character) observes demonstrations and fears being held without his phone. After verified silence and two friends' statements his lawyer gets limited instructions. Nothing is published. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Detention"
+
+[extra.templates.plan]
+id = "defense-detention"
+path = "fixtures/plans/defense-detention.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-detention.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Hynek by e-mail, text message and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 7 days to answer. Silence counts only when at least two of the three ways verifiably worked the whole time. The reply agreed for duress must be signed in Git; Hynek then sees the same as after an ordinary answer, but whoever holds his device and the plan can tell the two replies apart."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule decides: ask the friends, check again next cycle, or hand the matter to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril are asked to get in touch with him and have 3 days. Each signs with their own key."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: two of three must sign that they could not reach Hynek. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Hynek or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Hynek answered, or one of his friends verifiably reached him: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "Missed: the plan checks again next cycle and hands nothing over."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Once two of three nodes agree and a 24-hour hold passes, the lawyer gets the limited instructions (simulated). A stand-down during the hold always wins."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends-d"
+text = "After the duress reply, on a separate track: Ana, Ben and Cyril are asked to get in touch with him and have 3 days. Whoever reaches him closes the track."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum-d"
+text = "Two of three friends must sign that they could not reach Hynek. The duress reply alone hands nothing over without them."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "help"
+text = "After the friends' quorum, the nodes agreeing and a 24-hour hold, the same instructions go to the lawyer alone (simulated). A stand-down in the hold counts only with Ana and Ben both confirming. Nothing is published."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-compromised-contact#editor"
+id = "defense-compromised-contact"
+persona = "Miroslav (a made-up character) gathers material for an editor, and three friends vouch for him. When one of them loses her key, Miroslav revokes it. The threshold of two signatures stays the same."
+status = "simulated"
+status_label = "simulated"
+title = "A trusted contact at risk"
+
+[extra.templates.plan]
+id = "defense-compromised-contact"
+path = "fixtures/plans/defense-compromised-contact.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-compromised-contact.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Miroslav by e-mail, by SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 7 days to answer with a code or a signature. Silence counts only when at least two ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule decides: ask the friends, check again next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "The friends whose keys are valid are asked to confirm (only simulated) and have 3 days. The plan asks a revoked friend nothing more and refuses her signature."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: two of three must sign that they could not reach Miroslav. A revocation never lowers the threshold; if too few friends remain, the plan stops."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Miroslav or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Miroslav answered, or a valid friend verifiably reached him: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "A missed cycle with no further step: the plan checks again next cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Only after two of three nodes agree and a 24-hour hold does the editor receive the made-up dossier (simulated). Miroslav's signed stand-down during the hold wins."
 
 [extra.use_case]
 description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."

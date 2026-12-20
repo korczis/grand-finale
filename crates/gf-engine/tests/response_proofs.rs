@@ -98,6 +98,7 @@ fn simulate(plan: &Plan, events: Vec<SimEvent>) -> SimResult {
         until: "40d".into(),
         events,
         coordinators: Default::default(),
+        delivery: None,
         expect: None,
     };
     let r = run(plan, &s);
@@ -280,6 +281,7 @@ fn an_answer_replayed_in_a_later_cycle_closes_nothing() {
                 act: Act::Replay {
                     channel: "ch.page".into(),
                     of_cycle: 0,
+                    duress: false,
                 },
                 repeat: 1,
             },

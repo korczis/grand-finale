@@ -24,7 +24,6 @@ path = "en/for/field-researchers/"
 portrait = "img/persona-researchers.webp"
 readers = ["researchers"]
 steps = ["After 3 hours a mail scanner opens the link from the e-mail. The plan sees that it is a machine and refuses it.", "The station uploads data, a post written in advance goes up and an automatic payment runs. The plan records all of it only as activity.", "In 7 days Arjun himself has not answered, so the plan asks his friends. None of them signs anything within 3 days.", "Without the friends agreeing it cannot go on. The plan stops and nothing is handed over."]
-templates = []
 title_tag = "A field scientist: the station sends, but not your answer"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,20 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.also]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.also]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
 
 [extra.article]
 characters = 8957
@@ -504,6 +517,142 @@ title = "Deliberate confirmation"
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-evidence-destruction#editor"
+id = "defense-evidence-destruction"
+persona = "Šimon (a made-up character) keeps measurement records at a water works and is told to delete one exceeded limit. A custodian should get the signed version of the archive, only on verified evidence. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Pressure to destroy evidence"
+
+[extra.templates.plan]
+id = "defense-evidence-destruction"
+path = "fixtures/plans/defense-evidence-destruction.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-evidence-destruction.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Šimon by e-mail, SMS and to a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 7 days to answer. Silence counts only when at least two ways verifiably worked for the whole window. A reply with an invalid code is refused."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule proposes the next step: ask the friends, try again next cycle, or hand it to a person."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril are asked to get in touch with him (only simulated). They have 3 days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of the three must sign that they failed to reach him. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Šimon or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Šimon answered, or one of his friends verifiably reached him: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The rule chose to wait: the cycle closes as missed and the next challenge goes out on schedule."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Once two of three nodes agree and a 72-hour hold passes, the custodian gets the signed version of the archive (simulated). A signed stand-down or an answer signed with his key in the hold wins. A code is not enough."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-cut-off#editor"
+id = "defense-cut-off"
+persona = "Igor (a made-up character) travels between remote measuring stations where the signal often drops. An outage does not count as silence. His brother Pavel may get only a notice that contact cannot be verified, or, after verified silence, that it was lost. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Cut off from communication"
+
+[extra.templates.plan]
+id = "defense-cut-off"
+path = "fixtures/plans/defense-cut-off.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-cut-off.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Igor by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 2 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked for the whole window. Otherwise the window is unknown."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "If the challenge cannot go out, the state is unknown: the plan pauses, tells nobody and waits for Igor or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Igor answered on any of the ways: the cycle closes and nobody is told anything."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-contact"
+text = "Verified silence: once two of three nodes agree, his brother gets a simulated notice that contact was lost and the cause is unknown. He gets nothing else."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-unverified"
+text = "An unknown window: once two of three nodes agree, his brother gets a simulated notice that contact cannot be verified. It does not say that Igor failed to answer."
 
 [extra.use_case]
 description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
