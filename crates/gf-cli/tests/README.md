@@ -13,5 +13,6 @@ description: "`grand-finale safety` (I0119): every recorded case of every sessio
 |---|---|
 | [connectors.rs](connectors.rs) | `grand-finale connectors`: the connector contract on the command line, the same JSON the browser's operations give (`gf_connect::surface`), and a binding judged before any call. |
 | [safety.rs](safety.rs) | `grand-finale safety` (I0119): every recorded case of every session replays to its recorded trace and digest, a changed session is refused, and what went wrong is said. |
+| [unreadable_plan.rs](unreadable_plan.rs) | A file that is not a plan, on the command line (I0229): `validate` prints the finding the editor reads, and `describe` and `digest` name the same place, or none when the reason lies in no part. |
 
 <!-- readme-index:end -->
