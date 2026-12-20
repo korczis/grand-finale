@@ -61,7 +61,8 @@ structure Intent where
   deriving DecidableEq, Repr
 
 /-- The constant context of one evaluation: the plan, its pinned digest, verification, policies,
-hashes, the ingested log, all receive times up to `now`, and `now`. -/
+hashes, the ingested log, the known receive times up to `now` (`Ev::raw_times`: an entry refused as
+out of order has none, I0494), and `now`. -/
 structure Cfg where
   plan : Plan
   digest : Digest
@@ -153,9 +154,11 @@ def entriesIn (log : List Entry) (a b : Instant) : List Entry :=
 def entriesInIncl (log : List Entry) (a b : Instant) : List Entry :=
   log.filter (fun e => decide (a ≤ e.recv) && decide (e.recv ≤ b))
 
-/-- `Ev::position_at`: log positions received at or before `t`, refused entries included. -/
+/-- `Ev::position_at`: log positions received before the second `t`, refused entries included, so
+an entry of that second never changes what a round opened in it announced (I0493). `raw` holds the
+known receive times only, so an entry refused as out of order never counts (I0494). -/
 def positionAt (raw : List Instant) (t : Instant) : Nat :=
-  (raw.filter (fun x => decide (x ≤ t))).length
+  (raw.filter (fun x => decide (x < t))).length
 
 /-- `Ev::cancel_valid`: `none` for evidence that is not a cancel, `some ok` otherwise. -/
 def cancelValid (cfg : Cfg) (k : Nat) : Evidence → Option Bool
@@ -633,8 +636,9 @@ inductive RoundsOut
   deriving DecidableEq, Repr
 
 /-- `Ev::action`, `for r in 0..coord.rounds`: round `r` opens at `t + ack * r`, must be
-acknowledged at evidence position `position_at(open)` by `open + ack`. A round without agreement ends
-at that deadline, a disputed one too. -/
+acknowledged at evidence position `position_at(open)` (the entries received before the second it
+opens in, I0493) by `open + ack`. A round without agreement ends at that deadline, a disputed one
+too. -/
 def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : Instant)
     (chs : List (Ident × ChallengeInfo)) : Nat → Nat → RoundsOut
   | 0, _ => .failed

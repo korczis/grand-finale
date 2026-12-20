@@ -475,7 +475,7 @@ text = ["Grand Finale is not an emergency line and sends no real message today. 
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
+digest = "sha256:80f84e28fbea7e30dd822b220e2f861e87070323fab2d968104b5b40e40b2c01"
 scenario = "evening-walk-missed"
 
 [extra.story]
