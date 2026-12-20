@@ -1,0 +1,27 @@
+id: I0483
+milestone: M022
+title: "Two capabilities are added after the migration, the second with no edit to the shared infrastructure"
+slug: capability-extension-proof
+priority: p2
+profile: implementation
+parallel_safe: false
+objective: "After the six tools migrate, describe_plan (the plan in plain sentences, the engine's describe operation) is added and its diff paths are recorded. Then a second, independent read-only capability is added as a module of its own. That one may change only its contract module, its implementation module, fixtures, independent assertions, texts, one entry of registry/capabilities.toml and generated files. A gate reads the paths of that change and names any transport, dispatcher, form renderer or generator file it touched."
+why: "The owner's derived-tooling mandate of 2026-12-19, section 9 'Extensibility acceptance exercise': 'A successful extension exercise is stronger evidence than a claim that the architecture is generic.'"
+scope:
+  - "registry/"
+  - "site/static/js/"
+  - "scripts/"
+  - "tests/e2e/"
+  - "xtask/src/"
+depends_on:
+  - "I0481"
+acceptance_criteria:
+  - "describe_plan runs on every surface it is exposed to, and an independent assertion checks its sentences against a fixture plan, not against the engine's own output"
+  - "The second capability's commit touches no file of the shared infrastructure, proven by the gate over that commit, and the gate refuses a planted edit of gf-tools.js"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the two commits with their changed paths, and both capabilities on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

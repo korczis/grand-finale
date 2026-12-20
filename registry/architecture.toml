@@ -562,7 +562,7 @@ en = "Smoothing of positions"
 id = "second-opinion"
 kind = "component"
 status = "implemented"
-source = "site/static/js/gf-tools.js"
+source = "site/static/js/capabilities/plan.js"
 cs = "Druhý názor přes MCP"
 en = "A second opinion over MCP"
 
