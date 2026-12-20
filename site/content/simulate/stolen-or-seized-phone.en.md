@@ -15,7 +15,7 @@ id = "seized-phone"
 kind = "simulation"
 lang = "en"
 og_alt = "A seized phone: its key can no longer reassure – A Grand Finale card picturing the made-up people the page is for: A seized phone: its key can no longer reassure: 12 steps, outcome “people told”. The…"
-og_image = "social/en/simulation-seized-phone.jpg"
+og_image = "social/en/simulation-seized-phone.png"
 path = "en/simulate/stolen-or-seized-phone/"
 readers = ["solo-travellers"]
 timeline_alt = "Timeline (derived from the simulation): A seized phone: its key can no longer reassure"
@@ -178,7 +178,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -364,7 +364,7 @@ scenario = "defense-seized-phone"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-seized-phone.svg"
-trace_digest = "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777"
+trace_digest = "sha256:ae63e8f755f9eb229b98ba5a6166403cf838d4a33e7c40c14f3fa3ec4b914684"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -489,7 +489,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

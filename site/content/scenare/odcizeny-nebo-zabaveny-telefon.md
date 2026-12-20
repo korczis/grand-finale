@@ -18,7 +18,7 @@ inputs = ["Zneplatnění klíče podepsané tímtéž klíčem na záložním za
 kind = "use_case"
 lang = "cs"
 og_alt = "Zabavený telefon: jeho klíč už nic neuklidní – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ema ze záložního tabletu zneplatní svůj klíč. Odpověď podepsaná z telefonu se pak…"
-og_image = "social/cs/use-case-seized-phone.jpg"
+og_image = "social/cs/use-case-seized-phone.png"
 outcome = "Odpověď z telefonu se odmítne, protože ji podepsal zneplatněný klíč. Cesty fungovaly celých 7 dní, okno skončí jako [ověřené ticho](/slovnik/#verified-silence) a sestra dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
 path = "scenare/odcizeny-nebo-zabaveny-telefon/"
 readers = ["solo-travellers"]
@@ -655,7 +655,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -927,7 +927,7 @@ text = ["Plán neví, kdo telefon má a proč. Nepozná, kdo odpověď psal, poz
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777"
+digest = "sha256:ae63e8f755f9eb229b98ba5a6166403cf838d4a33e7c40c14f3fa3ec4b914684"
 scenario = "defense-seized-phone"
 
 [extra.sim]
@@ -942,7 +942,7 @@ scenario = "defense-seized-phone"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-seized-phone.svg"
-trace_digest = "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777"
+trace_digest = "sha256:ae63e8f755f9eb229b98ba5a6166403cf838d4a33e7c40c14f3fa3ec4b914684"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1067,7 +1067,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

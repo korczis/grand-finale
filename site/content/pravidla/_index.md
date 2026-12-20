@@ -11,7 +11,7 @@ kind = "list-rules"
 lang = "cs"
 more_title = "Kde pravidla končí"
 og_alt = "Pravidla – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy to…"
-og_image = "social/cs/page-rules.jpg"
+og_image = "social/cs/page-rules.png"
 path = "pravidla/"
 readers = ["everyone"]
 title_tag = "Pravidla · Grand Finale"
@@ -57,8 +57,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "check_response"
-text = "crates/gf-engine/src/eval.rs:854"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L854"
+text = "crates/gf-engine/src/eval.rs:898"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L898"
 
 [[extra.items.detail.facts.items]]
 code = "no_release_without_the_full_path"
@@ -210,8 +210,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:1049"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
+text = "crates/gf-engine/src/eval.rs:1093"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -421,8 +421,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "settled"
-text = "crates/gf-engine/src/eval.rs:1013"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1013"
+text = "crates/gf-engine/src/eval.rs:1057"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1057"
 
 [[extra.items.detail.facts.items]]
 code = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
@@ -736,8 +736,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:1049"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
+text = "crates/gf-engine/src/eval.rs:1093"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -970,8 +970,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "run_cycle"
-text = "crates/gf-engine/src/eval.rs:1049"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
+text = "crates/gf-engine/src/eval.rs:1093"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -1233,8 +1233,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "action"
-text = "crates/gf-engine/src/eval.rs:2083"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2083"
+text = "crates/gf-engine/src/eval.rs:2141"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2141"
 
 [[extra.items.detail.facts.items]]
 code = "every_fixture_scenario_meets_its_expectation"
@@ -1513,8 +1513,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.items.detail.facts.items]]
 code = "stand_down"
-text = "crates/gf-engine/src/eval.rs:627"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L627"
+text = "crates/gf-engine/src/eval.rs:674"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L674"
 
 [[extra.items.detail.facts.items]]
 code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
@@ -1616,8 +1616,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "path_refusal"
-text = "crates/gf-model/src/validate.rs:1542"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1542"
+text = "crates/gf-model/src/validate.rs:1586"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1586"
 
 [[extra.items.detail.facts.items]]
 code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
@@ -2034,8 +2034,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.items.detail.facts.items]]
 code = "validate"
-text = "crates/gf-model/src/validate.rs:416"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L416"
+text = "crates/gf-model/src/validate.rs:460"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L460"
 
 [[extra.items.detail.facts.items]]
 code = "unauthorized_or_stale_revisions_pause"

@@ -15,7 +15,7 @@ id = "safe-departure"
 kind = "simulation"
 lang = "en"
 og_alt = "A safe departure: a checkpoint and two helpers – A Grand Finale card picturing the made-up people the page is for: A safe departure: a checkpoint and two helpers: 10 steps, outcome “people told”. The…"
-og_image = "social/en/simulation-safe-departure.jpg"
+og_image = "social/en/simulation-safe-departure.png"
 path = "en/simulate/a-safe-departure/"
 readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): A safe departure: a checkpoint and two helpers"
@@ -120,7 +120,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -306,7 +306,7 @@ scenario = "defense-safe-departure-missed"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-safe-departure-missed.svg"
-trace_digest = "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+trace_digest = "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -397,7 +397,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

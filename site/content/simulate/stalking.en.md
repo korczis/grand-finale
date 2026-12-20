@@ -15,7 +15,7 @@ id = "stalking"
 kind = "simulation"
 lang = "en"
 og_alt = "Stalking: a call for help, a diary that stays – A Grand Finale card picturing the made-up people the page is for: Stalking: a call for help, a diary that stays: 11 steps, outcome “people told”. The…"
-og_image = "social/en/simulation-stalking.jpg"
+og_image = "social/en/simulation-stalking.png"
 path = "en/simulate/stalking/"
 readers = ["living-alone"]
 timeline_alt = "Timeline (derived from the simulation): Stalking: a call for help, a diary that stays"
@@ -133,7 +133,7 @@ waiting = "A node acknowledges the same state (+1d1h)"
 [[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-06T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-06T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -319,7 +319,7 @@ scenario = "defense-stalking"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-stalking.svg"
-trace_digest = "sha256:51d0e448054012a4b50aa3f8e7ad335819a2448de042b9efdc0dc244a4e4f2c0"
+trace_digest = "sha256:a010ed2beab2bab1e07ada0739d153b39161019e77801313d21582d160171bc3"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -423,7 +423,7 @@ waiting = "A node acknowledges the same state (+1d1h)"
 [[extra.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-06T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-06T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

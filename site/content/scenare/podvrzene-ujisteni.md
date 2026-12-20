@@ -18,7 +18,7 @@ inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní třemi cestami, na od
 kind = "use_case"
 lang = "cs"
 og_alt = "Podvržené ujištění: falešná odpověď plán neuklidní – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Za Věru přijde pět odpovědí, které nesedí. Plán je odmítne, okno skončí jako…"
-og_image = "social/cs/use-case-forged-reassurance.jpg"
+og_image = "social/cs/use-case-forged-reassurance.png"
 outcome = "[Plán](/slovnik/#plan) každou odpověď odmítne a zapíše proč; e-mail poslaný dvakrát počítá jednou. Okno skončí jako [ověřené ticho](/slovnik/#verified-silence) s pěti odmítnutími, dva servery se shodnou a spolubydlící dostane jedno simulované upozornění: kontakt se ztratil a příčina není známá."
 path = "scenare/podvrzene-ujisteni/"
 readers = ["family-friends"]
@@ -527,7 +527,7 @@ waited = "1d"
 [[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
@@ -730,7 +730,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -1014,7 +1014,7 @@ text = ["Plán nepozná, kdo podvrhy poslal, ani proč. Odmítne je, ale nikoho 
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d"
+digest = "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056"
 scenario = "defense-forged-reassurance"
 
 [extra.sim]
@@ -1029,7 +1029,7 @@ scenario = "defense-forged-reassurance"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-forged-reassurance.svg"
-trace_digest = "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d"
+trace_digest = "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1099,7 +1099,7 @@ waiting = "Duplicitní záznam započten jednou (+1d)"
 [[extra.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
@@ -1242,7 +1242,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

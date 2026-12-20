@@ -3,7 +3,7 @@
 // value page lists exactly its connectors and leads into the explorer filtered to it; a facet
 // page lists every value, one without connectors unlinked; the explorer's facet labels, its
 // browse section (without JavaScript too) and a connector page's badges reach the value pages.
-import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const inventory = JSON.parse(siteText('data/connectors.json'));
 const all = inventory.connectors;
@@ -40,7 +40,7 @@ for (const v of values) {
     await page.goto(v.url.en);
     await expect(page.locator('[data-meaning]')).toBeVisible();
     expect(await hrefs(page.locator('[data-facet-items] li a'))).toEqual(want.map((c) => c.url.en));
-    await expect(page.locator('[data-hub]')).toHaveAttribute('href', facetOf(v.family, v.facet).url.en);
+    await expect(page.locator('[data-hub]')).toLinkTo(facetOf(v.family, v.facet).url.en);
     await page.locator('[data-explore]').click();
     await expect(page).toHaveURL(`${BASE}en/connectors/${v.family}/?${v.facet}=${v.value}`);
     await expect(page.locator('[data-atlas-count]')).toHaveText(String(want.length));
@@ -56,7 +56,7 @@ for (const f of facets) {
     for (const v of f.values) {
       const card = page.locator(`[data-value="${v.value}"]`);
       await expect(card.locator('[data-count]')).toHaveAttribute('data-count', String(v.count));
-      if (v.url) await expect(card.locator('h3 a')).toHaveAttribute('href', v.url.en);
+      if (v.url) await expect(card.locator('h3 a')).toLinkTo(v.url.en);
       else await expect(card.locator('a')).toHaveCount(0);
     }
     expect(page.consoleErrors).toEqual([]);
@@ -66,14 +66,14 @@ for (const f of facets) {
 test('a filter is chosen by its name, and every value page is one link away', async ({ page }) => {
   await page.goto(`${BASE}en/connectors/detection/`);
   const label = page.locator('[data-browse-facet="group"] [data-browse-value="channels"]');
-  await expect(label).toHaveAttribute('href', valueUrl('detection', 'group', 'channels'));
+  await expect(label).toLinkTo(valueUrl('detection', 'group', 'channels'));
   await page.locator('[data-facet-open="status"]').click();
   // The words beside the box tick it; they never leave the catalogue.
   await page.locator('[data-facet="status"] label', { hasText: 'simulated' }).locator('span').first().click();
   await expect(page).toHaveURL(/\?status=simulated$/);
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(having('detection', 'status', 'simulated').length));
   const uc = page.locator('[data-browse-facet="use_case"] [data-browse-value]').first();
-  await expect(uc).toHaveAttribute('href', /\/en\/use-cases\/[^/]+\/$/);
+  await expect(uc).toLinkTo(new RegExp(`^${BASE}en/use-cases/[^/]+/$`));
   await page.keyboard.press('Escape');
   await label.click();
   await expect(page).toHaveURL(valueUrl('detection', 'group', 'channels'));
@@ -88,12 +88,12 @@ test('a connector page links every badge to its value page', async ({ page }) =>
     const names = ['status', 'group', 'role', 'sensitivity', ...(c.family === 'release' ? ['visibility', 'reversibility'] : [])];
     await expect(page.locator('[data-facet-badge]')).toHaveCount(names.length);
     for (const f of names) {
-      await expect(page.locator(`[data-facet-badge="${f}"]`)).toHaveAttribute('href', valueUrl(c.family, f, c[f]));
+      await expect(page.locator(`[data-facet-badge="${f}"]`)).toLinkTo(valueUrl(c.family, f, c[f]));
     }
   }
   await page.locator('[data-facet-badge="group"]').click();
   await expect(page).toHaveURL(valueUrl('release', 'group', 'secrets'));
-  await expect(page.locator('[data-facet-items] a[href$="/recovery-codes/"]')).toBeVisible();
+  await expect(page.locator(`[data-facet-items] a >> ${linkTo('/recovery-codes/', '$=')}`)).toBeVisible();
 });
 
 test('a value page switches language to its counterpart', async ({ page }) => {

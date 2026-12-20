@@ -15,7 +15,7 @@ id = "stalking"
 kind = "simulation"
 lang = "cs"
 og_alt = "Pronásledování: žádost o pomoc a deník u tebe – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pronásledování: žádost o pomoc a deník u tebe: počet kroků 11, výsledek…"
-og_image = "social/cs/simulation-stalking.jpg"
+og_image = "social/cs/simulation-stalking.png"
 path = "simulace/pronasledovani/"
 readers = ["living-alone"]
 timeline_alt = "Časová osa (odvozená ze simulace): Pronásledování: žádost o pomoc a deník u tebe"
@@ -133,7 +133,7 @@ waiting = "Server plánu potvrzuje stejný stav (+1d1h)"
 [[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-06T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-06T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -319,7 +319,7 @@ scenario = "defense-stalking"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-stalking.svg"
-trace_digest = "sha256:51d0e448054012a4b50aa3f8e7ad335819a2448de042b9efdc0dc244a4e4f2c0"
+trace_digest = "sha256:a010ed2beab2bab1e07ada0739d153b39161019e77801313d21582d160171bc3"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -423,7 +423,7 @@ waiting = "Server plánu potvrzuje stejný stav (+1d1h)"
 [[extra.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-06T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-06T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

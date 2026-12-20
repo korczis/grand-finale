@@ -18,7 +18,7 @@ id = "evidence-binding"
 kind = "rule"
 lang = "en"
 og_alt = "Evidence is bound to plan, cycle, purpose and challenge – A Grand Finale card picturing the made-up people the page is for: Every signed statement carries the plan digest, cycle, nonce and expiry, so…"
-og_image = "social/en/rule-evidence-binding.jpg"
+og_image = "social/en/rule-evidence-binding.png"
 path = "en/rules/evidence-binding/"
 proposed = false
 questions = []
@@ -266,7 +266,7 @@ label = "Steps where it decided"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.forged-reassurance.facts.items]]
-code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): it adds nothing"
 note = "Who could still act afterwards: You (with a code, a signature or a stand-down until the window ends) · then: Evidence rejected"
 path = "en/simulate/forged-reassurance/?step=3#s3"
 text = "3 · +1d · Duplicate entry counted once"
@@ -1077,7 +1077,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.duplicate · identical to an earlier entry (response): counted once"
-note = "2×"
+note = "1×"
 path = "en/simulate/forged-replies/?step=8#s8"
 text = "Forged and replayed replies · step 8"
 
@@ -1104,6 +1104,12 @@ code = "evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycl
 note = "1×"
 path = "en/simulate/forged-replies/?step=12#s12"
 text = "Forged and replayed replies · step 12"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.duplicate · identical to an earlier entry (response): it adds nothing"
+note = "1×"
+path = "en/simulate/forged-reassurance/?step=3#s3"
+text = "A forged reassurance: a false answer calms nothing · step 3"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.rejected.bad_code · response on ch.email rejected: bad_code"

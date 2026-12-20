@@ -735,7 +735,7 @@ rules = ["evidence-binding", "activity-is-not-confirmation"]
 use_cases = ["forged-replies"]
 features = ["evidence-verification"]
 academy = ["confirmation-is-evidence"]
-trace = ["evidence.rejected.", "evidence.duplicate"]
+trace = ["evidence.rejected.", "evidence.duplicate", "evidence.ignored.cycle_not_open", "evidence.ignored.step_not_open"]
 
 [entry.cs]
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
@@ -744,7 +744,7 @@ lead = "Odmítnutý důkaz nezmizí. Plán ho zapíše i s důvodem, aby bylo vi
 body = """
 Každý záznam v deníku musí sedět: patřit k tomuto plánu, cyklu, účelu a výzvě, přijít kanálem, na který výzva šla, nést správný podpis nebo kód a pocházet od někoho, kdo v plánu tu roli má. Co nesedí, stopa zapíše jako odmítnutý důkaz s krátkým kódem důvodu, třeba jiný cyklus, jiná jednorázová hodnota nebo neplatný podpis.
 
-Plán kontroluje i deník samotný. Pozici a čas přijetí přiděluje každému záznamu při přijetí, ne odesílatel. Záznam bez platného času, s pozicí mimo pořadí nebo s časem dřívějším, než má záznam před ním, plán odmítne. Úplně stejný záznam podruhé se znovu nepočítá, jen se zapíše jako duplicitní.
+Plán kontroluje i deník samotný. Pozici a čas přijetí přiděluje každému záznamu při přijetí, ne odesílatel. Záznam bez platného času, s pozicí mimo pořadí nebo s časem dřívějším, než má záznam před ním, plán odmítne. Úplně stejný záznam podruhé se znovu nepočítá, jen se zapíše jako duplicitní. Odpověď, která přijde dřív, než se její cyklus otevře, nic nezpůsobí; tatáž odpověď poslaná znovu včas platí.
 
 Odmítnutý záznam nic nepotvrdí a nic nespustí. Postup ale zdržet může: potvrzení koordinátora s jinou pozicí v deníku shodí kolo a rozporné svědectví přítele nechá shodu nerozhodnutou. Plán si ale počet odmítnutých záznamů v okně pamatuje a tvoje opatrné pravidlo ho může číst.
 """
@@ -770,7 +770,7 @@ lead = "Rejected evidence does not vanish. The plan records it with the reason, 
 body = """
 Every entry in the log has to fit: belong to this plan, cycle, purpose and challenge, come on a channel the challenge went to, carry the right signature or code, and come from someone who holds that role in the plan. Whatever does not fit, the trace records as rejected evidence with a short reason code, such as another cycle, another one-time value, or an invalid signature.
 
-The plan also checks the log itself. Every entry gets its position and receive time on arrival, never from the sender. An entry with no valid time, a position out of order, or a time earlier than the entry before it is rejected. The very same entry a second time is not counted again; it is only recorded as a duplicate.
+The plan also checks the log itself. Every entry gets its position and receive time on arrival, never from the sender. An entry with no valid time, a position out of order, or a time earlier than the entry before it is rejected. The very same entry a second time is not counted again; it is only recorded as a duplicate. An answer that arrives before its cycle opens changes nothing; the same answer sent again in time counts.
 
 A rejected entry confirms nothing and sets nothing off. It can hold progress back, though: a coordinator's acknowledgment of another log position fails the round, and a friend's conflicting attestation leaves the quorum undecided. The plan does remember how many entries a window rejected, and your cautious rule can read that count.
 """

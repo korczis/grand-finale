@@ -226,7 +226,7 @@
     {
       "at": "2027-01-04T11:00:00Z",
       "cycle": 0,
-      "detail": "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z",
+      "detail": "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z",
       "edge": "window:notice-sos",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
@@ -382,5 +382,5 @@
     "title": "Blackmail with intimate images: a call for help only"
   },
   "title": "A signed request for help tells the specialist counsel",
-  "trace_digest": "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+  "trace_digest": "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 }

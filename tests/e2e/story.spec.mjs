@@ -23,7 +23,7 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
   await page.goto(ARCHIVE);
   await expect(page.locator('[data-ribbon]')).toHaveText(/nic se neodesílá/);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('[data-hero] a').first()).toHaveAttribute('href', /\/pro-koho\//);
+  await expect(page.locator('[data-hero] a').first()).toLinkTo(/\/pro-koho\//);
   await expect(page.locator('[data-verdict] [data-state]')).toHaveAttribute('data-state', 'effected');
   await expect(page.locator('[data-verdict]')).toContainText('Plán doběhl až do konce.');
   await page.locator('[data-skip]').click();
@@ -32,9 +32,9 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
   await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('#result').getBoundingClientRect().top))).toBeLessThanOrEqual(96);
   await expect(page.locator('[data-outcome="effected"]')).toContainText('Nikdo. Účinek proběhl');
   await expect(page.locator('[data-received]')).toContainText('bratr');
-  await expect(page.locator('[data-why] a').first()).toHaveAttribute('href', /\/pravidla\//);
-  await expect(page.locator('[data-neighbours] a[rel=prev]')).toHaveAttribute('href', /\/simulace\//);
-  await expect(page.locator('[data-neighbours] a[rel=next]')).toHaveAttribute('href', /\/simulace\//);
+  await expect(page.locator('[data-why] a').first()).toLinkTo(/\/pravidla\//);
+  await expect(page.locator('[data-neighbours] a[rel=prev]')).toLinkTo(/\/simulace\//);
+  await expect(page.locator('[data-neighbours] a[rel=next]')).toLinkTo(/\/simulace\//);
 });
 
 test('every outcome has its own words, a pause says it is a safeguard', async ({ page }) => {
@@ -135,7 +135,7 @@ test('the proof is last: the command line, the digest and the input the browser 
   const tech = page.locator('[data-verify] > [data-engineers]');
   await expect(tech).not.toHaveAttribute('open', '');
   await tech.locator('summary').click();
-  const input = await page.locator('[data-input]').getAttribute('href');
+  const input = await page.locator('[data-input]').evaluate((a) => a.href);
   expect(JSON.parse(siteText(input.slice(BASE.length))).expect.trace_digest).toBe((await page.locator('[data-expected-digest]').textContent()).trim());
 });
 

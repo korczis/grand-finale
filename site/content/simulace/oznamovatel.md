@@ -15,7 +15,7 @@ id = "whistleblower"
 kind = "simulation"
 lang = "cs"
 og_alt = "Oznamovatel: jeden balík nezávislému advokátovi – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Oznamovatel: jeden balík nezávislému advokátovi: počet kroků 23, výsledek…"
-og_image = "social/cs/simulation-whistleblower.jpg"
+og_image = "social/cs/simulation-whistleblower.png"
 path = "simulace/oznamovatel/"
 readers = ["whistleblowers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Oznamovatel: jeden balík nezávislému advokátovi"
@@ -316,7 +316,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -634,7 +634,7 @@ scenario = "defense-whistleblower"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-defense-whistleblower.svg"
-trace_digest = "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+trace_digest = "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -895,7 +895,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

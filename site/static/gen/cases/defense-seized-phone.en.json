@@ -272,7 +272,7 @@
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
-      "detail": "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z",
+      "detail": "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z",
       "edge": "window:notice-contact",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
@@ -428,5 +428,5 @@
     "title": "A seized phone: its key can no longer reassure"
   },
   "title": "A revoked key cannot reassure; verified silence tells the sister",
-  "trace_digest": "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777"
+  "trace_digest": "sha256:ae63e8f755f9eb229b98ba5a6166403cf838d4a33e7c40c14f3fa3ec4b914684"
 }

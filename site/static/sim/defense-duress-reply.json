@@ -1,7 +1,7 @@
 {
   "expect": {
     "state": "awaiting",
-    "trace_digest": "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+    "trace_digest": "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
   },
   "plan": {
     "authorization": {

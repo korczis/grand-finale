@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Odmítnutý důkaz nezmizí. Plán ho zapíše i s důvodem, aby bylo vidět, co se pokusilo vstoupit do rozhodování a proč neuspělo."
 motives = ["Kdo by chtěl plán zneužít, zkusí podstrčit starou, cizí nebo upravenou odpověď; každý takový pokus musí být vidět.", "Při zpětném čtení stopy chceš vědět nejen, co platilo, ale i co neplatilo a proč."]
 og_alt = "Důkaz odmítnut: záznam, který plán nepočítá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem…"
-og_image = "social/cs/activity-evidence-rejected.jpg"
+og_image = "social/cs/activity-evidence-rejected.png"
 path = "udalosti/dukaz-odmitnut/"
 position = [12, 18]
 readers = ["everyone"]
@@ -249,11 +249,19 @@ id = "evidence.duplicate"
 label = "Duplicitní záznam započten jednou"
 
 [[extra.trace]]
+id = "evidence.ignored.cycle_not_open"
+label = "Přišlo pro cyklus, který není otevřený: nic nezpůsobí"
+
+[[extra.trace]]
+id = "evidence.ignored.step_not_open"
+label = "Přišlo, když jeho krok nebyl otevřený: nic nezpůsobí"
+
+[[extra.trace]]
 id = "evidence.rejected."
 label = "Důkaz odmítnut"
 +++
 Každý záznam v deníku musí sedět: patřit k tomuto plánu, cyklu, účelu a výzvě, přijít kanálem, na který výzva šla, nést správný podpis nebo kód a pocházet od někoho, kdo v plánu tu roli má. Co nesedí, stopa zapíše jako odmítnutý důkaz s krátkým kódem důvodu, třeba jiný cyklus, jiná jednorázová hodnota nebo neplatný podpis.
 
-Plán kontroluje i deník samotný. Pozici a čas přijetí přiděluje každému záznamu při přijetí, ne odesílatel. Záznam bez platného času, s pozicí mimo pořadí nebo s časem dřívějším, než má záznam před ním, plán odmítne. Úplně stejný záznam podruhé se znovu nepočítá, jen se zapíše jako duplicitní.
+Plán kontroluje i deník samotný. Pozici a čas přijetí přiděluje každému záznamu při přijetí, ne odesílatel. Záznam bez platného času, s pozicí mimo pořadí nebo s časem dřívějším, než má záznam před ním, plán odmítne. Úplně stejný záznam podruhé se znovu nepočítá, jen se zapíše jako duplicitní. Odpověď, která přijde dřív, než se její cyklus otevře, nic nezpůsobí; tatáž odpověď poslaná znovu včas platí.
 
 Odmítnutý záznam nic nepotvrdí a nic nespustí. Postup ale zdržet může: potvrzení koordinátora s jinou pozicí v deníku shodí kolo a rozporné svědectví přítele nechá shodu nerozhodnutou. Plán si ale počet odmítnutých záznamů v okně pamatuje a tvoje opatrné pravidlo ho může číst.

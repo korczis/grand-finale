@@ -18,7 +18,7 @@ inputs = ["A [challenge](/en/glossary/#challenge) every 14 days on three ways, 7
 kind = "use_case"
 lang = "en"
 og_alt = "A forged reassurance: a false answer calms nothing – A Grand Finale card picturing the made-up people the page is for: Five answers that do not fit come in Věra's name. The plan refuses them, the…"
-og_image = "social/en/use-case-forged-reassurance.jpg"
+og_image = "social/en/use-case-forged-reassurance.png"
 outcome = "The [plan](/en/glossary/#plan) refuses each answer and records why; the e-mail sent twice counts once. The window ends as [verified silence](/en/glossary/#verified-silence) with five refusals, two nodes agree, and her flatmate gets one simulated notice: contact is lost and the cause is [unknown](/en/glossary/#unknown)."
 path = "en/use-cases/forged-reassurance/"
 readers = ["family-friends"]
@@ -527,7 +527,7 @@ waited = "1d"
 [[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
@@ -730,7 +730,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -1014,7 +1014,7 @@ text = ["The plan cannot tell who sent the forgeries or why. It refuses them but
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d"
+digest = "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056"
 scenario = "defense-forged-reassurance"
 
 [extra.sim]
@@ -1029,7 +1029,7 @@ scenario = "defense-forged-reassurance"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-forged-reassurance.svg"
-trace_digest = "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d"
+trace_digest = "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1099,7 +1099,7 @@ waiting = "Duplicate entry counted once (+1d)"
 [[extra.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
@@ -1242,7 +1242,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

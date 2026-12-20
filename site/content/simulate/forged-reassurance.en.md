@@ -15,7 +15,7 @@ id = "forged-reassurance"
 kind = "simulation"
 lang = "en"
 og_alt = "A forged reassurance: a false answer calms nothing – A Grand Finale card picturing the made-up people the page is for: A forged reassurance: a false answer calms nothing: 16 steps, outcome “people…"
-og_image = "social/en/simulation-forged-reassurance.jpg"
+og_image = "social/en/simulation-forged-reassurance.png"
 path = "en/simulate/forged-reassurance/"
 readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): A forged reassurance: a false answer calms nothing"
@@ -99,7 +99,7 @@ waited = "1d"
 [[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
@@ -302,7 +302,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -488,7 +488,7 @@ scenario = "defense-forged-reassurance"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-forged-reassurance.svg"
-trace_digest = "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d"
+trace_digest = "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -558,7 +558,7 @@ waiting = "Duplicate entry counted once (+1d)"
 [[extra.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
@@ -701,7 +701,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

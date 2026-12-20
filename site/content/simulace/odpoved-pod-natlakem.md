@@ -15,7 +15,7 @@ id = "duress-reply"
 kind = "simulation"
 lang = "cs"
 og_alt = "Odpověď pod nátlakem: telefon ukáže potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odpověď pod nátlakem: telefon ukáže potvrzení: počet kroků 17, výsledek…"
-og_image = "social/cs/simulation-duress-reply.jpg"
+og_image = "social/cs/simulation-duress-reply.png"
 path = "simulace/odpoved-pod-natlakem/"
 readers = ["human-rights-defenders"]
 timeline_alt = "Časová osa (odvozená ze simulace): Odpověď pod nátlakem: telefon ukáže potvrzení"
@@ -150,7 +150,7 @@ waiting = "Odvolání čeká na potvrzení přátel: samo nic nezastaví (+2h30m
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "request"
@@ -460,7 +460,7 @@ scenario = "defense-duress-reply"
 state = "awaiting"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-duress-reply.svg"
-trace_digest = "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+trace_digest = "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -581,7 +581,7 @@ waiting = "Odvolání čeká na potvrzení přátel: samo nic nezastaví (+2h30m
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "request"

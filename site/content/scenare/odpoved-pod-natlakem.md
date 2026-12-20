@@ -18,7 +18,7 @@ inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 1 den",
 kind = "use_case"
 lang = "cs"
 og_alt = "Odpověď pod nátlakem: telefon ukáže potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Vašek podepíše odpověď pro nátlak a telefon ukáže potvrzení. Pozdější běžná…"
-og_image = "social/cs/use-case-duress-reply.jpg"
+og_image = "social/cs/use-case-duress-reply.png"
 outcome = "Běžná odpověď se zapíše jako [odvolání](/slovnik/#stand-down), které čeká na Anu a Bena. Ti se neozvou. Dva ze tří serverů se do hodiny shodnou a po lhůtě 1 hodiny dostanou sestra a spolubydlící soukromé upozornění (simulace)."
 path = "scenare/odpoved-pod-natlakem/"
 readers = ["human-rights-defenders"]
@@ -720,7 +720,7 @@ waiting = "Odvolání čeká na potvrzení přátel: samo nic nezastaví (+2h30m
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "request"
@@ -1153,7 +1153,7 @@ text = ["Plán nátlak nepozná a nikoho neobviňuje. Domluvená odpověď dokaz
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+digest = "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
 scenario = "defense-duress-reply"
 
 [extra.sim]
@@ -1168,7 +1168,7 @@ scenario = "defense-duress-reply"
 state = "awaiting"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-duress-reply.svg"
-trace_digest = "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+trace_digest = "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1289,7 +1289,7 @@ waiting = "Odvolání čeká na potvrzení přátel: samo nic nezastaví (+2h30m
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "request"

@@ -18,7 +18,7 @@ id = "deliberate-confirmation"
 kind = "rule"
 lang = "cs"
 og_alt = "Vědomé potvrzení uzavře cyklus – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo…"
-og_image = "social/cs/rule-deliberate-confirmation.jpg"
+og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
 proposed = false
 readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
@@ -706,8 +706,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
-text = "crates/gf-engine/src/eval.rs:1296"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1296"
+text = "crates/gf-engine/src/eval.rs:1345"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1345"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -811,8 +811,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.confirmed",'
-text = "crates/gf-engine/src/eval.rs:1401"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1401"
+text = "crates/gf-engine/src/eval.rs:1450"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1450"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -977,8 +977,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn check_response("
-text = "crates/gf-engine/src/eval.rs:854"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L854"
+text = "crates/gf-engine/src/eval.rs:898"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L898"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -1004,13 +1004,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/src/eval.rs:1296"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1296"
+text = "crates/gf-engine/src/eval.rs:1345"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1345"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/src/eval.rs:1401"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1401"
+text = "crates/gf-engine/src/eval.rs:1450"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1450"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -1018,7 +1018,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 3785 · funkcí: 51"
+text = "řádků: 3933 · funkcí: 56"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1653,10 +1653,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 854
+line = 898
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L854"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L898"
 
 [extra.enforced.test]
 line = 2167

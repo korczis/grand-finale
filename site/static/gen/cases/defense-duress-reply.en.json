@@ -285,7 +285,7 @@
     {
       "at": "2027-01-04T11:00:00Z",
       "cycle": 0,
-      "detail": "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z",
+      "detail": "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z",
       "edge": "notice-duress:notice-duress.2",
       "engine_rule": "coordination.round_opened",
       "gate": "stopped",
@@ -554,5 +554,5 @@
     "title": "A reply under duress: the phone shows a confirmation"
   },
   "title": "An ordinary reply after a duress reply does not erase the notice",
-  "trace_digest": "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+  "trace_digest": "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
 }

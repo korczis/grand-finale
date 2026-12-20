@@ -18,7 +18,7 @@ inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 3 dny",
 kind = "use_case"
 lang = "cs"
 og_alt = "Vydírání intimním obsahem: jen žádost o pomoc – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Dominik podepíše žádost o pomoc. Po shodě serverů dostane upozornění jen…"
-og_image = "social/cs/use-case-intimate-image-blackmail.jpg"
+og_image = "social/cs/use-case-intimate-image-blackmail.png"
 outcome = "Dva ze tří serverů se do hodiny shodnou a soukromé upozornění dostane jen jeho poradkyně (simulace). Žádný obrázek ani jiný obsah [plán](/slovnik/#plan) nemá a nic nezveřejní."
 path = "scenare/vydirani-intimnim-obsahem/"
 readers = ["walking-home"]
@@ -612,7 +612,7 @@ waiting = "Server plánu potvrzuje stejný stav (+3h)"
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -878,7 +878,7 @@ text = ["Plán fotografie nemá, nehlídá je a jejich šíření nezastaví. Ne
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+digest = "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 scenario = "defense-intimate-image-blackmail"
 
 [extra.sim]
@@ -893,7 +893,7 @@ scenario = "defense-intimate-image-blackmail"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-intimate-image-blackmail.svg"
-trace_digest = "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+trace_digest = "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -997,7 +997,7 @@ waiting = "Server plánu potvrzuje stejný stav (+3h)"
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

@@ -2,7 +2,7 @@
 // task groups, the finder, the catalogue tree, its filters and comparison, the links from a
 // feature or a connector to the simulation step that shows it, and the way back. Ids, routes and
 // step numbers are read from the derived files, never typed per page.
-import { BASE, expect, readAhead, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, hrefsIn, linkTo, readAhead, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const json = (file) => JSON.parse(siteText(file));
 const LANGS = ['cs', 'en'];
@@ -217,7 +217,7 @@ for (const [l, asked] of [
         await page.locator('#site-search').fill(q);
         await expect(page.locator('[data-find-group] [data-hit]').first(), q).toHaveAttribute('href', new RegExp(`${path}$`));
       }
-      await expect(page.locator(`[data-questions] a[href$="${path}"]`)).toHaveCount(1);
+      await expect(page.locator(`[data-questions] a >> ${linkTo(BASE + path)}`)).toHaveCount(1);
     }
     // Half of the words answered is still an answer; small words alone are weighed as they are.
     await page.locator('#site-search').fill('webhook qqqzzz');
@@ -347,7 +347,7 @@ test('a task in the sidebar opens its branch of the tree, on arrival and in plac
   const node = (g) => page.locator(`[id="${g.path.split('#')[1]}"]`);
   await expect(node(groups[1])).toHaveAttribute('data-open', '');
   await expect(node(groups[0])).not.toHaveAttribute('data-open', '');
-  await page.locator(`#sidebar a[href="${BASE + groups[4].path}"]`).click();
+  await page.locator(`#sidebar a >> ${linkTo(BASE + groups[4].path)}`).click();
   await expect(node(groups[4])).toHaveAttribute('data-open', '');
   await expect(node(groups[4])).toBeInViewport();
 });
@@ -499,7 +499,8 @@ test('the first scenario offered is the one the item is about', () => {
   ]) {
     const html = siteText(`${page}index.html`);
     const main = html.slice(html.indexOf('<main'));
-    expect(main.match(/href="[^"]*\/((?:en\/simulate|simulace)\/[^"]+)"/)[1], page).toContain(run);
+    const runs = hrefsIn(main, BASE + page).map((h) => h.slice(BASE.length)).filter((h) => /^(en\/simulate|simulace)\//.test(h));
+    expect(runs[0], page).toContain(run);
   }
 });
 

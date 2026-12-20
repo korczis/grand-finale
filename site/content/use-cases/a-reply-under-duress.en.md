@@ -18,7 +18,7 @@ inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 1 day to answer
 kind = "use_case"
 lang = "en"
 og_alt = "A reply under duress: the phone shows a confirmation – A Grand Finale card picturing the made-up people the page is for: Vašek signs the duress reply and his phone shows a confirmation. A later…"
-og_image = "social/en/use-case-duress-reply.jpg"
+og_image = "social/en/use-case-duress-reply.png"
 outcome = "The ordinary reply is recorded as a [stand-down](/en/glossary/#stand-down) that waits for Ana and Ben. They do not come forward. Two of three nodes agree within an hour, and after a hold of 1 hour his sister and his flatmate receive a private notice (simulated)."
 path = "en/use-cases/a-reply-under-duress/"
 readers = ["human-rights-defenders"]
@@ -720,7 +720,7 @@ waiting = "The stand-down waits for the friends: alone it stops nothing (+2h30m)
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "request"
@@ -1153,7 +1153,7 @@ text = ["The plan does not detect pressure and accuses nobody. The agreed reply 
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+digest = "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
 scenario = "defense-duress-reply"
 
 [extra.sim]
@@ -1168,7 +1168,7 @@ scenario = "defense-duress-reply"
 state = "awaiting"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-duress-reply.svg"
-trace_digest = "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb"
+trace_digest = "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1289,7 +1289,7 @@ waiting = "The stand-down waits for the friends: alone it stops nothing (+2h30m)
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "request"

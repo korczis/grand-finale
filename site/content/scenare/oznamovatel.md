@@ -18,7 +18,7 @@ inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní"
 kind = "use_case"
 lang = "cs"
 og_alt = "Oznamovatel: jeden balík nezávislému advokátovi – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Bohdana připraví omezený balík dokladů pro nezávislého advokáta. Předá se jen…"
-og_image = "social/cs/use-case-whistleblower.jpg"
+og_image = "social/cs/use-case-whistleblower.png"
 outcome = "Ana a Ben podepíšou, že ji nezastihli, a data o odvolaných klíčích pokryjí jejich podpisy i podpisy serverů. Po lhůtě 48 hodin dostane balík advokát, zatím jen v simulaci. Za 10 minut simulovaný doručovatel ohlásí, že balík převzal."
 path = "scenare/oznamovatel/"
 readers = ["whistleblowers"]
@@ -829,7 +829,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -1254,7 +1254,7 @@ text = ["Plán neví, proč Bohdana mlčí, a nic o tom netvrdí. Předání adv
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+digest = "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 scenario = "defense-whistleblower"
 
 [extra.sim]
@@ -1269,7 +1269,7 @@ scenario = "defense-whistleblower"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-defense-whistleblower.svg"
-trace_digest = "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+trace_digest = "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -1530,7 +1530,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

@@ -1,0 +1,31 @@
+id: I0481
+milestone: M022
+title: "Every projection of a capability is derived from the registry, and a closure check refuses a missing one"
+slug: capability-projections
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "Forms, examples, the MCP and WebMCP tool lists, OpenAPI and a routed page per capability (what it does, allowed mode, an example and its result, contract version, availability, related scenario, evidence) come from the compiled registry. The command line's commands are reconciled with the capability bindings: each capability with a cli alias maps to a real command, and each command that is no capability carries a reason. A compatibility check compares the compiled registry with the last published one and refuses a removed field, a changed type, enum or bound, or a newly required argument without a new contract version."
+why: "The owner's derived-tooling mandate of 2026-12-19, section 14 step 4 and section 8 ('published executable operations = declared exposure ∩ implemented handlers ∩ allowed mode ∩ applicable authorization ∩ supported transport profile')."
+scope:
+  - "registry/"
+  - "xtask/src/"
+  - "crates/gf-cli/"
+  - "site/templates/"
+  - "site/static/js/"
+  - "scripts/"
+  - "tests/e2e/"
+depends_on:
+  - "I0480"
+acceptance_criteria:
+  - "Each surface's list of capabilities equals the declared exposure, in a test that reads each surface itself (the MCP subprocess, the WebMCP registration, the console's forms, OpenAPI)"
+  - "Every capability has its own page in both languages, linked from the API page and listed in the sitemap, with a browser test per page"
+  - "A planted change of a field's type, a removed field and a new required argument are each refused by the compatibility check until the contract version rises"
+validation:
+  - "cargo test -p xtask"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the capability pages on production and the CI run on the merge"
+created_at: 2026-12-19
+updated_at: 2026-12-19

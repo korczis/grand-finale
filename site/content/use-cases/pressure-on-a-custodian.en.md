@@ -18,7 +18,7 @@ inputs = ["Zdeněk's signed revocation of node A's key, an hour after the [cycle
 kind = "use_case"
 lang = "en"
 og_alt = "Pressure on a custodian: the threshold does not drop – A Grand Finale card picturing the made-up people the page is for: When a custodian is under pressure, Zdeněk revokes his key. The plan still…"
-og_image = "social/en/use-case-custodian-pressure.jpg"
+og_image = "social/en/use-case-custodian-pressure.png"
 outcome = "Node A's acknowledgment is refused. The acknowledgments of nodes B and C wait until revocation data covers them, and then they agree. After a 24-hour hold his colleague Jitka gets the made-up archive, only in a simulation. The threshold of two of three never dropped."
 path = "en/use-cases/pressure-on-a-custodian/"
 readers = ["self-hosters"]
@@ -865,7 +865,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -1242,7 +1242,7 @@ text = ["The plan cannot detect pressure and does not know who pressed the custo
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3"
+digest = "sha256:1ff3ddbbc1cdf16ff8b34e60b0389322a870ceb865c00aeeb6536b9e63205606"
 scenario = "defense-custodian-pressure"
 
 [extra.sim]
@@ -1257,7 +1257,7 @@ scenario = "defense-custodian-pressure"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-defense-custodian-pressure.svg"
-trace_digest = "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3"
+trace_digest = "sha256:1ff3ddbbc1cdf16ff8b34e60b0389322a870ceb865c00aeeb6536b9e63205606"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -1535,7 +1535,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

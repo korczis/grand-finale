@@ -15,7 +15,7 @@ id = "safe-departure"
 kind = "simulation"
 lang = "cs"
 og_alt = "Bezpečný odchod: smluvený bod a dva pomocníci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Bezpečný odchod: smluvený bod a dva pomocníci: počet kroků 10, výsledek…"
-og_image = "social/cs/simulation-safe-departure.jpg"
+og_image = "social/cs/simulation-safe-departure.png"
 path = "simulace/bezpecny-odchod/"
 readers = ["family-friends"]
 timeline_alt = "Časová osa (odvozená ze simulace): Bezpečný odchod: smluvený bod a dva pomocníci"
@@ -120,7 +120,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -306,7 +306,7 @@ scenario = "defense-safe-departure-missed"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-safe-departure-missed.svg"
-trace_digest = "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+trace_digest = "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -397,7 +397,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

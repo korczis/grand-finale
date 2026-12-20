@@ -15,7 +15,7 @@ id = "custodian-pressure"
 kind = "simulation"
 lang = "cs"
 og_alt = "Nátlak na správce úschovy: práh se nesnižuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nátlak na správce úschovy: práh se nesnižuje: počet kroků 22, výsledek „simulovaný…"
-og_image = "social/cs/simulation-custodian-pressure.jpg"
+og_image = "social/cs/simulation-custodian-pressure.png"
 path = "simulace/natlak-na-spravce-uschovy/"
 readers = ["self-hosters"]
 timeline_alt = "Časová osa (odvozená ze simulace): Nátlak na správce úschovy: práh se nesnižuje"
@@ -345,7 +345,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -610,7 +610,7 @@ scenario = "defense-custodian-pressure"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-defense-custodian-pressure.svg"
-trace_digest = "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3"
+trace_digest = "sha256:1ff3ddbbc1cdf16ff8b34e60b0389322a870ceb865c00aeeb6536b9e63205606"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -888,7 +888,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

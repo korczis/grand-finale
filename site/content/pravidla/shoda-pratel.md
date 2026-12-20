@@ -18,7 +18,7 @@ id = "quorum-of-friends"
 kind = "rule"
 lang = "cs"
 og_alt = "Shoda přátel: aspoň tolik přátel, kolik plán žádá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán…"
-og_image = "social/cs/rule-quorum-of-friends.jpg"
+og_image = "social/cs/rule-quorum-of-friends.png"
 path = "pravidla/shoda-pratel/"
 proposed = false
 readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
@@ -1022,8 +1022,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);'
-text = "crates/gf-engine/src/eval.rs:1906"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1906"
+text = "crates/gf-engine/src/eval.rs:1964"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1964"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -1191,8 +1191,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);'
-text = "crates/gf-engine/src/eval.rs:1909"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1909"
+text = "crates/gf-engine/src/eval.rs:1967"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1967"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1247,8 +1247,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"quorum.conflict",'
-text = "crates/gf-engine/src/eval.rs:1845"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1845"
+text = "crates/gf-engine/src/eval.rs:1903"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1903"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1311,8 +1311,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:1049"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
+text = "crates/gf-engine/src/eval.rs:1093"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -1321,18 +1321,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.conflict"
-text = "crates/gf-engine/src/eval.rs:1845"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1845"
+text = "crates/gf-engine/src/eval.rs:1903"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1903"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.met"
-text = "crates/gf-engine/src/eval.rs:1906"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1906"
+text = "crates/gf-engine/src/eval.rs:1964"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1964"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "quorum.unmet"
-text = "crates/gf-engine/src/eval.rs:1909"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1909"
+text = "crates/gf-engine/src/eval.rs:1967"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1967"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -1340,7 +1340,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 3785 · funkcí: 51"
+text = "řádků: 3933 · funkcí: 56"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1973,10 +1973,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1049
+line = 1093
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1049"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1093"
 
 [extra.enforced.test]
 line = 60

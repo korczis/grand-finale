@@ -46,7 +46,7 @@
         },
         "og_image": {
           "description": "The page's own social card, 1200x630, rendered by `cargo xtask cards`.",
-          "type": "string", "pattern": "^social/(cs|en)/[a-z0-9_-]+\\.jpg$"
+          "type": "string", "pattern": "^social/(cs|en)/[a-z0-9_-]+\\.png$"
         },
         "og_alt": { "type": "string", "minLength": 10, "maxLength": 200 },
         "masthead": {"description": "The picture of the page's head, drawn by gf/parts/masthead.html and written by the page model's Masthead trait (xtask/src/masthead.rs).", "type": "object", "additionalProperties": false, "required": ["src", "width", "height", "focus", "first"], "properties": {"src": {"type": "string", "pattern": "^(img|gen)/[a-z0-9-]+\\.(webp|svg|png)$"}, "dark": {"type": "string", "pattern": "^(img|gen)/[a-z0-9-]+-dark\\.(webp|svg|png)$"}, "width": {"type": "integer", "minimum": 320}, "height": {"type": "integer", "minimum": 200}, "focus": {"enum": ["center", "right"]}, "first": {"type": "boolean"}}},

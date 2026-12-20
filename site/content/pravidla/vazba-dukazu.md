@@ -18,7 +18,7 @@ id = "evidence-binding"
 kind = "rule"
 lang = "cs"
 og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho…"
-og_image = "social/cs/rule-evidence-binding.jpg"
+og_image = "social/cs/rule-evidence-binding.png"
 path = "pravidla/vazba-dukazu/"
 proposed = false
 questions = []
@@ -266,7 +266,7 @@ label = "Kroky, ve kterých rozhodlo"
 source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.applied.forged-reassurance.facts.items]]
-code = "ignored · evidence.duplicate · identical to an earlier entry (response): counted once"
+code = "ignored · evidence.duplicate · identical to an earlier entry (response): it adds nothing"
 note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Důkaz odmítnut"
 path = "simulace/podvrzene-ujisteni/?step=3#s3"
 text = "3 · +1d · Duplicitní záznam započten jednou"
@@ -1077,7 +1077,7 @@ source = "fixtures/scenarios/*.scenario.json → gf-engine"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.duplicate · identical to an earlier entry (response): counted once"
-note = "2×"
+note = "1×"
 path = "simulace/podvrzene-odpovedi/?step=8#s8"
 text = "Podvržená a znovu použitá odpověď · krok 8"
 
@@ -1104,6 +1104,12 @@ code = "evidence.rejected.wrong_cycle · response on ch.git rejected: wrong_cycl
 note = "1×"
 path = "simulace/podvrzene-odpovedi/?step=12#s12"
 text = "Podvržená a znovu použitá odpověď · krok 12"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.duplicate · identical to an earlier entry (response): it adds nothing"
+note = "1×"
+path = "simulace/podvrzene-ujisteni/?step=3#s3"
+text = "Podvržené ujištění: falešná odpověď plán neuklidní · krok 3"
 
 [[extra.detail.rows.conditions.facts.items]]
 code = "evidence.rejected.bad_code · response on ch.email rejected: bad_code"

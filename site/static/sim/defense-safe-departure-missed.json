@@ -1,7 +1,7 @@
 {
   "expect": {
     "state": "effected",
-    "trace_digest": "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+    "trace_digest": "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
   },
   "plan": {
     "authorization": {

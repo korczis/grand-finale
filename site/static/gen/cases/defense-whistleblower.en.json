@@ -507,7 +507,7 @@
     {
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
-      "detail": "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z",
+      "detail": "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z",
       "edge": "quorum:release",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
@@ -772,5 +772,5 @@
     "title": "Whistleblower: one bundle to independent counsel"
   },
   "title": "Revocation-checked evidence hands the bundle to counsel",
-  "trace_digest": "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+  "trace_digest": "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 }

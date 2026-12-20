@@ -146,7 +146,7 @@ theorem runRounds_agreed {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordinat
 /-- No stand-down was found in a list `findCancel` returned `none` for. -/
 theorem findCancel_none {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)} :
     ∀ (l : List Entry), findCancel cfg k chs l = none →
-      ∀ e ∈ l, standDown cfg k chs e.ev ≠ some true := by
+      ∀ e ∈ l, standDown cfg k chs e ≠ some true := by
   intro l
   induction l with
   | nil => intro _ e he; simp at he
@@ -162,7 +162,7 @@ theorem findCancel_none {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInf
 
 /-- A stand-down in the list makes `findCancel` find one. -/
 theorem findCancel_some {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)} :
-    ∀ (l : List Entry) (e : Entry), e ∈ l → standDown cfg k chs e.ev = some true →
+    ∀ (l : List Entry) (e : Entry), e ∈ l → standDown cfg k chs e = some true →
       ∃ c, findCancel cfg k chs l = some c := by
   intro l e he hs
   cases h : findCancel cfg k chs l with
@@ -175,7 +175,7 @@ coordinators sent. -/
 theorem scanRound_hears_standDown {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordination}
     {r pos : Nat} {dl : Instant} {chs : List (Ident × ChallengeInfo)} :
     ∀ (l : List Entry) (p : List Ident),
-      (∃ e ∈ l, standDown cfg k chs e.ev = some true) →
+      (∃ e ∈ l, standDown cfg k chs e = some true) →
       (∃ t, scanRound cfg k node coord r pos dl chs l p = .cancelled t) ∨
       ∃ t, scanRound cfg k node coord r pos dl chs l p = .agreed t := by
   intro l
@@ -184,9 +184,9 @@ theorem scanRound_hears_standDown {cfg : Cfg} {k : Nat} {node : Ident} {coord : 
   | cons x rest ih =>
     intro p h
     obtain ⟨e, he, hs⟩ := h
-    by_cases hx : standDown cfg k chs x.ev = some true
+    by_cases hx : standDown cfg k chs x = some true
     · exact .inl ⟨x.recv, by simp [scanRound, hx]⟩
-    · have hr : ∃ e ∈ rest, standDown cfg k chs e.ev = some true := by
+    · have hr : ∃ e ∈ rest, standDown cfg k chs e = some true := by
         rcases List.mem_cons.mp he with rfl | he
         · exact absurd hs hx
         · exact ⟨e, he, hs⟩
@@ -194,7 +194,7 @@ theorem scanRound_hears_standDown {cfg : Cfg} {k : Nat} {node : Ident} {coord : 
         obtain ⟨e', he', hs'⟩ := hr
         obtain ⟨t, ht⟩ := findCancel_some rest e' he' hs'
         exact ⟨t, by simp [scanDisputed, ht]⟩
-      have hx' : (standDown cfg k chs x.ev == some true) = false := by simp [hx]
+      have hx' : (standDown cfg k chs x == some true) = false := by simp [hx]
       simp only [scanRound, hx', Bool.false_eq_true, ↓reduceIte]
       split
       · split

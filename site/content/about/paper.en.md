@@ -13,7 +13,7 @@ graph_src = "gen/graph/journalist.en.json"
 kind = "paper"
 lang = "en"
 og_alt = "Silence Is Not Evidence: The Design of Grand Finale – A Grand Finale card picturing the made-up people the page is for: A detailed paper on Grand Finale: the plan model, evidence, friends' quorum…"
-og_image = "social/en/page-paper.jpg"
+og_image = "social/en/page-paper.png"
 path = "en/about/paper/"
 readers = ["everyone"]
 title_tag = "Silence Is Not Evidence: The Design of Grand Finale"
@@ -306,7 +306,7 @@ After verified silence the plan asks the friends registered in it. Each signs th
 - A friend who signs both counts as abstaining, and the quorum ends as `unknown`.
 - A missing quorum never permits anything.
 
-A friend's attestation is a statement about an attempt to make contact. It is not a statement about what happened to the author. The rule on [the friends' quorum](@/rules/friends-quorum.en.md) describes it in detail, and the simulation of [conflicting attestations](https://ifever.dev/en/how-it-works/?case=conflicting-attestations) shows it.
+A friend's attestation is a statement about an attempt to make contact. It is not a statement about what happened to the author. The rule on [the friends' quorum](@/rules/friends-quorum.en.md) describes it in detail, and the simulation of [conflicting attestations](/en/how-it-works/?case=conflicting-attestations) shows it.
 
 ## 7. Server agreement, the hold and the stand-down {#agreement}
 
@@ -352,7 +352,7 @@ The table below is the whole trace of the situation in which nobody reaches the 
 
 Three things matter in the trace. First, days pass between the end of the window and the effect, not minutes: friends get time, and after the servers agree a hold still runs. Second, until the friends agree nothing at all may leave. Third, every row names the rule by which the engine decided, so a particular step can be disputed, not only the result.
 
-The same plan ends differently once a single piece of evidence changes. When the author sends a stand-down during the hold, the cycle closes without an effect, as [this situation](https://ifever.dev/en/how-it-works/?case=cancel-during-hold) shows. When one friend reaches the author, [it already ends with the friends](https://ifever.dev/en/how-it-works/?case=friend-confirms-contact).
+The same plan ends differently once a single piece of evidence changes. When the author sends a stand-down during the hold, the cycle closes without an effect, as [this situation](/en/how-it-works/?case=cancel-during-hold) shows. When one friend reaches the author, [it already ends with the friends](/en/how-it-works/?case=friend-confirms-contact).
 
 ## 9. Rules as a program {#policies}
 
@@ -453,33 +453,33 @@ The engine is checked against 64 scenarios. Each states in advance how its cycle
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
-| [Only automation is active](https://ifever.dev/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `f5eaa78c247d` |
-| [You try to stop it after the handover](https://ifever.dev/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
-| [You stop it during the hold](https://ifever.dev/en/how-it-works/?case=cancel-during-hold) | Stopped by you | You stand down: nothing happens | +10d12h | `655c81e25e2c` |
+| [Only automation is active](/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `f5eaa78c247d` |
+| [You try to stop it after the handover](/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
+| [You stop it during the hold](/en/how-it-works/?case=cancel-during-hold) | Stopped by you | You stand down: nothing happens | +10d12h | `655c81e25e2c` |
 | [A more cautious rule stops the plan](@/simulate/cautious-policy.en.md) | The system stops and waits for a person | The friends' quorum is not met | +26d | `fe5a4b3a9e78` |
-| [A provider goes down](https://ifever.dev/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
-| [A friend contradicts themselves](https://ifever.dev/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
+| [A provider goes down](/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
+| [A friend contradicts themselves](/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
 | [Two channels confirm and the cycle closes](@/simulate/taken-over-account.en.md) | The cycle closes calmly | Deliberate confirmation accepted | +1d1h | `3b3b392a3851` |
 | [One taken-over account is not enough](https://ifever.dev/en/simulate/?template=defense-account-takeover-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `bf38c40a3b23` |
 | [A duress reply and the friends' quorum hand the bundle to the lawyer](@/simulate/blackmail.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +5d1h | `4b60b88c12ea` |
 | [A duress reply signed with another key is refused](https://ifever.dev/en/simulate/?template=defense-blackmail-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `7050141ac36e` |
 | [A revoked friend is left out and the other two make the quorum](@/simulate/trusted-contact-at-risk.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `94491aec7c84` |
 | [Two revoked friends leave too few to vouch](https://ifever.dev/en/simulate/?template=defense-compromised-contact-refused#editor) | The system stops and waits for a person | Too few friends left after revocation: the threshold stays | +10d | `f1fa8822c269` |
-| [A revoked custodian is left out and the other two agree](@/simulate/pressure-on-a-custodian.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d2h | `a7da779159a0` |
-| [Two revoked custodians: no agreement](https://ifever.dev/en/simulate/?template=defense-custodian-pressure-refused#editor) | The system stops and waits for a person | The round fails | +12d | `301ca80a65a0` |
-| [Cut off for the whole window: unknown, and a private notice](@/simulate/cut-off-from-communication.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +2d1h | `328a2bbcee38` |
+| [A revoked custodian is left out and the other two agree](@/simulate/pressure-on-a-custodian.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d2h | `1ff3ddbbc1cd` |
+| [Two revoked custodians: no agreement](https://ifever.dev/en/simulate/?template=defense-custodian-pressure-refused#editor) | The system stops and waits for a person | The round fails | +12d | `9633161b5073` |
+| [Cut off for the whole window: unknown, and a private notice](@/simulate/cut-off-from-communication.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +2d1h | `2de62ab8e676` |
 | [An outage, a forged reply, then the person's own reply: no notice](https://ifever.dev/en/simulate/?template=defense-cut-off-refused#editor) | The cycle closes calmly | Deliberate confirmation accepted | +1d2h | `3f8e8781a857` |
 | [Verified silence and two friends hand the instructions to the lawyer](@/simulate/detention.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `8ed01a3c5f6d` |
 | [Forged attestations do not make a quorum](https://ifever.dev/en/simulate/?template=defense-detention-refused#editor) | The system stops and waits for a person | The friends' quorum is not met | +10d | `ead3abc4b257` |
-| [An ordinary reply after a duress reply does not erase the notice](@/simulate/a-reply-under-duress.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +4h | `ccb520ad59c8` |
+| [An ordinary reply after a duress reply does not erase the notice](@/simulate/a-reply-under-duress.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +4h | `18998085c73a` |
 | [A duress reply to another challenge is refused](https://ifever.dev/en/simulate/?template=defense-duress-reply-refused#editor) | The cycle closes calmly | Deliberate confirmation accepted | +3h | `0386aee369fd` |
 | [Verified silence releases the archive after a 72-hour hold](@/simulate/pressure-to-destroy-evidence.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `48a537372b53` |
 | [A forged reply and no attestations pause the plan](https://ifever.dev/en/simulate/?template=defense-evidence-destruction-refused#editor) | The system stops and waits for a person | The friends' quorum is not met | +10d | `b89c03485485` |
 | [A coerced stand-down does not stop the independent check](@/simulate/forced-to-switch-protection-off.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +3d10h | `c3830a290b7a` |
 | [A duress reply on another way is refused](https://ifever.dev/en/simulate/?template=defense-forced-disable-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `eeb770501f12` |
-| [Forged reassurances are refused and verified silence tells the flatmate](@/simulate/forged-reassurance.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +7d1h | `db9b27224942` |
+| [Forged reassurances are refused and verified silence tells the flatmate](@/simulate/forged-reassurance.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +7d1h | `d685e3cebdd5` |
 | [Forged replies without health data pause the plan](https://ifever.dev/en/simulate/?template=defense-forged-reassurance-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `ce289204799f` |
-| [A signed request for help tells the specialist counsel](@/simulate/blackmail-with-intimate-images.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h | `c89ba3468b92` |
+| [A signed request for help tells the specialist counsel](@/simulate/blackmail-with-intimate-images.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h | `6835e5340006` |
 | [A request for help with another key is refused](https://ifever.dev/en/simulate/?template=defense-intimate-image-blackmail-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +3d1h | `49ffb4b0165e` |
 | [Verified silence hands over the text and its delivery is acknowledged](@/simulate/journalist-under-pressure.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `f857e217272d` |
 | [Two ways down: no verified silence](https://ifever.dev/en/simulate/?template=defense-journalist-under-pressure-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d | `ee73f7a28faa` |
@@ -489,33 +489,33 @@ The engine is checked against 64 scenarios. Each states in advance how its cycle
 | [A missed return from a meeting tells the companion](@/simulate/a-risky-meeting.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +5h | `cc4a56f00730` |
 | [An incomplete health report is not silence](https://ifever.dev/en/simulate/?template=defense-risky-meeting-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +4h | `90e91a2cf52c` |
 | [A checkpoint answered in time closes the cycle](https://ifever.dev/en/simulate/?template=defense-safe-departure#editor) | The cycle closes calmly | Deliberate confirmation accepted | +6h | `92d264903180` |
-| [A missed checkpoint tells the two helpers](@/simulate/a-safe-departure.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +13h | `050225612a70` |
+| [A missed checkpoint tells the two helpers](@/simulate/a-safe-departure.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +13h | `7c0d0bc74848` |
 | [An expired checkpoint reply during an outage pauses](https://ifever.dev/en/simulate/?template=defense-safe-departure-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +13h | `8e706e82126e` |
-| [A revoked key cannot reassure; verified silence tells the sister](@/simulate/stolen-or-seized-phone.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +7d1h | `20c7403840b9` |
+| [A revoked key cannot reassure; verified silence tells the sister](@/simulate/stolen-or-seized-phone.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +7d1h | `ae63e8f755f9` |
 | [A revocation signed by another key is refused](https://ifever.dev/en/simulate/?template=defense-seized-phone-refused#editor) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `35a9d637bafe` |
-| [A signed escalation tells the safe contact](@/simulate/stalking.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1d1h | `51d0e4480540` |
+| [A signed escalation tells the safe contact](@/simulate/stalking.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1d1h | `a010ed2beab2` |
 | [An escalation for another cycle is refused](https://ifever.dev/en/simulate/?template=defense-stalking-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `6bf1f92fc327` |
 | [Verified silence hands the bounded instructions to the colleague](@/simulate/temporary-delegation.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `8af8f24b0e3c` |
 | [Unreachable nodes: no agreement, no delegation](https://ifever.dev/en/simulate/?template=defense-temporary-delegation-refused#editor) | The system stops and waits for a person | The round fails | +12d | `fe3907fa9f32` |
 | [The witness's duress reply hands the statement to the lawyer](@/simulate/threatened-witness.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +4d13h | `bcf113379203` |
 | [A duress reply for another cycle is refused](https://ifever.dev/en/simulate/?template=defense-threatened-witness-refused#editor) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `eabcbf6aa336` |
-| [Revocation-checked evidence hands the bundle to counsel](@/simulate/whistleblower.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d2h | `1e66f38158cd` |
+| [Revocation-checked evidence hands the bundle to counsel](@/simulate/whistleblower.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d2h | `922d87b2a417` |
 | [Without revocation data the evidence is unverified](https://ifever.dev/en/simulate/?template=defense-whistleblower-refused#editor) | The system stops and waits for a person | Revocation data missing: unverified (Ana) | +10d | `a58b8b46ab38` |
-| [You send the stand-down early, then again in time](https://ifever.dev/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
-| [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `9ba1823ef14c` |
+| [You send the stand-down early, then again in time](/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
+| [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `80f84e28fbea` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
-| [Someone forges your reply](https://ifever.dev/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
-| [Someone poses as your friends](https://ifever.dev/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
-| [A friend reaches you](https://ifever.dev/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact (Ana) | +8d | `cca47b75173a` |
-| [Friends disagree](https://ifever.dev/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact (Ben) | +8d6h | `0fb24368dc89` |
-| [You reply late](https://ifever.dev/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
+| [Someone forges your reply](/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
+| [Someone poses as your friends](/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
+| [A friend reaches you](/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact (Ana) | +8d | `cca47b75173a` |
+| [Friends disagree](/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact (Ben) | +8d6h | `0fb24368dc89` |
+| [You reply late](/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
 | [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
-| [A damaged message and a duplicate arrive](https://ifever.dev/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
-| [Too few servers answer](https://ifever.dev/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `759fdcb65e46` |
-| [The network splits and heals](https://ifever.dev/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
-| [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h12m | `f5342bf10956` |
-| [Two friends cannot reach you](https://ifever.dev/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
-| [You reply in time](https://ifever.dev/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
+| [A damaged message and a duplicate arrive](/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
+| [Too few servers answer](/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `759fdcb65e46` |
+| [The network splits and heals](/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
+| [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h12m | `8c5d8ba9c20a` |
+| [Two friends cannot reach you](/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
+| [You reply in time](/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
 | [A trusted person gets in touch](@/simulate/a-trusted-person-gets-in-touch.en.md) | The cycle closes calmly | A friend attests: contact (Lenka) | +8d | `f1d45f0ed935` |
 
 The table shows that only a narrow path leads to a handover. A forged reply, an outage, a contradiction between friends and servers that do not agree all end in a pause. Property tests complete the picture: they feed the engine random noise and verify that no handover happens without the whole path.

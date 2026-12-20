@@ -18,7 +18,7 @@ inputs = ["A [challenge](/en/glossary/#challenge) every 14 days by e-mail, SMS a
 kind = "use_case"
 lang = "en"
 og_alt = "Cut off from communication: an outage is not silence – A Grand Finale card picturing the made-up people the page is for: When e-mail and SMS are down, the plan does not count it as silence. The…"
-og_image = "social/en/use-case-cut-off.jpg"
+og_image = "social/en/use-case-cut-off.png"
 outcome = "Only one of the two ways needed verifiably worked, so the window ends [unknown](/en/glossary/#unknown), not as silence. Within an hour two of three nodes agree, and his brother Pavel gets one simulated notice: contact cannot be verified and the cause is unknown. Nothing is handed over."
 path = "en/use-cases/cut-off-from-communication/"
 readers = ["researchers"]
@@ -618,7 +618,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-07T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-07T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -872,7 +872,7 @@ text = ["The plan does not know where Igor is or why he did not answer. An outag
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:328a2bbcee38f264bc1712341ecebaa0e92c35d8f3cbbe9185d00d57c1b3cc0b"
+digest = "sha256:2de62ab8e676f1983655e779508c8df12e88456861b557efbc4ed645e91bc7ef"
 scenario = "defense-cut-off"
 
 [extra.sim]
@@ -887,7 +887,7 @@ scenario = "defense-cut-off"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-cut-off.svg"
-trace_digest = "sha256:328a2bbcee38f264bc1712341ecebaa0e92c35d8f3cbbe9185d00d57c1b3cc0b"
+trace_digest = "sha256:2de62ab8e676f1983655e779508c8df12e88456861b557efbc4ed645e91bc7ef"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -978,7 +978,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-07T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-07T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

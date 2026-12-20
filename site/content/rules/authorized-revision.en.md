@@ -18,7 +18,7 @@ id = "authorized-revision"
 kind = "rule"
 lang = "en"
 og_alt = "Only an authorized plan revision runs – A Grand Finale card picturing the made-up people the page is for: The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor…"
-og_image = "social/en/rule-authorized-revision.jpg"
+og_image = "social/en/rule-authorized-revision.png"
 path = "en/rules/authorized-revision/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
@@ -126,8 +126,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn validate(plan: &Plan) -> Report"
-text = "crates/gf-model/src/validate.rs:416"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L416"
+text = "crates/gf-model/src/validate.rs:460"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L460"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -144,7 +144,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1677 · functions: 18"
+text = "lines: 1721 · functions: 22"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -410,10 +410,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 416
+line = 460
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L416"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L460"
 
 [extra.enforced.test]
 line = 981

@@ -558,7 +558,7 @@
     {
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
-      "detail": "round 0: coordinators must acknowledge evidence position 8 by 2027-01-15T09:00:00Z",
+      "detail": "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z",
       "edge": "quorum:release",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
@@ -821,5 +821,5 @@
     }
   ],
   "title": "Dva odvolaní správci: žádná shoda",
-  "trace_digest": "sha256:301ca80a65a04d3975acf3bed972c5eaec1a380c2891a73800f69526c9015245"
+  "trace_digest": "sha256:9633161b5073fed76f204c98f850394adfb1044d7c2045159a29a374e8ad470f"
 }

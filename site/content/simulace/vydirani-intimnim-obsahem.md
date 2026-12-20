@@ -15,7 +15,7 @@ id = "intimate-image-blackmail"
 kind = "simulation"
 lang = "cs"
 og_alt = "Vydírání intimním obsahem: jen žádost o pomoc – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Vydírání intimním obsahem: jen žádost o pomoc: počet kroků 11, výsledek…"
-og_image = "social/cs/simulation-intimate-image-blackmail.jpg"
+og_image = "social/cs/simulation-intimate-image-blackmail.png"
 path = "simulace/vydirani-intimnim-obsahem/"
 readers = ["walking-home"]
 timeline_alt = "Časová osa (odvozená ze simulace): Vydírání intimním obsahem: jen žádost o pomoc"
@@ -133,7 +133,7 @@ waiting = "Server plánu potvrzuje stejný stav (+3h)"
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -326,7 +326,7 @@ scenario = "defense-intimate-image-blackmail"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-intimate-image-blackmail.svg"
-trace_digest = "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+trace_digest = "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -430,7 +430,7 @@ waiting = "Server plánu potvrzuje stejný stav (+3h)"
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

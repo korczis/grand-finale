@@ -15,7 +15,7 @@ id = "whistleblower"
 kind = "simulation"
 lang = "en"
 og_alt = "Whistleblower: one bundle to independent counsel – A Grand Finale card picturing the made-up people the page is for: Whistleblower: one bundle to independent counsel: 23 steps, outcome “simulated…"
-og_image = "social/en/simulation-whistleblower.jpg"
+og_image = "social/en/simulation-whistleblower.png"
 path = "en/simulate/whistleblower/"
 readers = ["whistleblowers"]
 timeline_alt = "Timeline (derived from the simulation): Whistleblower: one bundle to independent counsel"
@@ -316,7 +316,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -634,7 +634,7 @@ scenario = "defense-whistleblower"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-defense-whistleblower.svg"
-trace_digest = "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+trace_digest = "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -895,7 +895,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

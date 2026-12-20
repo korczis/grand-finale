@@ -15,7 +15,7 @@ id = "cut-off"
 kind = "simulation"
 lang = "en"
 og_alt = "Cut off from communication: an outage is not silence – A Grand Finale card picturing the made-up people the page is for: Cut off from communication: an outage is not silence: 10 steps, outcome…"
-og_image = "social/en/simulation-cut-off.jpg"
+og_image = "social/en/simulation-cut-off.png"
 path = "en/simulate/cut-off-from-communication/"
 readers = ["researchers"]
 timeline_alt = "Timeline (derived from the simulation): Cut off from communication: an outage is not silence"
@@ -120,7 +120,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-07T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-07T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -306,7 +306,7 @@ scenario = "defense-cut-off"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-cut-off.svg"
-trace_digest = "sha256:328a2bbcee38f264bc1712341ecebaa0e92c35d8f3cbbe9185d00d57c1b3cc0b"
+trace_digest = "sha256:2de62ab8e676f1983655e779508c8df12e88456861b557efbc4ed645e91bc7ef"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -397,7 +397,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-07T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-07T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

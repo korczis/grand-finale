@@ -154,8 +154,9 @@ for (const [lang, a] of Object.entries(AUTHOR)) {
     const evidence = await page.locator('[data-projects="built_with"] [data-evidence]').allInnerTexts();
     expect(evidence.sort()).toEqual(['.ai/manifest.yaml', 'Cargo.lock']);
     await expect(page.locator('[data-projects="other"] [data-project]')).toHaveCount(OTHERS.length);
-    const hrefs = await page.locator('[data-project] > a').evaluateAll((l) => l.map((x) => x.getAttribute('href')));
-    expect(hrefs.sort()).toEqual(SNAPSHOT.projects.map((p) => linked(p.url)).sort());
+    // Where each link leads, resolved against the page: this site's own link is relative (I0490).
+    const hrefs = await page.locator('[data-project] > a').evaluateAll((l) => l.map((x) => x.href));
+    expect(hrefs.sort()).toEqual(SNAPSHOT.projects.map((p) => new URL(linked(p.url)).href).sort());
     // The snapshot names this site at its former address; the page links it where it is now.
     expect(SNAPSHOT.projects.some((p) => linked(p.url) !== p.url)).toBe(true);
     await expect(page.locator('[data-source] time')).toHaveAttribute('datetime', SNAPSHOT.modified);

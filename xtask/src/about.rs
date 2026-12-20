@@ -569,10 +569,13 @@ fn page_link(kind: Kind, lang: &str, slug: Option<&str>) -> String {
 }
 
 /// A situation chosen on the how-it-works page. Zola's `@/` links carry no query, so this one is
-/// absolute.
+/// written from the site's root, as the glossary links are; the build makes it relative
+/// (scripts/relativize.mjs), so it never names a host (I0490).
 fn case_url(reg: &Registry, lang: &str, id: &str) -> String {
-    let base = reg.site.base_url.trim_end_matches('/');
-    format!("{base}/{}?case={id}", route(Kind::How, lang, None))
+    let path = reg.site.base_url.splitn(4, '/').nth(3).unwrap_or_default();
+    let root = format!("/{}", path.trim_end_matches('/'));
+    let root = root.trim_end_matches('/');
+    format!("{root}/{}?case={id}", route(Kind::How, lang, None))
 }
 
 fn table(head: &[String], rows: Vec<Vec<String>>) -> String {
@@ -857,6 +860,28 @@ mod tests {
     use super::*;
 
     const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/..");
+
+    #[test]
+    fn a_case_link_is_written_from_the_sites_root_and_names_no_host() {
+        let mut reg = Registry::load(Path::new(ROOT)).unwrap();
+        for (base, want) in [
+            (
+                "https://korczis.github.io/grand-finale/",
+                "/grand-finale/jak-to-funguje/?case=x",
+            ),
+            (
+                "https://korczis.github.io/grand-finale",
+                "/grand-finale/jak-to-funguje/?case=x",
+            ),
+            ("https://ifever.dev/", "/jak-to-funguje/?case=x"),
+            ("https://ifever.dev", "/jak-to-funguje/?case=x"),
+        ] {
+            reg.site.base_url = base.into();
+            assert_eq!(case_url(&reg, "cs", "x"), want, "{base}");
+        }
+        reg.site.base_url = "https://ifever.dev/".into();
+        assert_eq!(case_url(&reg, "en", "x"), "/en/how-it-works/?case=x");
+    }
 
     /// The pages of a registry whose About file was changed first.
     fn built(change: impl FnOnce(&mut AboutFile)) -> Result<Vec<Page>, String> {

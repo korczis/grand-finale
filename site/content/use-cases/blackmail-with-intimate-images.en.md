@@ -18,7 +18,7 @@ inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 3 days to answe
 kind = "use_case"
 lang = "en"
 og_alt = "Blackmail with intimate images: a call for help only – A Grand Finale card picturing the made-up people the page is for: Dominik signs a request for help. Once the nodes agree, only the counsel he…"
-og_image = "social/en/use-case-intimate-image-blackmail.jpg"
+og_image = "social/en/use-case-intimate-image-blackmail.png"
 outcome = "Two of three nodes agree within an hour, and only his counsel receives a private notice (simulated). The [plan](/en/glossary/#plan) holds no image or other content and publishes nothing."
 path = "en/use-cases/blackmail-with-intimate-images/"
 readers = ["walking-home"]
@@ -612,7 +612,7 @@ waiting = "A node acknowledges the same state (+3h)"
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -878,7 +878,7 @@ text = ["The plan does not hold the photographs, does not watch over them and ca
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+digest = "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 scenario = "defense-intimate-image-blackmail"
 
 [extra.sim]
@@ -893,7 +893,7 @@ scenario = "defense-intimate-image-blackmail"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-intimate-image-blackmail.svg"
-trace_digest = "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+trace_digest = "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -997,7 +997,7 @@ waiting = "A node acknowledges the same state (+3h)"
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

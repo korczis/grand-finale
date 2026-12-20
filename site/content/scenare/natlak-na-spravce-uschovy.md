@@ -18,7 +18,7 @@ inputs = ["Zdeňkovo podepsané [odvolání](/slovnik/#stand-down) klíče serve
 kind = "use_case"
 lang = "cs"
 og_alt = "Nátlak na správce úschovy: práh se nesnižuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce…"
-og_image = "social/cs/use-case-custodian-pressure.jpg"
+og_image = "social/cs/use-case-custodian-pressure.png"
 outcome = "[Potvrzení](/slovnik/#confirmation) serveru A se odmítne. Potvrzení serverů B a C počkají, až je pokryjí data o odvoláních, a pak se shodnou. Po 24hodinové ochranné lhůtě dostane vymyšlený archiv kolegyně Jitka, jen v simulaci. Práh dvou ze tří se nesnížil."
 path = "scenare/natlak-na-spravce-uschovy/"
 readers = ["self-hosters"]
@@ -865,7 +865,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -1242,7 +1242,7 @@ text = ["Plán nepozná nátlak a neví, kdo na správce tlačil. Odvolání chr
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3"
+digest = "sha256:1ff3ddbbc1cdf16ff8b34e60b0389322a870ceb865c00aeeb6536b9e63205606"
 scenario = "defense-custodian-pressure"
 
 [extra.sim]
@@ -1257,7 +1257,7 @@ scenario = "defense-custodian-pressure"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-defense-custodian-pressure.svg"
-trace_digest = "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3"
+trace_digest = "sha256:1ff3ddbbc1cdf16ff8b34e60b0389322a870ceb865c00aeeb6536b9e63205606"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -1535,7 +1535,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

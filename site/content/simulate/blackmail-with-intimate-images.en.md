@@ -15,7 +15,7 @@ id = "intimate-image-blackmail"
 kind = "simulation"
 lang = "en"
 og_alt = "Blackmail with intimate images: a call for help only – A Grand Finale card picturing the made-up people the page is for: Blackmail with intimate images: a call for help only: 11 steps, outcome…"
-og_image = "social/en/simulation-intimate-image-blackmail.jpg"
+og_image = "social/en/simulation-intimate-image-blackmail.png"
 path = "en/simulate/blackmail-with-intimate-images/"
 readers = ["walking-home"]
 timeline_alt = "Timeline (derived from the simulation): Blackmail with intimate images: a call for help only"
@@ -133,7 +133,7 @@ waiting = "A node acknowledges the same state (+3h)"
 [[extra.moments.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -326,7 +326,7 @@ scenario = "defense-intimate-image-blackmail"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-intimate-image-blackmail.svg"
-trace_digest = "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1"
+trace_digest = "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -430,7 +430,7 @@ waiting = "A node acknowledges the same state (+3h)"
 [[extra.steps]]
 at = "2027-01-04T11:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T11:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T11:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

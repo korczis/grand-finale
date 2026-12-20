@@ -27,7 +27,7 @@ test.describe('no JavaScript', () => {
       const rows = t.locator('tbody tr');
       expect(await rows.count()).toBeGreaterThan(1);
       for (const row of await rows.all()) {
-        await expect(row.locator('th[scope=row] a')).toHaveAttribute('href', new RegExp(`^${BASE}`));
+        await expect(row.locator('th[scope=row] a')).toLinkTo(new RegExp(`^${BASE}`));
         await expect(row.locator('td')).toHaveCount(columns - 1);
         for (const n of await row.locator('[data-surface]').all()) await expect(n.locator('a')).toHaveText(/^\d+$/);
       }
@@ -189,11 +189,11 @@ test('the keyboard searches, sorts and follows a link, and focus is always seen'
     steps += 1;
   }
   const link = page.locator(':focus');
-  await expect(link).toHaveAttribute('href', /#rules$/);
+  await expect(link).toLinkTo(/#rules$/);
   expect(await ring(link)).not.toBe('none');
   // Nothing in the table moves by itself.
   expect(await table(page, 'presence').evaluate((t) => t.getAnimations({ subtree: true }).length)).toBe(0);
-  const href = await link.getAttribute('href');
+  const href = await link.evaluate((a) => a.href);
   await page.keepCoverage();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(href);

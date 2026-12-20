@@ -5,7 +5,9 @@
 import { toolbox } from './gf-tools.js';
 import { engineFrom } from './gf-wasm.js';
 
-const { base, lang } = document.body.dataset;
+const { lang } = document.body.dataset;
+// data-base is relative (scripts/relativize.mjs); this module's fetch needs it absolute (I0490).
+const base = new URL(document.body.dataset.base || './', document.baseURI).href;
 const kept = new Map();
 
 async function load(path, as) {
@@ -23,7 +25,8 @@ function once(key, make) {
 const read = (path) => once(path, () => load(path, 'json'));
 const engine = () => once('engine', async () => engineFrom(await load('wasm/gf_wasm.wasm', 'arrayBuffer')));
 
-export const tools = () => once('tools', async () => toolbox({ registry: await read(`api/v1/${lang}/tools.json`), read, engine }));
+// The tools one surface offers: the API page's console or the browser's agent (WebMCP).
+export const tools = (surface) => once(`tools:${surface}`, async () => toolbox({ registry: await read(`api/v1/${lang}/tools.json`), read, engine, surface }));
 export const sample = () => read('sim/plan.json');
 
 // How many tools the browser took, or null where it has no WebMCP.
@@ -31,7 +34,7 @@ export const offer = () => once('offer', async () => {
   const manager = window.toolManager;
   if (!manager) return null;
   const registering = (async () => {
-    const box = await tools();
+    const box = await tools('webmcp');
     await Promise.all(box.tools.map((t) => manager.registerTool({
       name: t.name,
       execute: (input, options) => box.call(t.name, input, options),

@@ -1,0 +1,31 @@
+id: I0490
+milestone: M008
+title: "The site is portable: every link and asset is relative"
+slug: pages-base-is-https
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "One build works under any host and path (korczis.github.io/grand-finale/, ifever.dev/, a mirror, a local preview): scripts/relativize.mjs makes every link and asset of every page relative after the build, keeping absolute only what SEO needs (canonical, hreflang alternates, meta, JSON-LD, sitemap, robots, llms.txt); 404.html, served at any depth, is root-relative. The scripts resolve data-base against the page. The address the build is for stays the one registry/site.toml declares (scripts/pages-address.mjs, I0473); content links are read from that address's root."
+why: "The owner, 2026-12-19, with a screenshot of https://ifever.dev/ showing the site without any style: 'fix it deploy it validate it in browser, must be portable, prefere relative paths'. Measured the same day: GitHub Pages had the custom domain ifever.dev (https not enforced, behind Cloudflare), every page still loaded https://korczis.github.io/grand-finale/css/app.css and its scripts, GitHub answered each with a 301 to http://ifever.dev/..., and the browser blocked them as mixed content. The generated content also wrote 3509 links as /grand-finale/... and the article wrote its case links absolute, so no link worked on the new domain."
+scope:
+  - "scripts/"
+  - "site/static/js/"
+  - "xtask/src/about.rs"
+  - "site/content/"
+  - "tests/e2e/"
+  - ".github/workflows/pages.yml"
+  - "docs/"
+depends_on: []
+acceptance_criteria:
+  - "No page of the build names its own site in a link or asset, except canonical, alternate and meta; scripts/relativize.test.mjs runs every line of scripts/relativize.mjs"
+  - "tests/e2e/portable.spec.mjs serves the build under another host and path and finds app.css applied, Alpine started, every link under that place and no request leaving it"
+  - "pages.yml runs scripts/relativize.test.mjs, and site-build.mjs takes the authored root from scripts/pages-address.mjs, the declared address of I0473"
+  - "Production at https://ifever.dev/ applies its style and loads nothing over http (tests/e2e/portable.spec.mjs with GF_LIVE=1)"
+validation:
+  - "node --test scripts/relativize.test.mjs"
+  - "node scripts/site-build.mjs --base-url https://ifever.dev/"
+  - "GF_BASE=https://ifever.dev/ npm run test:e2e"
+evidence_required:
+  - "the served commit, GF_LIVE=1 portable.spec.mjs on production, and screenshots of https://ifever.dev/ at 390 and 1280 px"
+created_at: 2026-12-19
+updated_at: 2026-12-19

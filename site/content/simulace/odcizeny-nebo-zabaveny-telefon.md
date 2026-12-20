@@ -15,7 +15,7 @@ id = "seized-phone"
 kind = "simulation"
 lang = "cs"
 og_alt = "Zabavený telefon: jeho klíč už nic neuklidní – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Zabavený telefon: jeho klíč už nic neuklidní: počet kroků 12, výsledek…"
-og_image = "social/cs/simulation-seized-phone.jpg"
+og_image = "social/cs/simulation-seized-phone.png"
 path = "simulace/odcizeny-nebo-zabaveny-telefon/"
 readers = ["solo-travellers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Zabavený telefon: jeho klíč už nic neuklidní"
@@ -178,7 +178,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -364,7 +364,7 @@ scenario = "defense-seized-phone"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-seized-phone.svg"
-trace_digest = "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777"
+trace_digest = "sha256:ae63e8f755f9eb229b98ba5a6166403cf838d4a33e7c40c14f3fa3ec4b914684"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -489,7 +489,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

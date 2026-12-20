@@ -18,7 +18,7 @@ id = "authorized-revision"
 kind = "rule"
 lang = "cs"
 og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
-og_image = "social/cs/rule-authorized-revision.jpg"
+og_image = "social/cs/rule-authorized-revision.png"
 path = "pravidla/autorizovana-revize/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
@@ -126,8 +126,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn validate(plan: &Plan) -> Report"
-text = "crates/gf-model/src/validate.rs:416"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L416"
+text = "crates/gf-model/src/validate.rs:460"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L460"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -144,7 +144,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1677 · funkcí: 18"
+text = "řádků: 1721 · funkcí: 22"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -410,10 +410,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 416
+line = 460
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L416"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L460"
 
 [extra.enforced.test]
 line = 981

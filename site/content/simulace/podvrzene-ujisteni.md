@@ -15,7 +15,7 @@ id = "forged-reassurance"
 kind = "simulation"
 lang = "cs"
 og_alt = "Podvržené ujištění: falešná odpověď plán neuklidní – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podvržené ujištění: falešná odpověď plán neuklidní: počet kroků 16, výsledek…"
-og_image = "social/cs/simulation-forged-reassurance.jpg"
+og_image = "social/cs/simulation-forged-reassurance.png"
 path = "simulace/podvrzene-ujisteni/"
 readers = ["family-friends"]
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržené ujištění: falešná odpověď plán neuklidní"
@@ -99,7 +99,7 @@ waited = "1d"
 [[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
@@ -302,7 +302,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -488,7 +488,7 @@ scenario = "defense-forged-reassurance"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-forged-reassurance.svg"
-trace_digest = "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d"
+trace_digest = "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -558,7 +558,7 @@ waiting = "Duplicitní záznam započten jednou (+1d)"
 [[extra.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
-detail = "identical to an earlier entry (response): counted once"
+detail = "identical to an earlier entry (response): it adds nothing"
 engine_rule = "evidence.duplicate"
 intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
@@ -701,7 +701,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 9 by 2027-01-12T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-12T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

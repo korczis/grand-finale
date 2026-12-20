@@ -75,17 +75,17 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-custodian-pressure",
         "effected",
-        "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3",
+        "sha256:1ff3ddbbc1cdf16ff8b34e60b0389322a870ceb865c00aeeb6536b9e63205606",
     ),
     (
         "defense-custodian-pressure-refused",
         "paused",
-        "sha256:301ca80a65a04d3975acf3bed972c5eaec1a380c2891a73800f69526c9015245",
+        "sha256:9633161b5073fed76f204c98f850394adfb1044d7c2045159a29a374e8ad470f",
     ),
     (
         "defense-cut-off",
         "effected",
-        "sha256:328a2bbcee38f264bc1712341ecebaa0e92c35d8f3cbbe9185d00d57c1b3cc0b",
+        "sha256:2de62ab8e676f1983655e779508c8df12e88456861b557efbc4ed645e91bc7ef",
     ),
     (
         "defense-cut-off-refused",
@@ -105,7 +105,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-duress-reply",
         "awaiting",
-        "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb",
+        "sha256:18998085c73aa99456058e8f6ae39fd8e93c73076a32cecec9827a4014a6a360",
     ),
     (
         "defense-duress-reply-refused",
@@ -135,7 +135,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-forged-reassurance",
         "effected",
-        "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d",
+        "sha256:d685e3cebdd50025dfd51c5cf35a20ce0f23e9d26eeae4c73bf6371fd4922056",
     ),
     (
         "defense-forged-reassurance-refused",
@@ -145,7 +145,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-intimate-image-blackmail",
         "effected",
-        "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1",
+        "sha256:6835e53400068b2834c0fb22954c5fc8afa06c0ab18b307da41fbb0e2b170767",
     ),
     (
         "defense-intimate-image-blackmail-refused",
@@ -195,7 +195,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-safe-departure-missed",
         "effected",
-        "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047",
+        "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec",
     ),
     (
         "defense-safe-departure-refused",
@@ -205,7 +205,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-seized-phone",
         "effected",
-        "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777",
+        "sha256:ae63e8f755f9eb229b98ba5a6166403cf838d4a33e7c40c14f3fa3ec4b914684",
     ),
     (
         "defense-seized-phone-refused",
@@ -215,7 +215,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-stalking",
         "effected",
-        "sha256:51d0e448054012a4b50aa3f8e7ad335819a2448de042b9efdc0dc244a4e4f2c0",
+        "sha256:a010ed2beab2bab1e07ada0739d153b39161019e77801313d21582d160171bc3",
     ),
     (
         "defense-stalking-refused",
@@ -245,7 +245,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-whistleblower",
         "effected",
-        "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2",
+        "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d",
     ),
     (
         "defense-whistleblower-refused",
@@ -260,7 +260,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "evening-walk-missed",
         "effected",
-        "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f",
+        "sha256:80f84e28fbea7e30dd822b220e2f861e87070323fab2d968104b5b40e40b2c01",
     ),
     (
         "family-archive-handover",
@@ -315,7 +315,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "ride-without-a-return",
         "effected",
-        "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2",
+        "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7",
     ),
     (
         "silent-release",

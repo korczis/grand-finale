@@ -18,7 +18,7 @@ inputs = ["A [challenge](/en/glossary/#challenge) at nine in the morning, 12 hou
 kind = "use_case"
 lang = "en"
 og_alt = "A safe departure: a checkpoint and two helpers – A Grand Finale card picturing the made-up people the page is for: Pavla leaves home with 12 hours to confirm a checkpoint. She does not, so once the…"
-og_image = "social/en/use-case-safe-departure.jpg"
+og_image = "social/en/use-case-safe-departure.png"
 outcome = "At 21:00 the [plan](/en/glossary/#plan) records [verified silence](/en/glossary/#verified-silence), and two of three nodes confirm it at 22:00. Dana and Luboš get a simulated notice: contact could not be established and the cause is [unknown](/en/glossary/#unknown)."
 path = "en/use-cases/a-safe-departure/"
 readers = ["family-friends"]
@@ -675,7 +675,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -937,7 +937,7 @@ text = ["The plan does not know where Pavla is or why she is silent. It does not
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+digest = "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
 scenario = "defense-safe-departure-missed"
 
 [extra.sim]
@@ -952,7 +952,7 @@ scenario = "defense-safe-departure-missed"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-defense-safe-departure-missed.svg"
-trace_digest = "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+trace_digest = "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1043,7 +1043,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

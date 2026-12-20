@@ -18,7 +18,7 @@ inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answe
 kind = "use_case"
 lang = "en"
 og_alt = "Whistleblower: one bundle to independent counsel – A Grand Finale card picturing the made-up people the page is for: Bohdana prepares a limited bundle of records for independent counsel. It goes only…"
-og_image = "social/en/use-case-whistleblower.jpg"
+og_image = "social/en/use-case-whistleblower.png"
 outcome = "Ana and Ben sign that they failed to reach her, and data on revoked keys covers their signatures and the nodes'. After a 48-hour hold the lawyer gets the bundle, only simulated so far. 10 minutes later the simulated carrier reports that it took the bundle over."
 path = "en/use-cases/whistleblower/"
 readers = ["whistleblowers"]
@@ -829,7 +829,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -1254,7 +1254,7 @@ text = ["The plan does not know why Bohdana is silent and claims nothing about i
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+digest = "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 scenario = "defense-whistleblower"
 
 [extra.sim]
@@ -1269,7 +1269,7 @@ scenario = "defense-whistleblower"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-defense-whistleblower.svg"
-trace_digest = "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2"
+trace_digest = "sha256:922d87b2a41728968a5907976c72230ad4ae276b96f3b20910815fed5334814d"
 worded = "effected"
 
 [[extra.sim.intents]]
@@ -1530,7 +1530,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 7 by 2027-01-15T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 6 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

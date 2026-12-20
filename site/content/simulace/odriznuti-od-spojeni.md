@@ -15,7 +15,7 @@ id = "cut-off"
 kind = "simulation"
 lang = "cs"
 og_alt = "Odříznutí od spojení: výpadek není ticho – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odříznutí od spojení: výpadek není ticho: počet kroků 10, výsledek „upozorněno“…"
-og_image = "social/cs/simulation-cut-off.jpg"
+og_image = "social/cs/simulation-cut-off.png"
 path = "simulace/odriznuti-od-spojeni/"
 readers = ["researchers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Odříznutí od spojení: výpadek není ticho"
@@ -120,7 +120,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-07T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-07T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -306,7 +306,7 @@ scenario = "defense-cut-off"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-cut-off.svg"
-trace_digest = "sha256:328a2bbcee38f264bc1712341ecebaa0e92c35d8f3cbbe9185d00d57c1b3cc0b"
+trace_digest = "sha256:2de62ab8e676f1983655e779508c8df12e88456861b557efbc4ed645e91bc7ef"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -397,7 +397,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-07T09:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 2 by 2027-01-07T09:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

@@ -18,7 +18,7 @@ inputs = ["[Výzva](/slovnik/#challenge) v devět ráno, na odpověď 12 hodin",
 kind = "use_case"
 lang = "cs"
 og_alt = "Bezpečný odchod: smluvený bod a dva pomocníci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pavla odchází z domova a do 12 hodin má potvrdit smluvený bod. Neozve se, a tak…"
-og_image = "social/cs/use-case-safe-departure.jpg"
+og_image = "social/cs/use-case-safe-departure.png"
 outcome = "Ve 21:00 [plán](/slovnik/#plan) zapíše [ověřené ticho](/slovnik/#verified-silence) a dva ze tří serverů to ve 22:00 potvrdí. Dana a Luboš dostanou simulovanou zprávu: kontakt se nepodařilo navázat a příčina není známá."
 path = "scenare/bezpecny-odchod/"
 readers = ["family-friends"]
@@ -675,7 +675,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -937,7 +937,7 @@ text = ["Plán neví, kde Pavla je ani proč mlčí. Nehlídá ji, nechrání ji
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+digest = "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
 scenario = "defense-safe-departure-missed"
 
 [extra.sim]
@@ -952,7 +952,7 @@ scenario = "defense-safe-departure-missed"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-defense-safe-departure-missed.svg"
-trace_digest = "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047"
+trace_digest = "sha256:7c0d0bc748485613db560024f7689d1baacda9f1a12ad90c101a9402e9b4dcec"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -1043,7 +1043,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-01-04T21:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 3 by 2027-01-05T21:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-01-05T21:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"

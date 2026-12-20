@@ -19,7 +19,7 @@ kind = "audience"
 lang = "cs"
 limit = "Grand Finale není tísňová linka a dnes žádnou skutečnou zprávu neodešle. V nebezpečí volej 112. Upozornění také neznamená, že se něco stalo, jen že odpověď chybí."
 og_alt = "Cesta domů v noci: když se neozveš, blízcí se to dozví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou…"
-og_image = "social/cs/audience-walking-home.jpg"
+og_image = "social/cs/audience-walking-home.png"
 path = "pro-koho/cesta-domu-v-noci/"
 portrait = "img/persona-walking-home.webp"
 readers = ["walking-home"]
@@ -489,7 +489,7 @@ text = ["Grand Finale není tísňová linka a dnes žádnou skutečnou zprávu 
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
+digest = "sha256:80f84e28fbea7e30dd822b220e2f861e87070323fab2d968104b5b40e40b2c01"
 scenario = "evening-walk-missed"
 
 [extra.story]
