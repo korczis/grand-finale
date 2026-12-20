@@ -76,6 +76,26 @@ jobs:
           cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked
           ls -l target/wasm32-unknown-unknown/wasm/gf_wasm.wasm
 
+      - name: The connector contract builds for the browser too (ADR 0018)
+        run: cargo build -p gf-connect --target wasm32-unknown-unknown --locked
+
+  connectors:
+    # Every line, region and function of the connector contract is run by a test (I0300, ADR 0018):
+    # the guard, the journal and every adapter decide what leaves a host, so none of it ships unrun.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain (rust-toolchain.toml) with llvm-tools
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup component add llvm-tools-preview
+      - name: cargo-llvm-cov
+        run: cargo install cargo-llvm-cov --version 0.9.1 --locked
+      - name: 100 % of gf-connect
+        run: >-
+          cargo llvm-cov -p gf-connect --locked --show-missing-lines
+          --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
+
   msrv:
     runs-on: ubuntu-latest
     steps:

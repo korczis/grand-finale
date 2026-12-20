@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "cs"
 minutes = 6
 og_alt = "Procvič plán dřív, než mu začneš věřit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co…"
-og_image = "social/cs/lesson-rehearse-then-review.jpg"
+og_image = "social/cs/lesson-rehearse-then-review.png"
 path = "akademie/zkouska-a-revize/"
 prompt = "Jeden scénář prošel. Dokládá to, že jsou produkční kanály a šifrované předání bezpečné?"
 readers = ["self-hosters", "family-friends"]
@@ -235,7 +235,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 

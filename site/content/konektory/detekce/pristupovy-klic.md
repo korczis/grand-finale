@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
 og_alt = "Potvrzení přístupovým klíčem bez hesla – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo…"
-og_image = "social/cs/connector-passkey-webauthn.jpg"
+og_image = "social/cs/connector-passkey-webauthn.png"
 path = "konektory/detekce/pristupovy-klic/"
 readers = ["journalists", "human-rights-defenders"]
 role = "authenticator"
@@ -92,11 +92,11 @@ q = "Co když prohlížeč přístupový klíč nenabídne?"
 
 [[extra.article.sections]]
 body = """
-Eva má v mobilu záložku a v pondělí jí pípne krátká zpráva: [plán](/grand-finale/slovnik/#plan) se ptá. Žádný odkaz, žádný kód. Večer otevře záložku, přiloží prst a může si jít udělat čaj. Opsat nemusí nic, a tak se nemá ani kde splést.
+Eva má v mobilu záložku a v pondělí jí pípne krátká zpráva: [plán](/slovnik/#plan) se ptá. Žádný odkaz, žádný kód. Večer otevře záložku, přiloží prst a může si jít udělat čaj. Opsat nemusí nic, a tak se nemá ani kde splést.
 
 Ta prázdná připomínka je na celé věci nejlepší. Zpráva s kódem je sama o sobě cenná, protože kdo si ji přečte, může odpovědět. Tady by cizí čtenář zjistil jen to, že se má Eva ozvat. A když si zvykne chodit jen přes záložku, může každý odkaz v poště klidně ignorovat, pravý i falešný.
 
-Horší je víkend u rodičů, kde je jen starý počítač. I tam to může jít: na obrazovce se ukáže QR kód, Eva na něj namíří telefon a podepíše v telefonu. Oba přístroje k tomu ale potřebují Bluetooth, a když ho počítač nemá, odpoví rovnou z telefonu. Ten u sebe mít musí. Klíč je věc, i když vypadá jako funkce. [Odpověď na běžnou výzvu](/grand-finale/scenare/bezne-potvrzeni/) tak trvá chvilku, jen nesmíš zapomenout doma to jediné, co umí podepsat."""
+Horší je víkend u rodičů, kde je jen starý počítač. I tam to může jít: na obrazovce se ukáže QR kód, Eva na něj namíří telefon a podepíše v telefonu. Oba přístroje k tomu ale potřebují Bluetooth, a když ho počítač nemá, odpoví rovnou z telefonu. Ten u sebe mít musí. Klíč je věc, i když vypadá jako funkce. [Odpověď na běžnou výzvu](/scenare/bezne-potvrzeni/) tak trvá chvilku, jen nesmíš zapomenout doma to jediné, co umí podepsat."""
 id = "article-day"
 title = "Připomínka, ve které není na co kliknout"
 
@@ -104,19 +104,19 @@ title = "Připomínka, ve které není na co kliknout"
 body = """
 Za slovem „přístupový klíč“ se skrývají dvě dost různé věci. Synchronizovaný klíč se s tebou stěhuje do nového telefonu a ztráta přístroje ho nezničí. Platíš tím, že skutečným klíčem je teď účet, přes který se kopíruje. Klíč v hardwarovém tokenu nezkopíruje nikdo. Ani ty, když ho utopíš.
 
-U jiných služeb se to řeší druhým tokenem v šuplíku. Tady to zatím nejde, protože plán zná jediný tvůj klíč. Kdo chce token, potřebuje vedle něj cestu s kódem, třeba [e-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/). Tím si ale zase otevře dvířka, která chtěl tokenem zavřít. Pro rodinu proto dává větší smysl synchronizovaný klíč a pořádně zamčený účet. Token si nech pro případ, že se bojíš někoho, kdo umí účty přebírat.
+U jiných služeb se to řeší druhým tokenem v šuplíku. Tady to zatím nejde, protože plán zná jediný tvůj klíč. Kdo chce token, potřebuje vedle něj cestu s kódem, třeba [e-mail](/konektory/detekce/potvrzeni-e-mailem/). Tím si ale zase otevře dvířka, která chtěl tokenem zavřít. Pro rodinu proto dává větší smysl synchronizovaný klíč a pořádně zamčený účet. Token si nech pro případ, že se bojíš někoho, kdo umí účty přebírat.
 
-Nehledáš spíš něco, co se ti samo připomene? Pak je blíž [oznámení v aplikaci](/grand-finale/konektory/detekce/oznameni-v-telefonu/). A když nechceš záviset na žádné stránce, protože ti ji může někdo zablokovat, poslouží [podpis přes PGP](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/), který projde kudykoli. Všechny tři jsou zatím jen návrhy, takže se dá rozhodovat v klidu."""
+Nehledáš spíš něco, co se ti samo připomene? Pak je blíž [oznámení v aplikaci](/konektory/detekce/oznameni-v-telefonu/). A když nechceš záviset na žádné stránce, protože ti ji může někdo zablokovat, poslouží [podpis přes PGP](/konektory/detekce/vyzva-podepsana-pgp/), který projde kudykoli. Všechny tři jsou zatím jen návrhy, takže se dá rozhodovat v klidu."""
 id = "article-choose"
 title = "Smí se tvůj klíč kopírovat?"
 
 [[extra.article.sections]]
 body = """
-Doma leží tablet, do kterého sis kdysi uložil otisk. Pak ho tam přidalo dítě, aby si mohlo pustit pohádku, a nakonec i babička. Zařízení od té chvíle ví jen to, že ho odemkl někdo, koho zná. Nerozlišuje kdo. Kdyby v něm byl přístupový klíč k plánu, odpověděl by za tebe každý z nich, a ještě v dobré víře, že zavírá otravné [okno](/grand-finale/slovnik/#window).
+Doma leží tablet, do kterého sis kdysi uložil otisk. Pak ho tam přidalo dítě, aby si mohlo pustit pohádku, a nakonec i babička. Zařízení od té chvíle ví jen to, že ho odemkl někdo, koho zná. Nerozlišuje kdo. Kdyby v něm byl přístupový klíč k plánu, odpověděl by za tebe každý z nich, a ještě v dobré víře, že zavírá otravné [okno](/slovnik/#window).
 
-Méně nápadný je sdílený trezor hesel. Pár ho založí kvůli streamování a účtu za elektřinu, uloží do něj všechno a po rozchodu si rozdělí knihy, ale trezor zůstane. Bývalý partner tak může držet kopii klíče, o které už nevíš. Plán [pozná platný podpis](/grand-finale/pravidla/vazba-dukazu/), ne ruku, která ho vytvořila. A platný podpis ho umí umlčet i po termínu, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold).
+Méně nápadný je sdílený trezor hesel. Pár ho založí kvůli streamování a účtu za elektřinu, uloží do něj všechno a po rozchodu si rozdělí knihy, ale trezor zůstane. Bývalý partner tak může držet kopii klíče, o které už nevíš. Plán [pozná platný podpis](/pravidla/vazba-dukazu/), ne ruku, která ho vytvořila. A platný podpis ho umí umlčet i po termínu, dokud neskončí [ochranná lhůta](/slovnik/#hold).
 
-Jak si toho všimnout? Žádná zpráva o chybě se neukáže, protože k chybě nedošlo. Najdeš jen odpověď, na kterou si nevzpomínáš. Když se to stane, nestačí změnit heslo. Je potřeba [nová verze plánu](/grand-finale/akce/upravit-plan/) s klíčem, který se nikdy nesdílel."""
+Jak si toho všimnout? Žádná zpráva o chybě se neukáže, protože k chybě nedošlo. Najdeš jen odpověď, na kterou si nevzpomínáš. Když se to stane, nestačí změnit heslo. Je potřeba [nová verze plánu](/akce/upravit-plan/) s klíčem, který se nikdy nesdílel."""
 id = "article-trouble"
 title = "Cizí prst na tvém tabletu"
 
@@ -126,7 +126,7 @@ Stránka, která by přístupový klíč k plánu žádala, neexistuje. Tahle ve
 
 Přístupové klíče samotné ale fungují už dnes a leckterá poštovní služba je nabízí. Založ si jeden tam a hned ho podrob zkoušce. Přihlas se s ním na počítači u kamaráda. Podívej se, ve kterém účtu leží a čím se ten účet obnovuje. Možná zjistíš, že to nejmodernější přihlášení nakonec visí na starém e-mailu se slabým heslem. Oprava toho jediného místa ti pomůže víc než nový token.
 
-Proč nestačí jen tak ledajaký podpis, uvidíš na [pokusech odpovědět za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Platný klíč nad starou [výzvou](/grand-finale/slovnik/#challenge) v nich neuspěje a cizí klíč taky ne. Krátká lekce o tom, [co je potvrzení a co jen stopa](/grand-finale/akademie/vedome-potvrzeni/), to doplní bez techniky. A jestli chceš podobnou věc vysvětlit rodičům, začni radši stránkou pro [rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/) než slovem kryptografie."""
+Proč nestačí jen tak ledajaký podpis, uvidíš na [pokusech odpovědět za Petru](/simulace/podvrzene-odpovedi/). Platný klíč nad starou [výzvou](/slovnik/#challenge) v nich neuspěje a cizí klíč taky ne. Krátká lekce o tom, [co je potvrzení a co jen stopa](/akademie/vedome-potvrzeni/), to doplní bez techniky. A jestli chceš podobnou věc vysvětlit rodičům, začni radši stránkou pro [rodinu a přátele](/pro-koho/rodina-a-pratele/) než slovem kryptografie."""
 id = "article-today"
 title = "Nanečisto u vlastní pošty"
 
@@ -143,6 +143,15 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.contract]
+issue = "I0313"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0301"
+text = "další důkazy odpovědi kromě Ed25519 (passkey, PGP, blockchain)"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -22,7 +22,7 @@ lang = "en"
 lead = "The plan tells apart something happening on your accounts and you answering deliberately. Only the second counts."
 motives = ["You do not want an automatic sync or someone else using your account to look like your answer.", "Nor do you want the opposite: a plan blind to activity on your accounts, with a cautious rule that never hears of it."]
 og_alt = "Activity is recorded but confirms nothing – A Grand Finale card picturing the made-up people the page is for: Being online, reading mail or pushing a commit is recorded, but the plan never takes it…"
-og_image = "social/en/activity-activity-ignored.jpg"
+og_image = "social/en/activity-activity-ignored.png"
 path = "en/activity/activity-ignored/"
 position = [4, 12]
 readers = ["everyone"]
@@ -132,14 +132,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

@@ -8,14 +8,14 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 125
+count = 126
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
 lang = "cs"
 lead = "Když se neozveš, plán se zeptá lidí, které jsi předem určil. Dva ze tří musí podepsat, že tě nezastihli. Když tě jediný z nich zastihne, cyklus končí."
 og_alt = "Lidé, kterým věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Koho se plán ptá, když se neozveš, kolik podpisů potřebuje a proč jeden hlas nestačí."
-og_image = "social/cs/topic-trusted-people.jpg"
+og_image = "social/cs/topic-trusted-people.png"
 path = "temata/lide-kterym-veris/"
 readers = ["everyone"]
 title_tag = "Lidé, kterým věříš · Grand Finale"
@@ -774,6 +774,11 @@ title = "O projektu"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.groups.items]]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.groups]]
 at = "lide/"

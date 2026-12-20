@@ -1,0 +1,28 @@
+id: I0482
+milestone: M022
+title: "A local HTTP host executes the same contract path over a real socket"
+slug: capability-http
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "A local host (started from the repository, bound to loopback on a port it is given or picks) serves each capability exposed to http as a POST route derived from its http alias, through the same toolbox call as MCP, WebMCP and the console. Its OpenAPI 3.1.1 comes from the same route declarations. It refuses a body over the declared limit, a wrong method or type, an unknown route and a malformed body with typed error envelopes, and a contract error is a 500, never a 200. The Pages API stays static published data, and no page shows a live Try button against a host that is not there."
+why: "The owner's derived-tooling mandate of 2026-12-19, section 14 step 5 and section 8 'HTTP and OpenAPI': 'use an actual runtime host that can be started and invoked in tests ... exercise actual sockets, response statuses, headers and error envelopes'."
+scope:
+  - "scripts/"
+  - "xtask/src/"
+  - "registry/"
+  - "site/templates/"
+  - "tests/"
+depends_on:
+  - "I0480"
+acceptance_criteria:
+  - "A test starts the host on a free port and calls every http-exposed capability over a socket, comparing each result with the same call through the toolbox"
+  - "Each refusal class answers its own status and envelope, measured over the socket"
+  - "The host's OpenAPI lists exactly the http-exposed capabilities, and a capability that is not exposed to http has no route"
+validation:
+  - "node --test scripts/http-host.test.mjs"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the test run and the host's OpenAPI document linked from the API page"
+created_at: 2026-12-19
+updated_at: 2026-12-19

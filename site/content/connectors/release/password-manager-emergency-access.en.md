@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
 og_alt = "Password manager emergency access, with no password handed over – A Grand Finale card picturing the made-up people the page is for: Proposed. The safest route to your passwords: emergency access in…"
-og_image = "social/en/connector-password-manager-emergency-access.jpg"
+og_image = "social/en/connector-password-manager-emergency-access.png"
 path = "en/connectors/release/password-manager-emergency-access/"
 readers = ["digital-legacy", "family-friends", "self-hosters", "family-business"]
 reversibility = "revocable"
@@ -78,11 +78,11 @@ path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
 [[extra.article.questions]]
-a = "Remove them in the password manager first, because there they can ask at once. Changing the plan does not shut the vault. Then sign [a new version of the plan](/grand-finale/en/actions/revise-a-plan/) with somebody else. And if they have been in the vault before, change the passwords that matter to you."
+a = "Remove them in the password manager first, because there they can ask at once. Changing the plan does not shut the vault. Then sign [a new version of the plan](/en/actions/revise-a-plan/) with somebody else. And if they have been in the vault before, change the passwords that matter to you."
 q = "What if I split up or fall out with my emergency contact?"
 
 [[extra.article.questions]]
-a = "She can, and the plan will not warn you about it. But it is better if the person who gets into the vault does not help decide that it opens. Among your friends, choose at least one [independent witness](/grand-finale/en/people/independent-witness/) who gains nothing from it."
+a = "She can, and the plan will not warn you about it. But it is better if the person who gets into the vault does not help decide that it opens. Among your friends, choose at least one [independent witness](/en/people/independent-witness/) who gains nothing from it."
 q = "Can Eva also sign that she could not reach me?"
 
 [[extra.article.sections]]
@@ -91,7 +91,7 @@ Eva is looking through the settings in the app, taps the wrong thing and asks fo
 
 Now move the same mistake to a week when Tomáš is in the mountains with no signal. The password manager sends the same e-mail and starts counting. Whether anyone has read it, it does not know and does not ask. When the time he set runs out and nobody has said no, the vault opens.
 
-This is a difference that is easily missed. A password manager takes your silence for consent. The [plan](/grand-finale/en/glossary/#plan) takes it for a question: it counts silence only when [the ways to you verifiably worked](/grand-finale/en/rules/unknown-is-not-silence/), and then it still asks [the friends you chose](/grand-finale/en/features/trusted-contacts/). The two can be combined. Just do not think that the plan's caution guards the vault as well. Nothing stops Eva from asking without it."""
+This is a difference that is easily missed. A password manager takes your silence for consent. The [plan](/en/glossary/#plan) takes it for a question: it counts silence only when [the ways to you verifiably worked](/en/rules/unknown-is-not-silence/), and then it still asks [the friends you chose](/en/features/trusted-contacts/). The two can be combined. Just do not think that the plan's caution guards the vault as well. Nothing stops Eva from asking without it."""
 id = "article-day"
 title = "His sister asks by mistake"
 
@@ -101,7 +101,7 @@ Take the longest time in recent years when you could not get to your mail: a hos
 
 Then find out what your contact actually gets. In some managers they can only look at the passwords, in others they take the vault over and set a master password of their own. For a family the first, milder option is often enough.
 
-And do you need a plan for this at all? If you can tell Eva in one sentence when to ask, and she will keep to it, you do not. A plan makes sense when you do not want to leave it to her guess. All the more so if she would agonise over whether the time has come. Whatever it should tell her besides the prompt itself is best written in [a personal letter](/grand-finale/en/connectors/release/personal-letters/)."""
+And do you need a plan for this at all? If you can tell Eva in one sentence when to ask, and she will keep to it, you do not. A plan makes sense when you do not want to leave it to her guess. All the more so if she would agonise over whether the time has come. Whatever it should tell her besides the prompt itself is best written in [a personal letter](/en/connectors/release/personal-letters/)."""
 id = "article-choose"
 title = "How long might you be unable to say no?"
 
@@ -111,7 +111,7 @@ Tomáš invited his sister, she accepted and both put it out of their minds. But
 
 The only reliable check is a practice request. Eva asks, Tomáš waits until he is notified, and denies it. Notice where the message went. If it was to a mailbox you never open, the wait will run without you. And bear in mind that a denial covers only that one request. Anyone you no longer trust has to be removed from your contacts.
 
-Nor are the things in the vault all yours. There is often a password for work, access to a client, perhaps even your mother's mail. Those people did not choose Eva. New passwords shut the accounts, but not what she has already seen. So company sign-ins belong in a company vault, as the page for [a family business](/grand-finale/en/for/family-business/) also advises. And seeing the password to a bank does not mean being allowed to sign in there. That is decided by the contract with the bank, a power of attorney or [a notary](https://www.nkcr.cz/)."""
+Nor are the things in the vault all yours. There is often a password for work, access to a client, perhaps even your mother's mail. Those people did not choose Eva. New passwords shut the accounts, but not what she has already seen. So company sign-ins belong in a company vault, as the page for [a family business](/en/for/family-business/) also advises. And seeing the password to a bank does not mean being allowed to sign in there. That is decided by the contract with the bank, a power of attorney or [a notary](https://www.nkcr.cz/)."""
 id = "article-trouble"
 title = "The invitation nobody finished"
 
@@ -119,9 +119,9 @@ title = "The invitation nobody finished"
 body = """
 You need not wait for us. Emergency access already exists in the password managers themselves, for example in [Bitwarden](https://bitwarden.com/help/emergency-access/). Check whether your subscription includes it and what account the other person needs. All that is missing is what the plan is meant to do one day, the prompt for Eva. For now a card stands in for it: after how long a silence to begin, whom to ring beforehand, and where in the vault to find your note. There is no password on it.
 
-This version of the plan only simulates and writes to nobody. But it shows you how caution behaves. [Tomáš's stricter rule](/grand-finale/en/simulate/cautious-policy/) lets the first missed [cycle](/grand-finale/en/glossary/#cycle) pass. After the second it gives his [friends](/grand-finale/en/glossary/#friend) 5 days and wants a signature from all three. Cyril did not sign, and the plan stopped. So Eva would get no prompt, even if she should.
+This version of the plan only simulates and writes to nobody. But it shows you how caution behaves. [Tomáš's stricter rule](/en/simulate/cautious-policy/) lets the first missed [cycle](/en/glossary/#cycle) pass. After the second it gives his [friends](/en/glossary/#friend) 5 days and wants a signature from all three. Cyril did not sign, and the plan stopped. So Eva would get no prompt, even if she should.
 
-Decide whether that suits you. Stricter [rules of your own](/grand-finale/en/features/rhai-policies/) mean fewer false alarms and more times when nothing happens. With the card in her hand Eva would at least know what to do next."""
+Decide whether that suits you. Stricter [rules of your own](/en/features/rhai-policies/) mean fewer false alarms and more times when nothing happens. With the card in her hand Eva would at least know what to do next."""
 id = "article-today"
 title = "This one you can do tonight"
 
@@ -152,6 +152,15 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
+
+[extra.contract]
+issue = "I0364"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

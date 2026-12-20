@@ -14,7 +14,7 @@ id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "en"
 og_alt = "Rust, Rhai and WASM: what runs where, and why – A Grand Finale card picturing the made-up people the page is for: The Rust host keeps invariants, cryptography and transitions; Rhai proposes…"
-og_image = "social/en/architecture-rust-rhai-wasm.jpg"
+og_image = "social/en/architecture-rust-rhai-wasm.png"
 path = "en/architecture/rust-rhai-wasm/"
 question = "Why does the same plan give the same decision in the CLI and the browser?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -216,4 +216,4 @@ The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomnes
 
 Rhai (`=1.27.0`, features `no_time`, `no_float`, `only_i64`) has no registered host function, no `eval` and no imports, and has limits on operations, depth and sizes. Any failure is an indeterminate outcome.
 
-No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the [plan digest](/grand-finale/en/glossary/#plan-digest), later a versioned WASM or subprocess boundary.
+No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the [plan digest](/en/glossary/#plan-digest), later a versioned WASM or subprocess boundary.

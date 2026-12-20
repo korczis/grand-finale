@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 og_alt = "Když se neozveš: potvrzení od přátel, kterým věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Přátelé, které sis vybral předem, podepíšou, co o tobě vědí…"
-og_image = "social/cs/connector-trusted-friend-attestation.jpg"
+og_image = "social/cs/connector-trusted-friend-attestation.png"
 path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
 readers = ["family-friends", "digital-legacy", "journalists", "conflict-zones", "maintainers-founders", "living-alone", "family-business", "solo-travellers", "human-rights-defenders"]
 role = "attestation"
@@ -82,7 +82,7 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.article.questions]]
-a = "Jen když s počtem lidí zvedneš i počet potřebných podpisů. U pěti přátel a dvou podpisů stačí, aby se spletli dva, a ostatní si toho nemusí všimnout. Víc lidí naopak pomáhá při hledání: roste šance, že tě někdo z nich opravdu sežene a [cyklus](/grand-finale/slovnik/#cycle) zavře."
+a = "Jen když s počtem lidí zvedneš i počet potřebných podpisů. U pěti přátel a dvou podpisů stačí, aby se spletli dva, a ostatní si toho nemusí všimnout. Víc lidí naopak pomáhá při hledání: roste šance, že tě někdo z nich opravdu sežene a [cyklus](/slovnik/#cycle) zavře."
 q = "Je lepší mít přátel v plánu víc než tři?"
 
 [[extra.article.questions]]
@@ -91,11 +91,11 @@ q = "Dozvědí se přátelé, koho dalšího se plán ptá?"
 
 [[extra.article.sections]]
 body = """
-Ben kdysi Janě slíbil, že bude v jejím [plánu](/grand-finale/slovnik/#plan). Dal jí veřejnou půlku svého klíče a vrátil se ke svým starostem. Jana odpovídá sama, a tak se Bena nikdo na nic neptá. Nepřijde mu ani zpráva, že je všechno v pořádku. Za nějakou dobu si na ten slib vzpomene asi tak často jako na náhradní klíče od souseda.
+Ben kdysi Janě slíbil, že bude v jejím [plánu](/slovnik/#plan). Dal jí veřejnou půlku svého klíče a vrátil se ke svým starostem. Jana odpovídá sama, a tak se Bena nikdo na nic neptá. Nepřijde mu ani zpráva, že je všechno v pořádku. Za nějakou dobu si na ten slib vzpomene asi tak často jako na náhradní klíče od souseda.
 
-Teď si představ, že si koupí nový telefon. Fotky se přenesou samy, podpisový klíč ne. Nikomu to nevadí až do dne, kdy Jana zmešká [okno](/grand-finale/slovnik/#window). Od té chvíle mají [přátelé](/grand-finale/slovnik/#friend) 3 dny. Ben Janu hned potká v obchodě, chvíli si povídají, a on nemá čím to podepsat.
+Teď si představ, že si koupí nový telefon. Fotky se přenesou samy, podpisový klíč ne. Nikomu to nevadí až do dne, kdy Jana zmešká [okno](/slovnik/#window). Od té chvíle mají [přátelé](/slovnik/#friend) 3 dny. Ben Janu hned potká v obchodě, chvíli si povídají, a on nemá čím to podepsat.
 
-Nový klíč si vyrobí za chvilku, jenže v plánu pořád stojí ten starý. Vyměnit ho smí jen Jana a pak musí [plán znovu podepsat](/grand-finale/akce/upravit-plan/). Tady to ještě zachrání: stojí přímo před ní, tak ať odpoví sama. Příště nemusí mít takové štěstí."""
+Nový klíč si vyrobí za chvilku, jenže v plánu pořád stojí ten starý. Vyměnit ho smí jen Jana a pak musí [plán znovu podepsat](/akce/upravit-plan/). Tady to ještě zachrání: stojí přímo před ní, tak ať odpoví sama. Příště nemusí mít takové štěstí."""
 id = "article-day"
 title = "Role, na kterou se dá zapomenout"
 
@@ -105,17 +105,17 @@ Dva podpisy ze tří znějí jako pojistka. Jsou jí ale jen tehdy, když za nim
 
 U každého jména si proto polož jedinou otázku: jak by mě hledal, kdybych nebral telefon? Dobrá trojice odpoví třikrát jinak. Jeden zajde ke dveřím, druhý se zeptá v práci, třetí zná partu z lezecké stěny. Nemusí to být tři nejbližší lidé, které máš.
 
-Různost něco stojí. Musíš trojici říct o svém životě víc a smířit se s tím, že se mezi sebou neznají. Koho by jako prvního volali z nemocnice, to je [jiná otázka a jiný člověk](/grand-finale/konektory/detekce/nouzovy-kontakt/). Když se bojíš, že by někdo z nich na tvém tichu vydělal, hledej [svědka, který z plánu nic nemá](/grand-finale/konektory/detekce/nezavisly-svedek/). A [servery plánu](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/) přátele nezastoupí. Porovnají si záznamy, ale zazvonit k tobě nepůjdou."""
+Různost něco stojí. Musíš trojici říct o svém životě víc a smířit se s tím, že se mezi sebou neznají. Koho by jako prvního volali z nemocnice, to je [jiná otázka a jiný člověk](/konektory/detekce/nouzovy-kontakt/). Když se bojíš, že by někdo z nich na tvém tichu vydělal, hledej [svědka, který z plánu nic nemá](/konektory/detekce/nezavisly-svedek/). A [servery plánu](/konektory/detekce/shoda-nezavislych-uzlu/) přátele nezastoupí. Porovnají si záznamy, ale zazvonit k tobě nepůjdou."""
 id = "article-choose"
 title = "Kudy by se to dozvěděl každý z nich?"
 
 [[extra.article.sections]]
 body = """
-Nejlepší přátelé mívají společné plány. Dejme tomu, že Jana, Ana, Ben i Cyril odjedou na chatu, kde není signál. Jana [výzvu](/grand-finale/slovnik/#challenge) nevidí a zmešká ji. Cesty k ní přitom fungovaly, a tak plán požádá o pomoc tři lidi. Všichni sedí s Janou u večeře a o žádosti nevědí.
+Nejlepší přátelé mívají společné plány. Dejme tomu, že Jana, Ana, Ben i Cyril odjedou na chatu, kde není signál. Jana [výzvu](/slovnik/#challenge) nevidí a zmešká ji. Cesty k ní přitom fungovaly, a tak plán požádá o pomoc tři lidi. Všichni sedí s Janou u večeře a o žádosti nevědí.
 
-Nepodepíše nikdo, okno přátel skončí a plán se zastaví. Nic se nepředá, což je správně. Jana se ale vrátí domů s plánem, který stojí. Dokud nepodepíše novou verzi, další výzva nepřijde, a [o pauze jí nikdo nenapíše](/grand-finale/zpetna-vazba/plan-pozastaven/). Může si měsíce myslet, že ji plán hlídá.
+Nepodepíše nikdo, okno přátel skončí a plán se zastaví. Nic se nepředá, což je správně. Jana se ale vrátí domů s plánem, který stojí. Dokud nepodepíše novou verzi, další výzva nepřijde, a [o pauze jí nikdo nenapíše](/zpetna-vazba/plan-pozastaven/). Může si měsíce myslet, že ji plán hlídá.
 
-Poznáš to předem, stačí se podívat na seznam hostů. Jsou na něm všichni tři? Pak prodluž okno ještě před cestou. Co dalšího si promyslet, shrnuje lekce o [rozhodování před delší cestou](/grand-finale/akademie/plan-predem/). Druhá možnost je mít v trojici někoho, kdo s vámi nejezdí a zná číslo na chatu. Jeden takový hovor a [jeden podpis cyklus zavře](/grand-finale/pravidla/atestace-pritele/), i když zbylí dva zrovna myjí nádobí."""
+Poznáš to předem, stačí se podívat na seznam hostů. Jsou na něm všichni tři? Pak prodluž okno ještě před cestou. Co dalšího si promyslet, shrnuje lekce o [rozhodování před delší cestou](/akademie/plan-predem/). Druhá možnost je mít v trojici někoho, kdo s vámi nejezdí a zná číslo na chatu. Jeden takový hovor a [jeden podpis cyklus zavře](/pravidla/atestace-pritele/), i když zbylí dva zrovna myjí nádobí."""
 id = "article-trouble"
 title = "Všichni tři seděli u stejného stolu"
 
@@ -125,7 +125,7 @@ body = """
 
 Odpovědi si dej vedle sebe. Když dvě vyjdou stejně, máš mezi třemi lidmi dvojníka. Když někdo napíše „to vážně nevím“, chybí mu adresa, číslo do práce nebo jméno sousedky. Doplň mu je hned. To pomůže i tehdy, když žádný plán nikdy mít nebudeš.
 
-Pak si všichni pusťte [den, kdy se plán zeptá Any](/grand-finale/simulace/potvrzeni-pritelem/). Zastavte ho těsně před jejím podpisem a ať každý řekne, co by podepsal on a proč. Většinou se ukáže, že si pod slovem „zastihl“ někdo představuje přečtenou zprávu a jiný rozhovor. To je přesně věc, kterou je lepší vyjasnit u piva než s termínem za zády. Kdo si to chce projít sám, začne u [lidí, kterým věříš](/grand-finale/temata/lide-kterym-veris/)."""
+Pak si všichni pusťte [den, kdy se plán zeptá Any](/simulace/potvrzeni-pritelem/). Zastavte ho těsně před jejím podpisem a ať každý řekne, co by podepsal on a proč. Většinou se ukáže, že si pod slovem „zastihl“ někdo představuje přečtenou zprávu a jiný rozhovor. To je přesně věc, kterou je lepší vyjasnit u piva než s termínem za zády. Kdo si to chce projít sám, začne u [lidí, kterým věříš](/temata/lide-kterym-veris/)."""
 id = "article-today"
 title = "Tři stejné zprávy za jeden večer"
 
@@ -191,6 +191,10 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

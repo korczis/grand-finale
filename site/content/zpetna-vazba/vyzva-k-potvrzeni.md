@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Výzva je klidná otázka s termínem. Neobviňuje, nestraší a sama nic nespouští."
 motives = ["Potřebuješ vědět, že plán čeká na tvou odpověď, a přesně do kdy.", "Odpověď má patřit k jedné jediné výzvě, aby ji nikdo nemohl zachytit a použít znovu."]
 og_alt = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na začátku cyklu ti plán pošle čerstvou výzvu s termínem. Odpovíš podpisem…"
-og_image = "social/cs/feedback-challenge-notice.jpg"
+og_image = "social/cs/feedback-challenge-notice.png"
 path = "zpetna-vazba/vyzva-k-potvrzeni/"
 position = [1, 10]
 readers = ["everyone"]
@@ -119,7 +119,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

@@ -16,7 +16,7 @@ id = "threat-model"
 kind = "architecture"
 lang = "en"
 og_alt = "Threat model and privacy – A Grand Finale card picturing the made-up people the page is for: What the system protects against and what it does not: forged and replayed evidence, outages, coercion…"
-og_image = "social/en/architecture-threat-model.jpg"
+og_image = "social/en/architecture-threat-model.png"
 path = "en/architecture/threat-model/"
 question = "What does Grand Finale protect against, and what not?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -139,8 +139,8 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 +++
-Implemented: evidence bound to [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle), purpose and [challenge](/grand-finale/en/glossary/#challenge); refusal of replays, duplicates, foreign keys and unregistered people; an [unknown](/grand-finale/en/glossary/#unknown) state instead of assumed silence; a safe path to an [effect](/grand-finale/en/glossary/#action); a [stand-down](/grand-finale/en/glossary/#stand-down) during the [hold](/grand-finale/en/glossary/#hold).
+Implemented: evidence bound to [plan](/en/glossary/#plan), [cycle](/en/glossary/#cycle), purpose and [challenge](/en/glossary/#challenge); refusal of replays, duplicates, foreign keys and unregistered people; an [unknown](/en/glossary/#unknown) state instead of assumed silence; a safe path to an [effect](/en/glossary/#action); a [stand-down](/en/glossary/#stand-down) during the [hold](/en/glossary/#hold).
 
-Out of scope for this release: coercion of the [principal](/grand-finale/en/glossary/#principal) or [friends](/grand-finale/en/glossary/#friend) (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real [channels](/grand-finale/en/glossary/#channel) and protection of timing patterns in production.
+Out of scope for this release: coercion of the [principal](/en/glossary/#principal) or [friends](/en/glossary/#friend) (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real [channels](/en/glossary/#channel) and protection of timing patterns in production.
 
-The key limitation: one operator holding plaintext and a publishing credential bypasses a logical [quorum](/grand-finale/en/glossary/#quorum), because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.
+The key limitation: one operator holding plaintext and a publishing credential bypasses a logical [quorum](/en/glossary/#quorum), because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.

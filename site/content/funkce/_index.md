@@ -10,9 +10,10 @@ alt_lang = "en"
 kind = "list-features"
 lang = "cs"
 og_alt = "Funkce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
-og_image = "social/cs/page-features.jpg"
+og_image = "social/cs/page-features.png"
 path = "funkce/"
 readers = ["everyone"]
+tables = true
 title_tag = "Funkce · Grand Finale"
 view = "overview"
 
@@ -879,6 +880,1133 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Kde najdeš kterou funkci"
+id = "presence"
+tools = true
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = true
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = ["implementováno v simulovaném jádře", "navrženo", "simulováno"]
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = true
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/pravidelne-vyzvy/"
+key = "feature"
+kind = "link"
+sort = "pravidelné výzvy"
+text = "Pravidelné výzvy"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/pravidelne-vyzvy/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/pravidelne-vyzvy/#use-cases"
+key = "situations"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/pravidelne-vyzvy/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/pravidelne-vyzvy/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/pravidelne-vyzvy/#audiences"
+key = "audiences"
+kind = "number"
+sort = "7"
+text = "7"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/regular-challenges.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "simulováno"
+text = "simulováno"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/pravidelne-vyzvy/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/"
+key = "feature"
+kind = "link"
+sort = "důvěryhodné kontakty"
+text = "Důvěryhodné kontakty"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#moments"
+key = "moments"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#use-cases"
+key = "situations"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#tests"
+key = "tests"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/duveryhodne-kontakty/#audiences"
+key = "audiences"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/trusted-contacts.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/duveryhodne-kontakty/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/eskalace-a-ochranna-lhuta/"
+key = "feature"
+kind = "link"
+sort = "eskalace a ochranná lhůta"
+text = "Eskalace a ochranná lhůta"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/eskalace-a-ochranna-lhuta/#moments"
+key = "moments"
+kind = "number"
+sort = "9"
+text = "9"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
+key = "situations"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/eskalace-a-ochranna-lhuta/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/eskalace-a-ochranna-lhuta/#tests"
+key = "tests"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
+key = "audiences"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/escalation-grace.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/eskalace-a-ochranna-lhuta/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/"
+key = "feature"
+kind = "link"
+sort = "ověření důkazů"
+text = "Ověření důkazů"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#use-cases"
+key = "situations"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#rules"
+key = "rules"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/overeni-dukazu/#audiences"
+key = "audiences"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/evidence-verification.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/overeni-dukazu/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/"
+key = "feature"
+kind = "link"
+sort = "samostatné podmínky každého účinku"
+text = "Samostatné podmínky každého účinku"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#moments"
+key = "moments"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#use-cases"
+key = "situations"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samostatne-podminky-ucinku/#audiences"
+key = "audiences"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/separate-effect-conditions.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "navrženo"
+text = "navrženo"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/samostatne-podminky-ucinku/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/sifrovany-balik/"
+key = "feature"
+kind = "link"
+sort = "předání šifrovaného balíku"
+text = "Předání šifrovaného balíku"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/sifrovany-balik/#moments"
+key = "moments"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/sifrovany-balik/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/sifrovany-balik/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/sifrovany-balik/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/sifrovany-balik/#audiences"
+key = "audiences"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/encrypted-bundle.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "navrženo"
+text = "navrženo"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/sifrovany-balik/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/"
+key = "feature"
+kind = "link"
+sort = "simulátor s virtuálním časem"
+text = "Simulátor s virtuálním časem"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#use-cases"
+key = "situations"
+kind = "number"
+sort = "7"
+text = "7"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/simulator/#audiences"
+key = "audiences"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/simulator.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/simulator/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/"
+key = "feature"
+kind = "link"
+sort = "vlastní pravidla plánu"
+text = "Vlastní pravidla plánu"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#tests"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/rhai-policies.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/rhai-politiky/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/"
+key = "feature"
+kind = "link"
+sort = "editor plánu"
+text = "Editor plánu"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#tests"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/vizualni-editor/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/visual-editor.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/vizualni-editor/"
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/"
+key = "feature"
+kind = "link"
+sort = "nezávislé servery, které si provozuješ sám"
+text = "Nezávislé servery, které si provozuješ sám"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#use-cases"
+key = "situations"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/samohostovani/#audiences"
+key = "audiences"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/self-hosting.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "navrženo"
+text = "navrženo"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/samohostovani/"
 
 [[extra.tags]]
 id = "silence"

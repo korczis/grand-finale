@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
 og_alt = "Potvrzení přes Matrix v šifrované místnosti – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného…"
-og_image = "social/cs/connector-matrix-check-in.jpg"
+og_image = "social/cs/connector-matrix-check-in.png"
 path = "konektory/detekce/potvrzeni-pres-matrix/"
 readers = ["self-hosters", "journalists"]
 role = "transport"
@@ -77,7 +77,7 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.article.questions]]
-a = "Obsah místnosti nepřečte, ale uvidí, že si tvůj účet pravidelně píše s jiným účtem, a kdy. Podle jména bota by si mohl domyslet zbytek. Komu na tom záleží, ať zvolí vlastní server, nebo cestu, která takovou [stopu](/grand-finale/slovnik/#trace) nedělá."
+a = "Obsah místnosti nepřečte, ale uvidí, že si tvůj účet pravidelně píše s jiným účtem, a kdy. Podle jména bota by si mohl domyslet zbytek. Komu na tom záleží, ať zvolí vlastní server, nebo cestu, která takovou [stopu](/slovnik/#trace) nedělá."
 q = "Uvidí správce cizího serveru, že mám plán?"
 
 [[extra.article.questions]]
@@ -86,9 +86,9 @@ q = "Co když ztratím všechna ověřená zařízení?"
 
 [[extra.article.sections]]
 body = """
-Eva má server ve skříni a stará se o něj jako jiní o zahradu. V pondělí odejde [výzva](/grand-finale/slovnik/#challenge) do soukromé místnosti, Eva ji uvidí na notebooku, opíše kód a je hotovo. Když pak v sobotu server aktualizuje a restartuje, nikomu to nevadí. Odpovězeno už má.
+Eva má server ve skříni a stará se o něj jako jiní o zahradu. V pondělí odejde [výzva](/slovnik/#challenge) do soukromé místnosti, Eva ji uvidí na notebooku, opíše kód a je hotovo. Když pak v sobotu server aktualizuje a restartuje, nikomu to nevadí. Odpovězeno už má.
 
-Jenže si představ týden, kdy na výzvu zapomene. [Okno](/grand-finale/slovnik/#window) trvá 7 dní a sobotní restart do něj spadne. Poctivý pozorovatel ho zapíše jako výpadek. [Plán](/grand-finale/slovnik/#plan) ale chce cestu, která fungovala [po celé okno bez mezery](/grand-finale/udalosti/stav-kanalu/), a tak Matrix pro tentokrát ze součtu vypadne. Je jedno, že server chyběl jen chvilku.
+Jenže si představ týden, kdy na výzvu zapomene. [Okno](/slovnik/#window) trvá 7 dní a sobotní restart do něj spadne. Poctivý pozorovatel ho zapíše jako výpadek. [Plán](/slovnik/#plan) ale chce cestu, která fungovala [po celé okno bez mezery](/udalosti/stav-kanalu/), a tak Matrix pro tentokrát ze součtu vypadne. Je jedno, že server chyběl jen chvilku.
 
 Pro majitele domácího serveru z toho plyne nezvyklá rada. Počítej s Matrixem jako s cestou, kterou odpovídáš, ne jako s cestou, která má dokázat, že tvoje ticho něco znamená. Na to potřebuješ ve vzorovém plánu jiné dvě, které nerestartuješ ty. Údržbu si pak nech na dny, kdy máš odpovězeno. Není to předpis, jen nejlevnější způsob, jak se s plánem nepotkat v půlce aktualizace."""
 id = "article-day"
@@ -98,17 +98,17 @@ title = "Sobotní restart se počítá"
 body = """
 Účet na vlastním serveru ti dává kontrolu a bere klid. Ty rozhoduješ, kdo vidí provoz, a ty také vstáváš, když dojde místo na disku. Účet na velkém veřejném serveru je opačný obchod: o provoz se stará někdo jiný, ale ten někdo vidí, s kým a kdy si píšeš. Obsah místnosti se ze serveru nedá přečíst ani v jednom případě.
 
-[Telegram](/grand-finale/konektory/detekce/telegram-bot/) proti tomu nedá skoro žádnou práci, jenže konverzaci s botem může číst i jeho provozovatel. [E-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) funguje všude a nikoho nemusíš přesvědčovat. Matrix dává smysl hlavně tomu, kdo ho už používá denně. Zakládat si ho jen kvůli plánu znamená přidat si aplikaci, kterou otevřeš párkrát za rok a pak nebudeš znát heslo.
+[Telegram](/konektory/detekce/telegram-bot/) proti tomu nedá skoro žádnou práci, jenže konverzaci s botem může číst i jeho provozovatel. [E-mail](/konektory/detekce/potvrzeni-e-mailem/) funguje všude a nikoho nemusíš přesvědčovat. Matrix dává smysl hlavně tomu, kdo ho už používá denně. Zakládat si ho jen kvůli plánu znamená přidat si aplikaci, kterou otevřeš párkrát za rok a pak nebudeš znát heslo.
 
-Kdo hledá spíš jistotu než soukromí, najde ji v podpisu. [Podepsaný commit](/grand-finale/konektory/detekce/podepsany-git-commit/) nezávisí na tom, kdo provozuje server cestou, a v simulaci už ho plán umí ověřit. Matrix a podpis se ale nevylučují. Jen neplať za obojí, pokud ti stačí jedno."""
+Kdo hledá spíš jistotu než soukromí, najde ji v podpisu. [Podepsaný commit](/konektory/detekce/podepsany-git-commit/) nezávisí na tom, kdo provozuje server cestou, a v simulaci už ho plán umí ověřit. Matrix a podpis se ale nevylučují. Jen neplať za obojí, pokud ti stačí jedno."""
 id = "article-choose"
 title = "Vlastní server, cizí server, nebo žádný"
 
 [[extra.article.sections]]
 body = """
-Když Evě vypadne proud a o Matrixu nejsou zprávy, záleží na tom, co v plánu zbylo. Pokud je ověřených cest míň, než plán žádá, skončí okno v [neznámém stavu](/grand-finale/pravidla/neznamy-stav/) a plán se zastaví. Tady čeká překvapení. Elektřina naskočí, server naběhne, ale plán sám znovu nezačne. Stojí, dokud Eva [nepodepíše novou verzi](/grand-finale/akce/upravit-plan/). Kdo to neví, žije dál v domnění, že se ho zase někdo zeptá.
+Když Evě vypadne proud a o Matrixu nejsou zprávy, záleží na tom, co v plánu zbylo. Pokud je ověřených cest míň, než plán žádá, skončí okno v [neznámém stavu](/pravidla/neznamy-stav/) a plán se zastaví. Tady čeká překvapení. Elektřina naskočí, server naběhne, ale plán sám znovu nezačne. Stojí, dokud Eva [nepodepíše novou verzi](/akce/upravit-plan/). Kdo to neví, žije dál v domnění, že se ho zase někdo zeptá.
 
-Druhá možnost je opačná. E-mail a SMS běžely celou dobu, takže plán má své dvě cesty a ticho se počítá. Evina odpověď zatím vězí ve frontě mezi servery. Napsala ji včas, jenže rozhoduje přijetí. Po obnovení spojení platí jako pozdní a [cyklus](/grand-finale/slovnik/#cycle) zastaví, pokud ještě neskončila [ochranná lhůta](/grand-finale/slovnik/#hold).
+Druhá možnost je opačná. E-mail a SMS běžely celou dobu, takže plán má své dvě cesty a ticho se počítá. Evina odpověď zatím vězí ve frontě mezi servery. Napsala ji včas, jenže rozhoduje přijetí. Po obnovení spojení platí jako pozdní a [cyklus](/slovnik/#cycle) zastaví, pokud ještě neskončila [ochranná lhůta](/slovnik/#hold).
 
 Nejhorší sestava je všechno v jedné skříni: Matrix, jeho hlídání i samotný plán. Pak nemá kdo zapsat, že se něco děje. Poznáš to jednoduše. Zeptej se, odkud by ti přišla zpráva, že server nejede. Jestli z něj, nepřijde."""
 id = "article-trouble"
@@ -116,11 +116,11 @@ title = "Server se vrátí, plán ne"
 
 [[extra.article.sections]]
 body = """
-Napojení na Matrix zatím není, ani v podobě, kterou tahle verze jen simuluje. Nejblíž má [obnova po ztrátě spojení](/grand-finale/simulace/obnova-po-ztrate-spojeni/). Pozor ale na slovo server, jsou v tom příběhu jiné než tvůj. Nenosí zprávy, rozhodují o plánu: jeden mlčel, druhý viděl starší stav a kolo propadlo. Teprve ve druhém se dva ze tří serverů shodly. Proč jeden nestačí, vysvětluje téma o [shodě serverů](/grand-finale/temata/shoda-serveru/).
+Napojení na Matrix zatím není, ani v podobě, kterou tahle verze jen simuluje. Nejblíž má [obnova po ztrátě spojení](/simulace/obnova-po-ztrate-spojeni/). Pozor ale na slovo server, jsou v tom příběhu jiné než tvůj. Nenosí zprávy, rozhodují o plánu: jeden mlčel, druhý viděl starší stav a kolo propadlo. Teprve ve druhém se dva ze tří serverů shodly. Proč jeden nestačí, vysvětluje téma o [shodě serverů](/temata/shoda-serveru/).
 
 Doma si můžeš udělat zkoušku s opravdovou technikou. Vyber klidný večer, server vypni a požádej kamaráda, ať tě sežene. Za chvíli práce se dozvíš víc než z dokumentace: co běželo na stejném stroji, komu to chybí a jestli má někdo tvoje číslo.
 
-Pak projdi ověřená zařízení. Starý tablet v zásuvce je pořád tvůj a nový notebook možná ještě nikdo neověřil. Až bot vznikne, bude se ptát přesně na tohle. Celý pohled správce, včetně toho, co si má nechat běžet jinde, je na stránce pro ty, kdo si [systém provozují sami](/grand-finale/pro-koho/integratori/)."""
+Pak projdi ověřená zařízení. Starý tablet v zásuvce je pořád tvůj a nový notebook možná ještě nikdo neověřil. Až bot vznikne, bude se ptát přesně na tohle. Celý pohled správce, včetně toho, co si má nechat běžet jinde, je na stránce pro ty, kdo si [systém provozují sami](/pro-koho/integratori/)."""
 id = "article-today"
 title = "Vypni to dřív, než to vypne někdo jiný"
 
@@ -137,6 +137,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

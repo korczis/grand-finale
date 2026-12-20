@@ -11,6 +11,11 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 
 **Path:** [Grand Finale](../../../README.md) / [site](../../README.md) / [static](../README.md) / js
 
+| Folder | What it holds |
+|---|---|
+| [capabilities/](capabilities/README.md) | The handlers of the capability modules (ADR 0025): one file per module, one export per capability, importing nothing. |
+| [gen/](gen/README.md) | Modules generated from the registry for the browser and Node alike: the compiled output checks of the public tools and the module that composes their handlers. |
+
 | File | What it is |
 |---|---|
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
@@ -19,6 +24,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 | [gf-keys.js](gf-keys.js) | "Try it with your own keys" (I0097, ADR 0013): the one path of a plan run with Ed25519 keys this browser makes. |
 | [gf-session.js](gf-session.js) | A recorded safety session, minute by minute (parts/session.html). |
 | [gf-sim.js](gf-sim.js) | The simulation pages' Alpine components. |
+| [gf-table.js](gf-table.js) | The one table of the site (parts/table.html, rule project.tables-are-one-component). |
 | [gf-tools.js](gf-tools.js) | The public tools (rule project.public-data-has-an-api). |
 | [gf-wasm.js](gf-wasm.js) | The Rust engine as a function, from the bytes of gf_wasm.wasm (crates/gf-wasm, raw C ABI. |
 | [gf-webmcp.js](gf-webmcp.js) | The site's tools in the browser: fetched once, run by gf-tools.js, and offered to the browser's agent where it has WebMCP (window.toolManager, the WebMCP draft of 2026-12-16). |

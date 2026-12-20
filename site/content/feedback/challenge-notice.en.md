@@ -21,7 +21,7 @@ lang = "en"
 lead = "A challenge is a calm question with a deadline. It accuses no one, frightens no one and sets nothing off by itself."
 motives = ["You need to know that the plan is waiting for your answer, and exactly until when.", "An answer should belong to one single challenge, so that nobody can capture it and use it again."]
 og_alt = "Challenge notice: the plan asks whether you are well – A Grand Finale card picturing the made-up people the page is for: At the start of a cycle the plan sends you a fresh challenge with a deadline…"
-og_image = "social/en/feedback-challenge-notice.jpg"
+og_image = "social/en/feedback-challenge-notice.png"
 path = "en/feedback/challenge-notice/"
 position = [1, 10]
 readers = ["everyone"]
@@ -119,7 +119,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

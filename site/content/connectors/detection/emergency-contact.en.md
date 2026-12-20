@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 og_alt = "An emergency contact in your family reports what they know – A Grand Finale card picturing the made-up people the page is for: Documented. A family member you named as emergency contact can sign what…"
-og_image = "social/en/connector-emergency-contact.jpg"
+og_image = "social/en/connector-emergency-contact.png"
 path = "en/connectors/detection/emergency-contact/"
 readers = ["family-friends", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 role = "attestation"
@@ -83,29 +83,29 @@ q = "Should it be the person I live with?"
 body = """
 You already have an emergency contact, perhaps several. You write one on the form at a new job, on a child's application for summer camp, on the papers before an operation. Mostly you put down the same name, and that person never hears about it. It works, because nothing is asked of them. One day their phone may ring, that is all.
 
-In the [plan](/grand-finale/en/glossary/#plan) it is the other way round. Here the plan asks and your person answers, with a key of their own at that. A box on a form becomes a task. So sit down with them and tell them all of it: that in an ordinary week they will hear nothing about you, and that if you did not answer within your [window](/grand-finale/en/glossary/#window), they would get a question and a few days to reply.
+In the [plan](/en/glossary/#plan) it is the other way round. Here the plan asks and your person answers, with a key of their own at that. A box on a form becomes a task. So sit down with them and tell them all of it: that in an ordinary week they will hear nothing about you, and that if you did not answer within your [window](/en/glossary/#window), they would get a question and a few days to reply.
 
-What such a day looks like when it is calm can be seen with Lenka. Her [sister Klára is in the mountains](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/) and has missed a check-in. Lenka simply rings, gets through and signs it. She need not explain anything or call anybody together. Above all, she need not reveal anything about Klára, for the plan asks only whether the two have talked."""
+What such a day looks like when it is calm can be seen with Lenka. Her [sister Klára is in the mountains](/en/use-cases/a-trusted-person-gets-in-touch/) and has missed a check-in. Lenka simply rings, gets through and signs it. She need not explain anything or call anybody together. Above all, she need not reveal anything about Klára, for the plan asks only whether the two have talked."""
 id = "article-day"
 title = "The box you fill in without thinking"
 
 [[extra.article.sections]]
 body = """
-You choose a [friend](/grand-finale/en/glossary/#friend) for the plan by how well they can look for you. With an emergency contact something else decides: will they hear about it by themselves, without looking? The sister whose number is in your wallet will know about a broken leg before the plan does. The friend you write to every day may learn of it much later, because no stranger is going to ring him.
+You choose a [friend](/en/glossary/#friend) for the plan by how well they can look for you. With an emergency contact something else decides: will they hear about it by themselves, without looking? The sister whose number is in your wallet will know about a broken leg before the plan does. The friend you write to every day may learn of it much later, because no stranger is going to ring him.
 
 So do not look for the closest person but for the one the news will really flow to. Sometimes it is your partner, sometimes your mum, sometimes the flatmate who opens the door. Besides, a hospital need not tell everything to everybody. It depends on whom you name yourself, and on the rules of the place you are in.
 
-The price lies in the closeness. Such a person often lives with you, goes on holiday with you and sometimes stands to inherit something. So add [friends who search by other routes](/grand-finale/en/connectors/detection/trusted-friend-attestation/). And mind the similar name: [emergency escalation](/grand-finale/en/connectors/release/emergency-escalation/) goes the opposite way. There the plan writes your person a plea, here it expects a signature from them."""
+The price lies in the closeness. Such a person often lives with you, goes on holiday with you and sometimes stands to inherit something. So add [friends who search by other routes](/en/connectors/detection/trusted-friend-attestation/). And mind the similar name: [emergency escalation](/en/connectors/release/emergency-escalation/) goes the opposite way. There the plan writes your person a plea, here it expects a signature from them."""
 id = "article-choose"
 title = "Whom would they ring if you could not speak?"
 
 [[extra.article.sections]]
 body = """
-The hospital rings your sister: we have him here, he is in surgery, he cannot talk. A little later the plan's request comes, asking whether she reached you. She is honest. She has neither spoken to you nor seen you, so she signs that she did not. But that signature counts among those that [move the plan towards a handover](/grand-finale/en/feedback/quorum-reached/). The one person who knows there is no reason to press on has just helped to do the opposite.
+The hospital rings your sister: we have him here, he is in surgery, he cannot talk. A little later the plan's request comes, asking whether she reached you. She is honest. She has neither spoken to you nor seen you, so she signs that she did not. But that signature counts among those that [move the plan towards a handover](/en/feedback/quorum-reached/). The one person who knows there is no reason to press on has just helped to do the opposite.
 
-Today's simulation knows only two answers, reached and not reached. It has no place for "he is in hospital". So agree that at such a moment your sister signs nothing, rings the other friends in the plan so that they wait too, and comes. Without that call they may sign "not reached", and in the sample plan two signatures are enough without hers. As soon as she sees you herself, she may truthfully [confirm that she reached you](/grand-finale/en/actions/attest-contact/), and the [cycle](/grand-finale/en/glossary/#cycle) ends.
+Today's simulation knows only two answers, reached and not reached. It has no place for "he is in hospital". So agree that at such a moment your sister signs nothing, rings the other friends in the plan so that they wait too, and comes. Without that call they may sign "not reached", and in the sample plan two signatures are enough without hers. As soon as she sees you herself, she may truthfully [confirm that she reached you](/en/actions/attest-contact/), and the [cycle](/en/glossary/#cycle) ends.
 
-She has to manage it before the friends' window closes, though, which in the sample plan takes 3 days. If she has already signed that she did not, she should still sign the truth now: that does not close the cycle, but the plan sees the contradiction and stops, so nothing is handed over. After that her signature changes nothing and only you are left. So let her bring you your phone. The code from the check-in is enough [right up to the end of the hold](/grand-finale/en/topics/when-you-can-stop-it/), even if you should have sent it long ago. Tell her the part about not signing now. Nobody will think of it in a waiting room."""
+She has to manage it before the friends' window closes, though, which in the sample plan takes 3 days. If she has already signed that she did not, she should still sign the truth now: that does not close the cycle, but the plan sees the contradiction and stops, so nothing is handed over. After that her signature changes nothing and only you are left. So let her bring you your phone. The code from the check-in is enough [right up to the end of the hold](/en/topics/when-you-can-stop-it/), even if you should have sent it long ago. Tell her the part about not signing now. Nobody will think of it in a waiting room."""
 id = "article-trouble"
 title = "They know the most and sign the wrong thing"
 
@@ -115,7 +115,7 @@ This version sends nothing to anybody, it is only a simulation. But the most use
 
 Then try your locked phone. Most can show an emergency contact without being unlocked, only somebody has to fill it in first. Hand the phone to a friend and ask them to find the number. If they cannot, an ambulance crew will not find it either. And remind everyone at home that after an accident you ring [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112), first, or the local one outside Europe, and the family after that.
 
-Finally, watch together [the signature with which Ana closes the cycle](/grand-finale/en/simulate/friend-confirmation/). Ask your person what they would do if they knew about you but had not talked to you yet. If they answer "I'd sign no", you have just found the most important thing to agree on. More questions about this role are on the page about [what a plan wants from a friend](/grand-finale/en/for/family-and-friends/)."""
+Finally, watch together [the signature with which Ana closes the cycle](/en/simulate/friend-confirmation/). Ask your person what they would do if they knew about you but had not talked to you yet. If they answer "I'd sign no", you have just found the most important thing to agree on. More questions about this role are on the page about [what a plan wants from a friend](/en/for/family-and-friends/)."""
 id = "article-today"
 title = "A card, a locked screen and one sentence"
 
@@ -153,6 +153,10 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
 og_alt = "A final GitHub release of your project, prepared in advance – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a release you prepared and reviewed: the…"
-og_image = "social/en/connector-github-release.jpg"
+og_image = "social/en/connector-github-release.png"
 path = "en/connectors/release/github-release-publication/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -82,24 +82,24 @@ a = "Not necessarily by itself. A registry is another place with rights of its o
 q = "Will the release get to people who install from a package registry too?"
 
 [[extra.article.questions]]
-a = "No. When you write them you will not know the reason, and readers would take your guess for news. The plan does not know it either, only that [enough people could not get hold of you](/grand-finale/en/feedback/quorum-reached/). Write what will be true in any case: what to expect of the project and what not to."
+a = "No. When you write them you will not know the reason, and readers would take your guess for news. The plan does not know it either, only that [enough people could not get hold of you](/en/feedback/quorum-reached/). Write what will be true in any case: what to expect of the project and what not to."
 q = "Should the notes explain why I am not responding?"
 
 [[extra.article.sections]]
 body = """
 When Eva publishes a new version, she goes nowhere that evening. She knows the first reports come early. Once the map conversion gets stuck on an old system, another time a file is missing from the package. She fixes it or withdraws the release, and most people notice nothing. This watch is part of a release, although nobody describes it anywhere.
 
-A release from the [plan](/grand-finale/en/glossary/#plan) would go out without it. The program would get to hundreds of people at the very moment when there is nobody to answer their reports. It overwrites somebody's working files, and they write into the void. Those who have automated the installation learn of the new version only when something stops working. Deleting the release does not help them, on their computer it is already installed.
+A release from the [plan](/en/glossary/#plan) would go out without it. The program would get to hundreds of people at the very moment when there is nobody to answer their reports. It overwrites somebody's working files, and they write into the void. Those who have automated the installation learn of the new version only when something stops working. Deleting the release does not help them, on their computer it is already installed.
 
-So only what has already survived such a watch belongs in the plan. The best candidate is a version people have been using for some time, with a new message. The worst is one into which Eva put, at the last moment, everything she had not got round to. What kind of trial is worth repeating is described in the lesson on [practising a plan beforehand](/grand-finale/en/academy/rehearse-and-review/)."""
+So only what has already survived such a watch belongs in the plan. The best candidate is a version people have been using for some time, with a new message. The worst is one into which Eva put, at the last moment, everything she had not got round to. What kind of trial is worth repeating is described in the lesson on [practising a plan beforehand](/en/academy/rehearse-and-review/)."""
 id = "article-day"
 title = "The evening Eva stays at her computer"
 
 [[extra.article.sections]]
 body = """
-A release can do two things at once, and often only one is needed. If you want to tell users that Marek has taken the project over, you need no new files to download for that. The [project's page](/grand-finale/en/connectors/release/github-pages-publication/) or a sentence in the repository's description will do. It can be read by somebody who knows nothing of releases, and it makes nothing run on anyone's computer.
+A release can do two things at once, and often only one is needed. If you want to tell users that Marek has taken the project over, you need no new files to download for that. The [project's page](/en/connectors/release/github-pages-publication/) or a sentence in the repository's description will do. It can be read by somebody who knows nothing of releases, and it makes nothing run on anyone's computer.
 
-Release a program only if it holds a fix people cannot do without. Even then, ask why a plan should do it. Marek can be given [access to the repository](/grand-finale/en/connectors/release/collaborator-access-grant/), publish the fixes himself and stay around when something goes wrong. He has eyes, the plan has none.
+Release a program only if it holds a fix people cannot do without. Even then, ask why a plan should do it. Marek can be given [access to the repository](/en/connectors/release/collaborator-access-grant/), publish the fixes himself and stay around when something goes wrong. He has eyes, the plan has none.
 
 One case speaks for the plan: there is nobody else, and the finished version would otherwise never come out. But then the cheapest thing is to release it now. A fix lying in a plan helps nobody in the meantime. And while Eva is around, she can still repair by herself whatever goes wrong with the release."""
 id = "article-choose"
@@ -111,17 +111,17 @@ Eva puts version 3.0 into the plan. She keeps checking in, the project is alive,
 
 The fingerprint check does not prevent it. It makes sure the files have not changed since the signature, not that they are still good. A library in use ages just as quietly when a hole is found in it. A prepared release is exactly as safe as on the day it was made.
 
-One habit helps: open the plan on the same day as you publish something new. Either throw the old version out, or replace it and [sign the plan again](/grand-finale/en/rules/authorized-revision/). If you forget, all that is left is a [stand-down during the hold](/grand-finale/en/actions/stand-down/)."""
+One habit helps: open the plan on the same day as you publish something new. Either throw the old version out, or replace it and [sign the plan again](/en/rules/authorized-revision/). If you forget, all that is left is a [stand-down during the hold](/en/actions/stand-down/)."""
 id = "article-trouble"
 title = "Version 3.0 comes out after version 3.1"
 
 [[extra.article.sections]]
 body = """
-This version publishes no release and does not even simulate one. In the sample run [Petra stops a handover during the hold](/grand-finale/en/simulate/confidential-bundle-release/), and that is a move Eva could use: stopping something that is all set to go out.
+This version publishes no release and does not even simulate one. In the sample run [Petra stops a handover during the hold](/en/simulate/confidential-bundle-release/), and that is a move Eva could use: stopping something that is all set to go out.
 
 The release itself you can prepare today. GitHub can save a release as a draft. The public does not see it, people with write access to the repository do. Upload the files there. Then send them with the notes to someone who does not know the project, to install by the notes alone. They cannot see the draft itself, and do not give them write access for a trial. Tell them nothing. The point where they first ask is the sentence missing from your notes.
 
-Then read the notes with the eyes of somebody who relies on the tool. They need to know what works, what nobody has promised to fix any more, and where to ask. Write about Marek only what he has agreed to. A takeover that Marek learns of from a release is no handover. What to go through with him is covered on the page for [project maintainers](/grand-finale/en/for/maintainers-and-founders/)."""
+Then read the notes with the eyes of somebody who relies on the tool. They need to know what works, what nobody has promised to fix any more, and where to ask. Write about Marek only what he has agreed to. A takeover that Marek learns of from a release is no handover. What to go through with him is covered on the page for [project maintainers](/en/for/maintainers-and-founders/)."""
 id = "article-today"
 title = "A draft installed by a stranger"
 
@@ -131,6 +131,10 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

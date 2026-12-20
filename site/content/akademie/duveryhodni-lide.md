@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "cs"
 minutes = 5
 og_alt = "Co mohou potvrdit lidé, kterým věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí…"
-og_image = "social/cs/lesson-trusted-people.jpg"
+og_image = "social/cs/lesson-trusted-people.png"
 path = "akademie/duveryhodni-lide/"
 prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je strojová shoda svědectvím?"
 readers = ["family-friends", "journalists"]
@@ -176,21 +176,21 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
 [[extra.guide.items]]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.guide.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 

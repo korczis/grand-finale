@@ -22,7 +22,7 @@ lang = "en"
 lead = "Every cycle has a clear, named end. The message about it says only what the plan actually knows. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["You want to know that the cycle is behind you and nothing from it is left hanging.", "Friends who were trying to reach you need to know they can stop."]
 og_alt = "Cycle closed: how it ended and what comes next – A Grand Finale card picturing the made-up people the page is for: At the end of a cycle the plan says how it ended (confirmed, missed or stood down)…"
-og_image = "social/en/feedback-cycle-closed.jpg"
+og_image = "social/en/feedback-cycle-closed.png"
 path = "en/feedback/cycle-closed/"
 position = [3, 10]
 readers = ["everyone"]
@@ -178,14 +178,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

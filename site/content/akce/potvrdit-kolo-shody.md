@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Než se cokoli stane, musí se na stejném pohledu shodnout několik nezávislých koordinátorů. Každý to potvrzuje vlastním podpisem."
 motives = ["Jeden koordinátor se může mýlit, být rozbitý nebo podvržený; shoda několika nezávislých koordinátorů tohle riziko snižuje.", "Koordinátor chce podepsat jen to, co sám viděl, a nic víc."]
 og_alt = "Potvrdit kolo shody: koordinátor podepíše, co vidí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a…"
-og_image = "social/cs/actions-acknowledge-round.jpg"
+og_image = "social/cs/actions-acknowledge-round.png"
 path = "akce/potvrdit-kolo-shody/"
 position = [4, 10]
 readers = ["everyone"]
@@ -111,7 +111,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 

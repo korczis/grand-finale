@@ -7,6 +7,10 @@ command -v majordomus >/dev/null 2>&1 || { echo "pre-commit: majordomus is requi
 git diff --cached --check || exit $?
 MAJORDOMUS_DOCTOR_CONTEXT=commit majordomus doctor || exit $?
 node scripts/readme-index.mjs --check --index || exit $?
+# The compiled output checks of the public tools (I0471), when the registry or the compiler changes.
+if git diff --cached --name-only | grep -qE '^(registry/tools\.toml|registry/capabilities|scripts/tool-outputs\.mjs|site/static/js/gen/)'; then
+  node scripts/tool-outputs.mjs --check || exit $?
+fi
 # Every page's front matter, as staged, when a page or the schema is part of the commit.
 if git diff --cached --name-only | grep -qE '^site/(content/|front-matter\.schema\.json$)|^scripts/front-matter'; then
   node scripts/front-matter.mjs --index || exit $?

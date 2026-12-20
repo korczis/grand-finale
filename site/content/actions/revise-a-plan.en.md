@@ -21,7 +21,7 @@ lang = "en"
 lead = "Life changes and so does the plan. Only you may revise it, and you must sign every new version."
 motives = ["You moved or have new friends, and want the plan to match reality.", "After living through one cycle, you want a longer window or a more cautious rule."]
 og_alt = "Revise a plan: every change needs your new signature – A Grand Finale card picturing the made-up people the page is for: You can change your plan at any time, but every change of content invalidates…"
-og_image = "social/en/actions-revise-plan.jpg"
+og_image = "social/en/actions-revise-plan.png"
 path = "en/actions/revise-a-plan/"
 position = [8, 10]
 readers = ["everyone"]
@@ -234,14 +234,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

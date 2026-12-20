@@ -13,18 +13,18 @@ cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.jso
 connectors_release = []
 editor = "en/simulate/"
 id = "regular-check-in"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, a 7-day [window](/grand-finale/en/glossary/#window)", "A reply bound to the [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle) and challenge"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, a 7-day [window](/en/glossary/#window)", "A reply bound to the [plan](/en/glossary/#plan), [cycle](/en/glossary/#cycle) and challenge"]
 kind = "use_case"
 lang = "en"
 og_alt = "A regular check-in: you answer and nothing happens – A Grand Finale card picturing the made-up people the page is for: The most common path: the plan sends a challenge, you answer with a code or a…"
-og_image = "social/en/use-case-regular-check-in.jpg"
-outcome = "The window ends confirmed, the [cycle closes](/grand-finale/en/glossary/#complete), the [friends](/grand-finale/en/glossary/#friend) hear nothing and nothing is sent."
+og_image = "social/en/use-case-regular-check-in.png"
+outcome = "The window ends confirmed, the [cycle closes](/en/glossary/#complete), the [friends](/en/glossary/#friend) hear nothing and nothing is sent."
 path = "en/use-cases/regular-check-in/"
 readers = ["living-alone", "walking-home"]
 recipients = "Nobody receives anything; neither friends nor recipients learn about the cycle."
 sim_path = "en/simulate/regular-check-in/"
 situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
-table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent.", ["The cycle closes calmly"]], ["Exception", "A reply to an old challenge", "Not counted; the window keeps running", ["The cycle keeps running"]], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running", ["The cycle keeps running"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "A regular check-in: you answer and nothing happens · Grand Finale"
 view = "story"
@@ -108,11 +108,11 @@ path = "en/use-cases/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.article.questions]]
-a = "Nothing goes wrong. In the sample plan the first valid answer closes the cycle and the second changes nothing. It does not buy you extra quiet and does not count towards the next check-in. How each of them is judged is described under [evidence verification](/grand-finale/en/features/evidence-verification/)."
+a = "Nothing goes wrong. In the sample plan the first valid answer closes the cycle and the second changes nothing. It does not buy you extra quiet and does not count towards the next check-in. How each of them is judged is described under [evidence verification](/en/features/evidence-verification/)."
 q = "What if I answer by two ways at once?"
 
 [[extra.article.questions]]
-a = "No. Only an answer to the check-in that is running now counts. What happens when Klára tries to settle the next cycle beforehand is shown by her [stand-down signed before a hike](/grand-finale/en/use-cases/planned-absence/). If you will be away longer, you need a longer window."
+a = "No. Only an answer to the check-in that is running now counts. What happens when Klára tries to settle the next cycle beforehand is shown by her [stand-down signed before a hike](/en/use-cases/planned-absence/). If you will be away longer, you need a longer window."
 q = "Can I answer in advance, before I leave?"
 
 [[extra.article.questions]]
@@ -124,64 +124,64 @@ a = "Because every extra check-in is also an extra chance to forget one. Anyone 
 q = "Why does the plan not ask more often, when answering is so easy?"
 
 [[extra.article.questions]]
-a = "Only when that person lacks your key or the right code. Such attempts end in a refusal, as you will see with the [answers forged in Petra's name](/grand-finale/en/use-cases/forged-replies/). Whoever holds your unlocked phone sends a valid answer, and the plan takes it as yours. So it pays to guard the phone more than the plan itself."
+a = "Only when that person lacks your key or the right code. Such attempts end in a refusal, as you will see with the [answers forged in Petra's name](/en/use-cases/forged-replies/). Whoever holds your unlocked phone sends a valid answer, and the plan takes it as yours. So it pays to guard the phone more than the plan itself."
 q = "Can the plan tell that someone else answered for me?"
 
 [[extra.article.sections]]
 body = """
 A single moment decides this run: the one in which the plan receives Klára's signed commit. The window ends there and then. The plan does not wait for all 7 days to pass, and it keeps nothing back for later. From that moment the cycle is finished.
 
-It looks like a trifle. Yet everything about a plan that might trouble you lies beyond a window that ended without an answer. The question to friends, the agreement of the nodes, the [hold](/grand-finale/en/glossary/#hold), the handover. Klára never came near that door. If the other [scenarios](/grand-finale/en/glossary/#scenario) seem complicated, start here. Each of them tells what happens when this one answer is missing.
+It looks like a trifle. Yet everything about a plan that might trouble you lies beyond a window that ended without an answer. The question to friends, the agreement of the nodes, the [hold](/en/glossary/#hold), the handover. Klára never came near that door. If the other [scenarios](/en/glossary/#scenario) seem complicated, start here. Each of them tells what happens when this one answer is missing.
 
-What does not happen after the answer matters just as much. Nobody awards Klára points for being reliable. Once the cycle closes, the plan keeps no store of trust and starts from nothing next time. Even if she answered faithfully for years, the sample rule would judge one missed window as strictly as a newcomer's. So it makes sense to know what exactly makes an answer valid. You can try that in a short [lesson on answering on purpose](/grand-finale/en/academy/deliberate-check-ins/)."""
+What does not happen after the answer matters just as much. Nobody awards Klára points for being reliable. Once the cycle closes, the plan keeps no store of trust and starts from nothing next time. Even if she answered faithfully for years, the sample rule would judge one missed window as strictly as a newcomer's. So it makes sense to know what exactly makes an answer valid. You can try that in a short [lesson on answering on purpose](/en/academy/deliberate-check-ins/)."""
 id = "article-point"
 title = "The door that stayed shut"
 
 [[extra.article.sections]]
 body = """
-In the first cycle it checked the signature and what the signature was for. It had to be Klára's, and it had to belong to this check-in and no other. This is called [binding the evidence to the check-in](/grand-finale/en/rules/evidence-binding/). The plan needed nothing more to close.
+In the first cycle it checked the signature and what the signature was for. It had to be Klára's, and it had to belong to this check-in and no other. This is called [binding the evidence to the check-in](/en/rules/evidence-binding/). The plan needed nothing more to close.
 
 Notice what the record lacks. There is not one report on whether e-mail, SMS or the repository was working. That is no oversight. The plan cares about the state of the ways only when it has to judge a silence. Once an answer is in, there is nothing to judge.
 
 The second time Klára replied with the code from the text message, and the result was the same, though it means something else. A signature says that someone with her key answered. A code says that someone who read her message answered. The plan takes the first valid answer, whichever way it comes. So it is exactly as strict as the least protected of its ways.
 
-Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](/grand-finale/en/features/regular-check-ins/) goes by the start of the cycle, not by when you answered."""
+Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](/en/features/regular-check-ins/) goes by the start of the cycle, not by when you answered."""
 id = "article-reasons"
 title = "What the plan checked, and what it never asked"
 
 [[extra.article.sections]]
 body = """
-Ana, Ben and Cyril saw nothing of either cycle, not even that a check-in had gone out. For Klára that is good, nobody is watching her. For them there is a catch. If the plan were ever [paused](/grand-finale/en/feedback/plan-paused/) later on, it would look exactly the same from where they stand. So the plan's silence does not tell them that Klára is fine, nor even that the plan is running. Let them ask her.
+Ana, Ben and Cyril saw nothing of either cycle, not even that a check-in had gone out. For Klára that is good, nobody is watching her. For them there is a catch. If the plan were ever [paused](/en/feedback/plan-paused/) later on, it would look exactly the same from where they stand. So the plan's silence does not tell them that Klára is fine, nor even that the plan is running. Let them ask her.
 
 The editor and the lawyer, who might one day be given her material, know of none of this. The nodes were never called at all.
 
-And Klára? She should notice one thing: sending an answer and having it accepted are not the same. In a finished plan a [confirmation receipt](/grand-finale/en/feedback/confirmation-receipt/) tells her so, along with when the next cycle begins. Until you have it, treat your answer as merely sent. Today you can read the same in the record of the simulation.
+And Klára? She should notice one thing: sending an answer and having it accepted are not the same. In a finished plan a [confirmation receipt](/en/feedback/confirmation-receipt/) tells her so, along with when the next cycle begins. Until you have it, treat your answer as merely sent. Today you can read the same in the record of the simulation.
 
-Whoever can open the record sees the most. The contents of Klára's mail are not in it. But the time of each answer is, and the way it came. One cycle tells you nothing; over a longer time a habit shows: when she answers from the computer and when from her phone. If somebody else hosts your plan, they read that too. The page about the [operator](/grand-finale/en/people/operator/) says what they may and may not do."""
+Whoever can open the record sees the most. The contents of Klára's mail are not in it. But the time of each answer is, and the way it came. One cycle tells you nothing; over a longer time a habit shows: when she answers from the computer and when from her phone. If somebody else hosts your plan, they read that too. The page about the [operator](/en/people/operator/) says what they may and may not do."""
 id = "article-seen"
 title = "A healthy plan and a stopped one are equally quiet"
 
 [[extra.article.sections]]
 body = """
-The smallest change that would turn this run round is not obvious. Klára would put a commit in the repository as on any other day, and the answer to the check-in would be missing from it. On the repository's page it would look almost the same. The plan would note it as ordinary traffic and go on waiting. How that ends when nothing better comes is shown by Tomáš and his [week full of activity without an answer](/grand-finale/en/use-cases/activity-is-not-proof/).
+The smallest change that would turn this run round is not obvious. Klára would put a commit in the repository as on any other day, and the answer to the check-in would be missing from it. On the repository's page it would look almost the same. The plan would note it as ordinary traffic and go on waiting. How that ends when nothing better comes is shown by Tomáš and his [week full of activity without an answer](/en/use-cases/activity-is-not-proof/).
 
-You can also slip with a good answer in your hand. Two messages from the plan sit in the phone, and Klára replies with the code from the lower one, the old one. The plan refuses it, because it belongs to a cycle already closed, and the window runs on. Nothing is spoilt as long as she notices. She finds the reason in the [explanation of the refusal](/grand-finale/en/feedback/refusal-explained/) and has time to answer again.
+You can also slip with a good answer in your hand. Two messages from the plan sit in the phone, and Klára replies with the code from the lower one, the old one. The plan refuses it, because it belongs to a cycle already closed, and the window runs on. Nothing is spoilt as long as she notices. She finds the reason in the [explanation of the refusal](/en/feedback/refusal-explained/) and has time to answer again.
 
-Another change is time. The same answer sent after the window had ended would close the cycle too, but by then the plan would have written to her friends. That does happen to Klára once, in the scenario where her [answer comes a day after the deadline](/grand-finale/en/use-cases/late-reply/).
+Another change is time. The same answer sent after the window had ended would close the cycle too, but by then the plan would have written to her friends. That does happen to Klára once, in the scenario where her [answer comes a day after the deadline](/en/use-cases/late-reply/).
 
-And if she had not answered at all? Then it would be up to people. It would be enough for one of the three to get her on the phone and sign it. That is how [a friend closes the cycle](/grand-finale/en/use-cases/friend-confirmation/). The ending is just as calm, only more people know about it."""
+And if she had not answered at all? Then it would be up to people. It would be enough for one of the three to get her on the phone and sign it. That is how [a friend closes the cycle](/en/use-cases/friend-confirmation/). The ending is just as calm, only more people know about it."""
 id = "article-otherwise"
 title = "The same commit, without the signed answer"
 
 [[extra.article.sections]]
 body = """
-The sample plan is content with one answer by any of the ways. It can also be set to want [confirmation](/grand-finale/en/glossary/#confirmation) by two. Someone who reads only your text messages could not imitate you then. You pay for it when you lose your phone and cannot get to your mail either: you send the signature but not the code, the window ends unconfirmed and the plan asks your friends, although you did answer. For most people a single answer and a well-kept phone make more sense.
+The sample plan is content with one answer by any of the ways. It can also be set to want [confirmation](/en/glossary/#confirmation) by two. Someone who reads only your text messages could not imitate you then. You pay for it when you lose your phone and cannot get to your mail either: you send the signature but not the code, the window ends unconfirmed and the plan asks your friends, although you did answer. For most people a single answer and a well-kept phone make more sense.
 
-The weakest spot tends to be absurdly ordinary. A phone lies face up, a message lights the screen and the code can be read without unlocking it. Before you worry about keys, turn the previews off. What this way can and cannot do is covered under [answering with the code from a text message](/grand-finale/en/connectors/detection/sms-check-in/).
+The weakest spot tends to be absurdly ordinary. A phone lies face up, a message lights the screen and the code can be read without unlocking it. Before you worry about keys, turn the previews off. What this way can and cannot do is covered under [answering with the code from a text message](/en/connectors/detection/sms-check-in/).
 
-The second temptation is to write a script for your answers. The signature would fit, so would the code, and the [deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/) would be gone. The plan would not notice. Every 14 days it would faithfully write down a valid answer, and all it could vouch for would be your script.
+The second temptation is to write a script for your answers. The signature would fit, so would the code, and the [deliberate confirmation](/en/rules/deliberate-confirmation/) would be gone. The plan would not notice. Every 14 days it would faithfully write down a valid answer, and all it could vouch for would be your script.
 
-This version only simulates everything and will send you no check-in. That makes it all the easier to [play both of Klára's cycles](/grand-finale/en/simulate/regular-check-in/) and think through what answering before the window ends would mean in your own week."""
+This version only simulates everything and will send you no check-in. That makes it all the easier to [play both of Klára's cycles](/en/simulate/regular-check-in/) and think through what answering before the window ends would mean in your own week."""
 id = "article-yours"
 title = "One answer or two?"
 
@@ -440,6 +440,151 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the principal receives a challenge by e-mail, sms and in a git repository and answers within the window with a signed commit or the challenge code."
+text = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."
+text = "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a reply to an old challenge"
+text = "A reply to an old challenge"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not counted; the window keeps running"
+text = "Not counted; the window keeps running"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle keeps running"
+text = "The cycle keeps running"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only activity (a commit without the challenge signature)"
+text = "Only activity (a commit without the challenge signature)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "confirms nothing; the window keeps running"
+text = "Confirms nothing; the window keeps running"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle keeps running"
+text = "The cycle keeps running"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."

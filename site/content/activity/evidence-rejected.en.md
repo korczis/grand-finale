@@ -21,7 +21,7 @@ lang = "en"
 lead = "Rejected evidence does not vanish. The plan records it with the reason, so you can see what tried to enter the decision and why it failed."
 motives = ["Anyone abusing the plan would try to slip in an old, foreign or altered answer; every such attempt must be visible.", "When you read the trace afterwards, you want to know not only what counted but also what did not, and why."]
 og_alt = "Evidence rejected: an entry the plan does not count – A Grand Finale card picturing the made-up people the page is for: An answer for another cycle, someone else's signature, a damaged entry or one…"
-og_image = "social/en/activity-evidence-rejected.jpg"
+og_image = "social/en/activity-evidence-rejected.png"
 path = "en/activity/evidence-rejected/"
 position = [12, 12]
 readers = ["everyone"]
@@ -127,14 +127,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [[extra.related.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
@@ -235,11 +235,19 @@ id = "evidence.duplicate"
 label = "Duplicate entry counted once"
 
 [[extra.trace]]
+id = "evidence.ignored.cycle_not_open"
+label = "Came for a cycle that is not open: changes nothing"
+
+[[extra.trace]]
+id = "evidence.ignored.step_not_open"
+label = "Came when its step was not open: changes nothing"
+
+[[extra.trace]]
 id = "evidence.rejected."
 label = "Evidence rejected"
 +++
 Every entry in the log has to fit: belong to this plan, cycle, purpose and challenge, come on a channel the challenge went to, carry the right signature or code, and come from someone who holds that role in the plan. Whatever does not fit, the trace records as rejected evidence with a short reason code, such as another cycle, another one-time value, or an invalid signature.
 
-The plan also checks the log itself. Every entry gets its position and receive time on arrival, never from the sender. An entry with no valid time, a position out of order, or a time earlier than the entry before it is rejected. The very same entry a second time is not counted again; it is only recorded as a duplicate.
+The plan also checks the log itself. Every entry gets its position and receive time on arrival, never from the sender. An entry with no valid time, a position out of order, or a time earlier than the entry before it is rejected. The very same entry a second time is not counted again; it is only recorded as a duplicate. An answer that arrives before its cycle opens changes nothing; the same answer sent again in time counts.
 
 A rejected entry confirms nothing and sets nothing off. It can hold progress back, though: a coordinator's acknowledgment of another log position fails the round, and a friend's conflicting attestation leaves the quorum undecided. The plan does remember how many entries a window rejected, and your cautious rule can read that count.

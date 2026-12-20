@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Mlčení něco znamená, jen když víš, že výzva mohla dojít a odpověď se mohla vrátit. Přesně to dokládá záznam o stavu kanálu."
 motives = ["Provozovatel chce, aby výpadek jeho kanálu nikdy nevypadal jako mlčení autora plánu.", "Autor plánu chce mít jistotu, že rozbitý telefon nebo spadlý server nic nespustí."]
 og_alt = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak…"
-og_image = "social/cs/actions-report-channel-health.jpg"
+og_image = "social/cs/actions-report-channel-health.png"
 path = "akce/nahlasit-stav-kanalu/"
 position = [10, 10]
 readers = ["everyone"]
@@ -181,7 +181,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 

@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
 og_alt = "Zvukový nebo video vzkaz pro blízké na později – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho…"
-og_image = "social/cs/connector-personal-recording.jpg"
+og_image = "social/cs/connector-personal-recording.png"
 path = "konektory/predani/osobni-nahravka/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
@@ -90,17 +90,17 @@ Jana zkouší ukolébavku nahrát v kuchyni, když už je klid. Na prvním pokus
 
 Na začátek řekne, pro koho vzkaz je a který je rok. Zní to úředně, ale soubor se časem přejmenuje, zkopíruje, přestěhuje do jiného telefonu. Hlas si svůj štítek nese s sebou.
 
-Na jaře nahraje novou verzi a do [plánu](/grand-finale/slovnik/#plan) patří jen ta. Tu loňskou ale nemaž, nech ji doma mezi fotkami. Za pár let bude zajímavé poslouchat, jak se změnila Lea i Jana. Co má opravdu čekat a co patří do rodinné krabice už dnes, pomůže rozdělit lekce o [příjemci a možnosti odvolání](/grand-finale/akademie/prijemce-a-kontrola/)."""
+Na jaře nahraje novou verzi a do [plánu](/slovnik/#plan) patří jen ta. Tu loňskou ale nemaž, nech ji doma mezi fotkami. Za pár let bude zajímavé poslouchat, jak se změnila Lea i Jana. Co má opravdu čekat a co patří do rodinné krabice už dnes, pomůže rozdělit lekce o [příjemci a možnosti odvolání](/akademie/prijemce-a-kontrola/)."""
 id = "article-day"
 title = "Ukolébavka s hučící ledničkou"
 
 [[extra.article.sections]]
 body = """
-Někdo nahrávku blízkého člověka nedokáže poslouchat celé měsíce. Někdo nikdy. Proto se před nahráváním zeptej, co by se v takovém případě stalo. Když odpovíš „přišla by o něco důležitého“, nemluv a piš. Číslo smlouvy nebo prosba, ať zavolá tetě, patří na papír nebo mezi [předané dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Jestli odpovíš „nic, je to dárek“, je hlas to pravé.
+Někdo nahrávku blízkého člověka nedokáže poslouchat celé měsíce. Někdo nikdy. Proto se před nahráváním zeptej, co by se v takovém případě stalo. Když odpovíš „přišla by o něco důležitého“, nemluv a piš. Číslo smlouvy nebo prosba, ať zavolá tetě, patří na papír nebo mezi [předané dokumenty](/konektory/predani/predani-soukromych-dokumentu/). Jestli odpovíš „nic, je to dárek“, je hlas to pravé.
 
-[Osobní dopis](/grand-finale/konektory/predani/osobni-dopisy/) stojí uprostřed. Dá se odložit v půlce, přečíst na třikrát a vrátit se k jedné větě. Nahrávka běží svým tempem a posluchač se v ní těžko orientuje. Zato v ní uslyší, jak se při tom směješ. Nic ti nebrání udělat obojí: slova napsat a zazpívat jen písničku.
+[Osobní dopis](/konektory/predani/osobni-dopisy/) stojí uprostřed. Dá se odložit v půlce, přečíst na třikrát a vrátit se k jedné větě. Nahrávka běží svým tempem a posluchač se v ní těžko orientuje. Zato v ní uslyší, jak se při tom směješ. Nic ti nebrání udělat obojí: slova napsat a zazpívat jen písničku.
 
-Obraz přidávej, jen když má co ukázat. Video se hodí na ruce: jak babička balí knedlíky, jak se seřizuje staré kolo. U vzkazu z očí do očí bývá tvář spíš navíc, protože se lidé před kamerou hlídají a mluví pak cize. Kdo nerad mluví do telefonu, může vzkaz někomu vyprávět a nechat ho ptát se, rozhovor zní přirozeněji než projev. A záběry z dovolené, kde na nikoho zvlášť nemluvíš, patří k [fotkám a videím](/grand-finale/konektory/predani/predani-fotek-a-videi/)."""
+Obraz přidávej, jen když má co ukázat. Video se hodí na ruce: jak babička balí knedlíky, jak se seřizuje staré kolo. U vzkazu z očí do očí bývá tvář spíš navíc, protože se lidé před kamerou hlídají a mluví pak cize. Kdo nerad mluví do telefonu, může vzkaz někomu vyprávět a nechat ho ptát se, rozhovor zní přirozeněji než projev. A záběry z dovolené, kde na nikoho zvlášť nemluvíš, patří k [fotkám a videím](/konektory/predani/predani-fotek-a-videi/)."""
 id = "article-choose"
 title = "Vadilo by, kdyby si to nikdy nepustila?"
 
@@ -112,17 +112,17 @@ Pojistka je jednoduchá a s technikou nesouvisí. Řekni ještě jednomu dospěl
 
 Druhá potíž je v tom, že se nahrávky nejde na nic zeptat. Věta „jednou pochopíš, proč jsme se tenkrát odstěhovali“ otevře otázku a nechá dítě s ní samotné. Takové věci řekni osobně, nebo vůbec.
 
-A pozor na oznámení předem. Je to druhý krok vedle samotného předání a dnešní plán zvládne v jednom [cyklu](/grand-finale/slovnik/#cycle) jen jeden. Než budou hotové [podmínky pro každý krok zvlášť](/grand-finale/funkce/samostatne-podminky-ucinku/), musíš [příjemce](/grand-finale/lide/prijemce/) připravit ty."""
+A pozor na oznámení předem. Je to druhý krok vedle samotného předání a dnešní plán zvládne v jednom [cyklu](/slovnik/#cycle) jen jeden. Než budou hotové [podmínky pro každý krok zvlášť](/funkce/samostatne-podminky-ucinku/), musíš [příjemce](/lide/prijemce/) připravit ty."""
 id = "article-trouble"
 title = "Vzkaz, který má předat někdo druhý"
 
 [[extra.article.sections]]
 body = """
-Plán zatím žádný hlas nepřevezme ani nepřehraje. V simulaci [putuje k bratrovi vymyšlený archiv](/grand-finale/simulace/predani-digitalniho-archivu/) a nahrávku si místo něj musíš představit. Na nahrávání ale nic čekat nemusí. Vezmi telefon a nahraj dnes to, co doma děláš bez přemýšlení: písničku, pohádku s tvými hlasy, přezdívku psa. Pak popros o totéž někoho staršího z rodiny. Dokud sedíte u jednoho stolu, můžeš se zeptat i na slova, kterým v písničce nerozumíš, a kdo ji doma zpíval první.
+Plán zatím žádný hlas nepřevezme ani nepřehraje. V simulaci [putuje k bratrovi vymyšlený archiv](/simulace/predani-digitalniho-archivu/) a nahrávku si místo něj musíš představit. Na nahrávání ale nic čekat nemusí. Vezmi telefon a nahraj dnes to, co doma děláš bez přemýšlení: písničku, pohádku s tvými hlasy, přezdívku psa. Pak popros o totéž někoho staršího z rodiny. Dokud sedíte u jednoho stolu, můžeš se zeptat i na slova, kterým v písničce nerozumíš, a kdo ji doma zpíval první.
 
 Soubor ulož jako běžný zvuk na dvě místa, která se nepokazí zároveň. Nedávej ho na veřejnou stránku. Z ukázky hlasu se dnes dá vyrobit napodobenina a s tou někdo může zavolat babičce o peníze. Proto si doma domluvte otázku, kterou cizí člověk nezodpoví, a pravidlo, že se v takové chvíli zavěsí a volá zpět na známé číslo.
 
-Jestli přemýšlíš i o tom, co mají tví blízcí dělat, když se ti chvíli nikdo nedovolá, je na to stránka [pro rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/)."""
+Jestli přemýšlíš i o tom, co mají tví blízcí dělat, když se ti chvíli nikdo nedovolá, je na to stránka [pro rodinu a přátele](/pro-koho/rodina-a-pratele/)."""
 id = "article-today"
 title = "Nahraj ji, i když nikam nepůjde"
 
@@ -139,6 +139,19 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0343"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -21,7 +21,7 @@ lang = "en"
 lead = "The effect message describes an intent: what, to whom and on what grounds. In this release nothing goes out to anyone."
 motives = ["You want to see exactly what the plan would do before anything depends on it.", "A recipient should get the reason as well as the file, so they know what the handover means and what it does not."]
 og_alt = "Simulated effect: what would happen, but did not – A Grand Finale card picturing the made-up people the page is for: When every condition holds, the plan records what it would release, to whom and…"
-og_image = "social/en/feedback-effect-simulated.jpg"
+og_image = "social/en/feedback-effect-simulated.png"
 path = "en/feedback/effect-simulated/"
 position = [8, 10]
 readers = ["everyone"]
@@ -127,14 +127,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 

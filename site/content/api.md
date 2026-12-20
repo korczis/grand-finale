@@ -26,7 +26,7 @@ lang = "cs"
 lead = "Co čteš na stránkách, si může přečíst i program. Stejná data, stejná pravidla a stejný simulátor jsou dostupné třemi způsoby: jako soubory JSON, jako nástroje v prohlížeči a jako místní server pro asistenta."
 limit = "Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji."
 og_alt = "API a nástroje pro umělou inteligenci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si…"
-og_image = "social/cs/page-api.jpg"
+og_image = "social/cs/page-api.png"
 path = "api/"
 readers = ["self-hosters", "maintainers-founders"]
 title_tag = "API a nástroje pro umělou inteligenci · Grand Finale"
@@ -254,8 +254,10 @@ title = "Zkouška nanečisto"
 
 [[extra.tools]]
 description = "Vypíše všechny záznamy jednoho druhu (třeba pravidla nebo konektory) s názvem, popisem a adresou stránky."
+id = "gf.catalog.list_entities"
 name = "list_entities"
 title = "Vypsat záznamy"
+version = 1
 
 [extra.tools.example]
 kind = "rules"
@@ -337,8 +339,10 @@ lang = "string"
 
 [[extra.tools]]
 description = "Vrátí celý dokument jednoho záznamu: text jeho stránky, odkazy na související záznamy a adresu stránky v obou jazycích."
+id = "gf.catalog.get_entity"
 name = "get_entity"
 title = "Načíst jeden záznam"
+version = 1
 
 [extra.tools.example]
 id = "hold-and-stand-down"
@@ -432,8 +436,10 @@ lang = "string"
 
 [[extra.tools]]
 description = "Najde záznamy, jejichž název, popis nebo označení obsahuje všechna hledaná slova. Na velikosti písmen a diakritice nezáleží."
+id = "gf.catalog.search_site"
 name = "search_site"
 title = "Hledat"
+version = 1
 
 [extra.tools.example]
 query = "shoda"
@@ -536,8 +542,10 @@ query = "string"
 
 [[extra.tools]]
 description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
+id = "gf.plan.validate_plan"
 name = "validate_plan"
 title = "Zkontrolovat plán"
+version = 1
 
 [extra.tools.example]
 plan = "{}"
@@ -557,8 +565,10 @@ plan = "plan"
 
 [[extra.tools]]
 description = "Přehraje jednu z ukázkových situací skutečným jádrem. Vrátí, jak skončila, co by plán simulovaně udělal, a otisk průběhu, který musí sedět s příkazovou řádkou. Nic se nikam neposílá."
+id = "gf.simulation.simulate_scenario"
 name = "simulate_scenario"
 title = "Přehrát situaci"
+version = 1
 
 [extra.tools.example]
 scenario = "late-confirmation"
@@ -674,8 +684,10 @@ until = "string"
 
 [[extra.tools]]
 description = "Přehraje situaci a krok za krokem řekne běžnými slovy, co se stalo, které pravidlo rozhodlo a kdo ještě mohl zasáhnout. Vysvětlení vydá, jen když otisk průběhu sedí."
+id = "gf.simulation.explain_run"
 name = "explain_run"
 title = "Vysvětlit průběh"
+version = 1
 
 [extra.tools.example]
 scenario = "late-confirmation"
@@ -798,14 +810,16 @@ scenario = "string"
 [extra.words]
 any = "nevybráno"
 call = "Volání (JSON)"
+capability = "Schopnost"
 console = "Vyzkoušej nástroje"
-console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči."
+console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči a každý výsledek se kontroluje proti schématu, které jeho nástroj slibuje; vadný se ukáže jako chyba nástroje, ne jako odpověď."
+contract_version = "verze rozhraní"
 differs = "Otisk průběhu nesedí s tím, který vyšel při sestavení webu."
 endpoints = "Co je v API"
 endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Počty se počítají při sestavení webu."
 entries = "Záznamů"
 example = "Ukázka"
-failed = "Nástroj odmítl:"
+failed = "Nástroj nedal výsledek:"
 full_text = "Text všech stránek v jednom souboru"
 index = "Seznam všech záznamů"
 invalid = "Plán má chyby:"

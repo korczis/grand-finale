@@ -21,7 +21,7 @@ lang = "en"
 lead = "The friends' quorum says nobody reached you. The coordinators' agreement says each of them reads the same log. They are two separate safeguards."
 motives = ["One coordinator can hold a delayed or damaged log; agreement among several independent coordinators catches that.", "Any coordinator can say let us wait, and until agreement is reached that stops progress in the round."]
 og_alt = "A coordinators' round: each confirms the same state – A Grand Finale card picturing the made-up people the page is for: Before an effect comes anywhere near, independent coordinators must confirm in…"
-og_image = "social/en/activity-coordination-round.jpg"
+og_image = "social/en/activity-coordination-round.png"
 path = "en/activity/coordination-round/"
 position = [9, 12]
 readers = ["everyone"]
@@ -229,7 +229,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 

@@ -21,7 +21,7 @@ lang = "en"
 lead = "Everyone who signs anything in the plan needs their own key. Registering it decides whose signature the plan accepts, and for what."
 motives = ["You want the plan to accept signatures only from the people you chose, and nobody else.", "A friend wants to be sure that nobody can sign an attestation in their name."]
 og_alt = "Register a key: who may sign in the plan – A Grand Finale card picturing the made-up people the page is for: You, your friends and the coordinators sign with your own keys. The plan knows only the…"
-og_image = "social/en/actions-register-key.jpg"
+og_image = "social/en/actions-register-key.png"
 path = "en/actions/register-a-key/"
 position = [6, 10]
 readers = ["everyone"]
@@ -154,21 +154,21 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

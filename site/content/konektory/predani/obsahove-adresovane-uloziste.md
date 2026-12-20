@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
 og_alt = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa vzniká…"
-og_image = "social/cs/connector-content-addressed-storage.jpg"
+og_image = "social/cs/connector-content-addressed-storage.png"
 path = "konektory/predani/obsahove-adresovane-uloziste/"
 readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
@@ -91,17 +91,17 @@ Obyčejný odkaz říká, kde věc leží. Adresa v síti, jako je IPFS, říká
 
 V běžném týdnu to má i rub. Řekněme, že Lea najde v hotové zprávě překlep v názvu vesnice. Na webu by ho opravila za chvíli. Tady opravou vznikne jiný obsah, a tedy jiná adresa. Stará verze zůstane všude, kam se dostala. Se zkomoleným názvem se dá žít. S omylem ponechaným jménem svědka už hůř, hlavně tomu svědkovi.
 
-Měřítko je z toho prosté. Patří sem text, který bys nechal vytesat do kamene před domem každého, o kom mluví. Zpráva o porušování práv jím málokdy projde celá. Souhrn často ano, výpovědi ne. Co z citlivého materiálu může ven na obyčejné místo, rozebírá [veřejný archiv důkazů](/grand-finale/konektory/predani/verejny-archiv-dukazu/)."""
+Měřítko je z toho prosté. Patří sem text, který bys nechal vytesat do kamene před domem každého, o kom mluví. Zpráva o porušování práv jím málokdy projde celá. Souhrn často ano, výpovědi ne. Co z citlivého materiálu může ven na obyčejné místo, rozebírá [veřejný archiv důkazů](/konektory/predani/verejny-archiv-dukazu/)."""
 id = "article-day"
 title = "Překlep, který zůstane navždy"
 
 [[extra.article.sections]]
 body = """
-Soubory mizí ze dvou důvodů. Buď se o ně nikdo nestará, nebo je někdo chce pryč. Na to první je tahle síť zbytečně tvrdá. Stačí dvě udržované kopie u dvou různých lidí, nebo [úložiště s odkazy, které vyprší](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/). Tam přístup skončí, když má.
+Soubory mizí ze dvou důvodů. Buď se o ně nikdo nestará, nebo je někdo chce pryč. Na to první je tahle síť zbytečně tvrdá. Stačí dvě udržované kopie u dvou různých lidí, nebo [úložiště s odkazy, které vyprší](/konektory/predani/pristup-k-objektovemu-ulozisti/). Tam přístup skončí, když má.
 
 Teprve když umíš jmenovat toho, kdo by nechal web vypnout, začne mít adresa podle obsahu smysl. Dostaneš nezávislost na jednom hostingu. Zaplatíš možností cokoli stáhnout, a nejen svou. I lidé ve tvém textu přijdou o to, aby požádali o výmaz někoho, kdo ho opravdu umí udělat. Zeptal ses jich?
 
-Chceš-li obsah ochránit, a ne rozšířit, hledáš pravý opak: [šifrovaný archiv pro jmenované příjemce](/grand-finale/konektory/predani/sifrovany-archiv/). A kdo váhá, ať zůstane u soukromé cesty. Od ní se dá kdykoli přejít k veřejné, obráceně nikdy."""
+Chceš-li obsah ochránit, a ne rozšířit, hledáš pravý opak: [šifrovaný archiv pro jmenované příjemce](/konektory/predani/sifrovany-archiv/). A kdo váhá, ať zůstane u soukromé cesty. Od ní se dá kdykoli přejít k veřejné, obráceně nikdy."""
 id = "article-choose"
 title = "Bojíš se zapomnění, nebo vypínače?"
 
@@ -109,7 +109,7 @@ title = "Bojíš se zapomnění, nebo vypínače?"
 body = """
 Nejchytřejší nápad bývá tady ten nejhorší. Lea ví, že otevřenou zprávu předem nahrát nesmí. Co ale nahrát ji zašifrovanou a klíč vydat až později? Síť by byla připravená a nikdo by nic nepřečetl.
 
-Jenže i zašifrovaný soubor je venku. Kdokoli si ho může uložit a čekat. Jednou unikne klíč, najde se chyba v programu nebo se ukáže, že heslo bylo slabé. Ten den se zpráva otevře bez [plánu](/grand-finale/slovnik/#plan), bez [přátel](/grand-finale/slovnik/#friend) a bez [možnosti všechno zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/). Nejjistější ochrana nevydaného souboru je stále ta, že ho cizí člověk vůbec nemá.
+Jenže i zašifrovaný soubor je venku. Kdokoli si ho může uložit a čekat. Jednou unikne klíč, najde se chyba v programu nebo se ukáže, že heslo bylo slabé. Ten den se zpráva otevře bez [plánu](/slovnik/#plan), bez [přátel](/slovnik/#friend) a bez [možnosti všechno zastavit](/temata/kdy-jde-vse-zastavit/). Nejjistější ochrana nevydaného souboru je stále ta, že ho cizí člověk vůbec nemá.
 
 Opačné překvapení čeká ty, kdo spoléhají na věčnost. Nahrát neznamená uchovat. Někdo musí kopii držet, v řeči IPFS „připnout“. Když ji drží jediná placená služba a karta vyprší, může se stát, že soubor už nikdo nenabídne, ačkoli adresa platí dál. V nejhorším případě zůstane jen těm, proti kterým byl napsaný. Poznáš to, jen když si ho občas stáhneš odjinud, než kde ho sám držíš."""
 id = "article-trouble"
@@ -117,11 +117,11 @@ title = "Zašifrované, takže to přece nevadí"
 
 [[extra.article.sections]]
 body = """
-Do žádné takové sítě plán dnes nic nenahraje a v simulaci ten krok chybí. Předvede ti však [zastavení, když se servery neshodnou](/grand-finale/simulace/nedosazena-shoda-uzlu/). Všimni si, že stroj, který zůstal sám, rozhodnout nesmí. Právě [souhlas několika nezávislých serverů](/grand-finale/pravidla/shoda-uzlu/) bys před nevratným krokem chtěl. Jen pozor: kdyby provozovatel držel čitelný obsah i právo nahrávat, celou tuhle pojistku obejde sám. Bránit tomu má až [předání šifrovaného balíku](/grand-finale/funkce/sifrovany-balik/), a to je zatím návrh.
+Do žádné takové sítě plán dnes nic nenahraje a v simulaci ten krok chybí. Předvede ti však [zastavení, když se servery neshodnou](/simulace/nedosazena-shoda-uzlu/). Všimni si, že stroj, který zůstal sám, rozhodnout nesmí. Právě [souhlas několika nezávislých serverů](/pravidla/shoda-uzlu/) bys před nevratným krokem chtěl. Jen pozor: kdyby provozovatel držel čitelný obsah i právo nahrávat, celou tuhle pojistku obejde sám. Bránit tomu má až [předání šifrovaného balíku](/funkce/sifrovany-balik/), a to je zatím návrh.
 
 Se sítí se seznamuj na něčem, na čem nezáleží. Vezmi obrázek bez lidí a bez údajů o poloze, nahraj ho, vypni svůj počítač a popros kamaráda, ať ho stáhne. Uvidíš, jestli kopii držel ještě někdo. Pak v obrázku něco drobného změň a nahraj ho znovu. Máš dvě adresy a ani jednu nevezmeš zpět.
 
-Skutečnou zprávu zatím nech mimo síť. Spočítej její otisk, předej ho právníkovi a ať si k němu zapíše datum. Později tím můžeš podpořit, že text v té podobě už existoval, a nikomu jsi ho neukázal. Co plán zvládne a nezvládne v krajích, kde je síť nejistá, popisuje stránka o [místech, kde vypadává spojení](/grand-finale/pro-koho/konfliktni-oblasti/)."""
+Skutečnou zprávu zatím nech mimo síť. Spočítej její otisk, předej ho právníkovi a ať si k němu zapíše datum. Později tím můžeš podpořit, že text v té podobě už existoval, a nikomu jsi ho neukázal. Co plán zvládne a nezvládne v krajích, kde je síť nejistá, popisuje stránka o [místech, kde vypadává spojení](/pro-koho/konfliktni-oblasti/)."""
 id = "article-today"
 title = "Pohlednice místo důkazů"
 
@@ -138,6 +138,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

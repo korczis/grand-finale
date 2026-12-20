@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Přátelé nehlídají tvoji aktivitu. Plán se jich jen zeptá, jestli se s tebou spojili, a oni odpovědí pod vlastním podpisem."
 motives = ["Lidé, kteří tě znají, poznají rozdíl mezi dovolenou a skutečným problémem lépe než jakýkoli automat.", "Podpis vlastním klíčem znamená, že svědectví bez přítelova klíče nikdo nevyrobí. Ukázkové klíče v tomto vydání jsou ale veřejné."]
 og_alt = "Svědectví přítele: zastihl tě, nebo nezastihl? – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po ověřeném mlčení plán požádá tvé přátele o podepsané svědectví. Jedno platné…"
-og_image = "social/cs/activity-attestation-received.jpg"
+og_image = "social/cs/activity-attestation-received.png"
 path = "udalosti/svedectvi-pritele/"
 position = [7, 12]
 readers = ["everyone"]
@@ -126,14 +126,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Odmítnutí má ve stopě jmenovitý důvod, který si můžeš ověřit. Co dorazí mimo krok, ve kterém na to plán čeká, zůstane v záznamu, ale stopa k tomu řádek nemá. V tomto vydání se zpráva neposílá."
 motives = ["Když něco nefunguje, potřebuješ vědět proč, abys to mohl opravit, dokud je čas.", "Kdo by chtěl plán oklamat starou nebo cizí odpovědí, musí narazit, a ty to musíš vidět."]
 og_alt = "Vysvětlené odmítnutí: proč se důkaz nepočítá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus…"
-og_image = "social/cs/feedback-refusal-explained.jpg"
+og_image = "social/cs/feedback-refusal-explained.png"
 path = "zpetna-vazba/vysvetlene-odmitnuti/"
 position = [9, 10]
 readers = ["everyone"]
@@ -190,28 +190,28 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [[extra.related.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

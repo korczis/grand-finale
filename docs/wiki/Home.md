@@ -3,12 +3,12 @@
 Grand Finale runs actions that a person authorized in advance, after contact with that person is
 lost. Loss of contact is a workflow condition and never a declaration of death. Every effect in
 this release is simulated. The product story, the use cases and the interactive simulations are
-on the site: <https://korczis.github.io/grand-finale/en/>. This wiki is the technical home: how
+on the site: <https://ifever.dev/en/>. This wiki is the technical home: how
 the engine decides, what it accepts as evidence, where the policy boundary is, and how to build
 and verify all of it from source.
 
 > The reader's version of the mechanisms is
-> [Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/).
+> [Mechanisms and principles](https://ifever.dev/en/architecture/).
 
 ## Technical map
 

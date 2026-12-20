@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Tvoje pojistka proti omylu: jediný podpis zastaví všechno, co se v tomto cyklu chystá."
 motives = ["Vrátil ses z hor a zjistil, že plán už se ptal přátel; chceš to celé zastavit.", "Víš, že někdo mohl podepsat omylem, a chceš mít poslední slovo ty."]
 og_alt = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až…"
-og_image = "social/cs/actions-stand-down.jpg"
+og_image = "social/cs/actions-stand-down.png"
 path = "akce/odvolat/"
 position = [5, 10]
 readers = ["everyone"]
@@ -142,14 +142,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

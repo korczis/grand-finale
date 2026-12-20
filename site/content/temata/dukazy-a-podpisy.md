@@ -8,14 +8,14 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 71
+count = 72
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
 lang = "cs"
 lead = "Každá odpověď nese podpis a patří k jednomu plánu, cyklu a výzvě. Podvržená, zopakovaná nebo cizí zpráva se zapíše, ale nic nerozhodne."
 og_alt = "Důkazy a podpisy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
-og_image = "social/cs/topic-evidence.jpg"
+og_image = "social/cs/topic-evidence.png"
 path = "temata/dukazy-a-podpisy/"
 readers = ["everyone"]
 title_tag = "Důkazy a podpisy · Grand Finale"
@@ -535,6 +535,11 @@ title = "O projektu"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.groups.items]]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.groups]]
 at = "lide/"

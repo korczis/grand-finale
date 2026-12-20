@@ -22,7 +22,7 @@ lang = "en"
 lead = "A challenge is a question you answer deliberately. Each one is new, so an old answer cannot be used again."
 motives = ["A fresh challenge stops anyone from replaying an old answer of yours as a new one.", "A fixed end makes it plain until when an answer counts."]
 og_alt = "Challenge issued: the plan asks whether you are well – A Grand Finale card picturing the made-up people the page is for: At the start of a cycle the plan issues a fresh challenge bound to this plan…"
-og_image = "social/en/activity-challenge-issued.jpg"
+og_image = "social/en/activity-challenge-issued.png"
 path = "en/activity/challenge-issued/"
 position = [2, 12]
 readers = ["everyone"]
@@ -219,7 +219,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

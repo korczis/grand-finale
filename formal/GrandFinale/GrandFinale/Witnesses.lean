@@ -134,7 +134,7 @@ another digest and an acknowledgment for another digest verify; an injective non
 digest 7. -/
 def bcrypto : Crypto :=
   ⟨fun _ st sig => (sig == 1 && st == .cancel 7 0) || (sig == 2 && st == .ack 7 0 6 0 3 250 13 .proceed),
-   fun _ => 0⟩
+   fun _ => 0, fun _ _ _ _ => false⟩
 
 theorem bcrypto_binding : bcrypto.Binding := by
   intro pk s1 s2 sig h1 h2
@@ -193,21 +193,45 @@ theorem ihash_injective : NonceInjective ihash := by
 example : NonceInjective ihash ∧ ((7 : Digest) ≠ 99 ∨ (1 : Nat) ≠ 0) := ⟨ihash_injective, Or.inl (by decide)⟩
 
 /-- The engine's order on the fixture: a replay for cycle 1 is refused as `wrong_cycle`. -/
-example : responseCheck cfg 0 ⟨5, 40, [20], 100⟩ 100 (.response 20 1 5 40 10 100 1) =
+example : responseCheck cfg 0 ⟨5, 40, [20], 100, []⟩ 100 (.response 20 1 5 40 10 100 1) =
     .error .wrongCycle := by rfl
 
 /-! ### INV-005: accepted proofs exist, so the identity conclusions are not vacuous. -/
 
-example : checkResponse cfg 0 ⟨5, 40, [20], 100⟩ 100 (.response 20 0 5 40 10 100 1) = true := by
+example : checkResponse cfg 0 ⟨5, 40, [20], 100, []⟩ 100 (.response 20 0 5 40 10 100 1) = true := by
   decide
 example : attestOk cfg 0 [11, 12] 5 200 (.attestation 11 0 5 .noContact 0 200 1) = true := by decide
 example : ackOk cfg coord (.ack 13 0 6 0 3 250 .proceed 1) = true := by decide
+
+/-- The fixture with a passkey channel 21 that names the principal's own response key 14
+(ADR 0020). -/
+def keyedPlan : Plan :=
+  { plan with
+    verifiers := plan.verifiers ++ [⟨14, .principal, 114⟩]
+    channels := plan.channels ++ [⟨21, .webauthn, some 14⟩] }
+
+/-- The silent-release context over `keyedPlan`. -/
+def keyedCfg : Cfg := { cfg with plan := keyedPlan }
+
+/-- The named key answers on its own channel... -/
+example : checkResponse keyedCfg 0 ⟨5, 40, [21], 100, []⟩ 100 (.response 21 0 5 40 14 100 1) = true := by
+  decide
+/-- ...the principal's Ed25519 key does not answer there... -/
+example : responseCheck keyedCfg 0 ⟨5, 40, [21], 100, []⟩ 100 (.response 21 0 5 40 10 100 1) =
+    .error .notPrincipal := by rfl
+/-- ...and the named key does not answer on the principal's own channel. -/
+example : responseCheck keyedCfg 0 ⟨5, 40, [20], 100, []⟩ 100 (.response 20 0 5 40 14 100 1) =
+    .error .notPrincipal := by rfl
 
 /-! ### INV-006: proofs that do not verify exist and are refused; a revoked key is refused. -/
 
 example : crypto.verify 100 (.cancel 99 0) 2 = false ∧ cancelValid cfg 0 (.cancel 0 2) = some false := by
   decide
 example : (crypto.revoking [113]).verify 113 (.ack 99 0 6 0 3 250 13 .proceed) 1 = false := by decide
+/-- A passkey proof that does not verify is refused, and a revoked passkey proves nothing. -/
+example : checkResponse keyedCfg 0 ⟨5, 40, [21], 100, []⟩ 100 (.response 21 0 5 40 14 100 2) = false := by
+  decide
+example : (crypto.revoking [114]).proves .webauthn 114 (.cancel 99 0) 1 = false := by decide
 
 /-! ### INV-007: a log mixing attestations and acknowledgments. -/
 
@@ -276,11 +300,36 @@ example : (ingest 300 [⟨0, some 10, .activity 1⟩, ⟨1, some 5, .activity 2�
   decide
 
 /-! A stand-down received twice is kept twice, so an early copy does not hide the one that arrives in
-time; any other repeat is counted once. -/
+time; so is what a person signs for one cycle. Any other repeat is dropped. -/
 
 example : (ingest 300 [⟨0, some 10, .cancel 1 7⟩, ⟨1, some 90, .cancel 1 7⟩]).log.length = 2 := by
   decide
 example : (ingest 300 [⟨0, some 10, .activity 1⟩, ⟨1, some 90, .activity 1⟩]).log.length = 1 := by
+  decide
+
+/-- The principal's valid answer to the challenge of cycle 0. -/
+def answer : Evidence := .response 20 0 5 40 10 100 1
+
+/-- The same answer before the cycle opened at 0 and again in its window confirms the cycle. -/
+example : (runCycle (cfgAt (ingest 300 [⟨0, some (-50), answer⟩, ⟨1, some 50, answer⟩]).log 300)
+    0 0 9 (St.init 1 0 [])).1 = .completed .confirmed 50 := by decide
+
+/-- The plan with two confirmations required, so that one answer does not close the window. -/
+def needsTwo (l : List Entry) : Cfg :=
+  { cfgAt l 300 with plan := { plan with nodes := nodes.map (fun n =>
+      if n.id == 3 then ⟨3, .window 2 100 2 1⟩ else n) } }
+
+/-- The answer at `t`, again while the friends are asked, and then the release as in `log`. -/
+def answeredAt (t : Instant) : List Entry :=
+  [⟨0, t, answer⟩, ⟨1, 100, .channelHealth 20 (some 0) (some 100) .healthy true⟩, ⟨2, 120, answer⟩,
+   ⟨3, 150, .attestation 11 0 5 .noContact 0 200 1⟩, ⟨4, 160, .attestation 12 0 5 .noContact 0 200 1⟩,
+   ⟨5, 210, .ack 13 0 6 0 5 250 .proceed 1⟩]
+
+/-- A copy of the answer the window accepted stands nothing down: anyone who holds it could send it.
+Where the window had read none, because the first came before the cycle, the same entry is the
+principal's first word in the cycle, and it stands the cycle down. -/
+example : (runCycle (needsTwo (answeredAt 50)) 0 0 9 (St.init 1 0 [])).1 = .effected 220 := by decide
+example : (runCycle (needsTwo (answeredAt (-50))) 0 0 9 (St.init 1 0 [])).1 = .cancelled 120 := by
   decide
 
 /-! ### INV-015: the fixture's document is declared and synthetic; the gate drops a secret on a

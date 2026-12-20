@@ -9,7 +9,7 @@ missed check-in leads to escalation, never to a conclusion about the person.
 > **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-model/src/time.rs`. Time in the engine
 > is virtual: it never reads a wall clock. Every instant comes from the plan, the evidence log or
 > the caller's `now`.
-> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://ifever.dev/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## The evaluation loop
 
@@ -17,7 +17,9 @@ missed check-in leads to escalation, never to a conclusion about the person.
    authorization is missing or invalid gives `paused` (`plan.unauthorized`). The plan's policies
    are loaded once per call.
 2. **Ingestion.** Reading stops at the first entry received after `now`; bad times, wrong
-   positions, non-monotonic receive times and duplicates are refused (see [[Evidence and Trust]]).
+   positions and non-monotonic receive times are refused, and a repeat that no step can need is
+   dropped. Which copy of a signed statement counts is decided by the step that reads it (see
+   [[Evidence and Trust]]).
 3. **Cycles.** For cycle *k* opening at or before `now`, the engine walks from the schedule node,
    taking the edge for each node's outcome, until the cycle ends:
 
@@ -124,7 +126,8 @@ period.
   (`attestation.collected`) and the `quorum` node counts distinct friends attesting
   `no_contact` against its threshold, which a `raise` policy may only increase.
 - **A late reply from the principal** during escalation still stands the cycle down
-  (`evidence.accepted.late_confirmation`).
+  (`evidence.accepted.late_confirmation`), when the principal's own key or code made it. A late
+  reply made with a response key is refused (`evidence.rejected.response_key_cannot_stand_down`).
 
 | Quorum outcome | Rule id | Next in the reference plan |
 |---|---|---|
@@ -151,11 +154,11 @@ quorum of 2 of 3, and a release behind 2 of 3 coordinators, a 1-day acknowledgme
 
 `timely-confirmation`, `friend-confirms-contact`, `late-confirmation`, `channel-outage`,
 `cautious-policy`, `automated-activity`. Run them with `grand-finale simulate`
-([[Build and Verify]]) or in the browser at <https://korczis.github.io/grand-finale/en/simulate/>.
+([[Build and Verify]]) or in the browser at <https://ifever.dev/en/simulate/>.
 
 ## Related
 
 [[Plan Schema]] · [[Evidence and Trust]] ·
-[Unknown is not silence](https://korczis.github.io/grand-finale/en/rules/unknown-is-not-silence/) ·
-[Friends' quorum](https://korczis.github.io/grand-finale/en/rules/friends-quorum/) ·
-[Self-hosted check-in and escalation workflows](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/)
+[Unknown is not silence](https://ifever.dev/en/rules/unknown-is-not-silence/) ·
+[Friends' quorum](https://ifever.dev/en/rules/friends-quorum/) ·
+[Self-hosted check-in and escalation workflows](https://ifever.dev/en/architecture/self-hosted-check-ins/)

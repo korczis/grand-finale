@@ -19,7 +19,7 @@ kind = "audience"
 lang = "en"
 limit = "Your signature does not confirm that Jana is well, only whether you reached her. Grand Finale does not check it for you."
 og_alt = "What a friend sees when asked to confirm – A Grand Finale card picturing the made-up people the page is for: How a trusted contact check-in works: what a friend confirms, by when, and how the answer…"
-og_image = "social/en/audience-family-friends.jpg"
+og_image = "social/en/audience-family-friends.png"
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
 readers = ["family-friends"]
@@ -135,26 +135,26 @@ q = "Can I change my mind later and stop?"
 
 [[extra.article.sections]]
 body = """
-Imagine you get a message: Jana has not answered her regular check-in, please try to contact her. The first thing that comes to mind will probably not be "she must be busy". The mind likes to pick the worse story. But the request says nothing of the kind. It says that Jana did not answer the [plan](/grand-finale/en/glossary/#plan) and that the ways to her worked. Nothing more is known, and that is why the plan is asking you.
+Imagine you get a message: Jana has not answered her regular check-in, please try to contact her. The first thing that comes to mind will probably not be "she must be busy". The mind likes to pick the worse story. But the request says nothing of the kind. It says that Jana did not answer the [plan](/en/glossary/#plan) and that the ways to her worked. Nothing more is known, and that is why the plan is asking you.
 
 Why a person? Because you know things no program does. That Jana switches her phone off at weekends. That she has been fighting with her new mobile since autumn. That when she is busy, she answers at night. One phone call, and the great mystery turns out to be a flat battery.
 
-So your part is small and exact. You are neither a judge nor a rescuer. You do not say what has happened or what should happen. You answer one question: did you manage to get [hold](/grand-finale/en/glossary/#hold) of her? The rule that [a friend confirms under their own name](/grand-finale/en/rules/friend-attestation/) describes all of it. Whoever understands this in advance will not panic or guess when the time comes."""
+So your part is small and exact. You are neither a judge nor a rescuer. You do not say what has happened or what should happen. You answer one question: did you manage to get [hold](/en/glossary/#hold) of her? The rule that [a friend confirms under their own name](/en/rules/friend-attestation/) describes all of it. Whoever understands this in advance will not panic or guess when the time comes."""
 id = "article-why"
 title = "What the request says and what you only imagine"
 
 [[extra.article.sections]]
 body = """
-When somebody asks whether they may put your name in their plan, do not treat it as a formality. Take your time and ask. A good [friend](/grand-finale/en/glossary/#friend) will be glad that you take it seriously. These questions are worth more than any manual:
+When somebody asks whether they may put your name in their plan, do not treat it as a formality. Take your time and ask. A good [friend](/en/glossary/#friend) will be glad that you take it seriously. These questions are worth more than any manual:
 
 - How long are you usually quiet, and when should I take notice?
 - Whom may I call if I cannot find you? And whom definitely not?
 - Who else will be signing, and may I talk to them?
 - Where are the keys to your flat, if you want me to go and look?
 
-Then comes the technical part, and it is short. You get a signing key of your own. The secret half stays with you, and Jana writes only the public half into her plan. The guide on [how to register a key](/grand-finale/en/actions/register-a-key/) shows how it goes. Nobody, not even Jana, ever needs the secret half from you. If a message asks for it, the message is fake. The same goes for passwords, money and links you must click in a hurry. A real request wants only two things: that you try to make contact and that you sign the result. If you are not sure, call Ben and ask whether he has it too.
+Then comes the technical part, and it is short. You get a signing key of your own. The secret half stays with you, and Jana writes only the public half into her plan. The guide on [how to register a key](/en/actions/register-a-key/) shows how it goes. Nobody, not even Jana, ever needs the secret half from you. If a message asks for it, the message is fake. The same goes for passwords, money and links you must click in a hurry. A real request wants only two things: that you try to make contact and that you sign the result. If you are not sure, call Ben and ask whether he has it too.
 
-Remember to mention your own "buts" as well. Are you spending the summer by the sea? Changing your number? Would you rather not discuss this with her family? Jana should know now. She can replace her [trusted contacts](/grand-finale/en/features/trusted-contacts/), she only has to sign the plan again."""
+Remember to mention your own "buts" as well. Are you spending the summer by the sea? Changing your number? Would you rather not discuss this with her family? Jana should know now. She can replace her [trusted contacts](/en/features/trusted-contacts/), she only has to sign the plan again."""
 id = "article-setup"
 title = "What to ask before you agree"
 
@@ -162,9 +162,9 @@ title = "What to ask before you agree"
 body = """
 In the sample run Ana, Ben and Cyril all get the request. They have 3 days to answer. Ana does not wait for somebody else to act. She dials Jana's number, Jana picks up, and the next day it is signed. For Ben and Cyril the work is over before it began. Neither had to do anything, and no server was asked.
 
-Notice how unequal the two signatures are. "I reached her" is enough once, and it is done. "I did not reach her" can do nothing by itself. The plan needs at least two of those, from different people, as the rule on the [friends' quorum](/grand-finale/en/rules/friends-quorum/) says. That is on purpose. Stopping should be easy, going on should be hard.
+Notice how unequal the two signatures are. "I reached her" is enough once, and it is done. "I did not reach her" can do nothing by itself. The plan needs at least two of those, from different people, as the rule on the [friends' quorum](/en/rules/friends-quorum/) says. That is on purpose. Stopping should be easy, going on should be hard.
 
-Try it for yourself and [walk through Ana's day in the simulation](/grand-finale/en/simulate/friend-confirmation/). Then play the second story, in which [the sister of a woman in the mountains signs](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/), and compare what the friends saw and what they did not. The plan does not want to know how you know. You do not tell it that Jana had a cold or that she was arguing with her brother. Only a digest of your note is stored, not its text. But somebody could work out a short sentence from the digest by trial and error, so put nothing private in it."""
+Try it for yourself and [walk through Ana's day in the simulation](/en/simulate/friend-confirmation/). Then play the second story, in which [the sister of a woman in the mountains signs](/en/use-cases/a-trusted-person-gets-in-touch/), and compare what the friends saw and what they did not. The plan does not want to know how you know. You do not tell it that Jana had a cold or that she was arguing with her brother. Only a digest of your note is stored, not its text. But somebody could work out a short sentence from the digest by trial and error, so put nothing private in it."""
 id = "article-course"
 title = "Two signatures that do not weigh the same"
 
@@ -172,17 +172,17 @@ title = "Two signatures that do not weigh the same"
 body = """
 You call, nobody answers, you sign "I did not reach her" and your mind is at rest. But in the evening Jana calls back. If you now sign "I reached her" as well, your two votes contradict each other and the plan counts neither. Nothing is handed over, but the plan may stop until Jana signs it again. Your own signature can no longer help. The right way is to use the time you have: call in the morning and in the evening, write, go round. Sign at the end. Ana was lucky, Jana picked up at once. Had she not, Ana would still have had the rest of the friends' time to try the neighbour or the office.
 
-If it does happen, there is a simple remedy. Tell Jana to answer for herself. Even [an answer after the deadline](/grand-finale/en/use-cases/late-reply/) stops everything. Or another friend who has spoken to her can sign.
+If it does happen, there is a simple remedy. Tell Jana to answer for herself. Even [an answer after the deadline](/en/use-cases/late-reply/) stops everything. Or another friend who has spoken to her can sign.
 
-The next trap is somebody else's word. "A colleague saw her" or "she liked a photo yesterday" sounds good, but it is not your own experience. Anyone can be using the account. Someone may even write to you from it that all is well. That is the story of a lawyer for whom [somebody else was answering](/grand-finale/en/for/human-rights-defenders/). It is best to hear a voice or see a face. And if anyone presses you to sign one way or the other, read what the plan expects of an [adversary](/grand-finale/en/people/adversary/). Tell Jana as soon as you can."""
+The next trap is somebody else's word. "A colleague saw her" or "she liked a photo yesterday" sounds good, but it is not your own experience. Anyone can be using the account. Someone may even write to you from it that all is well. That is the story of a lawyer for whom [somebody else was answering](/en/for/human-rights-defenders/). It is best to hear a voice or see a face. And if anyone presses you to sign one way or the other, read what the plan expects of an [adversary](/en/people/adversary/). Tell Jana as soon as you can."""
 id = "article-trouble"
 title = "The most common mistake: signing too soon"
 
 [[extra.article.sections]]
 body = """
-When you get through to her, do not start with a reproach. This will do: "Your plan asked me whether I could get hold of you. I will sign that we talked. Next time, try answering it yourself." That is probably how Ana would put it. Your signature counts for this one [cycle](/grand-finale/en/glossary/#cycle) only. You cannot deal with the next check-in for Jana. And if it keeps happening, tell her frankly that her plan is set too strictly. She can allow more time both for her answer and for [waiting for the friends](/grand-finale/en/features/escalation-and-grace/).
+When you get through to her, do not start with a reproach. This will do: "Your plan asked me whether I could get hold of you. I will sign that we talked. Next time, try answering it yourself." That is probably how Ana would put it. Your signature counts for this one [cycle](/en/glossary/#cycle) only. You cannot deal with the next check-in for Jana. And if it keeps happening, tell her frankly that her plan is set too strictly. She can allow more time both for her answer and for [waiting for the friends](/en/features/escalation-and-grace/).
 
-Do agree with Ben and Cyril on who calls whom. One tries her work, the other the neighbour. But each signs for themselves. The sentence "Ben said he could not find her" belongs to Ben, not to you. The lesson on [what the people you trust can confirm](/grand-finale/en/academy/trusted-people/) explains why that matters so much.
+Do agree with Ben and Cyril on who calls whom. One tries her work, the other the neighbour. But each signs for themselves. The sentence "Ben said he could not find her" belongs to Ben, not to you. The lesson on [what the people you trust can confirm](/en/academy/trusted-people/) explains why that matters so much.
 
 Above all, search quietly. Do not post "has anyone heard from Jana?" on your wall. Soon her mother, her boss and complete strangers would be reading it, while Jana might simply be swimming in a pond. Call the few people you agreed on. If one of them brushes you off, never mind. Note when you called and try again."""
 id = "article-people"
@@ -190,11 +190,11 @@ title = "How to talk to Jana and to the other friends"
 
 [[extra.article.sections]]
 body = """
-A plan is not an emergency line. If you have a serious reason to fear for someone's safety, do not wait for any deadline and do not look for the right button. Call [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112), or the number used where you live. Perhaps you can hear somebody calling behind the door, or you know that your friend needs regular medicine and nobody has seen her since morning. The signature can wait. Once things are calm and you really have spoken to her, do sign, because that is what [closes the cycle](/grand-finale/en/glossary/#complete).
+A plan is not an emergency line. If you have a serious reason to fear for someone's safety, do not wait for any deadline and do not look for the right button. Call [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112), or the number used where you live. Perhaps you can hear somebody calling behind the door, or you know that your friend needs regular medicine and nobody has seen her since morning. The signature can wait. Once things are calm and you really have spoken to her, do sign, because that is what [closes the cycle](/en/glossary/#complete).
 
 It works the other way round too. A signed "I reached her" does not mean that Jana is all right. If she sounded strange, go and see her. Tell someone you both trust as well, if Jana agrees. The plan has no box for that and never will. It only takes care that nothing is handed over by mistake.
 
-One last thing: no such request will come to you today. This release only simulates everything, and its signatures are for practice. So you can try the part before you accept it. To learn more about the people in a plan, start with the topic of [the people you trust](/grand-finale/en/topics/people-you-trust/). What a real version would ask of you is sketched in the proposal for [confirmation by trusted friends](/grand-finale/en/connectors/detection/trusted-friend-attestation/). How the whole plan looks from Jana's side is told on the page about [a family archive](/grand-finale/en/for/digital-legacy/)."""
+One last thing: no such request will come to you today. This release only simulates everything, and its signatures are for practice. So you can try the part before you accept it. To learn more about the people in a plan, start with the topic of [the people you trust](/en/topics/people-you-trust/). What a real version would ask of you is sketched in the proposal for [confirmation by trusted friends](/en/connectors/detection/trusted-friend-attestation/). How the whole plan looks from Jana's side is told on the page about [a family archive](/en/for/digital-legacy/)."""
 id = "article-elsewhere"
 title = "When to put the plan aside and pick up the phone"
 
@@ -630,7 +630,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

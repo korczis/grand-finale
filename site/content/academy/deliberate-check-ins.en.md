@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "en"
 minutes = 4
 og_alt = "A check-in is more than online activity – A Grand Finale card picturing the made-up people the page is for: Learn why a valid response must answer a fresh challenge and why ordinary activity or…"
-og_image = "social/en/lesson-confirmation-is-evidence.jpg"
+og_image = "social/en/lesson-confirmation-is-evidence.png"
 path = "en/academy/deliberate-check-ins/"
 prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
 readers = ["journalists", "self-hosters"]
@@ -241,7 +241,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 

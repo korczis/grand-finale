@@ -27,11 +27,12 @@ kind = "feature"
 lang = "en"
 limits = "A rule has no way out, by design."
 og_alt = "Your own plan rules – A Grand Finale card picturing the made-up people the page is for: When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of…"
-og_image = "social/en/feature-rhai-policies.jpg"
+og_image = "social/en/feature-rhai-policies.png"
 path = "en/features/rhai-policies/"
 readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
+tables = true
 title_tag = "Your own plan rules · Grand Finale"
 view = "reference"
 
@@ -307,6 +308,188 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
 surface = "docs"
 
+[extra.presence_table]
+caption = "Where to find it"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/"
+key = "feature"
+kind = "link"
+sort = "your own plan rules"
+text = "Your own plan rules"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#tests"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/rhai-policies/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/rhai-policies.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/rhai-policies/"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
@@ -372,4 +555,4 @@ step = "en/simulate/cautious-policy/?step=4#s4"
 title = "The same silence, a more cautious rule"
 watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++
-Your rule only proposes what comes next; the [plan](/grand-finale/en/glossary/#plan) decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as [unknown](/grand-finale/en/glossary/#unknown) and waits. The rule is part of the signed plan, so nobody can swap it quietly.
+Your rule only proposes what comes next; the [plan](/en/glossary/#plan) decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as [unknown](/en/glossary/#unknown) and waits. The rule is part of the signed plan, so nobody can swap it quietly.

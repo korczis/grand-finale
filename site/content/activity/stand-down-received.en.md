@@ -22,7 +22,7 @@ lang = "en"
 lead = "The stand-down is your brake. It works at every step of the cycle, up to and including the end of the hold."
 motives = ["You want to be sure your one signature has the last word over the whole plan.", "Binding it to the cycle number stops anyone from reusing an old stand-down of yours to halt a later cycle."]
 og_alt = "Stand-down received: your signature stops the cycle – A Grand Finale card picturing the made-up people the page is for: Your signed stand-down, or a valid late reply, stops the cycle at any point up…"
-og_image = "social/en/activity-stand-down-received.jpg"
+og_image = "social/en/activity-stand-down-received.png"
 path = "en/activity/stand-down-received/"
 position = [11, 12]
 readers = ["everyone"]
@@ -247,7 +247,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 og_alt = "An event webhook: what happens around you, not proof it is you – A Grand Finale card picturing the made-up people the page is for: Proposed. Your systems can send the plan events: a login, a backup…"
-og_image = "social/en/connector-event-webhook.jpg"
+og_image = "social/en/connector-event-webhook.png"
 path = "en/connectors/detection/generic-event-webhook/"
 readers = ["self-hosters", "researchers"]
 role = "transport"
@@ -81,7 +81,7 @@ path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.article.questions]]
-a = "Once the window has ended it cannot, and that is intended. If switching on the kitchen light were enough, anyone with a key to the flat could stop it. Only a cautious rule stops because of an event in a missed window, before it asks the friends. What stops it is your signed [stand-down](/grand-finale/en/glossary/#stand-down) or a valid answer to the check-in, either of them until the [hold](/grand-finale/en/glossary/#hold) ends."
+a = "Once the window has ended it cannot, and that is intended. If switching on the kitchen light were enough, anyone with a key to the flat could stop it. Only a cautious rule stops because of an event in a missed window, before it asks the friends. What stops it is your signed [stand-down](/en/glossary/#stand-down) or a valid answer to the check-in, either of them until the [hold](/en/glossary/#hold) ends."
 q = "Can an event at least stop a plan that is already heading for a handover?"
 
 [[extra.article.questions]]
@@ -94,9 +94,9 @@ q = "Will the friends the plan asks see the events too?"
 
 [[extra.article.sections]]
 body = """
-Tuesday, 7:40, door. Tuesday, 17:55, door. Wednesday, 2:10, backup done. That is what an ordinary week at Marek's would look like if his home and his server sent events to the [plan](/grand-finale/en/glossary/#plan). Dull at first sight. But try to read it as somebody who does not know Marek. Soon you know when he leaves, when he comes back, and that he did not sleep at home on Thursday.
+Tuesday, 7:40, door. Tuesday, 17:55, door. Wednesday, 2:10, backup done. That is what an ordinary week at Marek's would look like if his home and his server sent events to the [plan](/en/glossary/#plan). Dull at first sight. But try to read it as somebody who does not know Marek. Soon you know when he leaves, when he comes back, and that he did not sleep at home on Thursday.
 
-Under the usual rule none of those lines has any [effect](/grand-finale/en/glossary/#action) on the plan. They close no [cycle](/grand-finale/en/glossary/#cycle), set off no question to [friends](/grand-finale/en/glossary/#friend) and delay nothing. Under a cautious rule it is different: a single line in a missed [window](/grand-finale/en/glossary/#window) is enough for the plan to stop and not ask the friends. All of them then stay in a log from which nothing is deleted. [Recorded activity](/grand-finale/en/activity/activity-ignored/) is exactly this: the plan knows that something happened and does not take it for an answer.
+Under the usual rule none of those lines has any [effect](/en/glossary/#action) on the plan. They close no [cycle](/en/glossary/#cycle), set off no question to [friends](/en/glossary/#friend) and delay nothing. Under a cautious rule it is different: a single line in a missed [window](/en/glossary/#window) is enough for the plan to stop and not ask the friends. All of them then stay in a log from which nothing is deleted. [Recorded activity](/en/activity/activity-ignored/) is exactly this: the plan knows that something happened and does not take it for an answer.
 
 From this follows unusual advice. Do not send what you have, send what you will one day really want to read. A report that the backup ran will be useful some time. Movement in the hall is useful to nobody, except to somebody who should not have read it. Besides, the fewer events there are, the sooner you spot the one that matters."""
 id = "article-day"
@@ -106,9 +106,9 @@ title = "A diary written by the flat"
 body = """
 This pair of questions needs an answer before you paste a webhook address anywhere. If the answer is "nobody" and "nothing", save yourself the work. An event after which nobody lifts a finger only makes the pile bigger.
 
-If the plan is supposed to do something after it, you picked the wrong tool. An answer that counts can be sent by a [signed webhook](/grand-finale/en/connectors/detection/signed-webhook/), and only when you trigger it yourself. If you want to know whether a machine is still running, a [regular signal](/grand-finale/en/connectors/detection/scheduled-heartbeat/) is more exact: a missing line means something there, whereas an event that never came simply did not happen. And if you want to know whether your mail was working, you need an [observer of the provider](/grand-finale/en/connectors/detection/provider-health-observer/).
+If the plan is supposed to do something after it, you picked the wrong tool. An answer that counts can be sent by a [signed webhook](/en/connectors/detection/signed-webhook/), and only when you trigger it yourself. If you want to know whether a machine is still running, a [regular signal](/en/connectors/detection/scheduled-heartbeat/) is more exact: a missing line means something there, whereas an event that never came simply did not happen. And if you want to know whether your mail was working, you need an [observer of the provider](/en/connectors/detection/provider-health-observer/).
 
-The generic webhook is left with one honest role: context for a person who asks later what was going on. The price is privacy. The log is also seen by [whoever runs the plan](/grand-finale/en/people/operator/), and from it they would know more about your household than the neighbours do."""
+The generic webhook is left with one honest role: context for a person who asks later what was going on. The price is privacy. The log is also seen by [whoever runs the plan](/en/people/operator/), and from it they would know more about your household than the neighbours do."""
 id = "article-choose"
 title = "Who will read it, and what will they do then?"
 
@@ -116,9 +116,9 @@ title = "Who will read it, and what will they do then?"
 body = """
 Marek did not answer and the plan asked his friends. One of them looks after Marek's server, so he reads the log. On Tuesday somebody opened the door and switched off the kitchen light. He is relieved and rings the others. Cyril, who had just failed to get through to Marek, signs that he is in touch. After all, Marek is at home.
 
-But it was the neighbour who opened the door, coming to water the plants. And in the sample plan a [single signature saying you were reached](/grand-finale/en/actions/attest-contact/) [closes the cycle](/grand-finale/en/glossary/#complete). The plan itself refused to take the event as evidence, yet it came back by a detour through a person, signed and valid. No checking of signatures helps against that.
+But it was the neighbour who opened the door, coming to water the plants. And in the sample plan a [single signature saying you were reached](/en/actions/attest-contact/) [closes the cycle](/en/glossary/#complete). The plan itself refused to take the event as evidence, yet it came back by a detour through a person, signed and valid. No checking of signatures helps against that.
 
-One word gives it away. Whoever says "he must be fine, because" has not reached Marek, they have only guessed. Friends are to sign for a call or a meeting. Agree on that beforehand, and whoever can see the log should not read it out to the others. What it looks like when a friend [really gets through on the phone](/grand-finale/en/use-cases/friend-confirmation/) is shown by another story."""
+One word gives it away. Whoever says "he must be fine, because" has not reached Marek, they have only guessed. Friends are to sign for a call or a meeting. Agree on that beforehand, and whoever can see the log should not read it out to the others. What it looks like when a friend [really gets through on the phone](/en/use-cases/friend-confirmation/) is shown by another story."""
 id = "article-trouble"
 title = "The door opened, so he must be at home"
 
@@ -128,7 +128,7 @@ The plan has no address for events yet, and even in the simulation it accepts no
 
 Sort the reports by who caused them. On one side there will be you, on the other a machine, and somewhere between them a visitor. Then look for what is missing. A backup report that stopped coming back in spring is a more important find than all the logins together. Silence among machines does not report itself. Note down at once who will see to the backup, or in half a year you will be surprised a second time.
 
-The [simulation with automated activity](/grand-finale/en/simulate/activity-is-not-proof/) then shows you how much weight such [traces](/grand-finale/en/glossary/#trace) have for the plan. A commit, a post and a payment end up in the record, and the window closes without an answer. Those who collect data from instruments for a living and need to tell themselves from the station will find the same trouble on the page for [researchers](/grand-finale/en/for/field-researchers/). And the rule itself, [why activity does not count](/grand-finale/en/rules/activity-is-not-confirmation/), fits on one screen."""
+The [simulation with automated activity](/en/simulate/activity-is-not-proof/) then shows you how much weight such [traces](/en/glossary/#trace) have for the plan. A commit, a post and a payment end up in the record, and the window closes without an answer. Those who collect data from instruments for a living and need to tell themselves from the station will find the same trouble on the page for [researchers](/en/for/field-researchers/). And the rule itself, [why activity does not count](/en/rules/activity-is-not-confirmation/), fits on one screen."""
 id = "article-today"
 title = "Sort the reports you already get"
 
@@ -145,6 +145,10 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

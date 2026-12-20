@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Plán rozlišuje mezi tím, že se na tvých účtech něco děje, a tím, že jsi vědomě odpověděl. Počítá jen to druhé."
 motives = ["Nechceš, aby automatická synchronizace nebo cizí přístup k tvému účtu vypadaly jako tvoje odpověď.", "Nechceš ani opak: aby plán přehlížel, že se na účtu něco děje, a opatrné pravidlo o tom nevědělo."]
 og_alt = "Aktivita zaznamenána, ale nic nepotvrzuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to…"
-og_image = "social/cs/activity-activity-ignored.jpg"
+og_image = "social/cs/activity-activity-ignored.png"
 path = "udalosti/aktivita-nepotvrzuje/"
 position = [4, 12]
 readers = ["everyone"]
@@ -132,14 +132,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Ochranná lhůta je čas mezi rozhodnutím a účinkem. Je tu proto, aby i správně fungující plán šlo na poslední chvíli zastavit."
 motives = ["I dobře nastavený plán tě může zastihnout dlouho mimo signál; lhůta ti dává čas se vrátit.", "Předání archivu nejde vzít zpět, a proto mu předchází čas na rozmyšlenou."]
 og_alt = "Běží ochranná lhůta: poslední chvíle vše zastavit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé…"
-og_image = "social/cs/activity-hold-running.jpg"
+og_image = "social/cs/activity-hold-running.png"
 path = "udalosti/ochranna-lhuta-bezi/"
 position = [10, 12]
 readers = ["everyone"]
@@ -119,21 +119,21 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.related.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 

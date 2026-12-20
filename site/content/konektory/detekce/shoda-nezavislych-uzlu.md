@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 og_alt = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Několik nezávislých koordinátorů musí potvrdit totéž…"
-og_image = "social/cs/connector-distributed-node-observation.jpg"
+og_image = "social/cs/connector-distributed-node-observation.png"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 readers = ["self-hosters", "conflict-zones", "whistleblowers"]
 role = "agreement"
@@ -97,19 +97,19 @@ q = "Může být správce serveru zároveň přítel, který podepisuje?"
 body = """
 Jana kývla, že u ní může stát jeden z Markových serverů. Dostala krabičku velikosti knihy a strčila ji pod schody vedle vysavače. Od té doby na ni většinou nemyslí. Jen když vypadne proud, vzpomene si, že by ji měla zkontrolovat, a někdy to i udělá.
 
-Přesto na ní něco visí. Server pod schody si vede stejný [deník](/grand-finale/slovnik/#evidence-log) jako ty ostatní, takže by v něm Jana viděla, kdy [výzvy](/grand-finale/slovnik/#challenge) odcházejí a kdy na ně Marek odpovídá. Obsah, který se má jednou předat, v něm nenajde. O rytmu jeho života ale ví víc než většina společných známých. To má vědět dřív, než řekne ano, a on taky.
+Přesto na ní něco visí. Server pod schody si vede stejný [deník](/slovnik/#evidence-log) jako ty ostatní, takže by v něm Jana viděla, kdy [výzvy](/slovnik/#challenge) odcházejí a kdy na ně Marek odpovídá. Obsah, který se má jednou předat, v něm nenajde. O rytmu jeho života ale ví víc než většina společných známých. To má vědět dřív, než řekne ano, a on taky.
 
-[Koordinátor](/grand-finale/lide/koordinator/) je tedy víc domluva než stroj. Jana potřebuje vědět, že ho nesmí jen tak odpojit kvůli vysavači, komu zavolat, když začne blikat, a že za jeho podpis neručí svým úsudkem. Server potvrzuje, co je v deníku. Na to, jestli je Marek v pořádku, se Jany takhle nikdo neptá."""
+[Koordinátor](/lide/koordinator/) je tedy víc domluva než stroj. Jana potřebuje vědět, že ho nesmí jen tak odpojit kvůli vysavači, komu zavolat, když začne blikat, a že za jeho podpis neručí svým úsudkem. Server potvrzuje, co je v deníku. Na to, jestli je Marek v pořádku, se Jany takhle nikdo neptá."""
 id = "article-day"
 title = "Krabička pod Janinými schody"
 
 [[extra.article.sections]]
 body = """
-Předat příliš brzy, nebo nepředat vůbec. Počet serverů a potřebných hlasů není technický detail, je to odpověď na tuhle otázku. Když budeš chtít shodu všech, předčasné předání ztížíš, ale stačí jedna vytažená zástrčka a nestane se nic. Když ti bude stačit jediný hlas, zástrčka nevadí, zato za všechny servery rozhodne kterýkoli stroj sám. Podpisy [přátel](/grand-finale/slovnik/#friend) ani [ochrannou lhůtu](/grand-finale/slovnik/#hold) tím neobejde, ale tahle pojistka je pryč.
+Předat příliš brzy, nebo nepředat vůbec. Počet serverů a potřebných hlasů není technický detail, je to odpověď na tuhle otázku. Když budeš chtít shodu všech, předčasné předání ztížíš, ale stačí jedna vytažená zástrčka a nestane se nic. Když ti bude stačit jediný hlas, zástrčka nevadí, zato za všechny servery rozhodne kterýkoli stroj sám. Podpisy [přátel](/slovnik/#friend) ani [ochrannou lhůtu](/slovnik/#hold) tím neobejde, ale tahle pojistka je pryč.
 
-Vzorové [plány](/grand-finale/slovnik/#plan) volí dva ze tří serverů. Jeden se smí rozbít a jeden sám nic neprosadí. Pro rodinné fotografie, jaké předává [Jana v jiném příběhu](/grand-finale/scenare/predani-digitalniho-archivu/), je to rozumný střed. U věcí, jejichž předání nejde vzít zpátky a mohlo by někomu ublížit, přidej radši přísnost než pohodlí.
+Vzorové [plány](/slovnik/#plan) volí dva ze tří serverů. Jeden se smí rozbít a jeden sám nic neprosadí. Pro rodinné fotografie, jaké předává [Jana v jiném příběhu](/scenare/predani-digitalniho-archivu/), je to rozumný střed. U věcí, jejichž předání nejde vzít zpátky a mohlo by někomu ublížit, přidej radši přísnost než pohodlí.
 
-Dřív než přidáš čtvrtý stroj, zeptej se ale, jestli ti nechybí spíš člověk. Servery se shodnou na deníku, o tobě nevědí nic. To umí jen [svědectví přítele](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). A když tě trápí, že se plán zastavuje kvůli poště, na servery vůbec nedošlo: řeš [hlídání cest](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/)."""
+Dřív než přidáš čtvrtý stroj, zeptej se ale, jestli ti nechybí spíš člověk. Servery se shodnou na deníku, o tobě nevědí nic. To umí jen [svědectví přítele](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). A když tě trápí, že se plán zastavuje kvůli poště, na servery vůbec nedošlo: řeš [hlídání cest](/konektory/detekce/pozorovatel-zdravi-poskytovatele/)."""
 id = "article-choose"
 title = "Který omyl by tě mrzel víc?"
 
@@ -117,9 +117,9 @@ title = "Který omyl by tě mrzel víc?"
 body = """
 Krabička pod schody zestárne a Marek pošle Janě novou. Obnoví do ní zálohu i s podpisovým klíčem, nový stroj naběhne a všechno vypadá dobře. Starý ale Jana nevypne, protože ji o to nikdo nepožádal. Teď běží dva servery s jedním klíčem. Ten starý se zasekl na dávném stavu deníku.
 
-Hlas navíc tím Marek nezískal, protože plán počítá různé koordinátory, ne krabičky. Získal něco horšího. Když jednou dojde na kolo shody a starý stroj podepíše svůj zastaralý pohled dřív, než se shodnou dva, [rozpor ukončí celé kolo](/grand-finale/pravidla/shoda-uzlu/). V dalším kole to může udělat znovu. Podpis je pravý, takže nikdo nepodezírá útok, a Jana přísahá, že její server běží. Běží, dokonce dvakrát.
+Hlas navíc tím Marek nezískal, protože plán počítá různé koordinátory, ne krabičky. Získal něco horšího. Když jednou dojde na kolo shody a starý stroj podepíše svůj zastaralý pohled dřív, než se shodnou dva, [rozpor ukončí celé kolo](/pravidla/shoda-uzlu/). V dalším kole to může udělat znovu. Podpis je pravý, takže nikdo nepodezírá útok, a Jana přísahá, že její server běží. Běží, dokonce dvakrát.
 
-Poznávací znamení je jedno jméno se dvěma různými odpověďmi v deníku. Pořadí při výměně je proto důležitější než rychlost: starý vypnout, teprve potom zapnout nový. Nebo dát novému stroji vlastní klíč a podepsat novou verzi plánu. Jak vypadá kolo, které pokazí opožděný pohled, ukazuje [obnova po ztrátě spojení](/grand-finale/scenare/obnova-po-ztrate-spojeni/)."""
+Poznávací znamení je jedno jméno se dvěma různými odpověďmi v deníku. Pořadí při výměně je proto důležitější než rychlost: starý vypnout, teprve potom zapnout nový. Nebo dát novému stroji vlastní klíč a podepsat novou verzi plánu. Jak vypadá kolo, které pokazí opožděný pohled, ukazuje [obnova po ztrátě spojení](/scenare/obnova-po-ztrate-spojeni/)."""
 id = "article-trouble"
 title = "Dvojník, který zůstal zapnutý"
 
@@ -127,9 +127,9 @@ title = "Dvojník, který zůstal zapnutý"
 body = """
 Skutečné servery, které by se mezi sebou domlouvaly, zatím nejsou. Dnešní verze jejich hlasy jen simuluje, všechny v jednom programu. Princip si ale zahrajete za chvíli.
 
-Tři lidé ze společného chatu si v domluvenou minutu napíšou na papírek poslední zprávu, kterou vidí, a podepíšou se. Pak papírky ukažte. Většinou se shodnete. Zopakujte to, když jeden sedí ve vlaku a druhému se chat ještě nenačetl. Najednou máte před sebou poctivého člověka, který podepsal včerejšek, a hádku, kdo má pravdu. Přesně tohle řeší [kolo koordinátorů](/grand-finale/udalosti/kolo-shody-uzlu/), jen bez hádky: neshoda znamená nepokračovat.
+Tři lidé ze společného chatu si v domluvenou minutu napíšou na papírek poslední zprávu, kterou vidí, a podepíšou se. Pak papírky ukažte. Většinou se shodnete. Zopakujte to, když jeden sedí ve vlaku a druhému se chat ještě nenačetl. Najednou máte před sebou poctivého člověka, který podepsal včerejšek, a hádku, kdo má pravdu. Přesně tohle řeší [kolo koordinátorů](/udalosti/kolo-shody-uzlu/), jen bez hádky: neshoda znamená nepokračovat.
 
-Pak si pusťte [běh, ve kterém dva servery mlčí](/grand-finale/simulace/nedosazena-shoda-uzlu/), a tipujte, kdy se plán vzdá. Komu jde o to, aby mu stroj nemohl nikdo zabavit, ať si přečte i stránku pro [oznamovatele](/grand-finale/pro-koho/whistlebloweri/). Co přesně je hotové a co zůstává návrhem, vymezuje [popis shody mezi servery](/grand-finale/architektura/distribuovana-koordinace/). Dokud je to návrh, nenech na třech krabičkách stát nic, co musí být předáno včas."""
+Pak si pusťte [běh, ve kterém dva servery mlčí](/simulace/nedosazena-shoda-uzlu/), a tipujte, kdy se plán vzdá. Komu jde o to, aby mu stroj nemohl nikdo zabavit, ať si přečte i stránku pro [oznamovatele](/pro-koho/whistlebloweri/). Co přesně je hotové a co zůstává návrhem, vymezuje [popis shody mezi servery](/architektura/distribuovana-koordinace/). Dokud je to návrh, nenech na třech krabičkách stát nic, co musí být předáno včas."""
 id = "article-today"
 title = "Kolo shody s tužkou a papírem"
 
@@ -153,6 +153,10 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

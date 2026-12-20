@@ -22,7 +22,7 @@ lang = "en"
 lead = "Your friends do not watch your activity. The plan only asks whether they got in touch with you, and they answer under their own signature."
 motives = ["People who know you tell a holiday from real trouble better than any automaton.", "A signature with their own key means nobody can make an attestation without the friend's key. The sample keys in this release are public, though."]
 og_alt = "A friend's attestation: did they reach you or not? – A Grand Finale card picturing the made-up people the page is for: After verified silence the plan asks your friends for a signed attestation. One…"
-og_image = "social/en/activity-attestation-received.jpg"
+og_image = "social/en/activity-attestation-received.png"
 path = "en/activity/attestation-received/"
 position = [7, 12]
 readers = ["everyone"]
@@ -126,14 +126,14 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

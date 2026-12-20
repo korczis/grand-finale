@@ -21,9 +21,10 @@ lang = "cs"
 lead = "Plán je tvůj. Napíšeš ho, kdy chceš, a dokud nevyprší ochranná lhůta, jediný tvůj podpis zastaví celý běžící cyklus."
 motives = ["Chceš, aby lidé, na kterých ti záleží, dostali to, co pro ně máš, i když už to nebudeš moct předat sám.", "Nechceš, aby výpadek telefonu nebo dovolená bez signálu cokoli nevratně spustily.", "Chceš vědět přesně, co se stane, ne jen doufat, že to nějaký systém udělá rozumně."]
 og_alt = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat…"
-og_image = "social/cs/people-principal.jpg"
+og_image = "social/cs/people-principal.png"
 path = "lide/ty/"
-portrait = "gen/person-principal.svg"
+photo_caption = "Autor plánu v klidu rozhoduje, komu svěří slovo. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-principal-detail-768.webp"
 position = [1, 7]
 readers = ["everyone"]
 steps = ["Napiš plán: kanály, lhůty, přátele a pravidlo pro každý účinek.", "Vyzkoušej ho v simulaci, krok po kroku.", "Odpovídej na výzvy svým podpisem.", "Každou změnu plánu podepiš; změna bez platného podpisu plán zastaví a nic nespustí."]
@@ -239,20 +240,20 @@ q = "Může za mě na výzvu odpovědět někdo jiný?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-principal.svg"
+src = "img/role-principal-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
 [extra.prev]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 

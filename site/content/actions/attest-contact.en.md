@@ -21,7 +21,7 @@ lang = "en"
 lead = """A friend's strongest voice: "I spoke to them." One such signature is enough to close the cycle quietly."""
 motives = ["You know the plan's author is fine, maybe they just lost their phone, and you do not want the plan to go on for nothing.", "One signature spares the other friends and the plan's author a lot of worry."]
 og_alt = "Attest contact: a friend's signature closes the cycle – A Grand Finale card picturing the made-up people the page is for: A friend who really reached the plan's author signs it. One valid contact…"
-og_image = "social/en/actions-attest-contact.jpg"
+og_image = "social/en/actions-attest-contact.png"
 path = "en/actions/attest-contact/"
 position = [3, 10]
 readers = ["everyone"]
@@ -151,21 +151,21 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

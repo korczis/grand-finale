@@ -14,7 +14,7 @@ id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "cs"
 og_alt = "Rust, Rhai a WASM: kde co běží a proč – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Rust hostitel drží invarianty, kryptografii a přechody; Rhai navrhuje měnitelná…"
-og_image = "social/cs/architecture-rust-rhai-wasm.jpg"
+og_image = "social/cs/architecture-rust-rhai-wasm.png"
 path = "architektura/rust-rhai-wasm/"
 question = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -212,8 +212,8 @@ id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 +++
-Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk [rozhodovací stopy](/grand-finale/slovnik/#trace) obou cest.
+Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk [rozhodovací stopy](/slovnik/#trace) obou cest.
 
 Rhai (`=1.27.0`, funkce `no_time`, `no_float`, `only_i64`) nemá registrovanou žádnou hostitelskou funkci, nemá `eval` ani importy a má limity operací, hloubky a velikostí. Každá chyba je neurčitý výsledek.
 
-Nativní dynamické knihovny se nenačítají (ADR 0005): rozšíření jsou Rhai moduly připnuté [otiskem plánu](/grand-finale/slovnik/#plan-digest), později verzované WASM nebo podprocesové rozhraní.
+Nativní dynamické knihovny se nenačítají (ADR 0005): rozšíření jsou Rhai moduly připnuté [otiskem plánu](/slovnik/#plan-digest), později verzované WASM nebo podprocesové rozhraní.

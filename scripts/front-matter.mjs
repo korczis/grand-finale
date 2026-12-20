@@ -88,24 +88,39 @@ export function check(dir) {
 }
 
 /** The staged site/content, written to a fresh directory, so another worker's unstaged files
- * never judge a commit. */
+ * never judge a commit. Only the pages are written, never the rest of the index, and `main`
+ * removes them with its verdict: each commit once left a whole checkout of the repository in the
+ * temp folder (976 of them, 16 GiB by du, on 2026-12-19). */
 export function staged(repo = ROOT) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-front-matter-'));
-  execFileSync('git', ['checkout-index', '-a', '-f', `--prefix=${dir}/`], { cwd: repo });
+  try {
+    const pages = execFileSync('git', ['ls-files', '-z', '--', 'site/content'], { cwd: repo, stdio: 'pipe' });
+    execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', `--prefix=${dir}/`], { cwd: repo, input: pages, stdio: 'pipe' });
+  } catch (e) {
+    // A copy that could not be made is not left behind either.
+    fs.rmSync(dir, { recursive: true, force: true });
+    throw e;
+  }
   return path.join(dir, 'site/content');
 }
 
 /** The command line: prints the verdict and returns the exit code. */
 export function main(args, log = console.log, err = console.error) {
-  const dir = args[0] === '--index' ? staged() : path.resolve(args[0] ?? path.join(ROOT, 'site/content'));
-  const { files, findings } = check(dir);
-  if (findings.length) {
-    err(`front-matter: ${findings.length} finding(s) over ${files} page(s):`);
-    for (const f of findings) err(`  ${f}`);
-    return 1;
+  const index = args[0] === '--index';
+  const dir = index ? staged() : path.resolve(args[0] ?? path.join(ROOT, 'site/content'));
+  try {
+    const { files, findings } = check(dir);
+    if (findings.length) {
+      err(`front-matter: ${findings.length} finding(s) over ${files} page(s):`);
+      for (const f of findings) err(`  ${f}`);
+      return 1;
+    }
+    log(`front-matter: ${files} page(s), every front matter matches site/front-matter.schema.json, titles, descriptions and cards unique`);
+    return 0;
+  } finally {
+    // The staged copy is this run's alone: it goes with the verdict, whichever it is.
+    if (index) fs.rmSync(path.resolve(dir, '../..'), { recursive: true, force: true });
   }
-  log(`front-matter: ${files} page(s), every front matter matches site/front-matter.schema.json, titles, descriptions and cards unique`);
-  return 0;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));

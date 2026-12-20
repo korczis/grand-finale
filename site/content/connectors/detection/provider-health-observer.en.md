@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 og_alt = "When mail or the SMS gateway is down, silence does not count – A Grand Finale card picturing the made-up people the page is for: Simulated. It checks whether email, SMS or a messenger really…"
-og_image = "social/en/connector-provider-health-observer.jpg"
+og_image = "social/en/connector-provider-health-observer.png"
 path = "en/connectors/detection/provider-health-observer/"
 readers = ["self-hosters", "conflict-zones", "journalists"]
 role = "observer"
@@ -101,21 +101,21 @@ q = "Do the tests have to run while no window is open?"
 
 [[extra.article.sections]]
 body = """
-Send a test message, wait, write down that it went through. Then again. That is what Monday, Tuesday and Sunday look like for the observer, and in most weeks nobody thanks it. For Lea answers, the [cycle closes](/grand-finale/en/glossary/#complete), and nobody cares whether the gateway was up all that time.
+Send a test message, wait, write down that it went through. Then again. That is what Monday, Tuesday and Sunday look like for the observer, and in most weeks nobody thanks it. For Lea answers, the [cycle closes](/en/glossary/#complete), and nobody cares whether the gateway was up all that time.
 
-The dullness gets its value only in hindsight. When Lea does not answer for once, the [plan](/grand-finale/en/glossary/#plan) needs to know how things were at noon on Monday and late on Saturday night. You cannot ask that afterwards. Either somebody wrote it down at the time, or there is a gap, and a gap [does not count as good news](/grand-finale/en/rules/unknown-is-not-silence/). So the observer has to work most carefully on exactly the days when it seems useless.
+The dullness gets its value only in hindsight. When Lea does not answer for once, the [plan](/en/glossary/#plan) needs to know how things were at noon on Monday and late on Saturday night. You cannot ask that afterwards. Either somebody wrote it down at the time, or there is a gap, and a gap [does not count as good news](/en/rules/unknown-is-not-silence/). So the observer has to work most carefully on exactly the days when it seems useless.
 
-There is some humility in it too. The watcher does not know whether Lea read the check-in, whether she feels like answering or whether she is all right. A [note on the state of a way](/grand-finale/en/activity/channel-health-recorded/) says only that messages were getting through there. Whoever reads more into it is making things up. The same holds the other way round: a recorded outage does not mean that Lea wanted to answer. It means only that nothing can be told from her silence."""
+There is some humility in it too. The watcher does not know whether Lea read the check-in, whether she feels like answering or whether she is all right. A [note on the state of a way](/en/activity/channel-health-recorded/) says only that messages were getting through there. Whoever reads more into it is making things up. The same holds the other way round: a recorded outage does not mean that Lea wanted to answer. It means only that nothing can be told from her silence."""
 id = "article-day"
 title = "The dullest job in the whole plan"
 
 [[extra.article.sections]]
 body = """
-Put it beside the server that sends the check-ins, and it sees whether they leave. Put it in your home, and it sees whether they get to you. Those are two different truths, and they part company just when it matters. In places where somebody [switches off or filters the network](/grand-finale/en/for/conflict-zones/), only the second one is worth anything.
+Put it beside the server that sends the check-ins, and it sees whether they leave. Put it in your home, and it sees whether they get to you. Those are two different truths, and they part company just when it matters. In places where somebody [switches off or filters the network](/en/for/conflict-zones/), only the second one is worth anything.
 
 But a watcher at your place has a price. It has to know where you are, and its notes reveal that to everyone who reads the log. When you travel, it also stays at home and reports that all is well in your living room. For most people a test from the same country and the same operator, without an exact address, is a sensible compromise.
 
-Sometimes you do not need it at all. If you mainly want to know when silence should count, start with the [window observer](/grand-finale/en/connectors/detection/check-in-window-observer/), because it sets the rules for which the watcher merely supplies the figures. And an [event webhook](/grand-finale/en/connectors/detection/generic-event-webhook/) is no replacement. That a backup ran at home says nothing whatever about the way to your phone."""
+Sometimes you do not need it at all. If you mainly want to know when silence should count, start with the [window observer](/en/connectors/detection/check-in-window-observer/), because it sets the rules for which the watcher merely supplies the figures. And an [event webhook](/en/connectors/detection/generic-event-webhook/) is no replacement. That a backup ran at home says nothing whatever about the way to your phone."""
 id = "article-choose"
 title = "Where should the watcher stand?"
 
@@ -123,7 +123,7 @@ title = "Where should the watcher stand?"
 body = """
 The test goes to a test mailbox. That one is empty and new, and nobody sends wedding photos to it. Lea's own mailbox has been full since last week and turns every further message away. The watcher meanwhile reports healthy mail, and it is right: the provider works, just not for Lea.
 
-An unpaid tariff ends in a similar way, or a number blocked after a change of SIM, or a filter that puts check-ins aside. In all these cases the service is fine and the person is cut off. The plan sees a verified way, the silence starts to count, and after the [window](/grand-finale/en/glossary/#window) ends it asks the [friends](/grand-finale/en/glossary/#friend). If Lea does not answer even then, all that stands between a mistake and a handover is [people who really try to get hold of her](/grand-finale/en/people/trusted-friend/).
+An unpaid tariff ends in a similar way, or a number blocked after a change of SIM, or a filter that puts check-ins aside. In all these cases the service is fine and the person is cut off. The plan sees a verified way, the silence starts to count, and after the [window](/en/glossary/#window) ends it asks the [friends](/en/glossary/#friend). If Lea does not answer even then, all that stands between a mistake and a handover is [people who really try to get hold of her](/en/people/trusted-friend/).
 
 You can notice it only from your own side. You know when a check-in is due, so if you do not see it that day, do not wait for the next. Look at the space in your mailbox, send yourself a message from elsewhere, and meanwhile answer by another way. No watcher does this for you unless it tests your very own address. And that, in turn, you may not want to give it."""
 id = "article-trouble"
@@ -133,9 +133,9 @@ title = "The test mailbox is fine, yours is full"
 body = """
 Nobody tests real services yet, today's version only simulates reports on their state. But you can make a small counterpart with people. Arrange with somebody abroad and somebody on another operator to send you a text and an e-mail at noon. Write down what came when. You may find that one of the ways is regularly late, or that messages from abroad end up in spam. Repeat it over the holidays, when everybody writes at once, and again from the place where you spend the summer. One test from your desk on a Tuesday says only that on Tuesday, at your desk, all was well.
 
-Then play the [outage in which the SMS gateway goes down after 2 days](/grand-finale/en/simulate/contact-outage/). Do not look only for the gateway. Look at the way about which nobody wrote anything: it has an equal share in the result. The lesson saying that [unknown is a state of its own](/grand-finale/en/academy/silence-and-uncertainty/) sums it up in a few lines.
+Then play the [outage in which the SMS gateway goes down after 2 days](/en/simulate/contact-outage/). Do not look only for the gateway. Look at the way about which nobody wrote anything: it has an equal share in the result. The lesson saying that [unknown is a state of its own](/en/academy/silence-and-uncertainty/) sums it up in a few lines.
 
-One more word needs care. The network outage in the story of [recovery after a lost connection](/grand-finale/en/use-cases/recovery-after-lost-connection/) concerns the servers that run the plan, not the ways to you. It is cured differently: there another round helps, whereas here the plan stops and waits for your signature under a new version."""
+One more word needs care. The network outage in the story of [recovery after a lost connection](/en/use-cases/recovery-after-lost-connection/) concerns the servers that run the plan, not the ways to you. It is cured differently: there another round helps, whereas here the plan stops and waits for your signature under a new version."""
 id = "article-today"
 title = "Two friends instead of a measuring station"
 
@@ -159,6 +159,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

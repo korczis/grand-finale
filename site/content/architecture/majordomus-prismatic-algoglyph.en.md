@@ -16,7 +16,7 @@ id = "ecosystem"
 kind = "architecture"
 lang = "en"
 og_alt = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated – A Grand Finale card picturing the made-up people the page is for: The exact integration state: AlgoGlyph as a pinned dependency…"
-og_image = "social/en/architecture-ecosystem.jpg"
+og_image = "social/en/architecture-ecosystem.png"
 path = "en/architecture/majordomus-prismatic-algoglyph/"
 question = "What from the ecosystem does Grand Finale actually use?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -91,8 +91,8 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 +++
-**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revision](/grand-finale/en/glossary/#plan-revision) `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the [validator](/grand-finale/en/glossary/#validator) uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Dijkstra's algorithm from the same crate finds how soon after a [challenge](/grand-finale/en/glossary/#challenge) an [effect](/grand-finale/en/glossary/#action) can happen; the [editor](@/simulate/_index.en.md) says it in a sentence and shows the route in the graph. The tool `validate_plan` hands the same question to a client that wants AlgoGlyph's server to verify it. The One Euro filter smooths positions in safety sessions. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revision](/en/glossary/#plan-revision) `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the [validator](/en/glossary/#validator) uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Dijkstra's algorithm from the same crate finds how soon after a [challenge](/en/glossary/#challenge) an [effect](/en/glossary/#action) can happen; the [editor](@/simulate/_index.en.md) says it in a sentence and shows the route in the graph. The tool `validate_plan` hands the same question to a client that wants AlgoGlyph's server to verify it. The One Euro filter smooths positions in safety sessions. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 
 **Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, `policy.yaml`, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
 
-**Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the [adapter](/grand-finale/en/glossary/#adapter) boundary and the issue stay open.
+**Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the [adapter](/en/glossary/#adapter) boundary and the issue stay open.

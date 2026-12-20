@@ -6,7 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { COVERAGE_DIR, LIVE, ROOT } from './fixtures.mjs';
 
-const GATED = ['gf-sim.js', 'gf-atlas.js', 'gf-graph.js', 'gf-keys.js', 'gf-session.js', 'gf-wasm.js', 'gf-tools.js', 'gf-webmcp.js', 'gf-console.js'];
+// Each file by its path under site/static/js. The capability modules are found on disk (ADR 0025),
+// so a new module is judged without a line here, and so is the module that composes them.
+const MODULES = fs.readdirSync(path.join(ROOT, 'site/static/js/capabilities'))
+  .filter((f) => f.endsWith('.js')).sort().map((f) => `capabilities/${f}`);
+const GATED = ['gf-sim.js', 'gf-atlas.js', 'gf-graph.js', 'gf-keys.js', 'gf-session.js', 'gf-wasm.js', 'gf-tools.js', 'gf-webmcp.js', 'gf-console.js',
+  'gf-table.js', ...MODULES, 'gen/capabilities.js'];
 const REPORTED = ['site.js'];
 const EXEMPT = {
   'gf-sim.js': [],
@@ -46,7 +51,7 @@ export default function gate() {
   const byFile = {};
   for (const f of fs.readdirSync(COVERAGE_DIR)) {
     for (const e of JSON.parse(fs.readFileSync(path.join(COVERAGE_DIR, f), 'utf8'))) {
-      const name = new URL(e.url).pathname.split('/').pop();
+      const name = new URL(e.url).pathname.split('/js/').pop();
       (byFile[name] ||= []).push(e);
     }
   }

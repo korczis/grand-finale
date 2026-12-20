@@ -21,7 +21,7 @@ lang = "en"
 lead = "This is the one way to tell the plan you are fine: answer its challenge with your signature or the channel's code."
 motives = ["You want a simple, unambiguous way to say that all is well.", "Binding the answer to a fresh challenge means nobody can copy it and use it elsewhere."]
 og_alt = "Response received: your deliberate answer to the challenge – A Grand Finale card picturing the made-up people the page is for: A signed answer to a fresh challenge that arrives inside the window…"
-og_image = "social/en/activity-response-received.jpg"
+og_image = "social/en/activity-response-received.png"
 path = "en/activity/response-received/"
 position = [3, 12]
 readers = ["everyone"]
@@ -173,7 +173,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

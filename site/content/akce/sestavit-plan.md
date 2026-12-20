@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Celý plán je jeden cyklus nakreslený předem: co se stane, když odpovíš, když mlčíš a když nikdo neví."
 motives = ["Chceš předem a přesně rozhodnout, co se stane, místo abys to nechal na náhodě nebo na cizím systému.", "Chceš, aby každý účinek měl vlastní, srozumitelné podmínky, které můžeš ukázat lidem, kterých se týkají."]
 og_alt = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za…"
-og_image = "social/cs/actions-set-up-plan.jpg"
+og_image = "social/cs/actions-set-up-plan.png"
 path = "akce/sestavit-plan/"
 position = [7, 10]
 readers = ["everyone"]
@@ -182,7 +182,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

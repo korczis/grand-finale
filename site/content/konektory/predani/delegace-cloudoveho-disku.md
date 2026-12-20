@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
 og_alt = "Přístup blízkých ke složce na cloudovém disku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke…"
-og_image = "social/cs/connector-cloud-drive-delegation.jpg"
+og_image = "social/cs/connector-cloud-drive-delegation.png"
 path = "konektory/predani/delegace-cloudoveho-disku/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
@@ -82,16 +82,16 @@ a = "Na čtení smluv ho nepotřebuje. Kdo smí zapisovat, může omylem něco s
 q = "Má mít Lea právo i zapisovat?"
 
 [[extra.article.questions]]
-a = "Nespoléhej na to. Jak podrobně služba ukazuje, co kdo otevřel, se liší a vyfocená obrazovka nezanechá [stopu](/grand-finale/slovnik/#trace) nikde. Počítej s tím, že co druhý viděl, to má. Proto rozhoduj o obsahu složky, ne o dohledu nad člověkem."
+a = "Nespoléhej na to. Jak podrobně služba ukazuje, co kdo otevřel, se liší a vyfocená obrazovka nezanechá [stopu](/slovnik/#trace) nikde. Počítej s tím, že co druhý viděl, to má. Proto rozhoduj o obsahu složky, ne o dohledu nad člověkem."
 q = "Uvidím, co si Lea ze složky stáhla?"
 
 [[extra.article.sections]]
 body = """
-Marek je v horách, Lea doma a kotel přestal topit. Návod i číslo na instalatéra jsou ve složce Domácnost. Kdyby měla čekat na [plán](/grand-finale/slovnik/#plan), seděla by v kabátu dlouho: nejdřív se musí minout [okno](/grand-finale/slovnik/#window) na odpověď, ve vzorovém plánu 7 dní, pak se plán ptá [lidí, kterým Marek věří](/grand-finale/temata/lide-kterym-veris/), a pak serverů. Na studený byt je to nesmysl. Návod ke kotli měla Lea vidět už dávno.
+Marek je v horách, Lea doma a kotel přestal topit. Návod i číslo na instalatéra jsou ve složce Domácnost. Kdyby měla čekat na [plán](/slovnik/#plan), seděla by v kabátu dlouho: nejdřív se musí minout [okno](/slovnik/#window) na odpověď, ve vzorovém plánu 7 dní, pak se plán ptá [lidí, kterým Marek věří](/temata/lide-kterym-veris/), a pak serverů. Na studený byt je to nesmysl. Návod ke kotli měla Lea vidět už dávno.
 
 Delegace se hodí na pomalejší věci. Přijde vyúčtování, končí smlouva na plyn, je třeba najít záruční list. To všechno pár týdnů počká a Lea k tomu jednou bude chtít přesné znění, ne Markovo vyprávění.
 
-Z jejího pohledu by to celé bylo nenápadné. Ve schránce najde pozvánku ke složce, jaké chodí i od podvodníků. Když o ní nikdy neslyšela, zahodí ji. Když ví, od koho a k čemu je, najde složku sama po přihlášení do svého účtu a na odkaz ve zprávě klikat nemusí. Řekni to [tomu, kdo má přístup dostat](/grand-finale/lide/prijemce/), předem."""
+Z jejího pohledu by to celé bylo nenápadné. Ve schránce najde pozvánku ke složce, jaké chodí i od podvodníků. Když o ní nikdy neslyšela, zahodí ji. Když ví, od koho a k čemu je, najde složku sama po přihlášení do svého účtu a na odkaz ve zprávě klikat nemusí. Řekni to [tomu, kdo má přístup dostat](/lide/prijemce/), předem."""
 id = "article-day"
 title = "Kotel zhasne v pátek večer"
 
@@ -99,11 +99,11 @@ title = "Kotel zhasne v pátek večer"
 body = """
 **Na tvém.** To je delegace. Nic se nekopíruje a příjemce vidí dnešní stav, ne loňský. Všechno ale visí na účtu člověka, který se právě neozývá. Když účet skončí, skončí i složka.
 
-**Na jeho.** To je kopie, jakou dává [předání dokumentů](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Nikdo mu ji nezruší a nezáleží na tom, jestli ti někdo platí tarif. Zato ji nevezmeš zpátky ani ty, a kdo si ji nechá rok v šuplíku, má v ruce starou verzi.
+**Na jeho.** To je kopie, jakou dává [předání dokumentů](/konektory/predani/predani-soukromych-dokumentu/). Nikdo mu ji nezruší a nezáleží na tom, jestli ti někdo platí tarif. Zato ji nevezmeš zpátky ani ty, a kdo si ji nechá rok v šuplíku, má v ruce starou verzi.
 
 **Na společném.** Na tuhle možnost se zapomíná. Složka, do které oba vidíte každý den, žádné předávání nepotřebuje. Stojí tě soukromí: co do ní dáš, to druhý uvidí dnes. U návodů a smluv to nikomu nevadí a ušetříš si celý plán.
 
-Delegaci si nech na to, co druhý teď vidět nemá, ale jednou mu to pomůže v aktuální podobě. Pokud ho nechceš otevřít hned po prvním tichu, [opatrnější pravidlo](/grand-finale/scenare/opatrna-politika/) počká až na druhý zmeškaný [cyklus](/grand-finale/slovnik/#cycle). Pro člověka bez účtu u stejné služby se víc hodí [odkaz do úložiště](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/), jenže ten otevře každý, kdo ho získá."""
+Delegaci si nech na to, co druhý teď vidět nemá, ale jednou mu to pomůže v aktuální podobě. Pokud ho nechceš otevřít hned po prvním tichu, [opatrnější pravidlo](/scenare/opatrna-politika/) počká až na druhý zmeškaný [cyklus](/slovnik/#cycle). Pro člověka bez účtu u stejné služby se víc hodí [odkaz do úložiště](/konektory/predani/pristup-k-objektovemu-ulozisti/), jenže ten otevře každý, kdo ho získá."""
 id = "article-choose"
 title = "Na čím účtu to má stát?"
 
@@ -115,17 +115,17 @@ Odhalíš to dvojím pohledem. Otevři složku z jiného účtu než ze svého. 
 
 Druhé překvapení přijde z banky. Disk se platí kartou, karta vyprší a služba začne účet omezovat. Upozornění posílá Markovi, tedy tomu jedinému, kdo ho nečte. Co Lea potřebuje nadlouho, to ať si hned stáhne.
 
-A kdo přístup zruší, až se Marek ozve? Neměla by to být jen Lea. Člověk, který složku používá, na úklid snadno zapomene. Stažené soubory jí stejně zůstanou, [odvolání](/grand-finale/slovnik/#stand-down) je tedy úklid, ne záchrana. Zastavit vše bez následků jde jen dřív, [nejpozději v ochranné lhůtě](/grand-finale/temata/kdy-jde-vse-zastavit/)."""
+A kdo přístup zruší, až se Marek ozve? Neměla by to být jen Lea. Člověk, který složku používá, na úklid snadno zapomene. Stažené soubory jí stejně zůstanou, [odvolání](/slovnik/#stand-down) je tedy úklid, ne záchrana. Zastavit vše bez následků jde jen dřív, [nejpozději v ochranné lhůtě](/temata/kdy-jde-vse-zastavit/)."""
 id = "article-trouble"
 title = "Složka, která se dál plní"
 
 [[extra.article.sections]]
 body = """
-Tenhle konektor neexistuje ani v simulaci. Ta umí jen předat vymyšlený dokument, a tak ti [předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) ukáže podmínky, kterými by přístup musel projít, ne přístup samotný. Nic skutečného nenastavuje.
+Tenhle konektor neexistuje ani v simulaci. Ta umí jen předat vymyšlený dokument, a tak ti [předání archivu](/simulace/predani-digitalniho-archivu/) ukáže podmínky, kterými by přístup musel projít, ne přístup samotný. Nic skutečného nenastavuje.
 
 Většinu užitku ale získáš bez plánu. Vezmi složku a u každého souboru se zeptej: proč ho druhý nemá vidět už dnes? Kde tě nic nenapadne, sdílej hned, jen ke čtení. Možná zjistíš, že nezbylo skoro nic. Číslo na instalatéra napiš rovnou na kotel, tam ho najde i soused.
 
-Pro zbytek použij, co nabízí sama služba. U Googlu si nastavíš, [kdo se k datům dostane po delší neaktivitě](https://support.google.com/accounts/answer/3036546), a u Applu slouží [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). Ten ale potřebuje přístupový klíč a úřední listinu, samotné ticho nic neotevře. Obojí míří na celé druhy dat, ne na jednu složku, takže se nejdřív podívej, co všechno by tím odešlo. Jak rozdělit, co má čekat a co ne, rozebírá stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Pro zbytek použij, co nabízí sama služba. U Googlu si nastavíš, [kdo se k datům dostane po delší neaktivitě](https://support.google.com/accounts/answer/3036546), a u Applu slouží [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). Ten ale potřebuje přístupový klíč a úřední listinu, samotné ticho nic neotevře. Obojí míří na celé druhy dat, ne na jednu složku, takže se nejdřív podívej, co všechno by tím odešlo. Jak rozdělit, co má čekat a co ne, rozebírá stránka o [digitálním odkazu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Nasdílej půlku a druhou přetřiď"
 
@@ -142,6 +142,15 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0344"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

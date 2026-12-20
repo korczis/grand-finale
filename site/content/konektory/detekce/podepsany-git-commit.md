@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
 og_alt = "Potvrzení podepsaným Git commitem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na…"
-og_image = "social/cs/connector-git-signed-commit.jpg"
+og_image = "social/cs/connector-git-signed-commit.png"
 path = "konektory/detekce/podepsany-git-commit/"
 readers = ["self-hosters", "journalists", "maintainers-founders"]
 role = "authenticator"
@@ -97,9 +97,9 @@ q = "Stačí nový klíč nahrát k účtu, kde mám repozitář?"
 
 [[extra.article.sections]]
 body = """
-Kdo má v Gitu zapnuté podepisování, podepisuje všechno: opravu překlepu, novou verzi knihovny i commit s popiskem „teď už snad“. Podpis přestal být rozhodnutím, je to nastavení počítače. [Plán](/grand-finale/slovnik/#plan) proto u commitu nehledá jen klíč, ale i [výzvu](/grand-finale/slovnik/#challenge) v jeho zprávě. Teprve ta z něj dělá [vědomou odpověď](/grand-finale/pravidla/vedome-potvrzeni/).
+Kdo má v Gitu zapnuté podepisování, podepisuje všechno: opravu překlepu, novou verzi knihovny i commit s popiskem „teď už snad“. Podpis přestal být rozhodnutím, je to nastavení počítače. [Plán](/slovnik/#plan) proto u commitu nehledá jen klíč, ale i [výzvu](/slovnik/#challenge) v jeho zprávě. Teprve ta z něj dělá [vědomou odpověď](/pravidla/vedome-potvrzeni/).
 
-Klára v [běžném cyklu](/grand-finale/scenare/bezne-potvrzeni/) odpověděla po 2 dnech. Nová aplikace ani další heslo k tomu nebyly potřeba. Nemusíš ani měnit žádný soubor. Git umí i prázdný commit, takže si nemusíš vymýšlet úpravu, jen aby bylo co podepsat.
+Klára v [běžném cyklu](/scenare/bezne-potvrzeni/) odpověděla po 2 dnech. Nová aplikace ani další heslo k tomu nebyly potřeba. Nemusíš ani měnit žádný soubor. Git umí i prázdný commit, takže si nemusíš vymýšlet úpravu, jen aby bylo co podepsat.
 
 Pozor na poslední krok. Commit, který zůstal v notebooku, nikdo neviděl. Kdo pracuje ve vlaku a změny odesílá až doma, má v historii páteční datum, ale plán počítá až chvíli, kdy commit přijme. U běžné práce je to jedno. Tady může neodeslaná větev vypadat stejně jako ticho."""
 id = "article-day"
@@ -109,7 +109,7 @@ title = "Stovka podpisů a jeden, který platí"
 body = """
 Pro někoho je to směšná otázka, pro jiného bohužel ne. Na odpovědi ale záleží. Commit se hodí lidem, kteří mají počítač s klíčem po ruce i v týdnu, kdy nepracují. Ostatním ta cesta zmizí přesně se začátkem volna a vrátí se s první poradou.
 
-[Potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) vyřídíš z půjčeného počítače, protože stačí opsat kód. S commitem to nejde. Bez svého klíče jsi na cizím stroji jen návštěva. Přicházíš tedy o volnost na cestách a získáváš odpověď, kterou za tebe nenapíše nikdo, kdo ti jen čte poštu. [Přístupový klíč](/grand-finale/konektory/detekce/pristupovy-klic/) by podepisoval z telefonu a terminál by nechtěl. Je to ale zatím návrh, kdežto podepsanou odpověď přes Git už simulace ověřit umí.
+[Potvrzení e-mailem](/konektory/detekce/potvrzeni-e-mailem/) vyřídíš z půjčeného počítače, protože stačí opsat kód. S commitem to nejde. Bez svého klíče jsi na cizím stroji jen návštěva. Přicházíš tedy o volnost na cestách a získáváš odpověď, kterou za tebe nenapíše nikdo, kdo ti jen čte poštu. [Přístupový klíč](/konektory/detekce/pristupovy-klic/) by podepisoval z telefonu a terminál by nechtěl. Je to ale zatím návrh, kdežto podepsanou odpověď přes Git už simulace ověřit umí.
 
 Často vyjde nejlíp mít commit na běžné týdny a kód na ty ostatní. Jen si tím nenamlouvej, že máš plán zamčený podpisem. Dokud v něm kód zůstává, stačí k odpovědi i ten."""
 id = "article-choose"
@@ -119,9 +119,9 @@ title = "Otevřeš repozitář i o dovolené?"
 body = """
 Ondra má u hlavní větve pravidlo, že se do ní nezapisuje přímo. Odpověď na výzvu tedy pošle jako žádost o sloučení. Kolega ji schválí a web, na kterém repozitář leží, z ní při sloučení do jednoho commitu (squash) vyrobí nový. Zpráva je správná a autor je pořád Ondra. Jenže podpis teď patří provozovateli webu, nebo chybí úplně. Původní commit s Ondrovým klíčem do větve nevstoupil. Taková odpověď by podle návrhu neplatila, a přitom u ní může svítit zelená značka „ověřeno“.
 
-Přísnost je tu na místě. Jméno autora si v Gitu nastaví kdokoli, jak chce. [Důkaz se proto opírá o klíč](/grand-finale/pravidla/vazba-dukazu/), ne o jméno. Stejně dopadne větev, kterou někdo přeskládá: vzniknou nové commity a tvůj starý podpis na nich není.
+Přísnost je tu na místě. Jméno autora si v Gitu nastaví kdokoli, jak chce. [Důkaz se proto opírá o klíč](/pravidla/vazba-dukazu/), ne o jméno. Stejně dopadne větev, kterou někdo přeskládá: vzniknou nové commity a tvůj starý podpis na nich není.
 
-Všimneš si toho hned, když se po sloučení podíváš na podpis přímo ve sledované větvi. Ještě lepší je odpovídat do repozitáře, kde se nic neslučuje. A když na to přijdeš až po termínu, pošli správný commit stejně. [Platná pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/) [cyklus](/grand-finale/slovnik/#cycle) zastaví, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold)."""
+Všimneš si toho hned, když se po sloučení podíváš na podpis přímo ve sledované větvi. Ještě lepší je odpovídat do repozitáře, kde se nic neslučuje. A když na to přijdeš až po termínu, pošli správný commit stejně. [Platná pozdní odpověď](/scenare/pozdni-odpoved/) [cyklus](/slovnik/#cycle) zastaví, dokud neskončí [ochranná lhůta](/slovnik/#hold)."""
 id = "article-trouble"
 title = "Text sedí, jméno sedí, podpis je cizí"
 
@@ -129,9 +129,9 @@ title = "Text sedí, jméno sedí, podpis je cizí"
 body = """
 Opravdový repozitář zatím nikdo nesleduje, dnešní verze odpověď přes Git jen simuluje. Podepisování si ale vyzkoušíš s obyčejným Gitem. Založ soukromý repozitář, ulož do něj prázdný podepsaný commit a odešli ho. Pak ho stáhni na jiném počítači a nech si podpis ověřit. Možná zjistíš, že druhý počítač tvůj klíč nezná a neumí říct nic.
 
-Sleduj při tom vlastní ruce. Když se podpis vytvoří sám, zvládne to i skript, který se dostane k tvému účtu. U oprav překlepů to nevadí, u odpovědi plánu ano. Stojí proto za to [zaregistrovat pro plán jiný klíč](/grand-finale/akce/zaregistrovat-klic/) než ten na každodenní práci, nejlépe na tokenu, který čeká na dotyk.
+Sleduj při tom vlastní ruce. Když se podpis vytvoří sám, zvládne to i skript, který se dostane k tvému účtu. U oprav překlepů to nevadí, u odpovědi plánu ano. Stojí proto za to [zaregistrovat pro plán jiný klíč](/akce/zaregistrovat-klic/) než ten na každodenní práci, nejlépe na tokenu, který čeká na dotyk.
 
-Potom si pusť [podvrhy poslané za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Jeden z nich nese cizí klíč, stejně jako Ondrův sloučený commit. Plán nepozná, jestli za tím stál útočník, nebo ochotný kolega. A pokud na tobě nevisí jen odpověď, ale i celý repozitář, čti dál u [správců a zakladatelů](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+Potom si pusť [podvrhy poslané za Petru](/simulace/podvrzene-odpovedi/). Jeden z nich nese cizí klíč, stejně jako Ondrův sloučený commit. Plán nepozná, jestli za tím stál útočník, nebo ochotný kolega. A pokud na tobě nevisí jen odpověď, ale i celý repozitář, čti dál u [správců a zakladatelů](/pro-koho/spravci-a-zakladatele/)."""
 id = "article-today"
 title = "Zkouška s prázdným commitem"
 
@@ -155,6 +155,10 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

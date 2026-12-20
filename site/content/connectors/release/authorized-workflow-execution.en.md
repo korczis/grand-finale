@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 og_alt = "Running one pre-authorized automated workflow – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan starts one workflow you authorized in advance, such as safely…"
-og_image = "social/en/connector-authorized-workflow.jpg"
+og_image = "social/en/connector-authorized-workflow.png"
 path = "en/connectors/release/authorized-workflow-execution/"
 readers = ["self-hosters", "whistleblowers"]
 reversibility = "irreversible"
@@ -86,24 +86,24 @@ a = "Technically it could, but do not let it. If you fear other people's eyes, e
 q = "Can the workflow delete data so that nobody gets to it?"
 
 [[extra.article.questions]]
-a = "Not in one plan, since a [cycle](/grand-finale/en/glossary/#cycle) ends in one [effect](/grand-finale/en/glossary/#action) at most today, and the plan ends after it. So write the message for your users beforehand and make it part of the step itself, as the text on the page that stays in place of the service."
+a = "Not in one plan, since a [cycle](/en/glossary/#cycle) ends in one [effect](/en/glossary/#action) at most today, and the plan ends after it. So write the message for your users beforehand and make it part of the step itself, as the text on the page that stays in place of the service."
 q = "Can I plan a message first and the shutdown later?"
 
 [[extra.article.sections]]
 body = """
 Say you run courses on the internet, and one evening you write a step: the site stops selling new subscriptions. It works, you try it and put it away. From then on nobody touches it, because why would they.
 
-But you go on working. On Wednesday you rename a server. A month later you change the payment gateway. In autumn you split the site in two. Each time you fix everything that complains, and the step says nothing. It is not running, so how could it complain. If the [plan](/grand-finale/en/glossary/#plan) started it one day, it would close the sales at an address where there has been nothing for a long time.
+But you go on working. On Wednesday you rename a server. A month later you change the payment gateway. In autumn you split the site in two. Each time you fix everything that complains, and the step says nothing. It is not running, so how could it complain. If the [plan](/en/glossary/#plan) started it one day, it would close the sales at an address where there has been nothing for a long time.
 
-So a sleeping workflow needs an alarm clock, a plain entry in the calendar. After every bigger change run it as a rehearsal and see what it would do. If the description in the plan had to change as well, [rewriting it is not enough, you have to sign it](/grand-finale/en/rules/authorized-revision/). In an ordinary week your customers do not know about it. But you should know when it last passed a trial, and who else would notice if it had not."""
+So a sleeping workflow needs an alarm clock, a plain entry in the calendar. After every bigger change run it as a rehearsal and see what it would do. If the description in the plan had to change as well, [rewriting it is not enough, you have to sign it](/en/rules/authorized-revision/). In an ordinary week your customers do not know about it. But you should know when it last passed a trial, and who else would notice if it had not."""
 id = "article-day"
 title = "The step sleeps, the system around it does not"
 
 [[extra.article.sections]]
 body = """
-If you have no good answer to this, do not give it to a machine. A person hesitates when they see a half-finished order on the desk. A workflow does not. There are two good reasons: nobody else has access to the system, or waiting for a person would make the damage bigger every day. Otherwise it is better to [hand operations to a colleague](/grand-finale/en/connectors/release/operational-handover/) and leave the decision to them.
+If you have no good answer to this, do not give it to a machine. A person hesitates when they see a half-finished order on the desk. A workflow does not. There are two good reasons: nobody else has access to the system, or waiting for a person would make the damage bigger every day. Otherwise it is better to [hand operations to a colleague](/en/connectors/release/operational-handover/) and leave the decision to them.
 
-If the step should be taken by somebody else's system, such as an organisation's crisis protocol, look at [a signed message to the outside](/grand-finale/en/connectors/release/external-workflow-webhook/). The plan only reports what has happened, and the other side decides by its own lights. And if you need a whole series of such steps, you are looking for [a recovery procedure](/grand-finale/en/connectors/release/recovery-procedure-activation/).
+If the step should be taken by somebody else's system, such as an organisation's crisis protocol, look at [a signed message to the outside](/en/connectors/release/external-workflow-webhook/). The plan only reports what has happened, and the other side decides by its own lights. And if you need a whole series of such steps, you are looking for [a recovery procedure](/en/connectors/release/recovery-procedure-activation/).
 
 Now for the price. A start affects people who have never heard of the plan. A customer has paid and the service is down. A writer kept texts on your server and has no other copy. You can explain a shutdown to them, but not a deletion. So choose a step that stops taking on new obligations, and leave alone what already belongs to people."""
 id = "article-choose"
@@ -115,7 +115,7 @@ The step ran, the service stopped, the result says "done". A little later it is 
 
 The worse sibling of this is stopping by halves. The site sells nothing any more, but the payment gateway goes on charging subscriptions every month for a service that is not there. Nobody tells you, because the complaints go to a mailbox nobody opens. Money like that can be given back, trust less easily.
 
-You will find both by a trial on a copy, provided you leave everything around it switched on. Do not look only at whether the step succeeded. Come back the next day and ask what is running and who has been charged. And bear in mind that [the plan does not repeat a step](/grand-finale/en/topics/safe-handover/), not even when it gets stuck halfway. Until the [hold](/grand-finale/en/rules/hold-and-stand-down/) ends, one signature, or the code from the check-in, stops it. After that only a person helps, one who knows what to do by hand."""
+You will find both by a trial on a copy, provided you leave everything around it switched on. Do not look only at whether the step succeeded. Come back the next day and ask what is running and who has been charged. And bear in mind that [the plan does not repeat a step](/en/topics/safe-handover/), not even when it gets stuck halfway. Until the [hold](/en/rules/hold-and-stand-down/) ends, one signature, or the code from the check-in, stops it. After that only a person helps, one who knows what to do by hand."""
 id = "article-trouble"
 title = "It stopped the service, and the watchdog started it again"
 
@@ -125,7 +125,7 @@ This connector is only a proposal. Today's version only simulates plans, and no 
 
 The other useful thing is a switch for people. One button with which a colleague stops the sales, and a short note beside it. You will use it when the gateway fails, during an attack and on holiday, and need no plan for it. You may well find that the button and a good colleague are enough.
 
-Then look at the run in which [the servers find no agreement](/grand-finale/en/simulate/no-node-agreement/). Everything else has been met, and still nothing happens. For a step that cannot be undone this is the right ending. But try to imagine that somebody is waiting for it, because wages are not being paid. Who would ring them? The plan will not, [once stopped it keeps quiet](/grand-finale/en/feedback/plan-paused/). And if you want the rule for starting to be stricter than in the sample, see [what a rule of your own may do](/grand-finale/en/topics/your-own-rules/)."""
+Then look at the run in which [the servers find no agreement](/en/simulate/no-node-agreement/). Everything else has been met, and still nothing happens. For a step that cannot be undone this is the right ending. But try to imagine that somebody is waiting for it, because wages are not being paid. Who would ring them? The plan will not, [once stopped it keeps quiet](/en/feedback/plan-paused/). And if you want the rule for starting to be stricter than in the sample, see [what a rule of your own may do](/en/topics/your-own-rules/)."""
 id = "article-today"
 title = "Teach the step to say what it would do"
 
@@ -142,6 +142,15 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
+
+[extra.contract]
+issue = "I0337"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

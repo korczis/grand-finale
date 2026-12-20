@@ -11,7 +11,7 @@ alt_lang = "en"
 kind = "faq"
 lang = "cs"
 og_alt = "Otázky – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé, provozovatel a vztah k závěti."
-og_image = "social/cs/page-faq.jpg"
+og_image = "social/cs/page-faq.png"
 path = "otazky/"
 readers = ["everyone"]
 title_tag = "Otázky · Grand Finale"
@@ -22,7 +22,7 @@ label = "Domů"
 path = ""
 
 [[extra.faq]]
-a = "Ne. [Ztráta kontaktu](/grand-finale/slovnik/#loss-of-contact) znamená jen to, že nepřišla platná odpověď. Systém vyhodnocuje jen důkazy a pravidla, která sis nastavil, a při nejistotě se pozastaví."
+a = "Ne. [Ztráta kontaktu](/slovnik/#loss-of-contact) znamená jen to, že nepřišla platná odpověď. Systém vyhodnocuje jen důkazy a pravidla, která sis nastavil, a při nejistotě se pozastaví."
 id = "death"
 q = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 
@@ -41,7 +41,7 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.faq]]
-a = "Ne. Je to simulační základ: všechny [kanály](/grand-finale/slovnik/#channel) a [účinky](/grand-finale/slovnik/#action) jsou simulované a data syntetická. Produkční správa klíčů, kanály a distribuovaný protokol jsou návrh."
+a = "Ne. Je to simulační základ: všechny [kanály](/slovnik/#channel) a [účinky](/slovnik/#action) jsou simulované a data syntetická. Produkční správa klíčů, kanály a distribuovaný protokol jsou návrh."
 id = "ready"
 q = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 
@@ -60,7 +60,7 @@ status = "proposed"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.faq]]
-a = "Aktivita může být automatická. Počítá se jen vědomá odpověď vázaná na čerstvou [výzvu](/grand-finale/slovnik/#challenge): kód z výzvy nebo podpis tvým klíčem."
+a = "Aktivita může být automatická. Počítá se jen vědomá odpověď vázaná na čerstvou [výzvu](/slovnik/#challenge): kód z výzvy nebo podpis tvým klíčem."
 id = "activity"
 q = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 
@@ -86,7 +86,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.faq]]
-a = "Platná odpověď na výzvu tohoto [cyklu](/grand-finale/slovnik/#cycle) cyklus odvolá kdykoli do konce [ochranné lhůty](/grand-finale/slovnik/#hold). Po proběhlém účinku se jen zaznamená."
+a = "Platná odpověď na výzvu tohoto [cyklu](/slovnik/#cycle) cyklus odvolá kdykoli do konce [ochranné lhůty](/slovnik/#hold). Po proběhlém účinku se jen zaznamená."
 id = "late"
 q = "Co když odpovím pozdě?"
 
@@ -112,7 +112,7 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.faq]]
-a = "Pak se mlčení nepočítá: když nejde doložit, že kanály fungovaly po celé [okno](/grand-finale/slovnik/#window), [stav je neznámý](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví."
+a = "Pak se mlčení nepočítá: když nejde doložit, že kanály fungovaly po celé [okno](/slovnik/#window), [stav je neznámý](/slovnik/#unknown) a [plán](/slovnik/#plan) se pozastaví."
 id = "outage"
 q = "Co když vypadne SMS brána nebo e-mail?"
 
@@ -197,7 +197,7 @@ status = "proposed"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.faq]]
-a = "Ano. Stejný [scénář](/grand-finale/slovnik/#scenario) vyhodnocuje v prohlížeči přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."
+a = "Ano. Stejný [scénář](/slovnik/#scenario) vyhodnocuje v prohlížeči přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."
 id = "same"
 q = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 
@@ -235,7 +235,7 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.faq]]
-a = "Ne. K tomu je v Česku [předběžné prohlášení podle § 38 občanského zákoníku](https://www.zakonyprolidi.cz/cs/2012-89#p38): určíš v něm, jak a kdo má spravovat tvoje záležitosti nebo kdo se má stát tvým opatrovníkem. Potřebuje veřejnou listinu, nebo soukromou listinu s datem a [potvrzením](/grand-finale/slovnik/#confirmation) dvou svědků. Určení opatrovníka sepsané notářem se [zapíše do neveřejného seznamu, do kterého nahlíží soud](https://www.nkcr.cz/sluzby/rodina-majetek-a-ochrana-prav/urceni-opatrovnika-pro-pripad-budouci-vlastni-nezpusobilosti). O zdravotní péči mluví jiný dokument, [dříve vyslovené přání](https://www.zakonyprolidi.cz/cs/2011-372#p36). [Přítel](/grand-finale/slovnik/#friend), který v plánu něco potvrzuje, tím žádnou z těchto rolí nezíská."
+a = "Ne. K tomu je v Česku [předběžné prohlášení podle § 38 občanského zákoníku](https://www.zakonyprolidi.cz/cs/2012-89#p38): určíš v něm, jak a kdo má spravovat tvoje záležitosti nebo kdo se má stát tvým opatrovníkem. Potřebuje veřejnou listinu, nebo soukromou listinu s datem a [potvrzením](/slovnik/#confirmation) dvou svědků. Určení opatrovníka sepsané notářem se [zapíše do neveřejného seznamu, do kterého nahlíží soud](https://www.nkcr.cz/sluzby/rodina-majetek-a-ochrana-prav/urceni-opatrovnika-pro-pripad-budouci-vlastni-nezpusobilosti). O zdravotní péči mluví jiný dokument, [dříve vyslovené přání](https://www.zakonyprolidi.cz/cs/2011-372#p36). [Přítel](/slovnik/#friend), který v plánu něco potvrzuje, tím žádnou z těchto rolí nezíská."
 id = "advance-declaration"
 q = "Určí plán, kdo se o mě postará, když nebudu moct rozhodovat?"
 

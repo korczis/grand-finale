@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
 og_alt = "Potvrzení výzvy podpisem PGP klíčem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán…"
-og_image = "social/cs/connector-pgp-signed-challenge.jpg"
+og_image = "social/cs/connector-pgp-signed-challenge.png"
 path = "konektory/detekce/vyzva-podepsana-pgp/"
 readers = ["journalists", "whistleblowers", "self-hosters", "human-rights-defenders"]
 role = "authenticator"
@@ -82,31 +82,31 @@ q = "Co udělat, když klíč ztratím na cestě?"
 
 [[extra.article.sections]]
 body = """
-Podepsaná odpověď je obyčejný text. Nahoře stojí [výzva](/grand-finale/slovnik/#challenge), pod ní shluk písmen, který vypadá jako rozbitá zpráva. Ondra ho vytvoří u stolu, když mu token zabliká, a pošle ho poštou. Za normálního týdne je to celé a trvá to asi jako odpovědět na pozvánku.
+Podepsaná odpověď je obyčejný text. Nahoře stojí [výzva](/slovnik/#challenge), pod ní shluk písmen, který vypadá jako rozbitá zpráva. Ondra ho vytvoří u stolu, když mu token zabliká, a pošle ho poštou. Za normálního týdne je to celé a trvá to asi jako odpovědět na pozvánku.
 
-Rozdíl přijde až ve dnech, které normální nejsou. Hotel pustí jen některé stránky, pošta se nepřipojí, telefon se nabíjí v jiném patře. Ondra vezme tentýž blok a uloží ho kolegovi na flešku. Ten ho vloží na stránku [plánu](/grand-finale/slovnik/#plan), až bude mít spojení. Nemusí znát heslo ani klíč. Nese zapečetěný dopis, do kterého nic nepřipíše.
+Rozdíl přijde až ve dnech, které normální nejsou. Hotel pustí jen některé stránky, pošta se nepřipojí, telefon se nabíjí v jiném patře. Ondra vezme tentýž blok a uloží ho kolegovi na flešku. Ten ho vloží na stránku [plánu](/slovnik/#plan), až bude mít spojení. Nemusí znát heslo ani klíč. Nese zapečetěný dopis, do kterého nic nepřipíše.
 
-Jednu věc předem připravit nejde. Podepsat se dá jen výzva, která už existuje. Zásoba odpovědí na celé léto by nepomohla, protože [každá patří k jediné výzvě](/grand-finale/pravidla/vazba-dukazu/). Ondra si tedy nejdřív musí nějak přečíst, na co se ho plán ptá, a teprve potom řešit, kudy to poslat zpátky."""
+Jednu věc předem připravit nejde. Podepsat se dá jen výzva, která už existuje. Zásoba odpovědí na celé léto by nepomohla, protože [každá patří k jediné výzvě](/pravidla/vazba-dukazu/). Ondra si tedy nejdřív musí nějak přečíst, na co se ho plán ptá, a teprve potom řešit, kudy to poslat zpátky."""
 id = "article-day"
 title = "Pár řádků, které unese i lísteček"
 
 [[extra.article.sections]]
 body = """
-Když ano, PGP nejspíš nepotřebuješ. Kdo odpovídá vždycky z téhož stolu do téhož repozitáře, tomu dá [podepsaný commit](/grand-finale/konektory/detekce/podepsany-git-commit/) stejný důkaz a nemusí nic kopírovat. Kdo má vždycky po ruce telefon a otevřený web, bude spokojenější s [přístupovým klíčem](/grand-finale/konektory/detekce/pristupovy-klic/). PGP si své místo zaslouží tam, kde trasu neznáš a kde ti ji může někdo přehradit.
+Když ano, PGP nejspíš nepotřebuješ. Kdo odpovídá vždycky z téhož stolu do téhož repozitáře, tomu dá [podepsaný commit](/konektory/detekce/podepsany-git-commit/) stejný důkaz a nemusí nic kopírovat. Kdo má vždycky po ruce telefon a otevřený web, bude spokojenější s [přístupovým klíčem](/konektory/detekce/pristupovy-klic/). PGP si své místo zaslouží tam, kde trasu neznáš a kde ti ji může někdo přehradit.
 
 Cena se platí průběžně. Klíč má datum, po kterém přestane platit, potřebuje zálohu a certifikát pro případ, že ho ztratíš. Kdo se k němu vrací jednou za rok, pokaždé se to učí znovu. A dobře podepsaný text umí pokazit i pošta: stačí, když program zalomí řádky nebo z textu udělá formátovanou zprávu, a podpis přestane sedět.
 
-Podpis je navíc vizitka. Ve veřejném klíči bývá tvoje jméno a e-mailová adresa. Kdo zprávu cestou zachytí, nezmění ji, ale dozví se, kdo odpovídá. Novináři, který pod svými texty stejně podepsaný je, to vadit nemusí. Pro člověka, který chce zůstat stranou, je to důvod začít na stránce pro [oznamovatele](/grand-finale/pro-koho/whistlebloweri/) a klíč se svým jménem nechat doma."""
+Podpis je navíc vizitka. Ve veřejném klíči bývá tvoje jméno a e-mailová adresa. Kdo zprávu cestou zachytí, nezmění ji, ale dozví se, kdo odpovídá. Novináři, který pod svými texty stejně podepsaný je, to vadit nemusí. Pro člověka, který chce zůstat stranou, je to důvod začít na stránce pro [oznamovatele](/pro-koho/whistlebloweri/) a klíč se svým jménem nechat doma."""
 id = "article-choose"
 title = "Víš předem, kudy odpověď půjde?"
 
 [[extra.article.sections]]
 body = """
-Vrať se ke kolegovi s fleškou. Ondra podepsal v úterý, kolega našel připojení v sobotu. [Okno](/grand-finale/slovnik/#window) je v ukázkovém plánu otevřené 7 dní, takže odpověď platí a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Co ale vlastně dokazuje? Že Ondra mohl podepisovat v úterý. O době mezi tím neříká podpis nic a plán to nepozná, protože zná jen čas přijetí.
+Vrať se ke kolegovi s fleškou. Ondra podepsal v úterý, kolega našel připojení v sobotu. [Okno](/slovnik/#window) je v ukázkovém plánu otevřené 7 dní, takže odpověď platí a [cyklus](/slovnik/#cycle) se zavře. Co ale vlastně dokazuje? Že Ondra mohl podepisovat v úterý. O době mezi tím neříká podpis nic a plán to nepozná, protože zná jen čas přijetí.
 
-Podepsaný blok se chová jako hotovost. Kdo ho drží, rozhoduje, kdy ho použije. Může ho zapomenout v bundě, a plán se zatím začne ptát [přátel](/grand-finale/slovnik/#friend). Může ho i schválně schovat a vytáhnout až po termínu. I tehdy zabere: [platná odpověď po okně](/grand-finale/scenare/pozdni-odpoved/) cyklus zastaví, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold). Na příští výzvu už se naštěstí nehodí.
+Podepsaný blok se chová jako hotovost. Kdo ho drží, rozhoduje, kdy ho použije. Může ho zapomenout v bundě, a plán se zatím začne ptát [přátel](/slovnik/#friend). Může ho i schválně schovat a vytáhnout až po termínu. I tehdy zabere: [platná odpověď po okně](/scenare/pozdni-odpoved/) cyklus zastaví, dokud neskončí [ochranná lhůta](/slovnik/#hold). Na příští výzvu už se naštěstí nehodí.
 
-Poslovi proto řekni, do kdy má blok odeslat, a ať ti potom dá vědět. Když se neozve, pošli další podpis jinudy. Dvě platné odpovědi na tutéž výzvu ničemu nevadí. A neptej se jen sebe, jestli jsi podepsal. Zeptej se, jestli existuje [potvrzení o přijetí](/grand-finale/zpetna-vazba/potvrzeni-prijeti/), protože teprve to znamená, že je hotovo."""
+Poslovi proto řekni, do kdy má blok odeslat, a ať ti potom dá vědět. Když se neozve, pošli další podpis jinudy. Dvě platné odpovědi na tutéž výzvu ničemu nevadí. A neptej se jen sebe, jestli jsi podepsal. Zeptej se, jestli existuje [potvrzení o přijetí](/zpetna-vazba/potvrzeni-prijeti/), protože teprve to znamená, že je hotovo."""
 id = "article-trouble"
 title = "Odpověď v cizí kapse"
 
@@ -116,7 +116,7 @@ Plán podpis PGP zatím ověřit neumí a není ani mezi cestami, které dnešn�
 
 Podepiš krátkou větu a pošli ji kamarádovi dvakrát: v těle e-mailu a jako přílohu. Ať ověří obojí. Dost možná projde jen příloha, protože tělo zprávy někdo po cestě přeformátoval. Pak totéž zkus chatem. Za půl večera budeš vědět, která trasa text nepoškodí, a to je přesně ta znalost, kterou v hotelu nedoženeš. Základy bezpečné komunikace srozumitelně vysvětluje [příručka digitální sebeobrany od EFF](https://ssd.eff.org/).
 
-Nakonec si přehraj [odpovědi podvržené za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Všimni si pokusu se starou, přitom pravou odpovědí: je to ten schovaný blok, který někdo vytáhl o cyklus později. Co z takové [stopy](/grand-finale/slovnik/#trace) plán vyvodí a co ne, rozebírá téma [důkazů a podpisů](/grand-finale/temata/dukazy-a-podpisy/)."""
+Nakonec si přehraj [odpovědi podvržené za Petru](/simulace/podvrzene-odpovedi/). Všimni si pokusu se starou, přitom pravou odpovědí: je to ten schovaný blok, který někdo vytáhl o cyklus později. Co z takové [stopy](/slovnik/#trace) plán vyvodí a co ne, rozebírá téma [důkazů a podpisů](/temata/dukazy-a-podpisy/)."""
 id = "article-today"
 title = "Dopis, který má přežít cestu"
 
@@ -147,6 +147,15 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.contract]
+issue = "I0314"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0301"
+text = "další důkazy odpovědi kromě Ed25519 (passkey, PGP, blockchain)"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -15,12 +15,12 @@ graph_src = "gen/graph/connector-sms-retrieval-notice.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "sms-retrieval-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 og_alt = "SMS, která řekne, kde si zprávu bezpečně vyzvednout – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak…"
-og_image = "social/cs/connector-sms-retrieval-notice.jpg"
+og_image = "social/cs/connector-sms-retrieval-notice.png"
 path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
 readers = ["family-friends", "conflict-zones", "digital-legacy", "walking-home"]
 reversibility = "irreversible"
@@ -87,7 +87,7 @@ a = "Jeho odpověď by neměl kdo číst a plán by podle ní nic neudělal. Pro
 q = "Co když táta na zprávu odpoví?"
 
 [[extra.article.questions]]
-a = "Sama neodejde. Po odeslání plán končí a nic neopravuje. Když se vrátíš pozdě, zavolej nejdřív tátovi a potom Lee, ať dopis nevydá. Na to, aby zpráva vůbec neodešla, stačí odpovědět před koncem [ochranné lhůty](/grand-finale/slovnik/#hold)."
+a = "Sama neodejde. Po odeslání plán končí a nic neopravuje. Když se vrátíš pozdě, zavolej nejdřív tátovi a potom Lee, ať dopis nevydá. Na to, aby zpráva vůbec neodešla, stačí odpovědět před koncem [ochranné lhůty](/slovnik/#hold)."
 q = "Jde poslat druhá SMS, že už je všechno v pořádku?"
 
 [[extra.article.sections]]
@@ -96,15 +96,15 @@ Markův táta je v dílně, ruce od oleje, a v kapse zapípá telefon. Brýle ne
 
 Místa je méně, než se zdá. Do jedné SMS se vejde 160 znaků, ale stačí jediné „ř“ nebo „ě“ a je jich jen 70. Delší text se rozdělí a starší telefon ho může ukázat po kusech. Dvě krátké věty jsou tedy víc než čtyři hezké.
 
-A ještě tón. Slova „Markův [plán](/grand-finale/slovnik/#plan)“ a „dopis“ vedle sebe vystraší i chlapa, který se nebojí ničeho. Přitom nikdo neví, proč Marek neodpovídá, a plán to netvrdí. Připiš to: „Důvod neznáme.“ Jsou to dvě slova, která tátovi ušetří cestu plnou domněnek. Nic dalšího mu plán nevysvětlí, protože [příjemce se o průběhu nic nedozví](/grand-finale/lide/prijemce/)."""
+A ještě tón. Slova „Markův [plán](/slovnik/#plan)“ a „dopis“ vedle sebe vystraší i chlapa, který se nebojí ničeho. Přitom nikdo neví, proč Marek neodpovídá, a plán to netvrdí. Připiš to: „Důvod neznáme.“ Jsou to dvě slova, která tátovi ušetří cestu plnou domněnek. Nic dalšího mu plán nevysvětlí, protože [příjemce se o průběhu nic nedozví](/lide/prijemce/)."""
 id = "article-day"
 title = "Táta čte bez brýlí"
 
 [[extra.article.sections]]
 body = """
-Zkus si představit, že táta zprávu omylem smaže dřív, než ji dočte. Ví i tak, kam jít? Když ano, SMS je správná volba, protože jen připomíná domluvu. Když ne, snažíš se do ní nacpat něco, co měl vědět dávno. Pak je lepší [e-mail s vysvětlením](/grand-finale/konektory/predani/e-mailova-zprava/), a ještě lepší jedno nedělní odpoledne.
+Zkus si představit, že táta zprávu omylem smaže dřív, než ji dočte. Ví i tak, kam jít? Když ano, SMS je správná volba, protože jen připomíná domluvu. Když ne, snažíš se do ní nacpat něco, co měl vědět dávno. Pak je lepší [e-mail s vysvětlením](/konektory/predani/e-mailova-zprava/), a ještě lepší jedno nedělní odpoledne.
 
-Podle stejné otázky vybereš i místo. Kamarádka nebo sestra pozná tátu podle obličeje a nechce po něm heslo. Zaplatíš za to tím, že o dopisu ví a nosí to v hlavě. Uložené soubory žádného prostředníka nepotřebují. Třeba [šifrovaný archiv](/grand-finale/konektory/predani/sifrovany-archiv/) je ale zatím návrh a příjemce by k němu musel roky opatrovat klíč. Upřímně si řekni, jestli by ho tvůj táta našel.
+Podle stejné otázky vybereš i místo. Kamarádka nebo sestra pozná tátu podle obličeje a nechce po něm heslo. Zaplatíš za to tím, že o dopisu ví a nosí to v hlavě. Uložené soubory žádného prostředníka nepotřebují. Třeba [šifrovaný archiv](/konektory/predani/sifrovany-archiv/) je ale zatím návrh a příjemce by k němu musel roky opatrovat klíč. Upřímně si řekni, jestli by ho tvůj táta našel.
 
 Odkaz do zprávy nedávej, i kdyby byl pravý. Jednou tátu naučíš, že na odkaz z neznámého čísla se klepnout má, a příští takovou zprávu už nenapíšeš ty. V tom je SMS horší než papír: pravou a falešnou od sebe na pohled nerozeznáš."""
 id = "article-choose"
@@ -114,9 +114,9 @@ title = "Našel by cestu i bez té zprávy?"
 body = """
 Plán píše jen lidem, které jmenuje. Když je v něm táta, dostane zprávu táta. Lea, u které dopis leží, se nedozví vůbec nic. Nejdřív tedy uslyší zvonek a pak od rozrušeného otce to, že se její bratr neozývá. Nebo hůř: je na dovolené a táta stojí před zavřenými dveřmi. Tady může zpráva ublížit dvěma lidem najednou a ten večer už jim nikdo nevrátí. Dej proto do plánu jako příjemkyni i Leu a napiš větu, která dá smysl oběma: „Táto, dopis je u Ley. Leo, přijde si pro něj.“
 
-Druhá zvláštnost je v samotném plánu. Dnešní [cyklus](/grand-finale/slovnik/#cycle) končí nejvýš jedním [účinkem](/grand-finale/slovnik/#action), takže „předej dokument a k tomu pošli SMS“ se do něj nevejde. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Znamená to, že dopis už musí u Ley ležet, než plán začne běžet. Zámkem tu není plán, ale Lea. Mohla by ho vydat kdykoli.
+Druhá zvláštnost je v samotném plánu. Dnešní [cyklus](/slovnik/#cycle) končí nejvýš jedním [účinkem](/slovnik/#action), takže „předej dokument a k tomu pošli SMS“ se do něj nevejde. [Vlastní podmínky pro každou věc](/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Znamená to, že dopis už musí u Ley ležet, než plán začne běžet. Zámkem tu není plán, ale Lea. Mohla by ho vydat kdykoli.
 
-Včas to poznáš, když se Ley občas zeptáš: máš ho pořád u sebe? Až se Lea přestěhuje nebo se s Markem pohádá, dopis jede s ní, ale v plánu zůstane stará věta. Taková změna chce [novou podepsanou verzi](/grand-finale/akce/upravit-plan/), ne jen telefonát."""
+Včas to poznáš, když se Ley občas zeptáš: máš ho pořád u sebe? Až se Lea přestěhuje nebo se s Markem pohádá, dopis jede s ní, ale v plánu zůstane stará věta. Taková změna chce [novou podepsanou verzi](/akce/upravit-plan/), ne jen telefonát."""
 id = "article-trouble"
 title = "Lea otevře dveře a nic neví"
 
@@ -126,7 +126,7 @@ Dnes plán žádnou SMS nepošle, všechno se odehrává jen jako simulace. Cel�
 
 Tátovi napiš na kartičku do peněženky: „Když ti přijde zpráva o dopisu, zavolej Lee na číslo, které už máš.“ Je to lepší ochrana než jakékoli heslo. Podle čísla odesílatele totiž pravou zprávu nepozná, to se dá podvrhnout. Když ale sám vytočí číslo, které zná, ví, kdo to zvedne. Potom mu pošli zkušební text ze svého telefonu a ať ti řekne, co z něj pochopil.
 
-V [simulaci předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) si všimni, jak dlouho se čeká, než se něco odešle. A pak si pusť běh, ve kterém [odpovídá jediný server](/grand-finale/scenare/nedosazena-shoda-uzlu/). Všechno ostatní je splněné, a přesto by táta nedostal nic. Kolik takové předání chce trpělivosti a proč, shrnuje téma [bezpečné předání](/grand-finale/temata/bezpecne-predani/)."""
+V [simulaci předání archivu](/simulace/predani-digitalniho-archivu/) si všimni, jak dlouho se čeká, než se něco odešle. A pak si pusť běh, ve kterém [odpovídá jediný server](/scenare/nedosazena-shoda-uzlu/). Všechno ostatní je splněné, a přesto by táta nedostal nic. Kolik takové předání chce trpělivosti a proč, shrnuje téma [bezpečné předání](/temata/bezpecne-predani/)."""
 id = "article-today"
 title = "Obálka, kartička a jeden telefonát"
 
@@ -157,6 +157,10 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

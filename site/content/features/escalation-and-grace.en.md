@@ -41,11 +41,12 @@ kind = "feature"
 lang = "en"
 limits = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 og_alt = "Escalation and grace periods – A Grand Finale card picturing the made-up people the page is for: You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during…"
-og_image = "social/en/feature-escalation-grace.jpg"
+og_image = "social/en/feature-escalation-grace.png"
 path = "en/features/escalation-and-grace/"
 readers = ["away-for-a-while", "digital-legacy", "family-friends", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
+tables = true
 title_tag = "Escalation and grace periods · Grand Finale"
 view = "reference"
 
@@ -308,7 +309,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
@@ -378,6 +379,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Where to find it"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/"
+key = "feature"
+kind = "link"
+sort = "escalation and grace periods"
+text = "Escalation and grace periods"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#moments"
+key = "moments"
+kind = "number"
+sort = "9"
+text = "9"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#use-cases"
+key = "situations"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#tests"
+key = "tests"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/escalation-and-grace/#audiences"
+key = "audiences"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/escalation-grace.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/escalation-and-grace/"
 
 [[extra.questions]]
 path = "en/faq/#death"
@@ -553,4 +736,4 @@ step = "en/simulate/planned-absence/?step=22#s22"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
 +++
-When you go quiet, the [plan](/grand-finale/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/grand-finale/en/glossary/#hold) runs, and your signed stop during it wins over everything else.
+When you go quiet, the [plan](/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/en/glossary/#hold) runs, and your signed stop during it wins over everything else.

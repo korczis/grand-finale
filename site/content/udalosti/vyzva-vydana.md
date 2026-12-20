@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Výzva je otázka, na kterou odpovídáš vědomě. Každá je nová, takže starou odpověď nejde použít znovu."
 motives = ["Čerstvá výzva brání tomu, aby někdo přehrál tvou starou odpověď a vydával ji za novou.", "Pevný konec výzvy jasně říká, do kdy se odpověď počítá."]
 og_alt = "Výzva vydána: plán se ptá, jestli jsi v pořádku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na začátku cyklu plán vydá čerstvou výzvu vázanou na tento plán, cyklus a účel…"
-og_image = "social/cs/activity-challenge-issued.jpg"
+og_image = "social/cs/activity-challenge-issued.png"
 path = "udalosti/vyzva-vydana/"
 position = [2, 12]
 readers = ["everyone"]
@@ -219,7 +219,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

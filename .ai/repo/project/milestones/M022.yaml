@@ -1,0 +1,33 @@
+id: M022
+title: "Every capability defined once, every surface derived from its verified contract"
+slug: derived-tooling
+order: 220
+priority: p1
+problem: "The owner handed over the derived-tooling mandate on 2026-12-19 (GRAND_FINALE_DERIVED_TOOLING_EXECUTION_PROMPT.md, audited at 21c1656c). The six public tools share one executor, but their facts have four binding sites: registry/tools.toml declares them, the HANDLERS object of site/static/js/gf-tools.js implements them, the op match of crates/gf-wasm/src/lib.rs dispatches the engine, and the hand-written parser of crates/gf-cli/src/main.rs maps the command line. The operations a tool may ask the engine for are a constant typed into xtask/src/api.rs, so a new tool that needs another engine operation edits the generator and the executor. The HTTP API is static published data, and nothing proves that a capability can be added without touching the shared infrastructure."
+outcome: "Each capability is declared once in a module of one registry with its identity, contract version, implementation binding, behaviour, exposure, texts and evidence. Every call on every surface enters one contract path. Every projection (forms, command line mapping, MCP, WebMCP, OpenAPI, a page per capability) is derived and closed by a check. A local HTTP host executes the same path over a socket. A second module lands with no edit to the transports, the dispatcher, the form renderer or the generator."
+scope:
+  - "registry/"
+  - "site/static/js/"
+  - "site/templates/"
+  - "scripts/"
+  - "xtask/src/"
+  - "crates/gf-wasm/"
+  - "crates/gf-cli/"
+  - "tests/e2e/"
+  - ".ai/repo/adrs/"
+acceptance_criteria:
+  - "Step 2: a result that breaks its output schema is a contract error on every surface, never an answer (I0471)"
+  - "Step 3: one capability registry binds each capability's identity, contract version, implementation, behaviour, exposure, texts and evidence; the build refuses a duplicate id or alias, an unknown implementation, a signing or effect operation on a public surface and a missing translation, each with a stable code (I0480)"
+  - "Step 4: forms, the command line mapping, MCP, WebMCP, OpenAPI and a page per capability are derived from the registry, and a closure check refuses a projection that is missing or not declared (I0481)"
+  - "Step 5: a local HTTP host runs the same contract path over a real socket, its routes and OpenAPI derived from the same declarations, while the Pages API stays published data (I0482)"
+  - "Step 6: a second module lands with changes only to its own contract, implementation, fixtures, assertions, texts and one composition entry, and a gate names any other path it touched (I0483)"
+  - "Steps 7 to 10 (dynamic availability, Majordomus evidence, usability and benchmarks, reviewable completion) are measured and reported, never claimed; they have no issue yet"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and the production browser run on it"
+depends_on: []
+created_at: 2026-12-19
+updated_at: 2026-12-19

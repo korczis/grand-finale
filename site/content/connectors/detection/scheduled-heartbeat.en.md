@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Grand Finale card picturing the made-up people the page is for: Documented. A script that pings every hour proves only that the script…"
-og_image = "social/en/connector-scheduled-heartbeat.jpg"
+og_image = "social/en/connector-scheduled-heartbeat.png"
 other_family = []
 path = "en/connectors/detection/scheduled-heartbeat/"
 readers = ["self-hosters", "researchers"]
@@ -100,9 +100,9 @@ q = "What about a signal that is sent only when I unlock my phone?"
 
 [[extra.article.sections]]
 body = """
-A phone that pings every hour makes more than three hundred entries between two check-ins of the sample [plan](/grand-finale/en/glossary/#plan). Exactly 336, if it never misses. In the same time Lea makes one: she answers. Anyone skimming the log would say that the main character is the phone.
+A phone that pings every hour makes more than three hundred entries between two check-ins of the sample [plan](/en/glossary/#plan). Exactly 336, if it never misses. In the same time Lea makes one: she answers. Anyone skimming the log would say that the main character is the phone.
 
-But that one line rests on something other than all the rest. Lea had to stop and decide. The phone never decided anything, somebody once set it up that way. So the plan makes no answer out of the 336 lines, even though it counts them. That is what the rule says: [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/).
+But that one line rests on something other than all the rest. Lea had to stop and decide. The phone never decided anything, somebody once set it up that way. So the plan makes no answer out of the 336 lines, even though it counts them. That is what the rule says: [activity is not a confirmation](/en/rules/activity-is-not-confirmation/).
 
 In an ordinary week you do not notice the signal at all, and that is as it should be. A good heartbeat is as dull as a clock ticking in the kitchen. You prick up your ears only when it stops. But notice what exactly you know at that moment: something is wrong with the clock. About who was sitting in the kitchen, the quiet told you nothing."""
 id = "article-day"
@@ -112,31 +112,31 @@ title = "Three hundred lines about a phone, one about Lea"
 body = """
 If it is a thing, a heartbeat is the best tool there is. A backup, a thermometer in the greenhouse, a pump in the cellar: with all of them you want to know that they have stopped, and nobody needs to ask their opinion. It costs a few lines and one person who gets a message when the signal is missing.
 
-If it is a person, stop configuring and start talking. If you worry about a mother who [lives alone](/grand-finale/en/for/living-alone/), a watch with a regular signal tells you that it is charging on the shelf. A short call on Sunday says more and tracks nobody. For a fall or a sudden illness neither is enough: that calls for an emergency button. For a deliberate answer there is an ordinary check-in, by [text message](/grand-finale/en/connectors/detection/sms-check-in/) for instance.
+If it is a person, stop configuring and start talking. If you worry about a mother who [lives alone](/en/for/living-alone/), a watch with a regular signal tells you that it is charging on the shelf. A short call on Sunday says more and tracks nobody. For a fall or a sudden illness neither is enough: that calls for an emergency button. For a deliberate answer there is an ordinary check-in, by [text message](/en/connectors/detection/sms-check-in/) for instance.
 
-A heartbeat is often confused with its neighbours in the same group. An [event webhook](/grand-finale/en/connectors/detection/generic-event-webhook/) comes because something happened, a heartbeat precisely because nothing did. And the [window observer](/grand-finale/en/connectors/detection/check-in-window-observer/) does not examine whether your device is running, but whether you could have answered. Your phone may be charged and online while the check-in had no way to get to you."""
+A heartbeat is often confused with its neighbours in the same group. An [event webhook](/en/connectors/detection/generic-event-webhook/) comes because something happened, a heartbeat precisely because nothing did. And the [window observer](/en/connectors/detection/check-in-window-observer/) does not examine whether your device is running, but whether you could have answered. Your phone may be charged and online while the check-in had no way to get to you."""
 id = "article-choose"
 title = "Are you watching a thing or a person?"
 
 [[extra.article.sections]]
 body = """
-Lea backs up her photos and wants to know that it works. So at the top of the script she writes: ping. Every night the script starts, pings, and then crashes because the disk is full. The signal comes without a single gap. The overview is all green, and there is no [trace](/grand-finale/en/glossary/#trace) of any photo since spring.
+Lea backs up her photos and wants to know that it works. So at the top of the script she writes: ping. Every night the script starts, pings, and then crashes because the disk is full. The signal comes without a single gap. The overview is all green, and there is no [trace](/en/glossary/#trace) of any photo since spring.
 
 The mistake is in one line. A signal at the start reports that somebody tried. Only a signal at the end, after a check that the file can be opened, reports that it worked. A signal in the wrong place does more than spoil the overview. It also takes away the doubt that would have made you go and look for yourself.
 
 You find it by experiment, not by reading. Fill the disk, unplug the network, rename the folder, and see whether the light turns red. And now and then really restore one photo from that backup, because even an honest signal does not know whether the picture shows what it should.
 
-The same goes for reports on the ways a check-in takes to you. There too it is not enough that the watcher is running. It must have [evidence that the way worked](/grand-finale/en/actions/report-channel-health/), or it would tell the plan more than it knows. And from such a claim the plan would conclude that your [silence counts](/grand-finale/en/topics/silence-and-doubt/)."""
+The same goes for reports on the ways a check-in takes to you. There too it is not enough that the watcher is running. It must have [evidence that the way worked](/en/actions/report-channel-health/), or it would tell the plan more than it knows. And from such a claim the plan would conclude that your [silence counts](/en/topics/silence-and-doubt/)."""
 id = "article-trouble"
 title = "A green light over an empty backup"
 
 [[extra.article.sections]]
 body = """
-No phone can ping the plan today, this version only simulates such traces. Play the [run in which nothing but machines is at work](/grand-finale/en/simulate/activity-is-not-proof/), and in place of the scheduled post imagine Lea's phone. It ends the same way: an entry, zero [confirmations](/grand-finale/en/glossary/#confirmation), the end of the [window](/grand-finale/en/glossary/#window). Under a cautious rule it would end worse. That rule stops at any activity in a missed window, so a phone in a drawer would see to it that nobody asks the [friends](/grand-finale/en/glossary/#friend).
+No phone can ping the plan today, this version only simulates such traces. Play the [run in which nothing but machines is at work](/en/simulate/activity-is-not-proof/), and in place of the scheduled post imagine Lea's phone. It ends the same way: an entry, zero [confirmations](/en/glossary/#confirmation), the end of the [window](/en/glossary/#window). Under a cautious rule it would end worse. That rule stops at any activity in a missed window, so a phone in a drawer would see to it that nobody asks the [friends](/en/glossary/#friend).
 
 But you can get some good out of a heartbeat this very evening. Take a job that runs by itself and add a message about success at its end. Then set up the more important part: let something write to you when the message does not come. This second half is easily left out, and within a month you are deleting the messages about success unread. But the watching has to be done by something other than the machine the job runs on. When the whole computer goes dark, neither the job nor its watcher writes to you, and the quiet will look like peace.
 
-Finally check who holds which key. A device may have its own, with which it signs its measurements, but that key has no place in the plan. The key you answer the plan with should not lie on it, or it might one day answer for you. How keys are divided by role is described under [registering a key](/grand-finale/en/actions/register-a-key/). [Researchers](/grand-finale/en/for/field-researchers/) have a practical example with a measuring station on their page."""
+Finally check who holds which key. A device may have its own, with which it signs its measurements, but that key has no place in the plan. The key you answer the plan with should not lie on it, or it might one day answer for you. How keys are divided by role is described under [registering a key](/en/actions/register-a-key/). [Researchers](/en/for/field-researchers/) have a practical example with a measuring station on their page."""
 id = "article-today"
 title = "Lend the heartbeat to a backup, not to yourself"
 
@@ -153,6 +153,10 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

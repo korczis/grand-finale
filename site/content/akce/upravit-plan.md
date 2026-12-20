@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Život se mění a plán s ním. Jen ty ho smíš upravit, a každou novou verzi musíš podepsat."
 motives = ["Přestěhoval ses nebo máš nové přátele a chceš, aby plán odpovídal skutečnosti.", "Po zkušenosti z jednoho cyklu chceš delší okno nebo opatrnější pravidlo."]
 og_alt = "Upravit plán: každá změna potřebuje tvůj nový podpis – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis…"
-og_image = "social/cs/actions-revise-plan.jpg"
+og_image = "social/cs/actions-revise-plan.png"
 path = "akce/upravit-plan/"
 position = [8, 10]
 readers = ["everyone"]
@@ -234,14 +234,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

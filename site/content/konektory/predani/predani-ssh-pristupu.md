@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Na tvé servery se dostane nástupce vlastním klíčem: plán přidá jeho veřejný klíč, tvůj soukromý klíč nikam neputuje. Po převzetí se tvůj klíč odebere."
 og_alt = "SSH přístup k serverům pro nástupce bez sdílení klíče – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Na tvé servery se dostane nástupce vlastním klíčem: plán přidá…"
-og_image = "social/cs/connector-ssh-key-handover.jpg"
+og_image = "social/cs/connector-ssh-key-handover.png"
 path = "konektory/predani/predani-ssh-pristupu/"
 readers = ["self-hosters"]
 reversibility = "revocable"
@@ -78,7 +78,7 @@ path = "akce/zaregistrovat-klic/"
 title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
 
 [[extra.article.questions]]
-a = "Protože ze záznamů nepoznáš, kdo se přihlásil, a když jeden člověk odejde, musíš klíč měnit všem. S vlastními klíči smažeš jediný řádek a ostatní si toho nevšimnou. Totéž platí o klíčích v plánu: [každý má svůj](/grand-finale/akce/zaregistrovat-klic/)."
+a = "Protože ze záznamů nepoznáš, kdo se přihlásil, a když jeden člověk odejde, musíš klíč měnit všem. S vlastními klíči smažeš jediný řádek a ostatní si toho nevšimnou. Totéž platí o klíčích v plánu: [každý má svůj](/akce/zaregistrovat-klic/)."
 q = "Proč nemít jeden společný klíč pro celý tým?"
 
 [[extra.article.questions]]
@@ -89,7 +89,7 @@ q = "Má mít Evin klíč heslo?"
 body = """
 V redakci se o serverech nemluví. Články se otvírají, pošta chodí a Ondra občas napíše, že v noci bude restart. Kolegyně Eva to s příkazovou řádkou umí, ale k jeho strojům se nikdy nepřihlásila. Kdyby měla zasáhnout dnes odpoledne, nevěděla by, na jakou adresu se připojit ani pod jakým jménem.
 
-Samotný klíč je přitom nejkratší část práce. Eva si vytvoří dvojici, soukromou půlku si nechá a Ondrovi dá veřejnou. Je to řádek textu. V [podepsaném plánu](/grand-finale/pravidla/autorizovana-revize/) může ležet libovolně dlouho, protože soukromou půlku z něj nikdo nezjistí.
+Samotný klíč je přitom nejkratší část práce. Eva si vytvoří dvojici, soukromou půlku si nechá a Ondrovi dá veřejnou. Je to řádek textu. V [podepsaném plánu](/pravidla/autorizovana-revize/) může ležet libovolně dlouho, protože soukromou půlku z něj nikdo nezjistí.
 
 Teprve za tím řádkem začíná to podstatné: co s ním Eva smí. Účet, který umí jen restartovat web, je něco jiného než účet, který na stroji může všechno. Ondra to rozhoduje teď, v klidu. Kdyby to nechal otevřené, rozhodl by za něj ten, kdo bude mít zrovna naspěch. A ve spěchu dostane každý všechno."""
 id = "article-day"
@@ -97,11 +97,11 @@ title = "Jeden řádek textu, který zatím nic neotvírá"
 
 [[extra.article.sections]]
 body = """
-Zní to jako rýpnutí, ale je to ta nejužitečnější otázka. Komu chceš jednou svěřit všechny servery, ten může mít malý účet už dnes. Eva se naučí, kde co je, a Ondra uvidí, kdy se přihlásila. [Plán](/grand-finale/slovnik/#plan) k tomu není potřeba. Cena je jeden živý klíč navíc, o který se musí někdo starat.
+Zní to jako rýpnutí, ale je to ta nejužitečnější otázka. Komu chceš jednou svěřit všechny servery, ten může mít malý účet už dnes. Eva se naučí, kde co je, a Ondra uvidí, kdy se přihlásila. [Plán](/slovnik/#plan) k tomu není potřeba. Cena je jeden živý klíč navíc, o který se musí někdo starat.
 
 Čekat má smysl, když přístup dřív mít nemá, třeba kvůli poště celé redakce. Pak ale platíš jinde. Kdo má klíč ve správnou chvíli přidat, musí na server sám smět. Plán by tak držel moc, kterou jsi Evě právě odepřel. Připrav proto účet předem a nech plánu jen poslední drobný krok.
 
-OpenSSH ti přitom pomůže. U klíče jde omezit, odkud a k čemu smí sloužit, a přístup lze vydat i jako certifikát, který sám vyprší. Dočasný správce tak nezůstane správcem jen proto, že se na něj zapomnělo. Pro placenou službu, kam se přes SSH nechodí, je tu [předání API tokenu](/grand-finale/konektory/predani/predani-api-tokenu/). A co má Eva uvnitř udělat, jí žádný klíč neřekne. To patří do [provozního předání](/grand-finale/konektory/predani/provozni-predani/)."""
+OpenSSH ti přitom pomůže. U klíče jde omezit, odkud a k čemu smí sloužit, a přístup lze vydat i jako certifikát, který sám vyprší. Dočasný správce tak nezůstane správcem jen proto, že se na něj zapomnělo. Pro placenou službu, kam se přes SSH nechodí, je tu [předání API tokenu](/konektory/predani/predani-api-tokenu/). A co má Eva uvnitř udělat, jí žádný klíč neřekne. To patří do [provozního předání](/konektory/predani/provozni-predani/)."""
 id = "article-choose"
 title = "Proč jí ten přístup nedáš hned?"
 
@@ -111,7 +111,7 @@ Eva má všechno, co jí předání slíbilo. Klíč na serveru je, adresu zná,
 
 Ze seznamu to nepoznáš, jen z pokusu na jejím počítači a v její síti. Při prvním přihlášení se navíc program zeptá na otisk serveru. Když ho Eva nemá s čím porovnat, potvrdí cokoli, i podvržený stroj.
 
-A teď to vážnější. Kdo má na serveru plná práva, přečte poštu, rozepsané texty i zprávy lidí, kteří se redakci svěřili. Odebraným klíčem už se podruhé nepřihlásí. Co si zkopíroval, to mu ale zůstane, a mohl si nechat i jiný vchod. Tuhle mez popisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/) otevřeně. Jestli Eva k takovým datům smí, nerozhoduje Ondra ani plán, ale redakce, její smlouvy a právník."""
+A teď to vážnější. Kdo má na serveru plná práva, přečte poštu, rozepsané texty i zprávy lidí, kteří se redakci svěřili. Odebraným klíčem už se podruhé nepřihlásí. Co si zkopíroval, to mu ale zůstane, a mohl si nechat i jiný vchod. Tuhle mez popisuje [model hrozeb](/architektura/model-hrozeb/) otevřeně. Jestli Eva k takovým datům smí, nerozhoduje Ondra ani plán, ale redakce, její smlouvy a právník."""
 id = "article-trouble"
 title = "Klíč sedí, síť nepustí"
 
@@ -119,9 +119,9 @@ title = "Klíč sedí, síť nepustí"
 body = """
 Eva se ze svého počítače přihlásí na jeden server a zjistí, jestli běží web. To je ta snadná půlka. Potom ať zkusí, co její účet umět nemá: vypsat složku s poštou redakce nebo přidat dalšího uživatele. Když to projde, dostala víc, než Ondra zamýšlel, a seznam práv se musí opravit. Nakonec účet nechte, nebo zavřete, podle toho, jak jste se rozhodli.
 
-Plán za vás dnes klíč nepřidá. Tahle verze jen simuluje rozhodování a tenhle krok v ní chybí i nanečisto. Užitečný je ale [výpadek, který potkal Tomáše](/grand-finale/simulace/vypadek-kontaktu/). SMS brána spadla po 2 dnech, o cestě přes Git nebyly zprávy a plán se zastavil. Kdyby na něm visel Evin přístup, nedostala by ho. [Novou verzi plánu](/grand-finale/akce/upravit-plan/) navíc může podepsat jen Ondra. Co redakce potřebuje každý den, musí mít zařízené jinak.
+Plán za vás dnes klíč nepřidá. Tahle verze jen simuluje rozhodování a tenhle krok v ní chybí i nanečisto. Užitečný je ale [výpadek, který potkal Tomáše](/simulace/vypadek-kontaktu/). SMS brána spadla po 2 dnech, o cestě přes Git nebyly zprávy a plán se zastavil. Kdyby na něm visel Evin přístup, nedostala by ho. [Novou verzi plánu](/akce/upravit-plan/) navíc může podepsat jen Ondra. Co redakce potřebuje každý den, musí mít zařízené jinak.
 
-Nakonec najděte účet u poskytovatele. Server, který nikdo nezaplatí, zmizí i se všemi klíči. Druhý kontakt pro faktury přidáte hned. Další slabá místa vlastního provozu shrnuje stránka pro ty, kdo si [servery spravují sami](/grand-finale/pro-koho/integratori/)."""
+Nakonec najděte účet u poskytovatele. Server, který nikdo nezaplatí, zmizí i se všemi klíči. Druhý kontakt pro faktury přidáte hned. Další slabá místa vlastního provozu shrnuje stránka pro ty, kdo si [servery spravují sami](/pro-koho/integratori/)."""
 id = "article-today"
 title = "Zkuste i to, co Evin klíč dovolit nemá"
 
@@ -131,6 +131,15 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[extra.contract]
+issue = "I0361"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
 
 [[extra.crumbs]]
 label = "Domů"

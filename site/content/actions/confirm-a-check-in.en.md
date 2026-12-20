@@ -21,7 +21,7 @@ lang = "en"
 lead = "The most common action in a plan: a challenge arrives, you answer it, and the cycle closes quietly."
 motives = ["You want the plan to know that all is well, so it worries nobody for nothing.", "A regular answer is the cheapest insurance there is: a few seconds and the cycle is closed."]
 og_alt = "Confirm a check-in: say deliberately that you are fine – A Grand Finale card picturing the made-up people the page is for: You answer a challenge with your signature or code while the window is open…"
-og_image = "social/en/actions-confirm-check-in.jpg"
+og_image = "social/en/actions-confirm-check-in.png"
 path = "en/actions/confirm-a-check-in/"
 position = [1, 10]
 readers = ["everyone"]
@@ -123,7 +123,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "en"
 minutes = 4
 og_alt = "Make your decisions before you make a plan – A Grand Finale card picturing the made-up people the page is for: Choose what matters, the people involved, the conditions and the recipients. Turn your…"
-og_image = "social/en/lesson-plan-before-an-absence.jpg"
+og_image = "social/en/lesson-plan-before-an-absence.png"
 path = "en/academy/plan-ahead/"
 prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
 readers = ["digital-legacy", "family-friends"]
@@ -154,7 +154,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

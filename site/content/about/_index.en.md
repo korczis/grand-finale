@@ -11,11 +11,18 @@ alt_lang = "cs"
 kind = "about"
 lang = "en"
 og_alt = "About – A Grand Finale card picturing the made-up people the page is for: What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a…"
-og_image = "social/en/page-about.jpg"
+og_image = "social/en/page-about.png"
 path = "en/about/"
 readers = ["everyone"]
 title_tag = "About · Grand Finale"
 view = "story"
+
+[extra.author_link]
+description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+handle = "korczis"
+lead = "Grand Finale is written and kept by **korczis**. It is one of 21 projects korczis publishes: tools for AI-assisted development, sound and radio, a home network, maps and small utilities. Each one below leads to its own page."
+path = "en/about/author/"
+title = "The author"
 
 [[extra.crumbs]]
 label = "Home"

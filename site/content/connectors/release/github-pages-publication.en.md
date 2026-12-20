@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 og_alt = "A project page on GitHub Pages, published by your plan – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a prepared page on GitHub Pages: the project's…"
-og_image = "social/en/connector-pages-publication.jpg"
+og_image = "social/en/connector-pages-publication.png"
 path = "en/connectors/release/github-pages-publication/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -78,7 +78,7 @@ path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.article.questions]]
-a = "That is something else. A scheduled page goes out even if you are fine and simply forget to move the date. It also misleads people around you: a [scheduled post](/grand-finale/en/use-cases/activity-is-not-proof/) looks like a sign that you are at your computer, and yet it says nothing about you."
+a = "That is something else. A scheduled page goes out even if you are fine and simply forget to move the date. It also misleads people around you: a [scheduled post](/en/use-cases/activity-is-not-proof/) looks like a sign that you are at your computer, and yet it says nothing about you."
 q = "Is it not enough to schedule the page for a fixed date?"
 
 [[extra.article.questions]]
@@ -91,7 +91,7 @@ Picture somebody who uses Marek's tool, on a Saturday morning. They have another
 
 The text Marek writes for his own peace of mind does not usually answer that. It begins with the history of the project and with thanks. What matters to the neighbour is something else: whether the borrowed things are still recorded anywhere, who has the list and whom to contact. That belongs at the top, before the first paragraph on how it all began.
 
-A page also tells things to more people than it advises. A list of streets where tools are lent, or the name of whoever minds the store, can no longer be pulled off the internet by anyone. Decide what may go out and what stays among the neighbours by [whom the message is meant for](/grand-finale/en/people/recipient/)."""
+A page also tells things to more people than it advises. A list of streets where tools are lent, or the name of whoever minds the store, can no longer be pulled off the internet by anyone. Decide what may go out and what stays among the neighbours by [whom the message is meant for](/en/people/recipient/)."""
 id = "article-day"
 title = "A neighbour with a borrowed drill and nobody to write to"
 
@@ -99,9 +99,9 @@ title = "A neighbour with a borrowed drill and nobody to write to"
 body = """
 Publishing a page is easy. Harder is the next day, when the contact changes. Pages hang on Marek's repository, and the association may not touch that. The notice would keep sending people to an address that is no longer valid, and nobody could do anything about it.
 
-If there is someone to take the project over, turn it round. Send the association the [prepared text in private](/grand-finale/en/connectors/release/email-message/) and let them publish it themselves, on their own site and at a time when it is true. Then they can correct it too. For Marek this is also the gentler step, because a mistake is seen by a few people, not by the whole internet.
+If there is someone to take the project over, turn it round. Send the association the [prepared text in private](/en/connectors/release/email-message/) and let them publish it themselves, on their own site and at a time when it is true. Then they can correct it too. For Marek this is also the gentler step, because a mistake is seen by a few people, not by the whole internet.
 
-Pages make sense where there is no successor, or where users come to exactly this address. In favour of a [website on hosting of your own](/grand-finale/en/connectors/release/static-website-publication/) is that several people can have access to it. You pay for it with a bill that somebody has to settle. And for developers a [release with a note](/grand-finale/en/connectors/release/github-release-publication/) is enough, but the neighbour with the drill will never find it."""
+Pages make sense where there is no successor, or where users come to exactly this address. In favour of a [website on hosting of your own](/en/connectors/release/static-website-publication/) is that several people can have access to it. You pay for it with a bill that somebody has to settle. And for developers a [release with a note](/en/connectors/release/github-release-publication/) is enough, but the neighbour with the drill will never find it."""
 id = "article-choose"
 title = "Who will correct the page once it has a mistake in it?"
 
@@ -111,17 +111,17 @@ body = """
 
 So write a text that can bear a delay. Instead of "your data is safe", say when and where it was last backed up. Instead of "an association runs it now", say what you agreed and on which day. And leave out promises that somebody else is to keep.
 
-Only those the text is about can notice the mistake in time. Give it to the association to read and ask them to tell you when something changes. A correction then means [changing the plan and signing it again](/grand-finale/en/actions/revise-a-plan/), not just rewriting the file in the repository. With a different file the fingerprint would not match and nothing would go out."""
+Only those the text is about can notice the mistake in time. Give it to the association to read and ask them to tell you when something changes. A correction then means [changing the plan and signing it again](/en/actions/revise-a-plan/), not just rewriting the file in the repository. With a different file the fingerprint would not match and nothing would go out."""
 id = "article-trouble"
 title = "A sentence that was true only on the day it was written"
 
 [[extra.article.sections]]
 body = """
-The [plan](/grand-finale/en/glossary/#plan) publishes nothing today and does not even simulate putting a page online. You may not need it for this at all. A page called "When the project does not answer" can be on the web now. Say on it who else has access, how to download one's own records, and after how long a silence people should look for a replacement. It frightens nobody, gives nothing away, and you can correct it at any time. It is useful even when you are merely on holiday.
+The [plan](/en/glossary/#plan) publishes nothing today and does not even simulate putting a page online. You may not need it for this at all. A page called "When the project does not answer" can be on the web now. Say on it who else has access, how to download one's own records, and after how long a silence people should look for a replacement. It frightens nobody, gives nothing away, and you can correct it at any time. It is useful even when you are merely on holiday.
 
-What remains for the plan is only what you do not want to say in advance. Ask yourself whether there really is such a thing. If so, play the [stop during the hold](/grand-finale/en/simulate/confidential-bundle-release/) and imagine that your page is waiting there in place of a bundle of documents.
+What remains for the plan is only what you do not want to say in advance. Ask yourself whether there really is such a thing. If so, play the [stop during the hold](/en/simulate/confidential-bundle-release/) and imagine that your page is waiting there in place of a bundle of documents.
 
-Test a reader as well. Show the text to a neighbour on a phone, take it away after a moment and ask what they would do now. If the answer is "no idea, I would probably wait", the first sentence is missing. Further questions worth asking before you publish are under the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+Test a reader as well. Show the text to a neighbour on a phone, take it away after a moment and ask what they would do now. If the answer is "no idea, I would probably wait", the first sentence is missing. Further questions worth asking before you publish are under the topic of [a safe handover](/en/topics/safe-handover/)."""
 id = "article-today"
 title = "You can publish most of that page now"
 
@@ -131,6 +131,10 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

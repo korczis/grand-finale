@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Když se autor plánu neozve, plán se zeptá jeho přátel. Kdo se ho marně pokusil zastihnout, může to podepsat."
 motives = ["Autor plánu tě požádal o pomoc a ty chceš poctivě říct, co víš: že se ti ho nepodařilo zastihnout.", "Víš, že tvůj podpis je jen jeden z několika a že autor plánu může všechno ještě zastavit."]
 og_alt = "Podepsat, že jsi ho nezastihl: svědectví přítele – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu…"
-og_image = "social/cs/actions-attest-no-contact.jpg"
+og_image = "social/cs/actions-attest-no-contact.png"
 path = "akce/atestovat-nezastizeni/"
 position = [2, 10]
 readers = ["everyone"]
@@ -133,14 +133,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

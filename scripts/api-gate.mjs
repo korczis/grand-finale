@@ -9,7 +9,9 @@
 //   schema    a document its published schema does not accept, or an OpenAPI path no file answers
 //             (and a file no path describes)
 //   tool      a tool without a schema that compiles, one that is not read-only, asks the engine for
-//             anything but validate and simulate, or is named after an effect or a secret
+//             anything but validate and simulate, or is named after an effect or a secret; a tool
+//             or capability listed twice; a fact a tool and its capability both state that differs
+//   shape     a list that is not one, named rather than stopping the gate
 //   private   a local path, a machine name, an address of a network or a mail address
 //
 //   node scripts/api-gate.mjs <public dir> --site <base url> [--content <dir>] [--scenarios <dir>]
@@ -22,7 +24,14 @@ import { readRecords, textOf } from './page-inventory.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['cs', 'en'];
-const ENGINE = new Set(['validate', 'simulate']);
+// The engine operations a public tool may ask for. Pinned here on purpose, apart from the data this
+// gate judges: the engine's table (crates/gf-wasm OPERATIONS, its `offer`) decides it, the executor
+// (gf-tools.js) pins it too, and a registry that offers tools any other operation is refused, so a
+// widening is a change a reviewer sees in all three places and in ADR 0025.
+export const TOOL_OPERATIONS = ['validate', 'simulate'];
+// The surfaces that call a capability by its public name, so no alias may rename it there: the ones
+// tools.json serves, whose schema admits no alias (xtask capabilities.rs `NAMED`, CAP018).
+export const NAMED = ['console', 'webmcp', 'mcp'];
 export const REFUSED = /^(?:release|execut|sign|send|deliver|notify|publish|export|upload|download|fetch|write|delete|key|secret|token|password|authoriz)/i;
 export const PRIVATE = [
   ['a local path', /(?:\/Users\/|\/home\/|\/private\/|[A-Z]:\\\\Users)/],
@@ -30,6 +39,20 @@ export const PRIVATE = [
   ['a network address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/],
   ['a mail address', /\b[\w.+-]+@(?!example\.)[\w-]+\.[a-z]{2,}\b/i],
 ];
+
+// A value with every object's keys in one order, so that two documents compare as data.
+const sorted = (v) => (Array.isArray(v) ? v.map(sorted)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
+
+// A tool's input without its words. Each property's title and description differ by language, and
+// the registry publishes the input without them (xtask api.rs, `registry`).
+const wordless = (schema) => {
+  if (!schema?.properties || typeof schema.properties !== 'object') return schema;
+  const words = new Set(['title', 'description']);
+  const properties = Object.fromEntries(Object.entries(schema.properties)
+    .map(([name, p]) => [name, Object.fromEntries(Object.entries(p ?? {}).filter(([k]) => !words.has(k)))]));
+  return { ...schema, properties };
+};
 
 const strings = function* strings(v) {
   if (typeof v === 'string') yield v;
@@ -94,6 +117,71 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
     if (want.own && !textOf(shown.match(/<main[\s>][\s\S]*<\/main>/i)?.[0] ?? '').includes(doc.title.replace(/\s+/g, ' ').trim())) say(file, 'its page does not show its title');
   }
 
+  // The compiled capability registry (ADR 0025): its schema, the operations it offers tools (no
+  // more and no fewer than the pinned ones), the fingerprint every language's tools.json repeats,
+  // and each capability's facts, compared one by one with its tool in every language.
+  const registry = docs.get('capabilities.json');
+  if (!registry) say('capabilities.json', 'the site publishes no capability registry');
+  else valid('capabilities', 'capabilities.json', registry);
+  const ENGINE = new Set(TOOL_OPERATIONS);
+  // A list the gate reads that is not one is named, rather than stopping the gate.
+  const list = (v, file, what) => {
+    if (Array.isArray(v)) return v;
+    if (v !== undefined) say(file, `${what} is not a list`);
+    return [];
+  };
+  // A key two or more items share is named once, so that no item escapes behind the first.
+  const twice = (items, key, file, what) => {
+    const count = new Map();
+    for (const i of items) count.set(i?.[key], (count.get(i?.[key]) ?? 0) + 1);
+    for (const [k, n] of count) if (n > 1) say(file, `${what} ${k} is listed ${n} times`);
+  };
+  const capabilities = registry ? list(registry.capabilities, 'capabilities.json', "'capabilities'") : [];
+  if (registry) {
+    twice(capabilities, 'id', 'capabilities.json', 'the capability');
+    // An alias renames a capability only on a surface that offers it and does not call it by name.
+    for (const c of capabilities) {
+      for (const surface of Object.keys(c.aliases ?? {})) {
+        if (NAMED.includes(surface)) say('capabilities.json', `${c.id}: an alias on ${surface}, where its tool name is its name`);
+        else if (!list(c.exposure, 'capabilities.json', `${c.id}: 'exposure'`).includes(surface)) {
+          say('capabilities.json', `${c.id}: an alias on ${surface}, which does not offer it`);
+        }
+      }
+    }
+    const offered = list(registry.operations, 'capabilities.json', "'operations'").filter((o) => o.public).map((o) => o.op).sort();
+    if (offered.join() !== [...TOOL_OPERATIONS].sort().join()) {
+      say('capabilities.json', `it offers tools the operations ${offered.join(', ') || 'none'}, not ${TOOL_OPERATIONS.join(', ')}; widening them is a reviewed change of the engine's table, this gate, gf-tools.js and ADR 0025`);
+    }
+  }
+  const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
+  for (const lang of LANGS) {
+    const file = `${lang}/tools.json`;
+    const tools = docs.get(file);
+    const listed = list(tools?.tools, file, "'tools'");
+    twice(listed, 'name', file, 'tool');
+    if (registry && tools && tools.fingerprint !== registry.fingerprint) say(file, "its fingerprint is not the registry's");
+    for (const c of capabilities) {
+      const t = listed.find((x) => x.name === c.name);
+      if (!t || t.id !== c.id || t.version !== c.version) {
+        say('capabilities.json', `${c.id} is no tool of ${file}`);
+        continue;
+      }
+      // Every fact both state; the input is compared without its words, which differ by language.
+      const facts = {
+        module: [t.module, c.module], behavior: [t.behavior, c.behavior], exposure: [t.exposure, c.exposure],
+        engine: [t.engine, list(c.engine, 'capabilities.json', `${c.id}: 'engine'`).map((e) => e?.op)],
+        inputSchema: [wordless(t.inputSchema), c.input], outputSchema: [t.outputSchema, c.output],
+        untrustedContentHint: [t.annotations?.untrustedContentHint, c.untrusted],
+      };
+      for (const [fact, [told, compiled]] of Object.entries(facts)) {
+        if (!same(told, compiled)) say(file, `tool ${t.name}: its ${fact} is not the registry's`);
+      }
+    }
+    for (const t of registry ? listed : []) {
+      if (!capabilities.some((c) => c.id === t.id)) say(file, `tool ${t.name} is no capability of the registry`);
+    }
+  }
+
   for (const [file, doc] of docs) {
     if (file.startsWith('schemas/')) continue;
     const [lang, kind, name] = file.replace('.json', '').split('/');
@@ -130,7 +218,7 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
   }
   for (const f of docs.keys()) if (!described.has(f)) say(f, 'openapi.json does not describe it');
 
-  const names = LANGS.map((l) => docs.get(`${l}/tools.json`)?.tools ?? []);
+  const names = LANGS.map((l) => list(docs.get(`${l}/tools.json`)?.tools, `${l}/tools.json`, "'tools'"));
   if (names[0].map((t) => t.name).join() !== names[1].map((t) => t.name).join()) say('tools.json', 'the languages have different tools');
   for (const t of names.flat()) {
     const file = `tool ${t.name}`;
@@ -140,7 +228,7 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
     for (const word of [t.name, ...Object.keys(t.inputSchema?.properties ?? {})].flatMap((n) => n.split(/[_.-]/))) {
       if (REFUSED.test(word)) say(file, `'${word}' names an effect or a secret`);
     }
-    for (const op of t.engine ?? []) if (!ENGINE.has(op)) say(file, `it asks the engine to ${op}`);
+    for (const op of list(t.engine, file, "'engine'")) if (!ENGINE.has(op)) say(file, `it asks the engine to ${op}`);
     if (t.annotations?.readOnlyHint !== true || t.annotations?.consequentialHint !== false) say(file, 'it is not declared read-only');
   }
   return [...new Set(findings)];

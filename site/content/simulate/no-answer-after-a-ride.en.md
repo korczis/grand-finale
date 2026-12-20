@@ -15,7 +15,7 @@ id = "ride-without-a-return"
 kind = "simulation"
 lang = "en"
 og_alt = "No answer after a motorcycle ride – A Grand Finale card picturing the made-up people the page is for: No answer after a motorcycle ride: 8 steps, outcome “people told”. The command line's engine, in…"
-og_image = "social/en/simulation-ride-without-a-return.jpg"
+og_image = "social/en/simulation-ride-without-a-return.png"
 path = "en/simulate/no-answer-after-a-ride/"
 readers = ["motorcycle-riders"]
 timeline_alt = "Timeline (derived from the simulation): No answer after a motorcycle ride"
@@ -120,7 +120,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-06-12T13:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-06-12T14:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -288,7 +288,7 @@ scenario = "ride-without-a-return"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-ride-without-a-return.svg"
-trace_digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+trace_digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -379,7 +379,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-06-12T13:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-06-12T14:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

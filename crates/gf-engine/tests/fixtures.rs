@@ -50,7 +50,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "evening-walk-missed",
         "effected",
-        "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f",
+        "sha256:80f84e28fbea7e30dd822b220e2f861e87070323fab2d968104b5b40e40b2c01",
     ),
     (
         "family-archive-handover",
@@ -105,7 +105,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "ride-without-a-return",
         "effected",
-        "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2",
+        "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7",
     ),
     (
         "silent-release",

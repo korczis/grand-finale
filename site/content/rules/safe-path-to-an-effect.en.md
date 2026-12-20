@@ -18,7 +18,7 @@ id = "safe-path-to-action"
 kind = "rule"
 lang = "en"
 og_alt = "A safe path to an effect – A Grand Finale card picturing the made-up people the page is for: Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The…"
-og_image = "social/en/rule-safe-path-to-action.jpg"
+og_image = "social/en/rule-safe-path-to-action.png"
 path = "en/rules/safe-path-to-an-effect/"
 proposed = false
 questions = []
@@ -292,11 +292,612 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "intent · effect.simulated_release · fx-d90dde66cdd789a9: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "16 · +11d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "intent · effect.simulated_release · fx-8239ec2b24018fdb: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+path = "en/simulate/project-handover-to-successor/?step=16#s16"
+text = "16 · +13d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "intent · effect.simulated_release · fx-49137fa79de930ac: simulated effect (inert)"
+note = "Who could still act afterwards: Nobody: the effect ran and history is not rewritten · then: The simulated effect ran; the plan has ended"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+text = "20 · +12d1h · Simulated effect (nothing is sent)"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.engine]]
+id = "invariant.r1"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Invariant R1 refused the action"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'rules(&trace).contains(&"invariant.r1"),'
+text = "crates/gf-engine/tests/semantics.rs:1209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+
+[[extra.detail.engine]]
+id = "effect.simulated_release"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Simulated effect (nothing is sent)"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 16 (+11d1h)"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 20 (+12d1h)"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 16 (+13d1h)"
+path = "en/simulate/project-handover-to-successor/?step=16#s16"
+text = "Handing a project to a named successor"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '(recipients, "effect.simulated_release")'
+text = "crates/gf-model/src/validate.rs:903"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L903"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic family archive is released (simulated) to the brother alone."
+text = "family-archive-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone."
+text = "maintainer-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/maintainer-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "silent-release"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "One versioned document"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Declared, inferred, derived, enforced"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "GF-CJ1"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Authorization"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "S1 (static)"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
+text = "crates/gf-model/src/validate.rs:1257"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1257"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "not. Flags: 1 window→elapsed, 2 quorum→met, 4 an unknown edge, 8 window→sos."
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "effect.simulated_release"
+text = "crates/gf-model/src/validate.rs:903"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L903"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 1302 · functions: 18"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn runtime_invariant_r1_holds_even_if_validation_is_bypassed()"
+text = "crates/gf-engine/tests/semantics.rs:1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "invariant.r1"
+text = "crates/gf-engine/tests/semantics.rs:1209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1209"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "intent · effect.simulated_release · fx-d90dde66cdd789a9: simulated effect (inert)"
+note = "cycle 0 · +11d1h"
+text = "Simulated effect (nothing is sent)"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "effected"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · quorum.unmet · 0 of 2 required; a missing quorum never authorizes"
+note = "cycle 0 · +10d"
+text = "The friends' quorum is not met"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +1d · routine activity (source: git_commit)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +2d · routine activity (source: scheduled_social_post)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +3h · a bot fetched the challenge link (channel: ch.email)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +4d · routine activity (source: chain_transaction)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "Nobody: the effect ran and history is not rewritten (3×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "safe-path-to-action · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-d90dde66cdd789a9: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "Passing a digital archive to a designated recipient · step 16"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-49137fa79de930ac: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+text = "Recovery after a lost connection · step 20"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "effect.simulated_release · fx-8239ec2b24018fdb: simulated effect (inert)"
+note = "1×"
+path = "en/simulate/project-handover-to-successor/?step=16#s16"
+text = "Handing a project to a named successor · step 16"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "safe-path-to-action · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +11d1h · step 16"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "Passing a digital archive to a designated recipient · step 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +12d1h · step 20"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+text = "Recovery after a lost connection · step 20"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +13d1h · step 16"
+path = "en/simulate/project-handover-to-successor/?step=16#s16"
+text = "Handing a project to a named successor · step 16"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "safe-path-to-action · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 6"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 5"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 9"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "safe-path-to-action · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "intent · effect.simulated_release"
+note = "effect intent"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "Simulated effect (nothing is sent) (3×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A typed acyclic graph of one cycle (`grand-finale.plan/v1`) that says when to check, whom to ask, how evidence is verified and what may happen under which conditions."
+text = "plan"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A safe stop of the plan until the principal authorizes a new revision."
+text = "pause"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "safe-path-to-action · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "release"
+note = "A pre-authorized simulated effect behind node agreement and a hold."
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+text = "A pre-approved effect (3×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A typed acyclic graph of one cycle (`grand-finale.plan/v1`) that says when to check, whom to ask, how evidence is verified and what may happen under which conditions."
+text = "plan"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "safe-path-to-action · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
-line = 982
+line = 1257
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L982"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1257"
 
 [extra.enforced.test]
 line = 1195
@@ -425,14 +1026,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
@@ -513,7 +1114,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "[Plan](/grand-finale/en/glossary/#plan) validation; entering an [action](/grand-finale/en/glossary/#action) node."
+text = "[Plan](/en/glossary/#plan) validation; entering an [action](/en/glossary/#action) node."
 
 [[extra.table]]
 key = "conditions"
@@ -533,7 +1134,7 @@ text = "At every validation and every entry into an action."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "An unsafe plan is refused (`unsafe_path`); a runtime breach = `invariant.r1` and a [pause](/grand-finale/en/glossary/#pause)."
+text = "An unsafe plan is refused (`unsafe_path`); a runtime breach = `invariant.r1` and a [pause](/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

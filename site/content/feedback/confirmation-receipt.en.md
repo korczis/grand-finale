@@ -21,7 +21,7 @@ lang = "en"
 lead = "Only the confirmation receipt says that your answer passed verification. Delivery alone is not enough. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["You need certainty that your answer really counts, not just that it went somewhere.", "You want to know when the next challenge comes, so you can live calmly in between."]
 og_alt = "Confirmation receipt: your answer counts – A Grand Finale card picturing the made-up people the page is for: When the plan has verified your answer and matched it to this challenge, it says so and…"
-og_image = "social/en/feedback-confirmation-receipt.jpg"
+og_image = "social/en/feedback-confirmation-receipt.png"
 path = "en/feedback/confirmation-receipt/"
 position = [2, 10]
 readers = ["everyone"]
@@ -185,7 +185,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

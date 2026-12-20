@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Každý cyklus má jasný konec se jménem. Zpráva o něm říká jen to, co plán opravdu ví. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Chceš vědět, že je cyklus za tebou a nic z něj už nevisí.", "Přátelé, kteří se tě snažili zastihnout, potřebují vědět, že můžou přestat."]
 og_alt = "Cyklus uzavřen: jak skončil a co bude dál – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy…"
-og_image = "social/cs/feedback-cycle-closed.jpg"
+og_image = "social/cs/feedback-cycle-closed.png"
 path = "zpetna-vazba/cyklus-uzavren/"
 position = [3, 10]
 readers = ["everyone"]
@@ -178,14 +178,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

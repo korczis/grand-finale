@@ -6,7 +6,7 @@ priority: "p1"
 profile: "implementation"
 parallel_safe: true
 objective: "Every og:image and twitter:image URL carries the digest of the card's own bytes, so a card drawn again is a new URL that a messenger fetches again."
-why: "The owner reported on 2026-12-19 that social previews of the Czech pages do not work. Production (21c1656c) was measured the same day: all 522 sitemap pages name a card that answers 200, as a JPEG 1200x630 with its diacritics drawn, and the crawlers of Facebook, X, Slack and WhatsApp get 200. Asked through AskUserQuestion at 2026-12-19T06:32:37Z (session 28d7affd) where the preview failed, the owner answered 'In a messenger/social app'. A messenger keeps the preview it fetched first for an image URL, and the card URLs never changed when the cards were drawn again."
+why: "The owner reported on 2026-12-19 that social previews of the Czech pages do not work. Production (21c1656c) was measured the same day: all 522 sitemap pages name a card that answers 200, as a JPEG 1200x630 with its diacritics drawn, and the crawlers of Facebook, X, Slack and WhatsApp get 200. Asked through AskUserQuestion at 2026-12-19T06:32:37Z (session 28d7affd) where the preview failed, the owner answered 'In a messenger/social app'. A messenger keeps the preview it fetched first for an image URL, and the card URLs never changed when the cards were drawn again. Landing order asked through AskUserQuestion at 2026-12-19T10:59:58Z (session 7760404f): 'PR #159 (social previews carry a version digest, so messengers refetch the card) collides with #142 (every social card becomes PNG). Which lands first?' The owner answered at 2026-12-19T11:56:21Z: '#142 first, then #159 (Recommended)'. #142 (I0233) merged as c7828628; this branch then took main, so the card it versions is the PNG."
 scope:
   - "site/templates/base.html"
   - "scripts/page-inventory.mjs"
@@ -21,4 +21,4 @@ validation:
 evidence_required:
   - "the merged commit, production serving it, and the live og:image of a Czech page answering with the digest of its bytes"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: "2026-12-20"

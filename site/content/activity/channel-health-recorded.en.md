@@ -21,7 +21,7 @@ lang = "en"
 lead = "Silence means something only when we know the challenge could reach you. A channel health report is that proof."
 motives = ["A dead phone or a failing mail server must never look like your silence.", "Before the plan asks your friends, it needs proof that the challenge could have reached you."]
 og_alt = "Channel health recorded: could you be reached at all? – A Grand Finale card picturing the made-up people the page is for: A record of whether a channel worked and delivered everything. Only with it…"
-og_image = "social/en/activity-channel-health-recorded.jpg"
+og_image = "social/en/activity-channel-health-recorded.png"
 path = "en/activity/channel-health-recorded/"
 position = [5, 12]
 readers = ["everyone"]
@@ -134,7 +134,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 

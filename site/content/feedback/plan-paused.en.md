@@ -21,7 +21,7 @@ lang = "en"
 lead = "A pause is the safest state a plan has. Nothing is released during it and nobody receives anything. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["When the plan does not know, it should stop, not guess.", "You need the reason, so you know what to fix in the new version."]
 og_alt = "Plan paused: a safe stop with a stated reason – A Grand Finale card picturing the made-up people the page is for: When the plan cannot go on safely, it stops and says why: an unknown state…"
-og_image = "social/en/feedback-plan-paused.jpg"
+og_image = "social/en/feedback-plan-paused.png"
 path = "en/feedback/plan-paused/"
 position = [10, 10]
 readers = ["everyone"]
@@ -236,21 +236,21 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.related.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

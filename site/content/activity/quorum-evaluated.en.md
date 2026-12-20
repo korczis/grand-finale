@@ -22,7 +22,7 @@ lang = "en"
 lead = "The friends' quorum is a threshold you set in advance: how many different people must say independently that they could not reach you before the plan may go on."
 motives = ["One person can be wrong or under pressure; several independent people hardly.", "You want to decide how many witnesses are enough, and to be sure nobody undermines it."]
 og_alt = "The friends' quorum is evaluated: met, unmet, or in conflict – A Grand Finale card picturing the made-up people the page is for: After the friends' window the plan counts how many distinct friends…"
-og_image = "social/en/activity-quorum-evaluated.jpg"
+og_image = "social/en/activity-quorum-evaluated.png"
 path = "en/activity/quorum-evaluated/"
 position = [8, 12]
 readers = ["everyone"]
@@ -126,7 +126,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

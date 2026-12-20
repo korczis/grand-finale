@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 og_alt = "Šifrovaný balíček pro obnovu přístupů – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném…"
-og_image = "social/cs/connector-recovery-package.jpg"
+og_image = "social/cs/connector-recovery-package.png"
 path = "konektory/predani/balicek-pro-obnovu/"
 readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "irreversible"
@@ -87,7 +87,7 @@ path = "akce/upravit-plan/"
 title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
 
 [[extra.article.questions]]
-a = "Pak ho neotevře a nepomůže jí ani provozovatel plánu. Dokud jsi u toho, oprava je snadná: zašifruješ obsah pro její nový klíč a podepíšeš [novou verzi plánu](/grand-finale/akce/upravit-plan/). Proto jí občas pošli zkušební soubor a zeptej se, jestli se otevřel."
+a = "Pak ho neotevře a nepomůže jí ani provozovatel plánu. Dokud jsi u toho, oprava je snadná: zašifruješ obsah pro její nový klíč a podepíšeš [novou verzi plánu](/akce/upravit-plan/). Proto jí občas pošli zkušební soubor a zeptej se, jestli se otevřel."
 q = "Co když Lea ztratí svůj klíč dřív, než balíček dostane?"
 
 [[extra.article.questions]]
@@ -100,17 +100,17 @@ Lea najde poslepu pojistku od auta i náhradní klíče. Netuší ale, že fotky
 
 Kdyby teď sepisoval balíček, začal by hesly. Lea by otevřela dlouhý seznam a nevěděla by, který řádek je první. Dobrý balíček proto začíná jednou stránkou obyčejných vět: tohle nech běžet, tohle zaplať, tomuhle člověku zavolej. Hesla přijdou až za ní.
 
-Většina té stránky není tajná. Můžete si ji přečíst spolu u kuchyňského stolu a polovina otázek se vyřeší na místě. Lekce o tom, [co si rozhodnout ještě před plánem](/grand-finale/akademie/plan-predem/), k tomu dává dobré otázky. Zašifrovat pak zbývá jen to, co by cizímu člověku opravdu něco otevřelo."""
+Většina té stránky není tajná. Můžete si ji přečíst spolu u kuchyňského stolu a polovina otázek se vyřeší na místě. Lekce o tom, [co si rozhodnout ještě před plánem](/akademie/plan-predem/), k tomu dává dobré otázky. Zašifrovat pak zbývá jen to, co by cizímu člověku opravdu něco otevřelo."""
 id = "article-day"
 title = "Co Marek ví a Lea ne"
 
 [[extra.article.sections]]
 body = """
-Marek dal dohromady rodinné účty i domácí server, protože obojí spravuje on. Lea z toho ale potřebuje jen první půlku. Projdi řádek po řádku a ptej se, jestli by ho ten člověk uměl použít a jestli by o něj vůbec stál. Když vycházejí různá jména, nepatří to do jedné obálky. O server se může postarat kamarád, který mu rozumí, a na to je [balíček rozdělený podle lidí](/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/).
+Marek dal dohromady rodinné účty i domácí server, protože obojí spravuje on. Lea z toho ale potřebuje jen první půlku. Projdi řádek po řádku a ptej se, jestli by ho ten člověk uměl použít a jestli by o něj vůbec stál. Když vycházejí různá jména, nepatří to do jedné obálky. O server se může postarat kamarád, který mu rozumí, a na to je [balíček rozdělený podle lidí](/konektory/predani/balicek-pro-vice-prijemcu/).
 
 Jeden balíček má svoje výhody. Stačí k němu jeden klíč a jedno předání a udržuješ jediné místo. Platíš tím, že kdo ho otevře, vidí úplně všechno. Dva balíčky prozradí každému méně, ale lidé se musí domluvit, kdo začne. Napiš jim to, jinak budou oba zdvořile čekat.
 
-Nejlepší balíček je tenký. Když hesla drží správce hesel s [nouzovým přístupem](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/), smrskne se z mnoha stránek na pár řádků. Čím méně v něm je, tím méně toho unikne a tím méně věcí zastará."""
+Nejlepší balíček je tenký. Když hesla drží správce hesel s [nouzovým přístupem](/konektory/predani/nouzovy-pristup-spravce-hesel/), smrskne se z mnoha stránek na pár řádků. Čím méně v něm je, tím méně toho unikne a tím méně věcí zastará."""
 id = "article-choose"
 title = "Má jeden člověk opravdu dostat všechno?"
 
@@ -120,17 +120,17 @@ Lea má všechno, co potřebuje, a začne rozumně: zruší věci, které stojí
 
 Je to chyba pořadí a poznáš ji předem. Napiš si ke každému účtu, kam mu chodí kód. Pokud se na mnoha řádcích opakuje jedno číslo, patří nahoru velkým písmem, že se ruší až jako poslední. Totéž platí pro hlavní e-mail.
 
-Na domácím serveru navíc nebydlí jen Marek. Sourozenci na něm mají zálohy a děti svoje fotky. Když ho Lea vypne a disk smaže, přijdou o ně všichni a žádný balíček to nevrátí. A pozor na oprávnění. [Příjemce](/grand-finale/lide/prijemce/) dostává jen obsah, ne právo jednat za tebe. U banky, úřadů a placených služeb rozhodují jejich podmínky, u majetku zákon a [notář](https://www.nkcr.cz/)."""
+Na domácím serveru navíc nebydlí jen Marek. Sourozenci na něm mají zálohy a děti svoje fotky. Když ho Lea vypne a disk smaže, přijdou o ně všichni a žádný balíček to nevrátí. A pozor na oprávnění. [Příjemce](/lide/prijemce/) dostává jen obsah, ne právo jednat za tebe. U banky, úřadů a placených služeb rozhodují jejich podmínky, u majetku zákon a [notář](https://www.nkcr.cz/)."""
 id = "article-trouble"
 title = "Nejdřív zrušila telefon"
 
 [[extra.article.sections]]
 body = """
-Z celé skupiny hesel a klíčů má v [plánu](/grand-finale/slovnik/#plan) základ jen tenhle konektor. I on se ale jen simuluje: předává se vymyšlený dokument, šifrování chybí a skutečná hesla sem nepatří. Pusť si dva běhy za sebou. V jednom [Petra předání zastaví](/grand-finale/simulace/predani-duverneho-balicku/), ve druhém [archiv odejde k Janinu bratrovi](/grand-finale/scenare/predani-digitalniho-archivu/). Až k [ochranné lhůtě](/grand-finale/slovnik/#hold) vypadají stejně. Rozdíl je jediný podpis během 24 hodin.
+Z celé skupiny hesel a klíčů má v [plánu](/slovnik/#plan) základ jen tenhle konektor. I on se ale jen simuluje: předává se vymyšlený dokument, šifrování chybí a skutečná hesla sem nepatří. Pusť si dva běhy za sebou. V jednom [Petra předání zastaví](/simulace/predani-duverneho-balicku/), ve druhém [archiv odejde k Janinu bratrovi](/scenare/predani-digitalniho-archivu/). Až k [ochranné lhůtě](/slovnik/#hold) vypadají stejně. Rozdíl je jediný podpis během 24 hodin.
 
 Potom sestav balíček nanečisto. Napiš do něj všechno kromě tajemství a dej ho Lee. Ať nahlas říká, co by udělala nejdřív a co potom, a ty mlč. Kde zaváhá, chybí věta. Hesla zatím nech tam, kde jsou.
 
-Nakonec si polož nepříjemnou otázku: co když balíček neodejde nikdy? Plán se v nejistotě raději zastaví a ze [zastaveného plánu](/grand-finale/zpetna-vazba/plan-pozastaven/) nedostane nikdo nic. Platba za doménu ani topení ovládané na dálku proto nesmějí čekat jen v něm. Dej k nim druhý přístup už teď. Kde začít s účty a archivem rodiny, popisuje stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Nakonec si polož nepříjemnou otázku: co když balíček neodejde nikdy? Plán se v nejistotě raději zastaví a ze [zastaveného plánu](/zpetna-vazba/plan-pozastaven/) nedostane nikdo nic. Platba za doménu ani topení ovládané na dálku proto nesmějí čekat jen v něm. Dej k nim druhý přístup už teď. Kde začít s účty a archivem rodiny, popisuje stránka o [digitálním odkazu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Balíček, ve kterém nic tajného není"
 
@@ -154,6 +154,19 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[extra.contract]
+issue = "I0365"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

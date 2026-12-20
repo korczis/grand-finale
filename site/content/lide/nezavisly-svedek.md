@@ -21,9 +21,10 @@ lang = "cs"
 lead = "Svědek podepisuje stejně jako každý jiný přítel. Liší se tím, že z výsledku nic nemá."
 motives = ["Chce pomoct, ale nechce, aby ho někdo podezíral, že na výsledku vydělá.", "Ty chceš, aby shoda přátel obstála i před lidmi, kteří tvé přátele neznají."]
 og_alt = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám…"
-og_image = "social/cs/people-independent-witness.jpg"
+og_image = "social/cs/people-independent-witness.png"
 path = "lide/nezavisly-svedek/"
-portrait = "gen/person-independent-witness.svg"
+photo_caption = "Svědkyně potvrdí, co ví, a sama nic nedostane. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-independent-witness-detail-768.webp"
 position = [5, 7]
 readers = ["everyone"]
 steps = []
@@ -284,20 +285,20 @@ q = "Musí být v plánu nezávislý svědek?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-independent-witness.svg"
+src = "img/role-independent-witness-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
 [extra.prev]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
@@ -328,14 +329,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Zpráva pro přítele je prosba o kontakt, ne poplach. Říká, co se ví, co se neví a do kdy je potřeba odpovědět. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Mlčení na výzvu může mít sto obyčejných důvodů; přítel je nejrychlejší cesta, jak to zjistit.", "Přítel potřebuje vědět přesně, o co ho plán žádá a do kdy, aby nepanikařil ani nic nepodcenil."]
 og_alt = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele…"
-og_image = "social/cs/feedback-friends-asked.jpg"
+og_image = "social/cs/feedback-friends-asked.png"
 path = "zpetna-vazba/zadost-pratelum/"
 position = [5, 10]
 readers = ["everyone"]
@@ -129,21 +129,21 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

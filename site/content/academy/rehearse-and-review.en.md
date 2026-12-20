@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "en"
 minutes = 6
 og_alt = "Rehearse your plan before you trust it – A Grand Finale card picturing the made-up people the page is for: Test normal confirmation, forgery, outages, late replies and your own expectations…"
-og_image = "social/en/lesson-rehearse-then-review.jpg"
+og_image = "social/en/lesson-rehearse-then-review.png"
 path = "en/academy/rehearse-and-review/"
 prompt = "One scenario passed. Does that establish that production channels and encrypted delivery are secure?"
 readers = ["self-hosters", "family-friends"]
@@ -235,7 +235,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 

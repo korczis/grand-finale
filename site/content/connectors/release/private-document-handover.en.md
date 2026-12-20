@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
 og_alt = "Handing your will, contracts and instructions to named people – A Grand Finale card picturing the made-up people the page is for: Simulated. The plan hands instructions, contracts or a copy of your…"
-og_image = "social/en/connector-private-document-handover.jpg"
+og_image = "social/en/connector-private-document-handover.png"
 path = "en/connectors/release/private-document-handover/"
 readers = ["digital-legacy", "family-friends", "journalists", "family-business"]
 reversibility = "irreversible"
@@ -83,7 +83,7 @@ path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
 
 [[extra.article.questions]]
-a = "She keeps the copies and your message is written down as late. Until the hold ends, a signed [stand-down](/grand-finale/en/glossary/#stand-down) or a valid answer with the code would have been enough. After that only an agreement is left: what she deletes, what she keeps and what the two of you now have to talk about."
+a = "She keeps the copies and your message is written down as late. Until the hold ends, a signed [stand-down](/en/glossary/#stand-down) or a valid answer with the code would have been enough. After that only an agreement is left: what she deletes, what she keeps and what the two of you now have to talk about."
 q = "What if Jana receives the documents and then I get in touch?"
 
 [[extra.article.questions]]
@@ -92,11 +92,11 @@ q = "May I hand over a document that is about somebody else too?"
 
 [[extra.article.sections]]
 body = """
-On Sunday evening Tomáš tips a box of papers out on the table. In it are the contract for the house, several insurance [policies](/grand-finale/en/glossary/#policy) of which only one is valid, a notary's card, and a sheet on which his brother confirms that he borrowed money. Jana would be digging through it for a long time. Above all, she could not tell what ended long ago.
+On Sunday evening Tomáš tips a box of papers out on the table. In it are the contract for the house, several insurance [policies](/en/glossary/#policy) of which only one is valid, a notary's card, and a sheet on which his brother confirms that he borrowed money. Jana would be digging through it for a long time. Above all, she could not tell what ended long ago.
 
-So it is not the box that belongs in the [plan](/grand-finale/en/glossary/#plan) but a selection. Tomáš keeps a few things and adds a sentence to each: what it is, whom to ring about it and where the original is. He spends longest on the insurance company, which has changed its name since. The contract carries a name Jana will not find over any door. Only he knows a detail like that.
+So it is not the box that belongs in the [plan](/en/glossary/#plan) but a selection. Tomáš keeps a few things and adds a sentence to each: what it is, whom to ring about it and where the original is. He spends longest on the insurance company, which has changed its name since. The contract carries a name Jana will not find over any door. Only he knows a detail like that.
 
-Then he picks up the sheet from his brother. Jana does not know about the loan. If Tomáš adds it, she will read of it at a time when she cannot ask him anything. If he leaves it out, only the borrower will know about the money. No plan will settle that for him. The two of them should talk about it at home before it becomes a document [for a named recipient](/grand-finale/en/people/recipient/)."""
+Then he picks up the sheet from his brother. Jana does not know about the loan. If Tomáš adds it, she will read of it at a time when she cannot ask him anything. If he leaves it out, only the borrower will know about the money. No plan will settle that for him. The two of them should talk about it at home before it becomes a document [for a named recipient](/en/people/recipient/)."""
 id = "article-day"
 title = "A box of papers and one free evening"
 
@@ -104,9 +104,9 @@ title = "A box of papers and one free evening"
 body = """
 Ask one question of every paper: is it enough for the other person to see it, or are they meant to arrange something with it? A document passes on knowledge. It does not pass on the right to act. From a copy of the electricity contract Jana learns where to ring. Whether anyone there will talk to her, when the contract is in Tomáš's name, is another matter.
 
-Where a right is needed, the answer is something you can arrange now and without a plan: a power of attorney, a second signature on the account, a contract in both names. It costs you a trip to an office, and the other person has the power straight away. Where it is about signing in somewhere, there is [emergency access to a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/). A password copied into a document would be seen by everyone who sees the document.
+Where a right is needed, the answer is something you can arrange now and without a plan: a power of attorney, a second signature on the account, a contract in both names. It costs you a trip to an office, and the other person has the power straight away. Where it is about signing in somewhere, there is [emergency access to a password manager](/en/connectors/release/password-manager-emergency-access/). A password copied into a document would be seen by everyone who sees the document.
 
-The rest is left for a document handover: what is where, what is valid and whom to ask. You pay for it in time. In the sample plan a person has 7 days to answer, the [friends](/grand-finale/en/glossary/#friend) another 3 days, then the servers must agree, and at the end a [hold](/grand-finale/en/glossary/#hold) of 24 hours runs. [There is no short cut to a handover](/grand-finale/en/rules/safe-path-to-an-effect/). And if a paper could put somebody at risk in the wrong hands, even this is not enough, and it has to wait for an [archive locked for its recipient](/grand-finale/en/connectors/release/encrypted-archive/)."""
+The rest is left for a document handover: what is where, what is valid and whom to ask. You pay for it in time. In the sample plan a person has 7 days to answer, the [friends](/en/glossary/#friend) another 3 days, then the servers must agree, and at the end a [hold](/en/glossary/#hold) of 24 hours runs. [There is no short cut to a handover](/en/rules/safe-path-to-an-effect/). And if a paper could put somebody at risk in the wrong hands, even this is not enough, and it has to wait for an [archive locked for its recipient](/en/connectors/release/encrypted-archive/)."""
 id = "article-choose"
 title = "Is it enough to know, or must they be allowed to act?"
 
@@ -116,17 +116,17 @@ Tomáš wants to give Jana everything and his brother only the part about the bu
 
 You can notice this only beforehand. Read each package as if you were the one who receives it, and ask: what is somebody not telling me here? Cross out references to other people's parts. Look at the file names and the list of attachments as well, because they talk too.
 
-Today's plan adds an obstacle of its own. It can do a single handover with a single document in it, the same for everyone you name there. If Jana and the brother were in one plan, they would get the same thing. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. So two different packages mean two plans, two sets of check-ins and answering twice. And when one of them [stops and waits for a person](/grand-finale/en/feedback/plan-paused/), it tells nobody."""
+Today's plan adds an obstacle of its own. It can do a single handover with a single document in it, the same for everyone you name there. If Jana and the brother were in one plan, they would get the same thing. [Separate conditions for each thing](/en/features/separate-effect-conditions/) are still a proposal. So two different packages mean two plans, two sets of check-ins and answering twice. And when one of them [stops and waits for a person](/en/feedback/plan-paused/), it tells nobody."""
 id = "article-trouble"
 title = "What the smaller package gives away"
 
 [[extra.article.sections]]
 body = """
-Do not put a real contract in here yet. This version only simulates, stores nothing safely and sends nothing to anyone. [Play the archive handover](/grand-finale/en/simulate/digital-archive-handover/) and notice how little the recipient has at the end: one made-up document, and nobody to ask about it. That is exactly the gap your covering note should fill.
+Do not put a real contract in here yet. This version only simulates, stores nothing safely and sends nothing to anyone. [Play the archive handover](/en/simulate/digital-archive-handover/) and notice how little the recipient has at the end: one made-up document, and nobody to ask about it. That is exactly the gap your covering note should fill.
 
 The part that matters can be tried at home. Ask your partner to find, alone, the valid policy for the house and the number for reporting damage. You just sit there and say nothing. You will soon see which papers are missing, which have a confusing name and what you carry only in your head. Write one sheet about whatever they got stuck on, add the date and put it in a place you both know. Unlike the plan, it will work this very evening.
 
-As for a will, ask [your notary](https://www.nkcr.cz/) how it will be looked for and what your family should know about it. A copy in a folder does not answer that. If the talk at home is also about a business where the wages hang on one signature, go on to the page about the [family business](/grand-finale/en/for/family-business/)."""
+As for a will, ask [your notary](https://www.nkcr.cz/) how it will be looked for and what your family should know about it. A copy in a folder does not answer that. If the talk at home is also about a business where the wages hang on one signature, go on to the page about the [family business](/en/for/family-business/)."""
 id = "article-today"
 title = "A trial in the kitchen"
 
@@ -157,6 +157,19 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
+
+[extra.contract]
+issue = "I0340"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
 
 [[extra.crumbs]]
 label = "Home"

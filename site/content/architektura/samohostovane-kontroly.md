@@ -14,7 +14,7 @@ id = "self-hosted-workflows"
 kind = "architecture"
 lang = "cs"
 og_alt = "Pravidelné kontroly a eskalace na vlastním počítači – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak dnes spustit plán lokálně: CLI, adresář se stavem, restart s přehráním…"
-og_image = "social/cs/architecture-self-hosted-workflows.jpg"
+og_image = "social/cs/architecture-self-hosted-workflows.png"
 path = "architektura/samohostovane-kontroly/"
 question = "Jak to provozovat u sebe?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -160,4 +160,4 @@ cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json 
 cargo run -p gf-cli -- check fixtures/scenarios
 ```
 
-Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených [účinků](/grand-finale/slovnik/#action) (`executed.txt`), schránku (`outbox.jsonl`) a [stopu](/grand-finale/slovnik/#trace). Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné [kanály](/grand-finale/slovnik/#channel) a odchozí vykonavatel v tomto veřejném základu nejsou.
+Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených [účinků](/slovnik/#action) (`executed.txt`), schránku (`outbox.jsonl`) a [stopu](/slovnik/#trace). Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné [kanály](/slovnik/#channel) a odchozí vykonavatel v tomto veřejném základu nejsou.

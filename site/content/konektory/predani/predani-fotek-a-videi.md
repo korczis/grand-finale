@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 og_alt = "Rodinné fotky a videa pro blízké, až nebudeš moct – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde…"
-og_image = "social/cs/connector-photo-video-delivery.jpg"
+og_image = "social/cs/connector-photo-video-delivery.png"
 path = "konektory/predani/predani-fotek-a-videi/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
@@ -96,17 +96,17 @@ Ondra si mezi svátky sedne k disku a vybírá pro Marka další rok. První ve�
 
 U alba pro sestru Evu narazí na svatbu rodičů a na muže, kterého nezná. Zavolá jí. Eva se rozpovídá, muž má najednou jméno a Ondra si připíše půl stránky. Výběr už pro ni nebude překvapení, zato bude vědět, na co se dívá. Takový telefonát má větší cenu než další stovka obrázků. Za rok už by si to jméno možná nevybavila ani ona.
 
-Zbývá poslední krok a na ten se po svátcích zapomíná. Přidaný rok je změna a ta platí, až když ji Ondra schválí. [Nový podpis upraveného plánu](/grand-finale/akce/upravit-plan/) tedy patří ke stejnému večeru jako výběr."""
+Zbývá poslední krok a na ten se po svátcích zapomíná. Přidaný rok je změna a ta platí, až když ji Ondra schválí. [Nový podpis upraveného plánu](/akce/upravit-plan/) tedy patří ke stejnému večeru jako výběr."""
 id = "article-day"
 title = "Mezi svátky u jednoho disku"
 
 [[extra.article.sections]]
 body = """
-Markovo dětství je uzavřené. Nic v něm nepřibude. Takové album snese kopii a klidně ji může dostat hned, protože čekáním nezíská nic. [Plán](/grand-finale/slovnik/#plan) má smysl, jen když je důvod, proč to nechceš předat teď. Platíš za to tím, že po předání už nic neopravíš, ani špatný popisek.
+Markovo dětství je uzavřené. Nic v něm nepřibude. Takové album snese kopii a klidně ji může dostat hned, protože čekáním nezíská nic. [Plán](/slovnik/#plan) má smysl, jen když je důvod, proč to nechceš předat teď. Platíš za to tím, že po předání už nic neopravíš, ani špatný popisek.
 
-Rodinné album, do kterého pořád někdo přidává, je jiný případ. Jeho kopie zestárne hned první neděli. Příjemce by dostal stav z posledního podpisu, a kdybys jedno přidávání vynechal, nikdo na to neupozorní. Tady se víc hodí [přístup ke sdílené složce](/grand-finale/konektory/predani/delegace-cloudoveho-disku/), kde je vidět dnešní stav. Nastavíš ho ale jen přímo u služby, plán ho neumí ani v simulaci. Cena je opačná: spolu s novými snímky uvidí příjemce i ty, na které jsi při sdílení nemyslel, a přístup může skončit dřív, než si je uloží.
+Rodinné album, do kterého pořád někdo přidává, je jiný případ. Jeho kopie zestárne hned první neděli. Příjemce by dostal stav z posledního podpisu, a kdybys jedno přidávání vynechal, nikdo na to neupozorní. Tady se víc hodí [přístup ke sdílené složce](/konektory/predani/delegace-cloudoveho-disku/), kde je vidět dnešní stav. Nastavíš ho ale jen přímo u služby, plán ho neumí ani v simulaci. Cena je opačná: spolu s novými snímky uvidí příjemce i ty, na které jsi při sdílení nemyslel, a přístup může skončit dřív, než si je uloží.
 
-Hrubé záběry z kamery, které se nevejdou nikam, jsou úkol pro někoho, kdo zvládne [odkazy do úložiště](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/). Ty jsou v plánu zatím jen jako návrh. A video, ve kterém mluvíš na jednoho člověka, do alba nepatří. To je [osobní nahrávka](/grand-finale/konektory/predani/osobni-nahravka/) a zaslouží si jiné zacházení než pláž a dort."""
+Hrubé záběry z kamery, které se nevejdou nikam, jsou úkol pro někoho, kdo zvládne [odkazy do úložiště](/konektory/predani/pristup-k-objektovemu-ulozisti/). Ty jsou v plánu zatím jen jako návrh. A video, ve kterém mluvíš na jednoho člověka, do alba nepatří. To je [osobní nahrávka](/konektory/predani/osobni-nahravka/) a zaslouží si jiné zacházení než pláž a dort."""
 id = "article-choose"
 title = "Je to album hotové, nebo ještě roste?"
 
@@ -116,17 +116,17 @@ Ondra chce Markovi dát „celé to léto“. Označí všechno od června do sr
 
 Ještě hůř se hledá zvuk. Na videu z oslavy fouká dítě svíčky a za ním se v kuchyni dva dospělí baví o rozvodu. Obraz je v pořádku, zvuk ne. Některé telefony navíc natočí kousek zvuku i k obyčejné fotce.
 
-Komu to ublíží? Těm, kdo o albu nevědí: hostům v kuchyni, nebo holčičce v bazénku, která je dnes dospělá. Plán hlídá jen cestu [k prvnímu příjemci](/grand-finale/lide/prijemce/). Co pak Marek pošle bratrancům, nevrátí nikdo. Ani tvoje [slovo před koncem ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) tu nepomůže, protože o chybě nebudeš vědět. Najdeš ji jen tak, že si výběr pustíš na velké obrazovce, se zvukem a nejlíp vedle někoho, kdo se bude ptát."""
+Komu to ublíží? Těm, kdo o albu nevědí: hostům v kuchyni, nebo holčičce v bazénku, která je dnes dospělá. Plán hlídá jen cestu [k prvnímu příjemci](/lide/prijemce/). Co pak Marek pošle bratrancům, nevrátí nikdo. Ani tvoje [slovo před koncem ochranné lhůty](/pravidla/ochranna-lhuta-a-odvolani/) tu nepomůže, protože o chybě nebudeš vědět. Najdeš ji jen tak, že si výběr pustíš na velké obrazovce, se zvukem a nejlíp vedle někoho, kdo se bude ptát."""
 id = "article-trouble"
 title = "V galerii nejsou jen fotky"
 
 [[extra.article.sections]]
 body = """
-Tahle verze žádné fotky nepřevezme. Jen simuluje: v [předání archivu, které si můžeš pustit](/grand-finale/simulace/predani-digitalniho-archivu/), dostane jediný příjemce vymyšlený dokument. Jeden plán dá všem příjemcům totéž, takže výběr pro Marka a výběr pro Evu by dnes znamenaly dva plány. Krok, ve kterém by se vybíralo album nebo mazala poloha, v ní nenajdeš.
+Tahle verze žádné fotky nepřevezme. Jen simuluje: v [předání archivu, které si můžeš pustit](/simulace/predani-digitalniho-archivu/), dostane jediný příjemce vymyšlený dokument. Jeden plán dá všem příjemcům totéž, takže výběr pro Marka a výběr pro Evu by dnes znamenaly dva plány. Krok, ve kterém by se vybíralo album nebo mazala poloha, v ní nenajdeš.
 
 Začni proto albem, které je hotové. Přines ho na disku tomu, komu patří, a otevřete ho u něj. Hned se ukáže, jestli jeho počítač snímky z tvého telefonu umí zobrazit, a o čem bude chtít vyprávět. Pár nejdůležitějších nech vytisknout a na zadní stranu napiš tužkou, kdo na nich je. Papír nepotřebuje účet ani heslo a rodina k němu má cestu i bez plánu.
 
-Polohu vymaž na kopii, originál si nech. V podrobnostech souboru pak zkontroluj, že místo opravdu chybí, protože některé programy ho jen přestanou ukazovat. A u fotek, které leží v účtu Google, nastav [předání dat při neaktivitě](https://support.google.com/accounts/answer/3036546), to funguje už dnes. Kdo má vedle fotek i dopisy a staré nahrávky, najde celý postup na stránce o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Polohu vymaž na kopii, originál si nech. V podrobnostech souboru pak zkontroluj, že místo opravdu chybí, protože některé programy ho jen přestanou ukazovat. A u fotek, které leží v účtu Google, nastav [předání dat při neaktivitě](https://support.google.com/accounts/answer/3036546), to funguje už dnes. Kdo má vedle fotek i dopisy a staré nahrávky, najde celý postup na stránce o [digitálním odkazu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-today"
 title = "Jedno album na gauči"
 
@@ -143,6 +143,19 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0342"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

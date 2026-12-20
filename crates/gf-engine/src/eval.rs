@@ -9,8 +9,12 @@
 //!   or after `end` never changes that decision (it is late for that node). What a node asks for at
 //!   its start is chosen from what was received before it, so no later entry takes a request back.
 //! - Entries received after `now` do not exist yet. An entry whose receive time is earlier than the
-//!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate
-//!   (a stand-down, an SOS and a health report are never counted, so a repeat of one is read).
+//!   entry before it is refused as `non_monotonic`. An identical entry seen before is a duplicate,
+//!   except what a step reads itself. A stand-down, an SOS and a health report are never counted,
+//!   so a repeat of one is read. What a person signs for one cycle (an answer, an attestation, an
+//!   acknowledgment) counts once: a copy of one a step accepted is read by no step, and a copy of
+//!   one no step accepted is judged by each step that reads it, so a window counts a refusal it
+//!   reads again, as it does an SOS refused in an earlier window (I0221).
 //! - Silence counts as an elapsed healthy observation only when channel health and completeness are
 //!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses. A report
 //!   vouches for no moment after it was received, so the window waits up to an hour for true ones.
@@ -26,7 +30,8 @@
 
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
-use gf_model::crypto::{response_code, verify_statement};
+use gf_model::crypto::verify_statement;
+use gf_model::proofs;
 use gf_model::time::{
     format_instant, format_span, parse_instant, parse_span, Instant, HEALTH_SETTLE, HOUR,
 };
@@ -38,6 +43,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const TRACE_SCHEMA: &str = "grand-finale.trace/v1";
 pub const MAX_CYCLES: u32 = 520;
+/// The rejection code of a late response made with a response key (ADR 0020): a passkey, a wallet
+/// or an SSH key answers inside the window, and its answer after the window stands no cycle down.
+pub const RESPONSE_KEY_LATE: &str = "response_key_cannot_stand_down";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Event {
@@ -181,6 +189,18 @@ struct Entry<'a> {
     ev: &'a Evidence,
     /// The entry as a channel report, read once: every window and every missed one asks for it.
     report: Option<ChannelReport<'a>>,
+    /// Where the first identical entry stands in the log: here, unless this one repeats it.
+    first: usize,
+}
+
+/// Signed for one cycle and counted by the step that reads it: each person counts there once.
+fn counted_by_a_step(ev: &Evidence) -> Option<u32> {
+    match ev {
+        Evidence::Response { cycle, .. }
+        | Evidence::Attestation { cycle, .. }
+        | Evidence::Ack { cycle, .. } => Some(*cycle),
+        _ => None,
+    }
 }
 
 /// A channel report as the engine reads it: the span it speaks of, and whether the channel was healthy
@@ -341,7 +361,11 @@ struct Ev<'p> {
     digest: String,
     policies: BTreeMap<String, Result<Policy, PolicyError>>,
     log: Vec<Entry<'p>>,
-    /// All log positions received at or before an instant (raw log, refused entries included).
+    /// The receive time of every entry read whose time is known, in log order (not necessarily
+    /// sorted: a misnumbered entry does not move the last accepted time), refused entries
+    /// included: what [`Ev::position_at`] counts. An entry without a valid time, or one earlier
+    /// than the entry accepted before it (refused as out of order), has no known receive time and
+    /// is not here (I0494).
     raw_times: Vec<Instant>,
     events: Vec<Event>,
     intents: Vec<Intent>,
@@ -356,6 +380,8 @@ struct Ev<'p> {
     /// The windows passed as verified silence, in this cycle and in the missed ones right before it:
     /// a policy that counts misses stands on each of them.
     vouched: Vec<Vouched>,
+    /// The words a step has accepted: where their first copy stands, and the copy it accepted.
+    accepted: BTreeMap<usize, usize>,
 }
 
 impl<'p> Ev<'p> {
@@ -388,8 +414,33 @@ impl<'p> Ev<'p> {
             .collect()
     }
 
+    /// Whether an earlier copy of these words was accepted: they counted once, and the copy stands
+    /// nothing down. The earlier copy is the original. The model's `hasHeard` (`Eval.lean`) says
+    /// the same only of the responses to one challenge inside a stand-down; for attestations,
+    /// acknowledgments and copies across steps, `tests/early_entries.rs` is the evidence.
+    fn counted_before(&self, i: usize) -> bool {
+        let e = &self.log[i];
+        counted_by_a_step(e.ev).is_some() && self.accepted.get(&e.first).is_some_and(|&j| j < i)
+    }
+
+    /// Whether this step skips the entry: its words counted before, or this step has read them. A
+    /// copy refused by another step, or read by none, silences none that comes in time (I0221).
+    fn repeats(&self, i: usize, read: &mut BTreeSet<usize>) -> bool {
+        let e = &self.log[i];
+        self.counted_before(i) || (counted_by_a_step(e.ev).is_some() && !read.insert(e.first))
+    }
+
+    fn accept(&mut self, i: usize) {
+        self.accepted.entry(self.log[i].first).or_insert(i);
+    }
+
+    /// The evidence position a round that opens at `t` announces: the log entries received before
+    /// the second `t`, refused ones included. An entry of that second may come after the round
+    /// opened, an acknowledgment of the round among them, so it never changes what the round
+    /// announced (I0493). An entry refused as out of order has no known receive time and never
+    /// counts, so it cannot change it either (I0494).
     fn position_at(&self, t: Instant) -> u64 {
-        self.raw_times.iter().filter(|&&x| x <= t).count() as u64
+        self.raw_times.iter().filter(|&&x| x < t).count() as u64
     }
 
     fn policy(&self, id: &str) -> Result<&Policy, PolicyError> {
@@ -449,7 +500,9 @@ impl<'p> Ev<'p> {
 
     /// A stand-down by the principal after the answer window: a valid signed cancel, or a valid
     /// response to this cycle's challenge that arrived late. `Err` carries a rejection code for a
-    /// cancel that does not verify.
+    /// cancel that does not verify, and for a late response made with a response key: such a key
+    /// answers inside the window and signs no cancellation (ADR 0020), so its late answer stops
+    /// nothing, and the trace says so.
     fn stand_down(
         &self,
         cycle: u32,
@@ -462,12 +515,18 @@ impl<'p> Ev<'p> {
                     "the principal's signed stand-down for this cycle",
                 )
             })),
-            Evidence::Response { .. } => {
+            Evidence::Response { verifier, .. } => {
                 let ok = self
                     .challenges
                     .values()
                     .any(|ch| self.check_response(cycle, ch, ch.expires, ev).is_ok());
-                ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))
+                if !ok {
+                    None
+                } else if *verifier != self.plan.principal.verifier {
+                    Some(Err(RESPONSE_KEY_LATE.into()))
+                } else {
+                    Some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))
+                }
             }
             _ => None,
         }
@@ -563,7 +622,7 @@ impl<'p> Ev<'p> {
         summary: &mut CycleSummary,
     ) -> Option<End> {
         for i in positions {
-            if let Some(at) = self.cancel_among(cycle, node, i..i + 1) {
+            if let Some(at) = self.cancel_at(cycle, node, i) {
                 return Some(End::Cancelled { at });
             }
             if let Some(paused) = self.outage(cycle, node, i, summary) {
@@ -573,33 +632,33 @@ impl<'p> Ev<'p> {
         None
     }
 
-    /// The first stand-down among these positions of the log.
-    fn cancel_among(
-        &mut self,
-        cycle: u32,
-        node: &str,
-        positions: std::ops::Range<usize>,
-    ) -> Option<Instant> {
-        for i in positions {
-            let (seq, at) = (self.log[i].seq, self.log[i].at);
-            match self.stand_down(cycle, self.log[i].ev) {
-                Some(Ok((rule, detail))) => {
-                    self.ev(
-                        at,
-                        Some(cycle),
-                        Some(node),
-                        "accepted",
-                        rule,
-                        detail,
-                        Some(seq),
-                    );
-                    return Some(at);
-                }
-                Some(Err(code)) => self.refuse_stand_down(cycle, node, i, &code),
-                None => {}
-            }
+    /// The stand-down at this position of the log, if it is one. The scans after a window and in the
+    /// hold read one entry at a time, and a copy of words that counted before stands nothing down.
+    fn cancel_at(&mut self, cycle: u32, node: &str, i: usize) -> Option<Instant> {
+        if self.counted_before(i) {
+            return None;
         }
-        None
+        let (seq, at) = (self.log[i].seq, self.log[i].at);
+        match self.stand_down(cycle, self.log[i].ev) {
+            Some(Ok((rule, detail))) => {
+                self.accept(i);
+                self.ev(
+                    at,
+                    Some(cycle),
+                    Some(node),
+                    "accepted",
+                    rule,
+                    detail,
+                    Some(seq),
+                );
+                Some(at)
+            }
+            Some(Err(code)) => {
+                self.refuse_stand_down(cycle, node, i, &code);
+                None
+            }
+            None => None,
+        }
     }
 
     /// A stand-down that does not verify stops nothing, and the trace says so in every step of the
@@ -615,13 +674,18 @@ impl<'p> Ev<'p> {
             return;
         }
         let rule = format!("evidence.rejected.{code}");
+        let detail = if code == RESPONSE_KEY_LATE {
+            "a response key answers inside the window only: its late answer stands no cycle down"
+        } else {
+            "cancellation does not verify for this cycle"
+        };
         self.ev(
             at,
             Some(cycle),
             Some(node),
             "rejected",
             &rule,
-            "cancellation does not verify for this cycle",
+            detail,
             Some(seq),
         );
     }
@@ -648,7 +712,8 @@ impl<'p> Ev<'p> {
         if !ch.channels.contains(channel) {
             return Err("channel_not_challenged".into());
         }
-        if verifier != &self.plan.principal.verifier {
+        // The principal answers, or the response key the channel names (ADR 0020).
+        if verifier != self.plan.answering(channel) {
             return Err("not_principal".into());
         }
         if *c != cycle {
@@ -674,21 +739,8 @@ impl<'p> Ev<'p> {
             expires_at,
         );
         let chan = self.plan.channel(channel).ok_or("unknown_channel")?;
-        match chan.proof {
-            ResponseProof::Code => {
-                if proof != &response_code(&st) {
-                    return Err("bad_code".into());
-                }
-            }
-            ResponseProof::Signature => {
-                let pk = &self
-                    .plan
-                    .verifier(verifier)
-                    .ok_or("unknown_verifier")?
-                    .public_key;
-                verify_statement(pk, &st, proof).map_err(|e| e.code().to_string())?;
-            }
-        }
+        let key = self.plan.verifier(verifier);
+        proofs::verify(key, chan, &st, proof).map_err(|e| e.code().to_string())?;
         Ok(channel.clone())
     }
 
@@ -865,10 +917,14 @@ impl<'p> Ev<'p> {
                     // Ingest keeps every copy of an SOS, so a refused one delivered again is told
                     // apart here: a policy reads how many refusals a window saw.
                     let mut refused_sos: Vec<&Evidence> = Vec::new();
+                    let mut read = BTreeSet::new();
                     for i in self.entries_in(ws, we) {
                         // While this window is open the principal may still answer or call for help,
                         // so an outage in an earlier one is noted here and acts at the end.
                         self.note_outage(k, Some(&node), i);
+                        if self.repeats(i, &mut read) {
+                            continue;
+                        }
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                         match self.cancel_valid(k, ev) {
                             Some(Ok(())) => {
@@ -883,7 +939,7 @@ impl<'p> Ev<'p> {
                                 );
                                 return End::Cancelled { at };
                             }
-                            // One for another cycle is named by `note_unopened_stand_downs`, here
+                            // One for another cycle is named by `note_unread`, here
                             // and in the friends' time and the rounds. The hold refuses it itself,
                             // as `wrong_cycle`.
                             Some(Err(code)) if code != "wrong_cycle" => {
@@ -944,6 +1000,7 @@ impl<'p> Ev<'p> {
                             Evidence::Response { channel, .. } => {
                                 match self.check_response(k, ch, we, ev) {
                                     Ok(c) => {
+                                        self.accept(i);
                                         if confirmed_on.insert(c.clone()) {
                                             self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));
                                         } else {
@@ -1254,10 +1311,15 @@ impl<'p> Ev<'p> {
                     let mut seen: BTreeMap<String, Observation> = BTreeMap::new();
                     let mut res = AttestResult::default();
                     let mut contact_at = None;
+                    let mut read = BTreeSet::new();
                     for i in self.entries_in(es, ee) {
+                        if self.repeats(i, &mut read) {
+                            continue;
+                        }
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                         match self.stand_down(k, ev) {
                             Some(Ok((rule, detail))) => {
+                                self.accept(i);
                                 self.ev(
                                     at,
                                     Some(k),
@@ -1318,7 +1380,11 @@ impl<'p> Ev<'p> {
                             );
                             verify_statement(pk, &st, signature).map_err(|e| e.code().to_string())
                         };
-                        match check() {
+                        let checked = check();
+                        if checked.is_ok() {
+                            self.accept(i);
+                        }
+                        match checked {
                             Err(code) => {
                                 let rule = format!("evidence.rejected.{code}");
                                 self.ev(
@@ -1748,10 +1814,15 @@ impl<'p> Ev<'p> {
             );
             let mut proceed: BTreeSet<String> = BTreeSet::new();
             let mut disputed = None;
+            let mut read = BTreeSet::new();
             for i in self.entries_in(open, deadline) {
+                if self.repeats(i, &mut read) {
+                    continue;
+                }
                 let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                 match self.stand_down(k, ev) {
                     Some(Ok((rule, detail))) => {
+                        self.accept(i);
                         self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
                         return End::Cancelled { at };
                     }
@@ -1818,6 +1889,7 @@ impl<'p> Ev<'p> {
                     );
                     continue;
                 }
+                self.accept(i);
                 if *evidence_position != pos || dl != &format_instant(deadline) {
                     self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));
                     disputed = Some(format!("{coordinator} saw a different evidence position"));
@@ -1988,13 +2060,12 @@ impl<'p> Ev<'p> {
             at: format_instant(he),
         });
         // A stand-down received after the effect is recorded, never rewrites history.
-        let late: Vec<(u64, Instant)> = self
-            .log
-            .iter()
-            .filter(|e| e.at > he && matches!(self.stand_down(k, e.ev), Some(Ok(_))))
-            .map(|e| (e.seq, e.at))
-            .collect();
-        for (seq, at) in late {
+        let mut read = BTreeSet::new();
+        for i in self.log.partition_point(|e| e.at <= he)..self.log.len() {
+            let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
+            if self.repeats(i, &mut read) || !matches!(self.stand_down(k, ev), Some(Ok(_))) {
+                continue;
+            }
             self.ev(
                 at,
                 Some(k),
@@ -2046,6 +2117,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
         first: 0,
         last_window: None,
         vouched: Vec::new(),
+        accepted: BTreeMap::new(),
         challenges: BTreeMap::new(),
     };
     let mut cycles: Vec<CycleSummary> = Vec::new();
@@ -2103,7 +2175,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
         }
         // Ingest: positions, monotonic receive times, duplicates, future entries.
         let mut last = i64::MIN;
-        let mut seen: BTreeSet<String> = BTreeSet::new();
+        let mut seen: BTreeMap<String, usize> = BTreeMap::new();
         for (i, e) in log.iter().enumerate() {
             let at = match parse_instant(&e.at) {
                 Ok(a) => a,
@@ -2123,7 +2195,11 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             if at > now {
                 break;
             }
-            ev.raw_times.push(at);
+            // An entry earlier than the one accepted before it has no known receive time, as one
+            // without a valid time has none: it never counts in an evidence position (I0494).
+            if at >= last {
+                ev.raw_times.push(at);
+            }
             if e.seq != i as u64 {
                 ev.ev(
                     at,
@@ -2156,13 +2232,14 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             // So a repeat is not a duplicate. The earlier copy may have come before its cycle
             // opened, where nothing reads it, and dropping this one would leave the release
             // running or the call for help unheard. A health report is not counted either, and it
-            // says more when it is received later: the same words may first have come too early.
-            let repeated = !seen.insert(key);
+            // says more when it is received later: the same words may first have come too early. What a
+            // person signs for one cycle is counted by the step that reads it, see `Ev::repeats`.
+            let first = *seen.entry(key).or_insert(ev.log.len());
             let counted = !matches!(
                 e.evidence,
                 Evidence::Cancel { .. } | Evidence::Sos { .. } | Evidence::ChannelHealth { .. }
-            );
-            if repeated && counted {
+            ) && counted_by_a_step(&e.evidence).is_none();
+            if first != ev.log.len() && counted {
                 ev.ev(
                     at,
                     None,
@@ -2182,6 +2259,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                 at,
                 ev: &e.evidence,
                 report: ChannelReport::read(&e.evidence),
+                first,
             });
         }
         let mut k = 0u32;
@@ -2305,7 +2383,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             k += 1;
         }
     })();
-    ev.note_unopened_stand_downs(&cycles);
+    ev.note_unread(&cycles);
     let mut order: Vec<(usize, Event)> = ev.events.into_iter().enumerate().collect();
     order.sort_by(|a, b| a.1.at.cmp(&b.1.at).then(a.0.cmp(&b.0)));
     let events: Vec<Event> = order.into_iter().map(|(_, e)| e).collect();
@@ -2328,54 +2406,132 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
 }
 
 impl<'p> Ev<'p> {
-    /// A stand-down for a cycle that is not open stops nothing, because no cycle reads it, whether
-    /// it verifies or not (I0188). The trace says so at the time it came, or its sender could
-    /// believe that it worked. One that the trace already names (accepted, refused, after the
-    /// effect) is not named again, and a paused cycle is neither open nor closed: it waits for a
-    /// person. Like everything said on receipt it stands before what was decided in the same
-    /// second, so a trace read later only grows.
-    fn note_unopened_stand_downs(&mut self, cycles: &[CycleSummary]) {
+    /// Names, at the time it came, a statement that no step read, so that its sender does not
+    /// believe that it worked. A stand-down for a cycle that is not open stops nothing, whether it
+    /// verifies or not (I0188), and one in a paused cycle is not named: that cycle is neither open
+    /// nor closed, it waits for a person. An answer, an attestation or an acknowledgment for a cycle
+    /// that is not open yet counts for nothing, and an early one silences no copy that comes in time
+    /// (I0221). An attestation or an acknowledgment that came when the step that reads it was not
+    /// open counts for nothing either, and if its cycle is closed already the name says so (I0232).
+    /// What the trace already names (accepted, refused, after the effect) is not named again. Not
+    /// named yet (I0492): an attestation or an acknowledgment that came after its step was over, an
+    /// answer that came after its cycle closed and that no window read, and an answer after its
+    /// window that does not verify. Like everything said on receipt a name stands before what was
+    /// decided in the same second, and it says only what was true when the statement came, so a
+    /// trace read later only grows.
+    fn note_unread(&mut self, cycles: &[CycleSummary]) {
         let named: BTreeSet<u64> = self.events.iter().filter_map(|e| e.evidence).collect();
-        let unread: Vec<(Instant, u64, String, String)> = self
-            .log
-            .iter()
-            .filter(|e| !named.contains(&e.seq))
-            .filter_map(|e| {
+        let when = |t: &str| parse_instant(t).expect("the trace's own time");
+        let opened = |e: &Entry, cycle: u32| {
+            let of_it = cycles.iter().find(|c| c.cycle == cycle);
+            of_it.filter(|c| e.at >= when(&c.opened_at))
+        };
+        let closed = |e: &Entry, cycle: u32| {
+            let at = opened(e, cycle).and_then(|c| c.closed_at.as_deref());
+            at.is_some_and(|t| e.at >= when(t))
+        };
+        let unread: Vec<(usize, &str, String, String)> = (self.log.iter().enumerate())
+            .filter(|(_, e)| !named.contains(&e.seq))
+            .filter_map(|(i, e)| {
+                let what = e.ev.kind();
+                if let Some(cycle) = counted_by_a_step(e.ev) {
+                    // Only a copy accepted before this one: a later one would change what is told.
+                    let counted = self.accepted.get(&e.first).is_some_and(|&j| j < i);
+                    let (rule, said) = if opened(e, cycle).is_none() && !counted {
+                        let said = format!("{what} for cycle {cycle}, which is not open yet: nothing reads it");
+                        ("evidence.ignored.cycle_not_open", said)
+                    } else if e.first != i {
+                        let but = if counted { "counted once" } else { "it adds nothing" };
+                        let said = format!("identical to an earlier entry ({what}): {but}");
+                        ("evidence.duplicate", said)
+                    } else {
+                        let said = self.before_its_step(e)?;
+                        if closed(e, cycle) {
+                            // Its step did not open in time for it, and its cycle is over.
+                            let said = format!("{what} for cycle {cycle}, which is closed already: nothing reads it");
+                            ("evidence.ignored.cycle_not_open", said)
+                        } else {
+                            ("evidence.ignored.step_not_open", said)
+                        }
+                    };
+                    return Some((i, "ignored", rule.to_string(), said));
+                }
                 let Evidence::Cancel { cycle, .. } = e.ev else {
                     return None;
                 };
                 if let Err(code) = self.cancel_valid(*cycle, e.ev)? {
                     let said = format!("cancellation does not verify for cycle {cycle}");
-                    return Some((e.at, e.seq, format!("evidence.rejected.{code}"), said));
+                    return Some((i, "rejected", format!("evidence.rejected.{code}"), said));
                 }
-                let when = |t: &str| parse_instant(t).expect("the trace's own time");
-                let summary = cycles.iter().find(|c| c.cycle == *cycle);
-                let why = match summary {
-                    Some(c) if e.at >= when(&c.opened_at) => {
+                let why = match opened(e, *cycle) {
+                    Some(c) => {
                         let closed = when(c.closed_at.as_deref()?);
                         (e.at >= closed).then_some("is closed already")?
                     }
-                    _ => "is not open yet",
+                    None => "is not open yet",
                 };
-                Some((
-                    e.at,
-                    e.seq,
-                    "cancel.cycle_not_open".into(),
-                    format!(
-                        "the principal's signed stand-down for cycle {cycle}, which {why}: it stops nothing"
-                    ),
-                ))
+                let said = format!("the principal's signed stand-down for cycle {cycle}, which {why}: it stops nothing");
+                Some((i, "ignored", "cancel.cycle_not_open".into(), said))
             })
             .collect();
         let decided = std::mem::take(&mut self.events);
-        for (at, seq, rule, detail) in unread {
-            let kind = match rule.as_str() {
-                "cancel.cycle_not_open" => "ignored",
-                _ => "rejected",
-            };
+        for (i, kind, rule, detail) in unread {
+            let (seq, at) = (self.log[i].seq, self.log[i].at);
             self.ev(at, None, None, kind, &rule, detail, Some(seq));
         }
         self.events.extend(decided);
+    }
+
+    /// Why an attestation or an acknowledgment was not read, when the step that reads it had not
+    /// opened by the time it came (I0232): the friends asked with its nonce, or its round. Such a
+    /// statement answers a request not made yet, so only a host whose clock was behind logs one;
+    /// whether the step opens later is not known when it comes, so the name does not say. A step
+    /// reads what comes in the second it opens; an answer is read by its window, which opens with
+    /// its cycle.
+    fn before_its_step(&self, e: &Entry) -> Option<String> {
+        let when = |t: &str| parse_instant(t).expect("the trace's own time");
+        let opened = |r: &Request| match (r, e.ev) {
+            (
+                Request::Escalation {
+                    cycle,
+                    nonce,
+                    opened_at,
+                    ..
+                },
+                Evidence::Attestation {
+                    cycle: c, nonce: n, ..
+                },
+            ) => cycle == c && nonce == n && when(opened_at) <= e.at,
+            (
+                Request::Round {
+                    cycle,
+                    action,
+                    round,
+                    opened_at,
+                    ..
+                },
+                Evidence::Ack {
+                    cycle: c,
+                    action: a,
+                    round: n,
+                    ..
+                },
+            ) => cycle == c && action == a && round == n && when(opened_at) <= e.at,
+            _ => false,
+        };
+        if self.requests.iter().any(opened) {
+            return None;
+        }
+        match e.ev {
+            // Unread, it is not verified either, so the sender it claims is not repeated.
+            Evidence::Attestation { cycle, .. } => Some(format!(
+                "attestation for cycle {cycle}, which came when no friend had been asked for it: nothing reads it"
+            )),
+            Evidence::Ack { cycle, action, round, .. } => Some(format!(
+                "acknowledgment for round {round} of {action} in cycle {cycle}, which came when that round was not open: nothing reads it"
+            )),
+            _ => None,
+        }
     }
 
     /// The first schedule slot after `open` that is not before `closed`.

@@ -21,9 +21,10 @@ lang = "en"
 lead = "The plan is yours. You write it whenever you like, and until the hold ends, one signature of yours stops the whole running cycle."
 motives = ["You want the people you care about to receive what you have for them, even if you can no longer hand it over yourself.", "You do not want a dead phone or a holiday without signal to set off anything irreversible.", "You want to know exactly what will happen, not just hope that some system behaves sensibly."]
 og_alt = "The plan's author (you): writes it and can stop any cycle – A Grand Finale card picturing the made-up people the page is for: You decide who should try to reach you, how long to wait and what may…"
-og_image = "social/en/people-principal.jpg"
+og_image = "social/en/people-principal.png"
 path = "en/people/you/"
-portrait = "gen/person-principal.svg"
+photo_caption = "The plan's author calmly decides whom to trust. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-principal-detail-768.webp"
 position = [1, 7]
 readers = ["everyone"]
 steps = ["Write the plan: channels, deadlines, friends and a rule for every effect.", "Try it in the simulation, step by step.", "Answer challenges with your signature.", "Sign every change; a change without a valid signature pauses the plan and sets nothing off."]
@@ -239,20 +240,20 @@ q = "Can someone else answer a challenge for me?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-principal.svg"
+src = "img/role-principal-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
 [extra.prev]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 

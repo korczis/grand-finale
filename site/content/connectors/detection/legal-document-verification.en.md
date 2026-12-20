@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
 og_alt = "A legal document as a plan condition, never authorization – A Grand Finale card picturing the made-up people the page is for: Proposed. A power of attorney, a court decision or a guardianship order…"
-og_image = "social/en/connector-legal-document-verification.jpg"
+og_image = "social/en/connector-legal-document-verification.png"
 path = "en/connectors/detection/legal-document-verification/"
 readers = ["digital-legacy", "family-friends"]
 role = "evidence"
@@ -88,17 +88,17 @@ q = "Who makes a good reviewer?"
 body = """
 You go to collect a parcel for the woman next door, and she has given you a power of attorney. The clerk reads the paper, compares the name and looks at what exactly it covers. She rings nobody. She does not ask why your neighbour did not come herself, or whether she meant well. She judges one paper for one purpose and either nods or does not.
 
-That is just the work a reviewer would do in the [plan](/grand-finale/en/glossary/#plan). They are not a judge, an investigator or the last resort. They look at a paper somebody else has brought, and answer a question you wrote down for them beforehand.
+That is just the work a reviewer would do in the [plan](/en/glossary/#plan). They are not a judge, an investigator or the last resort. They look at a paper somebody else has brought, and answer a question you wrote down for them beforehand.
 
-The difference is in what follows the nod. At the post office you get the parcel. In the plan a single condition would be ticked off, and all the others would still have to [hold](/grand-finale/en/glossary/#hold). So in an ordinary week nothing happens and nobody carries papers about. Only one thing needs doing: keeping them valid. A name changes with a wedding, a company gets a new number, and a paper that used to fit suddenly speaks of somebody else. [A plan with an old signature on it](/grand-finale/en/actions/revise-a-plan/) ages in the same way."""
+The difference is in what follows the nod. At the post office you get the parcel. In the plan a single condition would be ticked off, and all the others would still have to [hold](/en/glossary/#hold). So in an ordinary week nothing happens and nobody carries papers about. Only one thing needs doing: keeping them valid. A name changes with a wedding, a company gets a new number, and a paper that used to fit suddenly speaks of somebody else. [A plan with an old signature on it](/en/actions/revise-a-plan/) ages in the same way."""
 id = "article-day"
 title = "Somebody else's parcel at the post office"
 
 [[extra.article.sections]]
 body = """
-Answer this in one sentence before you add the condition. "That Eva may act for the company" is a good answer, because no [friend](/grand-finale/en/glossary/#friend) can sign that. "That my brother is not in touch" is a bad one. A paper knows nothing about it, whereas [friends with their own keys](/grand-finale/en/connectors/detection/trusted-friend-attestation/) do. And if your main concern is that people with a stake should not decide alone, an [independent witness](/grand-finale/en/connectors/detection/independent-witness/) is cheaper.
+Answer this in one sentence before you add the condition. "That Eva may act for the company" is a good answer, because no [friend](/en/glossary/#friend) can sign that. "That my brother is not in touch" is a bad one. A paper knows nothing about it, whereas [friends with their own keys](/en/connectors/detection/trusted-friend-attestation/) do. And if your main concern is that people with a stake should not decide alone, an [independent witness](/en/connectors/detection/independent-witness/) is cheaper.
 
-Then ask a second time: who will be shown this paper? A bank or an authority has rules of its own and no interest in your plan. If Eva came to the counter saying "the plan allowed it", she would get nowhere. If the paper gets her through, it would have done so without the plan. So the condition is worth having only for things the plan itself holds, such as [documents for the family or the company](/grand-finale/en/connectors/release/private-document-handover/).
+Then ask a second time: who will be shown this paper? A bank or an authority has rules of its own and no interest in your plan. If Eva came to the counter saying "the plan allowed it", she would get nowhere. If the paper gets her through, it would have done so without the plan. So the condition is worth having only for things the plan itself holds, such as [documents for the family or the company](/en/connectors/release/private-document-handover/).
 
 The price is time. Neither a court nor an office hurries, and every day of waiting is paid for by somebody who has done nothing wrong: staff without wages, a supplier without money. The opposite mistake is worse still. The brother comes back and finds that somebody else has been deciding about his company."""
 id = "article-choose"
@@ -108,9 +108,9 @@ title = "What would the paper prove that people cannot?"
 body = """
 Everyone fears a forgery, yet something far more ordinary will be more common. In a folder Eva finds a power of attorney her brother once signed for the tax office. It has a stamp and a certified signature, the name and the date of birth are right. Lea is to review it. She is tired, she is on Eva's side, and she can see that the paper is genuine. She signs.
 
-But the question was not "is this genuine?". It was "is this the paper her brother wanted for this step?". A paper about taxes gives nobody a right to the company accounts. Nobody lied and nobody forged anything, and still the condition would have been met wrongly. The [hold](/grand-finale/en/rules/hold-and-stand-down/) might yet save it, but only if the brother got in touch in time.
+But the question was not "is this genuine?". It was "is this the paper her brother wanted for this step?". A paper about taxes gives nobody a right to the company accounts. Nobody lied and nobody forged anything, and still the condition would have been met wrongly. The [hold](/en/rules/hold-and-stand-down/) might yet save it, but only if the brother got in touch in time.
 
-You can tell beforehand by one thing: does Lea have it in writing what to look for? Without that she will judge whatever is put in her hand. Give her a short brief, and add a line saying that she may send a paper back without explaining. There is also a lesson for working out [what to give to whom while keeping the last word](/grand-finale/en/academy/recipient-and-control/). Eva, after all, is both the one who brings the paper and the one who receives something."""
+You can tell beforehand by one thing: does Lea have it in writing what to look for? Without that she will judge whatever is put in her hand. Give her a short brief, and add a line saying that she may send a paper back without explaining. There is also a lesson for working out [what to give to whom while keeping the last word](/en/academy/recipient-and-control/). Eva, after all, is both the one who brings the paper and the one who receives something."""
 id = "article-trouble"
 title = "A genuine paper for another question"
 
@@ -120,7 +120,7 @@ This connector is only a proposal, and not even the simulation knows documents. 
 
 Then go to the real places. At the bank, find out how to add another person to the business account. Talk to a professional about a power of attorney and about when it stops being valid. In Czechia you can start from [the list of notaries](https://www.nkcr.cz/), elsewhere ask a local notary or solicitor. This helps at once, and no plan is needed for it.
 
-Finally, see what a missing condition does. In the simulation [Tomáš's cautious plan](/grand-finale/en/simulate/cautious-policy/) shows it: one signature out of three is missing and nothing happens. A missing paper would work the same way. Ask yourself who would be standing outside at that moment, waiting, and whether you could help them in some other way. For family firms this is taken apart on the [page about a business in the family](/grand-finale/en/for/family-business/)."""
+Finally, see what a missing condition does. In the simulation [Tomáš's cautious plan](/en/simulate/cautious-policy/) shows it: one signature out of three is missing and nothing happens. A missing paper would work the same way. Ask yourself who would be standing outside at that moment, waiting, and whether you could help them in some other way. For family firms this is taken apart on the [page about a business in the family](/en/for/family-business/)."""
 id = "article-today"
 title = "A rehearsal with an old paper"
 
@@ -137,6 +137,15 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[extra.contract]
+issue = "I0325"
+state = "declined"
+text = "Not built: the owner decided so, see the issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "the owner's decision (ADR 0024): an outside document is never evidence, so it is not built"
 
 [[extra.crumbs]]
 label = "Home"

@@ -21,7 +21,7 @@ lang = "en"
 lead = "A refusal has a named reason in the trace that you can check. What arrives outside the step in which the plan waits for it stays in the log, but the trace has no line for it. In this release no message is sent."
 motives = ["When something does not work, you need to know why, so you can fix it while there is time.", "Anyone trying to fool the plan with an old or foreign answer must fail, and you must be able to see it."]
 og_alt = "Refusal explained: why a piece of evidence does not count – A Grand Finale card picturing the made-up people the page is for: When the plan refuses an answer, attestation or acknowledgment, it says…"
-og_image = "social/en/feedback-refusal-explained.jpg"
+og_image = "social/en/feedback-refusal-explained.png"
 path = "en/feedback/refusal-explained/"
 position = [9, 10]
 readers = ["everyone"]
@@ -190,28 +190,28 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [[extra.related.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

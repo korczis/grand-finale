@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Odvolání je tvoje brzda. Platí v každém kroku cyklu až do konce ochranné lhůty včetně."
 motives = ["Chceš jistotu, že tvůj jediný podpis má nad celým plánem poslední slovo.", "Vazba na číslo cyklu brání tomu, aby někdo znovu použil tvé staré odvolání a zastavil jím pozdější cyklus."]
 og_alt = "Odvolání přijato: tvůj podpis cyklus zastaví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do…"
-og_image = "social/cs/activity-stand-down-received.jpg"
+og_image = "social/cs/activity-stand-down-received.png"
 path = "udalosti/odvolani-prijato/"
 position = [11, 12]
 readers = ["everyone"]
@@ -247,7 +247,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

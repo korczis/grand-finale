@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Nejběžnější akce celého plánu: dostaneš výzvu, odpovíš na ni a cyklus se v klidu uzavře."
 motives = ["Chceš, aby plán věděl, že je všechno v pořádku, a nikoho zbytečně nezneklidňoval.", "Pravidelná odpověď je nejlevnější pojistka: pár vteřin práce a celý cyklus je uzavřený."]
 og_alt = "Potvrdit výzvu: vědomě říct, že jsi v pořádku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto…"
-og_image = "social/cs/actions-confirm-check-in.jpg"
+og_image = "social/cs/actions-confirm-check-in.png"
 path = "akce/potvrdit-vyzvu/"
 position = [1, 10]
 readers = ["everyone"]
@@ -123,7 +123,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

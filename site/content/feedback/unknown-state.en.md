@@ -21,7 +21,7 @@ lang = "en"
 lead = "An unknown state never means that something happened to you. It only means the plan lacks the evidence to go on. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["A carrier outage or a flat phone must never look like your silence.", "You want the plan to admit what it does not know rather than fill in the gaps."]
 og_alt = "Unknown state: the plan does not know, so it stops – A Grand Finale card picturing the made-up people the page is for: When the plan cannot verify that your channels worked for the whole window, your…"
-og_image = "social/en/feedback-unknown-state.jpg"
+og_image = "social/en/feedback-unknown-state.png"
 path = "en/feedback/unknown-state/"
 position = [4, 10]
 readers = ["everyone"]
@@ -131,21 +131,21 @@ title = "People and roles"
 [[extra.related.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [[extra.related.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

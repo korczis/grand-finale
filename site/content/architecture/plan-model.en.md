@@ -14,7 +14,7 @@ id = "plan-model"
 kind = "architecture"
 lang = "en"
 og_alt = "What you declare, what is inferred and what the runtime enforces – A Grand Finale card picturing the made-up people the page is for: One versioned plan model: declared intent, inferred capabilities…"
-og_image = "social/en/architecture-plan-model.jpg"
+og_image = "social/en/architecture-plan-model.png"
 path = "en/architecture/plan-model/"
 question = "Who decides: the form, the graph or the runtime?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -122,12 +122,12 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 +++
-**Declared** are identity and keys, [channels](/grand-finale/en/glossary/#channel), the [schedule](/grand-finale/en/glossary/#schedule), deadlines, Rhai rules, recipients, [action](/grand-finale/en/glossary/#action) permissions, thresholds and coordination. They are fields of the `grand-finale.plan/v1` document; an [unknown](/grand-finale/en/glossary/#unknown) field is refused.
+**Declared** are identity and keys, [channels](/en/glossary/#channel), the [schedule](/en/glossary/#schedule), deadlines, Rhai rules, recipients, [action](/en/glossary/#action) permissions, thresholds and coordination. They are fields of the `grand-finale.plan/v1` document; an [unknown](/en/glossary/#unknown) field is refused.
 
-**Inferred** are the node order (Kahn's topological order from AlgoGlyph), required capabilities, implicit [pauses](/grand-finale/en/glossary/#pause) for unhandled `unknown`, the number of paths to an action and unreachable nodes. The editor shows them; the [validator](/grand-finale/en/glossary/#validator) computes them.
+**Inferred** are the node order (Kahn's topological order from AlgoGlyph), required capabilities, implicit [pauses](/en/glossary/#pause) for unhandled `unknown`, the number of paths to an action and unreachable nodes. The editor shows them; the [validator](/en/glossary/#validator) computes them.
 
 **Generated** are the JSON schemas, the node palette, diagrams, capability tables and this site. `cargo xtask gen` writes them and CI refuses stale output.
 
-**Enforced** are structure, references, bounds, [invariant S1](/grand-finale/en/glossary/#invariants), the [revision](/grand-finale/en/glossary/#plan-revision) signature and, at runtime, invariant R1, evidence verification and the bounds of [policy](/grand-finale/en/glossary/#policy) answers. The user interface is never the authority boundary.
+**Enforced** are structure, references, bounds, [invariant S1](/en/glossary/#invariants), the [revision](/en/glossary/#plan-revision) signature and, at runtime, invariant R1, evidence verification and the bounds of [policy](/en/glossary/#policy) answers. The user interface is never the authority boundary.
 
-The [plan digest](/grand-finale/en/glossary/#plan-digest) is SHA-256 over [GF-CJ1 canonical JSON](/grand-finale/en/glossary/#canonical-json) (an integers-only RFC 8785 profile) without `authorization` and without the editor layout `ui`.
+The [plan digest](/en/glossary/#plan-digest) is SHA-256 over [GF-CJ1 canonical JSON](/en/glossary/#canonical-json) (an integers-only RFC 8785 profile) without `authorization` and without the editor layout `ui`.

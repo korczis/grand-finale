@@ -14,7 +14,7 @@ id = "plan-model"
 kind = "architecture"
 lang = "cs"
 og_alt = "Co deklaruješ, co se odvodí a co vynucuje běh – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jeden verzovaný model plánu: deklarované záměry, odvozené schopnosti a cesty…"
-og_image = "social/cs/architecture-plan-model.jpg"
+og_image = "social/cs/architecture-plan-model.png"
 path = "architektura/model-planu/"
 question = "Kdo rozhoduje: formulář, graf, nebo runtime?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -122,12 +122,12 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 +++
-**Deklarované** jsou identita a klíče, [kanály](/grand-finale/slovnik/#channel), [plán](/grand-finale/slovnik/#plan), lhůty, pravidla v Rhai, příjemci, oprávnění akcí, prahy a koordinace. Jsou to pole dokumentu `grand-finale.plan/v1`; [neznámé](/grand-finale/slovnik/#unknown) pole se odmítne.
+**Deklarované** jsou identita a klíče, [kanály](/slovnik/#channel), [plán](/slovnik/#plan), lhůty, pravidla v Rhai, příjemci, oprávnění akcí, prahy a koordinace. Jsou to pole dokumentu `grand-finale.plan/v1`; [neznámé](/slovnik/#unknown) pole se odmítne.
 
-**Odvozené** jsou pořadí uzlů (Kahnovo topologické řazení z AlgoGlyphu), potřebné schopnosti, implicitní [pauzy](/grand-finale/slovnik/#pause) pro neobsloužené `unknown`, počet cest k akci a nedosažitelné uzly. Editor je ukazuje, [validátor](/grand-finale/slovnik/#validator) je počítá.
+**Odvozené** jsou pořadí uzlů (Kahnovo topologické řazení z AlgoGlyphu), potřebné schopnosti, implicitní [pauzy](/slovnik/#pause) pro neobsloužené `unknown`, počet cest k akci a nedosažitelné uzly. Editor je ukazuje, [validátor](/slovnik/#validator) je počítá.
 
 **Generované** jsou schémata JSON, paleta uzlů, diagramy, tabulky schopností a tento web. Generuje je `cargo xtask gen` a CI odmítne zastaralý výstup.
 
-**Vynucované** jsou struktura, odkazy, meze, [invariant S1](/grand-finale/slovnik/#invariants), podpis [revize](/grand-finale/slovnik/#plan-revision) a za běhu invariant R1, ověření důkazů a meze odpovědí [politik](/grand-finale/slovnik/#policy). Uživatelské rozhraní nikdy není hranicí oprávnění.
+**Vynucované** jsou struktura, odkazy, meze, [invariant S1](/slovnik/#invariants), podpis [revize](/slovnik/#plan-revision) a za běhu invariant R1, ověření důkazů a meze odpovědí [politik](/slovnik/#policy). Uživatelské rozhraní nikdy není hranicí oprávnění.
 
-[Otisk plánu](/grand-finale/slovnik/#plan-digest) je SHA-256 nad [kanonickým JSON GF-CJ1](/grand-finale/slovnik/#canonical-json) (profil RFC 8785 jen s celými čísly) bez `authorization` a bez rozložení editoru `ui`.
+[Otisk plánu](/slovnik/#plan-digest) je SHA-256 nad [kanonickým JSON GF-CJ1](/slovnik/#canonical-json) (profil RFC 8785 jen s celými čísly) bez `authorization` a bez rozložení editoru `ui`.

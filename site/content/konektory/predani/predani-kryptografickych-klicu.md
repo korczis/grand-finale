@@ -20,7 +20,7 @@ kind = "connector"
 lang = "cs"
 lead = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 og_alt = "Předání PGP a kryptografických klíčů nástupci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému…"
-og_image = "social/cs/connector-crypto-key-handover.jpg"
+og_image = "social/cs/connector-crypto-key-handover.png"
 path = "konektory/predani/predani-kryptografickych-klicu/"
 readers = ["digital-legacy"]
 reversibility = "irreversible"
@@ -82,12 +82,12 @@ a = "Ne. Seed ani klíč peněženky do balíčku nedávej a nikomu neposílej a
 q = "Platí to i pro klíče ke kryptoměnám?"
 
 [[extra.article.questions]]
-a = "Ano, a má mít možnost odmítnout. Spolu s obsahem na ni přejde starost o lidi, kteří jsou v něm. Musí taky opatrovat [vlastní klíč](/grand-finale/akce/zaregistrovat-klic/), jinak si nic neotevře. Co role obnáší, si přečtěte na stránce o [příjemci](/grand-finale/lide/prijemce/)."
+a = "Ano, a má mít možnost odmítnout. Spolu s obsahem na ni přejde starost o lidi, kteří jsou v něm. Musí taky opatrovat [vlastní klíč](/akce/zaregistrovat-klic/), jinak si nic neotevře. Co role obnáší, si přečtěte na stránce o [příjemci](/lide/prijemce/)."
 q = "Má Jana vědět, že archiv jednou může dostat?"
 
 [[extra.article.sections]]
 body = """
-Marek ukládá zprávu od zdroje a program se zeptá, pro koho ji má zašifrovat. Dosud volil jen sebe. Když k tomu přidá klíč editorky Jany, jeho den se nijak nezmění. Jana nic nevidí, protože soubor leží u něj na disku. Jedno si ale pohlídej: OpenPGP do souboru běžně zapíše, pro které klíče je zamčený, takže kdo získá Markův disk, může poznat i Janu. Kdyby ho ale jednou dostala, otevře ho vlastním klíčem a ten Markův vůbec nepotřebuje. Takhle má fungovat i [šifrovaný archiv](/grand-finale/konektory/predani/sifrovany-archiv/).
+Marek ukládá zprávu od zdroje a program se zeptá, pro koho ji má zašifrovat. Dosud volil jen sebe. Když k tomu přidá klíč editorky Jany, jeho den se nijak nezmění. Jana nic nevidí, protože soubor leží u něj na disku. Jedno si ale pohlídej: OpenPGP do souboru běžně zapíše, pro které klíče je zamčený, takže kdo získá Markův disk, může poznat i Janu. Kdyby ho ale jednou dostala, otevře ho vlastním klíčem a ten Markův vůbec nepotřebuje. Takhle má fungovat i [šifrovaný archiv](/konektory/predani/sifrovany-archiv/).
 
 Zbývá to, co vzniklo dřív. Starou poštu zamkl Marek jen pro sebe. Může ji po kouskách otevřít a zamknout znovu pro oba. Přitom zjistí, že řadu zpráv nemá proč schovávat. Co smaže dnes, nemusí nikdo hlídat ani předávat.
 
@@ -101,7 +101,7 @@ Zeptej se, co má ten druhý s klíčem dělat. Pokud má číst, co už existuj
 
 Předat klíč dává smysl jen tam, kde nejde ani jedno. I tehdy dej co nejmíň. OpenPGP umí oddělit podklíč pro šifrování od podklíče pro podpisy. S tím prvním přečte Jana archiv, ale nepodepíše se jako Marek.
 
-Cena je v obou případech jiná. Dva zámky stojí trochu práce u každého souboru a Jana musí svůj klíč opravdu opatrovat. Předaný klíč nestojí skoro nic dnes a všechno potom, protože otevře i to, na co jsi zapomněl. Jestli k němu patří další věci, třeba přístup do archivu a návod, hodí se spíš [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/)."""
+Cena je v obou případech jiná. Dva zámky stojí trochu práce u každého souboru a Jana musí svůj klíč opravdu opatrovat. Předaný klíč nestojí skoro nic dnes a všechno potom, protože otevře i to, na co jsi zapomněl. Jestli k němu patří další věci, třeba přístup do archivu a návod, hodí se spíš [balíček pro obnovu](/konektory/predani/balicek-pro-obnovu/)."""
 id = "article-choose"
 title = "Číst minulost, nebo podepisovat budoucnost?"
 
@@ -111,7 +111,7 @@ Jana balíček otevře, načte Markův klíč a program se zeptá na heslo. Mare
 
 Odhalí to jen zkouška. Vytvoř cvičný klíč, který nic nechrání, zamkni ho pro Janu a ať s ním otevře jeden soubor. U toho pravého si totéž vyzkoušej sám na svém počítači.
 
-Lidé se mýlí i v tom, co dokáže [odvolání](/grand-finale/slovnik/#stand-down). Řekne ostatním, ať klíč dál nepoužívají. Staré zprávy ale nezamkne: kdo má kopii, čte je pořád. Přečtené jméno zdroje už nikdo nesmaže. Nejvíc tím riskují ti, kdo psali Markovi a o Janě nikdy neslyšeli. Dokud může, má se jich zeptat on. Co redakce zdrojům dluží, musí posoudit její právník, ne [plán](/grand-finale/slovnik/#plan). Víc o tom říká stránka pro [novináře](/grand-finale/pro-koho/novinari/)."""
+Lidé se mýlí i v tom, co dokáže [odvolání](/slovnik/#stand-down). Řekne ostatním, ať klíč dál nepoužívají. Staré zprávy ale nezamkne: kdo má kopii, čte je pořád. Přečtené jméno zdroje už nikdo nesmaže. Nejvíc tím riskují ti, kdo psali Markovi a o Janě nikdy neslyšeli. Dokud může, má se jich zeptat on. Co redakce zdrojům dluží, musí posoudit její právník, ne [plán](/slovnik/#plan). Víc o tom říká stránka pro [novináře](/pro-koho/novinari/)."""
 id = "article-trouble"
 title = "Klíč je na místě a chce heslo"
 
@@ -121,7 +121,7 @@ Vezmi fotku, na které nezáleží, a zašifruj ji pro sebe i pro člověka, kte
 
 Pak si vytvoř odvolací certifikát a ulož ho zvlášť. Nic s ním nejde přečíst, ale kdo ho najde, může tvůj klíč prohlásit za neplatný. Nenechávej ho proto v poštovní schránce.
 
-Do plánu žádný klíč nedávej. Tahle verze jen simuluje s vymyšleným dokumentem a [šifrování pro příjemce](/grand-finale/funkce/sifrovany-balik/) je zatím návrh. Přesto si pusť [Petřin návrat](/grand-finale/simulace/predani-duverneho-balicku/). [Přátelé](/grand-finale/slovnik/#friend) podepsali, servery se shodly a běžela lhůta 24 hodin. Petra se ozvala po 11 hodinách a její podpis všechno zastavil. U klíče je to opravdu poslední chvíle, kdy tvoje slovo něco změní. O tom, jak dlouhé čekání by stačilo tobě, rozhodni u nastavení [ochranné lhůty](/grand-finale/funkce/eskalace-a-ochranna-lhuta/)."""
+Do plánu žádný klíč nedávej. Tahle verze jen simuluje s vymyšleným dokumentem a [šifrování pro příjemce](/funkce/sifrovany-balik/) je zatím návrh. Přesto si pusť [Petřin návrat](/simulace/predani-duverneho-balicku/). [Přátelé](/slovnik/#friend) podepsali, servery se shodly a běžela lhůta 24 hodin. Petra se ozvala po 11 hodinách a její podpis všechno zastavil. U klíče je to opravdu poslední chvíle, kdy tvoje slovo něco změní. O tom, jak dlouhé čekání by stačilo tobě, rozhodni u nastavení [ochranné lhůty](/funkce/eskalace-a-ochranna-lhuta/)."""
 id = "article-today"
 title = "Jeden soubor, dva klíče"
 
@@ -131,6 +131,19 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[extra.contract]
+issue = "I0362"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

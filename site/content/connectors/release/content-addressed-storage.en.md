@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 og_alt = "Publishing to IPFS-like storage, where nothing can be deleted – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes prepared content to storage addressed by…"
-og_image = "social/en/connector-content-addressed-storage.jpg"
+og_image = "social/en/connector-content-addressed-storage.png"
 path = "en/connectors/release/content-addressed-storage/"
 readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
@@ -91,17 +91,17 @@ An ordinary link says where a thing lies. An address in a network such as IPFS s
 
 In an ordinary week there is another side to it. Say Lea finds a typing error in the name of a village in the finished report. On a website she would mend it in a moment. Here the correction makes different content, and so a different address. The old version stays wherever it has got to. A garbled name can be lived with. A witness's name left in by mistake is worse, above all for the witness.
 
-The yardstick that follows is plain. What belongs here is a text you would have carved in stone in front of the house of everyone it speaks of. A report on rights abuses seldom passes it whole. A summary often does, the testimonies do not. What part of sensitive material may go out in an ordinary place is examined by [the public evidence archive](/grand-finale/en/connectors/release/public-evidence-archive/)."""
+The yardstick that follows is plain. What belongs here is a text you would have carved in stone in front of the house of everyone it speaks of. A report on rights abuses seldom passes it whole. A summary often does, the testimonies do not. What part of sensitive material may go out in an ordinary place is examined by [the public evidence archive](/en/connectors/release/public-evidence-archive/)."""
 id = "article-day"
 title = "A typing error that stays for good"
 
 [[extra.article.sections]]
 body = """
-Files disappear for two reasons. Either nobody looks after them, or somebody wants them gone. For the first, this network is needlessly hard. Two copies that are kept up by two different people will do, or [storage with links that expire](/grand-finale/en/connectors/release/object-storage-delivery/). There access ends when it should.
+Files disappear for two reasons. Either nobody looks after them, or somebody wants them gone. For the first, this network is needlessly hard. Two copies that are kept up by two different people will do, or [storage with links that expire](/en/connectors/release/object-storage-delivery/). There access ends when it should.
 
 Only when you can name who would have a site switched off does an address made from the content begin to make sense. You gain independence from any one hosting. You pay with the ability to take anything down, and not only your own. The people in your text, too, lose the chance to ask for deletion from someone who can really do it. Have you asked them?
 
-If you want to protect content rather than spread it, you are looking for the very opposite: [an encrypted archive for named recipients](/grand-finale/en/connectors/release/encrypted-archive/). And if you are in two minds, stay with the private way. From there you can always move on to the public one, never the other way round."""
+If you want to protect content rather than spread it, you are looking for the very opposite: [an encrypted archive for named recipients](/en/connectors/release/encrypted-archive/). And if you are in two minds, stay with the private way. From there you can always move on to the public one, never the other way round."""
 id = "article-choose"
 title = "Are you afraid of neglect or of a switch?"
 
@@ -109,19 +109,19 @@ title = "Are you afraid of neglect or of a switch?"
 body = """
 The cleverest idea tends to be the worst one here. Lea knows that she must not upload the open report in advance. But what about uploading it encrypted and giving out the key later? The network would be ready and nobody could read a thing.
 
-Yet an encrypted file is out there too. Anyone can store it and wait. One day the key leaks, a flaw turns up in the program, or the password proves to have been weak. On that day the report opens without a [plan](/grand-finale/en/glossary/#plan), without [friends](/grand-finale/en/glossary/#friend) and without [the chance to stop everything](/grand-finale/en/topics/when-you-can-stop-it/). The surest protection for an unpublished file is still that strangers do not have it at all.
+Yet an encrypted file is out there too. Anyone can store it and wait. One day the key leaks, a flaw turns up in the program, or the password proves to have been weak. On that day the report opens without a [plan](/en/glossary/#plan), without [friends](/en/glossary/#friend) and without [the chance to stop everything](/en/topics/when-you-can-stop-it/). The surest protection for an unpublished file is still that strangers do not have it at all.
 
-The opposite surprise awaits those who count on eternity. Uploading is not keeping. Somebody has to [hold](/grand-finale/en/glossary/#hold) a copy, or "pin" it, as IPFS puts it. If a single paid service holds it and the card expires, it may happen that nobody offers the file any more, although the address is still valid. In the worst case only those it was written against will have it. You can tell only if you now and then fetch it from somewhere other than where you keep it yourself."""
+The opposite surprise awaits those who count on eternity. Uploading is not keeping. Somebody has to [hold](/en/glossary/#hold) a copy, or "pin" it, as IPFS puts it. If a single paid service holds it and the card expires, it may happen that nobody offers the file any more, although the address is still valid. In the worst case only those it was written against will have it. You can tell only if you now and then fetch it from somewhere other than where you keep it yourself."""
 id = "article-trouble"
 title = "Encrypted, so surely it does no harm"
 
 [[extra.article.sections]]
 body = """
-Today the plan uploads nothing to any such network, and the simulation lacks that step. What it does show you is [the stop when the nodes do not agree](/grand-finale/en/simulate/no-node-agreement/). Notice that a machine left alone must not decide. [The consent of several independent nodes](/grand-finale/en/rules/node-agreement/) is just what you would want before a step that cannot be undone. But beware: if an operator held both the readable content and the right to upload, they could get round that whole safeguard alone. Only [handing over an encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is meant to prevent that, and it is still a proposal.
+Today the plan uploads nothing to any such network, and the simulation lacks that step. What it does show you is [the stop when the nodes do not agree](/en/simulate/no-node-agreement/). Notice that a machine left alone must not decide. [The consent of several independent nodes](/en/rules/node-agreement/) is just what you would want before a step that cannot be undone. But beware: if an operator held both the readable content and the right to upload, they could get round that whole safeguard alone. Only [handing over an encrypted bundle](/en/features/encrypted-bundle/) is meant to prevent that, and it is still a proposal.
 
 Get to know the network with something that does not matter. Take a picture without people and without location data, upload it, switch your computer off and ask a friend to fetch it. You will see whether anybody else held a copy. Then change some small thing in the picture and upload it again. You have two addresses and can take back neither.
 
-Leave the real report off the network for now. Compute its fingerprint, give that to a lawyer and have them note the date beside it. Later it can support your claim that the text already existed in that form, and you have shown it to nobody. What the plan can and cannot do where the network is unsure is described on the page about [places where connections fail](/grand-finale/en/for/conflict-zones/)."""
+Leave the real report off the network for now. Compute its fingerprint, give that to a lawyer and have them note the date beside it. Later it can support your claim that the text already existed in that form, and you have shown it to nobody. What the plan can and cannot do where the network is unsure is described on the page about [places where connections fail](/en/for/conflict-zones/)."""
 id = "article-today"
 title = "A postcard instead of evidence"
 
@@ -138,6 +138,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

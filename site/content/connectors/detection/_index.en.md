@@ -12,7 +12,7 @@ kind = "connectors-detection"
 lang = "en"
 nav_name = "Input connectors"
 og_alt = "Detection connectors – A Grand Finale card picturing the made-up people the page is for: How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What…"
-og_image = "social/en/page-connectors_detection.jpg"
+og_image = "social/en/page-connectors_detection.png"
 path = "en/connectors/detection/"
 readers = ["everyone"]
 title_tag = "Detection connectors · Grand Finale"
@@ -102,40 +102,40 @@ path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.article.questions]]
-a = "No, in the sample plans one valid answer by any of them is enough. You can set a plan more strictly, so that it wants two [confirmations](/grand-finale/en/glossary/#confirmation). But bear in mind that then one broken way will spoil even an honest answer. We do not recommend it to begin with."
+a = "No, in the sample plans one valid answer by any of them is enough. You can set a plan more strictly, so that it wants two [confirmations](/en/glossary/#confirmation). But bear in mind that then one broken way will spoil even an honest answer. We do not recommend it to begin with."
 q = "Do I have to answer by every way the plan asked?"
 
 [[extra.article.questions]]
-a = "As long as they have it unlocked, they can copy the code and the plan will believe you answered. They can even stop a handover that is waiting. Tell your friends, block the SIM and the mailbox, and [register a new key](/grand-finale/en/actions/register-a-key/) in a new version of the plan as soon as you can."
+a = "As long as they have it unlocked, they can copy the code and the plan will believe you answered. They can even stop a handover that is waiting. Tell your friends, block the SIM and the mailbox, and [register a new key](/en/actions/register-a-key/) in a new version of the plan as soon as you can."
 q = "What if somebody takes my phone?"
 
 [[extra.article.questions]]
-a = "It cannot. It only sees that the code or the signature fits. What it can withstand and what it cannot is described in the [threat model](/grand-finale/en/architecture/threat-model/). If you face something like that, an arrangement with a person who knows your voice and what to ask is stronger."
+a = "It cannot. It only sees that the code or the signature fits. What it can withstand and what it cannot is described in the [threat model](/en/architecture/threat-model/). If you face something like that, an arrangement with a person who knows your voice and what to ask is stronger."
 q = "Can the plan tell that somebody is forcing me to answer?"
 
 [[extra.article.questions]]
-a = "Because your computer can be online without you. The rule that [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/) also protects you: the plan has no need to look at what you do all day. One answer given on purpose is all it wants."
+a = "Because your computer can be online without you. The rule that [activity is not a confirmation](/en/rules/activity-is-not-confirmation/) also protects you: the plan has no need to look at what you do all day. One answer given on purpose is all it wants."
 q = "Why is being online not enough?"
 
 [[extra.article.sections]]
 body = """
-You have probably come here asking how you will check in with the [plan](/grand-finale/en/glossary/#plan). That is only half of it. The other half is: **who will show that the way to me worked when I do not answer?** Without it every silence is just a blank, and the plan may conclude nothing from it.
+You have probably come here asking how you will check in with the [plan](/en/glossary/#plan). That is only half of it. The other half is: **who will show that the way to me worked when I do not answer?** Without it every silence is just a blank, and the plan may conclude nothing from it.
 
-Think of a doorbell. When nobody opens, the people may be out, or the bell may be broken. From the street it looks the same. The usual reaction is to buy a better bell. Here you also need somebody who tries it regularly. That is why, next to e-mail and signatures, the detection connectors include [a monitor that tests the mail and the gateways](/grand-finale/en/connectors/detection/provider-health-observer/).
+Think of a doorbell. When nobody opens, the people may be out, or the bell may be broken. From the street it looks the same. The usual reaction is to buy a better bell. Here you also need somebody who tries it regularly. That is why, next to e-mail and signatures, the detection connectors include [a monitor that tests the mail and the gateways](/en/connectors/detection/provider-health-observer/).
 
-So you are choosing three things together: your voice, a watch over the way, and people who step in when the voice is missing. None of them can replace another. The monitor does not know you, a [friend](/grand-finale/en/glossary/#friend) does not know the state of a gateway, and a signature says nothing about a day when you did not sign. Only together do they make [a silence that may be counted](/grand-finale/en/rules/unknown-is-not-silence/)."""
+So you are choosing three things together: your voice, a watch over the way, and people who step in when the voice is missing. None of them can replace another. The monitor does not know you, a [friend](/en/glossary/#friend) does not know the state of a gateway, and a signature says nothing about a day when you did not sign. Only together do they make [a silence that may be counted](/en/rules/unknown-is-not-silence/)."""
 id = "article-why"
 title = "Two questions instead of one"
 
 [[extra.article.sections]]
 body = """
-**You copy a code.** A code proves that somebody read the message. That it was you is proved only as well as you guard the mailbox or the phone. [The code from an e-mail](/grand-finale/en/connectors/detection/email-check-in/) suits a person who sits by their mail. [The code from a text](/grand-finale/en/connectors/detection/sms-check-in/) suits one who is out and about and has data only now and then.
+**You copy a code.** A code proves that somebody read the message. That it was you is proved only as well as you guard the mailbox or the phone. [The code from an e-mail](/en/connectors/detection/email-check-in/) suits a person who sits by their mail. [The code from a text](/en/connectors/detection/sms-check-in/) suits one who is out and about and has data only now and then.
 
-**You sign with a key.** A signature proves that you [hold](/grand-finale/en/glossary/#hold) the key, and it does not matter which way the answer travels. Of this whole group the simulation answers in just one manner today, with [a signed commit in Git](/grand-finale/en/connectors/detection/signed-git-commit/). A blockchain wallet is only documented: the simulation uses it to show that an ordinary payment confirms nothing.
+**You sign with a key.** A signature proves that you [hold](/en/glossary/#hold) the key, and it does not matter which way the answer travels. Of this whole group the simulation answers in just one manner today, with [a signed commit in Git](/en/connectors/detection/signed-git-commit/). A blockchain wallet is only documented: the simulation uses it to show that an ordinary payment confirms nothing.
 
-**Others sign.** [Friends with keys of their own](/grand-finale/en/connectors/detection/trusted-friend-attestation/) say whether they reached you. [An independent witness](/grand-finale/en/connectors/detection/independent-witness/) should also be someone who gains nothing from the plan. In today's simulation, though, they sign just like any other friend and nobody checks their independence.
+**Others sign.** [Friends with keys of their own](/en/connectors/detection/trusted-friend-attestation/) say whether they reached you. [An independent witness](/en/connectors/detection/independent-witness/) should also be someone who gains nothing from the plan. In today's simulation, though, they sign just like any other friend and nobody checks their independence.
 
-**Machines watch.** [The window observer](/grand-finale/en/connectors/detection/check-in-window-observer/) decides whether an answer came in time, late, or whether it cannot be told. [Independent servers](/grand-finale/en/connectors/detection/distributed-node-agreement/) then check that they all see the same records. They say nothing about you. And [a regular signal from a device](/grand-finale/en/connectors/detection/scheduled-heartbeat/) is here mostly as a warning, for it reports only that the device is running.
+**Machines watch.** [The window observer](/en/connectors/detection/check-in-window-observer/) decides whether an answer came in time, late, or whether it cannot be told. [Independent servers](/en/connectors/detection/distributed-node-agreement/) then check that they all see the same records. They say nothing about you. And [a regular signal from a device](/en/connectors/detection/scheduled-heartbeat/) is here mostly as a warning, for it reports only that the device is running.
 
 The rest is **a mere proposal and not in the simulation at all**: phone notifications, Telegram, Matrix, Slack and Discord, passkeys, PGP signatures, both kinds of webhook, and documents from a court or a registry office. Take them as an answer to where this may be heading, not as an offer."""
 id = "article-choose"
@@ -147,7 +147,7 @@ E-mail and SMS look like a good pair. They are two networks, two companies and t
 
 Each further way adds more than comfort, it also adds a door. In all the sample plans a single valid answer by any way is enough. Whoever gets into the weakest of them can answer for you and silence the whole plan. So add ways you really guard. Three half-forgotten mailboxes are worse than one you live in. A signature alone does not cure this: as long as a code will also do, whoever reads the message gets in.
 
-Next, set how many ways must verifiably work. For Jana it is two of three ways, for Klára in the mountains one of two ways is enough, and Mai has only one. A stricter setting means more [pauses](/grand-finale/en/glossary/#pause) and fewer mistakes. A milder one means the opposite. Which is worse for you will show in [the run where a gateway fails](/grand-finale/en/simulate/contact-outage/).
+Next, set how many ways must verifiably work. For Jana it is two of three ways, for Klára in the mountains one of two ways is enough, and Mai has only one. A stricter setting means more [pauses](/en/glossary/#pause) and fewer mistakes. A milder one means the opposite. Which is worse for you will show in [the run where a gateway fails](/en/simulate/contact-outage/).
 
 Take the same care with people. A couple who tell each other everything are two signatures but one source. A sister and a colleague who hardly know each other are better. In the same way, three servers with one company go down together. The number is reassuring, but what matters is what they have in common."""
 id = "article-together"
@@ -157,23 +157,23 @@ title = "Two ways in one pocket"
 body = """
 The usual mistake is to choose by a good day. At your desk a signature is child's play and work mail is the fastest way. But the plan will need you most when you are not at that desk. The work mailbox goes when the job goes, and the key stays in a locked office. Ask which of these you could manage ill, on a borrowed phone and without a charger.
 
-The second mistake is to trust green marks. A "sent" notice, two ticks by a text or an opened link are not your voice. Machines can produce them alone, as you can see in the run where [automatic tools work in place of Tomáš](/grand-finale/en/use-cases/activity-is-not-proof/). The monitor of the ways does not know everything either. It can tell that a gateway was working. It cannot tell spam, a muted ringer or a phone in a drawer.
+The second mistake is to trust green marks. A "sent" notice, two ticks by a text or an opened link are not your voice. Machines can produce them alone, as you can see in the run where [automatic tools work in place of Tomáš](/en/use-cases/activity-is-not-proof/). The monitor of the ways does not know everything either. It can tell that a gateway was working. It cannot tell spam, a muted ringer or a phone in a drawer.
 
 A provider's page that says "all systems normal" helps even less. It speaks for the whole service, not for your mailbox. So a test should travel as nearly as possible the way the plan asks. And since a monitor can fall silent too, it needs watching as well: when its report is missing, that is taken as uncertainty, not as good news.
 
 The third mistake is more likely to be somebody else's doing. Once people know you answer with a code, anyone can pose as the plan. A message is not genuine just because it asks for a code. Do not follow the link in it. If something seems odd, say it came on an unusual day, open the plan yourself the way you always do and see whether it really asked. The plan never wants your password, your payment card or a code from your bank.
 
-And the last one: a plan with no monitors at all feels calm, because it bothers nobody. In truth every silence of yours ends in an [unknown state](/grand-finale/en/feedback/unknown-state/) and your friends learn nothing."""
+And the last one: a plan with no monitors at all feels calm, because it bothers nobody. In truth every silence of yours ends in an [unknown state](/en/feedback/unknown-state/) and your friends learn nothing."""
 id = "article-trouble"
 title = "You are choosing for your worst week"
 
 [[extra.article.sections]]
 body = """
-All of this is still a simulation, so nobody will send you a real check-in. But you can test yourself. Ask a friend to send you one word some time in the coming days, by the way you picked, without saying when. Your part is to copy it back. You will see how long it takes you to notice. That tells you how long a [window](/grand-finale/en/glossary/#window) you need, better than any table could. Try it in a week when you are travelling, too.
+All of this is still a simulation, so nobody will send you a real check-in. But you can test yourself. Ask a friend to send you one word some time in the coming days, by the way you picked, without saying when. Your part is to copy it back. You will see how long it takes you to notice. That tells you how long a [window](/en/glossary/#window) you need, better than any table could. Try it in a week when you are travelling, too.
 
-Try the other half in the same spirit. Ask the people you would write into the plan what they would do if you did not pick up. If all they can think of is ringing again, you still need somebody who can call round. Ask the most reliable one in particular who would stand in for them on holiday. What exactly the plan will want from them you can go through together in the lesson on [people you trust](/grand-finale/en/academy/trusted-people/).
+Try the other half in the same spirit. Ask the people you would write into the plan what they would do if you did not pick up. If all they can think of is ringing again, you still need somebody who can call round. Ask the most reliable one in particular who would stand in for them on holiday. What exactly the plan will want from them you can go through together in the lesson on [people you trust](/en/academy/trusted-people/).
 
-If you want to understand what happens to an answer afterwards, all the checks are listed under [evidence verification](/grand-finale/en/features/evidence-verification/). Once you have both the ways and the people, it makes sense to think about what should go to whom. That is the business of the [other family of connectors](/grand-finale/en/connectors/release/)."""
+If you want to understand what happens to an answer afterwards, all the checks are listed under [evidence verification](/en/features/evidence-verification/). Once you have both the ways and the people, it makes sense to think about what should go to whom. That is the business of the [other family of connectors](/en/connectors/release/)."""
 id = "article-start"
 title = "A test on an ordinary Tuesday"
 

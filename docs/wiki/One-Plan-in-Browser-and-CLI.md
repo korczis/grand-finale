@@ -7,8 +7,8 @@ synthetic data; nothing is sent.
 
 ## In the browser
 
-1. Open [her story](https://korczis.github.io/grand-finale/en/for/away-for-a-while/)
-   ([Czech](https://korczis.github.io/grand-finale/pro-koho/na-cas-mimo-kontakt/)) and choose the
+1. Open [her story](https://ifever.dev/en/for/away-for-a-while/)
+   ([Czech](https://ifever.dev/pro-koho/na-cas-mimo-kontakt/)) and choose the
    button that opens her plan in the editor.
 2. Find the step *friends* and change the time they have from `3d` to `5d`.
 3. Read **What your plan will do**. The sentence about her people now says they have 5 days, and
@@ -52,8 +52,8 @@ something else than the 5 days, both digests differ from this table and still eq
 
 ## The second person: a motorcycle ride
 
-[Jonas](https://korczis.github.io/grand-finale/en/for/motorcycle-riders/)
-([Czech](https://korczis.github.io/grand-finale/pro-koho/motorkari/)), also a made-up character,
+[Jonas](https://ifever.dev/en/for/motorcycle-riders/)
+([Czech](https://ifever.dev/pro-koho/motorkari/)), also a made-up character,
 rides alone on Saturdays. The steps are the same; in step 2 find *window* and change the time he has
 to answer from `3h` to `2h`. The sentence about the answer follows, and the file is
 `motorcycle-ride.plan.json`.
@@ -66,7 +66,7 @@ target/debug/grand-finale simulate fixtures/scenarios/ride-without-a-return.scen
 | | With 2 hours to answer |
 |---|---|
 | Plan digest | `sha256:fd251b608d37e1baf7652e46fbc96d4bbb21587c39339b3e8cf5f4fea985443e` |
-| Trace digest | `sha256:c47335f313b8a35574fd12167111a539491fd5681accf1c6741621b3b2c79b30` |
+| Trace digest | `sha256:2d94f46601404bc4d882f1179af4b0551892d54e5b8265e53c54c3958d4fbd81` |
 | State | `effected` |
 | First cycle | `effected`: the window ended at 12:00 UTC and two of three nodes agreed by 12:12 |
 | Planned effects | one simulated safety notice for his partner and a friend; it names no cause and is not sent |

@@ -22,7 +22,7 @@ lang = "en"
 lead = "A whole plan is one cycle drawn in advance: what happens when you answer, when you stay silent, and when nobody knows."
 motives = ["You want to decide in advance and precisely what will happen, rather than leave it to chance or to someone else's system.", "You want every effect to have its own clear conditions that you can show to the people it concerns."]
 og_alt = "Set up a plan: a schedule, people and a rule for every effect – A Grand Finale card picturing the made-up people the page is for: You decide how often a challenge comes, how long to wait, whom to ask…"
-og_image = "social/en/actions-set-up-plan.jpg"
+og_image = "social/en/actions-set-up-plan.png"
 path = "en/actions/set-up-a-plan/"
 position = [7, 10]
 readers = ["everyone"]
@@ -182,7 +182,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 

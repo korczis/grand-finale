@@ -27,11 +27,12 @@ kind = "feature"
 lang = "cs"
 limits = "Pravidlo záměrně nemá přístup ven."
 og_alt = "Vlastní pravidla plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale…"
-og_image = "social/cs/feature-rhai-policies.jpg"
+og_image = "social/cs/feature-rhai-policies.png"
 path = "funkce/rhai-politiky/"
 readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
+tables = true
 title_tag = "Vlastní pravidla plánu · Grand Finale"
 view = "reference"
 
@@ -307,6 +308,188 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
 surface = "docs"
 
+[extra.presence_table]
+caption = "Kde funkci najdeš"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Funkce"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Přehrát"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Pravidla"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Testy"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Pro koho"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Dokumentace"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Stav"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/"
+key = "feature"
+kind = "link"
+sort = "vlastní pravidla plánu"
+text = "Vlastní pravidla plánu"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#rules"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#tests"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/rhai-politiky/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/rhai-policies.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/rhai-politiky/"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
@@ -372,4 +555,4 @@ step = "simulace/opatrna-politika/?step=4#s4"
 title = "Stejné mlčení, opatrnější pravidlo"
 watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
-Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/grand-finale/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/grand-finale/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.
+Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.

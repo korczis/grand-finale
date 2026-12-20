@@ -21,9 +21,10 @@ lang = "en"
 lead = "The operator may be you on your own computer, a friend with a home server, or a service. They hold the machine, not the decision."
 motives = ["They want the plan under their own roof, with no central server they must trust.", "They want to verify for themselves that the command line and the browser read the same plan the same way."]
 og_alt = "Operator: hosts the plan but does not decide – A Grand Finale card picturing the made-up people the page is for: The operator runs the computer hosting the plan and reads its log, but cannot set off…"
-og_image = "social/en/people-operator.jpg"
+og_image = "social/en/people-operator.png"
 path = "en/people/operator/"
-portrait = "gen/person-operator.svg"
+photo_caption = "The operator hosts the plan but does not decide. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-operator-detail-768.webp"
 position = [6, 7]
 readers = ["everyone"]
 steps = []
@@ -236,20 +237,20 @@ q = "What if the operator delays or drops an entry?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-operator.svg"
+src = "img/role-operator-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [extra.prev]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

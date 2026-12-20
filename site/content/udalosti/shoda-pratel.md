@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Shoda přátel je práh, který si nastavíš předem: kolik různých lidí musí nezávisle říct, že tě nezastihli, než plán smí jít dál."
 motives = ["Jeden člověk se může mýlit nebo být pod tlakem; několik nezávislých lidí sotva.", "Chceš sám určit, kolik svědků stačí, a mít jistotu, že to nikdo nepodkope."]
 og_alt = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po okně přátel plán spočítá, kolik různých přátel s různými klíči…"
-og_image = "social/cs/activity-quorum-evaluated.jpg"
+og_image = "social/cs/activity-quorum-evaluated.png"
 path = "udalosti/shoda-pratel/"
 position = [8, 12]
 readers = ["everyone"]
@@ -126,7 +126,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 

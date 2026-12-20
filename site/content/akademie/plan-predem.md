@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "cs"
 minutes = 4
 og_alt = "Nejdřív rozhodni, potom nastav plán – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné…"
-og_image = "social/cs/lesson-plan-before-an-absence.jpg"
+og_image = "social/cs/lesson-plan-before-an-absence.png"
 path = "akademie/plan-predem/"
 prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro obojí jedna podmínka?"
 readers = ["digital-legacy", "family-friends"]
@@ -154,7 +154,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 

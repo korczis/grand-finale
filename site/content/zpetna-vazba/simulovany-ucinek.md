@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Zpráva o účinku popisuje záměr: co, komu a na základě čeho. V tomto vydání nikomu nic neodchází."
 motives = ["Chceš vidět přesně, co by plán udělal, dřív než by na tom cokoli záviselo.", "Příjemce má dostat i důvod, ne jen soubor, aby věděl, co z předání plyne a co ne."]
 og_alt = "Simulovaný účinek: co by se stalo, ale nestalo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když projdou všechny podmínky, plán zapíše, co by komu předal a proč. V tomto…"
-og_image = "social/cs/feedback-effect-simulated.jpg"
+og_image = "social/cs/feedback-effect-simulated.png"
 path = "zpetna-vazba/simulovany-ucinek/"
 position = [8, 10]
 readers = ["everyone"]
@@ -127,14 +127,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.related.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 

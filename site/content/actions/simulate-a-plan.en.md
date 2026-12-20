@@ -22,7 +22,7 @@ lang = "en"
 lead = "Before you trust your plan with something important, see how it behaves: when you answer, when you stay silent, when a channel fails."
 motives = ["You want to see what happens if you are without signal for two weeks, before it really happens.", "You want to show your friends what the plan will ask of them, and when."]
 og_alt = "Simulate a plan: a whole cycle as a dry run, step by step – A Grand Finale card picturing the made-up people the page is for: The simulator replays your plan against invented events and shows what it…"
-og_image = "social/en/actions-simulate-plan.jpg"
+og_image = "social/en/actions-simulate-plan.png"
 path = "en/actions/simulate-a-plan/"
 position = [9, 10]
 readers = ["everyone"]
@@ -111,21 +111,21 @@ title = "People and roles"
 [[extra.related.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

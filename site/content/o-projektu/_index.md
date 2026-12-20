@@ -11,11 +11,18 @@ alt_lang = "en"
 kind = "about"
 lang = "cs"
 og_alt = "O projektu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném…"
-og_image = "social/cs/page-about.jpg"
+og_image = "social/cs/page-about.png"
 path = "o-projektu/"
 readers = ["everyone"]
 title_tag = "O projektu · Grand Finale"
 view = "story"
+
+[extra.author_link]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+handle = "korczis"
+lead = "Grand Finale píše a udržuje **korczis**. Je to jeden z 21 projektů, které korczis veřejně vydává: nástroje pro vývoj s AI, zvuk a rádio, domácí síť, mapy a drobné utility. Každý níže vede na svou vlastní stránku."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.crumbs]]
 label = "Domů"

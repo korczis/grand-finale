@@ -8,14 +8,14 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 64
+count = 65
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
 lang = "cs"
 lead = "Plán se pravidelně ptá a odpověď musí být vědomá: kód z výzvy nebo podpis. Cokoli, co za tebe udělá počítač, je jen aktivita a cyklus neuzavře."
 og_alt = "Vědomé potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."
-og_image = "social/cs/topic-confirmation.jpg"
+og_image = "social/cs/topic-confirmation.png"
 path = "temata/potvrzeni/"
 readers = ["everyone"]
 title_tag = "Vědomé potvrzení · Grand Finale"
@@ -510,6 +510,11 @@ title = "O projektu"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.groups.items]]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.groups]]
 at = "lide/"

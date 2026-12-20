@@ -38,6 +38,12 @@
   <h2 id="page-h" class="gf-h2 mb-4">{{ ex.page.label }}</h2>
   <article class="format format-lg format-blue dark:format-invert" data-about-page>{{ ctx.content | safe }}</article>
 </section>
+<a href="{{ base }}{{ ex.author_link.path }}" class="gf-panel gf-section flex flex-col gap-2 hover:border-brand sm:flex-row sm:items-center sm:justify-between" data-author-link>
+  <span><span class="gf-kicker">{{ ex.author_link.title }}</span>
+  <span class="mt-1 block font-mono text-2xl font-bold text-heading">{{ ex.author_link.handle }}</span>
+  <span class="mt-2 block text-base text-body">{{ ex.author_link.description }}</span></span>
+  <span class="text-base font-semibold text-fg-brand">{{ ex.author_link.title }} →</span>
+</a>
 <a href="{{ base }}{{ ex.paper_link.path }}" class="gf-panel gf-section block border-brand bg-brand-softer hover:bg-brand-soft" data-paper-link>
   <span class="text-base font-semibold text-fg-brand">{{ trans(key="about_read_paper", lang=lang) }} →</span>
   <span class="mt-2 block text-2xl font-bold text-heading">{{ ex.paper_link.title }}</span>

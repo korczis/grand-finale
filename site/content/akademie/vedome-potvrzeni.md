@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "cs"
 minutes = 4
 og_alt = "Odpověď je víc než aktivita na internetu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou…"
-og_image = "social/cs/lesson-confirmation-is-evidence.jpg"
+og_image = "social/cs/lesson-confirmation-is-evidence.png"
 path = "akademie/vedome-potvrzeni/"
 prompt = "Během čekání se na sociální síti objevil naplánovaný příspěvek. Uzavře tím plán cyklus?"
 readers = ["journalists", "self-hosters"]
@@ -241,7 +241,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 

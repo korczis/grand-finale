@@ -11,7 +11,7 @@ alt_lang = "cs"
 kind = "faq"
 lang = "en"
 og_alt = "FAQ – A Grand Finale card picturing the made-up people the page is for: Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to…"
-og_image = "social/en/page-faq.jpg"
+og_image = "social/en/page-faq.png"
 path = "en/faq/"
 readers = ["everyone"]
 title_tag = "FAQ · Grand Finale"
@@ -22,7 +22,7 @@ label = "Home"
 path = "en/"
 
 [[extra.faq]]
-a = "No. [Loss of contact](/grand-finale/en/glossary/#loss-of-contact) only means that no valid reply arrived. The system evaluates only evidence and the rules you set, and [pauses](/grand-finale/en/glossary/#pause) when uncertain."
+a = "No. [Loss of contact](/en/glossary/#loss-of-contact) only means that no valid reply arrived. The system evaluates only evidence and the rules you set, and [pauses](/en/glossary/#pause) when uncertain."
 id = "death"
 q = "Does Grand Finale decide that someone died?"
 
@@ -41,7 +41,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.faq]]
-a = "No. It is a simulation foundation: every [channel](/grand-finale/en/glossary/#channel) and [effect](/grand-finale/en/glossary/#action) is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
+a = "No. It is a simulation foundation: every [channel](/en/glossary/#channel) and [effect](/en/glossary/#action) is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
 id = "ready"
 q = "Can I use it today to protect someone at risk?"
 
@@ -60,7 +60,7 @@ status = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.faq]]
-a = "Activity can be automated. Only a deliberate reply bound to a fresh [challenge](/grand-finale/en/glossary/#challenge) counts: the code from the challenge or a signature with your key."
+a = "Activity can be automated. Only a deliberate reply bound to a fresh [challenge](/en/glossary/#challenge) counts: the code from the challenge or a signature with your key."
 id = "activity"
 q = "Why doesn't my commit today count?"
 
@@ -86,7 +86,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.faq]]
-a = "A valid reply to this [cycle's](/grand-finale/en/glossary/#cycle) challenge [stands the cycle down](/grand-finale/en/glossary/#stand-down) any time until the [hold](/grand-finale/en/glossary/#hold) ends. After the effect it is only recorded."
+a = "A valid reply to this [cycle's](/en/glossary/#cycle) challenge [stands the cycle down](/en/glossary/#stand-down) any time until the [hold](/en/glossary/#hold) ends. After the effect it is only recorded."
 id = "late"
 q = "What if I answer late?"
 
@@ -112,7 +112,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.faq]]
-a = "Then silence does not count: if the channels cannot be shown to have worked for the whole [window](/grand-finale/en/glossary/#window), the state is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) pauses."
+a = "Then silence does not count: if the channels cannot be shown to have worked for the whole [window](/en/glossary/#window), the state is [unknown](/en/glossary/#unknown) and the [plan](/en/glossary/#plan) pauses."
 id = "outage"
 q = "What if the SMS gateway or e-mail goes down?"
 
@@ -197,7 +197,7 @@ status = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.faq]]
-a = "Yes. For the same [scenario](/grand-finale/en/glossary/#scenario) your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
+a = "Yes. For the same [scenario](/en/glossary/#scenario) your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
 id = "same"
 q = "Does the browser give the same result as the command line?"
 
@@ -235,7 +235,7 @@ status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.faq]]
-a = "No. Czech law has [the advance declaration, § 38 of the Civil Code](https://www.zakonyprolidi.cz/cs/2012-89#p38), for that: in it you say how and by whom your affairs are to be run, or who should become your guardian. It needs a public deed, or a dated private document confirmed by two witnesses. A guardian named before a notary is [entered in a non-public list that the court consults](https://www.nkcr.cz/sluzby/rodina-majetek-a-ochrana-prav/urceni-opatrovnika-pro-pripad-budouci-vlastni-nezpusobilosti). Medical care belongs to another document, [the advance healthcare wish](https://www.zakonyprolidi.cz/cs/2011-372#p36). A [friend](/grand-finale/en/glossary/#friend) who confirms something in a plan gains none of these roles."
+a = "No. Czech law has [the advance declaration, § 38 of the Civil Code](https://www.zakonyprolidi.cz/cs/2012-89#p38), for that: in it you say how and by whom your affairs are to be run, or who should become your guardian. It needs a public deed, or a dated private document confirmed by two witnesses. A guardian named before a notary is [entered in a non-public list that the court consults](https://www.nkcr.cz/sluzby/rodina-majetek-a-ochrana-prav/urceni-opatrovnika-pro-pripad-budouci-vlastni-nezpusobilosti). Medical care belongs to another document, [the advance healthcare wish](https://www.zakonyprolidi.cz/cs/2011-372#p36). A [friend](/en/glossary/#friend) who confirms something in a plan gains none of these roles."
 id = "advance-declaration"
 q = "Does a plan decide who looks after me when I cannot decide?"
 

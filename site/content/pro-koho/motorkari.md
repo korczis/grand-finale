@@ -21,7 +21,7 @@ kind = "audience"
 lang = "cs"
 limit = "Grand Finale nevolá záchranku, nepozná nehodu a otevřená stránka v prohlížeči tě nehlídá. Na cestu potřebuješ vlastní domluvu pro případ nouze."
 og_alt = "Sám na motorce: když se neozveš, blízcí se to dozvědí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán…"
-og_image = "social/cs/audience-motorcycle-riders.jpg"
+og_image = "social/cs/audience-motorcycle-riders.png"
 path = "pro-koho/motorkari/"
 portrait = "img/persona-motorcycle-riders.webp"
 readers = ["motorcycle-riders"]
@@ -109,11 +109,11 @@ a = "Skoro k ničemu. Kamarád v zrcátku si všimne dřív než jakýkoli plán
 q = "Jezdíme ve dvou. K čemu by mi to bylo?"
 
 [[extra.article.questions]]
-a = "Nestačilo. [Pravidelný signál z přístroje](/grand-finale/konektory/detekce/pravidelny-heartbeat/) říká, že žije přístroj, ne že je v pořádku jezdec. Když signál zmizí, může za to tunel nebo baterie. Proto ho plán nebere jako odpověď ani jako zprávu o nehodě. Odpovědět máš ty sám, ne přístroj za tebe."
+a = "Nestačilo. [Pravidelný signál z přístroje](/konektory/detekce/pravidelny-heartbeat/) říká, že žije přístroj, ne že je v pořádku jezdec. Když signál zmizí, může za to tunel nebo baterie. Proto ho plán nebere jako odpověď ani jako zprávu o nehodě. Odpovědět máš ty sám, ne přístroj za tebe."
 q = "Nestačilo by, aby se hlásil sám telefon?"
 
 [[extra.article.questions]]
-a = "Sobotní okno ti sedět nebude. Buď si ho prodluž a [upravený plán znovu podepiš](/grand-finale/akce/upravit-plan/), nebo si s někým domluv krátký telefonát každý večer z místa, kde spíš. Na delší dobu mimo kontakt myslí spíš [plán Kláry, která jde do hor](/grand-finale/pro-koho/na-cas-mimo-kontakt/)."
+a = "Sobotní okno ti sedět nebude. Buď si ho prodluž a [upravený plán znovu podepiš](/akce/upravit-plan/), nebo si s někým domluv krátký telefonát každý večer z místa, kde spíš. Na delší dobu mimo kontakt myslí spíš [plán Kláry, která jde do hor](/pro-koho/na-cas-mimo-kontakt/)."
 q = "A co když jedu na delší cestu do ciziny?"
 
 [[extra.article.sections]]
@@ -122,27 +122,27 @@ Kdo jezdí rozumně, ten za jízdy telefon nebere. Pro lidi doma z toho plyne ne
 
 Obvyklé rady na to nestačí. Psát z každé zastávky se daří jen do první, na které zapomeneš. Od té chvíle doma čekají na zprávu a ty o tom nevíš. Věta „vrátím se odpoledne“ je zase tak široká, že si nikdo nevšimne, kdy odpoledne skončilo.
 
-Jonas proto neslibuje zprávy, ale jeden čas. Do něj se může toulat, kudy chce, a nikdo se nediví. Teprve potom se má někdo začít ptát. Že se musí ozvat on sám, a ne jeho přístroj, říká pravidlo o [vědomém potvrzení](/grand-finale/pravidla/vedome-potvrzeni/). Telefon na řídítkách se totiž může hlásit dál, i když jezdec u něj dávno není."""
+Jonas proto neslibuje zprávy, ale jeden čas. Do něj se může toulat, kudy chce, a nikdo se nediví. Teprve potom se má někdo začít ptát. Že se musí ozvat on sám, a ne jeho přístroj, říká pravidlo o [vědomém potvrzení](/pravidla/vedome-potvrzeni/). Telefon na řídítkách se totiž může hlásit dál, i když jezdec u něj dávno není."""
 id = "article-why"
 title = "Nepřijatý hovor, který nic neznamená"
 
 [[extra.article.sections]]
 body = """
-Nejdřív čas. Jonas má na odpověď 3 hodiny a ty běží od deseti, kdy odchází [sobotní výzva](/grand-finale/funkce/pravidelne-vyzvy/), ne od chvíle, kdy nastartuje. Kdo vyjede v jedenáct, má o kus méně. Měř podle svého nejdelšího okruhu s obědem a tankováním, ne podle průměru. Krátké [okno](/grand-finale/slovnik/#window) bude plašit lidi kvůli dobrému guláši. Dlouhé zase znamená, že tě začnou hledat později. Lidem doma proto řekni skutečný čas návratu a okno nech o něco delší. Zavolat ti mohou dřív, než se [plán](/grand-finale/slovnik/#plan) vůbec pohne.
+Nejdřív čas. Jonas má na odpověď 3 hodiny a ty běží od deseti, kdy odchází [sobotní výzva](/funkce/pravidelne-vyzvy/), ne od chvíle, kdy nastartuje. Kdo vyjede v jedenáct, má o kus méně. Měř podle svého nejdelšího okruhu s obědem a tankováním, ne podle průměru. Krátké [okno](/slovnik/#window) bude plašit lidi kvůli dobrému guláši. Dlouhé zase znamená, že tě začnou hledat později. Lidem doma proto řekni skutečný čas návratu a okno nech o něco delší. Zavolat ti mohou dřív, než se [plán](/slovnik/#plan) vůbec pohne.
 
 Pak lidé. Partnerka a kamarád nejsou v plánu dvakrát totéž. Jeden má být u telefonu a vědět, co jste si řekli. Druhý má umět sednout do auta a znát silnice, po kterých jezdíš. Když ale ten druhý jede zrovna s tebou, je to dobré pro jízdu a špatné pro plán: oba jste na stejné silnici. Na takovou sobotu si domluv někoho jiného.
 
-Ozvat se dá jediným způsobem, [kódem z textové zprávy](/grand-finale/konektory/detekce/potvrzeni-sms/). Stačí prázdná baterie a tvoje ticho se počítá, i když sedíš v pořádku na zahrádce.
+Ozvat se dá jediným způsobem, [kódem z textové zprávy](/konektory/detekce/potvrzeni-sms/). Stačí prázdná baterie a tvoje ticho se počítá, i když sedíš v pořádku na zahrádce.
 
-A trasa? Lákalo by ji přibalit k upozornění. To tenhle plán nedovede: pošle jen krátkou větu. Předat i dokument by mělo [vlastní podmínky](/grand-finale/funkce/samostatne-podminky-ucinku/) a víc [účinků](/grand-finale/slovnik/#action) v jednom [cyklu](/grand-finale/slovnik/#cycle) je zatím návrh. Řekni proto trasu rovnou lidem, ještě než vyjedeš."""
+A trasa? Lákalo by ji přibalit k upozornění. To tenhle plán nedovede: pošle jen krátkou větu. Předat i dokument by mělo [vlastní podmínky](/funkce/samostatne-podminky-ucinku/) a víc [účinků](/slovnik/#action) v jednom [cyklu](/slovnik/#cycle) je zatím návrh. Řekni proto trasu rovnou lidem, ještě než vyjedeš."""
 id = "article-setup"
 title = "Čas, dva lidé a trasa, která se do plánu nevejde"
 
 [[extra.article.sections]]
 body = """
-V deset odejde otázka, jestli je Jonas zpátky. Nejspíš už jede, telefon má v kapse a dobře dělá. Plán do jedné nic nepodniká. Ve 13:00 okno končí bez odpovědi, SMS celou dobu fungovaly a ticho se smí počítat. Ještě se ale musí [shodnout dva ze tří serverů](/grand-finale/pravidla/shoda-uzlu/). První podepíše ve 13:05, druhý ve 13:12. Tehdy vznikne upozornění pro partnerku a kamaráda.
+V deset odejde otázka, jestli je Jonas zpátky. Nejspíš už jede, telefon má v kapse a dobře dělá. Plán do jedné nic nepodniká. Ve 13:00 okno končí bez odpovědi, SMS celou dobu fungovaly a ticho se smí počítat. Ještě se ale musí [shodnout dva ze tří serverů](/pravidla/shoda-uzlu/). První podepíše ve 13:05, druhý ve 13:12. Tehdy vznikne upozornění pro partnerku a kamaráda.
 
-Teď si to spočítej jako jezdec. Kdyby Jonas zůstal stát u silnice v půl jedenácté, plán by do 13:12 nikomu nic neřekl. Na první pomoc je to beznadějně pozdě. Takový plán umí jedinou věc: postarat se, aby si toho odpoledne někdo vůbec všiml. [Projdi si Jonasovu sobotu](/grand-finale/simulace/po-jizde-se-neozval/) a zastav ji v poledne, ať vidíš, jak prázdné to místo je.
+Teď si to spočítej jako jezdec. Kdyby Jonas zůstal stát u silnice v půl jedenácté, plán by do 13:12 nikomu nic neřekl. Na první pomoc je to beznadějně pozdě. Takový plán umí jedinou věc: postarat se, aby si toho odpoledne někdo vůbec všiml. [Projdi si Jonasovu sobotu](/simulace/po-jizde-se-neozval/) a zastav ji v poledne, ať vidíš, jak prázdné to místo je.
 
 Na téhle stránce najdeš i jízdu minutu po minutě, s trasou a s telefonem, který se sám hlásí. Je to záznam vymyšlené jízdy. Dnešní verze žádnou trasu nesleduje. Přesto z ní jde něco vytěžit: partnerka by v ní dostala i poslední polohu, kamarád ne. Stejně se rozhodni i ty, komu řekneš, kudy jedeš, a komu jen to, že jedeš."""
 id = "article-course"
@@ -152,9 +152,9 @@ title = "Co by se dělo mezi desátou a čtvrt na dvě"
 body = """
 Nejzrádnější chyba vypadá jako svědomitost. Zastavíš na benzín, uvidíš nepřečtenou SMS a kód rovnou opíšeš, ať je to z krku. Tím cyklus skončil. Plán nepozná, že jsi teprve v půlce, a na zpáteční cestu už se tě nikdo nezeptá. Odpověď má znamenat „jsem doma“, ne „viděl jsem zprávu“.
 
-Druhá potíž je signál. Plán ví, jestli SMS jako služba běžely. O tvém údolí neví nic. Když v něm strávíš celé odpoledne, může to pro něj být obyčejné ticho. A naopak, bez dokladu o tom, že SMS fungovaly, se ticho nepočítá: [neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/). Jonasova partnerka se pak nedozví ani slovo, protože plán zůstane stát. Přesně to ukazuje [Tomášův týden s rozbitou bránou](/grand-finale/scenare/vypadek-kontaktu/). Klid v telefonu tedy doma nikdo nesmí číst jako „dojel“.
+Druhá potíž je signál. Plán ví, jestli SMS jako služba běžely. O tvém údolí neví nic. Když v něm strávíš celé odpoledne, může to pro něj být obyčejné ticho. A naopak, bez dokladu o tom, že SMS fungovaly, se ticho nepočítá: [neznámý stav není mlčení](/pravidla/neznamy-stav/). Jonasova partnerka se pak nedozví ani slovo, protože plán zůstane stát. Přesně to ukazuje [Tomášův týden s rozbitou bránou](/scenare/vypadek-kontaktu/). Klid v telefonu tedy doma nikdo nesmí číst jako „dojel“.
 
-Třetí věc přijde až za týden. Po upozornění i po zastavení tenhle plán stojí, dokud ho znovu nepodepíšeš. Další sobotu bys jel s pocitem, že se po tobě bude někdo ptát, a nikdo by se neptal. Počítej i s deštěm: [výzva](/grand-finale/slovnik/#challenge) odejde také v sobotu, kdy Jonas zůstal doma. Když na ni zapomene, půjde všechno dál, jako by jel.
+Třetí věc přijde až za týden. Po upozornění i po zastavení tenhle plán stojí, dokud ho znovu nepodepíšeš. Další sobotu bys jel s pocitem, že se po tobě bude někdo ptát, a nikdo by se neptal. Počítej i s deštěm: [výzva](/slovnik/#challenge) odejde také v sobotu, kdy Jonas zůstal doma. Když na ni zapomene, půjde všechno dál, jako by jel.
 
 A nakonec to nejdůležitější: s plánem se nejezdí dál ani osaměleji než bez něj. Nikdy kvůli němu nevynechej větu, kam jedeš a kdy se vrátíš."""
 id = "article-trouble"
@@ -171,7 +171,7 @@ Upozornění říká jen to, že kontakt chybí. Všechno ostatní musí jeho p�
 
 Linka se bude ptát přesně na to, co je na lístku. Bez něj by partnerka řekla jen „jel se projet“.
 
-Řekni jim i druhou půlku: upozornění není zpráva o nehodě. Může za ním být i dlouhý oběd nebo prázdná baterie. Kdo zavolá zbytečně, zaslouží si „díky“, ne otrávený tón. Jinak příště zaváhá. Jak má taková zpráva znít a co v ní nemá být, rozebírá [upozornění nouzovému kontaktu](/grand-finale/konektory/predani/nouzova-eskalace/)."""
+Řekni jim i druhou půlku: upozornění není zpráva o nehodě. Může za ním být i dlouhý oběd nebo prázdná baterie. Kdo zavolá zbytečně, zaslouží si „díky“, ne otrávený tón. Jinak příště zaváhá. Jak má taková zpráva znít a co v ní nemá být, rozebírá [upozornění nouzovému kontaktu](/konektory/predani/nouzova-eskalace/)."""
 id = "article-people"
 title = "Co má viset na lednici, než vyjedeš"
 
@@ -187,7 +187,7 @@ Telefon voz v kapse bundy, ne v brašně na nádrži: po pádu může motorka sk
 
 Pak je tu pomoc, která nečeká na tebe. Některé motorky a některé telefony se po nehodě samy pokusí přivolat pomoc. Neber to jako samozřejmost. Zjisti si u výrobce, jestli to tvůj kus umí, jestli počítá s motorkou, jestli je služba zapnutá a co dělá bez signálu. Tohle je nástroj na první minuty. Plán ne.
 
-A nejspolehlivější zůstává člověk, který zná tvou trasu, dívá se na hodiny a ví, co udělá. K čemu si tedy hrát s plánem? Při [zkoušce nanečisto](/grand-finale/temata/zkouska-nanecisto/) zjistíte, jestli tví dva lidé opravdu vědí, co dělat, když se Jonas ve 13:12 ještě neozval. A [lekce o tichu](/grand-finale/akademie/ticho-a-nejistota/) jim vysvětlí, proč z něj nemají dělat závěry."""
+A nejspolehlivější zůstává člověk, který zná tvou trasu, dívá se na hodiny a ví, co udělá. K čemu si tedy hrát s plánem? Při [zkoušce nanečisto](/temata/zkouska-nanecisto/) zjistíte, jestli tví dva lidé opravdu vědí, co dělat, když se Jonas ve 13:12 ještě neozval. A [lekce o tichu](/akademie/ticho-a-nejistota/) jim vysvětlí, proč z něj nemají dělat závěry."""
 id = "article-elsewhere"
 title = "Co pomůže hned, ne až po jedné"
 
@@ -1302,7 +1302,7 @@ text = ["Grand Finale nevolá záchranku, nepozná nehodu a otevřená stránka 
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 scenario = "ride-without-a-return"
 
 [extra.story]

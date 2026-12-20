@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Teprve potvrzení přijetí říká, že tvoje odpověď prošla ověřením. Doručení samo nestačí. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Potřebuješ jistotu, že tvoje odpověď opravdu platí, ne jen že někam odešla.", "Chceš vědět, kdy přijde další výzva, abys mezi nimi mohl žít v klidu."]
 og_alt = "Potvrzení přijetí: tvoje odpověď platí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy…"
-og_image = "social/cs/feedback-confirmation-receipt.jpg"
+og_image = "social/cs/feedback-confirmation-receipt.png"
 path = "zpetna-vazba/potvrzeni-prijeti/"
 position = [2, 10]
 readers = ["everyone"]
@@ -185,7 +185,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

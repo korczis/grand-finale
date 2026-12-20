@@ -7,8 +7,8 @@ imports and simulates. All decisions come from the module.
 
 > **Source.** `crates/gf-wasm`; the editor is `site/static/js/gf-sim.js` with the template
 > `site/templates/gf/simulate.html`. On the site it is the `#editor` section of
-> <https://korczis.github.io/grand-finale/en/simulate/>. The reader's version of the engine boundary:
-> [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+> <https://ifever.dev/en/simulate/>. The reader's version of the engine boundary:
+> [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/)
 > in Mechanisms and principles.
 
 ## Status
@@ -40,6 +40,9 @@ imports and simulates. All decisions come from the module.
 | `{"op": "evaluate", "plan": {...}, "log": [...], "now": "..."}` | the trace of a plan over an evidence log, as `grand-finale evaluate` gives it |
 | `{"op": "statement", "plan": {...}, "evidence"?: {...}}` | who signs this evidence (or, without it, the plan) and the exact text to sign |
 | `{"op": "registry"}` | the adapter registry |
+| `{"op": "connectors"}` | every connector and where it stands in the connector contract, as `grand-finale connectors list` prints it |
+| `{"op": "connector", "id": "id-or-alias"}` | one connector's descriptor and state, as `grand-finale connectors describe` prints it |
+| `{"op": "binding_check", "plan": {...}, "binding": {...}}` | whether a binding fits its connector and this plan revision, as `grand-finale connectors check` judges it |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
 
 `words` are the site's strings for one language (`site/static/gen/words.<lang>.json`, generated from
@@ -155,4 +158,4 @@ plan id that does not match the scenario, and the engine failing to load (HTTP 5
 ## Related
 
 [[Plan Schema]] · [[Rhai Policy Sandbox]] · [[Testing and Reproduction]] ·
-[Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+[Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/)

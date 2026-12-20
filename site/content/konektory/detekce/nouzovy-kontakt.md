@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
 og_alt = "Nouzový kontakt: rodina potvrdí, co se s tebou děje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může…"
-og_image = "social/cs/connector-emergency-contact.jpg"
+og_image = "social/cs/connector-emergency-contact.png"
 path = "konektory/detekce/nouzovy-kontakt/"
 readers = ["family-friends", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 role = "attestation"
@@ -83,29 +83,29 @@ q = "Má to být člověk, se kterým bydlím?"
 body = """
 Nouzový kontakt už máš, a možná hned několik. Píšeš ho do dotazníku v nové práci, na přihlášku dítěte na tábor, do formuláře před operací. Většinou tam uvedeš stejné jméno a dotyčný se o tom nikdy nedozví. Funguje to, protože po něm nikdo nic nechce. Jen mu jednou možná zazvoní telefon.
 
-V [plánu](/grand-finale/slovnik/#plan) je to obráceně. Tady se ptá plán a odpovídá tvůj člověk, navíc vlastním klíčem. Z kolonky ve formuláři se stává úkol. Proto si s ním sedni a řekni mu to celé: že o tobě v běžném týdnu neuslyší vůbec nic, a kdyby ses neozval ve svém [okně](/grand-finale/slovnik/#window), dostane otázku a pár dní na odpověď.
+V [plánu](/slovnik/#plan) je to obráceně. Tady se ptá plán a odpovídá tvůj člověk, navíc vlastním klíčem. Z kolonky ve formuláři se stává úkol. Proto si s ním sedni a řekni mu to celé: že o tobě v běžném týdnu neuslyší vůbec nic, a kdyby ses neozval ve svém [okně](/slovnik/#window), dostane otázku a pár dní na odpověď.
 
-Jak takový den vypadá v klidné podobě, ukazuje Lenka. Její [sestra Klára je v horách](/grand-finale/scenare/ozve-se-ti-blizky-clovek/) a [výzvu](/grand-finale/slovnik/#challenge) zmeškala. Lenka prostě zavolá, dovolá se a podepíše to. Nemusí nic vysvětlovat ani nikoho svolávat. A hlavně nemusí o Kláře nic prozrazovat, plán se ptá jen na to, jestli spolu mluvily."""
+Jak takový den vypadá v klidné podobě, ukazuje Lenka. Její [sestra Klára je v horách](/scenare/ozve-se-ti-blizky-clovek/) a [výzvu](/slovnik/#challenge) zmeškala. Lenka prostě zavolá, dovolá se a podepíše to. Nemusí nic vysvětlovat ani nikoho svolávat. A hlavně nemusí o Kláře nic prozrazovat, plán se ptá jen na to, jestli spolu mluvily."""
 id = "article-day"
 title = "Kolonka, kterou vyplňuješ bez přemýšlení"
 
 [[extra.article.sections]]
 body = """
-[Přítele](/grand-finale/slovnik/#friend) si do plánu vybíráš podle toho, jak umí hledat. U nouzového kontaktu rozhoduje něco jiného: dozví se to sám, bez hledání? Sestra, jejíž číslo máš v peněžence, bude vědět o zlomené noze dřív než plán. Kamarád, se kterým si píšeš každý den, možná až za týden, protože jeho nikdo cizí neobvolává.
+[Přítele](/slovnik/#friend) si do plánu vybíráš podle toho, jak umí hledat. U nouzového kontaktu rozhoduje něco jiného: dozví se to sám, bez hledání? Sestra, jejíž číslo máš v peněžence, bude vědět o zlomené noze dřív než plán. Kamarád, se kterým si píšeš každý den, možná až za týden, protože jeho nikdo cizí neobvolává.
 
 Nehledej tedy nejbližšího člověka, ale toho, ke komu zpráva skutečně poteče. Někdy je to partnerka, jindy máma, jindy spolubydlící, který otevírá dveře. Nemocnice navíc nemusí každému říct všechno. Záleží na tom, koho jí uvedeš ty sám, a na pravidlech tam, kde zrovna jsi.
 
-Cena je v blízkosti. Takový člověk s tebou často bydlí, jezdí na dovolenou a někdy má i něco zdědit. Proto ho doplň [přáteli, kteří hledají jinudy](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). A pozor na podobné jméno: [nouzová eskalace](/grand-finale/konektory/predani/nouzova-eskalace/) je opačný směr. Tam plán tvému člověku píše prosbu, tady od něj čeká podpis."""
+Cena je v blízkosti. Takový člověk s tebou často bydlí, jezdí na dovolenou a někdy má i něco zdědit. Proto ho doplň [přáteli, kteří hledají jinudy](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). A pozor na podobné jméno: [nouzová eskalace](/konektory/predani/nouzova-eskalace/) je opačný směr. Tam plán tvému člověku píše prosbu, tady od něj čeká podpis."""
 id = "article-choose"
 title = "Komu by volali, kdybys nemohl mluvit?"
 
 [[extra.article.sections]]
 body = """
-Z nemocnice zavolají tvé sestře: přivezli jsme ho, teď je na sále, mluvit nemůže. O chvíli později jí přijde žádost plánu, jestli tě zastihla. Je poctivá. Nemluvila s tebou ani tě neviděla, a tak podepíše, že ne. Jenže tenhle podpis se počítá mezi ty, které [plán posouvají k předání](/grand-finale/zpetna-vazba/shoda-pratel/). Člověk, který jediný ví, že není proč pokračovat, právě přispěl k opaku.
+Z nemocnice zavolají tvé sestře: přivezli jsme ho, teď je na sále, mluvit nemůže. O chvíli později jí přijde žádost plánu, jestli tě zastihla. Je poctivá. Nemluvila s tebou ani tě neviděla, a tak podepíše, že ne. Jenže tenhle podpis se počítá mezi ty, které [plán posouvají k předání](/zpetna-vazba/shoda-pratel/). Člověk, který jediný ví, že není proč pokračovat, právě přispěl k opaku.
 
-Dnešní simulace zná jen dvě odpovědi, zastihl a nezastihl. Pro „je v nemocnici“ v ní místo není. Domluvte se proto, že v takové chvíli sestra nepodepíše nic, zavolá ostatním přátelům z plánu, ať také počkají, a přijede. Bez toho volání mohou „nezastihl“ podepsat oni, a ve vzorovém plánu stačí dva podpisy i bez ní. Jakmile tě sama uvidí, smí podle pravdy [potvrdit, že tě zastihla](/grand-finale/akce/atestovat-kontakt/), a [cyklus](/grand-finale/slovnik/#cycle) skončí.
+Dnešní simulace zná jen dvě odpovědi, zastihl a nezastihl. Pro „je v nemocnici“ v ní místo není. Domluvte se proto, že v takové chvíli sestra nepodepíše nic, zavolá ostatním přátelům z plánu, ať také počkají, a přijede. Bez toho volání mohou „nezastihl“ podepsat oni, a ve vzorovém plánu stačí dva podpisy i bez ní. Jakmile tě sama uvidí, smí podle pravdy [potvrdit, že tě zastihla](/akce/atestovat-kontakt/), a [cyklus](/slovnik/#cycle) skončí.
 
-Musí to ale stihnout do konce okna přátel, v ukázkovém plánu za 3 dny. Kdyby už předtím podepsala, že ne, ať teď podepíše i pravdu: cyklus se tím nezavře, ale plán pozná rozpor a zastaví se, takže se nic nepředá. Potom už její podpis nic nezmění a zbýváš jen ty. Ať ti tedy přinese telefon. Kód z výzvy stačí [až do konce ochranné lhůty](/grand-finale/temata/kdy-jde-vse-zastavit/), i když jsi ho měl poslat dávno. Tu větu o nepodepisování jí řekni teď. V čekárně ji už nikdo nevymyslí."""
+Musí to ale stihnout do konce okna přátel, v ukázkovém plánu za 3 dny. Kdyby už předtím podepsala, že ne, ať teď podepíše i pravdu: cyklus se tím nezavře, ale plán pozná rozpor a zastaví se, takže se nic nepředá. Potom už její podpis nic nezmění a zbýváš jen ty. Ať ti tedy přinese telefon. Kód z výzvy stačí [až do konce ochranné lhůty](/temata/kdy-jde-vse-zastavit/), i když jsi ho měl poslat dávno. Tu větu o nepodepisování jí řekni teď. V čekárně ji už nikdo nevymyslí."""
 id = "article-trouble"
 title = "Ví o tobě nejvíc a podepíše to špatně"
 
@@ -115,7 +115,7 @@ Tahle verze nikomu nic nepošle, je to jen simulace. Nejužitečnější část 
 
 Potom zkus svůj zamčený telefon. Většina jich umí nouzový kontakt ukázat i bez odemčení, jen ho tam musí někdo předem vyplnit. Dej telefon kamarádovi a popros ho, ať číslo najde. Když se mu to nepodaří, nenajde ho ani sanitka. A připomeň doma, že při úrazu se volá nejdřív [tísňová linka 112](https://digital-strategy.ec.europa.eu/en/policies/112), mimo Evropu tamní číslo, a teprve pak rodina.
 
-Nakonec si se svým člověkem pusťte [podpis, kterým Ana zavře cyklus](/grand-finale/simulace/potvrzeni-pritelem/). Zeptej se ho, co by udělal, kdyby o tobě věděl, ale ještě s tebou nemluvil. Jestli odpoví „podepíšu, že ne“, právě jste našli svou nejdůležitější domluvu. Další otázky k téhle roli najdete na stránce o tom, [co po příteli plán chce](/grand-finale/pro-koho/rodina-a-pratele/)."""
+Nakonec si se svým člověkem pusťte [podpis, kterým Ana zavře cyklus](/simulace/potvrzeni-pritelem/). Zeptej se ho, co by udělal, kdyby o tobě věděl, ale ještě s tebou nemluvil. Jestli odpoví „podepíšu, že ne“, právě jste našli svou nejdůležitější domluvu. Další otázky k téhle roli najdete na stránce o tom, [co po příteli plán chce](/pro-koho/rodina-a-pratele/)."""
 id = "article-today"
 title = "Kartička, zamčený displej a jedna věta"
 
@@ -153,6 +153,10 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

@@ -14,7 +14,7 @@ kind = "academy-lesson"
 lang = "en"
 minutes = 6
 og_alt = "Choose the recipient, boundaries and right to cancel – A Grand Finale card picturing the made-up people the page is for: Learn to distinguish private handover from publication and why a hold, precise…"
-og_image = "social/en/lesson-recipient-and-control.jpg"
+og_image = "social/en/lesson-recipient-and-control.png"
 path = "en/academy/recipient-and-control/"
 prompt = "Checks have passed, but a valid cancellation arrives during the hold. Should delivery continue?"
 readers = ["digital-legacy", "whistleblowers"]
@@ -200,14 +200,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 

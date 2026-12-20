@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
 og_alt = "Checking in with a signed webhook from your own tool – A Grand Finale card picturing the made-up people the page is for: Proposed. Your own tool sends the answer to the challenge as a signed webhook…"
-og_image = "social/en/connector-signed-webhook.jpg"
+og_image = "social/en/connector-signed-webhook.png"
 path = "en/connectors/detection/signed-webhook/"
 readers = ["self-hosters"]
 role = "authenticator"
@@ -88,7 +88,7 @@ q = "Can a shortcut on my phone answer when I come home?"
 body = """
 Ondra presses his button in the morning while the kettle boils. After a few weeks he does it without looking. That is exactly why it matters what the button does next. If it only clicks, Ondra knows nothing: the answer may have gone out, or it may be stuck at the router. The click is equally soothing in both cases.
 
-So a good tool lights up according to what it has heard back. Green only once it has a [receipt saying that the answer counts](/grand-finale/en/feedback/confirmation-receipt/). Red when the [plan](/grand-finale/en/glossary/#plan) refused it. And not at all when there is nothing to answer, because between two check-ins that is the usual state. Only such a button tells the truth about the plan and not just about its own contact.
+So a good tool lights up according to what it has heard back. Green only once it has a [receipt saying that the answer counts](/en/feedback/confirmation-receipt/). Red when the [plan](/en/glossary/#plan) refused it. And not at all when there is nothing to answer, because between two check-ins that is the usual state. Only such a button tells the truth about the plan and not just about its own contact.
 
 The same goes for a shortcut on your phone and for a command in the terminal. Sending alone takes a minute of programming. The rest of the work lies in making the tool admit honestly that something went wrong. In the enthusiasm of a weekend build, that part is usually the one that gets left out."""
 id = "article-day"
@@ -98,9 +98,9 @@ title = "A button that has to be able to turn red"
 body = """
 A tool of your own has a single technician, and that is you. While things break in a quiet week, it is fun. It is worse when a certificate runs out or an update changes an address on the very days when you have no strength to sit down at a computer. The plan will see a working way and no answer. Besides, today's plan knows a single key of yours. If the tool held it, whoever stole the tool could not only answer for you but also stand the plan down or sign a new version of it.
 
-A [passkey](/grand-finale/en/connectors/detection/passkey-check-in/) offers similar comfort, a single touch, and the maker of your phone takes care of the repairs. An [e-mail check-in](/grand-finale/en/connectors/detection/email-check-in/) is less elegant, but you can answer from anything that has a screen. The webhook wins in one case only: when the usual ways do not suit your hands, your eyes or your habits. A big button on the desk may be the only way for somebody to answer without help. That is a far better reason than the joy of soldering.
+A [passkey](/en/connectors/detection/passkey-check-in/) offers similar comfort, a single touch, and the maker of your phone takes care of the repairs. An [e-mail check-in](/en/connectors/detection/email-check-in/) is less elegant, but you can answer from anything that has a screen. The webhook wins in one case only: when the usual ways do not suit your hands, your eyes or your habits. A big button on the desk may be the only way for somebody to answer without help. That is a far better reason than the joy of soldering.
 
-And if what tempts you is mainly that it would answer by itself, you are looking for something else. A [regular signal from a device](/grand-finale/en/connectors/detection/scheduled-heartbeat/) says that a machine is running, and does not pretend anything more."""
+And if what tempts you is mainly that it would answer by itself, you are looking for something else. A [regular signal from a device](/en/connectors/detection/scheduled-heartbeat/) says that a machine is running, and does not pretend anything more."""
 id = "article-choose"
 title = "Who will repair it while you are in bed with a fever?"
 
@@ -108,9 +108,9 @@ title = "Who will repair it while you are in bed with a fever?"
 body = """
 A decent program tries again after a failure. Ondra wrote his that way too. One morning he presses the button, but the home network is down. So he answers with a code from his phone and forgets about the button. The button, however, has not given up. It keeps trying, day after day, until the network finally responds. Meanwhile the next check-in has gone out, so the tool fetches that new one, duly signs it and sends it off.
 
-The plan received a flawless answer. It carries the right key, the right [cycle](/grand-finale/en/glossary/#cycle) and the right check-in. [Binding to the check-in](/grand-finale/en/rules/evidence-binding/) does not help here, because the tool met it to the letter. Only Ondra was not there. Nobody attacked him and nothing failed, all it took was one well-meant "try again".
+The plan received a flawless answer. It carries the right key, the right [cycle](/en/glossary/#cycle) and the right check-in. [Binding to the check-in](/en/rules/evidence-binding/) does not help here, because the tool met it to the letter. Only Ondra was not there. Nobody attacked him and nothing failed, all it took was one well-meant "try again".
 
-You can tell from the record: it holds an accepted answer from an hour when you were asleep. The cure lies in how the tool is built. A press should be good for one check-in only, the one that was due at the moment of pressing, and it should be signed at once. If the tool cannot fetch it, let it turn red and forget the press. All that may be repeated is sending the finished answer. If that comes late or twice, the plan can deal with it, and at worst it [refuses it and gives the reason](/grand-finale/en/activity/evidence-rejected/)."""
+You can tell from the record: it holds an accepted answer from an hour when you were asleep. The cure lies in how the tool is built. A press should be good for one check-in only, the one that was due at the moment of pressing, and it should be signed at once. If the tool cannot fetch it, let it turn red and forget the press. All that may be repeated is sending the finished answer. If that comes late or twice, the plan can deal with it, and at worst it [refuses it and gives the reason](/en/activity/evidence-rejected/)."""
 id = "article-trouble"
 title = "One press, two answers"
 
@@ -120,7 +120,7 @@ There is no address yet that a webhook could be sent to, and this way is missing
 
 Then start being nasty to it. Pull out the cable and press it. Restart it in the middle of sending. Lend it to a child or a cat. After a while sit down with the file and try to recall for every line where you were standing. The lines you cannot recall are those from which a plan would one day conclude that you had answered.
 
-What the host lets through and what it does not is shown by the [forgeries sent in Petra's name](/grand-finale/en/simulate/forged-replies/). Ask yourself about each whether your tool could produce it by accident. For the old answer sent again, it probably could. The difference between a [trace](/grand-finale/en/glossary/#trace) and an answer is set out in full in the topic of [confirmation](/grand-finale/en/topics/confirmation/), and if you build more such things, see what trips up [people who run their own systems](/grand-finale/en/for/self-hosters/)."""
+What the host lets through and what it does not is shown by the [forgeries sent in Petra's name](/en/simulate/forged-replies/). Ask yourself about each whether your tool could produce it by accident. For the old answer sent again, it probably could. The difference between a [trace](/en/glossary/#trace) and an answer is set out in full in the topic of [confirmation](/en/topics/confirmation/), and if you build more such things, see what trips up [people who run their own systems](/en/for/self-hosters/)."""
 id = "article-today"
 title = "Build it, but let it talk only to itself"
 
@@ -130,6 +130,10 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

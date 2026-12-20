@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Tohle je jediný způsob, jak plánu říct „jsem v pořádku“: odpovědět na jeho výzvu svým podpisem nebo kódem kanálu."
 motives = ["Chceš jednoduchý a jednoznačný způsob, jak dát najevo, že je všechno v pořádku.", "Vazba na čerstvou výzvu znamená, že tvou odpověď nikdo nezkopíruje a nepoužije jindy."]
 og_alt = "Odpověď přijata: tvé vědomé potvrzení výzvy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje…"
-og_image = "social/cs/activity-response-received.jpg"
+og_image = "social/cs/activity-response-received.png"
 path = "udalosti/odpoved-prijata/"
 position = [3, 12]
 readers = ["everyone"]
@@ -173,7 +173,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

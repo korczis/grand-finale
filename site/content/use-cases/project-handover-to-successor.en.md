@@ -13,18 +13,18 @@ cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.jso
 connectors_detection = []
 editor = "en/simulate/"
 id = "maintainer-handover"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", 'Two signed "I could not reach him" [attestations](/grand-finale/en/glossary/#attestation)', "Two of three servers agreeing, then a 72-hour [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/en/glossary/#channel) worked the whole time", 'Two signed "I could not reach him" [attestations](/en/glossary/#attestation)', "Two of three servers agreeing, then a 72-hour [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Handing a project to a named successor – A Grand Finale card picturing the made-up people the page is for: The whole path from a challenge to a successor's handover runbook: verified silence, two of…"
-og_image = "social/en/use-case-maintainer-handover.jpg"
-outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. This [plan](/grand-finale/en/glossary/#plan) does not hand over the source archive."
+og_image = "social/en/use-case-maintainer-handover.png"
+outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. This [plan](/en/glossary/#plan) does not hand over the source archive."
 path = "en/use-cases/project-handover-to-successor/"
 readers = ["maintainers-founders", "family-business"]
 recipients = "Only the named successor receives the handover runbook (simulated). The repository, the package registry and the deploys stay unchanged: a transfer under the forge's rules is a separate step that nothing performs today."
 sim_path = "en/simulate/project-handover-to-successor/"
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
-table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. This plan does not hand over the source archive.", ["The handover happens (simulated)"]], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over", ["The cycle closes calmly", "Stopped in time, nothing goes out"]], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts", ["The handover happens (simulated)", "The system stops and waits for a person"]], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
 title_tag = "Handing a project to a named successor · Grand Finale"
 view = "story"
@@ -110,26 +110,26 @@ path = "en/features/regular-check-ins/"
 title = "Regular check-ins"
 
 [[extra.article.questions]]
-a = "The project is still his; no rights have changed. But the successor has the runbook and the plan is no longer running. Marek should talk to the successor, replace whatever in the runbook should not stay known, and [sign a new version of the plan](/grand-finale/en/actions/revise-a-plan/) if he wants to go on having one."
+a = "The project is still his; no rights have changed. But the successor has the runbook and the plan is no longer running. Marek should talk to the successor, replace whatever in the runbook should not stay known, and [sign a new version of the plan](/en/actions/revise-a-plan/) if he wants to go on having one."
 q = "What if Marek comes back the day after the handover?"
 
 [[extra.article.questions]]
-a = "No. They have no key in the plan, so there is nothing they can sign or confirm. If they talked one contact round, the second signature would be missing. If they talked both round, there is still the hold for Marek. That is why it makes sense to choose as contacts [people who gain nothing from a handover](/grand-finale/en/topics/people-you-trust/)."
+a = "No. They have no key in the plan, so there is nothing they can sign or confirm. If they talked one contact round, the second signature would be missing. If they talked both round, there is still the hold for Marek. That is why it makes sense to choose as contacts [people who gain nothing from a handover](/en/topics/people-you-trust/)."
 q = "Could the successor speed the handover up?"
 
 [[extra.article.questions]]
-a = 'Because a third person can refute two signatures of "I could not get hold of him" until the window ends. [Trusted contacts](/grand-finale/en/features/trusted-contacts/) each have their time, and Gita had hers too. The plan would have paid for the hours saved by not hearing the one who may know most.'
+a = 'Because a third person can refute two signatures of "I could not get hold of him" until the window ends. [Trusted contacts](/en/features/trusted-contacts/) each have their time, and Gita had hers too. The plan would have paid for the hours saved by not hearing the one who may know most.'
 q = "Why did the plan not skip the rest of the window after two signatures?"
 
 [[extra.article.questions]]
-a = "As a dry run, yes. The [simulator](/grand-finale/en/features/simulator/) plays the sample run, and you sit down in front of it with the successor and the contacts. At each [check-in on the schedule](/grand-finale/en/features/regular-check-ins/) and each signature let them say what they would do at that moment. You learn most from the places where everyone expected something different."
+a = "As a dry run, yes. The [simulator](/en/features/simulator/) plays the sample run, and you sit down in front of it with the successor and the contacts. At each [check-in on the schedule](/en/features/regular-check-ins/) and each signature let them say what they would do at that moment. You learn most from the places where everyone expected something different."
 q = "Can such a handover be rehearsed with my own people?"
 
 [[extra.article.sections]]
 body = """
 Try to find the person in this run who set the handover off. Eva and Filip merely signed that they had not got hold of Marek. The nodes confirmed that they saw the same record. The successor asked for nothing. And the last step was taken by nobody at all: for 72 hours nothing happened, and that is precisely why the runbook was handed over.
 
-So the decisive moment is the end of the [hold](/grand-finale/en/rules/hold-and-stand-down/). Up to and including that instant Marek had the last word, and his signature would have outweighed everything gathered until then. A second later it would only have been written down.
+So the decisive moment is the end of the [hold](/en/rules/hold-and-stand-down/). Up to and including that instant Marek had the last word, and his signature would have outweighed everything gathered until then. A second later it would only have been written down.
 
 This is worth taking in, because people picture a plan for silence as a switch: nobody answers, click, and it is out. Here silence was only the first condition. The contacts and the nodes decided on the next ones, and in the end Marek himself was given the floor once more. So what led to the handover was several consents and one right to say no that was not used. Other runs meet a fault or run short of signatures. This one differs in that it found no reason to stop anywhere."""
 id = "article-point"
@@ -139,35 +139,35 @@ title = "A handover that nobody set off"
 body = """
 Step by step the plan had to answer five things, and for each it needed someone else:
 
-- **Did Marek have a way to answer?** Yes, all three ways verifiably worked for the full 7 days. Without that, an [unknown state](/grand-finale/en/rules/unknown-is-not-silence/) would have ended the run.
-- **Does anyone know more about him?** Nobody did. Two of three contacts signed that they had not got hold of him, and Gita raised no objection. But [enough signatures](/grand-finale/en/rules/friends-quorum/) do not mean that people should stop looking.
-- **Do the machines see it the same way?** Yes, [two nodes confirmed the same state](/grand-finale/en/rules/node-agreement/) within 1 hour.
-- **Has Marek come back in the meantime?** He had not; the hold went by without a [stand-down](/grand-finale/en/glossary/#stand-down).
-- **Did the plan leave anything out?** No. The [safe path](/grand-finale/en/rules/safe-path-to-an-effect/) is checked when the plan is signed and again while it runs.
+- **Did Marek have a way to answer?** Yes, all three ways verifiably worked for the full 7 days. Without that, an [unknown state](/en/rules/unknown-is-not-silence/) would have ended the run.
+- **Does anyone know more about him?** Nobody did. Two of three contacts signed that they had not got hold of him, and Gita raised no objection. But [enough signatures](/en/rules/friends-quorum/) do not mean that people should stop looking.
+- **Do the machines see it the same way?** Yes, [two nodes confirmed the same state](/en/rules/node-agreement/) within 1 hour.
+- **Has Marek come back in the meantime?** He had not; the hold went by without a [stand-down](/en/glossary/#stand-down).
+- **Did the plan leave anything out?** No. The [safe path](/en/rules/safe-path-to-an-effect/) is checked when the plan is signed and again while it runs.
 
 So it asks first about what can be measured, then people, then machines, and in the end Marek again. Until the ways to Marek are verified the contacts get no request, and the hold does not begin before it makes sense.
 
-Why 72 hours, when [Jana's family archive](/grand-finale/en/use-cases/digital-archive-handover/) had 24? A longer hold verifies nothing more. It is only more room to come back, because strangers depend on Marek's library and they had no say in a change of maintainer."""
+Why 72 hours, when [Jana's family archive](/en/use-cases/digital-archive-handover/) had 24? A longer hold verifies nothing more. It is only more room to come back, because strangers depend on Marek's library and they had no say in a change of maintainer."""
 id = "article-reasons"
 title = "Each step answered a different question"
 
 [[extra.article.sections]]
 body = """
-The successor received a made-up runbook and nothing else. Marek wrote the text in advance, so it cannot show who signed, how long the wait was, or that Gita did not reply. The [recipient](/grand-finale/en/people/recipient/) therefore holds instructions, not an explanation. The plan does not answer the question "what happened to Marek", and nobody should expect the successor to.
+The successor received a made-up runbook and nothing else. Marek wrote the text in advance, so it cannot show who signed, how long the wait was, or that Gita did not reply. The [recipient](/en/people/recipient/) therefore holds instructions, not an explanation. The plan does not answer the question "what happened to Marek", and nobody should expect the successor to.
 
-Eva and Filip know what they signed. Whether the other one signed too, whether the nodes agreed and whether a handover took place, the plan did not tell them. Gita may have overlooked the request, or she may still have been trying to find Marek. The plan knows only the outcome: nothing came in before the [window](/grand-finale/en/glossary/#window) ended. Had she found him only during the hold, her signature would no longer have helped, but she could have reminded him to stop the handover himself.
+Eva and Filip know what they signed. Whether the other one signed too, whether the nodes agreed and whether a handover took place, the plan did not tell them. Gita may have overlooked the request, or she may still have been trying to find Marek. The plan knows only the outcome: nothing came in before the [window](/en/glossary/#window) ended. Had she found him only during the hold, her signature would no longer have helped, but she could have reminded him to stop the handover himself.
 
-The people who use the library noticed no change at all. The repository, the registry and the deployment stayed as they were. This is only a simulation, after all. But even in a real handover the first visible step, a message to the users for instance, would have to be taken by a person. The rest of the story can be read in the [record of the simulated effect](/grand-finale/en/feedback/effect-simulated/)."""
+The people who use the library noticed no change at all. The repository, the registry and the deployment stayed as they were. This is only a simulation, after all. But even in a real handover the first visible step, a message to the users for instance, would have to be taken by a person. The rest of the story can be read in the [record of the simulated effect](/en/feedback/effect-simulated/)."""
 id = "article-seen"
 title = "The successor knows the result, the contacts only their part"
 
 [[extra.article.sections]]
 body = """
-Change one thing: on the last evening of the hold Marek gets to his mail and copies the code from the original check-in. It is late, but it counts, and the [cycle closes](/grand-finale/en/glossary/#complete). The successor receives nothing and nobody learns how close it was. A signed stand-down does the same. You can see it close up with Petra, who [stopped her bundle during the hold](/grand-finale/en/use-cases/confidential-bundle-release/).
+Change one thing: on the last evening of the hold Marek gets to his mail and copies the code from the original check-in. It is late, but it counts, and the [cycle closes](/en/glossary/#complete). The successor receives nothing and nobody learns how close it was. A signed stand-down does the same. You can see it close up with Petra, who [stopped her bundle during the hold](/en/use-cases/confidential-bundle-release/).
 
 The same code serves a stranger just as well. Whoever gets into Marek's mail can stop the handover as well, and do so every time. They cannot bring one about that way. It is a nuisance the plan would rather live with than the opposite.
 
-The other turnings come earlier. Had Filip not signed, one signature would have been left and the plan would have stopped. What a missing signature does is shown by [Tomáš's plan with a stricter rule](/grand-finale/en/use-cases/cautious-policy/). Had Gita got hold of Marek, her signature would have ended it all. Notice how uneven this is: Marek could stop the run, and so could any contact who got hold of him. Nobody could set it going alone. Go through [the whole handover in the simulation](/grand-finale/en/simulate/project-handover-to-successor/) and at each step say who had that chance."""
+The other turnings come earlier. Had Filip not signed, one signature would have been left and the plan would have stopped. What a missing signature does is shown by [Tomáš's plan with a stricter rule](/en/use-cases/cautious-policy/). Had Gita got hold of Marek, her signature would have ended it all. Notice how uneven this is: Marek could stop the run, and so could any contact who got hold of him. Nobody could set it going alone. Go through [the whole handover in the simulation](/en/simulate/project-handover-to-successor/) and at each step say who had that chance."""
 id = "article-otherwise"
 title = "A single code from an e-mail would have stopped it"
 
@@ -175,9 +175,9 @@ title = "A single code from an e-mail would have stopped it"
 body = """
 Settle the length of the hold by one question: how long does it take you to get to your key or your mail when you are far away? Marek has 3 days. For someone who is often completely out of reach for longer that is too little, and no runbook, however good, will make up for it. And do not count on anyone telling you that the hold has begun. This version sends nothing, and the simulation contains no such notice.
 
-Then go back to what you are handing over. After the handover the plan is finished. It issues no further check-in, it merely writes down a late stand-down, and it does not take the runbook back from the successor. So ask whether you could live with it coming a week sooner than it should. A runbook, yes; access rights, probably not. Their [transfer to a successor](/grand-finale/en/connectors/release/repository-transfer-to-successor/) is a separate step that nobody performs here.
+Then go back to what you are handing over. After the handover the plan is finished. It issues no further check-in, it merely writes down a late stand-down, and it does not take the runbook back from the successor. So ask whether you could live with it coming a week sooner than it should. A runbook, yes; access rights, probably not. Their [transfer to a successor](/en/connectors/release/repository-transfer-to-successor/) is a separate step that nobody performs here.
 
-Finally, check that you are handing over what you think you are. Marek's plan also holds an archive of the source code, but no step gives it to anyone. That is not a mistake, only he and the successor have to know it. Two documents with different conditions in one [cycle](/grand-finale/en/glossary/#cycle) are not possible today; [separate conditions for effects](/grand-finale/en/features/separate-effect-conditions/) are still a design."""
+Finally, check that you are handing over what you think you are. Marek's plan also holds an archive of the source code, but no step gives it to anyone. That is not a mistake, only he and the successor have to know it. Two documents with different conditions in one [cycle](/en/glossary/#cycle) are not possible today; [separate conditions for effects](/en/features/separate-effect-conditions/) are still a design."""
 id = "article-yours"
 title = "Set the hold by your way back, not by your worries"
 
@@ -290,6 +290,187 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "marek does not answer the challenge. all three ways the plan tried to reach him verifiably worked the whole time. eva and filip confirm he did not get in touch."
+text = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the (made-up) handover runbook goes to the named successor alone, exactly once. this plan does not hand over the source archive."
+text = "The (made-up) handover runbook goes to the named successor alone, exactly once. This plan does not hand over the source archive."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "marek answers any time before the hold ends"
+text = "Marek answers any time before the hold ends"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes, nothing is handed over"
+text = "The cycle closes, nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly / stopped in time, nothing goes out"
+text = "The cycle closes calmly / Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "someone sends a forged reply or attestation"
+text = "Someone sends a forged reply or attestation"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "rejected, nothing counts"
+text = "Rejected, nothing counts"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated) / the system stops and waits for a person"
+text = "The handover happens (simulated) / The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only one trusted contact confirms"
+text = "Only one trusted contact confirms"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "no quorum, the plan waits"
+text = "No quorum, the plan waits"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."

@@ -10,7 +10,7 @@ alt_lang = "en"
 kind = "list-use_cases"
 lang = "cs"
 og_alt = "Scénáře – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
-og_image = "social/cs/page-use_cases.jpg"
+og_image = "social/cs/page-use_cases.png"
 path = "scenare/"
 readers = ["everyone"]
 title_tag = "Scénáře · Grand Finale"
@@ -128,11 +128,11 @@ path = "akce/atestovat-kontakt/"
 title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
 
 [[extra.article.questions]]
-a = "Je to tentýž běh ve dvou podobách. Stránka scénáře ho vypráví a vysvětluje, proč to tak dopadlo. [Stránka simulací](/grand-finale/simulace/) ho nechá přehrát po krocích, takže se můžeš kdykoli zastavit a podívat se, co plán v tu chvíli věděl."
+a = "Je to tentýž běh ve dvou podobách. Stránka scénáře ho vypráví a vysvětluje, proč to tak dopadlo. [Stránka simulací](/simulace/) ho nechá přehrát po krocích, takže se můžeš kdykoli zastavit a podívat se, co plán v tu chvíli věděl."
 q = "Čím se scénář liší od simulace?"
 
 [[extra.article.questions]]
-a = "Protože předání má jen jednu cestu a všechny ostatní vedou jinam. Hlídá to pravidlo o [bezpečné cestě k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/). Je to [záměr](/grand-finale/slovnik/#intent): v pochybnosti se má plán zastavit, a ne něco poslat."
+a = "Protože předání má jen jednu cestu a všechny ostatní vedou jinam. Hlídá to pravidlo o [bezpečné cestě k účinku](/pravidla/bezpecna-cesta-k-ucinku/). Je to [záměr](/slovnik/#intent): v pochybnosti se má plán zastavit, a ne něco poslat."
 q = "Proč tak málo scénářů končí předáním?"
 
 [[extra.article.questions]]
@@ -140,16 +140,16 @@ a = "Ano, a většinou to tak je. Běžná odpověď, pozdní odpověď, výpade
 q = "Může se jeden plán chovat podle víc scénářů?"
 
 [[extra.article.questions]]
-a = "Ten, ve kterém se nic nestane. Když začneš předáním archivu, budou mluvit o archivu a o tobě, ne o plánu. Po klidném běhu jim ukaž ten s Anou a hned i to, [co udělá podpis, že tě někdo zastihl](/grand-finale/akce/atestovat-kontakt/). Je to jediná věc, kterou po nich nejspíš budeš chtít, a trvá pár minut. Teprve když se začnou ptát sami, otevřete spolu něco složitějšího."
+a = "Ten, ve kterém se nic nestane. Když začneš předáním archivu, budou mluvit o archivu a o tobě, ne o plánu. Po klidném běhu jim ukaž ten s Anou a hned i to, [co udělá podpis, že tě někdo zastihl](/akce/atestovat-kontakt/). Je to jediná věc, kterou po nich nejspíš budeš chtít, a trvá pár minut. Teprve když se začnou ptát sami, otevřete spolu něco složitějšího."
 q = "Který scénář ukázat rodině jako první?"
 
 [[extra.article.sections]]
 body = """
-Detektivku by ti konec zkazil. Tady pomůže nejvíc. [Plán](/grand-finale/slovnik/#plan) totiž umí skončit jen třemi způsoby. [Cyklus](/grand-finale/slovnik/#cycle) se zavře a život jde dál. Plán se zastaví a čeká na člověka. Nebo proběhne [účinek](/grand-finale/slovnik/#action), tady vždycky jen v simulaci. Zeptej se tedy: který z těch konců chci vidět a kterého se bojím?
+Detektivku by ti konec zkazil. Tady pomůže nejvíc. [Plán](/slovnik/#plan) totiž umí skončit jen třemi způsoby. [Cyklus](/slovnik/#cycle) se zavře a život jde dál. Plán se zastaví a čeká na člověka. Nebo proběhne [účinek](/slovnik/#action), tady vždycky jen v simulaci. Zeptej se tedy: který z těch konců chci vidět a kterého se bojím?
 
 Podle jmen se tu hledá špatně. Klára vystupuje v několika příbězích a pokaždé jde o něco jiného. Jednou odpoví včas, jindy pozdě a jindy plán odvolá moc brzy. Tomáš zase narazí na výpadek, na vlastní automaty a nakonec na přísné pravidlo, které si sám zvolil. Postavy jsou vymyšlené. Jsou tu od toho, aby bylo vidět, koho se které rozhodnutí týká.
 
-Jestli chceš začít u sebe, a ne u děje, otevři radši stránku [pro koho to je](/grand-finale/pro-koho/). Ta vychází z toho, jak žiješ. Tahle vychází z jediné chvíle, ve které se něco láme: nepřišla odpověď, vypadla brána, [přítel](/grand-finale/slovnik/#friend) nepodepsal. Kdo se ptá „a co když“, je tu správně."""
+Jestli chceš začít u sebe, a ne u děje, otevři radši stránku [pro koho to je](/pro-koho/). Ta vychází z toho, jak žiješ. Tahle vychází z jediné chvíle, ve které se něco láme: nepřišla odpověď, vypadla brána, [přítel](/slovnik/#friend) nepodepsal. Kdo se ptá „a co když“, je tu správně."""
 id = "article-why"
 title = "Začni od konce"
 
@@ -157,42 +157,42 @@ title = "Začni od konce"
 body = """
 **Cyklus se zavře a nikdo nic nedostane.** Tyhle běhy se liší tím, kdo je zavřel a jak pozdě:
 
-- [Klára prostě odpoví](/grand-finale/scenare/bezne-potvrzeni/). Nejnudnější ze všech a nejlepší měřítko pro ostatní.
-- [Klára odpoví až po termínu](/grand-finale/scenare/pozdni-odpoved/), když už se plán ptá přátel.
-- [Sestra Lenka se dovolá Kláře](/grand-finale/scenare/ozve-se-ti-blizky-clovek/) v plánu, který nemá co předat.
-- [Ana podepíše, že zastihla Janu](/grand-finale/scenare/potvrzeni-pritelem/). Tady měl plán co předat, a přesto skončil.
-- [Petra předání odvolá](/grand-finale/scenare/predani-duverneho-balicku/), když už chyběl jen kus [ochranné lhůty](/grand-finale/slovnik/#hold).
-- [Klára plán odvolá ještě před túrou](/grand-finale/scenare/planovana-nepritomnost/) a musí to udělat podruhé.
+- [Klára prostě odpoví](/scenare/bezne-potvrzeni/). Nejnudnější ze všech a nejlepší měřítko pro ostatní.
+- [Klára odpoví až po termínu](/scenare/pozdni-odpoved/), když už se plán ptá přátel.
+- [Sestra Lenka se dovolá Kláře](/scenare/ozve-se-ti-blizky-clovek/) v plánu, který nemá co předat.
+- [Ana podepíše, že zastihla Janu](/scenare/potvrzeni-pritelem/). Tady měl plán co předat, a přesto skončil.
+- [Petra předání odvolá](/scenare/predani-duverneho-balicku/), když už chyběl jen kus [ochranné lhůty](/slovnik/#hold).
+- [Klára plán odvolá ještě před túrou](/scenare/planovana-nepritomnost/) a musí to udělat podruhé.
 
-**Plán se zastaví.** [Pauza](/grand-finale/slovnik/#pause) je pokaždé stejná, důvod nikdy:
+**Plán se zastaví.** [Pauza](/slovnik/#pause) je pokaždé stejná, důvod nikdy:
 
-- [Cesty k Tomášovi nejde ověřit](/grand-finale/scenare/vypadek-kontaktu/), a tak se plán nikoho ani nezeptá.
-- [Vítovi zůstane jediný server](/grand-finale/scenare/nedosazena-shoda-uzlu/) a ten sám rozhodnout nesmí.
-- [Za Petru odpovídá někdo cizí](/grand-finale/scenare/podvrzene-odpovedi/) a plán mu nevěří.
-- [Za Tomáše běží jen automaty](/grand-finale/scenare/aktivita-neni-potvrzeni/).
-- [Tomášovi chybí třetí podpis](/grand-finale/scenare/opatrna-politika/), protože chtěl souhlas všech.
+- [Cesty k Tomášovi nejde ověřit](/scenare/vypadek-kontaktu/), a tak se plán nikoho ani nezeptá.
+- [Vítovi zůstane jediný server](/scenare/nedosazena-shoda-uzlu/) a ten sám rozhodnout nesmí.
+- [Za Petru odpovídá někdo cizí](/scenare/podvrzene-odpovedi/) a plán mu nevěří.
+- [Za Tomáše běží jen automaty](/scenare/aktivita-neni-potvrzeni/).
+- [Tomášovi chybí třetí podpis](/scenare/opatrna-politika/), protože chtěl souhlas všech.
 
 **Účinek v simulaci proběhne.** Tady si všímej, co všechno musí platit předtím:
 
-- [Janin bratr dostane archiv](/grand-finale/scenare/predani-digitalniho-archivu/), první celá cesta, kterou má smysl projít.
-- [Markův nástupce dostane návod](/grand-finale/scenare/predani-projektu-nastupci/), ale žádná práva k projektu.
-- [Amiřiny servery se shodnou napodruhé](/grand-finale/scenare/obnova-po-ztrate-spojeni/), když se síť zase spojí.
-- [Dva Maini blízcí dostanou upozornění](/grand-finale/scenare/vecerni-cesta-domu/). Přátel se plán neptá a ochranná lhůta tu není.
-- [Jonas se do jedné nevrátí z vyjížďky](/grand-finale/scenare/po-jizde-se-neozval/) a o upozornění rozhodne sedm minut mezi dvěma podpisy.
+- [Janin bratr dostane archiv](/scenare/predani-digitalniho-archivu/), první celá cesta, kterou má smysl projít.
+- [Markův nástupce dostane návod](/scenare/predani-projektu-nastupci/), ale žádná práva k projektu.
+- [Amiřiny servery se shodnou napodruhé](/scenare/obnova-po-ztrate-spojeni/), když se síť zase spojí.
+- [Dva Maini blízcí dostanou upozornění](/scenare/vecerni-cesta-domu/). Přátel se plán neptá a ochranná lhůta tu není.
+- [Jonas se do jedné nevrátí z vyjížďky](/scenare/po-jizde-se-neozval/) a o upozornění rozhodne sedm minut mezi dvěma podpisy.
 
 Nejvíc prozradí dvojice. Jana a Petra projdou stejným ověřením a rozdíl udělá jediný podpis na konci. Vítovi i Amiře se nepovede první kolo serverů, jenže Amiře se síť vrátí. Pozor na Petřiny podvrhy a Tomášovy automaty. Plán se tam nezastavil kvůli nim, jen je nezapočítal. Zastavil se, protože nepodepsal žádný přítel. Kdyby dva přátelé podepsali, že se s nimi nespojili, běh by pokračoval k serverům i s hromadou podvrhů za zády.
 
-Poučná je i dvojice Klára a Klára. Pozdní odpověď platila, předčasné [odvolání](/grand-finale/slovnik/#stand-down) ne. Dřív tedy neznamená bezpečněji: plán počítá jen to, co patří k cyklu, který už běží."""
+Poučná je i dvojice Klára a Klára. Pozdní odpověď platila, předčasné [odvolání](/slovnik/#stand-down) ne. Dřív tedy neznamená bezpečněji: plán počítá jen to, co patří k cyklu, který už běží."""
 id = "article-choose"
 title = "Tři konce a kdo za ně může"
 
 [[extra.article.sections]]
 body = """
-Žádný z těch konců nikdo nenapsal od stolu. Autor zadal jen plán a události: v kolik přišla odpověď, kdy spadla brána, kdo podepsal. Závěr z toho spočítal [simulátor s vlastním časem](/grand-finale/funkce/simulator/). Když [scénář](/grand-finale/slovnik/#scenario) přehraješ desetkrát, dopadne desetkrát stejně. Proto se na něm dá ukázat, co způsobila jedna změna.
+Žádný z těch konců nikdo nenapsal od stolu. Autor zadal jen plán a události: v kolik přišla odpověď, kdy spadla brána, kdo podepsal. Závěr z toho spočítal [simulátor s vlastním časem](/funkce/simulator/). Když [scénář](/slovnik/#scenario) přehraješ desetkrát, dopadne desetkrát stejně. Proto se na něm dá ukázat, co způsobila jedna změna.
 
-Všechny běhy se také drží stejného pořadí a nikdy ho nepřeskočí. Nejdřív otázka, potom [okno na odpověď](/grand-finale/udalosti/okno-skoncilo/) a po něm kontrola, jestli k tobě vedla cesta. Až pak přijdou na řadu jiní lidé a servery. Díky tomu na každé stránce poznáš místo, kde se běh odchýlil od toho, který už znáš.
+Všechny běhy se také drží stejného pořadí a nikdy ho nepřeskočí. Nejdřív otázka, potom [okno na odpověď](/udalosti/okno-skoncilo/) a po něm kontrola, jestli k tobě vedla cesta. Až pak přijdou na řadu jiní lidé a servery. Díky tomu na každé stránce poznáš místo, kde se běh odchýlil od toho, který už znáš.
 
-A ještě něco je společné, i když to tak na první pohled nevypadá. Příjemce po celou dobu nic netuší. Jana může svůj plán měsíce potvrzovat a bratr se od něj nic nedozví. Kdybys čekal, že se lidé z plánu navzájem uvidí, hledej radši v [roli příjemce](/grand-finale/lide/prijemce/), co přesně se k němu kdy dostane.
+A ještě něco je společné, i když to tak na první pohled nevypadá. Příjemce po celou dobu nic netuší. Jana může svůj plán měsíce potvrzovat a bratr se od něj nic nedozví. Kdybys čekal, že se lidé z plánu navzájem uvidí, hledej radši v [roli příjemce](/lide/prijemce/), co přesně se k němu kdy dostane.
 
 Žádný scénář nakonec neřekne, proč někdo mlčel. Ty to jako čtenář víš, protože ti to prozradil příběh. Plán to nevěděl ani v jednom z nich. Zkus si při čtení zakrýt první odstavec a dívat se jen na záznam událostí. Najednou vidíš totéž co on: časy, podpisy a jednu odpověď, která chybí. Je toho překvapivě málo. Právě proto se tak často zastaví a čeká na někoho, kdo toho ví víc."""
 id = "article-shared"
@@ -206,17 +206,17 @@ Neřekne ti ani nic o úřadech a firmách. V Markově běhu dostane nástupce n
 
 A hlavně: nehledej tu pomoc pro chvíli, která právě běží. Plány na téhle stránce jen simulují a opravdu nikomu nic nepošlou. Když jde o zdraví nebo o bezpečí, volej [linku 112](https://digital-strategy.ec.europa.eu/en/policies/112). Čtení o Maině cestě domů ti na ulici nepomůže.
 
-Pokud tě žádný konec neuspokojil, možná nehledáš scénář, ale vlastní pravidlo. Co si v plánu smíš změnit a co ne, popisuje téma [tvoje pravidla a meze](/grand-finale/temata/vlastni-pravidla/). Přísnost si nastavíš sám, základní pojistky zůstanou."""
+Pokud tě žádný konec neuspokojil, možná nehledáš scénář, ale vlastní pravidlo. Co si v plánu smíš změnit a co ne, popisuje téma [tvoje pravidla a meze](/temata/vlastni-pravidla/). Přísnost si nastavíš sám, základní pojistky zůstanou."""
 id = "article-elsewhere"
 title = "Na co scénář odpovědět neumí"
 
 [[extra.article.sections]]
 body = """
-Vyber si jeden běh a zkus uhodnout konec, než ho pustíš. Dobrý první kandidát je [Petřino odvolání v simulaci](/grand-finale/simulace/predani-duverneho-balicku/), protože tam se dá konec snadno splést. Napiš si jednu větu: co se stane a kdo o tom rozhodne. Potom krokuj. Kde ses spletl, tam máš o plánu jinou představu, než jak doopravdy funguje. Je dobré to zjistit tady.
+Vyber si jeden běh a zkus uhodnout konec, než ho pustíš. Dobrý první kandidát je [Petřino odvolání v simulaci](/simulace/predani-duverneho-balicku/), protože tam se dá konec snadno splést. Napiš si jednu větu: co se stane a kdo o tom rozhodne. Potom krokuj. Kde ses spletl, tam máš o plánu jinou představu, než jak doopravdy funguje. Je dobré to zjistit tady.
 
 Potom scénář trochu pokaz. Na každé stránce je tabulka odchylek: co kdyby podepsal jen jeden přítel, co kdyby odvolání přišlo pozdě. Vezmi si tu, která by potkala nejspíš tebe. Jestli zapomínáš na termíny, je to pozdní odpověď. Jestli jezdíš tam, kde není signál, bude to výpadek.
 
-Až budeš vědět, který konec je tvůj, otevři ho rovnou ze stránky scénáře v editoru a vyměň jména za vymyšlená podle sebe. Pomůže ti lekce o tom, [jak plán nejdřív procvičit](/grand-finale/akademie/zkouska-a-revize/). Nepiš do něj nic skutečného, ani omylem.
+Až budeš vědět, který konec je tvůj, otevři ho rovnou ze stránky scénáře v editoru a vyměň jména za vymyšlená podle sebe. Pomůže ti lekce o tom, [jak plán nejdřív procvičit](/akademie/zkouska-a-revize/). Nepiš do něj nic skutečného, ani omylem.
 
 Nakonec se vrať k tomu nejnudnějšímu běhu. Tak by měl vypadat skoro každý tvůj cyklus. Kdyby tě i ten obtěžoval, je lepší změnit, jak často se plán ptá, než doufat, že si zvykneš."""
 id = "article-start"

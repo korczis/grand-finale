@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 og_alt = "Farewell letters that reach only the person they are for – A Grand Finale card picturing the made-up people the page is for: Documented. Write letters to the people you love now. Each letter belongs…"
-og_image = "social/en/connector-personal-letters.jpg"
+og_image = "social/en/connector-personal-letters.png"
 path = "en/connectors/release/personal-letters/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
@@ -96,17 +96,17 @@ Imagine that Eva, at her yearly reading, opens the letter to Lea and stops short
 
 This is how letters age. Not as a whole but sentence by sentence, and fastest of all those that advise the other person what to do. Sentences about what you went through together last. "I remember us putting up the tent in the rain" will still be true many years from now.
 
-So Eva does not look for typos. She crosses out advice and keeps memories. Then there is a small thing people forget: a corrected text is a new version of the [plan](/grand-finale/en/glossary/#plan), and until Eva [signs it again](/grand-finale/en/rules/authorized-revision/), the plan will not run by it. Once this is real, it will pay to do the letters and the signature in the same afternoon."""
+So Eva does not look for typos. She crosses out advice and keeps memories. Then there is a small thing people forget: a corrected text is a new version of the [plan](/en/glossary/#plan), and until Eva [signs it again](/en/rules/authorized-revision/), the plan will not run by it. Once this is real, it will pay to do the letters and the signature in the same afternoon."""
 id = "article-day"
 title = "The sentence that stopped being true in summer"
 
 [[extra.article.sections]]
 body = """
-The plan does not know why you are silent. It knows that you did not answer, that your [friends](/grand-finale/en/glossary/#friend) could not reach you and that nobody called anything off. All of that can happen to somebody who was lying in a foreign hospital without a phone and rings the doorbell a week later. Picture it: you are sitting in the kitchen with your daughter, and she has read your letter. Are you both a little embarrassed, or has something changed beyond repair?
+The plan does not know why you are silent. It knows that you did not answer, that your [friends](/en/glossary/#friend) could not reach you and that nobody called anything off. All of that can happen to somebody who was lying in a foreign hospital without a phone and rings the doorbell a week later. Picture it: you are sitting in the kitchen with your daughter, and she has read your letter. Are you both a little embarrassed, or has something changed beyond repair?
 
 A letter that says "I love you, and this is what I am proud of" passes that test. A confession, a family secret or the last word in an old dispute does not. Such a sentence does not belong in a plan built on silence. It belongs in a conversation, or in an envelope with somebody who can tell the difference. The price is plain: a person can lose the envelope, or open it.
 
-If you want the other person to hear your voice, there is the [personal recording](/grand-finale/en/connectors/release/personal-recording/). But it is harder to correct than paper: for one sentence you have to say the whole thing again. And put practical matters, such as where the insurance [policy](/grand-finale/en/glossary/#policy) is, in an [ordinary e-mail](/grand-finale/en/connectors/release/email-message/). Next to "I love you" a contract number feels cold, and the recipient will need to come back to it."""
+If you want the other person to hear your voice, there is the [personal recording](/en/connectors/release/personal-recording/). But it is harder to correct than paper: for one sentence you have to say the whole thing again. And put practical matters, such as where the insurance [policy](/en/glossary/#policy) is, in an [ordinary e-mail](/en/connectors/release/email-message/). Next to "I love you" a contract number feels cold, and the recipient will need to come back to it."""
 id = "article-choose"
 title = "Will the letter stand up if you come back?"
 
@@ -116,7 +116,7 @@ Lea and Marek will show each other their letters. Siblings do, even if you wish 
 
 The plan has no safeguard for this. It sees to whom a letter belongs, not to what it does to a second reader. Nor can it see when a child opens the message: between lessons, on the bus, alone at home. If you are writing to somebody under age, better name as the recipient an adult you both trust, who will hand the letter over at a good moment. It is one more link in the chain, but it is a person.
 
-How do you notice in time? Let somebody who knows the children read both texts and ask them one thing: "Which of these would you want to get?" If they answer without hesitating, you have some rewriting to do. Once a letter has been handed over, not even a [signed stand-down](/grand-finale/en/rules/hold-and-stand-down/) takes it back, since that counts only until the [hold](/grand-finale/en/glossary/#hold) ends."""
+How do you notice in time? Let somebody who knows the children read both texts and ask them one thing: "Which of these would you want to get?" If they answer without hesitating, you have some rewriting to do. Once a letter has been handed over, not even a [signed stand-down](/en/rules/hold-and-stand-down/) takes it back, since that counts only until the [hold](/en/glossary/#hold) ends."""
 id = "article-trouble"
 title = "Two letters side by side on one bed"
 
@@ -124,9 +124,9 @@ title = "Two letters side by side on one bed"
 body = """
 Do not put a real letter in this version. Everything in it is a simulation with made-up documents, and storage that no outsider could look into is not finished. Take some paper. Handwriting has something no file has, and an envelope with a name and a date works without electricity. Give it to a person you trust and tell them when to pass it on.
 
-Jana's story shows one more limit. Her plan holds a letter for her daughter, but [no step hands it over](/grand-finale/en/use-cases/digital-archive-handover/). Today a [cycle](/grand-finale/en/glossary/#cycle) can manage one [effect](/grand-finale/en/glossary/#action), and Jana's goes to her brother and the archive. Two letters to two people would therefore mean two plans. When you play [her run](/grand-finale/en/simulate/digital-archive-handover/), notice that the plan ended after the handover and the letter's turn will never come.
+Jana's story shows one more limit. Her plan holds a letter for her daughter, but [no step hands it over](/en/use-cases/digital-archive-handover/). Today a [cycle](/en/glossary/#cycle) can manage one [effect](/en/glossary/#action), and Jana's goes to her brother and the archive. Two letters to two people would therefore mean two plans. When you play [her run](/en/simulate/digital-archive-handover/), notice that the plan ended after the handover and the letter's turn will never come.
 
-The other trial will calm anybody who fears a letter might come twice. When the servers lose each other and meet again, [the handover happens only once](/grand-finale/en/use-cases/recovery-after-lost-connection/). Finally, pick one sentence from the finished letter and say it to that person today. Nobody has to wait for the best one. What else to settle with your family is on the page about [digital legacy](/grand-finale/en/for/digital-legacy/)."""
+The other trial will calm anybody who fears a letter might come twice. When the servers lose each other and meet again, [the handover happens only once](/en/use-cases/recovery-after-lost-connection/). Finally, pick one sentence from the finished letter and say it to that person today. Nobody has to wait for the best one. What else to settle with your family is on the page about [digital legacy](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "Paper, an envelope and one sentence aloud"
 
@@ -143,6 +143,19 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[extra.contract]
+issue = "I0351"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
 
 [[extra.crumbs]]
 label = "Home"

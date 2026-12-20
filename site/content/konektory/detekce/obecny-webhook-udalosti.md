@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
 og_alt = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Tvé systémy můžou plánu posílat události: přihlášení…"
-og_image = "social/cs/connector-event-webhook.jpg"
+og_image = "social/cs/connector-event-webhook.png"
 path = "konektory/detekce/obecny-webhook-udalosti/"
 readers = ["self-hosters", "researchers"]
 role = "transport"
@@ -81,7 +81,7 @@ path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.article.questions]]
-a = "Jakmile okno skončilo, nemůže, a je to [záměr](/grand-finale/slovnik/#intent). Kdyby stačilo rozsvítit v kuchyni, zastavil by ho kdokoli s klíčem od bytu. Jen opatrné pravidlo se kvůli události ve zmeškaném okně zastaví, ještě než se zeptá přátel. Zastavit ho umí tvoje podepsané [odvolání](/grand-finale/slovnik/#stand-down) nebo platná odpověď na [výzvu](/grand-finale/slovnik/#challenge), obojí do konce [ochranné lhůty](/grand-finale/slovnik/#hold)."
+a = "Jakmile okno skončilo, nemůže, a je to [záměr](/slovnik/#intent). Kdyby stačilo rozsvítit v kuchyni, zastavil by ho kdokoli s klíčem od bytu. Jen opatrné pravidlo se kvůli události ve zmeškaném okně zastaví, ještě než se zeptá přátel. Zastavit ho umí tvoje podepsané [odvolání](/slovnik/#stand-down) nebo platná odpověď na [výzvu](/slovnik/#challenge), obojí do konce [ochranné lhůty](/slovnik/#hold)."
 q = "Může událost aspoň zastavit plán, který už běží k předání?"
 
 [[extra.article.questions]]
@@ -89,14 +89,14 @@ a = "Čas pošli, ale počítej s tím, že plán řadí události podle okamži
 q = "Mám posílat i čas a místo události?"
 
 [[extra.article.questions]]
-a = "Ze samotného plánu ne. Přítel dostane jen žádost s termínem a podepisuje, jestli tě zastihl. K deníku se dostane jedině tehdy, když ti zároveň spravuje server, nebo když mu z něj někdo něco přepošle. Proto je lepší, když o stroje a o [svědectví](/grand-finale/slovnik/#attestation) nepečuje tentýž člověk."
+a = "Ze samotného plánu ne. Přítel dostane jen žádost s termínem a podepisuje, jestli tě zastihl. K deníku se dostane jedině tehdy, když ti zároveň spravuje server, nebo když mu z něj někdo něco přepošle. Proto je lepší, když o stroje a o [svědectví](/slovnik/#attestation) nepečuje tentýž člověk."
 q = "Uvidí události i přátelé, kterých se plán ptá?"
 
 [[extra.article.sections]]
 body = """
-Úterý, 7:40, dveře. Úterý, 17:55, dveře. Středa, 2:10, záloha hotová. Takhle by vypadal obyčejný týden u Marka, kdyby jeho dům a server posílaly [plánu](/grand-finale/slovnik/#plan) události. Na první pohled nuda. Zkus ho ale číst jako někdo, kdo Marka nezná. Za chvíli víš, kdy odchází, kdy se vrací a že ve čtvrtek nespal doma.
+Úterý, 7:40, dveře. Úterý, 17:55, dveře. Středa, 2:10, záloha hotová. Takhle by vypadal obyčejný týden u Marka, kdyby jeho dům a server posílaly [plánu](/slovnik/#plan) události. Na první pohled nuda. Zkus ho ale číst jako někdo, kdo Marka nezná. Za chvíli víš, kdy odchází, kdy se vrací a že ve čtvrtek nespal doma.
 
-S obvyklým pravidlem na plán žádný z těch řádků nepůsobí. Nezavře [cyklus](/grand-finale/slovnik/#cycle), nespustí dotaz na přátele a nic neoddálí. S opatrným pravidlem je to jinak: jediný řádek ve zmeškaném [okně](/grand-finale/slovnik/#window) stačí, aby se plán zastavil a [přátel](/grand-finale/slovnik/#friend) se nezeptal. Všechny pak zůstanou v [deníku](/grand-finale/slovnik/#evidence-log), ze kterého se nemaže. [Zaznamenaná aktivita](/grand-finale/udalosti/aktivita-nepotvrzuje/) je přesně tohle: plán ví, že se něco stalo, a nebere to jako odpověď.
+S obvyklým pravidlem na plán žádný z těch řádků nepůsobí. Nezavře [cyklus](/slovnik/#cycle), nespustí dotaz na přátele a nic neoddálí. S opatrným pravidlem je to jinak: jediný řádek ve zmeškaném [okně](/slovnik/#window) stačí, aby se plán zastavil a [přátel](/slovnik/#friend) se nezeptal. Všechny pak zůstanou v [deníku](/slovnik/#evidence-log), ze kterého se nemaže. [Zaznamenaná aktivita](/udalosti/aktivita-nepotvrzuje/) je přesně tohle: plán ví, že se něco stalo, a nebere to jako odpověď.
 
 Z toho plyne nezvyklé doporučení. Neposílej, co máš, ale co budeš jednou opravdu chtít číst. Hlášení, že záloha proběhla, jednou poslouží. Pohyb v předsíni neposlouží nikomu kromě toho, kdo si ho neměl přečíst. A čím méně událostí bude, tím dřív v nich uvidíš tu, na které záleží."""
 id = "article-day"
@@ -106,9 +106,9 @@ title = "Deník, který píše byt"
 body = """
 Na tuhle dvojici otázek musí být odpověď dřív, než kamkoli vložíš adresu webhooku. Pokud zní „nikdo a nic“, ušetři si práci. Událost, po které nikdo nehne prstem, jen zvětšuje hromadu.
 
-Když má po ní něco udělat plán, sáhl jsi vedle. Odpověď, která se počítá, umí poslat [podepsaný webhook](/grand-finale/konektory/detekce/podepsany-webhook/), a to jen tehdy, když ho spustíš ty. Když tě zajímá, jestli stroj ještě žije, je přesnější [pravidelný signál](/grand-finale/konektory/detekce/pravidelny-heartbeat/): jeho chybějící řádek něco znamená, kdežto událost, která nepřišla, prostě nenastala. A chceš-li vědět, jestli k tobě fungovala pošta, potřebuješ [pozorovatele poskytovatele](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/).
+Když má po ní něco udělat plán, sáhl jsi vedle. Odpověď, která se počítá, umí poslat [podepsaný webhook](/konektory/detekce/podepsany-webhook/), a to jen tehdy, když ho spustíš ty. Když tě zajímá, jestli stroj ještě žije, je přesnější [pravidelný signál](/konektory/detekce/pravidelny-heartbeat/): jeho chybějící řádek něco znamená, kdežto událost, která nepřišla, prostě nenastala. A chceš-li vědět, jestli k tobě fungovala pošta, potřebuješ [pozorovatele poskytovatele](/konektory/detekce/pozorovatel-zdravi-poskytovatele/).
 
-Obecnému webhooku zbývá jedna poctivá role: souvislosti pro člověka, který se později ptá, co se dělo. Cenou je soukromí. Deník vidí i ten, [kdo plán provozuje](/grand-finale/lide/provozovatel/), a ten by z něj o tvé domácnosti věděl víc než sousedi."""
+Obecnému webhooku zbývá jedna poctivá role: souvislosti pro člověka, který se později ptá, co se dělo. Cenou je soukromí. Deník vidí i ten, [kdo plán provozuje](/lide/provozovatel/), a ten by z něj o tvé domácnosti věděl víc než sousedi."""
 id = "article-choose"
 title = "Kdo to bude číst a co potom udělá?"
 
@@ -116,9 +116,9 @@ title = "Kdo to bude číst a co potom udělá?"
 body = """
 Marek neodpověděl a plán se zeptal přátel. Jeden z nich má na starosti Markův server, takže si deník přečte. V úterý někdo otevřel dveře a zhasl v kuchyni. Uleví se mu a zavolá to ostatním. Cyril, který se Markovi zrovna nemohl dovolat, podepíše, že je v kontaktu. Vždyť Marek je přece doma.
 
-Dveře ale otevřela sousedka, která chodí zalévat kytky. A [jediný podpis o zastižení](/grand-finale/akce/atestovat-kontakt/) ve vzorovém plánu cyklus zavře. Plán sám událost odmítl brát jako důkaz, jenže ona se k němu vrátila oklikou přes člověka, podepsaná a platná. Proti tomu žádná kontrola podpisu nepomůže.
+Dveře ale otevřela sousedka, která chodí zalévat kytky. A [jediný podpis o zastižení](/akce/atestovat-kontakt/) ve vzorovém plánu cyklus zavře. Plán sám událost odmítl brát jako důkaz, jenže ona se k němu vrátila oklikou přes člověka, podepsaná a platná. Proti tomu žádná kontrola podpisu nepomůže.
 
-Poznáš to podle jediného slova. Kdo řekne „určitě je v pořádku, protože“, ten Marka nezastihl, ten si ho dopočítal. Přátelé mají podepisovat hovor nebo setkání. Domluvte se na tom dopředu, a kdo vidí do deníku, ať z něj ostatním nepředčítá. Jak vypadá, když přítel [opravdu zvedne telefon](/grand-finale/scenare/potvrzeni-pritelem/), ukazuje jiný příběh."""
+Poznáš to podle jediného slova. Kdo řekne „určitě je v pořádku, protože“, ten Marka nezastihl, ten si ho dopočítal. Přátelé mají podepisovat hovor nebo setkání. Domluvte se na tom dopředu, a kdo vidí do deníku, ať z něj ostatním nepředčítá. Jak vypadá, když přítel [opravdu zvedne telefon](/scenare/potvrzeni-pritelem/), ukazuje jiný příběh."""
 id = "article-trouble"
 title = "Dveře se otevřely, takže je doma"
 
@@ -128,7 +128,7 @@ Plán zatím žádnou adresu pro události nemá, a ani v simulaci nepřijímá 
 
 Seřaď hlášení podle toho, kdo je způsobil. Na jedné straně budeš ty, na druhé stroj a někde mezi nimi návštěva. Pak hledej to, co chybí. Hlášení o záloze, které přestalo chodit už na jaře, je důležitější nález než všechna přihlášení dohromady. Ticho ve strojích se totiž nehlásí samo. Zapiš si k němu hned, kdo se o zálohu postará, jinak se za půl roku budeš divit podruhé.
 
-V [simulaci s automatickou aktivitou](/grand-finale/simulace/aktivita-neni-potvrzeni/) pak uvidíš, kolik váhy mají takové [stopy](/grand-finale/slovnik/#trace) pro plán. Commit, příspěvek i platba skončí v záznamu a okno se zavře bez odpovědi. Kdo sbírá data z přístrojů profesionálně a potřebuje oddělit sebe od stanice, najde podobnou potíž na stránce pro [výzkumníky](/grand-finale/pro-koho/vyzkumnici-v-terenu/). A samotné pravidlo, [proč se aktivita nepočítá](/grand-finale/pravidla/aktivita-neni-potvrzeni/), se vejde na jednu obrazovku."""
+V [simulaci s automatickou aktivitou](/simulace/aktivita-neni-potvrzeni/) pak uvidíš, kolik váhy mají takové [stopy](/slovnik/#trace) pro plán. Commit, příspěvek i platba skončí v záznamu a okno se zavře bez odpovědi. Kdo sbírá data z přístrojů profesionálně a potřebuje oddělit sebe od stanice, najde podobnou potíž na stránce pro [výzkumníky](/pro-koho/vyzkumnici-v-terenu/). A samotné pravidlo, [proč se aktivita nepočítá](/pravidla/aktivita-neni-potvrzeni/), se vejde na jednu obrazovku."""
 id = "article-today"
 title = "Přeber hlášení, která už dostáváš"
 
@@ -145,6 +145,10 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

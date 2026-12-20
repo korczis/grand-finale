@@ -22,7 +22,7 @@ lang = "cs"
 lead = "Ochranná lhůta je čas mezi shodou a účinkem. Patří tobě: tvůj podpis v ní vyhrává nad vším ostatním. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["I když se všichni shodli, můžeš být jen na cestě, v nemocnici nebo bez signálu; potřebuješ čas to uvést na pravou míru.", "Potřebuješ znát přesný konec lhůty, ne odhad."]
 og_alt = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do…"
-og_image = "social/cs/feedback-hold-started.jpg"
+og_image = "social/cs/feedback-hold-started.png"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 position = [7, 10]
 readers = ["everyone"]
@@ -115,14 +115,14 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

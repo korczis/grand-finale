@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Pauza je nejbezpečnější stav, jaký plán má. Nic se v ní nepředá a nikdo nic nedostane. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Když plán neví, má se zastavit, ne hádat.", "Potřebuješ znát důvod, abys věděl, co v nové verzi opravit."]
 og_alt = "Plán pozastaven: bezpečné zastavení s důvodem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav…"
-og_image = "social/cs/feedback-plan-paused.jpg"
+og_image = "social/cs/feedback-plan-paused.png"
 path = "zpetna-vazba/plan-pozastaven/"
 position = [10, 10]
 readers = ["everyone"]
@@ -236,21 +236,21 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.related.items]]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 

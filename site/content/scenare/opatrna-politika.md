@@ -12,18 +12,18 @@ alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
 editor = "simulace/"
 id = "cautious-policy"
-inputs = ["[Ověřené mlčení](/grand-finale/slovnik/#verified-silence) ve dvou cyklech", "Dvě [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem“"]
+inputs = ["[Ověřené mlčení](/slovnik/#verified-silence) ve dvou cyklech", "Dvě [potvrzení](/slovnik/#confirmation) [přátel](/slovnik/#friend) „nezastihl/a jsem“"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni…"
-og_image = "social/cs/use-case-cautious-policy.jpg"
-outcome = "[Cyklus](/grand-finale/slovnik/#cycle) 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a [plán](/grand-finale/slovnik/#plan) se pozastaví."
+og_image = "social/cs/use-case-cautious-policy.png"
+outcome = "[Cyklus](/slovnik/#cycle) 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a [plán](/slovnik/#plan) se pozastaví."
 path = "scenare/opatrna-politika/"
 readers = ["self-hosters"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/opatrna-politika/"
 situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
-table = [["Běžný průběh", "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious.", "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály", "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá", ["Systém se zastaví a čeká na člověka"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
 title_tag = "Stejné mlčení, opatrnější pravidlo · Grand Finale"
 view = "story"
@@ -91,7 +91,7 @@ path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.article.questions]]
-a = "Nepomohlo by to. Plán už stojí a jeho podpis patřil k oknu, které skončilo. Rozdíl proti Tomášovi je schválně: kdo plán napsal, smí svůj cyklus [zastavit i pozdě](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), dokud běží. Přátelé mají jen svoje okno."
+a = "Nepomohlo by to. Plán už stojí a jeho podpis patřil k oknu, které skončilo. Rozdíl proti Tomášovi je schválně: kdo plán napsal, smí svůj cyklus [zastavit i pozdě](/pravidla/ochranna-lhuta-a-odvolani/), dokud běží. Přátelé mají jen svoje okno."
 q = "Co kdyby Cyril podepsal den po termínu?"
 
 [[extra.article.questions]]
@@ -99,7 +99,7 @@ a = "Ne, počítají se jen ty, které jdou po sobě. Jakmile jednou odpovíš, 
 q = "Sčítají se zmeškané výzvy i po delší době?"
 
 [[extra.article.questions]]
-a = "Protože si ty dvě zprávy odporují: na výzvu nikdo neodpověděl, ale někdo nebo něco pracuje s účtem. Může to být Tomáš, robot nebo cizí člověk. Běžné pravidlo si [aktivity bez odpovědi](/grand-finale/scenare/aktivita-neni-potvrzeni/) nevšímá a pokračuje k přátelům. Opatrné ji předá k posouzení člověku."
+a = "Protože si ty dvě zprávy odporují: na výzvu nikdo neodpověděl, ale někdo nebo něco pracuje s účtem. Může to být Tomáš, robot nebo cizí člověk. Běžné pravidlo si [aktivity bez odpovědi](/scenare/aktivita-neni-potvrzeni/) nevšímá a pokračuje k přátelům. Opatrné ji předá k posouzení člověku."
 q = "Proč opatrné pravidlo zastaví plán, když se místo odpovědi objeví aktivita?"
 
 [[extra.article.questions]]
@@ -108,11 +108,11 @@ q = "Proč plán po prvním zmeškání nezkusil Tomáše zastihnout hned?"
 
 [[extra.article.sections]]
 body = """
-V tomhle běhu mlčí dva lidé. Tomáš neodpověděl na [výzvu](/grand-finale/slovnik/#challenge) a Cyril se neozval na žádost přátelům. K prvnímu tichu přistoupil plán důkladně: ověřil, že cesty k Tomášovi celou dobu fungovaly, a ještě mu dal druhou možnost. U druhého nezkoumal nic. Jen počkal na konec [okna](/grand-finale/slovnik/#window) a sečetl podpisy.
+V tomhle běhu mlčí dva lidé. Tomáš neodpověděl na [výzvu](/slovnik/#challenge) a Cyril se neozval na žádost přátelům. K prvnímu tichu přistoupil plán důkladně: ověřil, že cesty k Tomášovi celou dobu fungovaly, a ještě mu dal druhou možnost. U druhého nezkoumal nic. Jen počkal na konec [okna](/slovnik/#window) a sečetl podpisy.
 
 Přitom rozhodl právě Cyril. U běžného pravidla by na něm nezáleželo, protože dva podpisy stačí. Tady potřeboval plán všechny tři, a tak měla jeho nečinnost stejnou váhu jako výslovné „ne“. Možná byl proti. Možná žádost neviděl, protože byl na dovolené. Plán to nerozliší.
 
-V tom je celý smysl tohoto [scénáře](/grand-finale/slovnik/#scenario). [Shoda přátel](/grand-finale/pravidla/shoda-pratel/) vypadá jako otázka, kolik lidí se má vyslovit pro. Ve skutečnosti určuje i to, kolik jich stačí, aby se nestalo nic. Když chceš souhlas všech, dáváš každému z nich tiché právo plán zastavit. I tomu, kdo si toho nevšimne."""
+V tom je celý smysl tohoto [scénáře](/slovnik/#scenario). [Shoda přátel](/pravidla/shoda-pratel/) vypadá jako otázka, kolik lidí se má vyslovit pro. Ve skutečnosti určuje i to, kolik jich stačí, aby se nestalo nic. Když chceš souhlas všech, dáváš každému z nich tiché právo plán zastavit. I tomu, kdo si toho nevšimne."""
 id = "article-point"
 title = "Dvě ticha, a jen jedno se ověřuje"
 
@@ -120,7 +120,7 @@ title = "Dvě ticha, a jen jedno se ověřuje"
 body = """
 Když skončilo první okno, pravidlo se podívalo na dvě čísla: kolikrát po sobě Tomáš chyběl a jestli se místo odpovědi neobjevila nějaká aktivita. Obojí byla nula, a tak navrhlo zkusit to znovu. Cyklus se zavřel a přátelé se nedozvěděli nic. Výzva pro další cyklus vyšla podle rozvrhu 14 dní po té první.
 
-Po druhém zmeškaném okně už pravidlo vidělo jedno dřívější zmeškání a navrhlo zeptat se přátel. K tomu přidalo dvě přání. Chtělo na ně čekat 5 dní, a to se vešlo do mezí od 1 dne do 7 dnů, které Tomáš schválil. Chtělo také tři podpisy místo dvou. I to prošlo, protože [pravidlo smí nároky jen zpřísnit](/grand-finale/pravidla/politika-navrhuje/). Kdyby navrhlo jeden, plán by ho odmítl a zastavil se.
+Po druhém zmeškaném okně už pravidlo vidělo jedno dřívější zmeškání a navrhlo zeptat se přátel. K tomu přidalo dvě přání. Chtělo na ně čekat 5 dní, a to se vešlo do mezí od 1 dne do 7 dnů, které Tomáš schválil. Chtělo také tři podpisy místo dvou. I to prošlo, protože [pravidlo smí nároky jen zpřísnit](/pravidla/politika-navrhuje/). Kdyby navrhlo jeden, plán by ho odmítl a zastavil se.
 
 Po 5 dnech byly podpisy dva. Plán nečekal na zbývajícího přítele ani hodinu navíc, protože délka okna patří k tomu, co Tomáš podepsal. Serverů se neptal, lhůta nezačala a nic se nechystalo k předání. Kdo si tu odmyslí pravidlo, má před sebou plán, který by pokračoval."""
 id = "article-reasons"
@@ -128,7 +128,7 @@ title = "Co pravidlo chtělo a co mu plán dovolil"
 
 [[extra.article.sections]]
 body = """
-Žádost přátelům se ptá na jediné: zastihl jsi ho, nebo ne, a do kdy máš odpovědět. Kolik podpisů plán potřebuje, v ní nestojí. Cyril si tedy mohl klidně říct, že Ana s Benem to jistě vyřídí. U jiného plánu by měl pravdu. Co takové [svědectví přítele](/grand-finale/udalosti/svedectvi-pritele/) znamená a co ne, by měl vědět dřív, než žádost přijde.
+Žádost přátelům se ptá na jediné: zastihl jsi ho, nebo ne, a do kdy máš odpovědět. Kolik podpisů plán potřebuje, v ní nestojí. Cyril si tedy mohl klidně říct, že Ana s Benem to jistě vyřídí. U jiného plánu by měl pravdu. Co takové [svědectví přítele](/udalosti/svedectvi-pritele/) znamená a co ne, by měl vědět dřív, než žádost přijde.
 
 Ana a Ben svou část splnili a výsledek se k nim nedostal. Neví ani to, že jejich dva podpisy nestačily. Kdyby to tušili, mohli Cyrilovi zavolat a zeptat se ho, jestli o žádosti ví. Plán je k tomu nevybídne.
 
@@ -140,13 +140,13 @@ title = "Cyril netušil, že na něm všechno stojí"
 
 [[extra.article.sections]]
 body = """
-Každá z nich vede jinam. Kdyby napsal, že Tomáše také nezastihl, byly by podpisy tři. Na řadu by přišly servery, pak [ochranná lhůta](/grand-finale/slovnik/#hold), a konec by vypadal jako u [Janina archivu, který dostal příjemce](/grand-finale/scenare/predani-digitalniho-archivu/). Tam panovalo stejné ticho, jen stačily dva podpisy.
+Každá z nich vede jinam. Kdyby napsal, že Tomáše také nezastihl, byly by podpisy tři. Na řadu by přišly servery, pak [ochranná lhůta](/slovnik/#hold), a konec by vypadal jako u [Janina archivu, který dostal příjemce](/scenare/predani-digitalniho-archivu/). Tam panovalo stejné ticho, jen stačily dva podpisy.
 
-Kdyby naopak napsal „mluvil jsem s ním“, cyklus by se zavřel hned. Na tohle stačí jediný člověk i v opatrném plánu, jak ukazuje [podpis, který cyklus uzavřel](/grand-finale/scenare/potvrzeni-pritelem/). Přísnost tedy působí jen jedním směrem. Pokračovat je těžší, zastavit stejně snadné jako dřív.
+Kdyby naopak napsal „mluvil jsem s ním“, cyklus by se zavřel hned. Na tohle stačí jediný člověk i v opatrném plánu, jak ukazuje [podpis, který cyklus uzavřel](/scenare/potvrzeni-pritelem/). Přísnost tedy působí jen jedním směrem. Pokračovat je těžší, zastavit stejně snadné jako dřív.
 
 Zastavit plán může i něco, co se stalo dávno před Cyrilem. Opatrné pravidlo stojí na dvou zmeškáních. Když se dodatečně ukáže, že při prvním z nich nefungovaly dvě cesty, opora zmizí. Plán se Tomáše zeptá ještě jednou, a když neodpoví, zastaví se bez jediné žádosti přátelům. Dvě ticha musí být doložená obě.
 
-A pozor na podobně znějící případ. Tentýž Tomáš zažil i [výpadek, při kterém plán nevěděl](/grand-finale/scenare/vypadek-kontaktu/), jestli výzvu vůbec bylo kde číst. Tam stál kvůli cestám, tady kvůli lidem. V obou případech uvidíš [pauzu](/grand-finale/slovnik/#pause), ale opravuješ něco jiného: tam hlídání [kanálů](/grand-finale/slovnik/#channel), tady dohodu s přáteli. Záznam v [simulaci opatrného pravidla](/grand-finale/simulace/opatrna-politika/) ten rozdíl ukáže v jediném řádku."""
+A pozor na podobně znějící případ. Tentýž Tomáš zažil i [výpadek, při kterém plán nevěděl](/scenare/vypadek-kontaktu/), jestli výzvu vůbec bylo kde číst. Tam stál kvůli cestám, tady kvůli lidem. V obou případech uvidíš [pauzu](/slovnik/#pause), ale opravuješ něco jiného: tam hlídání [kanálů](/slovnik/#channel), tady dohodu s přáteli. Záznam v [simulaci opatrného pravidla](/simulace/opatrna-politika/) ten rozdíl ukáže v jediném řádku."""
 id = "article-otherwise"
 title = "Dvě věty, které Cyril mohl podepsat"
 
@@ -156,9 +156,9 @@ Opatrné pravidlo má dvě části a nemusíš brát obě. Druhý pokus chrání
 
 Pro člověka, který často cestuje, dává smysl první část. Tomášovi by sama o sobě ušetřila poplach po jednom zapomenutí a jediný zaneprázdněný přítel by plán nezablokoval. Druhou si nech pro lidi, kteří opravdu odpovídají, a pro věci, které nejdou vzít zpátky. Myslí to dobře i ten, kdo k pravidlu „všichni“ přidá pro jistotu dalšího přítele, jenže tím ho ještě přitvrdí: každý nový člověk je další, na kterého se čeká. Dobrý kompromis bývá nechat dva podpisy a víc času.
 
-Jiný kompromis, tedy mírné podmínky pro zprávu a přísné pro dokumenty, je zatím návrh: [každý účinek s vlastními podmínkami](/grand-finale/funkce/samostatne-podminky-ucinku/) dnes v jednom cyklu nejde.
+Jiný kompromis, tedy mírné podmínky pro zprávu a přísné pro dokumenty, je zatím návrh: [každý účinek s vlastními podmínkami](/funkce/samostatne-podminky-ucinku/) dnes v jednom cyklu nejde.
 
-[Vlastní pravidla](/grand-finale/funkce/rhai-politiky/) jsou součástí plánu. V [editoru](/grand-finale/funkce/vizualni-editor/) uvidíš, jak plán po změně vypadá, a v simulaci, co by udělal. Víc než simulovat tato verze neumí: přátelům nic neposílá a nikomu nic nepředá. Nová verze platí, až ji podepíšeš, takže jiné pravidlo nemůže potichu zavést nikdo než ty."""
+[Vlastní pravidla](/funkce/rhai-politiky/) jsou součástí plánu. V [editoru](/funkce/vizualni-editor/) uvidíš, jak plán po změně vypadá, a v simulaci, co by udělal. Víc než simulovat tato verze neumí: přátelům nic neposílá a nikomu nic nepředá. Nová verze platí, až ji podepíšeš, takže jiné pravidlo nemůže potichu zavést nikdo než ty."""
 id = "article-yours"
 title = "Kdy se vyplatí chtít všechny"
 
@@ -710,6 +710,151 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = false
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
+text = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví."
+text = "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "pravidlo navrhne nižší práh"
+text = "Pravidlo navrhne nižší práh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "hostitel odmítne, pauza"
+text = "Hostitel odmítne, pauza"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály"
+text = "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "první cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá"
+text = "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."

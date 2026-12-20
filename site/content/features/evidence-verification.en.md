@@ -42,13 +42,14 @@ graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-wi
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
-limits = "Watching the health of real [channels](/grand-finale/en/glossary/#channel) is still only proposed."
+limits = "Watching the health of real [channels](/en/glossary/#channel) is still only proposed."
 og_alt = "Evidence verification – A Grand Finale card picturing the made-up people the page is for: Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right…"
-og_image = "social/en/feature-evidence-verification.jpg"
+og_image = "social/en/feature-evidence-verification.png"
 path = "en/features/evidence-verification/"
 readers = ["journalists", "whistleblowers", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
+tables = true
 title_tag = "Evidence verification · Grand Finale"
 view = "reference"
 
@@ -279,7 +280,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
@@ -371,6 +372,188 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Where to find it"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/"
+key = "feature"
+kind = "link"
+sort = "evidence verification"
+text = "Evidence verification"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#moments"
+key = "moments"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#use-cases"
+key = "situations"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#rules"
+key = "rules"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/evidence-verification/#audiences"
+key = "audiences"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/evidence-verification.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/evidence-verification/"
 
 [[extra.questions]]
 path = "en/faq/#outage"
@@ -510,4 +693,4 @@ step = "en/simulate/regular-check-in/?step=3#s3"
 title = "A regular check-in: you answer and nothing happens"
 watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++
-Every reply belongs to one specific [challenge](/grand-finale/en/glossary/#challenge), so nobody can copy it into another [cycle](/grand-finale/en/glossary/#cycle) or someone else's [plan](/grand-finale/en/glossary/#plan). Through Git you sign it with your key. By email or SMS you answer with a code derived from the challenge, and anyone who reads the message can copy that code. A reply's time is the moment the plan received it; a date the sender writes is never used.
+Every reply belongs to one specific [challenge](/en/glossary/#challenge), so nobody can copy it into another [cycle](/en/glossary/#cycle) or someone else's [plan](/en/glossary/#plan). Through Git you sign it with your key. By email or SMS you answer with a code derived from the challenge, and anyone who reads the message can copy that code. A reply's time is the moment the plan received it; a date the sender writes is never used.

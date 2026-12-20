@@ -20,7 +20,7 @@ kind = "connector"
 lang = "en"
 lead = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
 og_alt = "An encrypted package with a separate part for each recipient – A Grand Finale card picturing the made-up people the page is for: Documented. Each recipient gets only their own part, encrypted for…"
-og_image = "social/en/connector-multi-recipient-package.jpg"
+og_image = "social/en/connector-multi-recipient-package.png"
 path = "en/connectors/release/multi-recipient-package/"
 readers = ["whistleblowers"]
 reversibility = "irreversible"
@@ -96,7 +96,7 @@ Dividing things among people sounds like a moment's work. Try it one Sunday with
 
 This is not about tidiness, it is about relationships. A package for several people is really several conversations that will one day take place without you. Each envelope has to stand on its own, because its reader may have nobody to ask.
 
-Then further weeks come, and the envelopes age at different speeds. The memories in a letter to your daughter [hold](/grand-finale/en/glossary/#hold) for many years, the advice in it does not. Instructions for the company are useless once the accountant changes. So do not check them all equally often. Open the one that speaks of money or of operations after every bigger change. And whenever a recipient changes, [the plan needs a new signature](/grand-finale/en/actions/revise-a-plan/), even if you never touched the other parts."""
+Then further weeks come, and the envelopes age at different speeds. The memories in a letter to your daughter [hold](/en/glossary/#hold) for many years, the advice in it does not. Instructions for the company are useless once the accountant changes. So do not check them all equally often. Open the one that speaks of money or of operations after every bigger change. And whenever a recipient changes, [the plan needs a new signature](/en/actions/revise-a-plan/), even if you never touched the other parts."""
 id = "article-day"
 title = "Three envelopes on the kitchen table"
 
@@ -104,9 +104,9 @@ title = "Three envelopes on the kitchen table"
 body = """
 Count on them telling each other. Encryption keeps Lea from opening somebody else's part. It does not prevent "and what did you get?" over Sunday lunch. If you picture all the recipients at one table and nothing sends a chill down your spine, a package is the right choice. If something does, a better lock will not help, but an extra sentence in each envelope will, or a conversation today.
 
-For one person you need no package. If a successor is to take over everything, [a recovery package](/grand-finale/en/connectors/release/recovery-package/) suits better, where passwords and instructions stay together. Letters that have nothing to do with the rest can remain [personal letters of their own](/grand-finale/en/connectors/release/personal-letters/).
+For one person you need no package. If a successor is to take over everything, [a recovery package](/en/connectors/release/recovery-package/) suits better, where passwords and instructions stay together. Letters that have nothing to do with the rest can remain [personal letters of their own](/en/connectors/release/personal-letters/).
 
-Now for what today's version cannot do. One [effect](/grand-finale/en/glossary/#action) hands over one document. If you enter two recipients in a [plan](/grand-finale/en/glossary/#plan), such as the editor and the lawyer in [Petra's confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/), both get the same in the simulation. In the design everyone gets the whole package and opens only their own part, but that encryption is not finished. So different parts would today mean several plans, each with check-ins and [friends](/grand-finale/en/glossary/#friend) of its own. That is a price to think over before you start slicing."""
+Now for what today's version cannot do. One [effect](/en/glossary/#action) hands over one document. If you enter two recipients in a [plan](/en/glossary/#plan), such as the editor and the lawyer in [Petra's confidential bundle](/en/use-cases/confidential-bundle-release/), both get the same in the simulation. In the design everyone gets the whole package and opens only their own part, but that encryption is not finished. So different parts would today mean several plans, each with check-ins and [friends](/en/glossary/#friend) of its own. That is a price to think over before you start slicing."""
 id = "article-choose"
 title = "What happens when they tell each other?"
 
@@ -114,7 +114,7 @@ title = "What happens when they tell each other?"
 body = """
 Tomáš put the photographs on a disk and locked it with a password. The disk belongs to Lea's part. He noted the password among his other passwords, and those are in Ondra's part, because they concern the company. Every envelope is in order and encrypted for the right person. Still Lea holds a little box that will not open, and Ondra a line he can make nothing of.
 
-If the two get on, a phone call settles it. If they do not, the photographs have become grounds for a quarrel. And once the package has been handed over, its author can add nothing. At that moment the plan ends, and a late [stand-down](/grand-finale/en/glossary/#stand-down) [takes nothing back](/grand-finale/en/rules/hold-and-stand-down/).
+If the two get on, a phone call settles it. If they do not, the photographs have become grounds for a quarrel. And once the package has been handed over, its author can add nothing. At that moment the plan ends, and a late [stand-down](/en/glossary/#stand-down) [takes nothing back](/en/rules/hold-and-stand-down/).
 
 The only way to see such a tie is to give each part to somebody who does not know the others. Ask them to tell you what they would do with it. Where they ask "and where is the password?", you have found something. In the same way you will discover a person you forgot. A son who receives nothing will draw his own conclusions, even if it was mere oversight. Giving him an envelope with a single sentence is better than leaving him to guess."""
 id = "article-trouble"
@@ -126,7 +126,7 @@ Today no real encrypted parts go anywhere, everything is only simulated. So put 
 
 To what remains, add the first sentence the person will read. It should not begin with a password or an account number. This will do: "This is for you, there is no hurry, and if you do not understand something, ring Eva."
 
-Then play [the way of Jana's archive to her brother](/grand-finale/en/simulate/digital-archive-handover/). Notice the daughter, who has a letter in the plan and still receives nothing. That is just what happens to a part you only put on the list and tie to no step. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. Before you settle on people, read with them what it means to be a [recipient](/grand-finale/en/people/recipient/). One of them may say that they do not want their part, and that is better known today."""
+Then play [the way of Jana's archive to her brother](/en/simulate/digital-archive-handover/). Notice the daughter, who has a letter in the plan and still receives nothing. That is just what happens to a part you only put on the list and tie to no step. [Separate conditions for each thing](/en/features/separate-effect-conditions/) are still a proposal. Before you settle on people, read with them what it means to be a [recipient](/en/people/recipient/). One of them may say that they do not want their part, and that is better known today."""
 id = "article-today"
 title = "Make the package smaller before you wrap it"
 
@@ -136,6 +136,19 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
+
+[extra.contract]
+issue = "I0339"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
 
 [[extra.crumbs]]
 label = "Home"

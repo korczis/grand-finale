@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 og_alt = "Pravidelné potvrzení e-mailem: odpověď na výzvu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy…"
-og_image = "social/cs/connector-email-check-in.jpg"
+og_image = "social/cs/connector-email-check-in.png"
 path = "konektory/detekce/potvrzeni-e-mailem/"
 readers = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
 role = "transport"
@@ -97,31 +97,31 @@ q = "Vadí, když odpovím dvakrát?"
 
 [[extra.article.sections]]
 body = """
-V ukázkovém [plánu](/grand-finale/slovnik/#plan) odchází [výzva](/grand-finale/slovnik/#challenge) v pondělí ráno, jednou za 14 dní. Ve schránce se zařadí mezi fakturu, pozvánku na třídní schůzku a newsletter, ze kterého ses chtěl dávno odhlásit. Nic nezazvoní a nikdo tě nehoní. To je na e-mailu příjemné, a zároveň se na to dá snadno zapomenout.
+V ukázkovém [plánu](/slovnik/#plan) odchází [výzva](/slovnik/#challenge) v pondělí ráno, jednou za 14 dní. Ve schránce se zařadí mezi fakturu, pozvánku na třídní schůzku a newsletter, ze kterého ses chtěl dávno odhlásit. Nic nezazvoní a nikdo tě nehoní. To je na e-mailu příjemné, a zároveň se na to dá snadno zapomenout.
 
-Vyřídit ji hned nemusíš. Na odpověď je 7 dní, a tak ji klidně přilep k něčemu, co u počítače děláš stejně: k nedělnímu placení složenek nebo k ranní kávě. Otevřeš zprávu, opíšeš kód a odešleš. Když se překlepneš, nic se neděje. Plán špatný kód odmítne, [okno](/grand-finale/slovnik/#window) běží dál a ty to zkusíš znovu.
+Vyřídit ji hned nemusíš. Na odpověď je 7 dní, a tak ji klidně přilep k něčemu, co u počítače děláš stejně: k nedělnímu placení složenek nebo k ranní kávě. Otevřeš zprávu, opíšeš kód a odešleš. Když se překlepneš, nic se neděje. Plán špatný kód odmítne, [okno](/slovnik/#window) běží dál a ty to zkusíš znovu.
 
-E-mail může být v plánu i jen pro jistotu. Klára ho tam má, a přesto jednou odpoví podepsaným commitem a podruhé kódem z SMS. Zprávy ve schránce nechá být a [cyklus se zavře i tak](/grand-finale/scenare/bezne-potvrzeni/). Pozor jen na jednu drobnost: každá cesta má vlastní kód. Ten z esemesky v e-mailu neplatí, i když patří ke stejné výzvě."""
+E-mail může být v plánu i jen pro jistotu. Klára ho tam má, a přesto jednou odpoví podepsaným commitem a podruhé kódem z SMS. Zprávy ve schránce nechá být a [cyklus se zavře i tak](/scenare/bezne-potvrzeni/). Pozor jen na jednu drobnost: každá cesta má vlastní kód. Ten z esemesky v e-mailu neplatí, i když patří ke stejné výzvě."""
 id = "article-day"
 title = "Zpráva, která smí počkat do neděle"
 
 [[extra.article.sections]]
 body = """
-Schránka není přivázaná k jednomu přístroji. Když ti telefon spadne do jezera, odpovíš z půjčeného notebooku nebo z knihovny. [SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) tohle neumí, zato si jí dřív všimneš. Kdo tráví dny u počítače, ať začne e-mailem. Kdo poštu otevírá jen kvůli účtenkám, ať ji má až jako druhou cestu.
+Schránka není přivázaná k jednomu přístroji. Když ti telefon spadne do jezera, odpovíš z půjčeného notebooku nebo z knihovny. [SMS](/konektory/detekce/potvrzeni-sms/) tohle neumí, zato si jí dřív všimneš. Kdo tráví dny u počítače, ať začne e-mailem. Kdo poštu otevírá jen kvůli účtenkám, ať ji má až jako druhou cestu.
 
 Ta výhoda ale potichu zmizí, když se do schránky přihlašuješ přes mobil. Druhý krok při přihlášení je správná ochrana, jen má svou cenu: s telefonem pak přijdeš o SMS i o poštu naráz. Pokud ti poskytovatel umí vydat záložní kódy, vytiskni si je a dej je k pasu.
 
-Dvě schránky u téže firmy ti moc nepomůžou, protože vypadnou spolu. A proti cizím očím nepomůže ani deset schránek. Na to je potřeba podpis. V simulaci ho dnes zastupuje [commit podepsaný klíčem](/grand-finale/konektory/detekce/podepsany-git-commit/), [podpis přes PGP](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/) je zatím jen návrh. Cena podpisu je jasná: o klíč se musíš starat a nikdo ti ho neobnoví jako zapomenuté heslo."""
+Dvě schránky u téže firmy ti moc nepomůžou, protože vypadnou spolu. A proti cizím očím nepomůže ani deset schránek. Na to je potřeba podpis. V simulaci ho dnes zastupuje [commit podepsaný klíčem](/konektory/detekce/podepsany-git-commit/), [podpis přes PGP](/konektory/detekce/vyzva-podepsana-pgp/) je zatím jen návrh. Cena podpisu je jasná: o klíč se musíš starat a nikdo ti ho neobnoví jako zapomenuté heslo."""
 id = "article-choose"
 title = "Schránka, číslo, nebo klíč"
 
 [[extra.article.sections]]
 body = """
-Odjíždíš na dovolenou a nastavíš, co nastavuje každý: přeposílání kolegovi a automatickou odpověď. Kolega teď čte i výzvy, a v každé je kód. Nemusí mít zlý úmysl. Stačí, že chce pomoct a vyřídí to za tebe. Plán dostane platnou odpověď a o tobě přitom neví nic. Platí to i po termínu, protože [pozdní odpověď s kódem](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) [cyklus](/grand-finale/slovnik/#cycle) zastaví, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold). Kdo čte tvoji poštu, plán nespustí, ale umlčet ho umí.
+Odjíždíš na dovolenou a nastavíš, co nastavuje každý: přeposílání kolegovi a automatickou odpověď. Kolega teď čte i výzvy, a v každé je kód. Nemusí mít zlý úmysl. Stačí, že chce pomoct a vyřídí to za tebe. Plán dostane platnou odpověď a o tobě přitom neví nic. Platí to i po termínu, protože [pozdní odpověď s kódem](/pravidla/ochranna-lhuta-a-odvolani/) [cyklus](/slovnik/#cycle) zastaví, dokud neskončí [ochranná lhůta](/slovnik/#hold). Kdo čte tvoji poštu, plán nespustí, ale umlčet ho umí.
 
 S automatickou odpovědí je to ještě zapeklitější. Některé programy do ní vloží celou původní zprávu, tedy i kód. Jak by skutečné napojení na poštu poznalo takovou ozvěnu od tebe, zatím vyřešené není. Pro plán si proto vyber schránku, kde žádný automat neodpovídá.
 
-Opačná potíž je filtr, který výzvu uklidí do složky, kam nechodíš. Pošta funguje, a tak to pro plán není výpadek. Ticho se počítá. Obojí poznáš včas z kalendáře a ze záznamu. Víš, kdy měla výzva odejít, a když ji ten den nevidíš, hledej ji. A když v záznamu najdeš odpověď, o které nevíš, změň heslo a [podepiš novou verzi plánu](/grand-finale/akce/upravit-plan/)."""
+Opačná potíž je filtr, který výzvu uklidí do složky, kam nechodíš. Pošta funguje, a tak to pro plán není výpadek. Ticho se počítá. Obojí poznáš včas z kalendáře a ze záznamu. Víš, kdy měla výzva odejít, a když ji ten den nevidíš, hledej ji. A když v záznamu najdeš odpověď, o které nevíš, změň heslo a [podepiš novou verzi plánu](/akce/upravit-plan/)."""
 id = "article-trouble"
 title = "Odpověď, kterou jsi nenapsal"
 
@@ -129,9 +129,9 @@ title = "Odpověď, kterou jsi nenapsal"
 body = """
 Dnešní verze e-mail jen simuluje a žádnou zprávu nepošle. Schránku si ale můžeš připravit hned. Začni u odeslané pošty a najdi období, kdy jsi nikomu nenapsal. Možná to byla chřipka, možná chata bez internetu. Tak dlouho umíš mlčet, aniž se cokoli stalo, a podle toho se pozná příliš krátké okno.
 
-Potom si pusť [simulaci, ve které za Tomáše běží jen automaty](/grand-finale/simulace/aktivita-neni-potvrzeni/). Po 3 hodinách otevře odkaz v poště skener, později přibude commit a naplánovaný příspěvek. Sleduj hlavně konec: nic z toho se nepočítá, okno po 7 dnech vyprší a plán se obrátí na přátele. Proč je [vědomá odpověď](/grand-finale/akademie/vedome-potvrzeni/) něco jiného než [stopa](/grand-finale/slovnik/#trace) na účtu, vysvětluje krátká lekce.
+Potom si pusť [simulaci, ve které za Tomáše běží jen automaty](/simulace/aktivita-neni-potvrzeni/). Po 3 hodinách otevře odkaz v poště skener, později přibude commit a naplánovaný příspěvek. Sleduj hlavně konec: nic z toho se nepočítá, okno po 7 dnech vyprší a plán se obrátí na přátele. Proč je [vědomá odpověď](/akademie/vedome-potvrzeni/) něco jiného než [stopa](/slovnik/#trace) na účtu, vysvětluje krátká lekce.
 
-Než bude co zapnout, poslouží i obyčejná dohoda. Jednou týdně napíšeš kamarádovi a on ví, že když zpráva nepřijde, má ti nejdřív zavolat. Taková dohoda nepozná výpadek pošty, a právě proto začíná telefonátem, ne poplachem. Podobně to vidí i ti, [které o takovou pomoc požádáš](/grand-finale/pro-koho/rodina-a-pratele/)."""
+Než bude co zapnout, poslouží i obyčejná dohoda. Jednou týdně napíšeš kamarádovi a on ví, že když zpráva nepřijde, má ti nejdřív zavolat. Taková dohoda nepozná výpadek pošty, a právě proto začíná telefonátem, ne poplachem. Podobně to vidí i ti, [které o takovou pomoc požádáš](/pro-koho/rodina-a-pratele/)."""
 id = "article-today"
 title = "Co prověříš bez jediné výzvy"
 
@@ -169,6 +169,10 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

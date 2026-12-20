@@ -12,14 +12,23 @@ engine does it today.
 
 namespace GrandFinale
 
-/-- Extension: a verification function that refuses every key in `revoked`. -/
+/-- Extension: a verification function that refuses every key in `revoked`, for Ed25519
+signatures and the person's own proofs (ADR 0020) alike. -/
 def Crypto.revoking (c : Crypto) (revoked : List Key) : Crypto :=
-  ⟨fun pk st sig => !revoked.contains pk && c.verify pk st sig, c.code⟩
+  ⟨fun pk st sig => !revoked.contains pk && c.verify pk st sig, c.code,
+   fun kind pk st sig => !revoked.contains pk && c.answer kind pk st sig⟩
 
 theorem Crypto.revoking_refuses (c : Crypto) (revoked : List Key) {pk : Key} (h : pk ∈ revoked)
     (st : Statement) (sig : Sig) : (c.revoking revoked).verify pk st sig = false := by
   have hc : revoked.contains pk = true := List.contains_iff_mem.mpr h
   simp only [Crypto.revoking, hc, Bool.not_true, Bool.false_and]
+
+/-- A revoked key proves nothing, whatever the kind of proof. -/
+theorem Crypto.revoking_refuses_proof (c : Crypto) (revoked : List Key) {pk : Key}
+    (h : pk ∈ revoked) (kind : ResponseProof) (st : Statement) (sig : Sig) :
+    (c.revoking revoked).proves kind pk st sig = false := by
+  have hc : revoked.contains pk = true := List.contains_iff_mem.mpr h
+  cases kind <;> simp only [Crypto.proves, Crypto.revoking, hc, Bool.not_true, Bool.false_and]
 
 /-- Extension: who a delivery reaches. -/
 inductive Audience

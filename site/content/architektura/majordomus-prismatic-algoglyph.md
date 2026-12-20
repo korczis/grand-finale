@@ -16,7 +16,7 @@ id = "ecosystem"
 kind = "architecture"
 lang = "cs"
 og_alt = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přesný stav integrace: AlgoGlyph jako připnutá závislost, Majordomus…"
-og_image = "social/cs/architecture-ecosystem.jpg"
+og_image = "social/cs/architecture-ecosystem.png"
 path = "architektura/majordomus-prismatic-algoglyph/"
 question = "Co z ekosystému Grand Finale skutečně používá?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -91,8 +91,8 @@ id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 +++
-**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revize](/grand-finale/slovnik/#plan-revision) `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; [validátor](/grand-finale/slovnik/#validator) jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Dijkstrův algoritmus ze stejného crate hledá, za jak dlouho po [výzvě](/grand-finale/slovnik/#challenge) může nejdřív nastat [účinek](/grand-finale/slovnik/#action); větu o tom i cestu v grafu ukazuje [editor](@/simulace/_index.md). Stejnou otázku vrátí i nástroj `validate_plan`, aby si ji klient mohl nechat ověřit serverem AlgoGlyphu. Filtr One Euro vyhlazuje polohu v bezpečnostních situacích. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revize](/slovnik/#plan-revision) `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; [validátor](/slovnik/#validator) jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Dijkstrův algoritmus ze stejného crate hledá, za jak dlouho po [výzvě](/slovnik/#challenge) může nejdřív nastat [účinek](/slovnik/#action); větu o tom i cestu v grafu ukazuje [editor](@/simulace/_index.md). Stejnou otázku vrátí i nástroj `validate_plan`, aby si ji klient mohl nechat ověřit serverem AlgoGlyphu. Filtr One Euro vyhlazuje polohu v bezpečnostních situacích. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 
-**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, `policy.yaml`, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní [cyklus](/grand-finale/slovnik/#cycle) úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, `policy.yaml`, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní [cyklus](/slovnik/#cycle) úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
 
-**Prismatic**: veřejný znovupoužitelný kontrakt pro tuto doménu se nenašel (jediný veřejný balík je Elixir SDK pro jiné API). Žádné tvrzení „powered by Prismatic“; hranice [adaptéru](/grand-finale/slovnik/#adapter) a issue zůstávají otevřené.
+**Prismatic**: veřejný znovupoužitelný kontrakt pro tuto doménu se nenašel (jediný veřejný balík je Elixir SDK pro jiné API). Žádné tvrzení „powered by Prismatic“; hranice [adaptéru](/slovnik/#adapter) a issue zůstávají otevřené.

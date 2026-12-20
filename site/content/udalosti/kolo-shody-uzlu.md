@@ -21,7 +21,7 @@ lang = "cs"
 lead = "Shoda přátel říká, že tě nikdo nezastihl. Shoda koordinátorů říká, že všichni čtou stejný deník. Jsou to dvě oddělené pojistky."
 motives = ["Jeden koordinátor může mít zpožděný nebo poškozený deník; shoda několika nezávislých koordinátorů takovou chybu zachytí.", "Každý koordinátor může říct „počkejme“ a dokud není shoda hotová, postup v daném kole tím zastaví."]
 og_alt = "Kolo shody koordinátorů: všichni musí vidět totéž – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným…"
-og_image = "social/cs/activity-coordination-round.jpg"
+og_image = "social/cs/activity-coordination-round.png"
 path = "udalosti/kolo-shody-uzlu/"
 position = [9, 12]
 readers = ["everyone"]
@@ -229,7 +229,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 

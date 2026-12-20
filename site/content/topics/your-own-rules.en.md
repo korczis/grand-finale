@@ -8,14 +8,14 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 98
+count = 99
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
 lang = "en"
 lead = "You build the plan and write your own rule for it. A rule only proposes, and the engine keeps the limits. Any change voids the signature, so only what you authorized applies."
 og_alt = "Your rules and their limits – A Grand Finale card picturing the made-up people the page is for: How you adapt the plan, what your own rule may propose, and what no change can ever get past."
-og_image = "social/en/topic-own-rules.jpg"
+og_image = "social/en/topic-own-rules.png"
 path = "en/topics/your-own-rules/"
 readers = ["everyone"]
 title_tag = "Your rules and their limits · Grand Finale"
@@ -695,6 +695,11 @@ title = "About"
 description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
 path = "en/about/paper/"
 title = "Silence Is Not Evidence: The Design of Grand Finale"
+
+[[extra.groups.items]]
+description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+path = "en/about/author/"
+title = "The author"
 
 [[extra.groups]]
 at = "en/people/"

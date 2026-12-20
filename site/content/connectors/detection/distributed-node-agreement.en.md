@@ -19,7 +19,7 @@ kind = "connector"
 lang = "en"
 lead = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
 og_alt = "Independent node agreement: one failed server decides nothing – A Grand Finale card picturing the made-up people the page is for: Simulated. Several independent coordinators must confirm the same…"
-og_image = "social/en/connector-distributed-node-observation.jpg"
+og_image = "social/en/connector-distributed-node-observation.png"
 path = "en/connectors/detection/distributed-node-agreement/"
 readers = ["self-hosters", "conflict-zones", "whistleblowers"]
 role = "agreement"
@@ -97,19 +97,19 @@ q = "Can a server's administrator also be a friend who signs?"
 body = """
 Jana agreed that one of Marek's servers could stand at her place. She got a little box the size of a book and pushed it under the stairs next to the vacuum cleaner. Since then she hardly thinks about it. Only when the power fails does she remember that she ought to check it, and sometimes she even does.
 
-Still, something hangs on it. The server under the stairs keeps the same log as the others, so Jana could see in it when check-ins go out and when Marek answers them. The content that is to be handed over one day is not there. But about the rhythm of his life she knows more than most of their [friends](/grand-finale/en/glossary/#friend). She should know that before she says yes, and so should he.
+Still, something hangs on it. The server under the stairs keeps the same log as the others, so Jana could see in it when check-ins go out and when Marek answers them. The content that is to be handed over one day is not there. But about the rhythm of his life she knows more than most of their [friends](/en/glossary/#friend). She should know that before she says yes, and so should he.
 
-So a [coordinator](/grand-finale/en/people/coordinator/) is more an agreement than a machine. Jana needs to know that she must not just unplug it for the vacuum cleaner, whom to ring when it starts blinking, and that she does not vouch for its signature with her own judgement. The server confirms what is in the log. Nobody is asking Jana in this way whether Marek is all right."""
+So a [coordinator](/en/people/coordinator/) is more an agreement than a machine. Jana needs to know that she must not just unplug it for the vacuum cleaner, whom to ring when it starts blinking, and that she does not vouch for its signature with her own judgement. The server confirms what is in the log. Nobody is asking Jana in this way whether Marek is all right."""
 id = "article-day"
 title = "The little box under Jana's stairs"
 
 [[extra.article.sections]]
 body = """
-Handing over too early, or not at all. The number of servers and of votes needed is no technical detail, it is the answer to that question. If you ask for all of them to agree, you make an early handover harder, but one pulled plug is enough and nothing happens. If a single vote is enough for you, the plug does not matter, but any one machine decides for all the servers. It does not get round the friends' signatures or the [hold](/grand-finale/en/glossary/#hold), but this safeguard is gone.
+Handing over too early, or not at all. The number of servers and of votes needed is no technical detail, it is the answer to that question. If you ask for all of them to agree, you make an early handover harder, but one pulled plug is enough and nothing happens. If a single vote is enough for you, the plug does not matter, but any one machine decides for all the servers. It does not get round the friends' signatures or the [hold](/en/glossary/#hold), but this safeguard is gone.
 
-The sample [plans](/grand-finale/en/glossary/#plan) choose two of three servers. One may break, and one alone gets nothing through. For family photographs of the kind that [Jana hands over in another story](/grand-finale/en/use-cases/digital-archive-handover/) that is a sensible middle. For things whose handover cannot be undone and could hurt somebody, add strictness rather than comfort.
+The sample [plans](/en/glossary/#plan) choose two of three servers. One may break, and one alone gets nothing through. For family photographs of the kind that [Jana hands over in another story](/en/use-cases/digital-archive-handover/) that is a sensible middle. For things whose handover cannot be undone and could hurt somebody, add strictness rather than comfort.
 
-But before you add a fourth machine, ask whether what you lack is not a person. Servers agree on the log, about you they know nothing. Only a [friend's attestation](/grand-finale/en/connectors/detection/trusted-friend-attestation/) can do that. And if your worry is that the plan keeps stopping because of the mail, it never got as far as the servers: deal with [watching the ways](/grand-finale/en/connectors/detection/provider-health-observer/)."""
+But before you add a fourth machine, ask whether what you lack is not a person. Servers agree on the log, about you they know nothing. Only a [friend's attestation](/en/connectors/detection/trusted-friend-attestation/) can do that. And if your worry is that the plan keeps stopping because of the mail, it never got as far as the servers: deal with [watching the ways](/en/connectors/detection/provider-health-observer/)."""
 id = "article-choose"
 title = "Which mistake would you regret more?"
 
@@ -117,9 +117,9 @@ title = "Which mistake would you regret more?"
 body = """
 The little box under the stairs grows old and Marek sends Jana a new one. He restores the backup to it, signing key included, the new machine starts and everything looks fine. But Jana does not switch the old one off, because nobody asked her to. Now two servers are running with one key. The old one is stuck at a state of the log from long ago.
 
-Marek has not gained an extra vote, because the plan counts different [coordinators](/grand-finale/en/glossary/#coordinator), not boxes. He has gained something worse. When it one day comes to a round of agreement and the old machine signs its outdated view before two have agreed, the [contradiction ends the whole round](/grand-finale/en/rules/node-agreement/). In the next round it may do so again. The signature is genuine, so nobody suspects an attack, and Jana swears that her server is running. It is, twice over.
+Marek has not gained an extra vote, because the plan counts different [coordinators](/en/glossary/#coordinator), not boxes. He has gained something worse. When it one day comes to a round of agreement and the old machine signs its outdated view before two have agreed, the [contradiction ends the whole round](/en/rules/node-agreement/). In the next round it may do so again. The signature is genuine, so nobody suspects an attack, and Jana swears that her server is running. It is, twice over.
 
-The telltale sign is one name with two different answers in the log. So when you replace a machine, order matters more than speed: switch the old one off, and only then the new one on. Or give the new machine a key of its own and sign a new version of the plan. What a round spoilt by an outdated view looks like is shown by the [recovery after a lost connection](/grand-finale/en/use-cases/recovery-after-lost-connection/)."""
+The telltale sign is one name with two different answers in the log. So when you replace a machine, order matters more than speed: switch the old one off, and only then the new one on. Or give the new machine a key of its own and sign a new version of the plan. What a round spoilt by an outdated view looks like is shown by the [recovery after a lost connection](/en/use-cases/recovery-after-lost-connection/)."""
 id = "article-trouble"
 title = "The double that was left switched on"
 
@@ -127,9 +127,9 @@ title = "The double that was left switched on"
 body = """
 There are no real servers yet that would settle things among themselves. Today's version only simulates their votes, all in one program. But you can play out the principle in a few moments.
 
-Three people from a shared chat each write down, at an agreed minute, the latest message they can see, and sign it. Then show the slips. Mostly you will agree. Do it again when one of you is on a train and another's chat has not loaded yet. Suddenly you have an honest person who signed yesterday's state, and an argument over who is right. This is just what a [round of coordinators](/grand-finale/en/activity/coordination-round/) settles, only without the argument: disagreement means do not go on.
+Three people from a shared chat each write down, at an agreed minute, the latest message they can see, and sign it. Then show the slips. Mostly you will agree. Do it again when one of you is on a train and another's chat has not loaded yet. Suddenly you have an honest person who signed yesterday's state, and an argument over who is right. This is just what a [round of coordinators](/en/activity/coordination-round/) settles, only without the argument: disagreement means do not go on.
 
-Then play the [run in which two servers stay silent](/grand-finale/en/simulate/no-node-agreement/) and guess when the plan gives up. If your concern is that nobody should be able to seize the machine, read the page for [whistleblowers](/grand-finale/en/for/whistleblowers/) too. What exactly is finished and what remains a design is set out in the [description of agreement among servers](/grand-finale/en/architecture/distributed-coordination/). As long as it is a design, let nothing that has to be handed over on time depend on three little boxes."""
+Then play the [run in which two servers stay silent](/en/simulate/no-node-agreement/) and guess when the plan gives up. If your concern is that nobody should be able to seize the machine, read the page for [whistleblowers](/en/for/whistleblowers/) too. What exactly is finished and what remains a design is set out in the [description of agreement among servers](/en/architecture/distributed-coordination/). As long as it is a design, let nothing that has to be handed over on time depend on three little boxes."""
 id = "article-today"
 title = "A round of agreement with pencil and paper"
 
@@ -153,6 +153,10 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

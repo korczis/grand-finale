@@ -12,7 +12,7 @@ kind = "list-audiences"
 lang = "en"
 notice = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
 og_alt = "Who it is for – A Grand Finale card picturing the made-up people the page is for: Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a…"
-og_image = "social/en/page-audiences.jpg"
+og_image = "social/en/page-audiences.png"
 path = "en/for/"
 readers = ["everyone"]
 title_tag = "Who it is for · Grand Finale"
@@ -138,28 +138,28 @@ path = "en/features/simulator/"
 title = "Simulator with virtual time"
 
 [[extra.article.questions]]
-a = "You are probably somewhere between two of them. Read both and notice how their plans differ: who is asked, how long they wait and what should happen in the end. If that does not fit either, the [questions and answers](/grand-finale/en/faq/) may help, or you may simply not need a plan."
+a = "You are probably somewhere between two of them. Read both and notice how their plans differ: who is asked, how long they wait and what should happen in the end. If that does not fit either, the [questions and answers](/en/faq/) may help, or you may simply not need a plan."
 q = "What if I do not recognise myself on any of these pages?"
 
 [[extra.article.questions]]
-a = "You can help them prepare it, but not decide for them. Only [a version its author has signed](/grand-finale/en/rules/authorized-revision/) counts, and the author is the person it is about. Start by reading Karel's page together, and after that mostly ask and listen."
+a = "You can help them prepare it, but not decide for them. Only [a version its author has signed](/en/rules/authorized-revision/) counts, and the author is the person it is about. Start by reading Karel's page together, and after that mostly ask and listen."
 q = "Can I set a plan up for my mum or dad?"
 
 [[extra.article.questions]]
-a = "Probably not. Today the plan of one [cycle](/grand-finale/en/glossary/#cycle) leads to a single [effect](/grand-finale/en/glossary/#action) with one set of conditions. But a letter for your daughter and the passwords of your firm deserve different people and a different time to think. Keep them apart, and settle for each one when it should stop."
+a = "Probably not. Today the plan of one [cycle](/en/glossary/#cycle) leads to a single [effect](/en/glossary/#action) with one set of conditions. But a letter for your daughter and the passwords of your firm deserve different people and a different time to think. Keep them apart, and settle for each one when it should stop."
 q = "Is one plan enough for everything?"
 
 [[extra.article.questions]]
-a = "No, they are all made up, and so are their documents. Only the rules are real: what you read in a story is [actually played by the simulator](/grand-finale/en/features/simulator/) step by step, and it comes to the same end each time. You can check that yourself whenever you like."
+a = "No, they are all made up, and so are their documents. Only the rules are real: what you read in a story is [actually played by the simulator](/en/features/simulator/) step by step, and it comes to the same end each time. You can check that yourself whenever you like."
 q = "Are these people real?"
 
 [[extra.article.sections]]
 body = """
 There are fourteen people on this page, and you will almost certainly not find one who lives exactly as you do. That does not matter. Ester the bookbinder and Marek the programmer would seem to have little to talk about. Yet the same thing troubles them both: something important is known, or allowed, to one person only. Arjun the scientist, in turn, has nearly the same problem as Tomáš the journalist. Both fear that an outsider will misread what the machines around them are doing.
 
-It works the other way round too. There are two hikers called Klára here, each with a worry of her own. One wants somebody to get in touch. The other wonders why it was not enough to call the [plan](/grand-finale/en/glossary/#plan) off beforehand. The name and the mountains are the same, and still these are two different women who need two different answers.
+It works the other way round too. There are two hikers called Klára here, each with a worry of her own. One wants somebody to get in touch. The other wonders why it was not enough to call the [plan](/en/glossary/#plan) off beforehand. The name and the mountains are the same, and still these are two different women who need two different answers.
 
-So do not ask who you are. Ask what would bother you most about your own silence. That nobody notices it? That someone reads it their own way? That a stranger speaks up in your name? Or that work only you know about is left lying? Each of these leads somewhere else. If two of them fit, begin with the one where a mistake would hurt more. What silence means here is summed up in the topic of [silence and uncertainty](/grand-finale/en/topics/silence-and-doubt/)."""
+So do not ask who you are. Ask what would bother you most about your own silence. That nobody notices it? That someone reads it their own way? That a stranger speaks up in your name? Or that work only you know about is left lying? Each of these leads somewhere else. If two of them fit, begin with the one where a mistake would hurt more. What silence means here is summed up in the topic of [silence and uncertainty](/en/topics/silence-and-doubt/)."""
 id = "article-why"
 title = "Look for your question, not for your job"
 
@@ -167,33 +167,33 @@ title = "Look for your question, not for your job"
 body = """
 **Will anyone even notice that I have gone quiet?** This is about people, not documents. The pages differ mainly in how long a silence is still normal:
 
-- [Karel, who lives alone](/grand-finale/en/for/living-alone/), wants no daily checking, just a question now and then.
-- [Klára, out of touch for a month](/grand-finale/en/for/away-for-a-while/), would like someone close to look for her after a missed check-in.
-- [Klára, hiking on her own](/grand-finale/en/for/solo-travellers/), finds out what a [stand-down](/grand-finale/en/glossary/#stand-down) signed in advance can do.
-- [Mai, on her way home at night](/grand-finale/en/for/walking-home-at-night/), counts in minutes, and two people close to her should get no more than a short notice.
-- [Jonas, on his motorcycle](/grand-finale/en/for/motorcycle-riders/), does not pick up while riding, so he promises a single time of return.
+- [Karel, who lives alone](/en/for/living-alone/), wants no daily checking, just a question now and then.
+- [Klára, out of touch for a month](/en/for/away-for-a-while/), would like someone close to look for her after a missed check-in.
+- [Klára, hiking on her own](/en/for/solo-travellers/), finds out what a [stand-down](/en/glossary/#stand-down) signed in advance can do.
+- [Mai, on her way home at night](/en/for/walking-home-at-night/), counts in minutes, and two people close to her should get no more than a short notice.
+- [Jonas, on his motorcycle](/en/for/motorcycle-riders/), does not pick up while riding, so he promises a single time of return.
 
 **What if someone misreads my silence?** Choose by what might let you down:
 
-- [Tomáš, out in the field](/grand-finale/en/for/journalists/), loses the gateway for his messages.
-- [Arjun, by the lake](/grand-finale/en/for/field-researchers/), has instruments that carry on without him.
-- [Amira, with her convoy](/grand-finale/en/for/conflict-zones/), has a plan whose servers lose touch with each other.
+- [Tomáš, out in the field](/en/for/journalists/), loses the gateway for his messages.
+- [Arjun, by the lake](/en/for/field-researchers/), has instruments that carry on without him.
+- [Amira, with her convoy](/en/for/conflict-zones/), has a plan whose servers lose touch with each other.
 
 **What if someone else's word stands in for mine?** The first page is about forgery, the second about the right to stop everything even then:
 
-- [Lucía the lawyer](/grand-finale/en/for/human-rights-defenders/) has a stranger answering her check-ins.
-- [Petra, with a confidential bundle](/grand-finale/en/for/whistleblowers/), comes back when nearly all is decided.
+- [Lucía the lawyer](/en/for/human-rights-defenders/) has a stranger answering her check-ins.
+- [Petra, with a confidential bundle](/en/for/whistleblowers/), comes back when nearly all is decided.
 
-**Who takes over what only I [hold](/grand-finale/en/glossary/#hold)?** Decide whether you are passing on memories, a running business or rights:
+**Who takes over what only I [hold](/en/glossary/#hold)?** Decide whether you are passing on memories, a running business or rights:
 
-- [Jana and the family archive](/grand-finale/en/for/digital-legacy/): who gets the photographs, and why the letter goes nowhere yet.
-- [Ester and her workshop](/grand-finale/en/for/family-business/): a firm in one head and a deadline that was missed.
-- [Marek and his library](/grand-finale/en/for/maintainers-and-founders/): a project that needs a named successor.
+- [Jana and the family archive](/en/for/digital-legacy/): who gets the photographs, and why the letter goes nowhere yet.
+- [Ester and her workshop](/en/for/family-business/): a firm in one head and a deadline that was missed.
+- [Marek and his library](/en/for/maintainers-and-founders/): a project that needs a named successor.
 
 **It is not about me, but I have a part in it.** You meet the plan from the other side:
 
-- [Ana, who was asked for a signature](/grand-finale/en/for/family-and-friends/), needs to know what she is saying with it.
-- [Vít, who wants to look under the bonnet](/grand-finale/en/for/self-hosters/), switches servers off on purpose.
+- [Ana, who was asked for a signature](/en/for/family-and-friends/), needs to know what she is saying with it.
+- [Vít, who wants to look under the bonnet](/en/for/self-hosters/), switches servers off on purpose.
 
 Do two pages look the same to you? See what the worst outcome would be on each. Jana and Petra both want to pass something to people they chose. But Jana would hate the archive to go to anyone by mistake, only because she had her hands full. Petra does want the handover, she just wants to steer it herself to the last moment. It is similar with Lucía and Ana: both are dealing with a signature, yet Lucía guards her own, while Ana uses hers to speak about someone else."""
 id = "article-choose"
@@ -201,11 +201,11 @@ title = "Which of these questions is yours"
 
 [[extra.article.sections]]
 body = """
-The people and the deadlines change, the frame stays the same. The plan asks a question and waits for [an answer given on purpose](/grand-finale/en/topics/confirmation/). It does not care that you were online. If no answer comes, it first checks whether there was a working way to you at all. If that cannot be shown, it does not guess, it [stops and gives its reason](/grand-finale/en/feedback/plan-paused/). Not knowing is an honest result to it, not a fault to be papered over.
+The people and the deadlines change, the frame stays the same. The plan asks a question and waits for [an answer given on purpose](/en/topics/confirmation/). It does not care that you were online. If no answer comes, it first checks whether there was a working way to you at all. If that cannot be shown, it does not guess, it [stops and gives its reason](/en/feedback/plan-paused/). Not knowing is an honest result to it, not a fault to be papered over.
 
-The second thing in common is that nothing important hangs on a single voice. Before the plan would hand anything over, enough of the [people you trust](/grand-finale/en/features/trusted-contacts/) must sign, and its servers must confirm the same state on their own. Mai is the exception. Her plan hands nothing over, it only sends a notice, so it asks no [friends](/grand-finale/en/glossary/#friend) for a signature.
+The second thing in common is that nothing important hangs on a single voice. Before the plan would hand anything over, enough of the [people you trust](/en/features/trusted-contacts/) must sign, and its servers must confirm the same state on their own. Mai is the exception. Her plan hands nothing over, it only sends a notice, so it asks no [friends](/en/glossary/#friend) for a signature.
 
-You will be glad of the third on the day you overlook something. Before any handover there is a stretch of time in which [your signature cancels everything](/grand-finale/en/rules/hold-and-stand-down/). Answering late is therefore awkward there, not a disaster. Mai's notice has no such time and goes out as soon as the servers agree. But once that time is over there is no way back, and it is better to learn that before it matters.
+You will be glad of the third on the day you overlook something. Before any handover there is a stretch of time in which [your signature cancels everything](/en/rules/hold-and-stand-down/). Answering late is therefore awkward there, not a disaster. Mai's notice has no such time and goes out as soon as the servers agree. But once that time is over there is no way back, and it is better to learn that before it matters.
 
 They also share one quiet duty. People move house, change numbers and part ways. A plan that asks a former partner is still signed and valid, it just no longer makes sense. So go through the names whenever you change somebody's number in your phone or part ways with someone.
 
@@ -215,7 +215,7 @@ title = "What all these plans have in common"
 
 [[extra.article.sections]]
 body = """
-When it is a matter of minutes. The plan waits, checks and asks, so it is slow by nature, and that goes for Mai's plan too. In danger, ring [the emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112). Nor will it help where someone threatens you and has your unlocked phone in their hand. What the plan can withstand and what it cannot is set out openly in the [threat model](/grand-finale/en/architecture/threat-model/).
+When it is a matter of minutes. The plan waits, checks and asks, so it is slow by nature, and that goes for Mai's plan too. In danger, ring [the emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112). Nor will it help where someone threatens you and has your unlocked phone in their hand. What the plan can withstand and what it cannot is set out openly in the [threat model](/en/architecture/threat-model/).
 
 When it has to hold up before the authorities. A signature in a plan is neither a will nor a power of attorney. Talk to a notary about property, inheritance and who may act for you. In Czechia the [Chamber of Notaries](https://www.nkcr.cz/) has a list.
 
@@ -229,11 +229,11 @@ title = "When none of them will help you"
 
 [[extra.article.sections]]
 body = """
-Do not begin with settings. Begin with [the decision that comes before a plan](/grand-finale/en/academy/plan-ahead/): who, what, to whom and when not. The last item on that list is easily skipped, yet it is the one that tells a plan from a false alarm.
+Do not begin with settings. Begin with [the decision that comes before a plan](/en/academy/plan-ahead/): who, what, to whom and when not. The last item on that list is easily skipped, yet it is the one that tells a plan from a false alarm.
 
-Then read one of the pages listed above. One, not fifteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](/grand-finale/en/simulate/regular-check-in/). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](/grand-finale/en/use-cases/contact-outage/).
+Then read one of the pages listed above. One, not fifteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](/en/simulate/regular-check-in/). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](/en/use-cases/contact-outage/).
 
-Only now sit down with the [plan editor](/grand-finale/en/features/visual-editor/). Use made-up names and put nothing real into it: no passwords, no addresses, no label of a document nobody should know about. You will see where the plan stops by itself and what it lacks.
+Only now sit down with the [plan editor](/en/features/visual-editor/). Use made-up names and put nothing real into it: no passwords, no addresses, no label of a document nobody should know about. You will see where the plan stops by itself and what it lacks.
 
 The hardest step comes last, and you need no website for it. Ring the person you would write into the plan and ask whether they would take it on. That call often teaches you more than the whole simulation. For instance, that they would not know where to look for you."""
 id = "article-start"

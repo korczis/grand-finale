@@ -13,21 +13,28 @@ Repository scripts: the README signpost generator, the site build and vendored t
 
 | Folder | What it holds |
 |---|---|
+| [fixtures/](fixtures/README.md) | Test data of the repository scripts: inputs a script's tests read, each kept as small as the check it proves. |
 | [vendor/](vendor/README.md) | Third-party or owner tools vendored at a recorded version; refreshed from their source, never edited here. |
 
 | File | What it is |
 |---|---|
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
-| [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 JPEG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
+| [author-projects.mjs](author-projects.mjs) | The author's other projects (I0472), taken from the author's own public CV data. |
+| [author-projects.test.mjs](author-projects.test.mjs) | scripts/author-projects.mjs (I0472): only projects leave the CV, and a project text that names the CV's person is refused. |
+| [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 PNG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
 | [containers.test.mjs](containers.test.mjs) | The container gate (rule project.one-container): the site passes, and each thing it must refuse is refused by name. |
+| [csp.mjs](csp.mjs) | Every page carries its own Content-Security-Policy (I0495). |
+| [csp.test.mjs](csp.test.mjs) | Every page carries its own Content-Security-Policy (I0495): the policy derived from a page's inline scripts, written before its first script, and each refusal of scripts/csp.mjs --check. |
 | [deploy-gates.test.mjs](deploy-gates.test.mjs) | Production gets nothing a gate refused (I0059): the deploy of pages.yml needs the job that built the site and every other workflow, each called from pages.yml, so it also runs once on main. |
 | [e2e-engine.test.mjs](e2e-engine.test.mjs) | Every job that runs the Playwright suite builds the engine it compares the views with and names it in GF_CLI (I0208). |
 | [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |
 | [front-matter.test.mjs](front-matter.test.mjs) | The front-matter gate refuses each kind of bad page on its own fixture and passes a sound pair. |
 | [illustrations.mjs](illustrations.mjs) | Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README banner, the hero background, the four cycle slides of the landing carousel and an animated macOS-style terminal playing scripts/terminal-session.json, light and dark. |
+| [images.mjs](images.mjs) | The image manifest (I0401): registry/images/manifest.toml is the one source for every editorial photograph, its provenance, its served variants and their crops; registry/images/style.toml is the style contract it is made under. |
+| [images.test.mjs](images.test.mjs) | Tests of scripts/images.mjs (I0401): every kind of broken record in scripts/fixtures/images/ is refused for its own reason, the valid fixture holds and reproduces, and the crop, the canonical TOML and the projection gf/parts/photo.html reads are what they claim. |
 | [language-parity.mjs](language-parity.mjs) | The language-parity gate of the built site (rule project.languages-say-the-same): the Czech and the English page of one entity are the same page in two languages. |
 | [language-parity.test.mjs](language-parity.test.mjs) | node --test scripts/language-parity.test.mjs: the language-parity gate on a planted pair, each defect alone. |
 | [link-graph.mjs](link-graph.mjs) | The link-graph gate of the built site (rule project.pages-are-linked-both-ways): every page the sitemap lists is reached from at least `min_in` other pages and leads to at least `min_out` pages, counting only links inside <main> (never the navigation, sidebar or footer, which link everything and so prove nothing). |
@@ -38,9 +45,14 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [mcp-server.test.mjs](mcp-server.test.mjs) | The MCP server over the built site: both protocol eras, every refusal, and a real client-side conversation over stdio under Node's permission model (reads allowed, writes and programs not). |
 | [page-inventory.mjs](page-inventory.mjs) | The page inventory of the built site: one record per entity, measured from the pages as built and from the front matter `cargo xtask gen` derives, never typed. |
 | [page-inventory.test.mjs](page-inventory.test.mjs) | node --test scripts/page-inventory.test.mjs: the page inventory on planted sites, each defect alone. |
+| [pages-address.mjs](pages-address.mjs) | The site's one address (I0473). |
+| [pages-address.test.mjs](pages-address.test.mjs) | The site's one address (I0473): each refusal of scripts/pages-address.mjs on a fixture, and the repository's own address accepted against the Pages address GitHub names for it. |
+| [pictures.mjs](pictures.mjs) | No picture of this site is a JPEG (owner order 2026-12-19: "nikde nechceme jpeh, chceme png"). |
+| [pictures.test.mjs](pictures.test.mjs) | A JPEG is refused by its name, by its bytes and where a text names one; a PNG and a record that only speaks about the format are not. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
+| [tool-outputs.mjs](tool-outputs.mjs) | The output contract of the public tools (I0471), compiled once from the capability registry (ADR 0025): the capabilities of the modules registry/capabilities.toml composes. |
 | [tools.test.mjs](tools.test.mjs) | The public tools over the built site (rule project.public-data-has-an-api): every tool does what its schemas say on every entry and every scenario, the command line gives the same digests, and no tool can reach further than its record. |
 | [typography.mjs](typography.mjs) | The site's typography, derived: typography.js (https://github.com/KyleAMathews/typography.js) over registry/typography.json writes site/styles/typography.gen.css. |
 | [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |

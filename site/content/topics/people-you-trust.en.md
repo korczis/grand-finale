@@ -8,14 +8,14 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 125
+count = 126
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
 lang = "en"
 lead = "When you do not answer, the plan asks the people you named in advance. Two of three must sign that they could not reach you. If a single one of them reaches you, the cycle ends."
 og_alt = "People you trust – A Grand Finale card picturing the made-up people the page is for: Whom the plan asks when you do not answer, how many signatures it needs, and why one voice is not enough."
-og_image = "social/en/topic-trusted-people.jpg"
+og_image = "social/en/topic-trusted-people.png"
 path = "en/topics/people-you-trust/"
 readers = ["everyone"]
 title_tag = "People you trust · Grand Finale"
@@ -774,6 +774,11 @@ title = "About"
 description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
 path = "en/about/paper/"
 title = "Silence Is Not Evidence: The Design of Grand Finale"
+
+[[extra.groups.items]]
+description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+path = "en/about/author/"
+title = "The author"
 
 [[extra.groups]]
 at = "en/people/"

@@ -19,7 +19,7 @@ kind = "connector"
 lang = "cs"
 lead = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
 og_alt = "Potvrzení přes Telegram bota – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav…"
-og_image = "social/cs/connector-telegram-bot.jpg"
+og_image = "social/cs/connector-telegram-bot.png"
 path = "konektory/detekce/telegram-bot/"
 readers = ["family-friends", "conflict-zones", "journalists"]
 role = "transport"
@@ -86,7 +86,7 @@ q = "Co když si změním telefonní číslo?"
 
 [[extra.article.sections]]
 body = """
-Tomáš si píše s rodinou celý týden. Řeší třeba, kdo vyzvedne babičku, nebo posílá fotku psa. Kdyby se někdo z příbuzných zeptal, jestli je Tomáš v pořádku, odpověď je jasná: vždyť před chvílí psal. [Plán](/grand-finale/slovnik/#plan) o ničem z toho neví. Bot vidí jen to, co mu Tomáš napíše, a [běžný provoz na účtu](/grand-finale/pravidla/aktivita-neni-potvrzeni/) by stejně nepočítal.
+Tomáš si píše s rodinou celý týden. Řeší třeba, kdo vyzvedne babičku, nebo posílá fotku psa. Kdyby se někdo z příbuzných zeptal, jestli je Tomáš v pořádku, odpověď je jasná: vždyť před chvílí psal. [Plán](/slovnik/#plan) o ničem z toho neví. Bot vidí jen to, co mu Tomáš napíše, a [běžný provoz na účtu](/pravidla/aktivita-neni-potvrzeni/) by stejně nepočítal.
 
 Pro Tomáše to znamená jednu zprávu navíc. Opíše kód a jde dál, z mobilu nebo z počítače, protože Telegram má na obou. Na odpověď má ve vzorovém plánu 7 dní, spěchat tedy nemusí.
 
@@ -96,9 +96,9 @@ title = "Bot mezi rodinou a fotbalovou skupinou"
 
 [[extra.article.sections]]
 body = """
-Nabízí se dvojice Telegram a [SMS](/grand-finale/konektory/detekce/potvrzeni-sms/). Vypadá jako dvě různé cesty, jenže účet v Telegramu patří k telefonnímu číslu. Kdo číslo získá, čte tvoje esemesky a může se zkusit přihlásit i do Telegramu. Zastaví ho jen heslo pro dvoufázové ověření. Bez něj máš jednu cestu ve dvou kabátech. Lepším partnerem je [e-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/), pokud se do něj dostaneš i bez kódu z SMS.
+Nabízí se dvojice Telegram a [SMS](/konektory/detekce/potvrzeni-sms/). Vypadá jako dvě různé cesty, jenže účet v Telegramu patří k telefonnímu číslu. Kdo číslo získá, čte tvoje esemesky a může se zkusit přihlásit i do Telegramu. Zastaví ho jen heslo pro dvoufázové ověření. Bez něj máš jednu cestu ve dvou kabátech. Lepším partnerem je [e-mail](/konektory/detekce/potvrzeni-e-mailem/), pokud se do něj dostaneš i bez kódu z SMS.
 
-[Matrix](/grand-finale/konektory/detekce/potvrzeni-pres-matrix/) ti dá šifrovanou místnost a vlastní server, pokud o něj stojíš. Zaplatíš za to nastavováním a tím, že tam nejspíš budeš mít jen bota. Telegram nechce nic, protože ho už otevíráš. Cena je jinde: provozovatel ví, že se pravidelně ozýváš nějakému plánu, a kdy.
+[Matrix](/konektory/detekce/potvrzeni-pres-matrix/) ti dá šifrovanou místnost a vlastní server, pokud o něj stojíš. Zaplatíš za to nastavováním a tím, že tam nejspíš budeš mít jen bota. Telegram nechce nic, protože ho už otevíráš. Cena je jinde: provozovatel ví, že se pravidelně ozýváš nějakému plánu, a kdy.
 
 Rozhoduj se tedy podle toho, co by vadilo. Kdo jen chce, aby se rodina nebála, zůstane u Telegramu a nic tím nezkazí. Komu by uškodilo už to, že má takový plán, ten ho do Telegramu dávat nemá. A jako jediná cesta se nehodí nikomu, protože o tom, kde Telegram poběží, nerozhoduješ ty."""
 id = "article-choose"
@@ -106,11 +106,11 @@ title = "Telegram a SMS stojí na jednom čísle"
 
 [[extra.article.sections]]
 body = """
-Představ si, že přijedeš do země, kde Telegram přes noc zablokovali. Doma běží dál a plán, který si jeho stav ověřuje odtamtud, uvidí všechno v pořádku. O tvé síti neví. Ticho se začne počítat, i když ses k [výzvě](/grand-finale/slovnik/#challenge) neměl jak dostat. Chrání tě jen zkouška vedená z místa, kde opravdu jsi, nebo druhá cesta. Když ověřených cest zbude málo, plán se [zastaví a čeká na člověka](/grand-finale/scenare/vypadek-kontaktu/). Po příjezdu proto pošli rodině jednu zprávu přes Telegram a jednu druhou cestou. Když projde jen jedna, víš hned první den, na kterou se spolehnout, a ne až po konci [okna](/grand-finale/slovnik/#window).
+Představ si, že přijedeš do země, kde Telegram přes noc zablokovali. Doma běží dál a plán, který si jeho stav ověřuje odtamtud, uvidí všechno v pořádku. O tvé síti neví. Ticho se začne počítat, i když ses k [výzvě](/slovnik/#challenge) neměl jak dostat. Chrání tě jen zkouška vedená z místa, kde opravdu jsi, nebo druhá cesta. Když ověřených cest zbude málo, plán se [zastaví a čeká na člověka](/scenare/vypadek-kontaktu/). Po příjezdu proto pošli rodině jednu zprávu přes Telegram a jednu druhou cestou. Když projde jen jedna, víš hned první den, na kterou se spolehnout, a ne až po konci [okna](/slovnik/#window).
 
-Jiná past je převzatý účet. Stará přeposlaná zpráva neprojde, cizí kód také ne. Kdo je ale přihlášený jako ty, čte aktuální kód a odpoví jím správně. Plán nepozná rozdíl, protože [ověřuje kód, ne člověka](/grand-finale/pravidla/vazba-dukazu/). Všimneš si toho v seznamu přihlášených zařízení a podle přečtené výzvy, kterou jsi neotevřel.
+Jiná past je převzatý účet. Stará přeposlaná zpráva neprojde, cizí kód také ne. Kdo je ale přihlášený jako ty, čte aktuální kód a odpoví jím správně. Plán nepozná rozdíl, protože [ověřuje kód, ne člověka](/pravidla/vazba-dukazu/). Všimneš si toho v seznamu přihlášených zařízení a podle přečtené výzvy, kterou jsi neotevřel.
 
-Pozor i na dvojníky. Bot s podobným jménem a stejným obrázkem se vyrobí snadno. Konverzaci proto otevírej z připnutého místa, nikdy z odkazu, který ti někdo poslal. Co všechno může zkusit [ten, kdo chce plán zablokovat](/grand-finale/lide/protivnik/), má vlastní stránku."""
+Pozor i na dvojníky. Bot s podobným jménem a stejným obrázkem se vyrobí snadno. Konverzaci proto otevírej z připnutého místa, nikdy z odkazu, který ti někdo poslal. Co všechno může zkusit [ten, kdo chce plán zablokovat](/lide/protivnik/), má vlastní stránku."""
 id = "article-trouble"
 title = "Jinde funguje, u tebe ne"
 
@@ -120,7 +120,7 @@ Bot plánu zatím není a výzvu by ti neposlal ani nanečisto. Dnešní verze s
 
 Zato účet si můžeš uklidit hned. Najdi v nastavení, po jaké době nečinnosti se sám smaže. Kdo odjíždí nadlouho, o něj může přijít právě ve chvíli, kdy ho bude chtít použít. A zkus si představit, že ráno Telegram nejde: víš zpaměti aspoň jedno číslo někoho z rodiny? Napiš si ho na papír do peněženky.
 
-Pak si pusť [šest pokusů odpovědět za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Jeden je přesně Tomášův omyl, tedy stará odpověď poslaná znovu. Uvidíš, že plán u každého zapíše důvod a žádný nezapočítá. Komu jde o kraje, kde služby padají častěji, tomu víc řekne stránka pro lidi [tam, kde vypadává spojení](/grand-finale/pro-koho/konfliktni-oblasti/)."""
+Pak si pusť [šest pokusů odpovědět za Petru](/simulace/podvrzene-odpovedi/). Jeden je přesně Tomášův omyl, tedy stará odpověď poslaná znovu. Uvidíš, že plán u každého zapíše důvod a žádný nezapočítá. Komu jde o kraje, kde služby padají častěji, tomu víc řekne stránka pro lidi [tam, kde vypadává spojení](/pro-koho/konfliktni-oblasti/)."""
 id = "article-today"
 title = "Úklid v účtu, který se vyplatí i bez plánu"
 
@@ -144,6 +144,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"
