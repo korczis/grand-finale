@@ -5,6 +5,7 @@
 // for: the home page its opening photograph, an audience the photograph of its person. Every page
 // also names its theme colour for the light and the dark scheme, and that colour is the background
 // the page really has, read from the browser, so a new colour token cannot leave it behind.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -116,6 +117,10 @@ test('every card is a 1200x630 PNG as declared, and no heavier than a messenger 
     expect([format, `${width}`, `${height}`], m['og:image']).toEqual(['png', m['og:image:width'], m['og:image:height']]);
     expect([m['og:image:width'], m['og:image:height'], m['og:image:type']]).toEqual(['1200', '630', 'image/png']);
     expect(card.length, m['og:image']).toBeLessThanOrEqual(MAX_BYTES);
+    // The URL carries the digest of these very bytes, so a messenger that kept an older card
+    // fetches the new one: a card drawn again is a new URL.
+    const digest = crypto.createHash('sha256').update(card).digest('hex').slice(0, 16);
+    expect(new URL(m['og:image']).searchParams.get('v'), m['og:image']).toBe(digest);
     // The right third always shows somebody: a bare gradient has next to no detail there.
     const { channels } = await sharp(card).extract({ left: 800, top: 60, width: 380, height: 500 }).stats();
     expect(Math.max(...channels.map((c) => c.stdev)), `${m['og:image']} shows nobody`).toBeGreaterThan(20);

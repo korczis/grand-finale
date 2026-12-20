@@ -253,7 +253,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
       const rel = relations(extra).map((x) => ({ ...x, to: entityAt.get(pageOf(x.path)) ?? null }));
       for (const x of rel.filter((y) => !y.to)) add('broken', lang, `relation ${x.type} -> ${x.path}`);
       for (const b of brokenLinks(html, url, site, pages, exists)) add('broken', lang, b);
-      if (m.og_image?.startsWith(site) && !exists(m.og_image.slice(site.length))) add('broken', lang, `social card ${m.og_image}`);
+      if (m.og_image?.startsWith(site) && !exists(m.og_image.slice(site.length).split('?')[0])) add('broken', lang, `social card ${m.og_image}`);
       for (const f of ['title', 'description', 'canonical', 'og_image']) if (!m[f]) add('missing', lang, f);
       if (m.h1 !== 1) add('missing', lang, `one H1 (has ${m.h1})`);
       if (!m.json_ld) add('missing', lang, 'JSON-LD');
