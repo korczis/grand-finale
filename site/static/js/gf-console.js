@@ -68,7 +68,7 @@ document.addEventListener('alpine:init', () => {
       url.hash = `tool-${name}`;
       window.history.replaceState(null, '', url);
       await this.attempt(async () => {
-        this.result = await (await (await load()).tools()).call(name, this.args);
+        this.result = await (await (await load()).tools('console')).call(name, this.args);
       });
     },
     async attempt(what) {

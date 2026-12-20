@@ -1,0 +1,156 @@
+# The catalog module (ADR 0025): what a tool may read from the site's published entries, in either
+# language. Its handlers, site/static/js/capabilities/catalog.js, read the static API and nothing
+# else; they ask the engine for nothing. Each record is one capability, gf.catalog.<name>: its
+# contract version, the surfaces that offer it, its texts, example, arguments and the normative JSON
+# Schema of its result.
+
+[[capability]]
+name = "list_entities"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = []
+untrusted = false
+example = { kind = "rules" }
+cs.title = "Vypsat záznamy"
+en.title = "List the entries"
+cs.description = "Vypíše všechny záznamy jednoho druhu (třeba pravidla nebo konektory) s názvem, popisem a adresou stránky."
+en.description = "Lists every entry of one kind (rules or connectors, say) with its title, description and the address of its page."
+output = '''
+{"type": "object", "required": ["kind", "lang", "count", "items"], "additionalProperties": false,
+ "properties": {
+  "kind": {"type": "string"}, "lang": {"type": "string"}, "count": {"type": "integer"},
+  "items": {"type": "array", "items": {"type": "object", "required": ["kind", "id", "title", "description", "url", "api"],
+   "additionalProperties": false, "properties": {
+    "kind": {"type": "string"}, "id": {"type": "string"}, "title": {"type": "string"},
+    "description": {"type": "string"}, "url": {"type": "string"}, "api": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "kind"
+type = "string"
+required = true
+fill = "kinds"
+cs.label = "Druh"
+en.label = "Kind"
+cs.help = "Který druh záznamů vypsat."
+en.help = "Which kind of entries to list."
+
+[[capability.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+[[capability]]
+name = "get_entity"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = []
+untrusted = false
+example = { kind = "rules", id = "hold-and-stand-down" }
+cs.title = "Načíst jeden záznam"
+en.title = "Read one entry"
+cs.description = "Vrátí celý dokument jednoho záznamu: text jeho stránky, odkazy na související záznamy a adresu stránky v obou jazycích."
+en.description = "Returns the whole document of one entry: what its page says, links to related entries and the page's address in both languages."
+output = '''
+{"type": "object", "required": ["schema", "kind", "id", "lang", "title", "description", "url", "api", "alternate", "links", "data"],
+ "properties": {
+  "schema": {"const": "grand-finale.api-entity/v1"}, "kind": {"type": "string"}, "id": {"type": "string"},
+  "lang": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"},
+  "url": {"type": "string"}, "api": {"type": "string"}, "alternate": {"type": "object"},
+  "links": {"type": "array"}, "data": {"type": "object"}}}
+'''
+
+[[capability.param]]
+name = "kind"
+type = "string"
+required = true
+fill = "kinds"
+cs.label = "Druh"
+en.label = "Kind"
+cs.help = "Druh záznamu."
+en.help = "The kind of the entry."
+
+[[capability.param]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9][a-z0-9.-]{0,79}$"
+cs.label = "Označení"
+en.label = "Id"
+cs.help = "Označení záznamu, jak je vrací vypsání nebo hledání."
+en.help = "The entry's id, as listing or searching returns it."
+
+[[capability.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+[[capability]]
+name = "search_site"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = []
+untrusted = false
+example = { query = "quorum" }
+example_cs = { query = "shoda" }
+cs.title = "Hledat"
+en.title = "Search"
+cs.description = "Najde záznamy, jejichž název, popis nebo označení obsahuje všechna hledaná slova. Na velikosti písmen a diakritice nezáleží."
+en.description = "Finds the entries whose title, description or id holds every word you give. Letter case and accents do not matter."
+output = '''
+{"type": "object", "required": ["query", "lang", "count", "items"], "additionalProperties": false,
+ "properties": {
+  "query": {"type": "string"}, "lang": {"type": "string"},
+  "count": {"type": "integer", "description": "How many entries match, before the limit."},
+  "items": {"type": "array", "items": {"type": "object", "required": ["kind", "id", "title", "description", "url", "api"],
+   "additionalProperties": false, "properties": {
+    "kind": {"type": "string"}, "id": {"type": "string"}, "title": {"type": "string"},
+    "description": {"type": "string"}, "url": {"type": "string"}, "api": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "query"
+type = "string"
+required = true
+min_length = 2
+max_length = 120
+cs.label = "Hledaná slova"
+en.label = "Words to find"
+cs.help = "Jedno nebo více slov."
+en.help = "One word or more."
+
+[[capability.param]]
+name = "kind"
+type = "string"
+fill = "kinds"
+cs.label = "Jen druh"
+en.label = "Only this kind"
+cs.help = "Zúží hledání na jeden druh."
+en.help = "Narrows the search to one kind."
+
+[[capability.param]]
+name = "limit"
+type = "integer"
+minimum = 1
+maximum = 50
+cs.label = "Nejvýše výsledků"
+en.label = "At most"
+cs.help = "Nejvýše kolik záznamů vrátit; bez volby 20."
+en.help = "The most entries to return; 20 when left out."
+
+[[capability.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."

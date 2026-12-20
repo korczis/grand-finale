@@ -1,0 +1,95 @@
+# The simulation module (ADR 0025): what a tool may ask about the published scenarios. The engine
+# replays a scenario's recorded plan and evidence; site/static/js/capabilities/simulation.js shapes
+# its trace and compares it with the published run. Every effect in an answer is simulated. Each
+# record is one capability, gf.simulation.<name>: its contract version, the surfaces that offer it,
+# the engine operations its handler may ask for, its texts, example, arguments and the normative
+# JSON Schema of its result.
+
+[[capability]]
+name = "simulate_scenario"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = ["simulate"]
+untrusted = false
+example = { scenario = "late-confirmation" }
+cs.title = "Přehrát situaci"
+en.title = "Run a scenario"
+cs.description = "Přehraje jednu z ukázkových situací skutečným jádrem. Vrátí, jak skončila, co by plán simulovaně udělal, a otisk průběhu, který musí sedět s příkazovou řádkou. Nic se nikam neposílá."
+en.description = "Runs one of the sample scenarios through the real engine. Returns how it ended, what the plan would do (simulated) and the digest of the run, which must equal the command line's. Nothing is sent anywhere."
+output = '''
+{"type": "object", "required": ["scenario", "plan", "plan_digest", "trace_digest", "as_published", "now", "state", "reason", "cycles", "simulated_effects", "url"],
+ "additionalProperties": false, "properties": {
+  "scenario": {"type": "string"}, "plan": {"type": "string"},
+  "plan_digest": {"type": "string"}, "trace_digest": {"type": "string"},
+  "as_published": {"type": ["boolean", "null"], "description": "Whether the digest equals the one the site was built with; null when the run was cut short with `until`."},
+  "now": {"type": "string"}, "state": {"type": "string"}, "reason": {"type": "string"},
+  "cycles": {"type": "array", "items": {"type": "object", "required": ["cycle", "result"], "additionalProperties": false,
+   "properties": {"cycle": {"type": "integer"}, "result": {"type": "string"}}}},
+  "simulated_effects": {"type": "array", "items": {"type": "object", "required": ["at", "cycle", "kind", "reason"], "additionalProperties": false,
+   "properties": {"at": {"type": "string"}, "cycle": {"type": "integer"}, "kind": {"type": "string"}, "reason": {"type": "string"}}}},
+  "url": {"type": "string"}}}
+'''
+
+[[capability.param]]
+name = "scenario"
+type = "string"
+required = true
+fill = "scenarios"
+cs.label = "Situace"
+en.label = "Scenario"
+cs.help = "Která ukázková situace se má přehrát."
+en.help = "Which sample scenario to run."
+
+[[capability.param]]
+name = "until"
+type = "string"
+pattern = "^([0-9]{1,4}[smhd]){1,4}$"
+cs.label = "Zastavit po"
+en.label = "Stop after"
+cs.help = "Doba od první výzvy, třeba 9d nebo 1d12h; bez volby běží do konce."
+en.help = "Time since the first challenge, such as 9d or 1d12h; runs to the end when left out."
+
+[[capability]]
+name = "explain_run"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = ["simulate"]
+untrusted = false
+example = { scenario = "late-confirmation" }
+cs.title = "Vysvětlit průběh"
+en.title = "Explain a run"
+cs.description = "Přehraje situaci a krok za krokem řekne běžnými slovy, co se stalo, které pravidlo rozhodlo a kdo ještě mohl zasáhnout. Vysvětlení vydá, jen když otisk průběhu sedí."
+en.description = "Runs a scenario and says step by step in plain words what happened, which rule decided and who could still step in. It explains only when the digest of the run matches."
+output = '''
+{"type": "object", "required": ["scenario", "title", "end", "trace_digest", "decided", "steps", "url"], "additionalProperties": false,
+ "properties": {
+  "scenario": {"type": "string"}, "title": {"type": "string"}, "end": {"type": "string"}, "trace_digest": {"type": "string"},
+  "decided": {"$ref": "#/$defs/step"}, "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}, "url": {"type": "string"}},
+ "$defs": {"step": {"type": "object", "required": ["n", "at", "offset", "what", "where", "then", "who_can_step_in", "engine_rule"], "additionalProperties": false,
+  "properties": {"n": {"type": "integer"}, "at": {"type": "string"}, "offset": {"type": "string"}, "what": {"type": "string"}, "where": {"type": "string"},
+   "then": {"type": "string"}, "who_can_step_in": {"type": "string"}, "engine_rule": {"type": "string"},
+   "rule": {"type": "object", "required": ["title", "url"], "additionalProperties": false, "properties": {"title": {"type": "string"}, "url": {"type": "string"}}}}}}}
+'''
+
+[[capability.param]]
+name = "scenario"
+type = "string"
+required = true
+fill = "scenarios"
+cs.label = "Situace"
+en.label = "Scenario"
+cs.help = "Která ukázková situace se má vysvětlit."
+en.help = "Which sample scenario to explain."
+
+[[capability.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+# The kinds of entries the API publishes, in the order the page shows them. `from` is the page kind
+# whose pages are the entries; terms and scenarios have no page kind of their own.
+# A family of pages with ids and no record here joins too, named by the page that lists it.

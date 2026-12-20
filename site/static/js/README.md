@@ -13,7 +13,8 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 
 | Folder | What it holds |
 |---|---|
-| [gen/](gen/README.md) | Modules generated from the registry for the browser and Node alike: the compiled output checks of the public tools. |
+| [capabilities/](capabilities/README.md) | The handlers of the capability modules (ADR 0025): one file per module, one export per capability, importing nothing. |
+| [gen/](gen/README.md) | Modules generated from the registry for the browser and Node alike: the compiled output checks of the public tools and the module that composes their handlers. |
 
 | File | What it is |
 |---|---|
