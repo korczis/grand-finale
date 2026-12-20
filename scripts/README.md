@@ -50,6 +50,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [pictures.mjs](pictures.mjs) | No picture of this site is a JPEG (owner order 2026-12-19: "nikde nechceme jpeh, chceme png"). |
 | [pictures.test.mjs](pictures.test.mjs) | A JPEG is refused by its name, by its bytes and where a text names one; a PNG and a record that only speaks about the format are not. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
+| [relativize.mjs](relativize.mjs) | Every link and asset of the built site is relative, so the same build works under any host and any path: korczis.github.io/grand-finale/, ifever.dev/, a local preview (I0490). |
+| [relativize.test.mjs](relativize.test.mjs) | — |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
 | [tool-outputs.mjs](tool-outputs.mjs) | The output contract of the public tools (I0471), compiled once from the capability registry (ADR 0025): the capabilities of the modules registry/capabilities.toml composes. |

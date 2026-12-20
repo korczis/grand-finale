@@ -189,8 +189,10 @@ export function journeys({ records, pages, site }) {
   const extraAt = (p) => records.get(p)?.front.extra ?? {};
   const pathOfKind = (kind, lang) => all.find((e) => e.kind === kind && e.lang === lang)?.path;
   // The steps of `sim` a page links to, where the simulation really has that step.
+  // A link is read resolved against its page, as the build makes it relative (scripts/relativize.mjs).
   const stepsOn = (from, sim) => tags(mainOf(pages.get(site + from) ?? ''), 'a').map((t) => attr(t, 'href') ?? '')
-    .filter((h) => h.includes(sim)).map((h) => h.match(/\?step=(\d+)#s\1$/)?.[1])
+    .map((h) => { try { return new URL(h, site + from).href; } catch { return ''; } })
+    .filter((h) => h.startsWith(site + sim)).map((h) => h.match(/\?step=(\d+)#s\1$/)?.[1])
     .filter((n) => n && pages.get(site + sim)?.includes(`id="s${n}"`));
   return all.filter((e) => e.kind === 'audience').map((audience) => {
     const { lang } = audience;

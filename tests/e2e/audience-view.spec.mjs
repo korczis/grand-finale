@@ -51,9 +51,9 @@ test('the whole card leads to the story, and the link to the view keeps its own 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${BASE}en/`);
   const card = page.locator('[data-personas] [data-persona]').first();
-  const story = await card.locator('[data-read-story]').getAttribute('href');
+  const story = await card.locator('[data-read-story]').evaluate((a) => a.href);
   const view = card.locator('[data-opens-view]');
-  const opens = await view.getAttribute('href');
+  const opens = await view.evaluate((a) => a.href);
   expect((await view.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await view.click();
   await expect(page).toHaveURL((u) => u.href.endsWith(opens));
@@ -61,5 +61,5 @@ test('the whole card leads to the story, and the link to the view keeps its own 
   await card.click({ position: { x: 60, y: 60 } }); // on the photo
   await expect(page).toHaveURL((u) => u.href.endsWith(story));
   // The audience's own page offers the same view.
-  await expect(page.locator('[data-opens-view]')).toHaveAttribute('href', opens);
+  await expect(page.locator('[data-opens-view]')).toLinkTo(opens);
 });

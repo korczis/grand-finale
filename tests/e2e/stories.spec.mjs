@@ -3,7 +3,7 @@
 // exactly one A4 page.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, ROOT, test } from './fixtures.mjs';
 
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const text = (block, key) => block.match(new RegExp(`^${key} = "(.*)"$`, 'm'))[1].replaceAll('\\"', '"');
@@ -27,7 +27,7 @@ for (const [lang, list] of Object.entries(LIST)) {
     test.slow(); // walks a whole section of the site
     await page.goto(BASE + list);
     for (const c of cases) {
-      await expect(page.locator(`main a[href$="/${c[lang]}/"]`).first(), c.id).toContainText(text(told[c.id], `${lang}.sentence`));
+      await expect(page.locator(`main a >> ${linkTo(`/${c[lang]}/`, '$=')}`).first(), c.id).toContainText(text(told[c.id], `${lang}.sentence`));
     }
     for (const c of cases) {
       const t = (key) => text(told[c.id], `${lang}.${key}`);
@@ -53,7 +53,7 @@ for (const [lang, list] of Object.entries(LIST)) {
     test.slow(); // walks a whole section of the site
     await page.goto(BASE + HUB[lang]);
     for (const a of people) {
-      await expect(page.locator(`main a[href$="/${a[lang]}/"]`).first(), a.id).toContainText(text(a.b, `${lang}.sentence`));
+      await expect(page.locator(`main a >> ${linkTo(`/${a[lang]}/`, '$=')}`).first(), a.id).toContainText(text(a.b, `${lang}.sentence`));
     }
     for (const a of people) {
       const t = (key) => text(a.b, `${lang}.${key}`);

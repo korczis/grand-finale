@@ -77,9 +77,9 @@ test('the language switch carries the step (handler run without navigating)', as
   await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault()));
   const link = page.locator('nav [data-lang-switch]').first();
   await link.click();
-  expect(await link.getAttribute('href')).toBe(`${BASE}simulace/potvrzeni-pritelem/?step=5#s5`);
+  await expect(link).toLinkTo(`${BASE}simulace/potvrzeni-pritelem/?step=5#s5`);
   await page.goto(`${BASE}en/simulate/friend-confirmation/`);
   await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault()));
   await page.locator('nav [data-lang-switch]').first().click();
-  expect(await page.locator('nav [data-lang-switch]').first().getAttribute('href')).toBe(`${BASE}simulace/potvrzeni-pritelem/`);
+  await expect(page.locator('nav [data-lang-switch]').first()).toLinkTo(`${BASE}simulace/potvrzeni-pritelem/`);
 });

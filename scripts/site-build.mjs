@@ -12,9 +12,11 @@
 //   4. Tailwind 4 compiles site/styles/app.css;
 //   5. zola builds site/public (internal links checked as errors);
 //   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links;
-//      scripts/csp.mjs then gives every page its Content-Security-Policy, derived from its own
-//      inline scripts, so no proxy in front of the host can add a script or a request (I0495);
-//      in between llms-full.mjs writes the text of every page into llms-full.txt;
+//      in between llms-full.mjs writes the text of every page into llms-full.txt,
+//      scripts/relativize.mjs makes every link and asset relative, so the build works under any
+//      host and path, and scripts/csp.mjs then gives every page its Content-Security-Policy,
+//      derived from its own inline scripts as they are finally written, so no proxy in front of
+//      the host can add a script or a request (I0495);
 //   7. scripts/pictures.mjs refuses a JPEG, and scripts/link-graph.mjs a page too few pages reach or
 //      that leads too few places;
 //   8. scripts/page-inventory.mjs records every entity's pages and findings in target/page-inventory.json
@@ -29,6 +31,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { read as readAddress } from './pages-address.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -113,9 +117,13 @@ fs.writeFileSync(path.join(OUT, 'build.json'), `${JSON.stringify(build, null, 2)
 
 const kit = ['--config', 'site/site-kit.json', ...(baseUrl ? ['--site', `${baseUrl.replace(/\/$/, '')}/`] : []), '--commit', commit];
 run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
-run('node', ['scripts/csp.mjs', OUT]);
 const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFileSync(path.join(SITE, 'site-kit.json'), 'utf8')).site;
 run('node', ['scripts/llms-full.mjs', OUT, '--site', site]);
+// Content links are written from the declared address's root (registry/site.toml, I0473).
+const authored = new URL(readAddress(ROOT).declared).pathname;
+run('node', ['scripts/relativize.mjs', OUT, '--site', site, '--authored', authored]);
+// After relativize: the policy hashes each inline script as the page finally carries it.
+run('node', ['scripts/csp.mjs', OUT]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
 run('node', ['--test', 'scripts/pictures.test.mjs']);
 run('node', ['scripts/pictures.mjs', OUT]);

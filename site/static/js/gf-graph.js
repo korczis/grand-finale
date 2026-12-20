@@ -8,7 +8,9 @@
 // a mouse drag, the buttons and the keyboard zoom and pan the graph; full screen frees every
 // gesture. The libraries load on use, when the figure nears the viewport.
 (() => {
-  const base = () => document.body.dataset.base || '/';
+  // data-base is relative (scripts/relativize.mjs); resolved against the page, it is an absolute
+  // address that fetch, import() and a Worker read alike, whatever the host (I0490).
+  const base = () => new URL(document.body.dataset.base || './', document.baseURI).href;
   const loaded = new Map();
 
   function script(src) {

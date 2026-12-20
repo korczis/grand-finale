@@ -130,7 +130,7 @@ for (const [lang, story] of [['cs', 'simulace/predani-digitalniho-archivu/'], ['
     await expect(page).toHaveURL(new RegExp(`\\?template=${scenario}#editor$`));
     await page.locator('#editor').scrollIntoViewIfNeeded();
     await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
-    await expect(page.locator('[data-editor=template] a')).toHaveAttribute('href', `${BASE}${story}`);
+    await expect(page.locator('[data-editor=template] a')).toLinkTo(`${BASE}${story}`);
     await expect(page.locator('[data-editor=scenario]')).toHaveValue(scenario);
     expect(await page.evaluate(() => document.querySelector('#editor')._x_dataStack[0].plan.id)).toBe(plan.id);
     await page.locator('[data-editor=simulate]').click();
