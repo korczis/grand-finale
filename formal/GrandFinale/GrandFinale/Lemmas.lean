@@ -126,11 +126,16 @@ theorem stopAmong_not_effected {cfg : Cfg} {k : Nat} {s s' : St} {l pre : List E
   repeat' split
   all_goals first | rfl | simp
 
+@[simp] theorem windowOver_not_effected (cfg : Cfg) (k : Nat) (s : St) (ch : ChallengeInfo) (d : Span)
+    (req mh : Nat) : (windowOver cfg k s ch d req mh).isEffected = false := by
+  unfold windowOver; dsimp only
+  repeat' split
+  all_goals first | rfl | (simp; done) | (apply stopAmong_not_effected; assumption)
+
 @[simp] theorem windowStep_not_effected (cfg : Cfg) (k : Nat) (s : St) (c : Ident) (d : Span)
     (req mh : Nat) : (windowStep cfg k s c d req mh).isEffected = false := by
   unfold windowStep; dsimp only
-  repeat' split
-  all_goals first | rfl | (simp; done) | (apply stopAmong_not_effected; assumption)
+  split <;> simp
 
 @[simp] theorem branchStep_not_effected (cfg : Cfg) (k m : Nat) (s : St) (rs : List Ident) :
     (branchStep cfg k m s rs).isEffected = false := by

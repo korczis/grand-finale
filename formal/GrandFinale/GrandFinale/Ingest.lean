@@ -6,17 +6,20 @@ import GrandFinale.Model
 Models the ingest loop of `crates/gf-engine/src/eval.rs`, fn `evaluate_with` ("Ingest: positions,
 monotonic receive times, duplicates, future entries"): an entry without a valid receive time is
 refused; the first entry received after `now` stops ingestion (it does not exist yet); every
-entry up to there counts towards positions (`raw_times`); a misnumbered entry (`seq` differs from
+entry up to there counts towards positions (`raw_times`), except one received earlier than the last
+accepted entry, which has no known receive time (I0494); a misnumbered entry (`seq` differs from
 its index) is refused as `bad_position`; a receive time earlier than the previous accepted one is
-refused as `non_monotonic`; evidence identical to an earlier entry is a duplicate, counted once. A
-stand-down is never a duplicate: the earlier copy may have come before its cycle opened.
+refused as `non_monotonic`; evidence identical to an earlier entry is a duplicate and dropped, unless
+`Evidence.mayRepeat` keeps it: a stand-down, a health report, and what a person signs for one cycle,
+because the earlier copy may have come before its cycle opened. That such a copy still counts once is
+a matter of the step that reads it (`ChallengeInfo.hasHeard`, and the `_copy` theorems of `Checks`).
 -/
 
 namespace GrandFinale
 
-/-- The ingest state: the accepted log, all receive times up to `now` (`raw_times`), the last
-accepted receive time (`last`, `none` for `i64::MIN`), the next index, and whether a future entry
-stopped the loop. -/
+/-- The ingest state: the accepted log, the known receive times up to `now` (`raw_times`: none
+earlier than the last accepted one, I0494), the last accepted receive time (`last`, `none` for
+`i64::MIN`), the next index, and whether a future entry stopped the loop. -/
 structure IngestSt where
   log : List Entry
   raw : List Instant
@@ -41,7 +44,8 @@ def ingestStep (now : Instant) (st : IngestSt) (e : RawEntry) : IngestSt :=
   | none => { st with idx := st.idx + 1 }
   | some t =>
     if t > now then { st with stopped := true } else
-    let st1 := { st with raw := st.raw ++ [t] }
+    -- An entry earlier than the last accepted one has no known receive time (I0494).
+    let st1 := { st with raw := if before st.last t then st.raw else st.raw ++ [t] }
     if e.seq != st.idx then { st1 with idx := st.idx + 1 }
     else if before st.last t then { st1 with idx := st.idx + 1 }
     else if st.log.any (fun x => x.ev == e.ev) && !e.ev.mayRepeat then
@@ -55,8 +59,8 @@ def ingest (now : Instant) (raw : List RawEntry) : IngestSt :=
 
 /-- Well-formed ingest state (INV-014): every accepted entry was received at or before `now` and
 at or before the last accepted time; accepted entries are in non-decreasing receive time, with
-strictly increasing positions and pairwise distinct evidence except repeated stand-downs and health reports; every position is below the next
-index; and the last accepted time is not in the future. -/
+strictly increasing positions and pairwise distinct evidence, except where `Evidence.mayRepeat` keeps
+a repeat; every position is below the next index; and the last accepted time is not in the future. -/
 def IngestSt.WF (now : Instant) (st : IngestSt) : Prop :=
   (∀ e ∈ st.log, e.recv ≤ now) ∧
   (∀ e ∈ st.log, ∃ l, st.last = some l ∧ e.recv ≤ l) ∧
@@ -70,6 +74,21 @@ namespace GrandFinale
 
 theorem IngestSt.wf_init (now : Instant) : IngestSt.init.WF now := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [IngestSt.init]
+
+/-- An entry received earlier than the last accepted one leaves the receive times as they were,
+whatever it claims, so it never counts towards a position (I0494; the engine's test
+`an_entry_refused_out_of_order_never_changes_what_a_round_announced`). -/
+theorem ingestStep_raw_of_before {now : Instant} {st : IngestSt} {e : RawEntry} {t : Instant}
+    (hr : e.recv = some t) (hb : before st.last t = true) :
+    (ingestStep now st e).raw = st.raw := by
+  unfold ingestStep
+  split
+  · rfl
+  · simp only [hr]
+    -- `split` has already settled every `before st.last t` by `hb`.
+    split
+    · rfl
+    · simp
 
 theorem not_before {last : Option Instant} {t : Instant} (h : ¬ before last t = true) :
     ∀ l, last = some l → l ≤ t := by
@@ -142,8 +161,8 @@ theorem ingestStep_wf (now : Instant) (st : IngestSt) (e : RawEntry) (h : st.WF 
                 · simp only [List.mem_singleton] at hx; subst hx; rw [hseq']; exact Nat.lt_succ_self _
               · intro l hl; simp only [Option.some.injEq] at hl; subst hl; exact htn
 
-/-- A stand-down received in order is always kept, whatever was received before it. -/
-theorem ingestStep_keeps_cancel (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant)
+/-- Evidence that may repeat and is received in order is always kept, whatever was received before. -/
+theorem ingestStep_keeps_repeat (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant)
     (hstop : st.stopped = false) (hrecv : e.recv = some t) (hnow : t ≤ now)
     (hseq : e.seq = st.idx) (hlast : before st.last t = false) (hc : e.ev.mayRepeat = true) :
     (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log := by

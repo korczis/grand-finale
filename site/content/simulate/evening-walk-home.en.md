@@ -15,7 +15,7 @@ id = "evening-walk"
 kind = "simulation"
 lang = "en"
 og_alt = "An evening walk home: one notice and nothing more – A Grand Finale card picturing the made-up people the page is for: An evening walk home: one notice and nothing more: 8 steps, outcome “people…"
-og_image = "social/en/simulation-evening-walk.jpg"
+og_image = "social/en/simulation-evening-walk.png"
 path = "en/simulate/evening-walk-home/"
 readers = ["walking-home"]
 timeline_alt = "Timeline (derived from the simulation): An evening walk home: one notice and nothing more"
@@ -120,7 +120,7 @@ title = "Unknown is not silence"
 [[extra.moments.steps]]
 at = "2027-03-06T00:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-03-06T01:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-03-06T01:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
@@ -280,7 +280,7 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "evening-walk-missed"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
-trace_digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
+trace_digest = "sha256:80f84e28fbea7e30dd822b220e2f861e87070323fab2d968104b5b40e40b2c01"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -371,7 +371,7 @@ title = "Unknown is not silence"
 [[extra.steps]]
 at = "2027-03-06T00:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-03-06T01:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-03-06T01:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"

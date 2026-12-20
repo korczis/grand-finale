@@ -1655,7 +1655,7 @@ impl Page {
         // forgot, and tests/e2e/social.spec.mjs refuses two pages sharing one.
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
             (
-                format!("social/{}/page-home.jpg", self.lang),
+                format!("social/{}/page-home.png", self.lang),
                 self.title.clone(),
             )
         });
@@ -2005,7 +2005,7 @@ mod card_alt_tests {
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
-    Some((format!("social/{lang}/{kind}-{id}.jpg"), alt))
+    Some((format!("social/{lang}/{kind}-{id}.png"), alt))
 }
 
 fn link_lesson(lesson: &Lesson, lang: &str) -> Value {
@@ -4872,6 +4872,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         )?;
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
+    // The module that composes the capabilities' handlers, from registry/capabilities.toml.
+    let composed = api::capabilities::composed(&reg.tools.modules);
+    out.write(root, api::capabilities::COMPOSED, &composed)?;
     connectors::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(

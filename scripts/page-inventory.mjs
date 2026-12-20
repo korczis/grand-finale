@@ -189,8 +189,10 @@ export function journeys({ records, pages, site }) {
   const extraAt = (p) => records.get(p)?.front.extra ?? {};
   const pathOfKind = (kind, lang) => all.find((e) => e.kind === kind && e.lang === lang)?.path;
   // The steps of `sim` a page links to, where the simulation really has that step.
+  // A link is read resolved against its page, as the build makes it relative (scripts/relativize.mjs).
   const stepsOn = (from, sim) => tags(mainOf(pages.get(site + from) ?? ''), 'a').map((t) => attr(t, 'href') ?? '')
-    .filter((h) => h.includes(sim)).map((h) => h.match(/\?step=(\d+)#s\1$/)?.[1])
+    .map((h) => { try { return new URL(h, site + from).href; } catch { return ''; } })
+    .filter((h) => h.startsWith(site + sim)).map((h) => h.match(/\?step=(\d+)#s\1$/)?.[1])
     .filter((n) => n && pages.get(site + sim)?.includes(`id="s${n}"`));
   return all.filter((e) => e.kind === 'audience').map((audience) => {
     const { lang } = audience;
@@ -253,7 +255,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
       const rel = relations(extra).map((x) => ({ ...x, to: entityAt.get(pageOf(x.path)) ?? null }));
       for (const x of rel.filter((y) => !y.to)) add('broken', lang, `relation ${x.type} -> ${x.path}`);
       for (const b of brokenLinks(html, url, site, pages, exists)) add('broken', lang, b);
-      if (m.og_image?.startsWith(site) && !exists(m.og_image.slice(site.length))) add('broken', lang, `social card ${m.og_image}`);
+      if (m.og_image?.startsWith(site) && !exists(m.og_image.slice(site.length).split('?')[0])) add('broken', lang, `social card ${m.og_image}`);
       for (const f of ['title', 'description', 'canonical', 'og_image']) if (!m[f]) add('missing', lang, f);
       if (m.h1 !== 1) add('missing', lang, `one H1 (has ${m.h1})`);
       if (!m.json_ld) add('missing', lang, 'JSON-LD');

@@ -2,7 +2,7 @@
 // (2) home → release connectors → password handover → its security, recipient model and story →
 // the simulation; (3) home → journalists → encrypted evidence transfer → what must hold first
 // (detection) → the use case → the release rule → the exact workflow step.
-import { BASE, expect, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, test } from './fixtures.mjs';
 
 test('journey 2: home → release → password handover → security → recipients → story → simulation', async ({ page }) => {
   await page.goto(`${BASE}en/`);
@@ -27,22 +27,22 @@ test('journey 2: home → release → password handover → security → recipie
 
 test('journey 3: home → journalists → evidence transfer → detection → release rule → workflow step', async ({ page }) => {
   await page.goto(`${BASE}en/`);
-  await page.locator('main a[href$="/en/for/journalists/"]').first().click();
+  await page.locator(`main a >> ${linkTo(`${BASE}en/for/journalists/`)}`).first().click();
   await expect(page).toHaveURL(`${BASE}en/for/journalists/`);
-  await page.locator('#connectors-release ~ * a[href$="/encrypted-archive/"]').first().click();
+  await page.locator(`#connectors-release ~ * a >> ${linkTo('/encrypted-archive/', '$=')}`).first().click();
   await expect(page).toHaveURL(/\/en\/connectors\/release\/encrypted-archive\/$/);
   // Detection policy: what must hold before this release may run.
   const first = page.locator('#other-family ~ ul a').first();
-  await expect(first).toHaveAttribute('href', /\/en\/connectors\/detection\//);
+  await expect(first).toLinkTo(/\/en\/connectors\/detection\//);
   await first.click();
   await expect(page).toHaveURL(/\/en\/connectors\/detection\/[^/]+\/$/);
   await page.goBack();
   // Release policy: the use case names the rules that gate the release.
-  await page.locator(`#use-cases + ul a[href="${BASE}en/use-cases/confidential-bundle-release/"]`).click();
-  await page.locator('#rules ~ * a[href$="/en/rules/hold-and-stand-down/"]').first().click();
+  await page.locator(`#use-cases + ul a >> ${linkTo(`${BASE}en/use-cases/confidential-bundle-release/`)}`).click();
+  await page.locator(`#rules ~ * a >> ${linkTo(`${BASE}en/rules/hold-and-stand-down/`)}`).first().click();
   await expect(page).toHaveURL(`${BASE}en/rules/hold-and-stand-down/`);
   // The workflow: the rule leads to the exact step where it decides.
-  await page.locator('#applied a[href*="/en/simulate/confidential-bundle-release/?step="]').first().click();
+  await page.locator(`#applied a >> ${linkTo('/en/simulate/confidential-bundle-release/?step=', '*=')}`).first().click();
   await expect(page).toHaveURL(/confidential-bundle-release\/\?step=\d+#s\d+$/);
   // Read in the page: page.url() may still name the page before, until Playwright hears of the move.
   const step = await page.evaluate(() => location.hash);

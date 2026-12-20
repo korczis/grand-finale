@@ -1,0 +1,27 @@
+id: I0229
+title: "A file that is not a plan says which part of it is not one"
+slug: unreadable-plan-names-its-place
+milestone: M001
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "When JSON is not a plan, the engine's finding names the part it refused, as the file names it, and the editor shows a step also in the reader's words."
+why: "The owner's brief of 2026-12-18: an error shows its place, its consequence and its repair. I0211 gave an unreadable file a consequence and a repair; for JSON that is not a plan its place was only the file, and the engine's message said what it met but not where."
+scope:
+  - "crates/gf-model/"
+  - "site/static/js/gf-sim.js"
+  - "tests/e2e/"
+depends_on: [I0211]
+acceptance_criteria:
+  - "A value of the wrong kind, an unknown field and a missing field name the part they stand in, for every list entry and every top field of both first plans"
+  - "A reason that lies in no part, such as a missing title, has no place and keeps its message"
+  - "The editor names the step in Czech and English; the command line gets the same place from the same finding"
+  - "No plan digest and no trace digest changes"
+validation:
+  - "cargo test -p gf-model"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

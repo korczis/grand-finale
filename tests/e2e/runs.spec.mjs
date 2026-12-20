@@ -118,7 +118,7 @@ test('a page that plays runs never draws the graph of the whole plan', () => {
 test('the walk with the reader\'s own keys stands among the simulations and is found', async ({ page }) => {
   await page.goto(`${BASE}en/simulate/own-keys/`);
   const here = page.locator('#sidebar [aria-current=page]');
-  await expect(here).toHaveAttribute('href', `${BASE}en/simulate/own-keys/`);
+  await expect(here).toLinkTo(`${BASE}en/simulate/own-keys/`);
   for (const [lang, at] of [['cs', 'simulace/vlastni-klice/'], ['en', 'en/simulate/own-keys/']]) {
     const { entries } = json(`gen/nav/search.${lang}.json`);
     expect(entries.filter((e) => e.path === at).map((e) => e.t), lang).toEqual(['simulation']);

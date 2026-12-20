@@ -5,9 +5,11 @@
 //! from, so it cannot say anything its page does not. Only terms and scenarios, which are parts of
 //! a page, are projected from the record of that page and from the engine's run.
 //!
-//! The tools come from `registry/tools.toml`. They read and simulate, nothing else: the engine
-//! operations are a closed list, and a tool or a parameter named after a release, a signature, a
-//! transfer or a key is refused here, before anything is written.
+//! The tools are the capabilities of `registry/capabilities/`, composed by
+//! `registry/capabilities.toml` and compiled in `capabilities.rs` (ADR 0025). They read and
+//! simulate, nothing else: a capability may ask the engine only for an operation the engine's own
+//! table classes as reading or simulating, and a tool or a parameter named after a release, a
+//! signature, a transfer or a key is refused there, before anything is written.
 
 use super::{
     cases, crumb_home, other, route, slug, social, Ctx, Kind, Lang, Page, Registry, LANGS,
@@ -19,19 +21,15 @@ use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
+#[path = "capabilities.rs"]
+pub mod capabilities;
+use capabilities::{Capability, COMPOSITION, SURFACES};
+
 const FILE: &str = "registry/tools.toml";
 /// Where the API lies on the site. A change that breaks a reader gets a new version beside it.
 const ROOT: &str = "api/v1/";
 const ENTITY: &str = "grand-finale.api-entity/v1";
 const DIALECT: &str = "https://json-schema.org/draft/2020-12/schema";
-/// Everything a tool may ask the engine for.
-const ENGINE_OPS: [&str; 2] = ["validate", "simulate"];
-/// A word of a tool's or parameter's name that starts with one of these names an effect or a
-/// secret, which no tool here may have.
-const REFUSED: [&str; 18] = [
-    "release", "execut", "sign", "send", "deliver", "notify", "publish", "export", "upload",
-    "download", "fetch", "write", "delete", "key", "secret", "token", "password", "authoriz",
-];
 /// Front matter that lays a page out and says nothing about the entry.
 const LAYOUT: [&str; 14] = [
     "alt",
@@ -53,60 +51,20 @@ const LAYOUT: [&str; 14] = [
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ToolsFile {
-    tool: Vec<Tool>,
+    /// A tool record left here, outside every module: read only to be refused (CAP021).
+    #[serde(default)]
+    tool: Vec<toml::Value>,
     kind: Vec<EntryKind>,
     page_kinds: BTreeMap<String, String>,
     pub page: Lang<PageText>,
     words: Lang<BTreeMap<String, String>>,
     more: More,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Tool {
-    name: String,
-    engine: Vec<String>,
-    /// The result repeats text the caller gave.
-    untrusted: bool,
-    example: Map<String, Value>,
-    /// The Czech example, where the words differ.
-    example_cs: Option<Map<String, Value>>,
-    cs: ToolText,
-    en: ToolText,
-    output: String,
-    param: Vec<Param>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ToolText {
-    title: String,
-    description: String,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Param {
-    name: String,
-    #[serde(rename = "type")]
-    ty: String,
-    #[serde(default)]
-    required: bool,
-    fill: Option<String>,
-    pattern: Option<String>,
-    min_length: Option<u32>,
-    max_length: Option<u32>,
-    minimum: Option<i64>,
-    maximum: Option<i64>,
-    cs: ParamText,
-    en: ParamText,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ParamText {
-    label: String,
-    help: String,
+    /// The capability modules, in the composition's order.
+    #[serde(skip)]
+    pub modules: Vec<String>,
+    /// Every capability, the modules' first.
+    #[serde(skip)]
+    pub capabilities: Vec<Capability>,
 }
 
 #[derive(Clone, Deserialize)]
@@ -154,70 +112,55 @@ fn pick<'a, T>(lang: &str, cs: &'a T, en: &'a T) -> &'a T {
 }
 
 pub fn load(root: &Path) -> Result<ToolsFile, String> {
-    let file: ToolsFile = super::load(root, FILE)?;
-    let problems = check(&file);
+    let mut file: ToolsFile = super::load(root, FILE)?;
+    let loaded = capabilities::load(root)?;
+    file.modules = loaded.modules;
+    file.capabilities = loaded.capabilities;
+    let mut problems: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
+    problems.extend(strays(&file.tool).iter().map(ToString::to_string));
+    problems.extend(check(&file));
     if problems.is_empty() {
         Ok(file)
     } else {
-        Err(format!("{FILE}:\n  {}", problems.join("\n  ")))
+        Err(format!(
+            "the capability registry ({COMPOSITION}, {FILE}):\n  {}",
+            problems.join("\n  ")
+        ))
     }
 }
 
-/// The first word of a name that names an effect or a secret.
-fn refused(name: &str) -> Option<&str> {
-    name.split(['_', '-', '.'])
-        .find(|w| REFUSED.iter().any(|r| w.to_lowercase().starts_with(r)))
+/// A tool declared in the tools file, outside every module: no surface would offer it, so it is
+/// refused with the place it belongs (ADR 0025).
+fn strays(records: &[toml::Value]) -> Vec<capabilities::Finding> {
+    records
+        .iter()
+        .map(|r| {
+            let name = r
+                .get("name")
+                .and_then(toml::Value::as_str)
+                .unwrap_or("a tool");
+            capabilities::Finding::new(
+                "CAP021",
+                FILE,
+                name,
+                "a [[tool]] record outside every module is not read",
+                format!(
+                    "declare it as a [[capability]] of its module under {}/",
+                    capabilities::CONTRACTS
+                ),
+            )
+        })
+        .collect()
 }
 
 fn check(file: &ToolsFile) -> Vec<String> {
     let mut out = Vec::new();
-    let mut names = BTreeSet::new();
     let mut kinds = BTreeSet::new();
     for k in file.kind.iter().filter(|k| !kinds.insert(&k.id)) {
         out.push(format!("kind {} is declared twice", k.id));
     }
-    for t in &file.tool {
-        let name = &t.name;
-        if !names.insert(name) {
-            out.push(format!("tool {name} is declared twice"));
-        }
-        let legal = |c: char| c.is_ascii_alphanumeric() || "_-.".contains(c);
-        if name.is_empty() || name.len() > 64 || !name.chars().all(legal) {
-            out.push(format!("tool '{name}': not a tool name"));
-        }
-        for op in t.engine.iter().filter(|o| !ENGINE_OPS.contains(&&***o)) {
-            out.push(format!(
-                "tool {name}: engine operation '{op}' is not one a tool may use ({})",
-                ENGINE_OPS.join(", ")
-            ));
-        }
-        let of_params = t.param.iter().map(|p| p.name.as_str());
-        for n in std::iter::once(name.as_str()).chain(of_params) {
-            if let Some(word) = refused(n) {
-                out.push(format!(
-                    "tool {name}: '{n}' names an effect or a secret ('{word}'); tools only read and simulate"
-                ));
-            }
-        }
-        for p in &t.param {
-            if !["string", "integer", "plan"].contains(&p.ty.as_str()) {
-                out.push(format!("tool {name}: {} has no type '{}'", p.name, p.ty));
-            }
-            if let Some(f) = p.fill.as_deref() {
-                if !["kinds", "langs", "scenarios"].contains(&f) {
-                    out.push(format!("tool {name}: {} is filled from '{f}'", p.name));
-                }
-            }
-            if p.required && !t.example.contains_key(&p.name) {
-                out.push(format!("tool {name}: the example has no {}", p.name));
-            }
-        }
-        match serde_json::from_str::<Value>(&t.output) {
-            Ok(Value::Object(o)) if o.get("type") == Some(&json!("object")) => {}
-            Ok(_) => out.push(format!("tool {name}: output is no schema of an object")),
-            Err(e) => out.push(format!("tool {name}: output is not JSON: {e}")),
-        }
-    }
+    let found = capabilities::check(&file.capabilities);
+    out.extend(found.iter().map(ToString::to_string));
     out
 }
 
@@ -591,7 +534,7 @@ fn filled(ctx: &mut Ctx, kinds: &[EntryKind], fill: &str) -> Vec<String> {
 }
 
 /// The JSON Schema of a tool's arguments.
-fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Tool, lang: &str) -> Value {
+fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Value {
     let mut props = Map::new();
     for p in &t.param {
         let text = pick(lang, &p.cs, &p.en);
@@ -626,23 +569,98 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Tool, lang: &str) -> Value {
     json!({"type": "object", "additionalProperties": false, "required": required, "properties": props})
 }
 
-fn example<'a>(t: &'a Tool, lang: &str) -> &'a Map<String, Value> {
+fn example<'a>(t: &'a Capability, lang: &str) -> &'a Map<String, Value> {
     match &t.example_cs {
         Some(cs) if lang == "cs" => cs,
         _ => &t.example,
     }
 }
 
+/// The compiled registry with no language in it: what the fingerprint is taken over and what
+/// `api/v1/capabilities.json` publishes. A capability's input schema keeps its types and allowed
+/// values and drops the words, which differ by language.
+fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
+    let reg = ctx.reg;
+    let caps: Vec<Value> = reg
+        .tools
+        .capabilities
+        .iter()
+        .map(|t| {
+            let mut input = input(ctx, kinds, t, "en");
+            for p in input["properties"]
+                .as_object_mut()
+                .expect("an object")
+                .values_mut()
+            {
+                let p = p.as_object_mut().expect("a schema");
+                p.remove("title");
+                p.remove("description");
+            }
+            let engine: Vec<Value> = t
+                .engine
+                .iter()
+                .map(|op| {
+                    let class = gf_wasm::operation(op).expect("checked on load").class;
+                    json!({"op": op, "class": class.name()})
+                })
+                .collect();
+            json!({
+                "id": t.id(), "version": t.version, "name": t.name, "module": t.module,
+                "behavior": t.behavior(), "exposure": t.exposure, "aliases": t.alias, "engine": engine,
+                "untrusted": t.untrusted, "input": input,
+                "output": serde_json::from_str::<Value>(&t.output).expect("checked on load"),
+            })
+        })
+        .collect();
+    let operations: Vec<Value> = gf_wasm::OPERATIONS
+        .iter()
+        .map(|o| json!({"op": o.name, "class": o.class.name(), "public": o.public()}))
+        .collect();
+    let compiled = json!({
+        "schema": "grand-finale.capabilities/v1", "modules": reg.tools.modules,
+        "surfaces": SURFACES, "operations": operations, "capabilities": caps,
+    });
+    let fingerprint = fingerprint(&compiled);
+    let mut out = compiled;
+    out["fingerprint"] = json!(fingerprint);
+    out
+}
+
+/// The registry's fingerprint (ADR 0025 decision 6): SHA-256 over GF-CJ1 of the compiled registry
+/// with each list in one order (modules by name, operations by name, capabilities by id). The order
+/// in which modules are composed, their files are read or their capabilities are declared changes
+/// nothing, and the registry holds no path or other fact of the machine; a fact a caller can notice
+/// changes it.
+fn fingerprint(compiled: &Value) -> String {
+    let mut c = compiled.clone();
+    let sort = |list: &mut Value, key: Option<&str>| {
+        if let Some(items) = list.as_array_mut() {
+            let of = |v: &Value| {
+                key.map_or(v, |k| &v[k])
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_owned()
+            };
+            items.sort_by_key(of);
+        }
+    };
+    sort(&mut c["modules"], None);
+    sort(&mut c["operations"], Some("op"));
+    sort(&mut c["capabilities"], Some("id"));
+    gf_model::canonical::digest_value(&c).expect("JSON of strings and integers")
+}
+
 /// The tools in one language: what the browser, the console and the MCP server all read.
 fn tools(ctx: &mut Ctx, kinds: &[EntryKind], lang: &str) -> Value {
     let reg = ctx.reg;
+    let fingerprint = registry(ctx, kinds)["fingerprint"].clone();
     let list: Vec<Value> = reg
         .tools
-        .tool
+        .capabilities
         .iter()
         .map(|t| {
             let text = pick(lang, &t.cs, &t.en);
-            json!({
+            let mut d = json!({
                 "name": t.name, "title": text.title, "description": text.description,
                 "inputSchema": input(ctx, kinds, t, lang),
                 "outputSchema": serde_json::from_str::<Value>(&t.output).expect("checked on load"),
@@ -652,12 +670,18 @@ fn tools(ctx: &mut Ctx, kinds: &[EntryKind], lang: &str) -> Value {
                     "untrustedContentHint": t.untrusted,
                 },
                 "engine": t.engine, "example": example(t, lang),
-            })
+            });
+            d["id"] = json!(t.id());
+            d["version"] = json!(t.version);
+            d["module"] = json!(t.module);
+            d["behavior"] = t.behavior();
+            d["exposure"] = json!(t.exposure);
+            d
         })
         .collect();
     let page = reg.tools.page.get(lang);
     json!({
-        "schema": "grand-finale.tools/v1", "lang": lang,
+        "schema": "grand-finale.tools/v1", "lang": lang, "fingerprint": fingerprint,
         "server": {"name": "grand-finale", "title": SITE_NAME, "version": env!("CARGO_PKG_VERSION"),
                    "websiteUrl": format!("{}{}", base(reg), route(Kind::Api, lang, None))},
         "instructions": format!("{} {}", page.description, page.limit),
@@ -800,6 +824,18 @@ fn schemas(
     )]);
     let schema = || json!({"type": "object", "required": ["type", "properties"]});
     let hint = || json!({"type": "boolean"});
+    let public_ops: Vec<&str> = gf_wasm::OPERATIONS
+        .iter()
+        .filter(|o| o.public())
+        .map(|o| o.name)
+        .collect();
+    // What every capability's behaviour says (capabilities.rs `behavior`): its class, and what the
+    // executor gives all of them.
+    let behavior = strict(
+        &["class", "effects", "deterministic", "cancellation"],
+        json!({"class": {"enum": ["query", "simulation"]}, "effects": {"const": "none"},
+               "deterministic": {"const": true}, "cancellation": {"const": "before_and_after"}}),
+    );
     let tool = strict(
         &[
             "name",
@@ -810,6 +846,11 @@ fn schemas(
             "annotations",
             "engine",
             "example",
+            "id",
+            "version",
+            "module",
+            "behavior",
+            "exposure",
         ],
         json!({
             "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"}, "title": text(), "description": text(),
@@ -818,17 +859,66 @@ fn schemas(
                 &["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint", "consequentialHint", "untrustedContentHint"],
                 json!({"readOnlyHint": {"const": true}, "destructiveHint": {"const": false}, "idempotentHint": hint(),
                        "openWorldHint": {"const": false}, "consequentialHint": {"const": false}, "untrustedContentHint": hint()})),
-            "engine": {"type": "array", "uniqueItems": true, "items": {"enum": ENGINE_OPS}},
+            "engine": {"type": "array", "uniqueItems": true, "items": {"enum": public_ops.clone()}},
             "example": {"type": "object"},
+            "id": {"type": "string", "pattern": "^gf\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"},
+            "version": {"type": "integer", "minimum": 1},
+            "module": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+            "behavior": behavior.clone(),
+            "exposure": {"type": "array", "uniqueItems": true, "items": {"enum": SURFACES}},
         }),
     );
+    let fingerprint = || json!({"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"});
+    let operation = strict(
+        &["op", "class", "public"],
+        json!({"op": text(), "class": {"enum": ["read", "simulate", "test_sign"]}, "public": hint()}),
+    );
+    let capability = strict(
+        &[
+            "id",
+            "version",
+            "name",
+            "module",
+            "behavior",
+            "exposure",
+            "aliases",
+            "engine",
+            "untrusted",
+            "input",
+            "output",
+        ],
+        json!({
+            "id": text(), "version": {"type": "integer", "minimum": 1}, "name": text(), "module": text(),
+            "behavior": behavior,
+            "exposure": {"type": "array", "uniqueItems": true, "items": {"enum": SURFACES}},
+            "aliases": {"type": "object", "additionalProperties": text()},
+            "engine": {"type": "array", "items": strict(&["op", "class"],
+                json!({"op": {"enum": public_ops.clone()}, "class": {"enum": ["read", "simulate"]}}))},
+            "untrusted": hint(), "input": schema(), "output": schema(),
+        }),
+    );
+    out.extend([head(
+        "capabilities",
+        "The compiled capability registry".into(),
+        strict(
+            &["schema", "modules", "surfaces", "operations", "capabilities", "fingerprint"],
+            json!({
+                "schema": {"const": "grand-finale.capabilities/v1"},
+                "modules": {"type": "array", "minItems": 1, "uniqueItems": true, "items": text()},
+                "surfaces": {"const": SURFACES}, "operations": {"type": "array", "items": operation},
+                "capabilities": {"type": "array", "minItems": 1, "items": capability},
+                "fingerprint": fingerprint(),
+            }),
+        ),
+    )]);
     out.extend([head(
         "tools",
         "The tools an assistant may call".into(),
         strict(
-            &["schema", "lang", "server", "instructions", "tools"],
+            &["schema", "lang", "fingerprint", "server", "instructions", "tools"],
             json!({
                 "schema": {"const": "grand-finale.tools/v1"}, "lang": lang(), "instructions": text(),
+                "fingerprint": fingerprint(),
                 "server": strict(&["name", "title", "version", "websiteUrl"],
                     json!({"name": text(), "title": text(), "version": text(), "websiteUrl": url()})),
                 "tools": {"type": "array", "minItems": 1, "items": tool},
@@ -888,6 +978,14 @@ fn openapi(reg: &Registry, kinds: &[EntryKind], docs: &BTreeMap<String, Value>) 
                 reply("index", "The list."),
             ),
             vec![lang.clone()],
+        ),
+    );
+    paths.insert(
+        "/capabilities.json".into(),
+        get(
+            "capabilities".into(),
+            "The compiled capability registry, with its fingerprint",
+            reply("capabilities", "The registry."),
         ),
     );
     paths.insert(
@@ -968,9 +1066,11 @@ pub fn documents(ctx: &mut Ctx, pages: &[Page]) -> Result<BTreeMap<String, Value
         "openapi": file("openapi.json"),
         "index": {"cs": file("cs/index.json"), "en": file("en/index.json")},
         "tools": {"cs": file("cs/tools.json"), "en": file("en/tools.json")},
+        "capabilities": file("capabilities.json"),
         "kinds": listed,
     });
     docs.insert(format!("{ROOT}index.json"), overview);
+    docs.insert(format!("{ROOT}capabilities.json"), registry(ctx, &kinds));
     let spec = openapi(ctx.reg, &kinds, &docs);
     docs.insert(format!("{ROOT}openapi.json"), spec);
     Ok(docs)
@@ -1107,8 +1207,9 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
             .collect();
         let tools: Vec<Value> = reg
             .tools
-            .tool
+            .capabilities
             .iter()
+            .filter(|t| t.exposure.iter().any(|s| s == "console"))
             .map(|t| {
                 let tt = pick(lang, &t.cs, &t.en);
                 let params: Vec<Value> = t
@@ -1133,6 +1234,7 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
                 let types: BTreeMap<&str, &str> =
                     t.param.iter().map(|p| (p.name.as_str(), p.ty.as_str())).collect();
                 json!({"name": t.name, "title": tt.title, "description": tt.description,
+                       "id": t.id(), "version": t.version,
                        "params": params, "types": types, "example": example(t, lang)})
             })
             .collect();
@@ -1261,30 +1363,101 @@ mod tests {
             ("keys.export", "keys"),
             ("authorize_plan", "authorize"),
         ] {
-            let said = refusal(|f| f.tool[0].name = name.into());
+            let said = refusal(|f| f.capabilities[0].name = name.into());
             assert!(said.contains(&format!("('{word}')")), "{name}: {said}");
         }
-        let said = refusal(|f| f.tool[0].param[0].name = "private_key".into());
+        let said = refusal(|f| f.capabilities[0].param[0].name = "private_key".into());
         assert!(said.contains("'private_key' names an effect or a secret"));
         for op in ["sign_test", "test_public_key", "safety_sign_test"] {
-            let said = refusal(|f| f.tool[0].engine = vec![op.into()]);
+            let said = refusal(|f| f.capabilities[0].engine = vec![op.into()]);
             assert!(said.contains(&format!("engine operation '{op}'")), "{said}");
         }
     }
 
     #[test]
+    fn every_tool_is_a_capability_of_a_module_and_a_stray_record_is_refused() {
+        let f = file();
+        assert!(f.tool.is_empty(), "registry/tools.toml declares no tool");
+        let names: Vec<String> = f.capabilities.iter().map(Capability::id).collect();
+        assert_eq!(
+            names,
+            [
+                "gf.catalog.list_entities",
+                "gf.catalog.get_entity",
+                "gf.catalog.search_site",
+                "gf.plan.validate_plan",
+                "gf.simulation.simulate_scenario",
+                "gf.simulation.explain_run",
+            ]
+        );
+        let records: toml::Value =
+            toml::from_str("[[tool]]\nname = \"look\"\n[[tool]]\nengine = []\n").unwrap();
+        let said: Vec<String> = strays(records["tool"].as_array().unwrap())
+            .iter()
+            .map(ToString::to_string)
+            .collect();
+        assert_eq!(said.len(), 2);
+        assert!(
+            said[0].starts_with("CAP021 registry/tools.toml: look: a [[tool]] record outside")
+                && said[0].ends_with("its module under registry/capabilities/"),
+            "{said:?}"
+        );
+        assert!(
+            said[1].starts_with("CAP021 registry/tools.toml: a tool:"),
+            "{said:?}"
+        );
+    }
+
+    /// ADR 0025 decision 6 and I0480: the fingerprint changes with a fact a caller can notice, and
+    /// with nothing else: not the order of the modules, of their files or of their records, and
+    /// not the machine, whose paths the registry never holds.
+    #[test]
+    fn the_fingerprint_follows_the_facts_and_not_their_order() {
+        let (docs, _, _) = built();
+        let published = &docs[&format!("{ROOT}capabilities.json")];
+        let mut compiled = published.clone();
+        compiled.as_object_mut().unwrap().remove("fingerprint");
+        let own = fingerprint(&compiled);
+        assert_eq!(published["fingerprint"], json!(own));
+        assert!(own.starts_with("sha256:") && own.len() == 71, "{own}");
+        let mut turned = compiled.clone();
+        for list in ["modules", "operations", "capabilities"] {
+            turned[list].as_array_mut().unwrap().reverse();
+        }
+        assert_ne!(turned, compiled);
+        assert_eq!(fingerprint(&turned), own);
+        let mut changed = compiled.clone();
+        changed["capabilities"][0]["version"] = json!(2);
+        assert_ne!(fingerprint(&changed), own);
+        let text = compiled.to_string();
+        let repo = std::fs::canonicalize(REPO).unwrap();
+        assert!(!text.contains(repo.to_str().unwrap()) && !text.contains("/Users/"));
+        // Every language's tools repeat it.
+        for lang in LANGS {
+            assert_eq!(
+                docs[&format!("{ROOT}{lang}/tools.json")]["fingerprint"],
+                json!(own)
+            );
+        }
+    }
+
+    #[test]
     fn a_tool_that_does_not_fit_is_refused() {
-        let first = |f: &mut ToolsFile, name: &str| f.tool[0].name = name.into();
+        let first = |f: &mut ToolsFile, name: &str| f.capabilities[0].name = name.into();
         assert!(refusal(|f| first(f, "two words")).contains("not a tool name"));
         assert!(refusal(|f| first(f, "")).contains("not a tool name"));
-        let second = file().tool[1].name.clone();
+        let second = file().capabilities[1].name.clone();
         assert!(refusal(|f| first(f, &second)).contains("declared twice"));
-        assert!(refusal(|f| f.tool[0].param[0].ty = "date".into()).contains("no type 'date'"));
-        let fill = |f: &mut ToolsFile| f.tool[0].param[0].fill = Some("people".into());
+        assert!(
+            refusal(|f| f.capabilities[0].param[0].ty = "date".into()).contains("no type 'date'")
+        );
+        let fill = |f: &mut ToolsFile| f.capabilities[0].param[0].fill = Some("people".into());
         assert!(refusal(fill).contains("filled from 'people'"));
-        assert!(refusal(|f| f.tool[0].example.clear()).contains("the example has no kind"));
-        assert!(refusal(|f| f.tool[0].output = "{".into()).contains("output is not JSON"));
-        assert!(refusal(|f| f.tool[0].output = "[]".into()).contains("no schema of an object"));
+        assert!(refusal(|f| f.capabilities[0].example.clear()).contains("the example has no "));
+        assert!(refusal(|f| f.capabilities[0].output = "{".into()).contains("output is not JSON"));
+        assert!(
+            refusal(|f| f.capabilities[0].output = "[]".into()).contains("no schema of an object")
+        );
     }
 
     #[test]

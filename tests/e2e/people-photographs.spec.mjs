@@ -4,7 +4,7 @@
 // photograph and the caption of its scene; no drawn person is left on any of them. The roles, the
 // files, the captions and the pages come from the emitted data/images.json and the guide API, never
 // typed here.
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, siteText, test } from './fixtures.mjs';
 
 const assets = JSON.parse(siteText('data/images.json')).assets;
 const roles = Object.entries(assets).flatMap(([asset, a]) => a.entities
@@ -34,8 +34,8 @@ for (const lang of ['cs', 'en']) {
     for (const r of roles) {
       const e = entry(lang, r.id);
       expect(e.data.kind_url, r.id).toBe(list);
-      const img = page.locator(`a[href="${e.url}"] img`);
-      await expect(img).toHaveAttribute('src', BASE + r.a.slots.card.src);
+      const img = page.locator(`a >> ${linkTo(e.url)} >> img`);
+      await expect(img).toLinkTo(BASE + r.a.slots.card.src);
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => loaded(img), { message: r.id }).toBe(true);
     }
@@ -53,7 +53,7 @@ for (const lang of ['cs', 'en']) {
       expect(e.data.photo_caption, r.id).toBe(r.a.caption[lang]);
       expect((await page.goto(e.url)).status()).toBe(200);
       const img = page.locator('[data-hero-picture] img');
-      await expect(img).toHaveAttribute('src', e.data.portrait);
+      await expect(img).toLinkTo(e.data.portrait);
       await expect.poll(() => loaded(img), { message: r.id }).toBe(true);
       await expect(page.locator('header [data-photo-note]')).toHaveText(r.a.caption[lang]);
       expect(await page.content(), r.id).not.toContain('gen/person-');

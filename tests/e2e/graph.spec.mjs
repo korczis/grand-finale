@@ -4,7 +4,7 @@
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
 import { gzipSync } from 'node:zlib';
-import { BASE, expect, siteText, sitemapUrls, test, wideInter } from './fixtures.mjs';
+import { BASE, expect, linkTo, siteText, sitemapUrls, test, wideInter } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -20,7 +20,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     test(`fits ${w}px, no sideways scroll, nodes apart: ${url}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto(`${BASE}${url}`);
-      if (url === 'funkce/') await page.locator('main a[href*="/funkce/"]').first().click();
+      if (url === 'funkce/') await page.locator(`main a >> ${linkTo('/funkce/', '*=')}`).first().click();
       await ready(page);
       const m = await page.evaluate(() => {
         const fig = document.querySelector('[data-graph]');
@@ -93,7 +93,7 @@ for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
     test.setTimeout(120000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE + list);
-    const urls = new Set(await page.locator(`main a[href^="${BASE + list}"]`).evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
+    const urls = new Set(await page.locator(`main a >> ${linkTo(BASE + list, '^=')}`).evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
     urls.delete(BASE + list);
     expect(urls.size, list).toBeGreaterThan(5);
     for (const url of urls) {
@@ -292,7 +292,7 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await expect(inspector).toContainText('evaluated by the engine');
   await inspector.locator('button', { hasText: 'silence' }).click();
   await expect(inspector.locator('h3')).toHaveText('a policy picks the route');
-  await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
+  await expect(inspector.locator(`a >> ${linkTo('how-it-works/#kind-branch', '$=')}`)).toHaveCount(1);
   // A block body: an evaluate that returns the collection `emit` gives back serialises the
   // whole graph, seconds on a slow runner.
   await page.evaluate(() => { document.querySelector('[data-graph-canvas]').__gf.cy.$id('release').emit('tap'); });
@@ -305,8 +305,8 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
 
 test('a feature page opens with the part the engine decides selected', async ({ page }) => {
   await page.goto(`${BASE}en/features/`);
-  const links = page.locator('main a[href*="/en/features/"]');
-  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+  const links = page.locator(`main a >> ${linkTo('/en/features/', '*=')}`);
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.href))) {
     await page.goto(href);
     if ((await page.locator('[data-graph]').count()) === 0) continue;
     await ready(page);

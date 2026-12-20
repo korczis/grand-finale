@@ -59,6 +59,14 @@ npm run site:serve                      # the same inputs through zola serve
 The build refuses a stale README signpost or a stale illustration before it renders anything,
 then lets Zola check internal links as errors and the vendored site-kit gate the output.
 
+The build is portable: after Zola, `scripts/relativize.mjs` makes every link and asset of every
+page relative, so one build works at https://ifever.dev/, under korczis.github.io/grand-finale/
+or any other host and path. Only what search engines need stays absolute: the canonical and
+hreflang links, the meta tags, JSON-LD, the sitemap, `robots.txt` and `llms.txt`. `404.html` is
+served at any depth, so it names its files from the root instead. A script reads the site's
+address as `new URL(document.body.dataset.base, document.baseURI)`, never as a typed host
+(`tests/e2e/portable.spec.mjs` serves the build under another host and path).
+
 ## Keep every folder's README current
 
 Every folder carries a `README.md` signpost with Zola front matter and a generated region

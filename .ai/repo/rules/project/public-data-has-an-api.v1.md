@@ -41,8 +41,11 @@ tools explain, check and simulate, and stop there.
 - `scripts/api-gate.mjs`, a step of `scripts/site-build.mjs`: refuses an entry without its
   document, a document that says something else than its page, a link nothing answers, a document
   outside its schema, a file OpenAPI does not describe, a tool without a schema or with an effect,
-  and a local path, a network address or a mail address in any document. Each refusal has a planted
-  defect in `scripts/api-gate.test.mjs`.
+  a tool whose facts are not its capability's in the compiled registry (the input without its
+  words, the output, the untrusted-content hint, the engine operations, the exposure, the module
+  and the behaviour), a tool or capability listed twice, an alias where it may not stand, a list of
+  the wrong shape, and a local path, a network address or a mail address in any document. Each
+  refusal has a planted defect in `scripts/api-gate.test.mjs`.
 - `scripts/tools.test.mjs` and `scripts/mcp-server.test.mjs`, also run by the site build: every
   example, every entry and every scenario in both languages; the command line and the WebAssembly
   engine give the same trace digest; the MCP server answers under a permission model that lets it

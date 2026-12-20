@@ -154,7 +154,7 @@
     const start = readUrl(location.search);
     return {
       items,
-      base: document.body.dataset.base || '/',
+      base: new URL(document.body.dataset.base || './', document.baseURI).href,
       q: start.q,
       sel: start.sel,
       cmp: start.cmp.filter((id) => byId[id]),

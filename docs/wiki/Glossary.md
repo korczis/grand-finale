@@ -94,8 +94,9 @@ action needs. In this release coordinators are simulated.
 **Round.** One attempt at node agreement for an action. A round has a deadline and an evidence
 position; it needs `threshold` matching `proceed` acknowledgments.
 
-**Evidence position.** The number of log entries received when a round opened. A coordinator
-must acknowledge the same position; a different one means the views differ.
+**Evidence position.** The number of log entries received before the second in which a round
+opened (I0493). A coordinator must acknowledge the same position; a different one means the views
+differ.
 
 **Hold.** The delay between node agreement and the simulated effect, during which a stand-down
 still wins.

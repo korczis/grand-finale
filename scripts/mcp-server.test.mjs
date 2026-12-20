@@ -44,9 +44,14 @@ test('every connector is listed and read by a client', async () => {
   const { items } = await use('list_entities', { kind: 'connectors' });
   const inventory = JSON.parse(fs.readFileSync(path.join(SITE, 'data/connectors.json'), 'utf8')).connectors;
   assert.deepEqual(items.map((i) => i.id).sort(), inventory.map((c) => c.id).sort());
+  // data/connectors.json names the registry's address (registry/site.toml), the API the address the
+  // site was built for (--base-url): the page is the same when the path after each base is (I0490).
+  const registry = /^base_url\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8'))[1].replace(/\/?$/, '/');
+  const built = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/index.json'), 'utf8')).openapi.replace(/api\/v1\/openapi\.json$/, '');
   for (const c of inventory) {
     const doc = await use('get_entity', { kind: 'connectors', id: c.id });
-    assert.deepEqual([doc.data.status, doc.url, doc.title], [c.status, c.url.en, doc.title]);
+    assert.ok(c.url.en.startsWith(registry) && doc.url.startsWith(built), `${c.url.en} / ${doc.url}`);
+    assert.deepEqual([doc.data.status, doc.url.slice(built.length), doc.title], [c.status, c.url.en.slice(registry.length), doc.title]);
   }
 });
 

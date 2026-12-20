@@ -5,7 +5,7 @@
 // the built site's own markup, never typed here. One test per page: a slow runner then bounds a
 // page, not the whole walk.
 // @covers entry catalog
-import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, pageUrlOf, resolveHref, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
 const htmlOf = (url) => siteText(url.slice(BASE.length) + 'index.html');
@@ -13,9 +13,9 @@ const hrefs = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 
 // The guide's list pages, read from the sidebar of the Czech and English home pages.
 function guideLists(lang) {
-  const html = siteText(lang === 'en' ? 'en/index.html' : 'index.html');
-  const group = html.split('data-guide>')[1]?.split('</ul>')[0] ?? '';
-  return hrefs(group).map((h) => new URL(h, BASE).href);
+  const file = lang === 'en' ? 'en/index.html' : 'index.html';
+  const group = siteText(file).split('data-guide>')[1]?.split('</ul>')[0] ?? '';
+  return hrefs(group).map((h) => resolveHref(h, pageUrlOf(file)));
 }
 const LISTS = [...guideLists('cs'), ...guideLists('en')];
 const entriesOf = (list) => urls.filter((u) => u.startsWith(list) && u !== list);
@@ -47,7 +47,7 @@ for (const list of LISTS) {
     const cards = new Set(await page.locator('main ul.grid a').evaluateAll((as) => as.map((a) => a.href)));
     expect([...cards].sort()).toEqual(entriesOf(list).sort());
     expect(Number(await tab.locator('span').textContent())).toBe(cards.size);
-    await expect(page.locator(`#sidebar [data-guide] a[href="${list}"], #sidebar [data-guide] a[href="${new URL(list).pathname}"]`)).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator(`#sidebar [data-guide] a >> ${linkTo(list)}`)).toHaveAttribute('aria-current', 'page');
     expect(page.consoleErrors).toEqual([]);
   });
 }

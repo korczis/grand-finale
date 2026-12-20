@@ -165,11 +165,11 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     const promises = page.locator('[data-promise] a');
     await expect(promises).toHaveCount(PROMISES);
     for (const p of await promises.all()) {
-      expect(await p.getAttribute('href')).toMatch(new RegExp(`^${BASE}${home}(pravidla|funkce|rules|features)/[a-z0-9-]+/$`));
+      await expect(p).toLinkTo(new RegExp(`^${BASE}${home}(pravidla|funkce|rules|features)/[a-z0-9-]+/$`));
     }
     // One that rests on a feature says how far that feature is, as the feature's own page does (I0052).
     for (const p of await promises.filter({ has: page.locator('[data-promise-status]') }).all()) {
-      const html = siteText(`${(await p.getAttribute('href')).slice(BASE.length)}index.html`);
+      const html = siteText(`${(await p.evaluate((a) => a.href)).slice(BASE.length)}index.html`);
       const status = await p.locator('[data-status]').getAttribute('data-status');
       expect(html.match(/data-status="([a-z-]+)"/)[1]).toBe(status);
     }
@@ -178,7 +178,7 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     // decides it, to the same step of the simulation it is taken from.
     for (const step of await page.locator('[data-step]').all()) {
       const engine = await step.getAttribute('data-step');
-      const href = await step.locator('a').getAttribute('href');
+      const href = await step.locator('a').evaluate((a) => a.href);
       if (new RegExp(`^${BASE}${home}(pravidla|rules)/[a-z0-9-]+/$`).test(href)) continue;
       const [url, anchor] = href.split('#');
       expect(url, engine).toMatch(new RegExp(`^${BASE}${home}(simulace|simulate)/[a-z0-9-]+/$`));
@@ -189,7 +189,7 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
 
     // Following a promise opens its page, whose heading is the rule or feature the card named.
     const first = promises.first();
-    const target = await first.getAttribute('href');
+    const target = await first.evaluate((a) => a.href);
     const named = (await first.locator('[data-promise-page]').textContent()).replace('→', '').trim();
     await first.click();
     await expect(page).toHaveURL(target);

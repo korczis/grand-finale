@@ -21,7 +21,7 @@ kind = "audience"
 lang = "en"
 limit = "Grand Finale calls no rescue service, cannot recognise an accident, and an open page in a browser does not watch over you. For the road you need your own arrangement for an emergency."
 og_alt = "Riding alone: people you chose learn you did not check in – A Grand Finale card picturing the made-up people the page is for: Riding alone and not writing on the way? If you do not check in on time…"
-og_image = "social/en/audience-motorcycle-riders.jpg"
+og_image = "social/en/audience-motorcycle-riders.png"
 path = "en/for/motorcycle-riders/"
 portrait = "img/persona-motorcycle-riders.webp"
 readers = ["motorcycle-riders"]
@@ -1302,7 +1302,7 @@ text = ["Grand Finale calls no rescue service, cannot recognise an accident, and
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 scenario = "ride-without-a-return"
 
 [extra.story]

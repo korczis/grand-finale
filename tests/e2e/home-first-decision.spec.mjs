@@ -43,9 +43,9 @@ for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {
   test(`the ${lang} hero plays the prepared run, and its second button leads to the needs`, async ({ page }) => {
     await page.goto(BASE + home);
     const play = page.locator('[data-hero-actions] [data-hero-play]');
-    await expect(play).toHaveAttribute('href', `${BASE}${simOf(SITE.demo.play, lang)}?play=1`);
+    await expect(play).toLinkTo(`${BASE}${simOf(SITE.demo.play, lang)}?play=1`);
     const choose = page.locator('[data-hero-actions] [data-hero-choose]');
-    await expect(choose).toHaveAttribute('href', `${BASE}${home}#needs`);
+    await expect(choose).toLinkTo(`${BASE}${home}#needs`);
     await choose.click();
     await expect(page.locator('#needs')).toBeInViewport();
     await play.click();
@@ -69,7 +69,7 @@ for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {
       const u = CASES.find((c) => c.id === id);
       plans.add(JSON.parse(fs.readFileSync(path.join(ROOT, `site/static/sim/${u.scenario}.json`), 'utf8')).plan.id);
       const v = demo.locator(`[data-demo-variant="${id}"]`);
-      await expect(v.locator('[data-demo-play]')).toHaveAttribute('href', `${BASE}${simOf(id, lang)}?play=1`);
+      await expect(v.locator('[data-demo-play]')).toLinkTo(`${BASE}${simOf(id, lang)}?play=1`);
       await expect(v).toContainText(u[lang].outcome);
     }
     expect(plans.size).toBe(1);

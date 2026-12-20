@@ -14,6 +14,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | Folder | What it holds |
 |---|---|
 | [articles/](articles/README.md) | The long texts of the site's page families: skeletons.toml declares what an article of each family has, one folder per family holds one TOML file per page in Czech and English; cargo xtask gen refuses one that misses the bar. |
+| [capabilities/](capabilities/README.md) | The capability modules (ADR 0025): each file declares one module's public tools, once, and every surface is derived from it. |
 | [catalog/](catalog/README.md) | The guide: one TOML file per kind (people, actions, feedback, activity), each entry rendered as its own bilingual page with motives, consequences, the situations it happens in and links shown both ways. |
 | [connectors/](connectors/README.md) | The connector atlas: detection connectors (how the plan learns you are there) and release connectors (what it may deliver), one TOML file per family and group; status derived from the engine. |
 | [images/](images/README.md) | The image manifest and the style contract of the editorial photographs: provenance, masters, served variants, crops, focal points and alt text, checked by scripts/images.mjs. |
@@ -25,6 +26,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [architecture.toml](architecture.toml) | Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). |
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |
 | [author-projects.json](author-projects.json) | — |
+| [capabilities.toml](capabilities.toml) | The capability modules (ADR 0025), in the order their capabilities are offered. |
 | [containers.toml](containers.toml) | The widths that are not the layout's: each element or selector that limits its own width, with the reason, and each part of a page (a box, a title) that cannot take the shared one. |
 | [diagrams.toml](diagrams.toml) | One diagram per feature and per rule, drawn for that page alone: what comes in, what is checked, where it can go. |
 | [exceptions.toml](exceptions.toml) | Every exception in a use case's decision table is proved by at least one engine run: the use case's own scenario with a small change, and the end it must reach. |
@@ -36,7 +38,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [site.toml](site.toml) | Site-wide text: the home page (its demonstration, needs and pilot form), section pages, FAQ and UI strings. |
 | [stories.toml](stories.toml) | The story of every use case in four lengths: one sentence, a lead (perex), a paragraph and the four parts of a page that prints on one A4 sheet. |
 | [templates.toml](templates.toml) | Plan templates: one per fixture plan in fixtures/plans/ that a cycle scenario replays, each a persona and a plain-language text for every node of its plan, in Czech and English. |
-| [tools.toml](tools.toml) | The public tools and the page that explains them (I0065, I0080): one record per tool, read by xtask/src/api.rs, which writes api/v1/<lang>/tools.json. |
+| [tools.toml](tools.toml) | The API page's words and the kinds the API publishes (I0065, I0080), read by xtask/src/api.rs. |
 | [topics.toml](topics.toml) | Topics: the tags of the site. |
 | [trace.toml](trace.toml) | Labels for the rule ids the engine writes into a decision trace. |
 | [typography.json](typography.json) | — |

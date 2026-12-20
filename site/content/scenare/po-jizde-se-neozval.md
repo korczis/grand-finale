@@ -18,7 +18,7 @@ inputs = ["[Výzva](/slovnik/#challenge) v sobotu v deset dopoledne, na odpově�
 kind = "use_case"
 lang = "cs"
 og_alt = "Po jízdě na motorce se neozval – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci…"
-og_image = "social/cs/use-case-ride-without-a-return.jpg"
+og_image = "social/cs/use-case-ride-without-a-return.png"
 outcome = "Dva ze tří serverů podepíšou, že viděly totéž. [Plán](/slovnik/#plan) pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
 path = "scenare/po-jizde-se-neozval/"
 readers = ["motorcycle-riders"]
@@ -571,7 +571,7 @@ title = "Neznámý stav není mlčení"
 [[extra.moments.steps]]
 at = "2027-06-12T13:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-06-12T14:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
@@ -802,7 +802,7 @@ text = ["Plán neví, co se stalo, a nic o tom netvrdí. Nevolá záchranku a ne
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 scenario = "ride-without-a-return"
 
 [extra.sim]
@@ -816,7 +816,7 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "ride-without-a-return"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
-trace_digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+trace_digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 worded = "notified"
 
 [[extra.sim.intents]]
@@ -907,7 +907,7 @@ title = "Neznámý stav není mlčení"
 [[extra.steps]]
 at = "2027-06-12T13:00:00Z"
 cycle = 0
-detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z"
+detail = "round 0: coordinators must acknowledge evidence position 0 by 2027-06-12T14:00:00Z"
 engine_rule = "coordination.round_opened"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
