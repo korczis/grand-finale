@@ -105,6 +105,14 @@
       "to_label": "A second opinion over MCP"
     },
     {
+      "from": "outcomes",
+      "from_label": "What every route to an effect passes",
+      "id": "outcomes->routes-opinion",
+      "outcome": "the same question for AlgoGlyph's server",
+      "to": "routes-opinion",
+      "to_label": "A second opinion on the routes' safety"
+    },
+    {
       "from": "majordomus",
       "from_label": "Majordomus (.ai layer)",
       "id": "majordomus->gf",
@@ -227,13 +235,15 @@
       "kind_name": "Component",
       "kind_text": "Code that computes or checks something.",
       "label": "What every route to an effect passes",
-      "outcomes": [],
+      "outcomes": [
+        "the same question for AlgoGlyph's server"
+      ],
       "source": "crates/gf-model/src/passes.rs",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/passes.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
       "sub": "What every route to an effect passes",
-      "terminal": true,
+      "terminal": false,
       "unwired": []
     },
     {
@@ -369,6 +379,23 @@
       "status": "implemented",
       "status_label": "implemented in the simulated core",
       "sub": "A second opinion over MCP",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "algorithm": "dag-path-labels",
+      "algorithm_url": "https://korczis.github.io/algoglyph/#/p/dag-path-labels",
+      "id": "routes-opinion",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "A second opinion on the routes' safety",
+      "outcomes": [],
+      "source": "site/static/js/capabilities/plan.js",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/site/static/js/capabilities/plan.js",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A second opinion on the routes' safety",
       "terminal": true,
       "unwired": []
     },

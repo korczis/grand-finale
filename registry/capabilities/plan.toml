@@ -13,10 +13,10 @@ untrusted = true
 example = { plan = "{}" }
 cs.title = "Zkontrolovat plán"
 en.title = "Check a plan"
-cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
-en.description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
+cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotové dotazy, kterými si tento čas i to, že k ničemu nevede cesta bez ticha a shody přátel, můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
+en.description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds ready questions with which AlgoGlyph's own server can verify that time, and that nothing is reached without silence and the friends' agreement. The plan is neither sent nor stored."
 output = '''
-{"type": "object", "required": ["ok", "digest", "authorization", "errors", "warnings", "soonest"], "additionalProperties": false,
+{"type": "object", "required": ["ok", "digest", "authorization", "errors", "warnings", "soonest", "routes"], "additionalProperties": false,
  "properties": {
   "ok": {"type": "boolean"}, "digest": {"type": ["string", "null"]},
   "authorization": {"enum": ["valid", "missing", "invalid"]},
@@ -28,7 +28,14 @@ output = '''
     "route": {"type": "array", "items": {"type": "object", "required": ["node", "at_least"], "additionalProperties": false,
      "properties": {"node": {"type": "string"}, "on": {"type": "string"}, "at_least": {"type": "string"}}}},
     "second_opinion": {"type": "object", "required": ["tool", "arguments"], "additionalProperties": false, "description": "The same question for AlgoGlyph's MCP server; its `cost` is in seconds.",
-     "properties": {"tool": {"const": "algoglyph_graph_dijkstra"}, "arguments": {"type": "object"}}}}}}},
+     "properties": {"tool": {"const": "algoglyph_graph_dijkstra"}, "arguments": {"type": "object"}}}}}},
+  "routes": {"type": ["object", "null"], "required": ["effects", "second_opinion"], "additionalProperties": false, "description": "Every route from the check-in to an effect, as a question (invariant S1); null when the plan's graph cannot be walked.",
+   "properties": {
+    "effects": {"type": "array", "items": {"type": "object", "required": ["action", "vertex", "may_pass"], "additionalProperties": false, "properties": {
+     "action": {"type": "string"}, "vertex": {"type": "integer", "description": "Its place in `paths` of the answer."},
+     "may_pass": {"type": "array", "items": {"type": "integer"}, "description": "The labels a route to this effect may have: 1 silence after a whole window, 2 enough friends agreed, 4 an unknown outcome, 8 a call for help. Any other label in the answer is an unsafe route."}}}},
+    "second_opinion": {"type": "object", "required": ["tool", "arguments"], "additionalProperties": false, "description": "The question for AlgoGlyph's MCP server; its `paths` lists [label, number of routes] for every vertex.",
+     "properties": {"tool": {"const": "algoglyph_dag-path-labels"}, "arguments": {"type": "object"}}}}}},
  "$defs": {"issue": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
   "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}
 '''

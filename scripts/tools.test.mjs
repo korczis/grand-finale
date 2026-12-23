@@ -105,6 +105,26 @@ test('the least time is the one another server found for the same question', asy
   assert.deepEqual([refused.ok, refused.soonest], [false, []], 'a refused plan promises nothing');
 });
 
+// The same for the routes (I0499): the server counted them once for a safe plan and once for one with
+// a shortcut around the silence, and what it found allows an effect exactly when the validator does.
+test('another server finds no route around silence and the friends, and finds the one made', async () => {
+  const { shortcut, safe, unsafe } = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/algoglyph/journalist.dag-path-labels.json'), 'utf8'));
+  const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/plans/journalist.plan.json'), 'utf8'));
+  for (const [p, { asked, answered }, ok] of [[plan, safe, true], [{ ...plan, edges: [...plan.edges, shortcut] }, unsafe, false]]) {
+    const { errors, routes } = await call('validate_plan', { plan: p });
+    assert.deepEqual(routes.second_opinion, asked, 'the question changed: ask AlgoGlyph again and keep its answer');
+    assert.equal(routes.effects.length, 1);
+    for (const { action, vertex, may_pass: may } of routes.effects) {
+      const found = answered.paths[vertex].map(([flags]) => flags);
+      assert.ok(found.length > 0, `${action} is reached`);
+      assert.equal(found.every((flags) => may.includes(flags)), ok, action);
+      assert.equal(errors.some((e) => e.code === 'unsafe_path' && e.path === `nodes.${action}`), !ok, action);
+    }
+  }
+  const [{ from, to }] = plan.edges;
+  assert.equal((await call('validate_plan', { plan: { ...plan, edges: [...plan.edges, { from: to, to: from, on: 'failed' }] } })).routes, null);
+});
+
 test('arguments outside the schema are refused with the reason', async () => {
   await refuses('nothing', {}, /there is no tool/);
   await refuses('list_entities', undefined, /kind is required/);

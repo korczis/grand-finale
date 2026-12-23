@@ -105,6 +105,14 @@
       "to_label": "Druhý názor přes MCP"
     },
     {
+      "from": "outcomes",
+      "from_label": "Čím prochází každá cesta k účinku",
+      "id": "outcomes->routes-opinion",
+      "outcome": "stejná otázka pro server AlgoGlyphu",
+      "to": "routes-opinion",
+      "to_label": "Druhý názor na bezpečnost cest"
+    },
+    {
       "from": "majordomus",
       "from_label": "Majordomus (vrstva .ai)",
       "id": "majordomus->gf",
@@ -227,13 +235,15 @@
       "kind_name": "Součást",
       "kind_text": "Kód, který něco počítá nebo ověřuje.",
       "label": "Čím prochází každá cesta k účinku",
-      "outcomes": [],
+      "outcomes": [
+        "stejná otázka pro server AlgoGlyphu"
+      ],
       "source": "crates/gf-model/src/passes.rs",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/passes.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
       "sub": "Čím prochází každá cesta k účinku",
-      "terminal": true,
+      "terminal": false,
       "unwired": []
     },
     {
@@ -369,6 +379,23 @@
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
       "sub": "Druhý názor přes MCP",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "algorithm": "dag-path-labels",
+      "algorithm_url": "https://korczis.github.io/algoglyph/#/p/dag-path-labels",
+      "id": "routes-opinion",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Druhý názor na bezpečnost cest",
+      "outcomes": [],
+      "source": "site/static/js/capabilities/plan.js",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/site/static/js/capabilities/plan.js",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Druhý názor na bezpečnost cest",
       "terminal": true,
       "unwired": []
     },

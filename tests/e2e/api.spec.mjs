@@ -115,6 +115,9 @@ test('a plan is checked in the browser and never enters the address', async ({ p
   // The least time to each effect comes with a question another server can answer (I0227).
   expect(checked.soonest.length).toBeGreaterThan(0);
   for (const s of checked.soonest) expect(s.second_opinion).toMatchObject({ tool: 'algoglyph_graph_dijkstra', arguments: { params: { target: s.action } } });
+  // So does the claim that no route goes around silence and the friends (I0499).
+  expect(checked.routes.effects.map((e) => e.action).sort()).toEqual(checked.soonest.map((s) => s.action).sort());
+  expect(checked.routes.second_opinion.tool).toBe('algoglyph_dag-path-labels');
   await expect(page).toHaveURL(/\?tool=validate_plan#tool-validate_plan$/);
   await page.reload();
   await expect(box.locator('textarea')).toHaveValue('{}');

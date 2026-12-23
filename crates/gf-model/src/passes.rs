@@ -7,10 +7,14 @@
 //!
 //! What an outcome means for safety is decided in [`crate::validate`]; here the routes are only
 //! counted. An edge with an end that is not in the plan leads nowhere.
+//!
+//! [`question`] writes the same routes down for another implementation (I0499).
 
-use crate::plan::Plan;
+use crate::plan::{NodeSpec, Plan};
+use crate::validate::path_refusal;
 use algoglyph_kernels::dominators::{dominator_tree, DominatorTree};
 use algoglyph_kernels::path_labels::{path_labels, PathLabels};
+use serde::Serialize;
 use std::collections::BTreeMap;
 
 /// The route took a window by its `elapsed` edge.
@@ -33,6 +37,71 @@ fn label(kind: &str, outcome: &str) -> u8 {
     }
 }
 
+/// The routes invariant S1 is decided on, as a question any other implementation can answer: the
+/// input AlgoGlyph's own tool `dag-path-labels` reads, and what its answer has to say.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct RouteQuestion {
+    /// The steps in the plan's order: a step's number is its place here.
+    pub steps: Vec<String>,
+    /// The number of the schedule, where every route starts.
+    pub source: usize,
+    /// Each edge as [from, to, flags].
+    pub edges: Vec<(usize, usize, u8)>,
+    pub effects: Vec<EffectRoutes>,
+}
+
+/// What may lead to one effect.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EffectRoutes {
+    pub action: String,
+    /// The flags a route to it may have collected; a route with any other breaks S1 or S1a.
+    pub may_pass: Vec<u8>,
+}
+
+/// The question for a plan whose every edge joins two of its steps; `None` for any other.
+pub fn question(plan: &Plan) -> Option<RouteQuestion> {
+    let at = numbers(plan);
+    let edges = labelled(plan, &at);
+    if edges.len() != plan.edges.len() {
+        return None;
+    }
+    let effects = plan.nodes.iter().filter_map(|n| match &n.spec {
+        NodeSpec::Action { effect, .. } => Some(EffectRoutes {
+            action: n.id.clone(),
+            may_pass: (0..=ELAPSED | MET | UNKNOWN | SOS)
+                .filter(|flags| path_refusal(effect, *flags).is_none())
+                .collect(),
+        }),
+        _ => None,
+    });
+    Some(RouteQuestion {
+        steps: plan.nodes.iter().map(|n| n.id.clone()).collect(),
+        source: *at.get(plan.schedule()?.id.as_str())?,
+        edges,
+        effects: effects.collect(),
+    })
+}
+
+/// Each step's number: its place in the plan.
+fn numbers(plan: &Plan) -> BTreeMap<&str, usize> {
+    let mut at = BTreeMap::new();
+    for (i, n) in plan.nodes.iter().enumerate() {
+        at.entry(n.id.as_str()).or_insert(i);
+    }
+    at
+}
+
+/// The plan's edges between its steps, each with its flags.
+fn labelled(plan: &Plan, at: &BTreeMap<&str, usize>) -> Vec<(usize, usize, u8)> {
+    plan.edges
+        .iter()
+        .filter_map(|e| {
+            let (from, to) = (*at.get(e.from.as_str())?, *at.get(e.to.as_str())?);
+            Some((from, to, label(plan.nodes[from].spec.kind(), &e.on)))
+        })
+        .collect()
+}
+
 /// Every route of an acyclic plan from one step.
 pub struct Routes<'p> {
     at: BTreeMap<&'p str, usize>,
@@ -43,19 +112,9 @@ pub struct Routes<'p> {
 impl<'p> Routes<'p> {
     /// The routes from `start`; `None` when it is not a step of the plan.
     pub fn from(plan: &'p Plan, start: &str) -> Option<Self> {
-        let mut at = BTreeMap::new();
-        for (i, n) in plan.nodes.iter().enumerate() {
-            at.entry(n.id.as_str()).or_insert(i);
-        }
+        let at = numbers(plan);
         let start = *at.get(start)?;
-        let edges: Vec<(usize, usize, u8)> = plan
-            .edges
-            .iter()
-            .filter_map(|e| {
-                let (from, to) = (*at.get(e.from.as_str())?, *at.get(e.to.as_str())?);
-                Some((from, to, label(plan.nodes[from].spec.kind(), &e.on)))
-            })
-            .collect();
+        let edges = labelled(plan, &at);
         let plain: Vec<(usize, usize)> = edges.iter().map(|&(from, to, _)| (from, to)).collect();
         Some(Self {
             labels: path_labels(plan.nodes.len(), start, &edges).ok()?,

@@ -108,6 +108,19 @@ const found = (s) => ({
 /** The capability a tool name stands for: algoglyph_graph_dijkstra is algoglyph.graph.dijkstra. */
 export const capabilityOf = (tool) => tool.replace(/_/g, '.');
 
+/** Why AlgoGlyph's server would not take a question; null when it serves the tool and accepts it. */
+function unasked(q, capabilities) {
+  const cap = capabilities.find((c) => c.id === capabilityOf(q.tool));
+  if (!cap) return `AlgoGlyph serves no capability ${capabilityOf(q.tool)}`;
+  // schemars writes number formats (double, uint32) that JSON Schema leaves to the caller; the
+  // types and bounds are what is checked.
+  const valid = new Ajv2020({ strict: false, allErrors: true, validateFormats: false })
+    .compile(cap.input_schema);
+  if (valid(q.arguments)) return null;
+  const why = valid.errors.map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ');
+  return `${q.tool} refuses the arguments: ${why}`;
+}
+
 /** What the oracle's own preconditions say against a question; empty when it may be asked. */
 export const refusals = (oracle, input) => Object.entries(oracle.VALIDATORS ?? {})
   .map(([id, v]) => [id, v.check(input)]).filter(([, m]) => m)
@@ -253,18 +266,9 @@ export const ADAPTERS = {
       const failures = [];
       for (const s of soonest) {
         const q = s.second_opinion;
-        const cap = capabilities.find((c) => c.id === capabilityOf(q.tool));
-        if (!cap) {
-          failures.push(`${s.action}: AlgoGlyph serves no capability ${capabilityOf(q.tool)}`);
-          continue;
-        }
-        // schemars writes number formats (double, uint32) that JSON Schema leaves to the
-        // caller; the types and bounds are what is checked.
-        const valid = new Ajv2020({ strict: false, allErrors: true, validateFormats: false })
-          .compile(cap.input_schema);
-        if (!valid(q.arguments)) {
-          const why = valid.errors.map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ');
-          failures.push(`${s.action}: ${q.tool} refuses the arguments: ${why}`);
+        const why = unasked(q, capabilities);
+        if (why) {
+          failures.push(`${s.action}: ${why}`);
           continue;
         }
         const { input: { graph: { edges } }, params: { start, target } } = q.arguments;
@@ -272,6 +276,38 @@ export const ADAPTERS = {
           .map((f) => `${s.action}: ${f}`));
       }
       return { checks: soonest.length, failures };
+    },
+  },
+  // Invariant S1 as a question for AlgoGlyph's server: it is the plan's routes as this file reads
+  // them on its own, each effect may be reached by the flags S1 allows it, and every route the
+  // oracle finds to an effect of an accepted plan has one of them.
+  'routes-opinion': {
+    fixtures: plans,
+    asks: (plan) => (hasEffect(plan) ? null : 'the plan has no effect a route could lead to'),
+    async judge({ plan, oracle, tools, capabilities }) {
+      const { effects, second_opinion: q } = (await tools.call('validate_plan', { plan })).routes;
+      if (!effects.length) return { checks: 0, failures: [] };
+      const why = unasked(q, capabilities);
+      const refused = why ? [why] : refusals(oracle, q.arguments);
+      if (refused.length) return { checks: 1, failures: refused };
+      const failures = [];
+      const { labelled } = routesOf(plan);
+      if (['vertices', 'source', 'edges'].some((k) => `${q.arguments[k]}` !== `${labelled[k]}`)) {
+        failures.push("the question is not the plan's routes");
+      }
+      const said = effects.map((e) => `${e.vertex} ${e.action}: ${e.may_pass}`);
+      const own = plan.nodes.flatMap((n, i) => (n.spec.type === 'action' ? [`${i} ${n.id}: ${
+        Array.from({ length: 16 }, (_, f) => f).filter((f) => allowed(n.spec.effect, f))}`] : []));
+      if (`${said}` !== `${own}`) failures.push(`the effects are [${said}], S1 says [${own}]`);
+      const paths = oracle.exactPaths(q.arguments);
+      for (const { action, vertex, may_pass: may } of effects) {
+        for (const [flags] of paths[vertex]) {
+          if (!may.includes(flags)) {
+            failures.push(`${action}: a route with the flags ${flags} may not end in this effect`);
+          }
+        }
+      }
+      return { checks: 2 + effects.length, failures };
     },
   },
 };

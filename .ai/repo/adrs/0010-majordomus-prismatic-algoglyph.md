@@ -31,6 +31,7 @@ exactly as it is.
 | AlgoGlyph `algoglyph-kernels` (`one-euro`, `geo`) | the same dependency and revision | Safety Sessions: smoothed fixes and the signed margin to a geofence (I0128, I0228) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`civil`, `cover`) | the same dependency and revision | the calendar of strict UTC instants; the online cover of a window by health reports (I0228) | implemented |
 | AlgoGlyph's MCP server (`algoglyph_graph_dijkstra`) | github.com/korczis/algoglyph, capability `algoglyph.graph.dijkstra` v1, MIT | optional, on the client's side: `validate_plan` gives the question as `second_opinion` (I0227) | implemented |
+| AlgoGlyph's MCP server (`algoglyph_dag-path-labels`) | the same server, capability `algoglyph.dag-path-labels` v1, MIT | optional, on the client's side: `validate_plan` gives the routes invariant S1 is decided on as `routes.second_opinion` (I0499) | implemented |
 | AlgoGlyph WASM pattern | same repository | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen | implemented (pattern, no code copied) |
 | Majordomus | github.com/korczis/prismatic-majordomus, MIT | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process) |
 | Majordomus as a consumer of Grand Finale traces | — | Grand Finale's trace and evidence log as an evidence source for Majordomus | design |
@@ -57,6 +58,11 @@ The second use is a second opinion (I0227): `validate_plan`, the public tool, ha
 graph as a ready question for AlgoGlyph's MCP tool `algoglyph_graph_dijkstra`. A client that has both
 servers connected asks there and compares. We call nothing, and an answer recorded from that server
 keeps the form tested.
+
+The third is the same for invariant S1 (I0499): the plan's routes as a question for
+`algoglyph_dag-path-labels`, with the labels each effect allows. The engine writes the labels and the
+allowed sets from the function that decides S1, so the question cannot drift from the decision. Two
+answers of the real server are recorded: a safe plan and one with a shortcut around the silence.
 
 **Algorithms live there (I0228).** The owner decided the same day that a general algorithm is never
 implemented here: a missing one is added to AlgoGlyph, whole, and used from there (rule
