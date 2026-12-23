@@ -1,0 +1,28 @@
+id: I0485
+milestone: M015
+title: "Grand Finale's answers are judged by AlgoGlyph's own oracles on every build"
+slug: algoglyph-conformance
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every node of registry/architecture.toml that names an algorithm is judged, on each fixture it reads, by its AlgoGlyph package's oracle at the pinned revision: one row per (node, fixture) saying agrees, disagrees, not_run with its reason, or not_applicable. The pages workflow runs it on every build and refuses a disagreement; the rows are an artifact the verification report imports."
+why: "The owner, 2026-12-18 and again 2026-12-19, verbatim: 'integruj si ruznymi zpusoby algoglyph (optional, various channels, tech demo, ale udrzitelne a pokud se osvedci tak rozsirovane a siroce pouzivane, porad se s peers ...)'. Taking the kernels proves the code is AlgoGlyph's; only its oracle proves Grand Finale reads the answers right. Agreed with the session that builds gf-verify (I0432) on 2026-12-19: this step writes grand-finale.algorithm-conformance/v1, gf-verify owns its importer."
+scope:
+  - "scripts/algoglyph-conformance.mjs"
+  - "scripts/algoglyph-conformance.test.mjs"
+  - ".github/workflows/pages.yml"
+  - "package.json"
+  - ".gitignore"
+  - ".ai/repo/rules/project/algorithms-live-in-algoglyph.v1.md"
+depends_on: [I0228]
+acceptance_criteria:
+  - "The expected rows are derived: every architecture node with an `algorithm` times the fixtures it reads; a node with no oracle at the pin or no adapter reads not_run with its reason, never absent"
+  - "order (topological-sort), soonest and second-opinion (dijkstra), outcomes (dag-path-labels) and all-pass (dominator-tree) are judged by the oracles' own properties; routes says why it cannot be judged yet"
+  - "npm run test:algoglyph-conformance runs every line of the step and fails on a disagreement with the pinned oracles, and on an answer corrupted on purpose that is not refused"
+  - "The pages workflow checks out AlgoGlyph at the pin, runs the tests and uploads the rows as the algoglyph-conformance artifact"
+validation:
+  - "npm run test:algoglyph-conformance"
+evidence_required:
+  - "a green pages run on main whose algoglyph-conformance artifact holds no disagreement"
+created_at: 2026-12-19
+updated_at: 2026-12-23
