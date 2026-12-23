@@ -20,7 +20,7 @@ dependencies = [
 [[package]]
 name = "algoglyph-kernels"
 version = "0.1.0"
-source = "git+https://github.com/korczis/algoglyph?rev=bc0e3f06808d50fde423e8cbd1f7764503b0ffb8#bc0e3f06808d50fde423e8cbd1f7764503b0ffb8"
+source = "git+https://github.com/korczis/algoglyph?rev=47d0821a8512979654ad9cbea0048165a39890a4#47d0821a8512979654ad9cbea0048165a39890a4"
 dependencies = [
  "serde",
  "serde_json",
@@ -477,6 +477,7 @@ dependencies = [
 name = "gf-engine"
 version = "0.1.0"
 dependencies = [
+ "algoglyph-kernels",
  "ed25519-dalek",
  "gf-model",
  "proptest",

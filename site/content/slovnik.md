@@ -691,6 +691,10 @@ path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
 
 [[extra.groups.terms.uses]]
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+
+[[extra.groups.terms.uses]]
 path = "otazky/"
 title = "Otázky"
 
@@ -1857,6 +1861,10 @@ path = "pravidla/autorizovana-revize/"
 title = "Běží jen autorizovaná revize plánu"
 
 [[extra.groups.terms.uses]]
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+
+[[extra.groups.terms.uses]]
 path = "otazky/"
 title = "Otázky"
 
@@ -2403,6 +2411,10 @@ title = "Přítel potvrzuje pod vlastní identitou"
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
+
+[[extra.groups.terms.uses]]
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 
 [[extra.groups.terms.uses]]
 path = "konektory/predani/sifrovany-archiv/"

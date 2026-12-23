@@ -1,0 +1,42 @@
+id: I0228
+milestone: M015
+title: "Algorithms live in AlgoGlyph, and every one in use is a whole package there"
+slug: algorithms-live-in-algoglyph
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Grand Finale carries no general algorithm of its own: the safety geometry moves to AlgoGlyph with the same results to the last bit, and each algorithm in use is at the pinned revision a package with code, proof, reference cases, contract, tests and a text in Czech and English."
+why: "The owner, 2026-12-18, verbatim: 'vse co vola, musi byt full implementation, splnovat vsechny params, mit lean, docs, tests, markdown / pokud nejaky algoritmuj chybi, tak jej neimplmenetuj zde, ale v algoglyph / preseung algoritmizaci tam'. Measured that day: of three algorithms in use only Dijkstra's was whole; topological sort and the One Euro filter had no Lean proof and no contract, and the geofence geometry was ours alone."
+scope:
+  - "crates/gf-model/src/safety/"
+  - "crates/gf-model/src/validate.rs"
+  - "crates/gf-model/src/time.rs"
+  - "crates/gf-model/src/passes.rs"
+  - "crates/gf-model/src/routes.rs"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+  - "crates/gf-engine/src/eval.rs"
+  - "crates/gf-engine/Cargo.toml"
+  - "registry/architecture.toml"
+  - "registry/site.toml"
+  - "xtask/src/site.rs"
+  - "site/templates/gf/architecture.html"
+  - "tests/e2e/architecture-graphs.spec.mjs"
+  - ".ai/repo/rules/project/algorithms-live-in-algoglyph.v1.md"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+  - "Cargo.toml"
+  - "Cargo.lock"
+depends_on: [I0225, I0227]
+acceptance_criteria:
+  - "trig.rs and the geometry of point.rs and contain.rs are AlgoGlyph's, and every recorded trace keeps its digest"
+  - "time.rs takes its calendar from AlgoGlyph's civil-days and eval.rs its window coverage from interval-cover (owner, 2026-12-19: merge AlgoGlyph #152 after green), and every recorded trace keeps its digest"
+  - "validate.rs counts routes with dag-path-labels and asks for steps no route goes around with dominator-tree; a test compares both with every route written out"
+  - "A test refuses an algorithm in use whose package lacks a part at the pinned revision"
+  - "Each part of the ecosystem page that uses an algorithm links to its page in AlgoGlyph"
+  - "AlgoGlyph's main holds the revision that is pinned"
+validation:
+  - "cargo test"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the served commit and the ecosystem page in a real browser on production"
+created_at: 2026-12-18
+updated_at: 2026-12-23

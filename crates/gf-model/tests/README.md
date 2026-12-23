@@ -18,8 +18,10 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 
 | File | What it is |
 |---|---|
+| [passes.rs](passes.rs) | `passes` against every route written out one by one: on random acyclic graphs both count the same routes by the same outcomes, and agree which steps no route goes around. |
 | [proofs_interop.rs](proofs_interop.rs) | Response proofs against independent implementations (I0301, ADR 0020): a commit that git itself signed with an SSH key, passkey assertions that a browser's authenticator made and a message that web3.js signed verify; changing any byte of them, their statement, their page or their key does not. |
 | [proofs_validate.rs](proofs_validate.rs) | The validator's rules for response keys (I0301, ADR 0020): a passkey, an Ethereum address or an SSH key answers challenges on a channel that names it, registered in the one spelling its algorithm has. The reference plan with all three passes every rule; each rule refuses one mutation of it with its own code. |
+| [routes.rs](routes.rs) | `routes` against a walk written here: on random graphs, with loops and loose ends, both give the same answer for every pair of steps. |
 | [safety_alert.rs](safety_alert.rs) | I0137: an alert says what is known and unknown, and never claims delivery without evidence. |
 | [safety_contain.rs](safety_contain.rs) | Inside, outside or unknown (I0127): containment does not depend on where a ring starts or which way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the boundary is always unknown. |
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |
@@ -28,11 +30,11 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 | [safety_grant.rs](safety_grant.rs) | The guardian grant (I0124): a guardian organizes a session only within the grant a principal gave, which is time-limited and cannot be widened; material_changes names each changed field. |
 | [safety_lifecycle.rs](safety_lifecycle.rs) | I0138: the session lifecycle, apart from observation and delivery, and `safety_evaluate`. |
 | [safety_observation.rs](safety_observation.rs) | The geo observation contract (I0112): an observation is evaluated only in the session and plan it names; a replay from another session or plan digest, an unknown observer, a malformed shape and a forged signature are refused with their own codes. |
+| [safety_point.rs](safety_point.rs) | The distance between two of the contract's positions (I0125). The trigonometry under it and its reference table are AlgoGlyph's and are tested there (I0228). |
 | [safety_session.rs](safety_session.rs) | The safety session contract and its validation (I0111): every invalid session is refused, a changed session needs a new signature, and every plan/v1 fixture keeps its digest. |
 | [safety_signal.rs](safety_signal.rs) | I0136: check-in, completion, heartbeat, SOS and incident candidate are distinct evidence. |
 | [safety_smooth.rs](safety_smooth.rs) | AlgoGlyph's One Euro smoothing before a geofence decision (I0128): a noisy track that stays inside a fence never exits once smoothed, while the same noise on a real crossing exits exactly once; a reset forgets the history. |
 | [safety_track.rs](safety_track.rs) | Geofence events from an observation log (I0129): synthetic tracks produce exactly the expected enter, exit, dwell, arrival, deviation and ambiguous events; noise within the hysteresis band never flips a side; inadmissible entries are refused with their reason; replay is deterministic and the trace carries no position. |
-| [safety_trig.rs](safety_trig.rs) | Safety Sessions tests of gf-model, one file per slice; this one: the engine's own trigonometry and haversine distance (I0125). |
 | [safety_unknowns.rs](safety_unknowns.rs) | What the geography cannot show stays unknown (I0130): a stale fix, an unavailable signal, a revoked permission and an implausible jump each become their own event, at a boundary too, and never an exit. |
 | [simulation_only.rs](simulation_only.rs) | The validator's simulation-only guards (I0057): this release names simulated carriers, synthetic documents and declared recipients only. Each guard refuses one mutation of the reference plan with its own code; without the guard the mutated plan would pass. |
 | [unreadable_plan.rs](unreadable_plan.rs) | A JSON value that is not a plan: the finding names the part that is not one, whichever it is. |

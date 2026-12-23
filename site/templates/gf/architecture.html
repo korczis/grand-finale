@@ -21,6 +21,7 @@
       <p class="font-semibold text-heading">{{ n.label }}</p>
       {%- if n.source_url %}<a class="inline-flex min-h-11 items-center break-all font-mono text-base sm:text-sm text-fg-brand underline hover:no-underline" href="{{ n.source_url }}">{{ n.source }}</a>
       {%- else %}<p class="mt-1 text-base sm:text-sm text-body">{{ trans(key="arch_nosource", lang=lang) }}</p>{% endif %}
+      {%- if n.algorithm_url %}<p><a class="inline-flex min-h-11 items-center text-base sm:text-sm text-fg-brand underline hover:no-underline" href="{{ n.algorithm_url }}" data-algorithm="{{ n.algorithm }}">{{ trans(key="arch_algorithm", lang=lang) }}</a></p>{% endif %}
     </li>
     {%- endfor %}
   </ul>

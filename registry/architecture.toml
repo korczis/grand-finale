@@ -504,14 +504,14 @@ en.description = "The exact integration state: AlgoGlyph as a pinned dependency,
 cs.question = "Co z ekosystému Grand Finale skutečně používá?"
 en.question = "What from the ecosystem does Grand Finale actually use?"
 cs.body = """
-**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revize `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; validátor jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Dijkstrův algoritmus ze stejného crate hledá, za jak dlouho po výzvě může nejdřív nastat účinek; větu o tom i cestu v grafu ukazuje [editor](@/simulace/_index.md). Stejnou otázku vrátí i nástroj `validate_plan`, aby si ji klient mohl nechat ověřit serverem AlgoGlyphu. Filtr One Euro vyhlazuje polohu v bezpečnostních situacích. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revize `47d0821a`): crate `algoglyph-kernels` je připnutá závislost; validátor jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Dijkstrův algoritmus ze stejného crate hledá, za jak dlouho po výzvě může nejdřív nastat účinek; větu o tom i cestu v grafu ukazuje [editor](@/simulace/_index.md). Stejnou otázku vrátí i nástroj `validate_plan`, aby si ji klient mohl nechat ověřit serverem AlgoGlyphu. Cesty plánu spočítané podle toho, čím projdou, rozhodují, zda ke každému účinku vede jen ticho a shoda přátel; strom dominátorů řekne, zda některá cesta neobchází krok, na který se čeká. Filtr One Euro vyhlazuje polohu v bezpečnostních situacích a z AlgoGlyphu je i vzdálenost od hranice území, kalendář a pokrytí okna zprávami o stavu. Vlastní obecný algoritmus tu nezůstává: každý má v AlgoGlyphu kód, důkaz v Leanu, testy a stránku, na kterou vede uzel grafu. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 
 **Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, `policy.yaml`, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní cyklus úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
 
 **Prismatic**: veřejný znovupoužitelný kontrakt pro tuto doménu se nenašel (jediný veřejný balík je Elixir SDK pro jiné API). Žádné tvrzení „powered by Prismatic“; hranice adaptéru a issue zůstávají otevřené.
 """
 en.body = """
-**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revision `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the validator uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Dijkstra's algorithm from the same crate finds how soon after a challenge an effect can happen; the [editor](@/simulate/_index.en.md) says it in a sentence and shows the route in the graph. The tool `validate_plan` hands the same question to a client that wants AlgoGlyph's server to verify it. The One Euro filter smooths positions in safety sessions. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revision `47d0821a`): the `algoglyph-kernels` crate is a pinned dependency; the validator uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Dijkstra's algorithm from the same crate finds how soon after a challenge an effect can happen; the [editor](@/simulate/_index.en.md) says it in a sentence and shows the route in the graph. The tool `validate_plan` hands the same question to a client that wants AlgoGlyph's server to verify it. The routes of a plan, counted by what they pass, decide whether only silence and the friends' agreement lead to each effect; the dominator tree says whether a route goes around a step that is waited for. The One Euro filter smooths positions in safety sessions, and the distance to a boundary, the calendar and the coverage of a window by health reports are AlgoGlyph's too. No general algorithm of our own is left here: each has its code, Lean proof, tests and page in AlgoGlyph, and its node in the graph leads there. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 
 **Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, `policy.yaml`, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
 
@@ -531,14 +531,15 @@ id = "algoglyph"
 kind = "component"
 status = "implemented"
 source = "Cargo.toml"
-cs = "AlgoGlyph (rev bc0e3f0)"
-en = "AlgoGlyph (rev bc0e3f0)"
+cs = "AlgoGlyph (rev 47d0821)"
+en = "AlgoGlyph (rev 47d0821)"
 
 [[page.node]]
 id = "order"
 kind = "component"
 status = "implemented"
 source = "crates/gf-model/src/validate.rs"
+algorithm = "topological-sort"
 cs = "Pořadí kroků a kontrola smyček"
 en = "The order of steps and the check for cycles"
 
@@ -547,22 +548,97 @@ id = "soonest"
 kind = "component"
 status = "implemented"
 source = "crates/gf-model/src/soonest.rs"
+algorithm = "dijkstra"
 cs = "Nejkratší čas do účinku"
 en = "The least time to an effect"
+
+[[page.node]]
+id = "routes"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/routes.rs"
+algorithm = "dijkstra"
+cs = "Vede krok k jinému kroku?"
+en = "Does one step lead to another?"
+
+[[page.node]]
+id = "outcomes"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/passes.rs"
+algorithm = "dag-path-labels"
+cs = "Čím prochází každá cesta k účinku"
+en = "What every route to an effect passes"
+
+[[page.node]]
+id = "all-pass"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/passes.rs"
+algorithm = "dominator-tree"
+cs = "Krok, který žádná cesta neobejde"
+en = "The step no route goes around"
 
 [[page.node]]
 id = "smooth"
 kind = "component"
 status = "implemented"
 source = "crates/gf-model/src/safety/smooth.rs"
+algorithm = "one-euro-filter"
 cs = "Vyhlazení polohy"
 en = "Smoothing of positions"
+
+[[page.node]]
+id = "distance"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/safety/point.rs"
+algorithm = "geofence-margin"
+cs = "Vzdálenost dvou míst"
+en = "The distance between two places"
+
+[[page.node]]
+id = "side"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/safety/contain.rs"
+algorithm = "geofence-margin"
+cs = "Uvnitř, venku, nebo nejisté"
+en = "Inside, outside or unknown"
+
+[[page.node]]
+id = "domain"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/safety/fence.rs"
+algorithm = "geofence-margin"
+cs = "Kde geometrie platí"
+en = "Where the geometry holds"
+
+[[page.node]]
+id = "calendar"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/time.rs"
+algorithm = "civil-days"
+cs = "Kalendář časových okamžiků"
+en = "Calendar of instants"
+
+[[page.node]]
+id = "coverage"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+algorithm = "interval-cover"
+cs = "Pokrytí okna zprávami o stavu"
+en = "Coverage of a window by health reports"
 
 [[page.node]]
 id = "second-opinion"
 kind = "component"
 status = "implemented"
 source = "site/static/js/capabilities/plan.js"
+algorithm = "dijkstra"
 cs = "Druhý názor přes MCP"
 en = "A second opinion over MCP"
 
@@ -602,9 +678,57 @@ en = "Dijkstra's algorithm"
 
 [[page.edge]]
 from = "algoglyph"
+to = "routes"
+cs = "Dijkstrův algoritmus"
+en = "Dijkstra's algorithm"
+
+[[page.edge]]
+from = "algoglyph"
+to = "outcomes"
+cs = "cesty podle značek"
+en = "paths counted by labels"
+
+[[page.edge]]
+from = "algoglyph"
+to = "all-pass"
+cs = "strom dominátorů"
+en = "the dominator tree"
+
+[[page.edge]]
+from = "algoglyph"
 to = "smooth"
 cs = "filtr One Euro"
 en = "the One Euro filter"
+
+[[page.edge]]
+from = "algoglyph"
+to = "distance"
+cs = "vzdálenost po kouli"
+en = "great-circle distance"
+
+[[page.edge]]
+from = "algoglyph"
+to = "side"
+cs = "vzdálenost od hranice"
+en = "distance to the boundary"
+
+[[page.edge]]
+from = "algoglyph"
+to = "domain"
+cs = "kontrola tvaru"
+en = "check of the shape"
+
+[[page.edge]]
+from = "algoglyph"
+to = "calendar"
+cs = "dny z data a zpět"
+en = "days from a date and back"
+
+[[page.edge]]
+from = "algoglyph"
+to = "coverage"
+cs = "pokrytí intervaly"
+en = "cover by intervals"
 
 [[page.edge]]
 from = "soonest"

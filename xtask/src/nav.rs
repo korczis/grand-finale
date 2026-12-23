@@ -1374,6 +1374,7 @@ fn diagram(reg: &Registry, d: &Diagram, lang: &str, gh: impl Fn(&str) -> String)
                 .rule_for(&n.rule)
                 .map(|r| r.source.clone())
                 .unwrap_or_default(),
+            algorithm: String::new(),
             cs: n.cs.clone(),
             en: n.en.clone(),
         })

@@ -10,12 +10,9 @@
 //! planar frames that are not valid there. This is a stated limit, and the message says so.
 
 use super::point::{Point, LAT_MAX_E7, LON_MAX_E7};
-use super::trig::cos;
 use super::Problem;
+use algoglyph_kernels::geo::{check_circle, DomainError};
 use serde::{Deserialize, Serialize};
-
-/// Metres per degree of latitude on the mean sphere (2πR/360).
-pub const METRES_PER_DEGREE: f64 = 111_195.080_233_532_9;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -122,22 +119,15 @@ fn check_points(points: &[Point], path: &str, problems: &mut Vec<Problem>) {
     }
 }
 
-/// Checks that a band of `metres` around `p` stays clear of the poles and the antimeridian.
-fn check_band(p: &Point, metres: f64, path: &str, problems: &mut Vec<Problem>) {
-    let dlat_e7 = metres / METRES_PER_DEGREE * 1e7;
-    if p.lat_e7.abs() as f64 + dlat_e7 >= LAT_MAX_E7 as f64 {
-        problem(problems, "fence_pole", path, format!("the shape {POLE}"));
-        return;
-    }
-    let dlon_e7 = metres / (METRES_PER_DEGREE * cos(p.lat_rad())) * 1e7;
-    if p.lon_e7.abs() as f64 + dlon_e7 > LON_MAX_E7 as f64 {
-        problem(
-            problems,
-            "fence_antimeridian",
-            path,
-            format!("the shape {ANTIMERIDIAN}"),
-        );
-    }
+/// Checks that the band of `metres` around a point in range stays clear of the poles and the
+/// antimeridian, as AlgoGlyph's frames need it.
+fn check_band(p: &Point, metres: u32, path: &str, problems: &mut Vec<Problem>) {
+    let (code, limit) = match check_circle(&p.geo(), metres) {
+        Err(DomainError::Pole) => ("fence_pole", POLE),
+        Err(DomainError::Antimeridian) => ("fence_antimeridian", ANTIMERIDIAN),
+        Ok(()) | Err(DomainError::OutOfRange | DomainError::Degenerate) => return,
+    };
+    problem(problems, code, path, format!("the shape {limit}"));
 }
 
 /// Every problem of one geofence; `path` names it in messages (e.g. `geofences[2]`).
@@ -206,7 +196,7 @@ pub fn check_fence(f: &Geofence, path: &str, problems: &mut Vec<Problem>) {
             if let Some(c) = &f.center {
                 check_points(std::slice::from_ref(c), path, problems);
                 if c.in_range() {
-                    check_band(c, f64::from(f.radius_m.unwrap_or(0)), path, problems);
+                    check_band(c, f.radius_m.unwrap_or(0), path, problems);
                 }
             }
         }
@@ -252,7 +242,7 @@ pub fn check_fence(f: &Geofence, path: &str, problems: &mut Vec<Problem>) {
                     );
                 }
                 check_points(points, path, problems);
-                let width = f64::from(f.half_width_m.unwrap_or(0));
+                let width = f.half_width_m.unwrap_or(0);
                 if points.iter().all(Point::in_range) {
                     let before = problems.len();
                     for p in points {

@@ -2,10 +2,10 @@
 //! way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the
 //! boundary is always unknown.
 
+use algoglyph_kernels::geo::trig::{cos, sin};
 use gf_model::safety::contain::*;
 use gf_model::safety::fence::{FenceKind, FenceRole, Geofence};
 use gf_model::safety::point::Point;
-use gf_model::safety::trig::{cos, sin};
 
 /// A fictional centre near 0.1° N 0.1° E (open sea, no address).
 const C: Point = Point::new(1_000_000, 1_000_000);

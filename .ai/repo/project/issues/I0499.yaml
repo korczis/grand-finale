@@ -1,0 +1,30 @@
+id: I0499
+milestone: M015
+title: "A second opinion on safety: AlgoGlyph's server can check that no route goes around silence and the friends"
+slug: safe-routes-second-opinion
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "validate_plan hands a client, for each effect, the plan's routes as a ready question for AlgoGlyph's tool algoglyph_dag-path-labels and says which answer keeps invariant S1, so that the most important claim of a plan can be checked by another implementation."
+why: "The owner, 2026-12-18 and again 2026-12-23: AlgoGlyph 'ruznymi zpusoby (optional, various channels, tech demo, ale udrzitelne a pokud se osvedci tak rozsirovane ...)'. I0227 did this for the least time. Since I0228 invariant S1 itself is counted by dag-path-labels, and AlgoGlyph serves that package over MCP. It answers a reader's first question: can anything happen without silence and the friends' agreement?"
+scope:
+  - "site/static/js/capabilities/plan.js"
+  - "site/static/js/gen/tool-outputs.js"
+  - "registry/capabilities/plan.toml"
+  - "scripts/tools.test.mjs"
+  - "scripts/algoglyph-conformance.mjs"
+  - "fixtures/algoglyph/"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+depends_on: [I0227, I0228, I0485]
+acceptance_criteria:
+  - "The question equals the one AlgoGlyph's own server answered, and its answer allows exactly the effects our validator allows"
+  - "The tool asks nothing of AlgoGlyph: it returns data only, and the site makes no request to it"
+  - "The flags are the engine's own, never typed a second time in JavaScript"
+validation:
+  - "node --test scripts/tools.test.mjs"
+  - "npm run test:algoglyph-conformance"
+evidence_required:
+  - "the served commit and the tool run in a real browser on production"
+created_at: 2026-12-23
+updated_at: 2026-12-23

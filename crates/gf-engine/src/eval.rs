@@ -29,6 +29,7 @@
 //!   and one for a cycle that is not open is recorded as stopping nothing.
 
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
+use algoglyph_kernels::cover::Cover;
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
 use gf_model::crypto::verify_statement;
 use gf_model::proofs;
@@ -241,10 +242,11 @@ impl<'a> ChannelReport<'a> {
 struct Observed {
     from: Instant,
     to: Instant,
-    /// Healthy and complete from the window's start up to here, without a gap.
-    covered: Instant,
-    /// Healthy stretches that begin after `covered`: a gap is still open before each.
-    later: BTreeMap<Instant, Instant>,
+    /// The window's healthy prefix: AlgoGlyph's online interval cover (algorithms/interval-cover),
+    /// whose reach is the instant up to which healthy reports cover the window without a gap,
+    /// and whose waiting stretches begin after it. `None` for an empty window, which nothing has
+    /// to cover.
+    cover: Option<Cover<Instant>>,
     /// One report said the channel was not healthy, or not seen completely.
     failed: bool,
 }
@@ -254,10 +256,14 @@ impl Observed {
         Observed {
             from,
             to,
-            covered: from,
-            later: BTreeMap::new(),
+            cover: Cover::new(from, to).ok(),
             failed: false,
         }
+    }
+
+    /// Healthy and complete from the window's start up to here, without a gap.
+    fn covered(&self) -> Instant {
+        self.cover.as_ref().map_or(self.to, Cover::reach)
     }
 
     /// Take in one log entry. A healthy report vouches for no moment after it was received
@@ -274,14 +280,13 @@ impl Observed {
             self.failed = true;
             return;
         }
-        let (f, t) = (r.from, r.to);
-        let end = self.later.entry(f).or_insert(f);
-        *end = t.min(e.at).max(*end);
-        while let Some(next) = self.later.first_entry() {
-            if *next.key() > self.covered {
-                break;
-            }
-            self.covered = self.covered.max(next.remove());
+        // Cut at its receipt, never before its start: the stretch is never reversed, so the
+        // cover takes it.
+        let end = r.to.min(e.at).max(r.from);
+        if let Some(cover) = &mut self.cover {
+            cover
+                .add(r.from, end)
+                .expect("a stretch never cut before its start is not reversed");
         }
     }
 
@@ -291,7 +296,7 @@ impl Observed {
         if self.failed {
             return Some(false);
         }
-        (self.covered >= self.to).then_some(true)
+        (self.covered() >= self.to).then_some(true)
     }
 }
 
@@ -1143,7 +1148,7 @@ impl<'p> Ev<'p> {
                         );
                         // What an operator has to repair: whose reports are missing, and from when.
                         for (c, o) in said.iter().filter(|(_, o)| o.said().is_none()) {
-                            let covered = format_instant(o.covered);
+                            let covered = format_instant(o.covered());
                             detail.push_str(&format!("; {c} has no report from {covered} on"));
                         }
                         self.last_window =

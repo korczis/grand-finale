@@ -253,6 +253,7 @@ fn project(
         kind: kind.into(),
         status: status.into(),
         source: "crates/gf-engine/src/eval.rs".into(),
+        algorithm: String::new(),
         cs: text.clone(),
         en: text,
     };
