@@ -18,7 +18,7 @@ id = "friend-attestation"
 kind = "rule"
 lang = "en"
 og_alt = "A friend attests under their own identity – A Grand Finale card picturing the made-up people the page is for: A friend signs whether they reached the principal, bound to the plan, cycle and the…"
-og_image = "social/en/rule-friend-attestation.jpg"
+og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
 proposed = false
 readers = ["away-for-a-while", "family-friends"]
@@ -668,8 +668,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"attestation.contact_confirmed",'
-text = "crates/gf-engine/src/eval.rs:1384"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1384"
+text = "crates/gf-engine/src/eval.rs:1450"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1450"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -757,8 +757,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "accepted", "attestation.no_contact", format!("{friend} attests no contact (basis recorded as digest only)"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1356"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1356"
+text = "crates/gf-engine/src/eval.rs:1422"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1422"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -789,8 +789,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(&node), "rejected", "attestation.conflicting", format!("{friend} attested both contact and no contact; counted as abstention and flagged"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1349"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1349"
+text = "crates/gf-engine/src/eval.rs:1415"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1415"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -872,8 +872,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
-text = "crates/gf-engine/src/eval.rs:735"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+text = "crates/gf-engine/src/eval.rs:787"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L787"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -882,18 +882,18 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.conflicting"
-text = "crates/gf-engine/src/eval.rs:1349"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1349"
+text = "crates/gf-engine/src/eval.rs:1415"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1415"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.no_contact"
-text = "crates/gf-engine/src/eval.rs:1356"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1356"
+text = "crates/gf-engine/src/eval.rs:1422"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1422"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "attestation.contact_confirmed"
-text = "crates/gf-engine/src/eval.rs:1384"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1384"
+text = "crates/gf-engine/src/eval.rs:1450"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1450"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -901,7 +901,7 @@ label = "The file"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 2389 · functions: 33"
+text = "lines: 2545 · functions: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1520,10 +1520,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 735
+line = 787
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L787"
 
 [extra.enforced.test]
 line = 60

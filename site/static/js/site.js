@@ -1,7 +1,9 @@
 // The site's shell: the theme toggle, the finder (its index loads on first open), the sidebar
 // drawer bridge, the way back to a scenario and the code-window frames. Registered before Alpine starts.
 (() => {
-  const base = () => document.body.dataset.base || '/';
+  // data-base is relative (scripts/relativize.mjs); resolved against the page, it is an absolute
+  // address that fetch, import() and a Worker read alike, whatever the host (I0490).
+  const base = () => new URL(document.body.dataset.base || './', document.baseURI).href;
 
   // The language switch keeps what the URL carries beyond the page (a simulation step, an anchor).
   document.addEventListener('click', (e) => {

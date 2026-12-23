@@ -30,9 +30,19 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
   an entry whose `seq` is not its index (`evidence.rejected.bad_position`), and an entry received
   earlier than the one before it (`evidence.rejected.non_monotonic`).
 - **Duplicates count once.** An entry identical (in GF-CJ1) to an earlier one is ignored as
-  `evidence.duplicate`. A stand-down, an SOS and a health report are the exceptions: they are never counted,
+  `evidence.duplicate`. For an answer, an attestation and an acknowledgment the earlier copy is one
+  that was accepted, or one that the same step has read. One that came before its cycle opened
+  (`evidence.ignored.cycle_not_open`), or that another step refused, silences no copy that comes in
+  time. Each step that reads such a copy judges it, so a window counts a copy that an earlier
+  window refused among its own refusals, as it does an SOS refused in an earlier window. A copy of
+  one that was accepted is read by no step: it counted once and stands nothing down, wherever it
+  comes. A stand-down, an SOS and a health report are the exceptions: they are never counted,
   so every copy is read. The earlier stand-down may have come before its cycle opened (scenario
   `early-stand-down`), and the earlier health report before the time it speaks about was over.
+- **Before its step.** An attestation that came while its cycle was open but before the friends
+  were asked, or an acknowledgment that came before its round opened, is read by no step. It is
+  named at the time it came (`evidence.ignored.step_not_open`) and counts for nothing. A step reads
+  what comes in the second it opens.
 - **Append-only storage.** A stored log accepts only an extension of itself; a log that would
   rewrite a stored position is refused.
 
@@ -153,7 +163,10 @@ log.
 
 A valid signed `cancel` for this cycle, or a valid late `response` to this cycle's challenge, is
 a stand-down. Received at or before the end of the hold, it wins (`cancel.stand_down`,
-`evidence.accepted.late_confirmation`); a tie goes to the stand-down. Received after the effect,
+`evidence.accepted.late_confirmation`); a tie goes to the stand-down. A late response counts only
+when the principal's own key or code made it. One made with a response key (a passkey, a wallet or
+an SSH key, ADR 0020) answers inside the window and nothing else: after the window it is refused
+(`evidence.rejected.response_key_cannot_stand_down`), and the cycle goes on. Received after the effect,
 it is recorded (`cancel.after_effect`) and rewrites nothing. A valid cancel for a cycle that has not
 opened yet, or has closed, stops nothing: the trace names it when it arrives
 (`cancel.cycle_not_open`), and the same cancel sent again while the cycle runs still wins. A cancel

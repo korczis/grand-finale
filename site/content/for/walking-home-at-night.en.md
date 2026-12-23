@@ -19,7 +19,7 @@ kind = "audience"
 lang = "en"
 limit = "Grand Finale is not an emergency line and sends no real message today. In danger call 112. A notice does not mean that something happened either, only that an answer is missing."
 og_alt = "Walking home at night: a missed check-in tells your people – A Grand Finale card picturing the made-up people the page is for: After an evening walk home the check-in is missing. Two people chosen in…"
-og_image = "social/en/audience-walking-home.jpg"
+og_image = "social/en/audience-walking-home.png"
 path = "en/for/walking-home-at-night/"
 portrait = "img/persona-walking-home.webp"
 readers = ["walking-home"]
@@ -475,7 +475,7 @@ text = ["Grand Finale is not an emergency line and sends no real message today. 
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
+digest = "sha256:80f84e28fbea7e30dd822b220e2f861e87070323fab2d968104b5b40e40b2c01"
 scenario = "evening-walk-missed"
 
 [extra.story]

@@ -18,7 +18,7 @@ id = "evidence-binding"
 kind = "rule"
 lang = "en"
 og_alt = "Evidence is bound to plan, cycle, purpose and challenge – A Grand Finale card picturing the made-up people the page is for: Every signed statement carries the plan digest, cycle, nonce and expiry, so…"
-og_image = "social/en/rule-evidence-binding.jpg"
+og_image = "social/en/rule-evidence-binding.png"
 path = "en/rules/evidence-binding/"
 proposed = false
 questions = []
@@ -491,8 +491,8 @@ source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn response_statement("
-text = "crates/gf-model/src/evidence.rs:209"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+text = "crates/gf-model/src/evidence.rs:210"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -509,7 +509,7 @@ label = "The file"
 source = "crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 271 · functions: 8"
+text = "lines: 272 · functions: 8"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1050,10 +1050,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 209
+line = 210
 name = "response_statement"
 path = "crates/gf-model/src/evidence.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L210"
 
 [extra.enforced.test]
 line = 60

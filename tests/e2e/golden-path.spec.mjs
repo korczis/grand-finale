@@ -5,7 +5,7 @@
 // leaves the site: no request to another origin, and every effect in the trace is simulated.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { BASE, ROOT, expect, serveBuild, siteText, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, linkTo, serveBuild, siteText, test } from './fixtures.mjs';
 
 const SCENARIO = 'maintainer-handover';
 const PLAN = 'maintainer-founder';
@@ -41,8 +41,8 @@ for (const [lang, home, audience, index] of [
     // The reader finds their own situation from the home page.
     await page.goto(BASE + home);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await page.locator(`main a[href$="/${index}"]`).first().click();
-    await page.locator(`main a[href$="/${audience}"]`).first().click();
+    await page.locator(`main a >> ${linkTo(BASE + index)}`).first().click();
+    await page.locator(`main a >> ${linkTo(BASE + audience)}`).first().click();
     await expect(page).toHaveURL(BASE + audience);
     const template = page.locator(`[data-template="${PLAN}"]`);
     await expect(template.locator('[data-template-persona]')).not.toBeEmpty();

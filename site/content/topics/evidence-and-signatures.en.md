@@ -8,14 +8,14 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 71
+count = 72
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
 lang = "en"
 lead = "Every answer carries a signature and belongs to one plan, cycle and challenge. A forged, repeated or foreign message is written down but decides nothing."
 og_alt = "Evidence and signatures – A Grand Finale card picturing the made-up people the page is for: How the plan tells a real answer from a forged, late or repeated one, and what it writes down."
-og_image = "social/en/topic-evidence.jpg"
+og_image = "social/en/topic-evidence.png"
 path = "en/topics/evidence-and-signatures/"
 readers = ["everyone"]
 title_tag = "Evidence and signatures · Grand Finale"
@@ -535,6 +535,11 @@ title = "About"
 description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
 path = "en/about/paper/"
 title = "Silence Is Not Evidence: The Design of Grand Finale"
+
+[[extra.groups.items]]
+description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+path = "en/about/author/"
+title = "The author"
 
 [[extra.groups]]
 at = "en/people/"

@@ -5,7 +5,7 @@
 // that looks like a live credential.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, LIVE, PUBLIC, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, LIVE, PUBLIC, expect, linkTo, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const inventory = JSON.parse(siteText('data/connectors.json'));
 const all = inventory.connectors;
@@ -135,7 +135,7 @@ for (const [url, fam] of [[DET, 'detection'], [REL, 'release']]) {
     await expect(page.locator('[data-connector]')).toHaveCount(family(fam).length);
     await expect(page.locator('[data-atlas-count]')).toHaveText(String(family(fam).length));
     for (const c of family(fam)) {
-      await expect(page.locator(`[data-connector="${c.id}"] a`)).toHaveAttribute('href', c.url.en);
+      await expect(page.locator(`[data-connector="${c.id}"] a`)).toLinkTo(c.url.en);
     }
     expect(page.consoleErrors).toEqual([]);
   });
@@ -173,7 +173,7 @@ test('search, facets and reset filter the cards and live in the URL', async ({ p
 
 test('a use-case facet and a group page from the atlas root filter the release family', async ({ page }) => {
   await page.goto(`${BASE}en/connectors/`);
-  await page.locator('[data-family="release"] a[href$="/release/group/secrets/"]').click();
+  await page.locator(`[data-family="release"] a >> ${linkTo(`${REL}group/secrets/`)}`).click();
   await expect(page).toHaveURL(`${REL}group/secrets/`);
   await page.locator('[data-explore]').click();
   await expect(page).toHaveURL(/release\/\?group=secrets$/);
@@ -291,11 +291,11 @@ const released = sitemapUrls().filter((u, _, all) => /\/en\/connectors\/release\
   && !all.some((x) => x !== u && x.startsWith(u)));
 test('the release index links every release connector, and a detection connector has no such card', async ({ page }) => {
   await page.goto(REL);
-  const urls = await page.locator('main [data-connector] a[href*="/connectors/release/"]').evaluateAll((as) => [...new Set(as.map((a) => a.href))]);
+  const urls = await page.locator(`main [data-connector] a >> ${linkTo(REL, '^=')}`).evaluateAll((as) => [...new Set(as.map((a) => a.href))]);
   expect(urls.length).toBeGreaterThan(10);
   expect(urls.sort()).toEqual([...released].sort());
   await page.goto(DET);
-  const first = await page.locator('main [data-connector] a[href*="/connectors/detection/"]').first().getAttribute('href');
+  const first = await page.locator(`main [data-connector] a >> ${linkTo(DET, '^=')}`).first().evaluate((a) => a.href);
   await page.goto(first);
   await expect(page.locator('[data-handover-summary]')).toHaveCount(0);
 });

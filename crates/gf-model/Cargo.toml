@@ -18,6 +18,11 @@ serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 ed25519-dalek.workspace = true
+p256.workspace = true
+k256.workspace = true
+sha3.workspace = true
+ssh-key.workspace = true
+base64ct.workspace = true
 schemars = { workspace = true, optional = true }
 
 [dev-dependencies]

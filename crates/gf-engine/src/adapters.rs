@@ -150,6 +150,7 @@ pub const REGISTRY: &[AdapterInfo] = &[
             "channel.git.simulated",
             "channel.social.simulated",
             "channel.chain.simulated",
+            "channel.page.simulated",
             "attestation.friends",
         ],
         summary:
@@ -161,6 +162,30 @@ pub const REGISTRY: &[AdapterInfo] = &[
         status: "synthetic",
         provides: &["crypto.ed25519.verify"],
         summary: "Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements.",
+    },
+    AdapterInfo {
+        id: "crypto.webauthn",
+        kind: "crypto",
+        status: "synthetic",
+        provides: &["crypto.webauthn.verify"],
+        summary: "Passkey assertions (W3C WebAuthn, ES256 with p256 or EdDSA): challenge, origin, \
+                  RP ID, user presence and verification, over the statement's digest.",
+    },
+    AdapterInfo {
+        id: "crypto.eip191",
+        kind: "crypto",
+        status: "synthetic",
+        provides: &["crypto.eip191.verify"],
+        summary: "Ethereum personal_sign (EIP-191): the address recovered with k256 and \
+                  Keccak-256, a low s only (EIP-2); no chain is read.",
+    },
+    AdapterInfo {
+        id: "crypto.sshsig",
+        kind: "crypto",
+        status: "synthetic",
+        provides: &["crypto.sshsig.verify"],
+        summary: "SSH-signed git commits: SSHSIG in the git namespace (ssh-key) over the payload \
+                  git signs, the statement's digest in a trailer.",
     },
     AdapterInfo {
         id: "policy.rhai",

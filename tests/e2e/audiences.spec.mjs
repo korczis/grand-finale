@@ -42,7 +42,7 @@ for (const url of audiences) {
     await expect(page.locator('[data-consequence]')).toHaveCount(3);
     expect((await page.locator('#story').locator('..').innerText()).split(/\s+/).length).toBeGreaterThan(40);
 
-    const cta = await page.locator('header a.bg-brand').first().getAttribute('href');
+    const cta = await page.locator('header a.bg-brand').first().evaluate((a) => a.href);
     expect(isSimulation(cta), `${url} CTA ${cta}`).toBe(true);
     expect(listed.has(cta), `${url} CTA ${cta}`).toBe(true);
 
@@ -131,7 +131,7 @@ test('every audience of the registry has its photograph, its own picture and its
     for (const [lang, url] of Object.entries(a.urls)) {
       await page.goto(url);
       const photo = page.locator('header img').first();
-      await expect(photo, url).toHaveAttribute('src', `${BASE}img/persona-${a.id}.webp`);
+      await expect(photo, url).toLinkTo(`${BASE}img/persona-${a.id}.webp`);
       // It loaded, and at least at the size the page reserves for it.
       await expect.poll(() => photo.evaluate((i) => i.naturalWidth >= Number(i.getAttribute('width'))), url).toBe(true);
       // The picture of the deciding moment says in words what it shows, in the page's language.

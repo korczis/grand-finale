@@ -2,7 +2,7 @@
 // leads to them, each topic lists exactly the pages that name it and plays the moments its rules
 // decided, and its search narrows the list. Topics and pages are read from the built site.
 // @covers topic rule feature
-import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, hrefsIn, resolveHref, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
 const HUBS = [`${BASE}temata/`, `${BASE}en/topics/`];
@@ -10,7 +10,7 @@ const TOPICS = HUBS.flatMap((hub) => urls.filter((u) => u.startsWith(hub) && u !
 const RULES = urls.filter((u) => /^(pravidla|funkce|en\/rules|en\/features)\/[^/]+\/$/.test(u.slice(BASE.length)));
 const name = (url) => url.slice(BASE.length);
 const htmlOf = (url) => siteText(`${name(url)}index.html`);
-const tagsOf = (html) => [...(html.split('data-tags>')[1]?.split('</nav>')[0] ?? '').matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+const tagsOf = (html, url) => hrefsIn(html.split('data-tags>')[1]?.split('</nav>')[0] ?? '', url);
 const player = (page) => page.evaluate(() => {
   const d = window.Alpine.$data(document.querySelector('[data-cases]'));
   return { id: d.id, step: d.step, ready: d.ready };
@@ -20,7 +20,7 @@ test('every page names its topics, and a topic lists exactly the pages that name
   const on = new Map(TOPICS.map((t) => [t, []]));
   for (const url of urls.filter((u) => !HUBS.includes(u) && !TOPICS.includes(u))) {
     const html = htmlOf(url);
-    const tags = tagsOf(html);
+    const tags = tagsOf(html, url);
     expect(tags.length, url).toBeGreaterThan(0);
     expect(tags.length, url).toBeLessThanOrEqual(4);
     for (const t of tags) {
@@ -32,7 +32,7 @@ test('every page names its topics, and a topic lists exactly the pages that name
     expect(said.length, url).toBe([BASE, `${BASE}en/`].includes(url) ? 0 : tags.length);
   }
   for (const [topic, pages] of on) {
-    const listed = [...htmlOf(topic).matchAll(/data-filter-item><a href="([^"]+)"/g)].map((m) => m[1]);
+    const listed = [...htmlOf(topic).matchAll(/data-filter-item><a href="([^"]+)"/g)].map((m) => resolveHref(m[1], topic));
     expect(listed.sort(), topic).toEqual(pages.sort());
   }
 });

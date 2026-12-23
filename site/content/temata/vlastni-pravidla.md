@@ -8,14 +8,14 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 98
+count = 99
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
 lang = "cs"
 lead = "Plán si sestavíš a napíšeš k němu vlastní pravidlo. Pravidlo jen navrhuje a meze hlídá engine. Každá změna zruší podpis, takže platí jen to, co jsi schválil."
 og_alt = "Tvoje pravidla a meze – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak si plán upravíš, co smí tvoje pravidlo navrhnout a co nikdy nepřekročí ani po změně."
-og_image = "social/cs/topic-own-rules.jpg"
+og_image = "social/cs/topic-own-rules.png"
 path = "temata/vlastni-pravidla/"
 readers = ["everyone"]
 title_tag = "Tvoje pravidla a meze · Grand Finale"
@@ -695,6 +695,11 @@ title = "O projektu"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.groups.items]]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.groups]]
 at = "lide/"

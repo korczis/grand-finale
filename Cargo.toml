@@ -15,15 +15,28 @@ publish = false
 gf-model = { path = "crates/gf-model" }
 gf-engine = { path = "crates/gf-engine" }
 gf-connect = { path = "crates/gf-connect" }
+gf-wasm = { path = "crates/gf-wasm" }
 # AlgoGlyph (MIT, github.com/korczis/algoglyph): Kahn's topological order for the plan DAG, the
 # One Euro filter that smooths Safety Sessions position fixes (ADR 0015), the geofence margin, the
 # civil calendar of strict UTC instants and the online interval cover of an answer window.
-algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "bc0e3f06808d50fde423e8cbd1f7764503b0ffb8", default-features = false, features = ["workflow", "one-euro", "geo", "civil", "cover"] }
+algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "47d0821a8512979654ad9cbea0048165a39890a4", default-features = false, features = ["workflow", "one-euro", "geo", "civil", "cover"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
 sha2 = "0.10.9"
 hmac = "0.12.1"
-ed25519-dalek = { version = "2.2.0", default-features = false, features = ["std", "zeroize"] }
+# `alloc`, not `std`: next to the ECDSA crates below, `signature` carries `rand_core`, and
+# `ed25519/std` would turn on `rand_core/std` and with it OS randomness, which the wasm32 build
+# cannot compile and the engine never uses.
+ed25519-dalek = { version = "2.2.0", default-features = false, features = ["alloc", "zeroize"] }
+# Response proofs beyond Ed25519 (ADR 0020): a passkey (WebAuthn ES256), an Ethereum message
+# (EIP-191, secp256k1 with Keccak-256) and an SSH-signed git commit. No `std` feature on these
+# crates either, for the same reason: nothing here needs randomness (verification, and RFC 6979
+# or Ed25519 signing for the test keys).
+p256 = { version = "0.13.2", default-features = false, features = ["ecdsa"] }
+k256 = { version = "0.13.4", default-features = false, features = ["ecdsa"] }
+sha3 = { version = "0.10.8", default-features = false }
+ssh-key = { version = "0.6.7", default-features = false, features = ["alloc", "ed25519"] }
+base64ct = { version = "1.8.3", features = ["alloc"] }
 rhai = { version = "=1.27.0", default-features = false, features = ["std", "no_time", "no_float", "only_i64", "no_custom_syntax"] }
 schemars = "1.2.2"
 proptest = "1.11.0"

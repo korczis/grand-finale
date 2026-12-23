@@ -1,0 +1,37 @@
+id: "I0493"
+milestone: "M009"
+title: "A round's evidence position counts only the seconds before it opened, so its announcement never changes"
+slug: "round-position-from-closed-seconds"
+priority: "p2"
+profile: "implementation"
+parallel_safe: false
+objective: "The evidence position a coordination round announces (position_at(open) in crates/gf-engine/src/eval.rs, positionAt in the Lean model) counts the log entries received before the second in which the round opened, so no entry that comes later in that second, an acknowledgment of the round included, changes what the round announced."
+why: "Found while answering the review of #143 (session 92693, nit 1, 2026-12-19): position_at(open) counted every entry received at or before the opening second. Evaluated on the log of silent-release at its opening second, the round announced evidence position 5, and position 6 for the same round at the same moment once one more entry of that second arrived, so a coordinator that acknowledged the announced 5 was judged a disagreement. The wiki defines the position as the number of entries received when the round opened. Session 92693 judged it a defect independently. The owner answered 'Jen uzavřené sekundy (Recommended)' through the question dialog in session 93e53061 at about 18:40Z; question, options and answer are quoted verbatim in .ai/repo/knowledge/curated/round-position-decision-2026-12-19.md."
+scope:
+  - "crates/gf-engine/src/eval.rs"
+  - "crates/gf-engine/src/sim.rs"
+  - "crates/gf-engine/tests/"
+  - "formal/GrandFinale/"
+  - "docs/wiki/Coordination-and-Distribution.md"
+  - "docs/wiki/Glossary.md"
+  - "site/content/"
+  - "site/static/"
+  - ".ai/repo/knowledge/curated/round-position-decision-2026-12-19.md"
+  - ".ai/repo/project/issues/I0493.yaml"
+depends_on: ["I0232"]
+acceptance_criteria:
+  - "position_at(open) counts the entries received before the opening second, and the Lean model's positionAt says the same"
+  - "A test evaluates a round at its opening second before and after another entry of that second arrives, and the announced position is the same; it fails on the old count"
+  - "Every fixture scenario, evaluated after each of its entries, keeps the position and the opening of every round it announced"
+  - "An acknowledgment in the second its round opens, signed for the position the round announced, is accepted"
+  - "The fixture traces that change are pinned again with their final state unchanged, and the wiki names the closed seconds"
+  - "The simulator's divided view (stale_rounds) acknowledges a position other than the announced one also when a round announces 0, and a test that fails on the old knob pins it"
+  - "The wiki and the decision note state the cost the question did not name: an entry of the opening second, the channel health entry that closed the window among them, is outside the position"
+validation:
+  - "cargo test --locked -p gf-model -p gf-engine"
+  - "cargo xtask gen --check"
+  - "cd formal/GrandFinale && lake build, then python3 check.py and python3 check_test.py in formal/"
+evidence_required:
+  - "the merged commit and its CI run passing the engine tests and the Lean proofs"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

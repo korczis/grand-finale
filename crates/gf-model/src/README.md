@@ -13,6 +13,7 @@ Grand Finale contracts.
 
 | Folder | What it holds |
 |---|---|
+| [proofs/](proofs/README.md) | How a deliberate response proves itself (ADR 0020): one entry, [`verify`], for every [`ResponseProof`] a channel names. |
 | [safety/](safety/README.md) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
 
 | File | What it is |

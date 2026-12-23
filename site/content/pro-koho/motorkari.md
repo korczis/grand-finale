@@ -21,7 +21,7 @@ kind = "audience"
 lang = "cs"
 limit = "Grand Finale nevolá záchranku, nepozná nehodu a otevřená stránka v prohlížeči tě nehlídá. Na cestu potřebuješ vlastní domluvu pro případ nouze."
 og_alt = "Sám na motorce: když se neozveš, blízcí se to dozvědí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán…"
-og_image = "social/cs/audience-motorcycle-riders.jpg"
+og_image = "social/cs/audience-motorcycle-riders.png"
 path = "pro-koho/motorkari/"
 portrait = "img/persona-motorcycle-riders.webp"
 readers = ["motorcycle-riders"]
@@ -1302,7 +1302,7 @@ text = ["Grand Finale nevolá záchranku, nepozná nehodu a otevřená stránka 
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+digest = "sha256:8c5d8ba9c20a86e4f197ed7bfd1f69de1ea8a7e3a2f402bdea4404ef715f45c7"
 scenario = "ride-without-a-return"
 
 [extra.story]

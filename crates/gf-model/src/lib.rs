@@ -17,6 +17,7 @@ pub mod describe;
 pub mod evidence;
 pub mod graph;
 pub mod plan;
+pub mod proofs;
 pub mod routes;
 pub mod safety;
 pub mod soonest;

@@ -111,7 +111,6 @@ struct SiteFile {
     /// Where the site was served before; production checks that each sends a reader to
     /// `base_url` (scripts/pages-address.mjs), and the author's snapshot may still list one.
     #[serde(default)]
-    #[allow(dead_code)]
     former: Vec<String>,
     repo: String,
     home: Lang<HomeText>,
@@ -848,6 +847,8 @@ pub enum Kind {
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
+    /// Who writes the project, below About: the handle, public links and other projects.
+    Author,
     /// The JSON API and the tools, explained and tried.
     Api,
     /// A list and an entry of the guide: their routes come from registry/catalog/.
@@ -986,6 +987,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "o-projektu/clanek/"
             } else {
                 "en/about/paper/"
+            }
+        }
+        Kind::Author => {
+            if cs {
+                "o-projektu/autor/"
+            } else {
+                "en/about/author/"
             }
         }
         Kind::Api => {
@@ -1519,7 +1527,8 @@ impl Page {
             | Kind::AcademyLesson
             | Kind::Audience
             | Kind::UseCase
-            | Kind::About => "story",
+            | Kind::About
+            | Kind::Author => "story",
             Kind::How | Kind::Simulation | Kind::OwnKeys => "flow",
             Kind::Rule => "decisions",
             Kind::Architecture | Kind::ArchPage | Kind::Api => "developer",
@@ -1640,7 +1649,7 @@ impl Page {
         // forgot, and tests/e2e/social.spec.mjs refuses two pages sharing one.
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
             (
-                format!("social/{}/page-home.jpg", self.lang),
+                format!("social/{}/page-home.png", self.lang),
                 self.title.clone(),
             )
         });
@@ -1962,7 +1971,7 @@ mod card_alt_tests {
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
-    Some((format!("social/{lang}/{kind}-{id}.jpg"), alt))
+    Some((format!("social/{lang}/{kind}-{id}.png"), alt))
 }
 
 fn link_lesson(lesson: &Lesson, lang: &str) -> Value {
@@ -4587,6 +4596,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         )?;
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
+    // The module that composes the capabilities' handlers, from registry/capabilities.toml.
+    let composed = api::capabilities::composed(&reg.tools.modules);
+    out.write(root, api::capabilities::COMPOSED, &composed)?;
     connectors::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(
@@ -4752,12 +4764,14 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
             &[],
         )?;
         let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let author = reg.about.author.get(lang);
         let own = reg.site.own_keys.get(lang);
         let api = reg.tools.page.get(lang);
         let project = [
             ("page-own-keys", &own.title, &own.description),
             ("page-about", &about.title, &about.description),
             ("page-paper", &paper.title, &paper.description),
+            ("page-author", &author.title, &author.description),
             ("page-api", &api.title, &api.description),
         ];
         for (name, title, sub) in project {

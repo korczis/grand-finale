@@ -1,7 +1,7 @@
 // The API page and its tools (I0065, I0080, rule project.public-data-has-an-api): the console
 // drives every tool by hand, a browser with WebMCP is offered the same tools on every page, one
 // without loads nothing for them, and the digest a reader sees is the engine's own.
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, resolveHref, siteText, test } from './fixtures.mjs';
 
 const PAGES = { cs: 'api/', en: 'en/api/' };
 const json = (rel) => JSON.parse(siteText(rel));
@@ -38,17 +38,17 @@ for (const [lang, path] of Object.entries(PAGES)) {
     for (const k of index.kinds) {
       const box = page.locator(`[data-kind="${k.kind}"]`);
       await expect(box.locator('[data-count]')).toHaveText(String(k.count));
-      await expect(box.locator(`a[href="${k.api}"]`)).toHaveCount(1);
+      await expect(box.locator(`a >> ${linkTo(k.api)}`)).toHaveCount(1);
     }
     await expect(page.locator('[data-kind]')).toHaveCount(index.kinds.length);
     for (const file of ['openapi', 'index', 'tools']) {
-      const href = await page.locator(`[data-file="${file}"]`).getAttribute('href');
+      const href = await page.locator(`[data-file="${file}"]`).evaluate((a) => a.href);
       expect(() => json(href.slice(BASE.length)), href).not.toThrow();
     }
     expect(JSON.parse(await page.locator('[data-config]').textContent()).mcpServers['grand-finale'].args).toContain(lang);
-    await expect(page.locator(`main a[href^="${BASE}${lang === 'cs' ? 'pravidla' : 'en/rules'}/"]`).first()).toBeVisible();
+    await expect(page.locator(`main a >> ${linkTo(`${BASE}${lang === 'cs' ? 'pravidla' : 'en/rules'}/`, '^=')}`).first()).toBeVisible();
     // Reached from the navigation of every page: the sidebar and the footer.
-    for (const part of ['#sidebar', 'footer']) await expect(page.locator(`${part} a[href="${BASE}${path}"]`)).toHaveCount(1);
+    for (const part of ['#sidebar', 'footer']) await expect(page.locator(`${part} a >> ${linkTo(BASE + path)}`)).toHaveCount(1);
     expect(page.consoleErrors).toEqual([]);
   });
 
@@ -191,7 +191,7 @@ test('an entry leads to its document', async ({ page }) => {
   const doc = json('api/v1/en/rules/hold-and-stand-down.json');
   await page.goto(doc.url.replace(/^https?:\/\/[^/]+/, new URL(BASE).origin));
   await expect(page.locator('link[rel=alternate][type="application/json"]')).toHaveAttribute('href', doc.api);
-  await expect(page.locator('[data-page-as-data]')).toHaveAttribute('href', doc.api);
+  await expect(page.locator('[data-page-as-data]')).toLinkTo(doc.api);
   await page.locator('[data-page-schema]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-page-schema]')).toBeVisible();
 });
@@ -204,8 +204,9 @@ test('every connector page links its document and its schema, and both exist', (
     expect(all.length).toBeGreaterThan(50);
     for (const c of all) {
       const html = siteText(`${c.url.slice(BASE.length)}index.html`);
-      const doc = html.match(/href="([^"]+)" data-page-as-data/)?.[1];
-      const schema = html.match(/href="([^"]+)" data-page-schema/)?.[1];
+      const at = (raw) => raw && resolveHref(raw, c.url);
+      const doc = at(html.match(/href="([^"]+)" data-page-as-data/)?.[1]);
+      const schema = at(html.match(/href="([^"]+)" data-page-schema/)?.[1]);
       if (doc !== c.api || json(doc.slice(BASE.length)).id !== c.id) missing.push(`${c.url}: document ${doc}`);
       if (!schema || json(schema.slice(BASE.length)).type !== 'object') missing.push(`${c.url}: schema ${schema}`);
     }
@@ -232,7 +233,7 @@ test.describe('without JavaScript', () => {
     await page.goto(BASE + PAGES.en);
     for (const t of tools) await expect(card(page, t.name)).toContainText(t.description);
     await expect(page.locator('[data-file=openapi]')).toBeVisible();
-    await expect(page.locator('[data-file=text]')).toHaveAttribute('href', `${BASE}llms-full.txt`);
+    await expect(page.locator('[data-file=text]')).toLinkTo(`${BASE}llms-full.txt`);
   });
 });
 

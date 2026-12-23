@@ -1,0 +1,28 @@
+id: I0492
+milestone: M009
+title: "A statement that came after its step was over is named in the trace"
+slug: late-statement-is-named
+priority: p3
+profile: implementation
+parallel_safe: true
+objective: "A signed statement that no step read because its step was already over stands in the trace with that reason, so its sender does not believe that it worked."
+why: "Found by the independent review of #141 and #143 (2026-12-19, finding 6) and read in crates/gf-engine/src/eval.rs, note_unread. After I0232 the trace names a statement for a cycle that is not open, a copy, and one whose step was not open when it came. Still unnamed: an attestation that came after the friends' step was decided or past its deadline; an acknowledgment that came after its round agreed, failed or passed its deadline; an answer that came after its cycle closed and that no window read; an answer after its window that does not verify, read by a stand-down scan that names only a valid one. The last leaves a copy named as identical to an earlier entry whose original is never named. None of them changes a decision."
+scope:
+  - "crates/gf-engine/"
+  - "registry/trace.toml"
+depends_on:
+  - I0232
+acceptance_criteria:
+  - "An attestation received after the friends' step of its request was decided or past its deadline is named at the time it came"
+  - "An acknowledgment received after its round agreed, failed or passed its deadline is named in the same way"
+  - "An answer received after its cycle closed that no window read is named in the same way"
+  - "An answer received after its window that does not verify is named, so a later copy of it never names an original that the trace does not show"
+  - "Each name says only what was true when the statement came, so read at any earlier moment the trace is still the beginning of the later one"
+  - "No trace digest of a shared example changes, or each change is listed with its reason. The third coordinator's acknowledgment in evening-walk-missed comes after the effect and would be named: the case page's closing line still says that the effect ran, not the name of what came after it"
+validation:
+  - "cargo test -p gf-engine"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merged commit with the new tests run in CI"
+created_at: 2026-12-19
+updated_at: 2026-12-19
