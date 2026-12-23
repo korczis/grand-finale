@@ -5030,9 +5030,22 @@ mod tests {
     }
 
     /// Where cargo keeps the AlgoGlyph revision that is compiled: the whole repository at the pin.
+    /// Asked for this machine's platform only: a clean machine has downloaded no other platform's
+    /// packages, and the question stays offline.
     fn algoglyph(root: &Path) -> std::path::PathBuf {
+        let rustc = std::process::Command::new("rustc")
+            .arg("-vV")
+            .current_dir(root)
+            .output()
+            .unwrap();
+        let version = String::from_utf8(rustc.stdout).unwrap();
+        let host = version
+            .lines()
+            .find_map(|l| l.strip_prefix("host: "))
+            .unwrap();
         let out = std::process::Command::new(env!("CARGO"))
             .args(["metadata", "--format-version", "1", "--locked", "--offline"])
+            .args(["--filter-platform", host])
             .current_dir(root)
             .output()
             .unwrap();
