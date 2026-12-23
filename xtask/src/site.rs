@@ -512,9 +512,6 @@ struct ArchNode {
 
 /// Where AlgoGlyph shows an algorithm: its picture, code, proof and text.
 fn algorithm_url(id: &str) -> String {
-    if id.is_empty() {
-        return String::new();
-    }
     format!("https://korczis.github.io/algoglyph/#/p/{id}")
 }
 
@@ -575,7 +572,7 @@ fn topology(
             }
             let text = pick(&n.cs, &n.en);
             let [name, about] = nav::kind_keys(&n.kind);
-            json!({
+            let mut part = json!({
                 "id": n.id,
                 "kind": nav::accent(&n.kind),
                 "kind_name": ui(&name),
@@ -589,9 +586,13 @@ fn topology(
                 "unwired": [],
                 "source": n.source,
                 "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
-                "algorithm": n.algorithm,
-                "algorithm_url": algorithm_url(&n.algorithm),
-            })
+            });
+            // Only a part that uses an algorithm names one, so no other graph carries the fields.
+            if !n.algorithm.is_empty() {
+                part["algorithm"] = json!(n.algorithm);
+                part["algorithm_url"] = json!(algorithm_url(&n.algorithm));
+            }
+            part
         })
         .collect();
     let wires: Vec<Value> = edges
@@ -5004,12 +5005,13 @@ mod tests {
             .map(|e| source(&e.to).clone())
             .collect();
         let mut used = BTreeSet::new();
-        files_with(
-            &root,
-            &root.join("crates"),
-            "use algoglyph_kernels::",
-            &mut used,
-        );
+        // Shipped code only: a test that compares with a kernel is not a use of it.
+        for krate in std::fs::read_dir(root.join("crates")).unwrap() {
+            let src = krate.unwrap().path().join("src");
+            if src.is_dir() {
+                files_with(&root, &src, "use algoglyph_kernels::", &mut used);
+            }
+        }
         assert!(used.len() > 2, "{used:?}");
         assert_eq!(shown, used);
         // Each of them names the algorithm it uses, so its page is one step away.

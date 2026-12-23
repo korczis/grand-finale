@@ -18,9 +18,10 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 
 | File | What it is |
 |---|---|
+| [passes.rs](passes.rs) | `passes` against every route written out one by one: on random acyclic graphs both count the same routes by the same outcomes, and agree which steps no route goes around. |
 | [proofs_interop.rs](proofs_interop.rs) | Response proofs against independent implementations (I0301, ADR 0020): a commit that git itself signed with an SSH key, passkey assertions that a browser's authenticator made and a message that web3.js signed verify; changing any byte of them, their statement, their page or their key does not. |
 | [proofs_validate.rs](proofs_validate.rs) | The validator's rules for response keys (I0301, ADR 0020): a passkey, an Ethereum address or an SSH key answers challenges on a channel that names it, registered in the one spelling its algorithm has. The reference plan with all three passes every rule; each rule refuses one mutation of it with its own code. |
-| [routes.rs](routes.rs) | `routes` against a walk written here: on random graphs, with loops, loose ends and a step left out, both give the same answer for every pair of steps. |
+| [routes.rs](routes.rs) | `routes` against a walk written here: on random graphs, with loops and loose ends, both give the same answer for every pair of steps. |
 | [safety_alert.rs](safety_alert.rs) | I0137: an alert says what is known and unknown, and never claims delivery without evidence. |
 | [safety_contain.rs](safety_contain.rs) | Inside, outside or unknown (I0127): containment does not depend on where a ring starts or which way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the boundary is always unknown. |
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |

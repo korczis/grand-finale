@@ -14,8 +14,9 @@
 use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
 use crate::evidence::plan_statement;
+use crate::passes::{self, Routes};
 use crate::plan::*;
-use crate::routes::{leads, reaches_without};
+use crate::routes::leads;
 use crate::soonest::{soonest, waits, Soonest, Wait};
 use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR};
 use algoglyph_kernels::workflow::planner::{topo_order, Binding, PortRef, INPUT_NODE};
@@ -1093,29 +1094,9 @@ pub fn validate(plan: &Plan) -> Report {
     // Reachability and the static safety invariant S1 (only on an acyclic graph).
     if errors.iter().all(|e| e.code != "cycle") && schedules.len() == 1 {
         let start = schedules[0].id.as_str();
-        // Path flags: bit0 = passed window.elapsed, bit1 = passed quorum.met, bit2 = took unknown,
-        // bit3 = passed window.sos.
-        let mut flags: BTreeMap<&str, BTreeMap<u8, u64>> = BTreeMap::new();
-        flags.entry(start).or_default().insert(0, 1);
-        for id in &inferred.order {
-            let Some(here) = flags.get(id.as_str()).cloned() else {
-                continue;
-            };
-            for e in plan.edges.iter().filter(|e| &e.from == id) {
-                let kind = plan.node(&e.from).map(|n| n.spec.kind()).unwrap_or("");
-                let add = match (kind, e.on.as_str()) {
-                    ("window", "elapsed") => 1,
-                    ("quorum", "met") => 2,
-                    (_, "unknown") => 4,
-                    ("window", "sos") => 8,
-                    _ => 0,
-                };
-                let entry = flags.entry(e.to.as_str()).or_default();
-                for (f, count) in &here {
-                    *entry.entry(f | add).or_default() += count;
-                }
-            }
-        }
+        // Every route from the schedule, counted by the outcomes it takes, and the steps no route
+        // goes around.
+        let routes = Routes::from(plan, start).expect("the schedule is a step of the plan");
         // A window waits for its challenge and a quorum counts its attestation. On a route that
         // does not pass the step they name, there is nothing to wait for or to count.
         for (i, n) in plan.nodes.iter().enumerate() {
@@ -1124,7 +1105,8 @@ pub fn validate(plan: &Plan) -> Report {
                 NodeSpec::Quorum { attestation, .. } => ("attestation", attestation),
                 _ => continue,
             };
-            if plan.node(named).is_some() && reaches_without(plan, start, &n.id, Some(named)) {
+            let reached = !routes.outcomes(&n.id).is_empty();
+            if plan.node(named).is_some() && reached && !routes.all_pass(named, &n.id) {
                 warnings.push(issue(
                     "reference_not_passed",
                     format!("nodes[{i}].spec.{field}"),
@@ -1133,7 +1115,8 @@ pub fn validate(plan: &Plan) -> Report {
             }
         }
         for n in &plan.nodes {
-            if !flags.contains_key(n.id.as_str()) {
+            let here = routes.outcomes(&n.id);
+            if here.is_empty() {
                 inferred.unreachable.push(n.id.clone());
                 warnings.push(issue(
                     "unreachable",
@@ -1142,16 +1125,14 @@ pub fn validate(plan: &Plan) -> Report {
                 ));
             }
             if let NodeSpec::Action { effect, .. } = &n.spec {
-                if let Some(fs) = flags.get(n.id.as_str()) {
-                    // Each refusal once per action, so a class boundary is never hidden behind
-                    // another refusal of the same node.
-                    let mut refused = BTreeSet::new();
-                    for (f, count) in fs {
-                        inferred.action_paths += count;
-                        if let Some((code, message)) = path_refusal(effect, *f) {
-                            if refused.insert(code) {
-                                errors.push(issue(code, format!("nodes.{}", n.id), message));
-                            }
+                // Each refusal once per action, so a class boundary is never hidden behind
+                // another refusal of the same node.
+                let mut refused = BTreeSet::new();
+                for (flags, count) in here {
+                    inferred.action_paths += count;
+                    if let Some((code, message)) = path_refusal(effect, *flags) {
+                        if refused.insert(code) {
+                            errors.push(issue(code, format!("nodes.{}", n.id), message));
                         }
                     }
                 }
@@ -1213,13 +1194,13 @@ pub fn validate(plan: &Plan) -> Report {
 }
 
 /// Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may
-/// not. Flags: 1 window→elapsed, 2 quorum→met, 4 an unknown edge, 8 window→sos.
+/// not. The flags are those of [`passes`].
 pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)> {
     let (elapsed, met, unknown, sos) = (
-        flags & 1 != 0,
-        flags & 2 != 0,
-        flags & 4 != 0,
-        flags & 8 != 0,
+        flags & passes::ELAPSED != 0,
+        flags & passes::MET != 0,
+        flags & passes::UNKNOWN != 0,
+        flags & passes::SOS != 0,
     );
     match effect {
         Effect::SafetyNotice {

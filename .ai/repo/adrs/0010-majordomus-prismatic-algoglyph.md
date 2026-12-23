@@ -25,8 +25,11 @@ exactly as it is.
 
 | Component | Source, revision, licence | How it is used | State |
 |---|---|---|---|
-| AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `bc0e3f06808d50fde423e8cbd1f7764503b0ffb8`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
+| AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `47d0821a8512979654ad9cbea0048165a39890a4`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
 | AlgoGlyph `algoglyph-kernels` (`workflow::search`) | the same dependency and revision | Dijkstra's algorithm finds the least time from a due check-in to each action: `inferred.soonest`, one sentence with its route in the editor and in `grand-finale describe` (I0225) | implemented |
+| AlgoGlyph `algoglyph-kernels` (`path-labels`, `dominators`) | the same dependency and revision | invariant S1 reads the routes to each action counted by their outcomes; `reference_not_passed` asks whether every route passes a step (`gf_model::passes`, I0228) | implemented |
+| AlgoGlyph `algoglyph-kernels` (`one-euro`, `geo`) | the same dependency and revision | Safety Sessions: smoothed fixes and the signed margin to a geofence (I0128, I0228) | implemented |
+| AlgoGlyph `algoglyph-kernels` (`civil`, `cover`) | the same dependency and revision | the calendar of strict UTC instants; the online cover of a window by health reports (I0228) | implemented |
 | AlgoGlyph's MCP server (`algoglyph_graph_dijkstra`) | github.com/korczis/algoglyph, capability `algoglyph.graph.dijkstra` v1, MIT | optional, on the client's side: `validate_plan` gives the question as `second_opinion` (I0227) | implemented |
 | AlgoGlyph WASM pattern | same repository | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen | implemented (pattern, no code copied) |
 | Majordomus | github.com/korczis/prismatic-majordomus, MIT | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process) |
@@ -61,8 +64,15 @@ implemented here: a missing one is added to AlgoGlyph, whole, and used from ther
 contract's types and reads the kernel `geo`, and the results are the same to the last bit. The two
 walks over a plan's graph in the validator ask the Dijkstra kernel.
 
-The next use starts when the one before it is live and a reader or a peer asks for more:
-breadth-first search for the steps no effect can happen without. Two uses were
+**Moved there (I0228, 2026-12-23).** The owner's order is that no general algorithm is written here
+(rule `project.algorithms-live-in-algoglyph`). The last two in the validator, the count of routes by
+outcome and the walk around a step, became the packages `dag-path-labels` and `dominator-tree`. A
+count of routes now stops at 2^53 - 1 instead of overflowing; no recorded trace changed.
+
+**Judged there (I0485).** The pages workflow hands Grand Finale's answers on every fixture to the
+packages' own oracles at the pinned revision and refuses a disagreement.
+
+Two uses were
 refused: a Bayesian belief that a person is gone, because silence is unknown and never a
 probability (`project.silence-is-not-death`), and a kernel for graph layout, which ELK does.
 

@@ -353,6 +353,10 @@ path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
 
 [[extra.groups.terms.uses]]
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+
+[[extra.groups.terms.uses]]
 path = "en/faq/"
 title = "FAQ"
 
@@ -749,6 +753,10 @@ title = "Distributed coordination: what is simulated and what is a design"
 [[extra.groups.terms.uses]]
 path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
+
+[[extra.groups.terms.uses]]
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 
 [[extra.groups.terms.uses]]
 path = "en/faq/"
@@ -1713,6 +1721,10 @@ path = "en/rules/authorized-revision/"
 title = "Only an authorized plan revision runs"
 
 [[extra.groups.terms.uses]]
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+
+[[extra.groups.terms.uses]]
 path = "en/faq/"
 title = "FAQ"
 
@@ -2351,6 +2363,10 @@ other = "zdraví kanálu"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.groups.terms.uses]]
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 
 [[extra.groups.terms]]
 definition = "The step from the principal's silence to asking the registered friends."

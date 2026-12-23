@@ -8,18 +8,14 @@ use crate::plan::Plan;
 use algoglyph_kernels::workflow::digraph::{Digraph, EdgeIn, TypedGraph};
 use algoglyph_kernels::workflow::search::search;
 
-/// Whether a route leads from `start` to `goal` that does not pass `skipped`. A step leads to
-/// itself.
-pub fn reaches_without(plan: &Plan, start: &str, goal: &str, skipped: Option<&str>) -> bool {
-    if [start, goal].contains(&skipped.unwrap_or_default()) {
-        return false;
-    }
+/// Whether a route leads from `start` to `goal`. A step leads to itself.
+pub fn reaches(plan: &Plan, start: &str, goal: &str) -> bool {
     if start == goal {
         return true;
     }
     let name = |id: &str| {
         let at = plan.nodes.iter().position(|n| n.id == id)?;
-        (Some(id) != skipped).then(|| at.to_string())
+        Some(at.to_string())
     };
     let edges: Vec<EdgeIn> = plan
         .edges
@@ -49,5 +45,5 @@ pub fn leads(plan: &Plan, node: &str, on: &str, goal: &str) -> bool {
     plan.edges
         .iter()
         .filter(|e| e.from == node && e.on == on)
-        .any(|e| reaches_without(plan, &e.to, goal, None))
+        .any(|e| reaches(plan, &e.to, goal))
 }

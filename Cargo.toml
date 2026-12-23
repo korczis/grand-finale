@@ -18,8 +18,9 @@ gf-connect = { path = "crates/gf-connect" }
 gf-wasm = { path = "crates/gf-wasm" }
 # AlgoGlyph (MIT, github.com/korczis/algoglyph): Kahn's topological order for the plan DAG, the
 # One Euro filter that smooths Safety Sessions position fixes (ADR 0015), the geofence margin, the
-# civil calendar of strict UTC instants and the online interval cover of an answer window.
-algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "47d0821a8512979654ad9cbea0048165a39890a4", default-features = false, features = ["workflow", "one-euro", "geo", "civil", "cover"] }
+# civil calendar of strict UTC instants, the online interval cover of an answer window, and the
+# routes of a plan counted by their outcomes with the steps none goes around (invariant S1).
+algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "47d0821a8512979654ad9cbea0048165a39890a4", default-features = false, features = ["workflow", "one-euro", "geo", "civil", "cover", "path-labels", "dominators"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
 sha2 = "0.10.9"
