@@ -44,7 +44,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'scripts/algoglyph-lab.mjs') }}
 
       - uses: actions/setup-node@v4
         with:
@@ -191,7 +191,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'scripts/algoglyph-lab.mjs') }}
 
       - uses: actions/setup-node@v4
         with:
@@ -219,7 +219,7 @@ jobs:
             echo "attempt $i: served '${served}', want $GITHUB_SHA"; sleep 10
           done
           [ "$served" = "$GITHUB_SHA" ] || { echo "::error::production does not serve $GITHUB_SHA"; exit 1; }
-          for p in "" en/ 404.html sitemap.xml robots.txt llms.txt search_index.cs.json search_index.en.json sim/plan.json wasm/gf_wasm.wasm; do
+          for p in "" en/ 404.html sitemap.xml robots.txt llms.txt search_index.cs.json search_index.en.json sim/plan.json wasm/gf_wasm.wasm wasm/algoglyph_lab.wasm; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "${URL}${p}")"
             echo "${code} ${URL}${p}"
             case "$p" in 404.html) ;; *) [ "$code" = 200 ] || exit 1 ;; esac

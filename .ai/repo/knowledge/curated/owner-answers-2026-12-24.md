@@ -16,8 +16,9 @@ provenance:
 
 # Owner answers of 2026-12-24
 
-Asked together through the question dialog in session ddb8da0c-8ee5-4bef-8e33-80e82dbf312f. The
-questions and the answers are quoted verbatim; both were read shortly before 2026-12-24T00:08Z.
+Asked through the question dialog in session ddb8da0c-8ee5-4bef-8e33-80e82dbf312f. The first two
+questions and answers are quoted verbatim and were read shortly before 2026-12-24T00:08Z; of the
+later ones the answers are verbatim and the questions are told.
 
 ## Cloudflare Web Analytics on ifever.dev (I0495)
 
@@ -43,3 +44,17 @@ questions and the answers are quoted verbatim; both were read shortly before 202
 - The option named its cost: no independent review, and a red production check while Cloudflare adds
   its script.
 - Consequence: #180 merged at its checked head `328cf08f` as `ec109dbb`; production served it.
+
+## Later the same day: #181 and the beacon that stayed
+
+- About 02:3xZ, whether to merge #181 (I0500): "Sloučit a nasadit (Recommended)". Merged as
+  `cf34e170`; production served it.
+- At the same time, whether Cloudflare's setting really reads Disable: "Je tam Disable
+  (Recommended)". The production check still met the beacon on `/`, `/en/` and a rule page at 03:13Z
+  and 03:15Z (pages run 51494038843).
+- About 11:03Z, whether a Configuration Rule that disables Real User Monitoring for all incoming
+  requests is deployed: "Pravidlo je nasazené (Recommended)". The check at 11:05Z still met the
+  beacon from a hosted runner in another region; from this machine it is not served.
+- About 11:06Z, how to go on: "Podívej se sám v Chromu (Recommended)": look at the settings in the
+  owner's signed-in Chrome and turn off only the measuring for ifever.dev. Not done yet: the browser
+  extension was not connected.

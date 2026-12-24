@@ -20,6 +20,37 @@ document.addEventListener('alpine:init', () => {
     },
   }));
 
+  // Under a checked plan: the same questions put to AlgoGlyph's server, when the reader asks. A new
+  // result forgets the old opinion, and an answer that comes late for an old result is dropped.
+  window.Alpine.data('gfOpinion', () => ({
+    rows: null,
+    asking: false,
+    problem: '',
+    init() {
+      this.$watch('result', () => { this.rows = null; this.problem = ''; });
+    },
+    get askable() {
+      return Boolean(this.result?.routes?.effects.length || this.result?.soonest?.length);
+    },
+    get verdict() {
+      return this.rows && (this.rows.every((r) => r.agrees) ? 'agrees' : 'disagrees');
+    },
+    async ask() {
+      const report = this.result;
+      this.asking = true;
+      this.problem = '';
+      let rows = null;
+      let problem = '';
+      try {
+        rows = await (await load()).secondOpinion(JSON.parse(JSON.stringify(report)));
+      } catch (e) {
+        problem = e.message;
+      }
+      if (this.result === report) Object.assign(this, { rows, problem });
+      this.asking = false;
+    },
+  }));
+
   window.Alpine.data('gfTool', (name, types, example) => ({
     name,
     values: {},

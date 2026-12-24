@@ -87,6 +87,19 @@
           {%- if t.name == "validate_plan" %}
           <p class="mt-2 text-base text-heading" data-verdict x-text="result?.ok ? '✓ {{ w.valid }}' : '✕ {{ w.invalid }}'"></p>
           <ul class="mt-2 space-y-2"><template x-for="(i, n) in issues" :key="n"><li class="gf-card text-base text-body" data-issue><code class="font-semibold text-heading" x-text="i.code"></code> <span x-text="i.path"></span>: <span x-text="i.message"></span></li></template></ul>
+          <div x-data="gfOpinion" x-show="askable" class="mt-4 border-t border-default pt-4" data-opinion :data-verdict="verdict">
+            <h5 class="text-base font-semibold text-heading">{{ w.opinion }}</h5>
+            <p class="mt-1 text-base text-body">{{ w.opinion_text }}</p>
+            <p class="mt-3"><button type="button" :disabled="asking" @click="ask()" data-ask class="{{ button }} disabled:opacity-50"><span x-show="!asking">{{ w.opinion_ask }}</span><span x-cloak x-show="asking">{{ w.opinion_asking }}</span></button></p>
+            <p x-cloak x-show="problem" class="gf-card mt-3 border-danger-subtle bg-danger-soft text-base text-heading" data-opinion-error><span class="font-semibold">{{ w.opinion_failed }}</span> <span x-text="problem"></span></p>
+            <div x-cloak x-show="rows">
+              <p class="mt-3 text-base font-semibold text-heading"><span x-show="verdict === 'agrees'">✓ {{ w.opinion_agrees }}</span><span x-show="verdict === 'disagrees'">✕ {{ w.opinion_disagrees }}</span></p>
+              <ul class="mt-2 grid gap-2 md:grid-cols-2"><template x-for="r in rows ?? []" :key="r.claim + r.action"><li class="gf-card text-base text-body" :data-claim="r.claim" :data-agrees="String(r.agrees)"><span x-text="r.agrees ? '✓' : '✕'"></span> <code class="font-semibold text-heading" x-text="r.action"></code>:
+                <span x-show="r.claim === 'routes' && r.theirs">{{ w.opinion_safe }}</span><span x-show="r.claim === 'routes' && !r.theirs">{{ w.opinion_unsafe }}</span>
+                <span x-show="r.claim === 'soonest'">{{ w.opinion_soonest }} <span x-text="r.agrees ? r.least : `${r.theirs} s`"></span><span x-show="!r.agrees">, {{ w.opinion_engine }} <span x-text="`${r.ours} s`"></span></span></span></li></template></ul>
+            </div>
+            <p class="mt-3 flex flex-wrap gap-x-4"><a href="https://korczis.github.io/algoglyph/#/p/dag-path-labels" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ w.opinion_routes_link }}</a><a href="https://korczis.github.io/algoglyph/#/p/dijkstra" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ w.opinion_time_link }}</a></p>
+          </div>
           {%- elif t.name == "simulate_scenario" %}
           <p class="mt-2 text-base text-heading"><span class="font-semibold" x-text="{{ ex.states | json_encode() }}[result?.state]" data-state></span></p>
           <p class="mt-2 text-base text-body" :data-digest="digest"><span x-show="digest === 'same'">✓ {{ w.same }}</span><span x-show="digest === 'partial'">{{ w.partial }}</span><span x-show="digest === 'differs'">✕ {{ w.differs }}</span> <code class="break-all" x-text="result?.trace_digest" data-trace-digest></code></p>

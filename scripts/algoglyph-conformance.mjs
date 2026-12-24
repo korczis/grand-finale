@@ -20,21 +20,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { parse } from 'smol-toml';
 import { toolbox } from '../site/static/js/gf-tools.js';
+import { seconds } from '../site/static/js/gf-second-opinion.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
 import { PLAN_PROBES, SESSION_PROBES, judged, refusals } from './algoglyph-probes.mjs';
 
-export { judged, refusals };
+export { judged, refusals, seconds };
 export const SCHEMA = 'grand-finale.algorithm-conformance/v1';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const UNIT = { d: 86400, h: 3600, m: 60, s: 1 };
 const CERTIFIED = 'certified-by-potentials';
-
-/** A span as the report writes it ("9d", "1h30m", "1d 2h", "0m") in seconds. */
-export function seconds(span) {
-  if (!/^(\d+[dhms] ?)*\d+[dhms]$/.test(String(span))) throw new Error(`"${span}" is not a span`);
-  return [...String(span).matchAll(/(\d+)([dhms])/g)]
-    .reduce((sum, [, n, u]) => sum + Number(n) * UNIT[u], 0);
-}
 
 /** The AlgoGlyph revision Cargo.toml pins: the 40 hex digits after the repository's `rev`. */
 export function pinnedRevision(cargoToml) {
