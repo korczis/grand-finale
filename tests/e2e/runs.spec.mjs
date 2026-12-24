@@ -96,6 +96,38 @@ for (const url of SIMULATIONS) {
   });
 }
 
+// The toolbar of a wide player lies over the drawing's corner. A short run lies left to right and
+// filled the width, so its first card stood under the buttons (/simulace/vypadek-kontaktu/, I0504).
+// Every page with such a player is looked at, because the same run is drawn in a narrower box in a
+// lesson than in its simulation. 1280 px is the narrowest width the toolbar lies over.
+const PLAYERS = sitemapUrls().filter((url) => siteText(`${name(url)}index.html`).includes('xl:absolute xl:start-2'));
+const uncovered = (page) => page.evaluate(() => {
+  const fig = [...document.querySelectorAll('[data-graph]')].find((f) => f.offsetParent);
+  const g = fig?.querySelector('[data-graph-canvas]').__gf;
+  if (g?.state !== 'ready' || !fig.dataset.dir) return 'not drawn';
+  const at = fig.querySelector('[data-graph-canvas]').getBoundingClientRect();
+  const buttons = [...fig.querySelectorAll('[role=toolbar] button')].map((b) => b.getBoundingClientRect());
+  if (!buttons.length || buttons.some((b) => !b.width)) return 'no toolbar';
+  const covered = g.cy.nodes('.node').filter((n) => {
+    const b = n.renderedBoundingBox();
+    return buttons.some((t) => at.left + b.x1 < t.right && at.left + b.x2 > t.left && at.top + b.y1 < t.bottom && at.top + b.y2 > t.top);
+  });
+  return { covered: covered.map((n) => n.id()), reads: g.cy.zoom() >= 0.72 };
+});
+test('every player is walked for its toolbar', () => {
+  expect(PLAYERS.map(name)).toEqual(expect.arrayContaining([...SIMULATIONS.map(name), 'akademie/ticho-a-nejistota/']));
+});
+for (const url of PLAYERS) {
+  test(`${name(url)} keeps every card clear of the toolbar`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    // A scenario shows its player in the flow view; any other page shows it at once.
+    await page.goto(`${url}?view=flow`);
+    await page.locator('[data-graph]:visible').first().scrollIntoViewIfNeeded();
+    await expect.poll(() => uncovered(page)).toEqual({ covered: [], reads: true });
+  });
+}
+
 test('on a phone the step asked for is on the screen, above the controls', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });

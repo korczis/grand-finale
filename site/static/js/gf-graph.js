@@ -458,7 +458,14 @@
           if (run !== this.seq) return;
           this.behind = false;
           if (this.state !== 'ready') this.ro.observe(this.$refs.canvas);
+          const first = this.state !== 'ready';
           this.state = 'ready';
+          if (first) {
+            // The toolbar is shown only now, so only now is it known what it would cover.
+            await this.$nextTick();
+            if (run !== this.seq) return;
+            this.fit();
+          }
           this.reveal();
         } catch (e) {
           this.behind = this.state === 'ready';
@@ -512,7 +519,6 @@
         this.flag(this.found);
         if (this.wiring) this.offer();
         this.fig.dataset.dir = dir;
-        this.fig.dataset.scale = this.cy.zoom().toFixed(2);
       },
       /** The height left for the canvas once its player (or the figure itself) stands right under
        * the site's bar, where a deep link and every step bring the page. */
@@ -540,9 +546,25 @@
         } else {
           this.cy.fit(undefined, pad);
           if (this.cy.zoom() > 1 && !this.full) this.cy.zoom(1) && this.cy.center();
+          const side = this.under();
+          if (side) {
+            const room = w - side;
+            const beside = Math.min(1, (room - 2 * pad) / bb.w, (this.cy.height() - 2 * pad) / bb.h);
+            this.cy.zoom(beside);
+            this.cy.pan({ x: side + (room - bb.w * beside) / 2 - bb.x1 * beside, y: (this.cy.height() - bb.h * beside) / 2 - bb.y1 * beside });
+          }
         }
+        this.fig.dataset.scale = this.cy.zoom().toFixed(2);
         this.home = this.cy.zoom();
         this.cy.minZoom(this.home / 2);
+      },
+      /** The right edge of the toolbar, from the canvas's left, where a wide player's toolbar lies
+       * over a node; 0 when every node is clear of it. */
+      under() {
+        const at = this.$refs.canvas.getBoundingClientRect();
+        const bar = this.fig.querySelector('[role=toolbar]').getBoundingClientRect();
+        const covers = (b) => bar.width > 0 && at.left + b.x1 < bar.right && at.left + b.x2 > bar.left && at.top + b.y1 < bar.bottom && at.top + b.y2 > bar.top;
+        return this.cy.nodes('.node').some((n) => covers(n.renderedBoundingBox())) ? bar.right - at.left : 0;
       },
       zoom(f, at) {
         const r = this.$refs.canvas.getBoundingClientRect();
