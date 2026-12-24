@@ -35,7 +35,10 @@ can have the bound found again by another implementation. It hands over invarian
 the plan's routes as a question for `algoglyph_dag-path-labels`, and for each effect the labels a route to it
 may have. An unsafe plan gets its question too, so a refusal can be checked as well. No general algorithm is written in this repository (rule `project.algorithms-live-in-algoglyph`): a missing one
 is added to AlgoGlyph first, with its Lean proof, reference cases, contract, tests and texts, and
-a test refuses a package that lacks a part at the pinned revision. The CI refuses a `Cargo.lock` that names a
+a test refuses a package that lacks a part at the pinned revision. Every use is judged on every build by its
+package's own oracle (`scripts/algoglyph-conformance.mjs`): where no report names the answer, the engine is
+asked, for example, to replay health reports with a gap or a jittery walk past a geofence, and its trace is
+compared with what the oracle says. A use nobody judges fails the tests. The CI refuses a `Cargo.lock` that names a
 source other than crates.io and this AlgoGlyph repository.
 
 ## Majordomus

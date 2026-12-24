@@ -1,0 +1,29 @@
+id: I0500
+milestone: M015
+title: "Every use of an AlgoGlyph algorithm is judged, none is left unread"
+slug: algoglyph-every-node-judged
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The seven uses whose answers stand in no report (the calendar, the coverage of a window, smoothing, distance, side, the domain of the geometry, whether one step leads to another) are asked through the engine's own operations and judged by AlgoGlyph's oracles, and a use without an adapter fails the tests."
+why: "The owner, 2026-12-18 and again 2026-12-23 and 2026-12-24: AlgoGlyph 'ruznymi zpusoby (optional, various channels, tech demo, ale udrzitelne a pokud se osvedci tak rozsirovane ...)'. After I0485 and I0499, 32 of 80 rows still read not_run because nobody read those answers, although each package has an oracle at the pinned revision. An algorithm that nobody checks in use is only assumed to be used right."
+scope:
+  - "scripts/algoglyph-probes.mjs"
+  - "scripts/algoglyph-conformance.mjs"
+  - "scripts/algoglyph-conformance.test.mjs"
+  - "package.json"
+  - ".ai/repo/rules/project/algorithms-live-in-algoglyph.v1.md"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+depends_on: [I0485, I0499]
+acceptance_criteria:
+  - "No row reads not_run: each agrees, or says why the fixture asks that use nothing"
+  - "Each probe refuses an answer corrupted on purpose, and a probe that could prove nothing says so"
+  - "What judges is AlgoGlyph's contract module; no algorithm is written here a second time"
+  - "A new use of an algorithm without an adapter fails npm run test:algoglyph-conformance"
+validation:
+  - "npm run test:algoglyph-conformance"
+evidence_required:
+  - "a green pages run on main whose algoglyph-conformance artifact holds no not_run and no disagreement"
+created_at: 2026-12-24
+updated_at: 2026-12-24

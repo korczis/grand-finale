@@ -76,7 +76,10 @@ outcome and the walk around a step, became the packages `dag-path-labels` and `d
 count of routes now stops at 2^53 - 1 instead of overflowing; no recorded trace changed.
 
 **Judged there (I0485).** The pages workflow hands Grand Finale's answers on every fixture to the
-packages' own oracles at the pinned revision and refuses a disagreement.
+packages' own oracles at the pinned revision and refuses a disagreement. Where no report names an
+answer (the calendar, coverage, smoothing, the geometry, whether a step leads to another), the
+engine is asked questions made from the fixture and its trace is read (I0500), so no use is left
+unjudged.
 
 Two uses were
 refused: a Bayesian belief that a person is gone, because silence is unknown and never a

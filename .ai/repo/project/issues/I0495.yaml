@@ -10,6 +10,8 @@ why: "On 2026-12-19 the pages run 50504318065 deployed fae0009a to ifever.dev, a
 scope:
   - "scripts/csp.mjs"
   - "scripts/csp.test.mjs"
+  - "scripts/served-scripts.mjs"
+  - "scripts/served-scripts.test.mjs"
   - "scripts/site-build.mjs"
   - ".github/workflows/pages.yml"
   - "tests/e2e/csp.spec.mjs"
@@ -19,10 +21,11 @@ acceptance_criteria:
   - "Every page under site/public carries a Content-Security-Policy right after <meta charset>, naming no origin but the site's own, with one sha256 per inline script derived from the built page (scripts/csp.mjs, every line tested by scripts/csp.test.mjs)"
   - "node scripts/site-build.mjs refuses a page whose policy is missing, late or stale (scripts/csp.mjs --check)"
   - "tests/e2e/csp.spec.mjs serves pages with Cloudflare's beacon and an inline request added, from the build and in the production check from production, and no request leaves the site; the full end-to-end suite passes under the policy with no console error"
+  - "The production check names a script from another origin before the suite starts (scripts/served-scripts.mjs)"
   - "The owner has turned off Web Analytics' automatic setup for ifever.dev, and the trunk's production check passes"
 validation:
   - "node --test scripts/csp.test.mjs, node scripts/site-build.mjs, npm run test:e2e"
 evidence_required:
   - "the merged commit, https://ifever.dev/build.json serving it, a served page carrying the policy, and the Verify production job of that run green"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: "2026-12-24"

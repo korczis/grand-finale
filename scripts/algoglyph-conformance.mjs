@@ -21,7 +21,9 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import { parse } from 'smol-toml';
 import { toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
+import { PLAN_PROBES, SESSION_PROBES, judged, refusals } from './algoglyph-probes.mjs';
 
+export { judged, refusals };
 export const SCHEMA = 'grand-finale.algorithm-conformance/v1';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UNIT = { d: 86400, h: 3600, m: 60, s: 1 };
@@ -121,23 +123,9 @@ function unasked(q, capabilities) {
   return `${q.tool} refuses the arguments: ${why}`;
 }
 
-/** What the oracle's own preconditions say against a question; empty when it may be asked. */
-export const refusals = (oracle, input) => Object.entries(oracle.VALIDATORS ?? {})
-  .map(([id, v]) => [id, v.check(input)]).filter(([, m]) => m)
-  .map(([id, m]) => `the question breaks the precondition ${id}: ${m}`);
-
-/**
- * The failures of one property on one question. A question the oracle's own preconditions refuse
- * is the adapter's fault and is said as such, never judged.
- */
-export function judged(oracle, property, input, answer) {
-  const p = oracle.PROPERTIES?.[property];
-  if (!p) return [`the oracle has no property ${property}`];
-  const refused = refusals(oracle, input);
-  if (refused.length) return refused;
-  const m = p.check(input, answer);
-  return m ? [`${property}: ${m}`] : [];
-}
+/** Every adapter of `probes` with what it is asked with. */
+const over = (probes, how) => Object.fromEntries(Object.entries(probes)
+  .map(([id, probe]) => [id, { ...how, ...probe }]));
 
 /**
  * How each node's answer is read and which property judges it. A node without an adapter reads
@@ -249,12 +237,6 @@ export const ADAPTERS = {
       return { checks, failures };
     },
   },
-  // Whether one step leads to another is asked inside the validator (validate.rs), and the report
-  // names none of its answers: there is nothing outside the engine to judge until it does.
-  routes: {
-    fixtures: plans,
-    unjudged: 'the validator asks it inside validate.rs and its report names none of the answers',
-  },
   // The question validate_plan hands a client to ask AlgoGlyph's own server: a tool the pinned
   // revision serves, arguments its input schema accepts, and a question to which Grand Finale's
   // own answer is the one the certificate accepts.
@@ -310,6 +292,10 @@ export const ADAPTERS = {
       return { checks: 2 + effects.length, failures };
     },
   },
+  // The uses whose answers stand in no report: the engine is asked questions made from the fixture
+  // and its trace is read (algoglyph-probes.mjs, I0500).
+  ...over(PLAN_PROBES, { fixtures: plans }),
+  ...over(SESSION_PROBES, { fixtures: sessions, session: true }),
 };
 
 /** The fixtures a node is judged on: its adapter's, or the kind its source reads. */
@@ -367,25 +353,26 @@ export async function conformance({ root = ROOT, algoglyph, engine, registry }) 
       const notRun = (why) => rows.push({ ...row, verdict: 'not_run', checks: 0, failures: [why] });
       if (!oracle) {
         notRun(`AlgoGlyph ${revision.slice(0, 8)} has no oracle for ${node.algorithm}`);
-      } else if (adapter?.unjudged) {
-        notRun(adapter.unjudged);
       } else if (!adapter) {
         notRun(`no adapter reads node ${node.id}'s answer yet (scripts/algoglyph-conformance.mjs)`);
       } else {
-        const plan = JSON.parse(read(fixture));
-        const report = engine({ op: 'validate', plan });
+        const asked = JSON.parse(read(fixture));
+        const about = adapter.session ? { session: asked } : { plan: asked };
+        const report = engine({ op: adapter.session ? 'safety_validate' : 'validate', ...about });
         if (!report.ok) {
-          const codes = report.errors.map((e) => e.code).join(', ');
+          const codes = (report.errors ?? report.problems).map((e) => e.code).join(', ');
           notRun(`the validator refuses the fixture: ${codes}`);
           continue;
         }
         let result;
         try {
-          result = await adapter.judge({ plan, report, oracle, tools, capabilities });
+          result = await adapter.judge({
+            ...about, report, oracle, oracles, tools, capabilities, engine, seconds,
+          });
         } catch (e) {
           result = { checks: 0, failures: [`the adapter could not read the answer: ${e.message}`] };
         }
-        rows.push({ ...row, ...verdictOf(result, adapter.asks(plan)) });
+        rows.push({ ...row, ...verdictOf(result, adapter.asks(asked)) });
       }
     }
   }
