@@ -32,6 +32,7 @@ exactly as it is.
 | AlgoGlyph `algoglyph-kernels` (`civil`, `cover`) | the same dependency and revision | the calendar of strict UTC instants; the online cover of a window by health reports (I0228) | implemented |
 | AlgoGlyph's MCP server (`algoglyph_graph_dijkstra`) | github.com/korczis/algoglyph, capability `algoglyph.graph.dijkstra` v1, MIT | optional, on the client's side: `validate_plan` gives the question as `second_opinion` (I0227) | implemented |
 | AlgoGlyph's MCP server (`algoglyph_dag-path-labels`) | the same server, capability `algoglyph.dag-path-labels` v1, MIT | optional, on the client's side: `validate_plan` gives the routes invariant S1 is decided on as `routes.second_opinion` (I0499) | implemented |
+| AlgoGlyph's server as a module (`algoglyph-lab`) | the same repository and revision, MIT | optional, in the reader's browser: answers both questions on the API page, built and served by this site (I0501) | implemented |
 | AlgoGlyph WASM pattern | same repository | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen | implemented (pattern, no code copied) |
 | Majordomus | github.com/korczis/prismatic-majordomus, MIT | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process) |
 | Majordomus as a consumer of Grand Finale traces | — | Grand Finale's trace and evidence log as an evidence source for Majordomus | design |
@@ -80,6 +81,17 @@ packages' own oracles at the pinned revision and refuses a disagreement. Where n
 answer (the calendar, coverage, smoothing, the geometry, whether a step leads to another), the
 engine is asked questions made from the fixture and its trace is read (I0500), so no use is left
 unjudged.
+
+**Asked in the page (I0501, 2026-12-24).** A question in JSON helps a client that has AlgoGlyph's
+server connected, and nobody else. The site therefore builds that server (`algoglyph-lab`) from the
+pinned sources and serves the module itself. Under a checked plan on the API page a reader may have
+both questions answered in the browser. The module (about 1.6 MB compressed) loads only then, and
+the plan is sent nowhere. The engine marks the edges and says which marks an effect allows;
+AlgoGlyph's Rhai package, a second implementation, counts the routes again. So it can find a miscount
+or a loop, not a wrong mark or a wrong rule. The least time comes from the engine's own graph and the
+kernel it uses, so that row shows only that the figure arrived whole. The page says both, and a claim
+that was not compared is never shown as agreement. The engine's result stands either way. To take it out, remove
+`scripts/algoglyph-lab.mjs`, `gf-second-opinion.js` and the block in `gf/api.html`.
 
 Two uses were
 refused: a Bayesian belief that a person is gone, because silence is unknown and never a

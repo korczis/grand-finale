@@ -29,6 +29,15 @@ const engine = () => once('engine', async () => engineFrom(await load('wasm/gf_w
 export const tools = (surface) => once(`tools:${surface}`, async () => toolbox({ registry: await read(`api/v1/${lang}/tools.json`), read, engine, surface }));
 export const sample = () => read('sim/plan.json');
 
+// A second opinion on a report of validate_plan, by AlgoGlyph's own server run here (I0501).
+const second = () => once('second', () => import('./gf-second-opinion.js'));
+const algoglyph = () => once('algoglyph', async () => (await second()).serverFrom(await load('wasm/algoglyph_lab.wasm', 'arrayBuffer')));
+export async function secondOpinion(report) {
+  const { compare, verdictOf } = await second();
+  const rows = compare(report, await algoglyph());
+  return { rows, verdict: verdictOf(rows) };
+}
+
 // How many tools the browser took, or null where it has no WebMCP.
 export const offer = () => once('offer', async () => {
   const manager = window.toolManager;

@@ -28,7 +28,9 @@ implementation, a proof, a page where a reader can run it and one place to repai
 # Required behaviour
 
 1. **Taken, not written.** A kernel is compiled from the one pinned revision, with only the feature
-   it needs. Nothing is loaded from AlgoGlyph at run time.
+   it needs. Nothing is loaded from AlgoGlyph at run time. AlgoGlyph's whole server, built from the
+   same revision and served by this site, may compare a result when a reader asks (I0501); it
+   decides nothing.
 2. **Added there first.** A missing algorithm, parameter or proof is a change in AlgoGlyph. The pin
    moves here only to a revision that is on its main branch.
 3. **The protocol stays here.** What counts as evidence, when silence counts, which route is safe and

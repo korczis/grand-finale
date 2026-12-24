@@ -20,6 +20,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 |---|---|
 | [algoglyph-conformance.mjs](algoglyph-conformance.mjs) | Grand Finale's answers judged by AlgoGlyph's own oracles (I0485). |
 | [algoglyph-conformance.test.mjs](algoglyph-conformance.test.mjs) | The AlgoGlyph conformance step (I0485): its parsing, every verdict a row can carry, and the command line, on the built engine and tool registry. |
+| [algoglyph-lab.mjs](algoglyph-lab.mjs) | AlgoGlyph's own server, built for the browser (I0501): the module that answers the MCP tools `algoglyph_*`, compiled from the sources cargo already holds at the revision Cargo.toml pins, with AlgoGlyph's lockfile and the flags of its scripts/wasm.sh. |
+| [algoglyph-lab.test.mjs](algoglyph-lab.test.mjs) | AlgoGlyph's server as the site ships it (I0501): built from the pinned sources, it gives the very answers AlgoGlyph's published server gave, agrees with the engine on every plan we ship, and the comparison names a difference. |
 | [algoglyph-probes.mjs](algoglyph-probes.mjs) | The AlgoGlyph uses whose answers stand in no report (I0500). |
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |

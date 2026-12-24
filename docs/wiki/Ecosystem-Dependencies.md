@@ -16,6 +16,7 @@ in Mechanisms and principles.
 | AlgoGlyph `algoglyph-kernels` (`path-labels`, `dominators`) | the routes to each action counted by their outcomes (invariant S1), and the steps no route goes around | implemented |
 | AlgoGlyph `algoglyph-kernels` (`one-euro`, `geo`) | Safety Sessions: smoothed fixes and the signed margin to a geofence | implemented |
 | AlgoGlyph `algoglyph-kernels` (`civil`, `cover`) | the calendar of strict UTC instants, and the cover of a window by health reports | implemented |
+| AlgoGlyph `algoglyph-lab` | its MCP server as a WebAssembly module, built from the pinned sources by `scripts/algoglyph-lab.mjs`; on the API page a reader may have a plan's safety and least time checked by it in the browser | implemented |
 | AlgoGlyph WASM pattern | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen; the pattern, no code copied | implemented |
 | Majordomus | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process, on `main`) |
 | Majordomus as a consumer of Grand Finale traces | the trace and evidence log as an evidence source for Majordomus | proposed |

@@ -1,0 +1,39 @@
+id: I0501
+milestone: M015
+title: "A reader has a plan checked by AlgoGlyph in the browser, when they ask"
+slug: algoglyph-in-the-browser
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Under a plan checked on the API page, one button puts validate_plan's two questions to AlgoGlyph's own server, built from the pinned sources and run in the page, and shows for each effect whether it agrees with the engine or was not compared."
+why: "The owner, 2026-12-18 and three times on 2026-12-23 and 2026-12-24: AlgoGlyph 'ruznymi zpusoby (optional, various channels, tech demo, ale udrzitelne a pokud se osvedci tak rozsirovane ...)'. I0227 and I0499 gave the questions to clients that have AlgoGlyph's server connected; a reader saw them only as JSON."
+scope:
+  - "scripts/algoglyph-lab.mjs"
+  - "scripts/algoglyph-lab.test.mjs"
+  - "scripts/algoglyph-conformance.mjs"
+  - "scripts/site-build.mjs"
+  - "site/static/js/gf-second-opinion.js"
+  - "site/static/js/gf-webmcp.js"
+  - "site/static/js/gf-console.js"
+  - "site/templates/gf/api.html"
+  - "registry/tools.toml"
+  - "registry/architecture.toml"
+  - "tests/e2e/api.spec.mjs"
+  - "tests/e2e/coverage.mjs"
+  - ".github/workflows/pages.yml"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+depends_on: [I0227, I0499]
+acceptance_criteria:
+  - "The module built here gives the answers recorded from AlgoGlyph's published server, and agrees with the engine on every plan fixture and on one made unsafe"
+  - "Nothing of AlgoGlyph loads before the reader asks, everything comes from the site's own host, and the plan is sent nowhere"
+  - "A disagreement, a refusal and a failed load are each shown as what they are, and the engine's result stands"
+  - "The page says what each comparison can and cannot find: the engine supplies the marks and the rule, and the least time uses the same kernel"
+  - "A loop AlgoGlyph finds is a disagreement, and a claim that was not compared is never shown as agreement"
+validation:
+  - "node --test scripts/algoglyph-lab.test.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the button used in a real browser on production, on a phone and a desktop"
+created_at: 2026-12-24
+updated_at: 2026-12-24

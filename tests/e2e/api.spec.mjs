@@ -124,6 +124,90 @@ test('a plan is checked in the browser and never enters the address', async ({ p
   await expect(box.locator('[data-result]')).toBeHidden();
 });
 
+// The second opinion (I0501): AlgoGlyph's server runs in the page, only when asked, from our own host.
+for (const [lang, path] of Object.entries(PAGES)) {
+  test(`api ${lang}: AlgoGlyph checks a plan in the browser, when asked`, async ({ page }) => {
+    const asked = [];
+    page.on('request', (r) => asked.push(r.url()));
+    await page.goto(BASE + path);
+    const box = card(page, 'validate_plan');
+    const opinion = box.locator('[data-opinion]');
+    await run(page, 'validate_plan');
+    await expect(opinion, 'a refused empty plan has nothing to ask').toBeHidden();
+    await box.locator('[data-sample]').click();
+    await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+    const checked = await run(page, 'validate_plan');
+    expect(asked.filter((u) => /algoglyph/.test(u)), 'nothing of AlgoGlyph before the reader asks').toEqual([]);
+    await opinion.locator('[data-ask]').click();
+    await expect(opinion).toHaveAttribute('data-verdict', 'agrees');
+    await expect(opinion.getByText(lang === 'cs' ? 'AlgoGlyph došel ke stejnému výsledku.' : 'AlgoGlyph reached the same result.')).toBeVisible();
+    await expect(opinion.locator('[data-claim=routes][data-agrees=true]')).toHaveCount(checked.routes.effects.length);
+    await expect(opinion.locator('[data-claim=soonest][data-agrees=true]')).toHaveCount(checked.soonest.length);
+    await expect(opinion.locator('[data-claim=soonest]').first()).toContainText(checked.soonest[0].at_least);
+    expect(asked.filter((u) => !u.startsWith(BASE) && !u.startsWith('blob:')), 'the plan leaves for nowhere').toEqual([]);
+    // A plan with a route around the silence is refused by both.
+    const plan = json('sim/plan.json');
+    const shortcut = { from: plan.edges[0].from, to: checked.soonest[0].action, on: plan.edges[0].on };
+    await box.locator('textarea').fill(JSON.stringify({ ...plan, edges: [...plan.edges, shortcut] }));
+    const refused = await run(page, 'validate_plan');
+    expect(refused.errors.map((e) => e.code)).toContain('unsafe_path');
+    await expect(opinion.locator('[data-claim]'), 'a new result forgets the old opinion').toHaveCount(0);
+    await opinion.locator('[data-ask]').click();
+    await expect(opinion.locator('[data-claim=routes]').first()).toHaveAttribute('data-agrees', 'true');
+    await expect(opinion.locator('[data-claim=routes]').first()).toContainText(/(^|\s)(vede k němu nedovolená|a forbidden route leads)/, { useInnerText: true });
+    await expect(opinion).toHaveAttribute('data-verdict', 'partial');
+    await expect(opinion.getByText(lang === 'cs' ? 'Zbytek se neporovnával.' : 'The rest was not compared.')).toBeVisible();
+    await expect(opinion.locator('[data-claim=soonest]').first()).toHaveAttribute('data-agrees', 'null');
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(wide, 'no sideways scroll').toBeLessThanOrEqual(0);
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('a second opinion that cannot load says so, is asked again, and a late one is dropped', async ({ page }) => {
+  let hold = null;
+  let down = true;
+  await page.route('**/wasm/algoglyph_lab.wasm', async (route) => {
+    if (down) return route.fulfill({ status: 503, body: '' });
+    await hold;
+    return route.fallback();
+  });
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'validate_plan');
+  const opinion = box.locator('[data-opinion]');
+  await box.locator('[data-sample]').click();
+  await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+  await run(page, 'validate_plan');
+  await opinion.locator('[data-ask]').click();
+  await expect(opinion.locator('[data-opinion-error]')).toContainText('algoglyph_lab.wasm: HTTP 503');
+  down = false;
+  let release;
+  hold = new Promise((r) => { release = r; });
+  await opinion.locator('[data-ask]').click();
+  await expect(opinion.locator('[data-ask]')).toBeDisabled();
+  await run(page, 'validate_plan');
+  release();
+  await expect(opinion.locator('[data-ask]')).toBeEnabled();
+  await expect(opinion.locator('[data-claim]')).toHaveCount(0);
+  await opinion.locator('[data-ask]').click();
+  await expect(opinion).toHaveAttribute('data-verdict', 'agrees');
+});
+
+test('a second opinion that differs is shown as a difference', async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'validate_plan');
+  await box.locator('[data-sample]').click();
+  await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+  await run(page, 'validate_plan');
+  // The engine's claim changed under the comparison: AlgoGlyph still finds the real time.
+  await box.evaluate((el) => { window.Alpine.$data(el).result.soonest[0].at_least = '1h30m'; });
+  const opinion = box.locator('[data-opinion]');
+  await opinion.locator('[data-ask]').click();
+  await expect(opinion).toHaveAttribute('data-verdict', 'disagrees');
+  await expect(opinion.getByText("The engine's result stands, but")).toBeVisible();
+  await expect(opinion.locator('[data-claim=soonest][data-agrees=false]')).toContainText('by the engine 5400 s', { useInnerText: true });
+});
+
 test('a search narrows by kind and number, and nothing found is said', async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   const box = card(page, 'search_site');
