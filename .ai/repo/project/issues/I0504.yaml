@@ -1,0 +1,24 @@
+id: I0504
+milestone: M015
+title: "The toolbar of a wide player covers no step of the run"
+slug: graph-controls-cover-no-node
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "On every page with a player the first drawing stands clear of the zoom buttons that lie over its corner, and a test refuses a page where a button covers a node."
+why: "Measured on production on 2026-12-24 (bd8a4f17): on /simulace/vypadek-kontaktu/ and in the lesson /akademie/ticho-a-nejistota/ the zoom buttons covered the first node of the run at 1280 px. The owner had asked for simulations that are embedded well; every gate was green, because the tests asked whether the drawing is inside its box, not whether something lies over it."
+scope:
+  - "site/static/js/gf-graph.js"
+  - "tests/e2e/runs.spec.mjs"
+  - ".ai/repo/rules/project/graphs-are-responsive.v1.md"
+depends_on: [I0209]
+acceptance_criteria:
+  - "At 1280 px no button of the toolbar covers a node on any page that shows a player at once, in Czech and English, at 0.72 scale or more"
+  - "The same test fails on the build before this change"
+  - "A drawing that was already clear keeps its place and size"
+validation:
+  - "npm run test:e2e -- runs.spec"
+evidence_required:
+  - "the served commit and both pages looked at in a real browser on production"
+created_at: 2026-12-24
+updated_at: 2026-12-24

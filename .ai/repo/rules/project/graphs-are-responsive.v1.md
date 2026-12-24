@@ -48,6 +48,8 @@ on other pages the same SVG shrank to unreadable labels.
    What the reader operates (the choice of situation, the steps, the explanation) stands beside
    it, never below it, and a thing is chosen in one place, never in a second menu. A phone shows
    about half a screen of the drawing that follows the step, with the controls at its bottom.
+   The toolbar over a wide player's corner covers no node: a drawing that would reach under it is
+   fitted beside it (`tests/e2e/runs.spec.mjs`, every page with a player).
 7. **Outcomes in words.** An outcome is drawn, listed and inspected in the language of the page
    (`outcome_<id>` in `registry/site.toml`, carried by the projection); a route the principal
    named keeps its name. A finished plan draws only the outcomes that lead somewhere.
