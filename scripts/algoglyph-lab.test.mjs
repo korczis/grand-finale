@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ROUTE_REFUSALS, compare, seconds, serverFrom } from '../site/static/js/gf-second-opinion.js';
+import { ROUTE_REFUSALS, compare, seconds, serverFrom, verdictOf } from '../site/static/js/gf-second-opinion.js';
 import { sourceOf } from './algoglyph-lab.mjs';
 import { open } from './mcp-server.mjs';
 
@@ -29,26 +29,53 @@ test('it agrees with the engine on every plan, and on one made unsafe', async ()
   assert.ok(registry.tools.some((t) => t.name === 'validate_plan'));
   const plans = fs.readdirSync(path.join(ROOT, 'fixtures/plans')).filter((f) => f.endsWith('.plan.json'));
   let rows = 0;
+  const verdicts = new Set();
   for (const f of plans) {
-    for (const r of compare(await box.call('validate_plan', { plan: read(`fixtures/plans/${f}`) }), ask)) {
-      assert.ok(r.agrees, `${f}: ${JSON.stringify(r)}`);
-      rows += 1;
-    }
+    const report = await box.call('validate_plan', { plan: read(`fixtures/plans/${f}`) });
+    if (!report.routes?.effects.length) continue;
+    const found = compare(report, ask);
+    assert.notEqual(verdictOf(found), 'disagrees', `${f}: ${JSON.stringify(found)}`);
+    if (report.ok) verdicts.add(verdictOf(found));
+    rows += found.length;
   }
   assert.ok(rows > plans.length, `${rows} rows of ${plans.length} plans`);
+  assert.ok(verdicts.has('agrees'));
   const unsafe = await box.call('validate_plan', { plan: { ...plan, edges: [...plan.edges, recorded.shortcut] } });
-  const [routes] = compare(unsafe, ask);
-  assert.deepEqual([routes.claim, routes.ours, routes.theirs, routes.agrees], ['routes', false, false, true]);
-  assert.deepEqual(compare(await box.call('validate_plan', { plan: { ...plan, edges: [] } }), ask).filter((r) => r.claim === 'soonest'), []);
+  const [routes, time] = compare(unsafe, ask);
+  assert.deepEqual([routes.claim, routes.ours, routes.theirs, routes.agrees], ['routes', false, 'forbidden', true]);
+  assert.deepEqual(time, { claim: 'soonest', action: routes.action, agrees: null });
+});
+
+test('what was not compared is never called agreement', async () => {
+  const rows = compare(await box.call('validate_plan', { plan: { ...plan, edges: [] } }), ask);
+  assert.deepEqual(rows.map((r) => [r.theirs, r.agrees]), [['none', true], [undefined, null]]);
+  assert.equal(verdictOf(rows), 'partial');
+  assert.equal(verdictOf(compare(await box.call('validate_plan', { plan: { ...plan, title: '' } }), ask)), 'partial');
+});
+
+// A step named `input` hides its outgoing edges from the engine's order, so the engine refuses the
+// name but misses the loop; AlgoGlyph's count sees it. Found by the review of #182.
+test('a loop only AlgoGlyph finds is a disagreement', async () => {
+  const name = (id) => (id === 'policy' ? 'input' : id);
+  const looped = {
+    ...plan,
+    nodes: plan.nodes.map((n) => ({ ...n, id: name(n.id) })),
+    edges: plan.edges.map((e) => ({ ...e, from: name(e.from), to: e.on === 'recheck' ? 'challenge' : name(e.to) })),
+  };
+  const report = await box.call('validate_plan', { plan: looped });
+  assert.ok(report.errors.some((e) => e.code === 'reserved_id'));
+  const rows = compare(report, ask);
+  assert.deepEqual([rows[0].theirs, rows[0].agrees, verdictOf(rows)], ['loop', false, 'disagrees']);
 });
 
 test('a difference is named, on either claim', async () => {
   const report = await box.call('validate_plan', { plan });
   const hidden = await box.call('validate_plan', { plan: { ...plan, edges: [...plan.edges, recorded.shortcut] } });
   const [routes] = compare({ ...hidden, errors: [] }, ask);
-  assert.deepEqual([routes.ours, routes.theirs, routes.agrees], [true, false, false]);
-  const wrong = compare({ ...report, routes: null, soonest: report.soonest.map((s) => ({ ...s, at_least: '1h' })) }, ask);
-  assert.deepEqual(wrong.map((r) => [r.claim, r.ours, r.agrees]), [['soonest', 3600, false]]);
+  assert.deepEqual([routes.ours, routes.theirs, routes.agrees], [true, 'forbidden', false]);
+  const wrong = compare({ ...report, soonest: report.soonest.map((s) => ({ ...s, at_least: '1h' })) }, ask);
+  assert.deepEqual(wrong.map((r) => [r.claim, r.agrees]), [['routes', true], ['soonest', false]]);
+  assert.equal(verdictOf(wrong), 'disagrees');
 });
 
 test('a refusal of the server is an error with its reason', async () => {

@@ -24,29 +24,27 @@ document.addEventListener('alpine:init', () => {
   // result forgets the old opinion, and an answer that comes late for an old result is dropped.
   window.Alpine.data('gfOpinion', () => ({
     rows: null,
+    verdict: null,
     asking: false,
     problem: '',
     init() {
-      this.$watch('result', () => { this.rows = null; this.problem = ''; });
+      this.$watch('result', () => { Object.assign(this, { rows: null, verdict: null, problem: '' }); });
     },
     get askable() {
-      return Boolean(this.result?.routes?.effects.length || this.result?.soonest?.length);
-    },
-    get verdict() {
-      return this.rows && (this.rows.every((r) => r.agrees) ? 'agrees' : 'disagrees');
+      return Boolean(this.result?.routes?.effects.length);
     },
     async ask() {
       const report = this.result;
       this.asking = true;
       this.problem = '';
-      let rows = null;
+      let found = { rows: null, verdict: null };
       let problem = '';
       try {
-        rows = await (await load()).secondOpinion(JSON.parse(JSON.stringify(report)));
+        found = await (await load()).secondOpinion(JSON.parse(JSON.stringify(report)));
       } catch (e) {
         problem = e.message;
       }
-      if (this.result === report) Object.assign(this, { rows, problem });
+      if (this.result === report) Object.assign(this, { ...found, problem });
       this.asking = false;
     },
   }));

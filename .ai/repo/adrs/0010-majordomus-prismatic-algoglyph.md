@@ -86,9 +86,11 @@ unjudged.
 server connected, and nobody else. The site therefore builds that server (`algoglyph-lab`) from the
 pinned sources and serves the module itself. Under a checked plan on the API page a reader may have
 both questions answered in the browser. The module (about 1.6 MB compressed) loads only then, and
-the plan is sent nowhere. The routes are counted by AlgoGlyph's Rhai package, a second
-implementation; the least time comes from the kernel the engine itself uses, so that row checks only
-the question, and the page says so. The engine's result stands either way. To take it out, remove
+the plan is sent nowhere. The engine marks the edges and says which marks an effect allows;
+AlgoGlyph's Rhai package, a second implementation, counts the routes again. So it can find a miscount
+or a loop, not a wrong mark or a wrong rule. The least time comes from the engine's own graph and the
+kernel it uses, so that row shows only that the figure arrived whole. The page says both, and a claim
+that was not compared is never shown as agreement. The engine's result stands either way. To take it out, remove
 `scripts/algoglyph-lab.mjs`, `gf-second-opinion.js` and the block in `gf/api.html`.
 
 Two uses were

@@ -155,6 +155,9 @@ for (const [lang, path] of Object.entries(PAGES)) {
     await opinion.locator('[data-ask]').click();
     await expect(opinion.locator('[data-claim=routes]').first()).toHaveAttribute('data-agrees', 'true');
     await expect(opinion.locator('[data-claim=routes]').first()).toContainText(/(^|\s)(vede k němu nedovolená|a forbidden route leads)/, { useInnerText: true });
+    await expect(opinion).toHaveAttribute('data-verdict', 'partial');
+    await expect(opinion.getByText(lang === 'cs' ? 'Zbytek se neporovnával.' : 'The rest was not compared.')).toBeVisible();
+    await expect(opinion.locator('[data-claim=soonest]').first()).toHaveAttribute('data-agrees', 'null');
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(wide, 'no sideways scroll').toBeLessThanOrEqual(0);
     expect(page.consoleErrors).toEqual([]);
