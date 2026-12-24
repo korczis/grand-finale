@@ -1,0 +1,25 @@
+id: I0503
+milestone: M015
+title: "How many clicks a page is from the home page is counted by AlgoGlyph"
+slug: page-depths-from-algoglyph
+priority: p3
+profile: implementation
+parallel_safe: true
+objective: "scripts/page-inventory.mjs asks AlgoGlyph's server module, which the site build already makes, for the distances from the home page over the link graph, and its own breadth-first search goes."
+why: "Read 2026-12-24 while looking for algorithms that should live in AlgoGlyph: depths() is a breadth-first search written here. AlgoGlyph's package breadth-first-search answers only for a grid of at most 64 by 64 cells and has no contract, reference cases or translations, so a package for a general graph comes first, in AlgoGlyph."
+scope:
+  - "scripts/page-inventory.mjs"
+  - "scripts/page-inventory.test.mjs"
+  - "registry/architecture.toml"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+depends_on: [I0501, I0502]
+acceptance_criteria:
+  - "AlgoGlyph has a whole package for breadth-first distances on a directed graph: Rhai, Lean, cases, contract, both languages, tests"
+  - "The inventory of the built site is byte for byte the same before and after, and a page nothing links to is still named unreachable"
+  - "No breadth-first search is left in scripts/ outside vendored files"
+validation:
+  - "node --test scripts/page-inventory.test.mjs"
+evidence_required:
+  - "the inventory of one build, made both ways, compared"
+created_at: 2026-12-24
+updated_at: 2026-12-24
