@@ -38,6 +38,11 @@ so it stands right after `<meta charset>`, before every script.
 - The production check still fails when a proxy adds a script: the browser reports the refusal
   as a console error, and that is the signal that the host has changed what it serves.
 
+- The production check opens three served pages in a browser before the suite and names a script
+  from another origin at once (`scripts/served-scripts.mjs`). It runs where the hosted runners are,
+  because a proxy may add the script for some countries only: from 2026-12-19 to at least
+  2026-12-23 Cloudflare added its beacon for the runners and never for a reader in Czechia.
+
 # The law, checked
 
 `node scripts/csp.mjs site/public` writes the policy into every page, and

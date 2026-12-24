@@ -13,6 +13,10 @@ import {
   ADAPTERS, SCHEMA, algorithmNodes, allowed, capabilityOf, conformance, digraphOf, judged, main,
   pinnedRevision, refusals, routesOf, seconds, verdictOf,
 } from './algoglyph-conformance.mjs';
+import {
+  DATES, DOUBTFUL, PLAN_PROBES, REPORTS, SESSION_PROBES, coveredTo, dated, frameAt, later, marginOf,
+  shapeOf,
+} from './algoglyph-probes.mjs';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -267,7 +271,7 @@ test('agreeing oracles: every row expected is written, each node with its own re
   assert.match(algoglyph.revision, /^[0-9a-f]{40}$/);
   const plans = fs.readdirSync(path.join(root, 'fixtures/plans'))
     .filter((f) => f.endsWith('.plan.json'));
-  for (const id of ['order', 'soonest', 'second-opinion', 'routes']) {
+  for (const id of ['order', 'soonest', 'second-opinion']) {
     assert.equal(rows.filter((r) => r.node === id).length, plans.length, id);
   }
   assert.equal(count(rows, 'order', 'agrees'), plans.length);
@@ -277,13 +281,12 @@ test('agreeing oracles: every row expected is written, each node with its own re
     assert.deepEqual(rowOf(rows, id, 'away-for-a-while.plan.json').failures[0],
       ADAPTERS[id].asks(readJson(path.join(root, 'fixtures/plans/away-for-a-while.plan.json'))));
   }
-  assert.ok(rows.filter((r) => r.node === 'routes').every((r) => r.verdict === 'not_run'
-    && /names none of the answers/.test(r.failures[0])));
-  for (const n of algorithmNodes(ARCHITECTURE).filter((x) => !ADAPTERS[x.id])) {
+  for (const n of algorithmNodes(ARCHITECTURE)
+    .filter((x) => !['dijkstra', 'topological-sort'].includes(x.algorithm))) {
     const mine = rows.filter((r) => r.node === n.id);
     assert.ok(mine.length > 0, n.id);
     assert.ok(mine.every((r) => r.verdict === 'not_run'
-      && /has no oracle for|no adapter reads node/.test(r.failures[0])), n.id);
+      && /has no oracle for/.test(r.failures[0])), n.id);
   }
   for (const r of rows) {
     assert.ok(!path.isAbsolute(r.fixture) && fs.existsSync(path.join(root, r.fixture)), r.fixture);
@@ -341,7 +344,7 @@ test('a fixture the validator refuses, and an answer no adapter reads, are not r
 test('an effect left out of the least times is judged unreachable', async () => {
   const { rows } = await judge(
     {
-      oracles: { dijkstra: dijkstra('it is reachable'), 'one-euro-filter': oracle('smooth') },
+      oracles: { dijkstra: dijkstra('it is reachable') },
       capabilities: [DIJKSTRA_CAP],
     },
     { ask: changed((x) => { x.soonest = []; }) },
@@ -350,9 +353,63 @@ test('an effect left out of the least times is judged unreachable', async () => 
   assert.deepEqual([row.verdict, row.checks], ['disagrees', 1]);
   assert.match(row.failures[0],
     /^\S+ is not in soonest: certified-by-potentials: it is reachable$/);
-  const smooth = rows.filter((r) => r.algorithm === 'one-euro-filter');
-  assert.ok(smooth.length > 0 && smooth.every((r) => r.fixture.startsWith('fixtures/safety/')
-    && /^no adapter reads node \S+'s answer yet/.test(r.failures[0])));
+});
+
+test('every use of an algorithm has an adapter, and one without is not run, never absent', async () => {
+  assert.deepEqual(algorithmNodes(ARCHITECTURE).map((n) => n.id).filter((id) => !ADAPTERS[id]), []);
+  const node = (id, source) => `[[page.node]]\nid = "${id}"\nalgorithm = "one-euro-filter"\n`
+    + `source = "${source}"\n`;
+  const { rows } = await judge({ oracles: { 'one-euro-filter': oracle('smooth') } }, {
+    architecture: `[[page]]\n${node('new-walk', 'crates/gf-model/src/safety/new.rs')}`
+      + node('new-plan', 'crates/gf-model/src/new.rs'),
+  });
+  for (const [id, dir] of [['new-walk', 'fixtures/safety/'], ['new-plan', 'fixtures/plans/']]) {
+    const mine = rows.filter((r) => r.node === id);
+    assert.ok(mine.length > 0 && mine.every((r) => r.fixture.startsWith(dir)
+      && r.verdict === 'not_run' && /^no adapter reads node \S+'s answer yet/.test(r.failures[0])));
+  }
+});
+
+test('a probe reads instants, gaps and places as they are written', () => {
+  assert.deepEqual(dated('2028-02-29T01:02:03Z'),
+    { date: { year: 2028, month: 2, day: 29 }, second: 3723 });
+  assert.throws(() => dated('2028-02-29'), /is not an instant/);
+  assert.equal(later('2027-12-31T23:59:00Z', 60), '2028-01-01T00:00:00Z');
+  const said = '1/2; ch.a has no report from 2027-01-01T00:00:00Z on';
+  assert.equal(coveredTo(said, 'ch.a', 'end'), '2027-01-01T00:00:00Z');
+  assert.equal(coveredTo(said, 'ch.b', 'end'), 'end');
+  const frame = frameAt([1_000_000, 1_000_000], 6371008.8);
+  assert.deepEqual(frame.from(frame.to([1_002_000, 999_000])), [1_002_000, 999_000]);
+  const at = (lat, lon) => ({ lat_e7: lat, lon_e7: lon });
+  const ring = [at(0, 0), at(0, 9), at(9, 0)];
+  assert.deepEqual(shapeOf({ kind: 'polygon', rings: [ring], hysteresis_m: 1 }, [2, 2], 5), {
+    shape: 'polygon', geometry: [[[0, 0], [0, 9], [9, 0]]], size_m: 0, point: [2, 2],
+    hysteresis_m: 1, accuracy_m: 5,
+  });
+});
+
+test('a probe with nothing to ask says so, and one that cannot ask is not run', async () => {
+  const bare = { nodes: [], edges: [] };
+  for (const [id, why] of [['routes', /no quorum/], ['calendar', /no window/],
+    ['coverage', /no window/]]) {
+    assert.match(PLAN_PROBES[id].asks(bare), why);
+    assert.deepEqual(PLAN_PROBES[id].judge({ plan: bare }), { checks: 0, failures: [] });
+    assert.equal(PLAN_PROBES[id].asks(journalist), null);
+  }
+  for (const probe of Object.values(SESSION_PROBES)) assert.equal(probe.asks(), null);
+  const session = readJson(path.join(ROOT, 'fixtures/safety/walk-home.session.json'));
+  assert.deepEqual(SESSION_PROBES.smooth.judge({ session, oracles: new Map(), engine }),
+    { checks: 0, failures: ['AlgoGlyph has no oracle for geofence-margin'] });
+  const refusing = { VALIDATORS: { shape: { check: () => 'too odd' } }, R: 6371008.8 };
+  const smooth = SESSION_PROBES.smooth.judge({
+    session, oracle: refusing, oracles: new Map([['geofence-margin', refusing]]), engine,
+  });
+  assert.deepEqual(smooth.failures, ['the question breaks the precondition shape: too odd']);
+  const side = SESSION_PROBES.side.judge({ session, oracle: refusing, engine });
+  assert.equal(side.failures.length, side.checks);
+  assert.match(side.failures[0], /^home at \S+: the question breaks the precondition shape/);
+  assert.throws(() => PLAN_PROBES.routes.judge({ plan: journalist, oracle: refusing, engine }),
+    /precondition shape: too odd/);
 });
 
 test('through the engine, both contradictions read not run, never not applicable', async () => {
@@ -447,4 +504,92 @@ test('the pinned AlgoGlyph agrees with Grand Finale, and refuses a corrupted ans
       .filter((r) => r.node === 'soonest' && r.checks > 0);
     assert.ok(left.length >= 1 && left.every((r) => r.verdict === 'disagrees'
       && /is not in soonest: certified-by-potentials: claimed no_path/.test(r.failures[0])));
+  });
+
+/** The real oracles by algorithm, and the engine with the answers of `op` changed by `edit`. */
+const contract = async (id) => import(pathToFileURL(path.join(REAL, `src/contract/${id}.mjs`)).href);
+const lying = (op, edit) => (request) => {
+  const r = structuredClone(engine(request));
+  if (request.op === op) edit(r, request);
+  return r;
+};
+
+test('no use of an algorithm is left unjudged, and every probe refuses a wrong answer',
+  { skip: !REAL && 'ALGOGLYPH_DIR is not set' }, async () => {
+    const { rows } = await conformance({ algoglyph: REAL, engine, registry });
+    assert.deepEqual(rows.filter((r) => !['agrees', 'not_applicable'].includes(r.verdict)), []);
+    const oracles = new Map();
+    for (const { algorithm } of algorithmNodes(ARCHITECTURE)) {
+      oracles.set(algorithm, await contract(algorithm));
+    }
+    const session = readJson(path.join(ROOT, 'fixtures/safety/walk-home.session.json'));
+    const ride = readJson(path.join(ROOT, 'fixtures/safety/motorcycle-ride.session.json'));
+    const algorithm = Object.fromEntries(algorithmNodes(ARCHITECTURE)
+      .map((n) => [n.id, n.algorithm]));
+    const ask = (id, eng, about = {}) => ADAPTERS[id].judge({
+      plan: journalist, session, engine: eng, seconds, oracles, oracle: oracles.get(algorithm[id]),
+      ...about,
+    });
+    const refuses = (id, op, edit, why, about) => {
+      const { failures } = ask(id, lying(op, edit), about);
+      assert.ok(failures.length > 0, `${id} accepted a wrong answer to ${op}`);
+      assert.match(failures.join('\n'), why, id);
+    };
+    const day = 86400;
+    const outcome = (r) => r.events.filter((e) => e.kind === 'outcome');
+    // Calendar: a day too late, a minute too late, a wrong opening, a missing date accepted.
+    refuses('calendar', 'evaluate', (r) => {
+      r.requests[0].expires_at = later(r.requests[0].expires_at, day);
+    }, /days-by-year-counting/);
+    refuses('calendar', 'evaluate', (r) => {
+      r.requests[0].expires_at = later(r.requests[0].expires_at, 60);
+    }, /plus \d+ s ends at/);
+    refuses('calendar', 'evaluate', (r) => { r.requests[0].opened_at = 'never'; }, /opens at never/);
+    refuses('calendar', 'validate', (r) => { r.errors = []; },
+      /2100-02-29 is missing: true for the oracle, false/);
+    // Coverage: a minute more than was reported, a gap taken for a cover, a cover for a gap.
+    refuses('coverage', 'evaluate', (r) => outcome(r).forEach((e) => {
+      e.detail = e.detail.replace(/from (\S+) on/g, (_, t) => `from ${later(t, 60)} on`);
+    }), /a gap never filled, \S+: reach-by-sorted-sweep/);
+    refuses('coverage', 'evaluate', (r) => outcome(r)
+      .forEach((e) => { e.rule = 'window.elapsed_healthy'; }), /covered is false/);
+    refuses('coverage', 'evaluate', (r) => outcome(r)
+      .forEach((e) => { e.rule = 'window.unknown_observation'; }), /covered is true/);
+    assert.equal(ask('coverage', engine).checks, (3 + 1) * Object.keys(REPORTS).length);
+    assert.equal(ask('calendar', engine).checks, 1 + DATES.length + DOUBTFUL.length);
+    // Routes: a warning dropped, and one that is always there.
+    refuses('routes', 'validate', (r) => { r.warnings = []; }, /then the effect: true for the oracle/);
+    refuses('routes', 'validate', (r) => { r.warnings.push({ code: 'weaker_quorum' }); },
+      /then a pause: false for the oracle[^]*only after agreement: false for the oracle/);
+    // Geometry: two metres off, the wrong side, a wrong distance or none, a limit not kept.
+    for (const about of [{ session }, { session: ride }]) {
+      refuses('side', 'geo_evaluate', (r) => r.fences.forEach((f) => { f.margin_m += 2; }),
+        /the margin is/, about);
+      refuses('side', 'geo_evaluate', (r) => r.fences.forEach((f) => { f.latest = 'inside'; }),
+        /the side is inside/, about);
+      refuses('smooth', 'geo_evaluate', (r) => r.fences.forEach((f) => { f.margin_m += 2; }),
+        /the smoothed place has/, about);
+    }
+    refuses('distance', 'geo_evaluate', (r) => r.events
+      .forEach((e) => { if (e.speed_mps) e.speed_mps *= 1.001; }), /on the sphere/);
+    refuses('distance', 'geo_evaluate', (r) => { r.events = []; }, /is undefined m/);
+    for (const code of ['fence_pole', 'fence_antimeridian', 'fence_path_degenerate',
+      'fence_ring_degenerate']) {
+      refuses('domain', 'safety_validate', (r) => {
+        r.problems = r.problems.filter((p) => p.code !== code);
+      }, /limit-\d+: the oracle says/);
+    }
+    refuses('domain', 'safety_validate', (r) => { r.problems.push({ code: 'fence_pole' }); },
+      /the oracle says in domain/);
+    // A filter that lets everything through, and a walk on which it would not matter.
+    const raw = { ...oracles.get('one-euro-filter'), reference: (input, c) => input.channels[c]
+      .map((y) => ({ y })) };
+    const unfiltered = ask('smooth', engine, { oracle: raw }).failures;
+    assert.ok(unfiltered.some((f) => /the smoothed place has/.test(f)));
+    assert.match(unfiltered.at(-1), /the probe proves nothing$/);
+    // On a long corridor the slack is rounding, not the hundreds of metres of the sphere.
+    const earth = oracles.get('geofence-margin');
+    const [route] = ride.geofences;
+    const [, slack] = marginOf(earth, shapeOf(route, [1_000_000, 1_000_000]));
+    assert.ok(slack < 0.51, `${slack}`);
   });

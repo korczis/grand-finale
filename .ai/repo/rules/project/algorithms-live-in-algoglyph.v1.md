@@ -39,7 +39,9 @@ implementation, a proof, a page where a reader can run it and one place to repai
    a link to the algorithm's page.
 6. **Judged by its own oracle.** Each use's answers on the fixtures are judged by the package's
    oracle (`src/contract/<id>.mjs`) at the pinned revision, so the same code is checked by the method
-   AlgoGlyph proves, not by a copy of it. A use that cannot be judged yet says why, in its row.
+   AlgoGlyph proves, not by a copy of it. A new use comes with its adapter: a use without one, or
+   one that judged nothing, fails the tests. Where no report names the answer, the engine is asked
+   questions made from the fixture and its trace is read (`scripts/algoglyph-probes.mjs`, I0500).
 
 # How it is checked
 

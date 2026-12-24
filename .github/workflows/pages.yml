@@ -131,6 +131,9 @@ jobs:
       - name: Playwright browser
         run: npx playwright install --with-deps chromium
 
+      - name: The check for scripts a proxy adds, on a server that adds one (I0495)
+        run: node --test scripts/served-scripts.test.mjs
+
       - name: End to end on the built site (served under the Pages base, coverage gate)
         env:
           GF_BASE: ${{ steps.address.outputs.base_url }}
@@ -222,11 +225,17 @@ jobs:
             case "$p" in 404.html) ;; *) [ "$code" = 200 ] || exit 1 ;; esac
           done
 
+      # Before the hour the suite takes when every page reports an error: a script that a proxy
+      # added to what we deployed is named here, in seconds (I0495).
+      - name: No page was served with a script we do not ship
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/served-scripts.mjs "${{ steps.address.outputs.base_url }}"
+
       - name: The Playwright suite against production
         env:
           GF_LIVE: '1'
           GF_BASE: ${{ steps.address.outputs.base_url }}
         run: |
-          npx playwright install --with-deps chromium
           cargo build --quiet --locked -p gf-cli
           GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e
