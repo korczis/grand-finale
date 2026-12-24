@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "On every page with a player the first drawing stands clear of the zoom buttons that lie over its corner, and a test refuses a page where a button covers a node."
-why: "Measured on production on 2026-12-24 (bd8a4f17): on /simulace/vypadek-kontaktu/ and in the lesson /akademie/ticho-a-nejistota/ the zoom buttons covered the first node of the run at 1280 px. The owner had asked for simulations that are embedded well; every gate was green, because the tests asked whether the drawing is inside its box, not whether something lies over it."
+why: "Measured on production on 2026-12-24 (bd8a4f17): on /simulace/vypadek-kontaktu/ and in the lesson /akademie/ticho-a-nejistota/ the zoom buttons covered the first node of the run at 1280 px. The owner had asked for simulations that are embedded well; every gate was green, because the tests asked whether the drawing is inside its box, not whether something lies over it. The owner on 2026-12-24 (session 6bbb820e), asked whether to push the fix, open a pull request, merge it after green CI and deploy it to ifever.dev, chose: 'Push, PR, merge, deploy (Recommended)'."
 scope:
   - "site/static/js/gf-graph.js"
   - "tests/e2e/runs.spec.mjs"
