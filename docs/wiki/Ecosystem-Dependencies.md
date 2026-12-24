@@ -15,6 +15,7 @@ in Mechanisms and principles.
 | AlgoGlyph `algoglyph-kernels` (`workflow::search`) | Dijkstra's algorithm finds the least time from a due check-in to each effect (`inferred.soonest`) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`path-labels`, `dominators`) | the routes to each action counted by their outcomes (invariant S1), and the steps no route goes around | implemented |
 | AlgoGlyph `algoglyph-kernels` (`one-euro`, `geo`) | Safety Sessions: smoothed fixes and the signed margin to a geofence | implemented |
+| AlgoGlyph `algoglyph-kernels` (`segments`) | refuses a safety area whose outline touches or crosses itself or another ring | implemented |
 | AlgoGlyph `algoglyph-kernels` (`civil`, `cover`) | the calendar of strict UTC instants, and the cover of a window by health reports | implemented |
 | AlgoGlyph `algoglyph-lab` | its MCP server as a WebAssembly module, built from the pinned sources by `scripts/algoglyph-lab.mjs`; on the API page a reader may have a plan's safety and least time checked by it in the browser | implemented |
 | AlgoGlyph WASM pattern | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen; the pattern, no code copied | implemented |
@@ -25,7 +26,7 @@ in Mechanisms and principles.
 ## AlgoGlyph
 
 [AlgoGlyph](https://github.com/korczis/algoglyph) (MIT) is pinned at revision
-`47d0821a8512979654ad9cbea0048165a39890a4` in the workspace `Cargo.toml` with one feature
+`fce8290e917e25e9d953880810e1afd596b7162a` in the workspace `Cargo.toml` with one feature
 for each kernel it uses. The validator binds every plan edge as a port binding and asks
 `workflow::planner::topo_order` for Kahn's order: a plan that is not acyclic is the error `cycle`,
 and the order becomes `inferred.order`. Over the same edges, weighted by the least time each outcome

@@ -581,6 +581,13 @@ test('no use of an algorithm is left unjudged, and every probe refuses a wrong a
     }
     refuses('domain', 'safety_validate', (r) => { r.problems.push({ code: 'fence_pole' }); },
       /the oracle says in domain/);
+    // Outlines: a crossing let through, and a sound outline refused.
+    refuses('outline', 'safety_validate', (r) => {
+      r.problems = r.problems.filter((p) => p.code !== 'fence_ring_crosses');
+    }, /a star in one stroke: the oracle finds edges \[\[0,2\][^]*the session accepts/);
+    refuses('outline', 'safety_validate', (r) => {
+      r.problems.push({ code: 'fence_ring_crosses' });
+    }, /square: the oracle finds edges \[\] meeting, the session refuses/);
     // A filter that lets everything through, and a walk on which it would not matter.
     const raw = { ...oracles.get('one-euro-filter'), reference: (input, c) => input.channels[c]
       .map((y) => ({ y })) };

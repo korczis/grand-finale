@@ -20,7 +20,7 @@ dependencies = [
 [[package]]
 name = "algoglyph-kernels"
 version = "0.1.0"
-source = "git+https://github.com/korczis/algoglyph?rev=47d0821a8512979654ad9cbea0048165a39890a4#47d0821a8512979654ad9cbea0048165a39890a4"
+source = "git+https://github.com/korczis/algoglyph?rev=fce8290e917e25e9d953880810e1afd596b7162a#fce8290e917e25e9d953880810e1afd596b7162a"
 dependencies = [
  "serde",
  "serde_json",

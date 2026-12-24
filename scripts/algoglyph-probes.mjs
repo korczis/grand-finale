@@ -441,6 +441,57 @@ const domain = {
   },
 };
 
+/** The edges of open rings as segments `[x1, y1, x2, y2]`, and whether two are neighbours in one. */
+export function outlineOf(rings) {
+  const edges = rings.flatMap((ring, r) => ring.map((a, i) => (
+    { r, i, n: ring.length, s: [a, ring[(i + 1) % ring.length]].flatMap(([lat, lon]) => [lon, lat]) })));
+  const beside = ([a, b]) => edges[a].r === edges[b].r
+    && [1, edges[a].n - 1].includes(edges[b].i - edges[a].i);
+  return { segments: edges.map((e) => e.s), beside };
+}
+
+/** Outlines that turn corners, touch, cross or lie one in another, on a grid of ten metres or so. */
+export const OUTLINES = {
+  square: [[[0, 0], [0, 9], [9, 9], [9, 0]]],
+  'a corner turned inwards': [[[0, 0], [0, 9], [4, 3], [9, 9], [9, 0]]],
+  'a corner on a straight side': [[[0, 0], [0, 4], [0, 9], [9, 0]]],
+  'a star in one stroke': [[[10, 0], [-8, 6], [3, -9], [3, 9], [-8, -6]]],
+  'a bow tie': [[[0, 0], [9, 9], [0, 9], [9, 0]]],
+  'a spike along its own edge': [[[0, 0], [0, 9], [0, 5], [9, 5]]],
+  'two loops in one point': [[[0, 0], [0, 8], [4, 4], [8, 8], [8, 0], [4, 4]]],
+  'a miss by one': [[[0, 0], [0, 900], [899, 451], [899, 900], [900, 900], [900, 0]]],
+  'a hole inside': [[[0, 0], [0, 9], [9, 9], [9, 0]], [[3, 3], [3, 6], [6, 6], [6, 3]]],
+  'a hole that touches': [[[0, 0], [0, 9], [9, 9], [9, 0]], [[0, 3], [3, 6], [6, 3]]],
+  'a hole across': [[[0, 0], [0, 9], [9, 9], [9, 0]], [[3, 3], [3, 12], [6, 12], [6, 3]]],
+};
+
+/** The session refuses an outline exactly when two edges meet that are not neighbours in a ring. */
+const outline = {
+  asks: () => null,
+  judge({ session, oracle, engine }) {
+    const failures = [];
+    for (const [name, small] of Object.entries(OUTLINES)) {
+      const rings = small.map((r) => r.map(([lat, lon]) => [lat * 1000, lon * 1000]));
+      const fence = {
+        id: 'outline', kind: 'polygon', role: 'zone', label: name, hysteresis_m: 0, min_dwell_s: 0,
+        rings: rings.map((r) => r.map(point)),
+      };
+      const { problems } = engine({
+        op: 'safety_validate', session: { ...session, geofences: [fence] },
+      });
+      const said = problems.some((p) => p.code === 'fence_ring_crosses');
+      const { segments, beside } = outlineOf(rings);
+      failures.push(...refusals(oracle, { segments }).map((f) => `${name}: ${f}`));
+      const met = oracle.meetingPairs(segments).filter((p) => !beside(p));
+      if (said !== met.length > 0) {
+        failures.push(`${name}: the oracle finds edges ${JSON.stringify(met)} meeting, `
+          + `the session ${said ? 'refuses' : 'accepts'} the outline`);
+      }
+    }
+    return { checks: Object.keys(OUTLINES).length, failures };
+  },
+};
+
 /**
  * A walk past the first fence with jitter, a fix every minute. The recording is what the filter
  * gets (metres east and north of the first fix, as 32-bit numbers); the oracle's weighted sums say
@@ -488,4 +539,4 @@ const smooth = {
 
 /** The adapters by node of registry/architecture.toml, and what each is asked with. */
 export const PLAN_PROBES = { routes, calendar, coverage };
-export const SESSION_PROBES = { smooth, distance, side, domain };
+export const SESSION_PROBES = { smooth, distance, side, domain, outline };
