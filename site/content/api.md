@@ -541,7 +541,7 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
-description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotový dotaz, kterým si tento čas můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
+description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotové dotazy, kterými si tento čas i to, že k ničemu nevede cesta bez ticha a shody přátel, můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
 id = "gf.plan.validate_plan"
 name = "validate_plan"
 title = "Zkontrolovat plán"

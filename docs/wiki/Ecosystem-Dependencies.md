@@ -31,7 +31,9 @@ and the order becomes `inferred.order`. Over the same edges, weighted by the lea
 takes, `workflow::search` finds the soonest an effect can happen (`gf_model::soonest`): a lower bound
 that tests compare with a walk over every route and with every recorded effect. The public tool `validate_plan`
 also returns the question itself (`second_opinion`), so a client with AlgoGlyph's MCP server connected
-can have the bound found again by another implementation. No general algorithm is written in this repository (rule `project.algorithms-live-in-algoglyph`): a missing one
+can have the bound found again by another implementation. It hands over invariant S1 the same way (`routes`):
+the plan's routes as a question for `algoglyph_dag-path-labels`, and for each effect the labels a route to it
+may have. An unsafe plan gets its question too, so a refusal can be checked as well. No general algorithm is written in this repository (rule `project.algorithms-live-in-algoglyph`): a missing one
 is added to AlgoGlyph first, with its Lean proof, reference cases, contract, tests and texts, and
 a test refuses a package that lacks a part at the pinned revision. The CI refuses a `Cargo.lock` that names a
 source other than crates.io and this AlgoGlyph repository.

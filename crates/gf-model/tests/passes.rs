@@ -1,8 +1,9 @@
 //! `passes` against every route written out one by one: on random acyclic graphs both count the same
 //! routes by the same outcomes, and agree which steps no route goes around.
 
-use gf_model::passes::{Routes, ELAPSED, MET, SOS, UNKNOWN};
-use gf_model::{Edge, Plan};
+use gf_model::passes::{question, Routes, ELAPSED, MET, SOS, UNKNOWN};
+use gf_model::validate::{path_refusal, validate};
+use gf_model::{Edge, NodeSpec, Plan};
 use proptest::prelude::*;
 use std::collections::BTreeMap;
 
@@ -121,4 +122,68 @@ fn a_count_past_the_cap_stops_and_keeps_its_flags() {
     let routes = Routes::from(&plan, "s0").unwrap();
     assert_eq!(routes.outcomes("s60"), [(0, 1), (UNKNOWN, (1 << 53) - 1)]);
     assert!(routes.all_pass("s30", "s60"));
+}
+
+/// The question another implementation gets holds exactly what the validator decides S1 on: the
+/// same routes counted from it, and for each effect the flags the validator refuses nothing for.
+#[test]
+fn the_question_is_the_one_the_validator_decides() {
+    let plan = journalist();
+    let asked = validate(&plan).inferred.routes.unwrap();
+    assert_eq!(Some(&asked), question(&plan).as_ref());
+    let ids: Vec<&String> = plan.nodes.iter().map(|n| &n.id).collect();
+    assert_eq!(asked.steps.iter().collect::<Vec<_>>(), ids);
+    assert_eq!(asked.steps[asked.source], plan.schedule().unwrap().id);
+    assert_eq!(asked.edges.len(), plan.edges.len());
+    for (e, &(from, to, flag)) in plan.edges.iter().zip(&asked.edges) {
+        assert_eq!((&asked.steps[from], &asked.steps[to]), (&e.from, &e.to));
+        assert_eq!(flag, flags(&plan, &[e]), "{} on {}", e.from, e.on);
+    }
+    let actions: Vec<_> = plan
+        .nodes
+        .iter()
+        .filter_map(|n| match &n.spec {
+            NodeSpec::Action { effect, .. } => Some((&n.id, effect)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!((asked.effects.len(), actions.len()), (1, 1));
+    for (e, (id, effect)) in asked.effects.iter().zip(actions) {
+        assert_eq!(&e.action, id);
+        for flags in 0..16 {
+            let may = path_refusal(effect, flags).is_none();
+            assert_eq!(e.may_pass.contains(&flags), may, "{id} {flags}");
+        }
+    }
+}
+
+/// An unsafe plan still has its question, so its refusal can be checked too. A graph that cannot be
+/// walked has none.
+#[test]
+fn an_unsafe_plan_has_a_question_and_a_broken_one_has_none() {
+    let add = |from: &str, to: &str| {
+        let mut plan = journalist();
+        plan.edges.push(Edge {
+            from: from.into(),
+            to: to.into(),
+            on: "failed".into(),
+        });
+        plan
+    };
+    let around = validate(&add("challenge", "release"));
+    assert!(around.errors.iter().any(|e| e.code == "unsafe_path"));
+    assert!(around.inferred.routes.is_some());
+    assert!(validate(&add("release", "schedule"))
+        .inferred
+        .routes
+        .is_none());
+    assert!(validate(&add("challenge", "no-such-step"))
+        .inferred
+        .routes
+        .is_none());
+    let mut none = journalist();
+    none.nodes
+        .retain(|n| !matches!(n.spec, NodeSpec::Schedule { .. }));
+    none.edges.retain(|e| e.from != "schedule");
+    assert!(question(&none).is_none());
 }

@@ -205,6 +205,37 @@ test('a step a route goes around is judged both ways', async () => {
     'no step of the plan names another it waits for');
 });
 
+test('the question about S1 is refused when it, its effects or its answer is wrong', async () => {
+  const safe = '(q) => Array.from({ length: q.vertices }, () => [[3, 1n]])';
+  const every = '(q) => Array.from({ length: q.vertices }, () => [[4, 1n]])';
+  const cap = { id: 'algoglyph.dag-path-labels', input_schema: { type: 'object' } };
+  const said = async ({ body = safe, refuses = null, capabilities = [cap], edit } = {}) => {
+    const { rows } = await judge(
+      { oracles: { 'dag-path-labels': labels(body, refuses) }, capabilities },
+      { ask: edit ? changed(edit) : engine },
+    );
+    return rowOf(rows, 'routes-opinion', 'journalist.plan.json');
+  };
+  const good = await said();
+  assert.deepEqual([good.verdict, good.checks, good.failures], ['agrees', 3, []]);
+  assert.deepEqual((await said({ body: every })).failures,
+    ['release: a route with the flags 4 may not end in this effect']);
+  assert.deepEqual((await said({ capabilities: [] })).failures,
+    ['AlgoGlyph serves no capability algoglyph.dag-path-labels']);
+  assert.deepEqual((await said({ refuses: 'too big' })).failures,
+    ['the question breaks the precondition shape: too big']);
+  assert.deepEqual((await said({ edit: (x) => { x.routes.edges[0][2] = 8; } })).failures,
+    ["the question is not the plan's routes"]);
+  const loose = (x) => x.routes.effects.forEach((e) => { e.may_pass = [3, 4]; });
+  assert.match((await said({ edit: loose })).failures[0],
+    /^the effects are \[\d+ release: 3,4\], S1 says \[\d+ release: 3\]$/);
+  const { rows } = await judge({
+    oracles: { 'dag-path-labels': labels(safe) }, capabilities: [cap],
+  });
+  assert.equal(rowOf(rows, 'routes-opinion', 'away-for-a-while.plan.json').verdict,
+    'not_applicable');
+});
+
 test('a verdict: agrees, disagrees, not run with no check, or not applicable', () => {
   assert.equal(verdictOf({ checks: 2, failures: [] }, null).verdict, 'agrees');
   assert.equal(verdictOf({ checks: 2, failures: ['x'] }, null).verdict, 'disagrees');

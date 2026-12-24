@@ -14,7 +14,7 @@
 use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
 use crate::evidence::plan_statement;
-use crate::passes::{self, Routes};
+use crate::passes::{self, RouteQuestion, Routes};
 use crate::plan::*;
 use crate::routes::leads;
 use crate::soonest::{soonest, waits, Soonest, Wait};
@@ -61,6 +61,9 @@ pub struct Inferred {
     pub soonest: Vec<Soonest>,
     /// The plan's edges with the least time along each, the question `soonest` answers.
     pub waits: Vec<Wait>,
+    /// The routes invariant S1 is decided on, as a question for another implementation. An unsafe
+    /// plan has one too; a plan with a cycle, a dangling edge or no single schedule has none.
+    pub routes: Option<RouteQuestion>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -1097,6 +1100,7 @@ pub fn validate(plan: &Plan) -> Report {
         // Every route from the schedule, counted by the outcomes it takes, and the steps no route
         // goes around.
         let routes = Routes::from(plan, start).expect("the schedule is a step of the plan");
+        inferred.routes = passes::question(plan);
         // A window waits for its challenge and a quorum counts its attestation. On a route that
         // does not pass the step they name, there is nothing to wait for or to count.
         for (i, n) in plan.nodes.iter().enumerate() {

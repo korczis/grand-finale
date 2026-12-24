@@ -8,6 +8,9 @@ parallel_safe: true
 objective: "validate_plan hands a client, for each effect, the plan's routes as a ready question for AlgoGlyph's tool algoglyph_dag-path-labels and says which answer keeps invariant S1, so that the most important claim of a plan can be checked by another implementation."
 why: "The owner, 2026-12-18 and again 2026-12-23: AlgoGlyph 'ruznymi zpusoby (optional, various channels, tech demo, ale udrzitelne a pokud se osvedci tak rozsirovane ...)'. I0227 did this for the least time. Since I0228 invariant S1 itself is counted by dag-path-labels, and AlgoGlyph serves that package over MCP. It answers a reader's first question: can anything happen without silence and the friends' agreement?"
 scope:
+  - "crates/gf-model/src/passes.rs"
+  - "crates/gf-model/src/validate.rs"
+  - "registry/architecture.toml"
   - "site/static/js/capabilities/plan.js"
   - "site/static/js/gen/tool-outputs.js"
   - "registry/capabilities/plan.toml"

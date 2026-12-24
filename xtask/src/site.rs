@@ -5018,9 +5018,14 @@ mod tests {
         for n in page.node.iter().filter(|n| used.contains(&n.source)) {
             assert!(!n.algorithm.is_empty(), "{} names no algorithm", n.id);
         }
-        // The second opinion calls no kernel: its file holds the question for AlgoGlyph's server.
-        let asked = std::fs::read_to_string(root.join(source("second-opinion"))).unwrap();
-        assert!(asked.contains("algoglyph_graph_dijkstra"));
+        // A second opinion calls no kernel: its file holds the question for AlgoGlyph's server.
+        for (node, tool) in [
+            ("second-opinion", "algoglyph_graph_dijkstra"),
+            ("routes-opinion", "algoglyph_dag-path-labels"),
+        ] {
+            let asked = std::fs::read_to_string(root.join(source(node))).unwrap();
+            assert!(asked.contains(tool), "{node}");
+        }
         // The page names the revision that is compiled.
         let cargo = std::fs::read_to_string(root.join("Cargo.toml")).unwrap();
         let rev = cargo.split("korczis/algoglyph\", rev = \"").nth(1).unwrap();
