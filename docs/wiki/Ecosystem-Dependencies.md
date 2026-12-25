@@ -49,7 +49,9 @@ Each has a lesson in AlgoGlyph: what to look for, and exercises that open its co
 mistake for an independent check to name. The
 [ecosystem page](https://ifever.dev/en/architecture/majordomus-prismatic-algoglyph/#learn) shows the
 lessons in Czech and English, and [algorithms.json](https://ifever.dev/algorithms.json) carries them as
-data. This table and the lessons are derived from the pinned revision, and the build refuses stale ones.
+data. Each lesson also runs there: a button computes the package's reference case in the reader's own
+browser with the module built from the pinned sources, compares the answer and measures the time. What
+runs is the teaching script, not the compiled kernel the engine uses. This table and the lessons are derived from the pinned revision, and the build refuses stale ones.
 
 <!-- algorithms:begin (scripts/algoglyph-lessons.mjs) -->
 | Algorithm | What it does here | To try | Reference cases | Judged properties |

@@ -40,7 +40,9 @@ implementation, a proof, a page where a reader can run it and one place to repai
 5. **Shown and taught.** Each use is a part of the ecosystem page (`registry/architecture.toml`,
    `algorithm`), with a link to the algorithm's page. The page also shows its lesson: what to look for
    and exercises that open ready to run, in both languages. The lessons are derived from the pinned
-   packages (`site/static/algorithms.json`), so a new use or a new pin without them fails (I0510).
+   packages (`site/static/algorithms.json`), so a new use or a new pin without them fails (I0510). A
+   lesson also runs: a button computes the package's reference case in the reader's browser, compares
+   it and measures the time there, so the page never carries a measured figure that can grow old.
 6. **Judged by its own oracle.** Each use's answers on the fixtures are judged by the package's
    oracle (`src/contract/<id>.mjs`) at the pinned revision, so the same code is checked by the method
    AlgoGlyph proves, not by a copy of it. A new use comes with its adapter: a use without one, or
@@ -66,3 +68,6 @@ rows are uploaded as the `algoglyph-conformance` artifact (schema
 refuses them, or the wiki's table of the algorithms, when they differ; `npm run test:algoglyph-lessons` runs it in the pages workflow. A package
 without a goal, an exercise, its Czech text, a reference case or a judged property is refused by name.
 `cargo test -p xtask` holds the file to the pinned revision and to the algorithms in use.
+
+`scripts/gf-lesson.test.mjs` runs every reference case through the module the site ships, after each
+build, and the browser test presses every button.

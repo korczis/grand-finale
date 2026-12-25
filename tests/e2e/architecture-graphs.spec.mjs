@@ -116,3 +116,46 @@ test('every algorithm in use has its lesson, with exercises that open in AlgoGly
   await page.goto(`${BASE}architektura/model-hrozeb/`);
   await expect(page.locator('[data-lessons]')).toHaveCount(0);
 });
+
+test('each algorithm in use runs in the page, is held to its reference case and is timed (I0510)', async ({ page }) => {
+  test.setTimeout(90_000);
+  const asked = [];
+  page.on('request', (r) => asked.push(r.url()));
+  for (const [path, same] of [['architektura', 'Výsledek odpovídá referenčnímu příkladu.'], ['en/architecture', 'The answer matches the reference case.']]) {
+    asked.length = 0;
+    await page.goto(`${BASE}${path}/majordomus-prismatic-algoglyph/`);
+    const lessons = page.locator('[data-lesson-run]');
+    const n = await lessons.count();
+    expect(n).toBeGreaterThan(2);
+    expect(asked.filter((u) => /algoglyph_lab|algorithms\.json/.test(u)), 'nothing is fetched before a reader asks').toEqual([]);
+    for (let i = 0; i < n; i++) {
+      const box = lessons.nth(i);
+      await expect(box.getByText(same)).toBeHidden();
+      await box.getByRole('button').click();
+      await expect(box).toHaveAttribute('data-state', 'same');
+      await expect(box.getByText(same)).toBeVisible();
+      await expect(box.locator('[data-ms]')).toHaveText(/^\d+([.,]\d+)?$/);
+      expect(Number(await box.locator('[data-runs]').textContent())).toBeGreaterThanOrEqual(5);
+      expect(Object.keys(JSON.parse(await box.locator('[data-answer]').textContent())).length).toBeGreaterThan(0);
+    }
+    expect(asked.filter((u) => /algoglyph_lab/.test(u)), 'the module is fetched once').toHaveLength(1);
+    expect(asked.filter((u) => !u.startsWith(BASE) && !u.startsWith('blob:')), 'only our own host is asked').toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('a lesson says when its answer differs and when it could not compute, and can be asked again (I0510)', async ({ page }) => {
+  await page.goto(`${BASE}en/architecture/majordomus-prismatic-algoglyph/`);
+  const box = page.locator('[data-lesson-run]').first();
+  await page.route('**/algorithms.json', (r) => r.fulfill({ status: 503, body: '' }), { times: 1 });
+  await box.getByRole('button').click();
+  await expect(box).toHaveAttribute('data-state', 'failed');
+  await expect(box.getByText('The computation failed: algorithms.json: HTTP 503')).toBeVisible();
+  const data = await page.evaluate(async (u) => (await fetch(u)).json(), await page.locator('[data-lessons-json]').getAttribute('href'));
+  data.algorithms[0].example.expect[Object.keys(data.algorithms[0].example.expect)[0]] = 'wrong';
+  await page.route('**/algorithms.json', (r) => r.fulfill({ json: data }), { times: 1 });
+  await box.getByRole('button').click();
+  await expect(box).toHaveAttribute('data-state', 'differs');
+  await expect(box.getByText('The answer differs from the reference case.')).toBeVisible();
+  await expect(box.getByText('The answer matches the reference case.')).toBeHidden();
+});

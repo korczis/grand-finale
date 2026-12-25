@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { FILE, lesson, lessons, main, SCHEMA, units, WIKI, wiki } from './algoglyph-lessons.mjs';
+import { example, FILE, lesson, lessons, main, SCHEMA, units, WIKI, wiki } from './algoglyph-lessons.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-lessons-'));
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -17,7 +17,7 @@ const ARCH = '[[page]]\nid = "p"\n[[page.node]]\nid = "a"\nalgorithm = "x"\nsour
 const whole = () => ({
   'algorithms/x/README.md': '---\nid: x\ntitle: "The X"\n---\n',
   'algorithms/x/contract.json': JSON.stringify({ declarations: { contract: { properties: ['p'] }, pedagogy: { objectives: ['Look.'], exercises: [{ id: 'break-it', prompt: 'Break it.' }] } } }),
-  'algorithms/x/cases.json': JSON.stringify({ cases: [{}, {}], refused: [{}] }),
+  'algorithms/x/cases.json': JSON.stringify({ cases: [{ id: 'first', input: { n: 1 }, expect: { y: 2, tolerance: 0.5 } }, {}], refused: [{}] }),
   'algorithms/x/i18n/cs.md': '---\nid: x\n---\n\n## title\n\nTo X\n\n## objective.look\n\nDívej se.\n\n## exercise.break-it\n\nRozbij to.\n',
 });
 const reader = (files) => (p) => files[p];
@@ -30,9 +30,14 @@ test('an algorithm is told in both languages, with a link that opens each exerci
   const x = lesson('x', reader(whole()));
   assert.deepEqual(x, {
     id: 'x', url: 'https://korczis.github.io/algoglyph/#/p/x', editor: 'https://korczis.github.io/algoglyph/#/ide/x',
+    tool: 'algoglyph_x', example: { id: 'first', input: { n: 1 }, expect: { y: 2 }, within: 0.5 },
     cases: 3, properties: 1, cs: { title: 'To X', goals: ['Dívej se.'] }, en: { title: 'The X', goals: ['Look.'] },
     exercises: [{ id: 'break-it', url: 'https://korczis.github.io/algoglyph/#/ide/x?ex=break-it', cs: 'Rozbij to.', en: 'Break it.' }],
   });
+});
+
+test('a case without a tolerance states its numbers exactly', () => {
+  assert.deepEqual(example({ id: 'c', why: 'w', input: [], expect: { y: 1 } }), { id: 'c', input: [], expect: { y: 1 }, within: 0 });
 });
 
 test('a package that teaches or proves too little is refused by name, with every part it lacks', () => {

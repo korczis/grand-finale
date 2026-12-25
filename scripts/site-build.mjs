@@ -133,7 +133,7 @@ run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/li
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });
 run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--bar', 'site/page-bar.json', '--json', 'target/page-inventory.json', '--md', 'target/page-inventory.md']);
 run('node', ['scripts/api-gate.mjs', OUT, '--site', site]);
-run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/mcp-server.test.mjs', 'scripts/algoglyph-lab.test.mjs']);
+run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/mcp-server.test.mjs', 'scripts/algoglyph-lab.test.mjs', 'scripts/gf-lesson.test.mjs']);
 run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
 run('node', ['scripts/csp.mjs', OUT, '--check']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

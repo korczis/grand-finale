@@ -5,7 +5,8 @@
 {%- set learn = load_data(path="static/algorithms.json", format="json") %}
 <section class="gf-section" aria-labelledby="learn" data-lessons>
   <h2 id="learn" class="gf-h2 mb-2">{{ trans(key="learn_title", lang=lang) }}</h2>
-  <p class="mb-4 text-body">{{ trans(key="learn_text", lang=lang) }}</p>
+  <p class="mb-2 text-body">{{ trans(key="learn_text", lang=lang) }}</p>
+  <p class="mb-4 text-body" data-js>{{ trans(key="learn_run_text", lang=lang) }}</p>
   <ul class="grid items-start gap-3 lg:grid-cols-2">
     {%- for a in learn.algorithms %}
     {%- set_global here = false %}
@@ -19,6 +20,20 @@
       <ul class="my-2 list-disc space-y-1 ps-5 text-base text-body sm:text-sm">
         {%- for goal in t.goals %}<li>{{ goal }}</li>{% endfor %}
       </ul>
+      <div x-data="gfLesson('{{ a.id }}')" data-js data-lesson-run :data-state="state">
+        <button type="button" :disabled="state === 'running'" @click="run()" class="my-1 inline-flex min-h-11 items-center justify-center rounded-base border border-default px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft disabled:opacity-50"><span x-show="state !== 'running'">{{ trans(key="learn_try", lang=lang) }}</span><span x-cloak x-show="state === 'running'">{{ trans(key="learn_trying", lang=lang) }}</span><span class="sr-only">: {{ t.title }}</span></button>
+        <div role="status" class="text-base text-body sm:text-sm">
+          <p x-cloak x-show="state === 'failed'" class="font-semibold text-heading">{{ trans(key="learn_failed", lang=lang) }} <span x-text="problem"></span></p>
+          <div x-cloak x-show="state === 'same' || state === 'differs'">
+            <p class="font-semibold text-heading"><span x-show="state === 'same'">✓ {{ trans(key="learn_same", lang=lang) }}</span><span x-show="state === 'differs'">✕ {{ trans(key="learn_differs", lang=lang) }}</span></p>
+            <p>{{ trans(key="learn_time", lang=lang) }} <strong class="text-heading"><span x-text="ms" data-ms></span>&nbsp;ms</strong> ({{ trans(key="learn_runs", lang=lang) }} <span x-text="runs" data-runs></span>)</p>
+          </div>
+        </div>
+        <dl x-cloak x-show="asked" class="mt-2 text-base text-body sm:text-sm">
+          <dt class="font-medium text-heading">{{ trans(key="learn_asked", lang=lang) }}</dt><dd><code class="block max-h-32 overflow-auto break-all rounded-base bg-neutral-secondary-medium p-2 text-heading" tabindex="0" aria-label="{{ trans(key="learn_asked", lang=lang) }}: {{ t.title }}" x-text="asked"></code></dd>
+          <dt class="mt-2 font-medium text-heading">{{ trans(key="learn_answer", lang=lang) }}</dt><dd><code class="block max-h-32 overflow-auto break-all rounded-base bg-neutral-secondary-medium p-2 text-heading" tabindex="0" aria-label="{{ trans(key="learn_answer", lang=lang) }}: {{ t.title }}" x-text="answer" data-answer></code></dd>
+        </dl>
+      </div>
       <details class="group text-base text-body sm:text-sm">
         <summary class="flex min-h-11 cursor-pointer items-center gap-2 font-medium text-heading"><svg class="h-3 w-3 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 1 4 4-4 4"/></svg>{{ trans(key="learn_exercises", lang=lang) }} ({{ a.exercises | length }})</summary>
         <ul class="space-y-2">

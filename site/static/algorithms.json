@@ -6,8 +6,99 @@
       "id": "topological-sort",
       "url": "https://korczis.github.io/algoglyph/#/p/topological-sort",
       "editor": "https://korczis.github.io/algoglyph/#/ide/topological-sort",
+      "tool": "algoglyph_topological-sort",
       "cases": 10,
       "properties": 5,
+      "example": {
+        "id": "reference-graph",
+        "input": {
+          "vertices": 13,
+          "edges": [
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              6
+            ]
+          ]
+        },
+        "expect": {
+          "acyclic": true,
+          "order": [
+            8,
+            7,
+            2,
+            3,
+            0,
+            5,
+            1,
+            6,
+            9,
+            11,
+            10,
+            12,
+            4
+          ],
+          "cycle": [],
+          "searches": 4,
+          "edges_examined": 15
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Topologické uspořádání",
         "goals": [
@@ -55,8 +146,98 @@
       "id": "dijkstra",
       "url": "https://korczis.github.io/algoglyph/#/p/dijkstra",
       "editor": "https://korczis.github.io/algoglyph/#/ide/dijkstra",
+      "tool": "algoglyph_dijkstra",
       "cases": 8,
       "properties": 4,
+      "example": {
+        "id": "reference-graph",
+        "input": {
+          "edges": [
+            {
+              "from": "A",
+              "to": "B",
+              "cost": 13
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "cost": 2
+            },
+            {
+              "from": "A",
+              "to": "D",
+              "cost": 8
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "cost": 3
+            },
+            {
+              "from": "C",
+              "to": "E",
+              "cost": 9
+            },
+            {
+              "from": "D",
+              "to": "B",
+              "cost": 6
+            },
+            {
+              "from": "D",
+              "to": "E",
+              "cost": 1
+            },
+            {
+              "from": "E",
+              "to": "B",
+              "cost": 4
+            },
+            {
+              "from": "E",
+              "to": "F",
+              "cost": 5
+            },
+            {
+              "from": "F",
+              "to": "B",
+              "cost": 12
+            },
+            {
+              "from": "B",
+              "to": "F",
+              "cost": 11
+            },
+            {
+              "from": "C",
+              "to": "A",
+              "cost": 7
+            },
+            {
+              "from": "G",
+              "to": "B",
+              "cost": 10
+            }
+          ],
+          "start": "A",
+          "target": "B"
+        },
+        "expect": {
+          "status": "found",
+          "cost": 10,
+          "path": [
+            "A",
+            "C",
+            "D",
+            "E",
+            "B"
+          ],
+          "expansions": 5,
+          "pushed": 10,
+          "stale_skipped": 1
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Dijkstrův algoritmus",
         "goals": [
@@ -104,8 +285,174 @@
       "id": "dag-path-labels",
       "url": "https://korczis.github.io/algoglyph/#/p/dag-path-labels",
       "editor": "https://korczis.github.io/algoglyph/#/ide/dag-path-labels",
+      "tool": "algoglyph_dag-path-labels",
       "cases": 9,
       "properties": 7,
+      "example": {
+        "id": "reference-graph",
+        "input": {
+          "vertices": 9,
+          "source": 0,
+          "edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              2,
+              8,
+              4
+            ],
+            [
+              3,
+              8,
+              0
+            ],
+            [
+              4,
+              5,
+              0
+            ],
+            [
+              4,
+              6,
+              0
+            ],
+            [
+              5,
+              6,
+              2
+            ],
+            [
+              6,
+              7,
+              0
+            ],
+            [
+              5,
+              8,
+              0
+            ],
+            [
+              8,
+              7,
+              0
+            ]
+          ]
+        },
+        "expect": {
+          "acyclic": true,
+          "reachable": 9,
+          "paths": [
+            [
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          ],
+          "total": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            5,
+            3
+          ]
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Cesty v DAG spočtené podle štítků, kterými projdou",
         "goals": [
@@ -153,8 +500,137 @@
       "id": "dominator-tree",
       "url": "https://korczis.github.io/algoglyph/#/p/dominator-tree",
       "editor": "https://korczis.github.io/algoglyph/#/ide/dominator-tree",
+      "tool": "algoglyph_dominator-tree",
       "cases": 8,
       "properties": 6,
+      "example": {
+        "id": "reference-graph",
+        "input": {
+          "vertices": 13,
+          "root": 0,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              12,
+              8
+            ]
+          ]
+        },
+        "expect": {
+          "idom": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            7,
+            0,
+            4
+          ],
+          "reachable": 13,
+          "order": [
+            0,
+            1,
+            4,
+            12,
+            8,
+            5,
+            11,
+            9,
+            2,
+            3,
+            6,
+            7,
+            10
+          ],
+          "edges_examined": 21
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Strom dominátorů (Lengauer–Tarjan)",
         "goals": [
@@ -202,8 +678,90 @@
       "id": "one-euro-filter",
       "url": "https://korczis.github.io/algoglyph/#/p/one-euro-filter",
       "editor": "https://korczis.github.io/algoglyph/#/ide/one-euro-filter",
+      "tool": "algoglyph_one-euro-filter",
       "cases": 16,
       "properties": 4,
+      "example": {
+        "id": "two-channels",
+        "input": {
+          "min_cutoff": 1,
+          "beta": 0.05,
+          "d_cutoff": 1,
+          "t_ms": [
+            0,
+            20,
+            40,
+            60,
+            80,
+            80,
+            100,
+            120,
+            140,
+            160
+          ],
+          "channels": [
+            [
+              0,
+              1.5,
+              -1,
+              0.5,
+              12,
+              50,
+              24,
+              36,
+              48,
+              48.5
+            ],
+            [
+              5,
+              4,
+              5.5,
+              4.5,
+              5,
+              5,
+              4,
+              6,
+              5,
+              4.5
+            ]
+          ],
+          "missing": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "expect": {
+          "filtered": [
+            [
+              0,
+              0.22694773971833693,
+              0.08640283673746299,
+              0.13829300772578362,
+              4.384025576269921,
+              4.384025576269921,
+              15.072399758678051,
+              28.556589361844484,
+              42.11743313801775,
+              46.557521141161864
+            ],
+            [
+              5,
+              4.8615231295349774,
+              4.937181465527685,
+              4.937181465527685,
+              4.944469612499613,
+              4.944469612499613,
+              4.811576669544793,
+              4.951556143560585,
+              4.95729314851607,
+              4.903257212436798
+            ]
+          ]
+        },
+        "within": 1e-9
+      },
       "cs": {
         "title": "Filtr One Euro krok za krokem",
         "goals": [
@@ -245,8 +803,65 @@
       "id": "geofence-margin",
       "url": "https://korczis.github.io/algoglyph/#/p/geofence-margin",
       "editor": "https://korczis.github.io/algoglyph/#/ide/geofence-margin",
+      "tool": "algoglyph_geofence-margin",
       "cases": 16,
       "properties": 5,
+      "example": {
+        "id": "between-outline-and-hole",
+        "input": {
+          "shape": "polygon",
+          "geometry": [
+            [
+              [
+                950000,
+                950000
+              ],
+              [
+                950000,
+                1050000
+              ],
+              [
+                1050000,
+                1050000
+              ],
+              [
+                1050000,
+                950000
+              ]
+            ],
+            [
+              [
+                990000,
+                990000
+              ],
+              [
+                990000,
+                1010000
+              ],
+              [
+                1010000,
+                1010000
+              ],
+              [
+                1010000,
+                990000
+              ]
+            ]
+          ],
+          "size_m": 0,
+          "point": [
+            1005000,
+            1030000
+          ],
+          "hysteresis_m": 15,
+          "accuracy_m": 10
+        },
+        "expect": {
+          "side": "inside",
+          "margin_m": 222.39
+        },
+        "within": 0.204
+      },
       "cs": {
         "title": "Okraj se znaménkem vůči geofence",
         "goals": [
@@ -294,8 +909,81 @@
       "id": "ccw-intersection",
       "url": "https://korczis.github.io/algoglyph/#/p/ccw-intersection",
       "editor": "https://korczis.github.io/algoglyph/#/ide/ccw-intersection",
+      "tool": "algoglyph_ccw-intersection",
       "cases": 20,
       "properties": 3,
+      "example": {
+        "id": "reference-request",
+        "input": {
+          "segments": [
+            [
+              0,
+              0,
+              4,
+              4
+            ],
+            [
+              0,
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              4,
+              6,
+              2
+            ],
+            [
+              2,
+              2,
+              3,
+              3
+            ],
+            [
+              5,
+              5,
+              7,
+              7
+            ],
+            [
+              1,
+              -1,
+              1,
+              5
+            ]
+          ]
+        },
+        "expect": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Orientace a průsečík úseček",
         "goals": [
@@ -337,8 +1025,22 @@
       "id": "civil-days",
       "url": "https://korczis.github.io/algoglyph/#/p/civil-days",
       "editor": "https://korczis.github.io/algoglyph/#/ide/civil-days",
+      "tool": "algoglyph_civil-days",
       "cases": 15,
       "properties": 5,
+      "example": {
+        "id": "epoch",
+        "input": {
+          "year": 1970,
+          "month": 1,
+          "day": 1
+        },
+        "expect": {
+          "days": 0,
+          "weekday": 4
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Dny z kalendářního data a zpět",
         "goals": [
@@ -380,8 +1082,46 @@
       "id": "interval-cover",
       "url": "https://korczis.github.io/algoglyph/#/p/interval-cover",
       "editor": "https://korczis.github.io/algoglyph/#/ide/interval-cover",
+      "tool": "algoglyph_interval-cover",
       "cases": 18,
       "properties": 5,
+      "example": {
+        "id": "out-of-order",
+        "input": {
+          "lo": 0,
+          "hi": 10,
+          "intervals": [
+            [
+              6,
+              9
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ]
+          ]
+        },
+        "expect": {
+          "answers": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "covered": true,
+          "first_covered": 3,
+          "reach": 10
+        },
+        "within": 0
+      },
       "cs": {
         "title": "Pokrývá sjednocení intervalů okno",
         "goals": [

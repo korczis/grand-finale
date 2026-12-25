@@ -32,6 +32,12 @@ export function units(markdown) {
   }));
 }
 
+/** The package's first reference case, to be run in the page: the stated answer and how far a number may lie. */
+export function example({ id, input, expect }) {
+  const [slack, stated] = [true, false].map((s) => Object.entries(expect).filter(([k]) => k.startsWith('tolerance') === s));
+  return { id, input, expect: Object.fromEntries(stated), within: slack[0]?.[1] ?? 0 };
+}
+
 /** One algorithm as its package teaches it, or the parts it lacks. */
 export function lesson(id, read) {
   const contract = JSON.parse(read(`algorithms/${id}/contract.json`));
@@ -47,12 +53,13 @@ export function lesson(id, read) {
     !objectives.length && 'a goal', goals.length !== objectives.length && 'every goal in Czech',
     !exercises.length && 'an exercise',
     ...exercises.filter((x) => !cs.get(`exercise.${x.id}`)).map((x) => `the exercise ${x.id} in Czech`),
-    !tried && 'a reference case', !judged && 'a judged property',
+    !cases.cases.length && 'a reference case', !judged && 'a judged property',
   ].filter(Boolean);
   if (lacks.length) throw new Error(`${id} lacks ${lacks.join(', ')}`);
   const editor = `${HOME}#/ide/${id}`;
   return {
-    id, url: `${HOME}#/p/${id}`, editor, cases: tried, properties: judged,
+    id, url: `${HOME}#/p/${id}`, editor, tool: `algoglyph_${id}`, cases: tried, properties: judged,
+    example: example(cases.cases[0]),
     cs: { title: cs.get('title'), goals },
     en: { title, goals: objectives },
     exercises: exercises.map((x) => ({
