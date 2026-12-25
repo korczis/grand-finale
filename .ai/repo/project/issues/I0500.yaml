@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "a green pages run on main whose algoglyph-conformance artifact holds no not_run and no disagreement"
 created_at: 2026-12-24
-updated_at: 2026-12-24
+updated_at: 2026-12-25T08:44:05Z
+started_at: 2026-12-25T08:43:44Z
+started_event: sha256:2317ea7570c9c3d16256a2fc46988f98d7781a88ddf9de155e24a0dbf8bf43a9
+verified_at: 2026-12-25T08:43:56Z
+verified_event: sha256:f0aad9a7e5923b4ea60698edbe1d8aea423983a4db2edd436a025c2004984173
+completed_at: 2026-12-25T08:44:05Z
+completed_event: sha256:d3c6a2543c4f8b5902f910eef8551a0b2dc433a1a19595952cb03add1b26172e
+evidence:
+  - covers: "a green pages run on main whose algoglyph-conformance artifact holds no not_run and no disagreement"
+    type: ci
+    command: "the pages workflow (.github/workflows/pages.yml)"
+    result: "pages run on main green; its conformance step on the fixtures: 82 rows, 75 agree, 0 disagree, 0 not run, 7 not applicable"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/51747659101"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:43:52Z

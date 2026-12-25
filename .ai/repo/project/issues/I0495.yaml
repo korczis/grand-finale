@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the merged commit, https://ifever.dev/build.json serving it, a served page carrying the policy, and the Verify production job of that run green"
 created_at: "2026-12-19"
-updated_at: "2026-12-24"
+updated_at: 2026-12-25T08:43:09Z
+started_at: 2026-12-25T08:42:53Z
+started_event: sha256:d0ab8c679d137f7e7133734a1c77c370cb064f49f5087717417ad7b459f0d9b8
+verified_at: 2026-12-25T08:43:02Z
+verified_event: sha256:8e793ab5a7a98d223282be0e43038e2e93670a3245452579bcc6b44ed8e86335
+completed_at: 2026-12-25T08:43:09Z
+completed_event: sha256:9105679a958b6f9a5474a8e529931b9e4a93cc8fb2329d1c236ab04275c9374f
+evidence:
+  - covers: "the merged commit, https://ifever.dev/build.json serving it, a served page carrying the policy, and the Verify production job of that run green"
+    type: ci
+    command: "the pages workflow (.github/workflows/pages.yml)"
+    result: "served-scripts on production: 3 pages, no script from elsewhere; verify job green on 2026-12-25: production served this commit and all 2845 browser tests passed on https://ifever.dev/, csp.spec.mjs among them. Cloudflare's measuring still read Enable outside the EU until 2026-12-25 07:44Z, when it was set to Disable at the owner's request (owner-answers-2026-12-25.md, pull request 185); this check began at 08:17Z, after that"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/51747659101"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:42:59Z
