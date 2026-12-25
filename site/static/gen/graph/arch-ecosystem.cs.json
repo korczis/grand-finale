@@ -6,11 +6,11 @@
       "id": "gf->algoglyph",
       "outcome": "závislost v Cargo",
       "to": "algoglyph",
-      "to_label": "AlgoGlyph (rev fce8290)"
+      "to_label": "AlgoGlyph (rev 76dbcb7)"
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->order",
       "outcome": "Kahnův algoritmus",
       "to": "order",
@@ -18,7 +18,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->soonest",
       "outcome": "Dijkstrův algoritmus",
       "to": "soonest",
@@ -26,7 +26,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->routes",
       "outcome": "Dijkstrův algoritmus",
       "to": "routes",
@@ -34,7 +34,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->outcomes",
       "outcome": "cesty podle značek",
       "to": "outcomes",
@@ -42,7 +42,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->all-pass",
       "outcome": "strom dominátorů",
       "to": "all-pass",
@@ -50,7 +50,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->smooth",
       "outcome": "filtr One Euro",
       "to": "smooth",
@@ -58,7 +58,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->distance",
       "outcome": "vzdálenost po kouli",
       "to": "distance",
@@ -66,7 +66,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->side",
       "outcome": "vzdálenost od hranice",
       "to": "side",
@@ -74,7 +74,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->domain",
       "outcome": "kontrola tvaru",
       "to": "domain",
@@ -82,7 +82,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->outline",
       "outcome": "společné body úseček",
       "to": "outline",
@@ -90,7 +90,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->calendar",
       "outcome": "dny z data a zpět",
       "to": "calendar",
@@ -98,7 +98,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->coverage",
       "outcome": "pokrytí intervaly",
       "to": "coverage",
@@ -161,7 +161,7 @@
       "kind": "component",
       "kind_name": "Součást",
       "kind_text": "Kód, který něco počítá nebo ověřuje.",
-      "label": "AlgoGlyph (rev fce8290)",
+      "label": "AlgoGlyph (rev 76dbcb7)",
       "outcomes": [
         "Kahnův algoritmus",
         "Dijkstrův algoritmus",
@@ -179,7 +179,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "AlgoGlyph (rev fce8290)",
+      "sub": "AlgoGlyph (rev 76dbcb7)",
       "terminal": false,
       "unwired": []
     },

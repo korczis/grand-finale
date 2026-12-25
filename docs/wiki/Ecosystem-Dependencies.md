@@ -26,7 +26,7 @@ in Mechanisms and principles.
 ## AlgoGlyph
 
 [AlgoGlyph](https://github.com/korczis/algoglyph) (MIT) is pinned at revision
-`fce8290e917e25e9d953880810e1afd596b7162a` in the workspace `Cargo.toml` with one feature
+`76dbcb7d2f41cf48f1e7d1614899edbb5fc7d5a4` in the workspace `Cargo.toml` with one feature
 for each kernel it uses. The validator binds every plan edge as a port binding and asks
 `workflow::planner::topo_order` for Kahn's order: a plan that is not acyclic is the error `cycle`,
 and the order becomes `inferred.order`. Over the same edges, weighted by the least time each outcome

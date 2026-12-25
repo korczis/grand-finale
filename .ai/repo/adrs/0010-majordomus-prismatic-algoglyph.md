@@ -25,7 +25,7 @@ exactly as it is.
 
 | Component | Source, revision, licence | How it is used | State |
 |---|---|---|---|
-| AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `fce8290e917e25e9d953880810e1afd596b7162a`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
+| AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `76dbcb7d2f41cf48f1e7d1614899edbb5fc7d5a4`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
 | AlgoGlyph `algoglyph-kernels` (`workflow::search`) | the same dependency and revision | Dijkstra's algorithm finds the least time from a due check-in to each action: `inferred.soonest`, one sentence with its route in the editor and in `grand-finale describe` (I0225) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`path-labels`, `dominators`) | the same dependency and revision | invariant S1 reads the routes to each action counted by their outcomes; `reference_not_passed` asks whether every route passes a step (`gf_model::passes`, I0228) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`one-euro`, `geo`) | the same dependency and revision | Safety Sessions: smoothed fixes and the signed margin to a geofence (I0128, I0228) | implemented |

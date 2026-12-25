@@ -6,11 +6,11 @@
       "id": "gf->algoglyph",
       "outcome": "Cargo dependency",
       "to": "algoglyph",
-      "to_label": "AlgoGlyph (rev fce8290)"
+      "to_label": "AlgoGlyph (rev 76dbcb7)"
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->order",
       "outcome": "Kahn's algorithm",
       "to": "order",
@@ -18,7 +18,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->soonest",
       "outcome": "Dijkstra's algorithm",
       "to": "soonest",
@@ -26,7 +26,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->routes",
       "outcome": "Dijkstra's algorithm",
       "to": "routes",
@@ -34,7 +34,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->outcomes",
       "outcome": "paths counted by labels",
       "to": "outcomes",
@@ -42,7 +42,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->all-pass",
       "outcome": "the dominator tree",
       "to": "all-pass",
@@ -50,7 +50,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->smooth",
       "outcome": "the One Euro filter",
       "to": "smooth",
@@ -58,7 +58,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->distance",
       "outcome": "great-circle distance",
       "to": "distance",
@@ -66,7 +66,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->side",
       "outcome": "distance to the boundary",
       "to": "side",
@@ -74,7 +74,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->domain",
       "outcome": "check of the shape",
       "to": "domain",
@@ -82,7 +82,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->outline",
       "outcome": "points two segments share",
       "to": "outline",
@@ -90,7 +90,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->calendar",
       "outcome": "days from a date and back",
       "to": "calendar",
@@ -98,7 +98,7 @@
     },
     {
       "from": "algoglyph",
-      "from_label": "AlgoGlyph (rev fce8290)",
+      "from_label": "AlgoGlyph (rev 76dbcb7)",
       "id": "algoglyph->coverage",
       "outcome": "cover by intervals",
       "to": "coverage",
@@ -161,7 +161,7 @@
       "kind": "component",
       "kind_name": "Component",
       "kind_text": "Code that computes or checks something.",
-      "label": "AlgoGlyph (rev fce8290)",
+      "label": "AlgoGlyph (rev 76dbcb7)",
       "outcomes": [
         "Kahn's algorithm",
         "Dijkstra's algorithm",
@@ -179,7 +179,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "AlgoGlyph (rev fce8290)",
+      "sub": "AlgoGlyph (rev 76dbcb7)",
       "terminal": false,
       "unwired": []
     },
