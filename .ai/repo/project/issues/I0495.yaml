@@ -39,7 +39,7 @@ evidence:
   - covers: "the merged commit, https://ifever.dev/build.json serving it, a served page carrying the policy, and the Verify production job of that run green"
     type: ci
     command: "the pages workflow (.github/workflows/pages.yml)"
-    result: "served-scripts on production: 3 pages, no script from elsewhere; verify job green on 2026-12-25: production served this commit and all 2845 browser tests passed on https://ifever.dev/, csp.spec.mjs among them. The owner confirmed on 2026-12-24 that the measuring is disabled (owner-answers-2026-12-24.md)"
+    result: "served-scripts on production: 3 pages, no script from elsewhere; verify job green on 2026-12-25: production served this commit and all 2845 browser tests passed on https://ifever.dev/, csp.spec.mjs among them. Cloudflare's measuring still read Enable outside the EU until 2026-12-25 07:44Z, when it was set to Disable at the owner's request (owner-answers-2026-12-25.md, pull request 185); this check began at 08:17Z, after that"
     artifact: "https://github.com/korczis/grand-finale/actions/runs/51747659101"
     commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
     recorded_at: 2026-12-25T08:42:59Z
