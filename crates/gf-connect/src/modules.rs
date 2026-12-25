@@ -144,7 +144,7 @@ mod tests {
         ] {
             let p = bound(rules);
             assert_eq!((p.len(), p[0].code), (1, "rules_failed"), "{rules}");
-            assert!(p[0].why.contains(says), "{rules}: {}", p[0].why);
+            assert!(p[0].why.contains(says), "{rules}");
         }
     }
 }
