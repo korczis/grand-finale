@@ -9,7 +9,7 @@ use gf_model::describe::describe;
 use gf_model::safety::scenario::{self, SafetyRun, SafetyScenario};
 use gf_model::safety::session::SafetySession;
 use gf_model::time::{parse_instant, parse_span};
-use gf_model::validate::{authorize, parse_and_validate};
+use gf_model::validate::{authorize, parse_and_validate, Issue};
 use gf_model::{LogEntry, Plan};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -53,6 +53,19 @@ fn load_plan(path: &Path) -> Result<Plan, String> {
             serde_json::to_string_pretty(&report.errors).unwrap()
         )),
     }
+}
+
+/// What a command says of a file that is not a plan: each finding at the place the editor names
+/// (I0229), such as `nodes[2]`, or its reason alone when the reason lies in no part.
+fn refusal(path: &Path, errors: &[Issue]) -> String {
+    let why: Vec<String> = errors
+        .iter()
+        .map(|e| match e.path.as_str() {
+            "" => e.message.clone(),
+            place => format!("{place}: {}", e.message),
+        })
+        .collect();
+    format!("{}: {}", path.display(), why.join("; "))
 }
 
 /// The plan file a scenario names, next to the scenarios directory.
@@ -268,10 +281,7 @@ fn say(args: &[String]) -> Result<ExitCode, String> {
     let words = words(lang)?;
     let path = Path::new(path.ok_or("describe needs a plan")?);
     let (plan, report) = parse_and_validate(&read(path)?);
-    let plan = plan.ok_or_else(|| {
-        let why: Vec<&str> = report.errors.iter().map(|e| e.message.as_str()).collect();
-        format!("{}: {}", path.display(), why.join("; "))
-    })?;
+    let plan = plan.ok_or_else(|| refusal(path, &report.errors))?;
     let ui = |k: &str| words[k].as_str().unwrap_or(k).to_string();
     let said = describe(&plan, &report, &ui);
     let text = |v: &serde_json::Value| v.as_str().unwrap_or_default().to_string();
@@ -487,9 +497,11 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
         }
         Some("describe") => say(&args[1..]),
         Some("digest") => {
-            let (_, report) =
-                parse_and_validate(&read(Path::new(args.get(1).ok_or("digest needs a plan")?))?);
-            println!("{}", report.digest.ok_or("unparseable plan")?);
+            let path = Path::new(args.get(1).ok_or("digest needs a plan")?);
+            let (_, report) = parse_and_validate(&read(path)?);
+            // Only a file that is not a plan has no digest, and its one finding says why.
+            let digest = report.digest.as_ref();
+            println!("{}", digest.ok_or_else(|| refusal(path, &report.errors))?);
             Ok(ExitCode::SUCCESS)
         }
         Some("sign") => {
