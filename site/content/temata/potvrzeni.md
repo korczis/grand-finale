@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 65
+count = 64
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -332,11 +332,6 @@ title = "Mechanismy a principy"
 
 [[extra.groups]]
 at = "akademie/"
-title = "Akademie"
-
-[[extra.groups.items]]
-description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
-path = "akademie/"
 title = "Akademie"
 
 [[extra.groups.items]]

@@ -124,6 +124,12 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"

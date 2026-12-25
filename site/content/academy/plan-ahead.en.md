@@ -222,6 +222,13 @@ minutes = 5
 path = "en/academy/connect-a-service/"
 title = "Connect a service and keep the secret at home"
 
+[[extra.lessons]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+minutes = 6
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.next]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
 id = "confirmation-is-evidence"

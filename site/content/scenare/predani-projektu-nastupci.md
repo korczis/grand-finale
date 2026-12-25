@@ -30,6 +30,12 @@ title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
+[[extra.academy_links]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [extra.article]
 characters = 6192
 checklist = ["Změř, jak dlouho ti trvá dostat se na cestách ke klíči nebo aspoň k poště. Ochranná lhůta má být delší.", "Polož si otázku, jestli bys unesl, kdyby nástupce postup dostal a ty ses druhý den vrátil.", "Přečti si plán a u každého dokumentu ověř, jestli ho opravdu některý krok předává.", "Dohodni s nástupcem, že se ti před prvním krokem ještě jednou pokusí dovolat.", "Přehraj si běh až do konce a pojmenuj, kdo všechno ho mohl zastavit.", "Zapiš si, že po předání plán končí a další je potřeba teprve podepsat."]

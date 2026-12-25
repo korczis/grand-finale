@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 85
+count = 87
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -404,9 +404,19 @@ at = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
+description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
+path = "en/academy/"
+title = "Academy"
+
+[[extra.groups.items]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
+
+[[extra.groups.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
 
 [[extra.groups]]
 at = "en/faq/"

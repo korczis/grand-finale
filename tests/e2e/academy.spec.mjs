@@ -166,6 +166,7 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
     await page.goto(BASE + index);
     const lessons = await page.locator('[data-academy-lesson]').evaluateAll((links) => [...new Set(links.map((a) => a.href))]);
     expect(lessons.length).toBeGreaterThan(1);
+    test.setTimeout(20_000 * lessons.length); // the walk grows with the Academy
     for (const lesson of lessons) {
       await page.goto(lesson);
       const right = page.locator('[data-academy-choice=right]');
@@ -194,6 +195,7 @@ test.describe('academy on a phone without JavaScript', () => {
     const links = page.locator('[data-academy-lesson]');
     const count = await links.count();
     expect(count).toBeGreaterThan(1);
+    test.setTimeout(20_000 * count); // the walk grows with the Academy
     for (let i = 0; i < count; i++) {
       await page.goto(BASE + 'akademie/');
       await links.nth(i).click();
@@ -212,3 +214,13 @@ test.describe('academy on a phone without JavaScript', () => {
     }
   });
 });
+
+for (const [lang, lesson] of [['cs', 'akademie/zkontroluj-plan/'], ['en', 'en/academy/check-the-plan/']]) {
+  test(`academy ${lang}: the lesson on the plan check leads to algorithms that run (I0510)`, async ({ page }) => {
+    await page.goto(`${BASE}${lesson}`);
+    await expect(page.locator('[data-academy-choice=right]')).toHaveCount(1);
+    await page.locator('[data-academy-article] a[href*="#learn"]').click();
+    await expect(page.locator('#learn')).toBeInViewport();
+    await expect(page.locator('[data-lesson-run]').first().getByRole('button')).toBeVisible();
+  });
+}

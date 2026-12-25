@@ -9,6 +9,7 @@ objective: "For every algorithm the site takes from AlgoGlyph a reader finds, fr
 why: "The owner on 2026-12-25, verbatim: 'pokracuj pushuj deployuj landuj overuj updatuj prubezne veskere souvisiejici pages, views, components, docs, markdowns, //// pridej demos, tutoruials, academy, enforcni update, in sync, via tooling, tested, benchmarked, documented, all pages updated, extended, rich, presented, explained, visible'. Today the ecosystem page links each algorithm's page in AlgoGlyph and nothing says whether a tutorial or a measurement exists."
 scope:
   - "registry/architecture.toml"
+  - "registry/academy.toml"
   - "xtask/src/site.rs"
   - "scripts/algoglyph-lessons.mjs"
   - "site/static/algorithms.json"
@@ -23,10 +24,12 @@ acceptance_criteria:
   - "The build refuses a use whose package has no goal, no exercise, no Czech text, no reference case or no judged property, and names what is missing"
   - "Each use can be run in the page on its reference case: the answer is compared with the stated one and the time is measured in the reader's browser, so no figure grows old"
   - "The wiki's table of the algorithms is generated from the same data, and its check fails when it is stale"
+  - "An Academy lesson explains, without technical text, which questions these algorithms decide about a plan, leads to where they run and ends in a question a recorded run decides"
   - "The pages for people who plan stay free of technical text; the engineers' pages carry it"
 validation:
   - "cargo test -p xtask"
   - "npx playwright test tests/e2e/architecture-graphs.spec.mjs"
+  - "npx playwright test tests/e2e/academy.spec.mjs"
 evidence_required:
   - "the ecosystem page on production at 390 and 1280 px, with one tutorial opened from it"
 created_at: 2026-12-25
