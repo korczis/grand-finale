@@ -81,8 +81,8 @@ pub struct Case {
     /// Read by the crate's own test, which runs the case.
     #[serde(default, rename = "channels")]
     pub _channels: Vec<String>,
-    #[serde(default, rename = "recipients")]
-    pub _recipients: BTreeMap<String, String>,
+    #[serde(default)]
+    pub recipients: BTreeMap<String, String>,
     pub settings: BTreeMap<String, String>,
 }
 

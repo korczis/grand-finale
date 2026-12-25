@@ -69,6 +69,44 @@ fn every_case_of_every_module_is_judged_as_it_says() {
     assert!(n >= 2 * MODULES.len(), "{n} cases");
 }
 
+/// The rule about a resource's name and the plan's own check of an id are two texts of one thing: a
+/// name the plan takes is never refused here, and one it cannot hold always is.
+#[test]
+fn the_rule_about_a_resource_refuses_exactly_what_no_plan_can_name() {
+    let d = registry::find("collaborator-access").unwrap().descriptor();
+    let long = "a".repeat(64);
+    let longer = "a".repeat(65);
+    let letters = "az09._-AZ /:@č";
+    let mut names: Vec<String> = [&long, &longer, "repo.archive", "vault_1-b"]
+        .map(String::from)
+        .to_vec();
+    names.extend(letters.chars().map(String::from));
+    names.extend(letters.chars().map(|c| format!("a{c}")));
+    let (mut taken, mut refused) = (0, 0);
+    for name in names {
+        let binding = Binding {
+            schema: String::new(),
+            connector: d.id.into(),
+            config_version: d.config_version,
+            plan_digest: String::new(),
+            channels: vec![],
+            recipients: BTreeMap::new(),
+            settings: BTreeMap::from([("resource".into(), name.clone())]),
+        };
+        let found = find(d.id).unwrap().judge(d, &binding);
+        let ok = gf_model::validate::valid_id(&name);
+        let codes: Vec<&str> = found.iter().map(|p| p.code).collect();
+        assert_eq!(
+            codes,
+            if ok { vec![] } else { vec!["resource_name"] },
+            "{name:?}"
+        );
+        taken += usize::from(ok);
+        refused += usize::from(!ok);
+    }
+    assert!(taken > 5 && refused > 5, "{taken} taken, {refused} refused");
+}
+
 #[test]
 fn a_rule_adds_to_what_the_contract_refuses_and_every_reason_is_told() {
     let plan = journalist();

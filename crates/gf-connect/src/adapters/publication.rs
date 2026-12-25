@@ -41,6 +41,7 @@ pub(crate) const fn publishes(
         channels: false,
         idempotency_window,
         public: true,
+        awaits: &[],
     }
 }
 

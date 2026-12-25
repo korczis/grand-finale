@@ -280,6 +280,10 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
     /// Who gets what. Every field has its sentence, so a new effect does not compile without one.
     fn effect(&mut self, id: &str, effect: &Effect) {
         let (document, to): (&str, &[String]) = match effect {
+            // A delegation or state change is said of its resource, by the plan's id for it.
+            Effect::GrantAccess { resource, .. }
+            | Effect::TransferOwnership { resource, .. }
+            | Effect::ChangeState { resource, .. } => (resource, effect.recipients()),
             Effect::SimulatedRelease {
                 document,
                 recipients,
@@ -388,6 +392,9 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
 /// The word an effect goes by in the sentences about it.
 fn effect_word(effect: &Effect) -> &'static str {
     match effect {
+        Effect::GrantAccess { .. } => "grant_access",
+        Effect::TransferOwnership { .. } => "transfer_ownership",
+        Effect::ChangeState { .. } => "make_public",
         Effect::SimulatedRelease { .. } => "release",
         Effect::SimulatedNotify { .. } => "notify",
         Effect::SimulatedPublish { .. } => "publish",

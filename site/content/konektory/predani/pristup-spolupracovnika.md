@@ -140,13 +140,9 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [extra.contract]
-issue = "I0329"
-state = "pending"
-text = "Zatím nepostavený. Postaví ho issue"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "typy účinků pro delegaci a změnu stavu"
+operational = false
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele, ale zatím není provozní: běží jen v simulátoru. Kterému účtu přístup nebo vlastnictví připadne, dnes určuje jen nepodepsaná konfigurace hostitele; dokud vazby nepodepíšeš (ADR 0018, otevřené), hostitel ho odmítne spustit."
 
 [[extra.crumbs]]
 label = "Domů"
@@ -187,6 +183,79 @@ path = "konektory/predani/stav/navrzeno/"
 [extra.facet_links.visibility]
 label = "Kdo uvidí"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "collaborator-access"
+fill = 2
+operational = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// Several people may get access, each through their own account.
+fn check(c) {
+    common(c) + named(c.resource)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/collaborator-access"
+
+[[extra.form.cases]]
+name = "two people, each at their own account"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
+
+[[extra.form.cases]]
+name = "two people at one account"
+refused = ["Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."]
+
+[extra.form.problems]
+attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+channel_twice = "Stejný kanál je uvedený dvakrát."
+channel_unknown = "Takový kanál v plánu není."
+channels_missing = "Vyber aspoň jeden kanál."
+channels_none = "Tento konektor nečte žádný kanál plánu."
+channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+no_connector = "Takový konektor neexistuje."
+one_successor = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
+other_connector = "Nastavení patří jinému konektoru."
+other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+plan_invalid = "Plán není platný."
+prefix_blank = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+prefix_long = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+recipient_unknown = "Takový příjemce v plánu není."
+recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+recipients_missing = "Vyber aspoň jednoho příjemce."
+recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+required = "Tohle je potřeba vyplnit."
+resource_name = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
+rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+schema = "Soubor má jiný formát, než konektor čeká."
+secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+setting_long = "Text je delší než 200 znaků."
+setting_unknown = "Takové nastavení konektor nemá."
+shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+too_many = "Vybráno je víc než 64 položek."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "Id, kterým plán zdroj pojmenovává, třeba repo.archive. Vazba platí jen pro něj a účinek na cokoli jiného konektor odmítne."
+kind = "text"
+label = "Zdroj v plánu"
+name = "resource"
+required = true
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
