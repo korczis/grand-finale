@@ -37,8 +37,10 @@ implementation, a proof, a page where a reader can run it and one place to repai
    what a margin means for a session are decisions of this project, not algorithms.
 4. **A move changes no result.** Code that moves gives the same bits; the recorded traces and their
    digests prove it. A change of a result is a change of its own.
-5. **Shown.** Each use is a part of the ecosystem page (`registry/architecture.toml`, `algorithm`), with
-   a link to the algorithm's page.
+5. **Shown and taught.** Each use is a part of the ecosystem page (`registry/architecture.toml`,
+   `algorithm`), with a link to the algorithm's page. The page also shows its lesson: what to look for
+   and exercises that open ready to run, in both languages. The lessons are derived from the pinned
+   packages (`site/static/algorithms.json`), so a new use or a new pin without them fails (I0510).
 6. **Judged by its own oracle.** Each use's answers on the fixtures are judged by the package's
    oracle (`src/contract/<id>.mjs`) at the pinned revision, so the same code is checked by the method
    AlgoGlyph proves, not by a copy of it. A new use comes with its adapter: a use without one, or
@@ -59,3 +61,8 @@ out AlgoGlyph at the pin and runs `npm run test:algoglyph-conformance`, which ru
 step and fails when an answer disagrees or when an answer corrupted on purpose is not refused; the
 rows are uploaded as the `algoglyph-conformance` artifact (schema
 `grand-finale.algorithm-conformance/v1`).
+
+`scripts/algoglyph-lessons.mjs --check` (I0510) derives the lessons again from the same checkout and
+refuses them, or the wiki's table of the algorithms, when they differ; `npm run test:algoglyph-lessons` runs it in the pages workflow. A package
+without a goal, an exercise, its Czech text, a reference case or a judged property is refused by name.
+`cargo test -p xtask` holds the file to the pinned revision and to the algorithms in use.

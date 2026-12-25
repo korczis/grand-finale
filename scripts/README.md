@@ -22,6 +22,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [algoglyph-conformance.test.mjs](algoglyph-conformance.test.mjs) | The AlgoGlyph conformance step (I0485): its parsing, every verdict a row can carry, and the command line, on the built engine and tool registry. |
 | [algoglyph-lab.mjs](algoglyph-lab.mjs) | AlgoGlyph's own server, built for the browser (I0501): the module that answers the MCP tools `algoglyph_*`, compiled from the sources cargo already holds at the revision Cargo.toml pins, with AlgoGlyph's lockfile and the flags of its scripts/wasm.sh. |
 | [algoglyph-lab.test.mjs](algoglyph-lab.test.mjs) | AlgoGlyph's server as the site ships it (I0501): built from the pinned sources, it gives the very answers AlgoGlyph's published server gave, agrees with the engine on every plan we ship, and the comparison names a difference. |
+| [algoglyph-lessons.mjs](algoglyph-lessons.mjs) | What a reader can learn about each AlgoGlyph algorithm this site uses (I0510): its goals and exercises in Czech and English, and what stands behind it, read from the packages at the revision Cargo.toml pins. |
+| [algoglyph-lessons.test.mjs](algoglyph-lessons.test.mjs) | The lessons of the algorithms in use (scripts/algoglyph-lessons.mjs), on packages written here and, when ALGOGLYPH_DIR names a checkout at the pin, on the real ones. |
 | [algoglyph-probes.mjs](algoglyph-probes.mjs) | The AlgoGlyph uses whose answers stand in no report (I0500). |
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |

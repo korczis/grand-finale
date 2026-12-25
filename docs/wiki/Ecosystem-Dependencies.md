@@ -43,6 +43,28 @@ asked, for example, to replay health reports with a gap or a jittery walk past a
 compared with what the oracle says. A use nobody judges fails the tests. The CI refuses a `Cargo.lock` that names a
 source other than crates.io and this AlgoGlyph repository.
 
+### The algorithms in use
+
+Each has a lesson in AlgoGlyph: what to look for, and exercises that open its code with one deliberate
+mistake for an independent check to name. The
+[ecosystem page](https://ifever.dev/en/architecture/majordomus-prismatic-algoglyph/#learn) shows the
+lessons in Czech and English, and [algorithms.json](https://ifever.dev/algorithms.json) carries them as
+data. This table and the lessons are derived from the pinned revision, and the build refuses stale ones.
+
+<!-- algorithms:begin (scripts/algoglyph-lessons.mjs) -->
+| Algorithm | What it does here | To try | Reference cases | Judged properties |
+|---|---|---|---|---|
+| [Topological sort](https://korczis.github.io/algoglyph/#/p/topological-sort) | The order of steps and the check for cycles | [exercises: 4](https://korczis.github.io/algoglyph/#/ide/topological-sort) | 10 | 5 |
+| [Dijkstra's algorithm](https://korczis.github.io/algoglyph/#/p/dijkstra) | The least time to an effect; Does one step lead to another?; A second opinion over MCP | [exercises: 4](https://korczis.github.io/algoglyph/#/ide/dijkstra) | 8 | 4 |
+| [Paths of a DAG, counted by the labels they pass](https://korczis.github.io/algoglyph/#/p/dag-path-labels) | What every route to an effect passes; A second opinion on the routes' safety | [exercises: 4](https://korczis.github.io/algoglyph/#/ide/dag-path-labels) | 9 | 7 |
+| [Dominator tree (Lengauer–Tarjan)](https://korczis.github.io/algoglyph/#/p/dominator-tree) | The step no route goes around | [exercises: 4](https://korczis.github.io/algoglyph/#/ide/dominator-tree) | 8 | 6 |
+| [The One Euro filter](https://korczis.github.io/algoglyph/#/p/one-euro-filter) | Smoothing of positions | [exercises: 3](https://korczis.github.io/algoglyph/#/ide/one-euro-filter) | 16 | 4 |
+| [Signed margin to a geofence](https://korczis.github.io/algoglyph/#/p/geofence-margin) | The distance between two places; Inside, outside or unknown; Where the geometry holds | [exercises: 4](https://korczis.github.io/algoglyph/#/ide/geofence-margin) | 16 | 5 |
+| [Orientation and segment intersection](https://korczis.github.io/algoglyph/#/p/ccw-intersection) | An outline that does not cross itself | [exercises: 3](https://korczis.github.io/algoglyph/#/ide/ccw-intersection) | 20 | 3 |
+| [Days from a civil date and back](https://korczis.github.io/algoglyph/#/p/civil-days) | Calendar of instants | [exercises: 3](https://korczis.github.io/algoglyph/#/ide/civil-days) | 15 | 5 |
+| [Does a union of intervals cover a window](https://korczis.github.io/algoglyph/#/p/interval-cover) | Coverage of a window by health reports | [exercises: 3](https://korczis.github.io/algoglyph/#/ide/interval-cover) | 18 | 5 |
+<!-- algorithms:end -->
+
 ## Majordomus
 
 [Majordomus](https://majordomus.dev) (source `github.com/korczis/prismatic-majordomus`, MIT)

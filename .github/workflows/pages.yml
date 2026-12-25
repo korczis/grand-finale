@@ -110,6 +110,7 @@ jobs:
           ref: ${{ steps.algoglyph.outputs.rev }}
           path: .algoglyph
           sparse-checkout: |
+            algorithms
             src/contract
             scripts/lib
             public/capabilities.json
@@ -120,6 +121,7 @@ jobs:
           ALGOGLYPH_DIR: ${{ github.workspace }}/.algoglyph
         run: |
           npm run test:algoglyph-conformance
+          npm run test:algoglyph-lessons
           node scripts/algoglyph-conformance.mjs --algoglyph .algoglyph \
             --out algoglyph-conformance.json
 

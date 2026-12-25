@@ -1,0 +1,423 @@
+{
+  "schema": "grand-finale.algorithms/v1",
+  "revision": "76dbcb7d2f41cf48f1e7d1614899edbb5fc7d5a4",
+  "algorithms": [
+    {
+      "id": "topological-sort",
+      "url": "https://korczis.github.io/algoglyph/#/p/topological-sort",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/topological-sort",
+      "cases": 10,
+      "properties": 5,
+      "cs": {
+        "title": "Topologické uspořádání",
+        "goals": [
+          "Nasměruj každou hranu dopředu tím, že vezmeš opačné pořadí dokončení při prohledávání do hloubky.",
+          "Sleduj, jak vrcholy při dokončení dostávají místo ve výsledném pořadí; nejdřív se plní poslední místa, protože se vrchol dokončí až po všem, na co ukazuje.",
+          "Najdi kořen posledního hledání na místě 0; každá hrana vede z dřívějšího místa na pozdější."
+        ]
+      },
+      "en": {
+        "title": "Topological sort",
+        "goals": [
+          "Put every edge pointing forward by taking the reverse postorder of a DFS.",
+          "Watch the vertices take their place in the final order as they finish, the last places filling first, since a vertex finishes only after everything it points to.",
+          "Find the root of the last search in place 0, with every edge running from an earlier place to a later one."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "another-valid-order",
+          "url": "https://korczis.github.io/algoglyph/#/ide/topological-sort?ex=another-valid-order",
+          "cs": "Spouštěj hledání od posledního vrcholu dolů místo od 0 nahoru. Každá hrana stále míří dopředu, takže certifikát i Kahnův algoritmus odpověď přijmou, ale je to jiné pořadí než dokumentované a vede k němu jiný počet hledání; přečti, které vlastnosti to říkají.",
+          "en": "Start the searches from the last vertex down instead of from 0 up. Every edge still points forward, so the certificate and Kahn's algorithm accept the answer, but it is another order than the documented one, found by another number of searches; read which properties say so."
+        },
+        {
+          "id": "forget-to-reverse",
+          "url": "https://korczis.github.io/algoglyph/#/ide/topological-sort?ex=forget-to-reverse",
+          "cs": "Dej prvnímu dokončenému vrcholu místo 0 místo posledního, takže se pořadí dokončení už neotočí. Najdi hranu, která míří dozadu, a řekni, proč teď dozadu míří všechny.",
+          "en": "Give the first vertex to finish place 0 instead of the last place, so the postorder is no longer reversed. Find an edge that points backward and say why every edge now does."
+        },
+        {
+          "id": "miss-the-cycle",
+          "url": "https://korczis.github.io/algoglyph/#/ide/topological-sort?ex=miss-the-cycle",
+          "cs": "Zařiď, aby skript nepoznal hranu zpět k vrcholu na vlastní cestě, a spusť ho na grafu s cyklem. Teď tvrdí, že pořadí existuje; Kahnův algoritmus, který vrcholy cyklu umístit nemůže, ho odmítne.",
+          "en": "Stop the script from noticing an edge back to a vertex on its own path, and run it on a graph with a cycle. It now claims an order; Kahn's algorithm, which cannot place the vertices of the cycle, refuses it."
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/topological-sort?ex=check-lies",
+          "cs": "Znovu pořadí, které se neotočilo, ale check() je přepsané tak, aby vracelo true. Vlastní kontrola balíčku projde; nezávislé orákulum mimo editovatelný skript odpověď přesto odmítne.",
+          "en": "The order that was not reversed again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses the answer."
+        }
+      ]
+    },
+    {
+      "id": "dijkstra",
+      "url": "https://korczis.github.io/algoglyph/#/p/dijkstra",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/dijkstra",
+      "cases": 8,
+      "properties": 4,
+      "cs": {
+        "title": "Dijkstrův algoritmus",
+        "goals": [
+          "Uzavírej vrcholy v pořadí vzdálenosti z binární haldy a uvolňuj hrany každého uzavřeného.",
+          "Sleduj, jak se strom nejkratších cest přepojí, kdykoli uvolnění zlepší vzdálenost, a počítej zlepšující uvolnění.",
+          "Porovnej rozeklanou uzavřenou oblast na náhodných ciferných vahách mřížky s čistým kosočtvercem prohledávání do šířky a s hrubým kruhem na geometrickém vstupu."
+        ]
+      },
+      "en": {
+        "title": "Dijkstra's algorithm",
+        "goals": [
+          "Settle vertices in order of distance from a binary heap, relaxing the edges of each one settled.",
+          "Watch the shortest-path tree re-pointed whenever a relaxation improves a distance, and count the improving relaxations.",
+          "Compare the ragged settled region on the grid's random digit weights with the clean diamond of breadth-first search, and the rough disc on the geometric input."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "max-heap",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dijkstra?ex=max-heap",
+          "cs": "Otoč prioritní frontu tak, aby vybírala nejdražší položku, spusť referenční graf a přečti, které invarianty nezávislé orákulum jmenuje; teď vyhraje přímá hrana s cenou 13.",
+          "en": "Turn the priority queue around so it pops the dearest entry, run the reference graph, and read which invariants the independent oracle names; the direct edge of 13 now wins."
+        },
+        {
+          "id": "relax-on-ties",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dijkstra?ex=relax-on-ties",
+          "cs": "Nech uvolnění, které cenu jen vyrovná, platit jako zlepšení. Cena zůstane optimální a certifikát ji přijme, ale běh už nesleduje dokumentovaný postup a přehrání jeho záznamu ukáže kde.",
+          "en": "Let a relaxation that only ties the current cost count as an improvement. The cost stays optimal and the certificate accepts it, but the run no longer follows the documented strategy and the replay of its trace says where."
+        },
+        {
+          "id": "no-stop-at-target",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dijkstra?ex=no-stop-at-target",
+          "cs": "Smaž zastavení u cíle, takže hledání pokračuje i po uzavření cíle. Cena zůstane optimální, ale běh přesáhne dokumentovaný postup, seznam uzavřených vrcholů už nekončí cílem a přehrání ukáže, kde záznam pokračoval.",
+          "en": "Delete the stop at the target, so the search runs on after the target is settled. The cost stays optimal, but the run outlasts the documented strategy, the settled list no longer ends at the target and the replay says where the trace went on."
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dijkstra?ex=check-lies",
+          "cs": "Znovu fronta „nejdražší napřed“, ale check() přepsané tak, aby vracelo true. Vlastní check balíčku projde; nezávislé orákulum mimo editovatelný skript odpověď přesto odmítne.",
+          "en": "The dearest-first queue again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses the answer."
+        }
+      ]
+    },
+    {
+      "id": "dag-path-labels",
+      "url": "https://korczis.github.io/algoglyph/#/p/dag-path-labels",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/dag-path-labels",
+      "cases": 9,
+      "properties": 7,
+      "cs": {
+        "title": "Cesty v DAG spočtené podle štítků, kterými projdou",
+        "goals": [
+          "Říct, co jsou štítky cesty (sjednocení štítků jejích hran), a přečíst pro vrchol, kolik cest do něj dorazí s každým sjednocením.",
+          "Přenést počty po každé hraně v topologickém pořadí a vysvětlit, proč se pak každá cesta započítá právě jednou.",
+          "Rozhodnout otázku typu „prochází každá cesta do v štítkem 1?“ jen ze seznamu vrcholu v a pochopit, proč dosažitelný cyklus dělá počty nekonečnými."
+        ]
+      },
+      "en": {
+        "title": "Paths of a DAG, counted by the labels they pass",
+        "goals": [
+          "Say what a path's labels are (the union of its edges' labels) and read, for a vertex, how many paths arrive with each union.",
+          "Carry the counts along every edge in a topological order, and explain why each path is then counted exactly once.",
+          "Decide a question of the kind \"does every path to v pass label 1?\" from v's list alone, and see why a reached cycle makes the counts infinite."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "last-label-only",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dag-path-labels?ex=last-label-only",
+          "cs": "Spojujte štítky každé cesty tak, že vezmete jen štítek hrany místo sjednocení. Najděte vrchol referenčního grafu, jehož seznam se změní, a řekněte, která cesta zapomněla příznak.",
+          "en": "Join each path's labels by taking only the edge's label instead of the union. Find the vertex of the reference graph whose list changes and say which path forgot a flag."
+        },
+        {
+          "id": "in-listed-order",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dag-path-labels?ex=in-listed-order",
+          "cs": "Přenášejte počty v pořadí čísel vrcholů místo v topologickém pořadí. V tomto grafu se do vrcholu 2 dojde přes 3; najděte cesty, které se ztratí, protože 2 přenesl svůj počet dřív, než mu ho 3 poslal.",
+          "en": "Carry the counts in the order the vertices are numbered instead of the topological order. On this graph vertex 2 is reached through 3; find the paths that are lost because 2 carried its count before 3 had sent it."
+        },
+        {
+          "id": "forget-the-cap",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dag-path-labels?ex=forget-the-cap",
+          "cs": "Zvyšte strop na největší celé číslo, které Rhai udrží, takže se počty už nezastaví na 2^53 − 1. Spusťte případ saturating a přečtěte, co dostane čtenář v JavaScriptu pro poslední vrchol a proč to orákulum odmítne.",
+          "en": "Raise the cap to the largest whole number Rhai holds, so the counts no longer stop at 2^53 − 1. Run the case saturating and read what a JavaScript reader receives for the last vertex, and why the oracle refuses it."
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dag-path-labels?ex=check-lies",
+          "cs": "Znovu jen poslední štítek, s check() přepsanou tak, aby vracela true. Vlastní kontrola balíčku projde; nezávislé orákulum mimo upravitelný skript odpověď stále odmítne.",
+          "en": "The last label only again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses the answer."
+        }
+      ]
+    },
+    {
+      "id": "dominator-tree",
+      "url": "https://korczis.github.io/algoglyph/#/p/dominator-tree",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/dominator-tree",
+      "cases": 8,
+      "properties": 6,
+      "cs": {
+        "title": "Strom dominátorů (Lengauer–Tarjan)",
+        "goals": [
+          "Řekni, kterými vrcholy musí projít každá cesta z kořene do vrcholu, a pojmenuj poslední z nich, jeho bezprostřední dominátor.",
+          "Očísluj vrcholy prohledáváním do hloubky a najdi semidominátor každého z nich, od posledního čísla dolů, aniž bys zkoušel každou cestu.",
+          "Pochop, proč je semidominátor jen první odpověď a jak ho poslední průchod opraví na bezprostřední dominátor."
+        ]
+      },
+      "en": {
+        "title": "Dominator tree (Lengauer–Tarjan)",
+        "goals": [
+          "Say which vertices every path from the root to a vertex must pass, and name the last of them, its immediate dominator.",
+          "Number the vertices by a depth-first search and find each one's semidominator, from the last number down, without trying every path.",
+          "See why a semidominator is only a first answer, and how the last pass corrects it to the immediate dominator."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "compare-vertex-ids",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dominator-tree?ex=compare-vertex-ids",
+          "cs": "Dej každému vrcholu jako semidominátor jeho vlastní id místo čísla z prohledávání, takže porovnání čtou id. Najdi vrchol, jehož dominátor vyjde špatně, a řekni, které číslo mělo porovnání číst.",
+          "en": "Give each vertex its own id as a semidominator instead of its number from the search, so the comparisons read ids. Find the vertex whose dominator goes wrong and say which number the comparison should have read."
+        },
+        {
+          "id": "skip-the-correction",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dominator-tree?ex=skip-the-correction",
+          "cs": "Ponech semidominátor každého vrcholu jako jeho bezprostřední dominátor a vynech opravu v posledním průchodu. V tomto grafu se do vrcholu 5 dostaneš z 1 a kolem 1 ze 4; přečti, kterou odpověď dá semidominátor a kterou odebírání vrcholů.",
+          "en": "Keep each vertex's semidominator as its immediate dominator and drop the correction of the last pass. On this graph vertex 5 is reached from 1 and, around 1, from 4; read which answer the semidominator gives and which the vertices taken out give."
+        },
+        {
+          "id": "parent-is-dominator",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dominator-tree?ex=parent-is-dominator",
+          "cs": "Když se přihrádka vyprazdňuje, dej každému vrcholu v ní za dominátor rodiče, aniž by ses lesa zeptal na nejmenší semidominátor na cestě. Najdi vrchol, u kterého je rodič příliš nízko.",
+          "en": "When a bucket is emptied, give every vertex in it the parent as its dominator, without asking the forest for the least semidominator on the path. Find the vertex where the parent is too low."
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/dominator-tree?ex=check-lies",
+          "cs": "Znovu porovnávaná id, a check() přepsané tak, aby vracelo true. Vlastní kontrola balíčku projde; nezávislé orákulum, mimo upravitelný skript, odpověď přesto odmítne.",
+          "en": "The ids compared again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses the answer."
+        }
+      ]
+    },
+    {
+      "id": "one-euro-filter",
+      "url": "https://korczis.github.io/algoglyph/#/p/one-euro-filter",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/one-euro-filter",
+      "cases": 16,
+      "properties": 4,
+      "cs": {
+        "title": "Filtr One Euro krok za krokem",
+        "goals": [
+          "Uvidět, jak obyčejná dolní propust vyměňuje chvění v klidu za zpoždění v pohybu, a přečíst obojí z jednoho běhu.",
+          "Vysvětlit, jak mezní frekvence rostoucí s rychlostí tuto výměnu uvolňuje.",
+          "Naladit filtr ve dvou krocích: min_cutoff podle chvění v klidu, potom beta podle zpoždění."
+        ]
+      },
+      "en": {
+        "title": "The One Euro filter",
+        "goals": [
+          "See a plain low-pass trade jitter at rest for lag in motion, and read both off the same run.",
+          "Explain how a cutoff that rises with speed loosens that trade.",
+          "Tune the filter in two steps, min_cutoff for the jitter at rest, then beta for the lag."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "ignore-the-speed",
+          "url": "https://korczis.github.io/algoglyph/#/ide/one-euro-filter?ex=ignore-the-speed",
+          "cs": "Nech mezní frekvenci nevšímat si rychlosti a spusť to. Každý výstup stále leží mezi předchozím výstupem a vzorkem a vlastní kontrola balíčku projde; kterou vlastnost jmenuje nezávislé orákulum?",
+          "en": "Make the cutoff ignore the speed, then run it. Every output still lies between the last one and the sample, and the package's own check passes; which property does the independent oracle name?"
+        },
+        {
+          "id": "speed-from-the-last-input",
+          "url": "https://korczis.github.io/algoglyph/#/ide/one-euro-filter?ex=speed-from-the-last-input",
+          "cs": "Počítej rychlost z posledního vstupu místo z posledního výstupu, což je častá zkratka. Kde se vyhlazené čáry rozejdou?",
+          "en": "Take the speed from the last input instead of the last output, a common shortcut. Where do the filtered lines part?"
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/one-euro-filter?ex=check-lies",
+          "cs": "Zdvojnásob váhu, aby rychlý pohyb přestřelil, a přepiš check() tak, aby vracelo true. Balíček se zaručí sám za sebe; nezávislé orákulum mimo editovatelný skript ho přesto odmítne.",
+          "en": "Double the weight, so a fast move overshoots, and rewrite check() to return true. The package vouches for itself; the independent oracle, outside the editable script, still refuses it."
+        }
+      ]
+    },
+    {
+      "id": "geofence-margin",
+      "url": "https://korczis.github.io/algoglyph/#/p/geofence-margin",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/geofence-margin",
+      "cases": 16,
+      "properties": 5,
+      "cs": {
+        "title": "Okraj se znaménkem vůči geofence",
+        "goals": [
+          "Čti jedno číslo se znaménkem, kladné uvnitř a záporné venku, jako odpověď pro kruh, mnohoúhelník s dírami i koridor.",
+          "Najdi nejbližší bod úsečky tak, že polohu promítneš na její přímku a průmět omezíš na oba konce.",
+          "Rozhodni stranu až za pásmem hystereze plus přesnosti a uvnitř pásma odpověz neznámo."
+        ]
+      },
+      "en": {
+        "title": "Signed margin to a geofence",
+        "goals": [
+          "Read one signed number, positive inside and negative outside, as the answer for a circle, a polygon with holes and a corridor.",
+          "Find the nearest point of a segment by projecting onto its line and clamping the projection to the two ends.",
+          "Decide a side only beyond a band of hysteresis plus accuracy, and answer unknown within it."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "line-for-segment",
+          "url": "https://korczis.github.io/algoglyph/#/ide/geofence-margin?ex=line-for-segment",
+          "cs": "Odstraň omezení na konce, takže se z každé hrany stane celá její přímka, pak to spusť a přečti, kterou vlastnost nezávislé orákulum jmenuje. Strana je pořád správně, vzdálenost ne.",
+          "en": "Remove the clamp, so that each edge becomes its whole line, then run it and read which property the independent oracle names. The side is still right, the distance is not."
+        },
+        {
+          "id": "hole-forgotten",
+          "url": "https://korczis.github.io/algoglyph/#/ide/geofence-margin?ex=hole-forgotten",
+          "cs": "Počítej jen průsečíky s obrysem, takže na díře přestane záležet, a dej polohu do díry. Nejbližší hrana je pořád správně a znaménko je špatně.",
+          "en": "Count only the crossings of the outline, so that the hole no longer matters, and put the position into the hole. The nearest edge is still right and the sign is wrong."
+        },
+        {
+          "id": "accuracy-forgotten",
+          "url": "https://korczis.github.io/algoglyph/#/ide/geofence-margin?ex=accuracy-forgotten",
+          "cs": "Vynech z pásma přesnost. Poloha 20 m uvnitř kruhu, přesná na 10 m, s hysterezí 15 m, se teď označí jako uvnitř; která vlastnost to odmítne?",
+          "en": "Leave the accuracy out of the band. A fix 20 m inside a circle, accurate to 10 m, with 15 m of hysteresis, is now called inside; which property refuses it?"
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/geofence-margin?ex=check-lies",
+          "cs": "Stejné chybějící omezení, ale check() přepsané tak, aby vracelo true. Vlastní kontrola balíčku projde; nezávislé orákulum mimo editovatelný skript ho přesto odmítne.",
+          "en": "The same missing clamp with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses it."
+        }
+      ]
+    },
+    {
+      "id": "ccw-intersection",
+      "url": "https://korczis.github.io/algoglyph/#/p/ccw-intersection",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/ccw-intersection",
+      "cases": 20,
+      "properties": 3,
+      "cs": {
+        "title": "Orientace a průsečík úseček",
+        "goals": [
+          "Přečíst orientaci tří bodů ze znaménka jednoho vektorového součinu: kladné je zatáčka doleva, záporné zatáčka doprava a nula znamená body na jedné přímce.",
+          "Rozhodnout, zda se dvě úsečky kříží, podle toho, zda koncové body každé leží na opačných stranách přímky té druhé, a při nulovém testu podle toho, zda ten koncový bod leží na druhé úsečce.",
+          "Vysvětlit, proč test nepotřebuje směrnici ani dělení, a proto svislé úsečky ani úsečky na jedné přímce nejsou zvláštní případ."
+        ]
+      },
+      "en": {
+        "title": "Orientation and segment intersection",
+        "goals": [
+          "Read the orientation of three points from the sign of one cross product, positive for a left turn, negative for a right turn and zero when they are collinear.",
+          "Decide whether two segments cross from whether the endpoints of each lie strictly on opposite sides of the other's line, and when a test is zero, whether that endpoint lies within the other segment.",
+          "Explain why the test needs no slope and no division, so vertical and collinear segments need no special case."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "one-side-only",
+          "url": "https://korczis.github.io/algoglyph/#/ide/ccw-intersection?ex=one-side-only",
+          "cs": "Ptej se jen na to, zda koncové body druhé úsečky leží na opačných stranách přímky té první. Spusť to a najdi, kde obě úsečky tohoto zadání leží a proč je přeťatá přímka, ale úsečka ne.",
+          "en": "Ask only whether the second segment's endpoints lie on opposite sides of the first one's line. Run it and find where the two segments of this request are, and why the line is crossed but the segment is not."
+        },
+        {
+          "id": "forget-the-box",
+          "url": "https://korczis.github.io/algoglyph/#/ide/ccw-intersection?ex=forget-the-box",
+          "cs": "Přijmi nulovou orientaci, aniž by ses ptal(a), zda koncový bod leží v obdélníku kolem úsečky. Najdi dvojici referenčního zadání, která je teď v seznamu, ačkoli úsečky mají společnou jen přímku.",
+          "en": "Accept a zero orientation without asking whether the endpoint lies in the segment's bounding box. Find the pair of the reference request that is now listed although the segments only share a line."
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/ccw-intersection?ex=check-lies",
+          "cs": "Znovu zapomenutý obdélník, tentokrát s check() přepsaným tak, že vrací true. Vlastní kontrola balíčku projde; nezávislý soudce mimo upravovaný skript odpověď přesto odmítne.",
+          "en": "The forgotten box again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses the answer."
+        }
+      ]
+    },
+    {
+      "id": "civil-days",
+      "url": "https://korczis.github.io/algoglyph/#/p/civil-days",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/civil-days",
+      "cases": 15,
+      "properties": 5,
+      "cs": {
+        "title": "Dny z kalendářního data a zpět",
+        "goals": [
+          "Posuň rok tak, aby začínal 1. března, takže přestupný den je posledním dnem svého roku a každý měsíc před ním má pevný posun.",
+          "Rozděl čas na éry po 400 letech, každá má přesně 146097 dní, a pracuj jen s rokem a dnem uvnitř jedné éry.",
+          "Převeď číslo dne zpět na datum týmiž částmi v opačném pořadí a uvidíš, že oba směry jsou na každém platném datu navzájem inverzní."
+        ]
+      },
+      "en": {
+        "title": "Days from a civil date and back",
+        "goals": [
+          "Shift the year to start on 1 March, so that the leap day is the last day of its year and every month before it has a fixed offset.",
+          "Split time into eras of 400 years, each exactly 146097 days, and work only with the year and the day inside one era.",
+          "Turn a day number back into a date with the same pieces in reverse, and see that the two directions are inverses on every valid date."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "day-of-year-off-by-one",
+          "url": "https://korczis.github.io/algoglyph/#/ide/civil-days?ex=day-of-year-off-by-one",
+          "cs": "Počítej den březnového roku od 1 místo od 0, spusť to a přečti, kterou vlastnost nezávislé orákulum jmenuje. Každé datum se posune o den později.",
+          "en": "Count the day of the March year from 1 instead of 0, then run it and read which property the independent oracle names. Every date moves one day later."
+        },
+        {
+          "id": "truncated-era",
+          "url": "https://korczis.github.io/algoglyph/#/ide/civil-days?ex=truncated-era",
+          "cs": "Děl 400 vlastním useknutým dělením Rhai, bez opravy pro záporný rok, a převeď datum před rokem 0. Která vlastnost to odmítne?",
+          "en": "Divide by 400 with Rhai's own truncating division, without the correction for a negative year, and convert a date before year 0. Which property refuses it?"
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/civil-days?ex=check-lies",
+          "cs": "Den roku je opět o jeden posunutý a check() je přepsané tak, aby vracelo true. Vlastní check balíčku projde; nezávislé orákulum mimo editovatelný skript ho přesto odmítne.",
+          "en": "The day of the year off by one again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses it."
+        }
+      ]
+    },
+    {
+      "id": "interval-cover",
+      "url": "https://korczis.github.io/algoglyph/#/p/interval-cover",
+      "editor": "https://korczis.github.io/algoglyph/#/ide/interval-cover",
+      "cases": 18,
+      "properties": 5,
+      "cs": {
+        "title": "Pokrývá sjednocení intervalů okno",
+        "goals": [
+          "Drž pokrytý prefix [lo, reach] a každý příchod posuď jen proti němu: leží za ním, prodlužuje ho, nebo čeká za ním.",
+          "Pohlť každý čekající interval, na který prefix dosáhne, v pořadí začátků, takže každý interval je pohlcen jednou, ať je pořadí příchodů jakékoli.",
+          "Čti pokrytí okna uzavřenými intervaly jako pokrytí každého jeho bodu, takže dva intervaly, které se jen dotýkají, okno pokryjí."
+        ]
+      },
+      "en": {
+        "title": "Does a union of intervals cover a window",
+        "goals": [
+          "Keep the covered prefix [lo, reach] and decide each arrival against it alone, behind it, extending it or waiting beyond it.",
+          "Absorb every waiting interval the prefix reaches, in order of start, so that each interval is absorbed once, whatever the order of arrival.",
+          "Read coverage of a window by closed intervals as coverage of every point of it, so that two intervals that only touch still cover."
+        ]
+      },
+      "exercises": [
+        {
+          "id": "strict-absorb",
+          "url": "https://korczis.github.io/algoglyph/#/ide/interval-cover?ex=strict-absorb",
+          "cs": "Pohlcuj čekající interval jen tehdy, když začíná ostře před dosahem, pak spusť dva intervaly, které se dotýkají v 5, a přečti, kterou vlastnost nezávislé orákulum jmenuje.",
+          "en": "Absorb a waiting interval only when it starts strictly before the reach, then run the two intervals that touch at 5 and read which property the independent oracle names."
+        },
+        {
+          "id": "touching-waits",
+          "url": "https://korczis.github.io/algoglyph/#/ide/interval-cover?ex=touching-waits",
+          "cs": "Nech interval, který začíná přesně na dosahu, čekat místo prodloužení. Každá odpověď zůstane správná; která vlastnost běh přesto odmítne a proč správná odpověď nedokazuje správnou stopu?",
+          "en": "Let an interval that starts exactly at the reach wait instead of extending. Every answer stays right; which property still refuses the run, and why does a right answer not prove a right trace?"
+        },
+        {
+          "id": "check-lies",
+          "url": "https://korczis.github.io/algoglyph/#/ide/interval-cover?ex=check-lies",
+          "cs": "Znovu ostré pohlcování, s check() přepsaným tak, aby vracelo true. Vlastní check balíčku projde; nezávislé orákulum mimo editovatelný skript ho přesto odmítne.",
+          "en": "The strict absorb again, with check() rewritten to return true. The package's own check passes; the independent oracle, outside the editable script, still refuses it."
+        }
+      ]
+    }
+  ]
+}
