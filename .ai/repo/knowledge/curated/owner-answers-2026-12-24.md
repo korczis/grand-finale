@@ -56,8 +56,9 @@ later ones the answers are verbatim and the questions are told.
   requests is deployed: "Pravidlo je nasazené (Recommended)". The check at 11:05Z still met the
   beacon from a hosted runner in another region; from this machine it is not served.
 - About 11:06Z, how to go on: "Podívej se sám v Chromu (Recommended)": look at the settings in the
-  owner's signed-in Chrome and turn off only the measuring for ifever.dev. Not done yet: the browser
-  extension was not connected.
+  owner's signed-in Chrome and turn off only the measuring for ifever.dev. Not done that day: the
+  browser extension was not connected. Done on 25 December, when the setting turned out to be on:
+  [owner-answers-2026-12-25.md](owner-answers-2026-12-25.md).
 
 ## Merging #182 (I0501)
 
