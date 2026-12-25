@@ -1,0 +1,93 @@
+# Family emergency contact: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "emergency-contact"
+family = "detection"
+group = "people"
+role = "attestation"
+simulated_by = ["evidence.attestation"]
+sensitivity = "high"
+use_cases = ["friend-confirmation", "cautious-policy"]
+audiences = ["family-friends", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
+related = ["trusted-friend-attestation", "independent-witness", "death-record-evidence", "emergency-escalation"]
+demo = "friend-confirmation"
+slug_cs = "nouzovy-kontakt"
+slug_en = "emergency-contact"
+
+[cs]
+name = "Nouzový kontakt z rodiny"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
+what = "Nouzový kontakt je člověk, který o tobě ví nejdřív: partner, sourozenec, rodič. Zaregistruješ ho v plánu jako svědka a on může na výzvu podepsat, co ví. Třeba že jsi v nemocnici a nemůžeš odpovídat, nebo že ses mu včera ozval. Plán to zapíše jako důkaz a podle svých pravidel může zpomalit nebo cyklus uzavřít."
+who = "Pro každého, kdo má doma člověka, který by se o nemoci nebo nehodě dozvěděl jako první. Hodí se zvlášť tam, kde plán chrání rodinné dokumenty nebo vzpomínky."
+valid = "Platí jen odpověď podepsaná klíčem kontaktu, kterého jsi zaregistroval předem, vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas přijetí na hostiteli. Zpráva, že jsi v pořádku nebo se ozval, může cyklus uzavřít; zpráva o nemoci nebo nehodě může plán jen zpozdit nebo zpřísnit, nikdy nic spustit."
+threats = "Nouzový kontakt bývá zároveň obdarovaný, a tak může mít zájem na výsledku. Proto jeho slovo samo nikdy nestačí k tomu, aby plán pokročil k účinkům: na to je potřeba shoda dalších lidí nebo nezávislý svědek. Kdo ukradne kontaktu klíč, může podepsat za něj. Nemocnice neznamená nezpůsobilost a ta neznamená smrt; plán tyhle stavy nesmí slévat."
+permissions = [
+  "Veřejný klíč nouzového kontaktu zaregistrovaný v plánu.",
+  "Souhlas kontaktu, že bude na výzvy odpovídat.",
+  "Kanál, kterým k němu výzva dojde.",
+]
+configure = [
+  "Domluv se s kontaktem, co od něj čekáš a co ne.",
+  "Zaregistruj jeho veřejný klíč.",
+  "Rozhodni, co plán udělá, když kontakt nahlásí nemoc nebo nehodu: počkat, prodloužit lhůtu, zeptat se dalších.",
+  "Vyzkoušej v simulaci, jak kontakt potvrdí, že se ti ozval.",
+]
+failure = "Když kontakt neodpoví, plán z toho nic nevyvozuje a čeká. Když jeho zpráva odporuje tomu, co podepsali přátelé, plán zvolí opatrnější cestu."
+timing = "Kontakt dostane výzvu po zavřeném okně bez tvé odpovědi, a odpovědět může, dokud běží lhůta pro přátele. Počítá se čas přijetí na hostiteli."
+retention = "Hostitel zapíše, co kontakt podepsal, výsledek ověření a čas přijetí do neměnného deníku. Lékařské podrobnosti tam nepatří; stačí krátké sdělení."
+interacts = "Doplňuje potvrzení od přátel; jeho hlas může být v plánu jedním z nich. Na doručení zprávy samotnému kontaktovi slouží uvolňovací konektor nouzové eskalace, ne tento."
+demo = "Simulace potvrzení od přítele ukáže, jak podepsané sdělení „ozval se mi“ cyklus uzavře. Stejnou cestou jde zpráva nouzového kontaktu."
+not_built = "Skutečné doručování výzev nouzovému kontaktu zatím neexistuje. Simulace nerozlišuje druh sdělení (nemoc, nehoda); umí jen potvrzení, že tě kontakt zastihl."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsané sdělení kontaktu"]
+outputs = ["přijaté sdělení, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Tvůj nouzový kontakt", "Jeho kanál", "Ověření podpisu", "Kontrola výzvy a role", "Pravidlo plánu"]
+story_title = "Eva odpoví za Tomáše"
+story = "Tomáš si zlomí nohu a týden leží v nemocnici s vybitým telefonem. Plán se po zmeškané výzvě zeptá Evy, jeho nouzového kontaktu. Eva podepíše krátké sdělení: je v nemocnici, mluvila jsem s ním dnes ráno. Plán cyklus uzavře a nic dalšího nedělá. Až Tomáš dobije telefon, uvidí v deníku, že ho Eva podpisem potvrdila; její slova tam nejsou, jen otisk."
+
+[[cs.faq]]
+q = "Může nouzový kontakt sám spustit doručení?"
+a = "Ne. Jeho slovo je jeden důkaz. K účinkům vede jen pravidlo plánu, obvykle se shodou dalších lidí, a ochranná lhůta, během níž tvé odvolání vyhrává."
+
+[[cs.faq]]
+q = "Co když je kontakt zároveň dědic?"
+a = "To je běžné, a proto jeho hlas nesmí rozhodovat sám. Přidej do plánu nezávislého svědka, který na výsledku nic nezíská."
+
+[en]
+name = "Family emergency contact"
+title = "An emergency contact in your family reports what they know"
+description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
+what = "An emergency contact is the person who hears about you first: a partner, a sibling, a parent. You register them in the plan as an attester, and when challenged they can sign what they know. Perhaps that you are in hospital and cannot answer, or that you called them yesterday. The plan records it as evidence and, under its rules, may slow down or close the cycle."
+who = "Anyone with someone at home who would be first to hear of an illness or an accident. It matters most where the plan protects family documents or memories."
+valid = "Only an answer signed by the key of a contact you registered beforehand, bound to the current cycle and a fresh challenge. The host's time of receipt counts. A report that you are fine or got in touch can close the cycle; a report of illness or an accident can only delay or tighten the plan, never start anything."
+threats = "An emergency contact is often also a beneficiary and may have a stake in the outcome. So their word alone is never enough for the plan to move towards effects: that takes agreement among other people or an independent witness. Someone who steals the contact's key can sign as them. Being in hospital is not being incapacitated, and incapacitated is not dead; the plan must never merge these states."
+permissions = [
+  "The emergency contact's public key, registered in the plan.",
+  "The contact's agreement to answer challenges.",
+  "A channel the challenge reaches them on.",
+]
+configure = [
+  "Agree with your contact on what you expect of them, and what you do not.",
+  "Register their public key.",
+  "Decide what the plan does when the contact reports illness or an accident: wait, extend the deadline, ask others.",
+  "Try in the simulation how the contact confirms that you got in touch.",
+]
+failure = "When the contact does not answer, the plan concludes nothing and waits. When their report contradicts what your friends signed, the plan takes the more cautious route."
+timing = "The contact gets a challenge after a window closed without your reply, and can answer while the friends' window is open. The host's time of receipt counts."
+retention = "The host writes what the contact signed, the check result and the time of receipt to an append-only log. Medical details do not belong there; a short statement is enough."
+interacts = "It complements friend attestation; the contact's vote can be one of them in the plan. Delivering a message to the contact is the job of the emergency escalation release connector, not this one."
+demo = "The friend confirmation simulation shows how a signed statement that you got in touch closes the cycle. An emergency contact's report travels the same way."
+not_built = "Real delivery of challenges to an emergency contact does not exist yet. The simulation does not tell kinds of report apart (illness, accident); it only knows a confirmation that the contact reached you."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "the contact's signed statement"]
+outputs = ["an accepted statement, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["Your emergency contact", "Their channel", "Signature check", "Challenge and role check", "The plan's rule"]
+story_title = "Eva answers for Tomáš"
+story = "Tomáš breaks his leg and spends a week in hospital with a dead phone. After the missed challenge the plan asks Eva, his emergency contact. Eva signs a short statement: he is in hospital, I spoke with him this morning. The plan closes the cycle and does nothing more. When Tomáš charges his phone, he sees in the log that Eva signed for him; her words are not there, only a fingerprint."
+
+[[en.faq]]
+q = "Can the emergency contact trigger a delivery alone?"
+a = "No. Their word is one piece of evidence. Only the plan's rule leads to effects, usually with agreement from other people, and a hold during which your stand-down wins."
+
+[[en.faq]]
+q = "What if the contact is also an heir?"
+a = "That is common, which is why their vote must never decide alone. Add an independent witness to the plan, someone who gains nothing from the outcome."

@@ -34,6 +34,12 @@ id = "confirmation-is-evidence"
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [extra.adr]
 id = "0007"
 path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
@@ -1217,6 +1223,13 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[[extra.features]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+id = "connector-settings"
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+title = "Nastavení služeb"
 
 [[extra.guide]]
 key = "people"

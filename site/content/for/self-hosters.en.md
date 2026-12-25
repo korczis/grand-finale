@@ -41,6 +41,12 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [[extra.also]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
@@ -49,7 +55,7 @@ sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [extra.article]
-characters = 8904
+characters = 9022
 checklist = ["Run the simulation with the nodes switched off, and at each step ask yourself whether you would have decided the same.", "List what your servers have in common: power, provider, account, the backup of their keys and the night they update.", "Ask one administrator outside the company whether they would host the third node one day.", "Try your own rule mainly on the cases where everything should stay put.", "Note what on your machines ends by itself when nobody looks after them for a longer time.", "Set up emergency access to your passwords. You need not wait for any plan to do that."]
 minutes = 9
 outside = ["https://bitwarden.com/help/emergency-access/", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
@@ -70,6 +76,10 @@ title = "Your own plan rules"
 [[extra.article.links]]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
+
+[[extra.article.links]]
+path = "en/features/service-settings/"
+title = "Service settings"
 
 [[extra.article.links]]
 path = "en/features/visual-editor/"
@@ -170,7 +180,7 @@ The sample plan has three nodes and wants two of them to agree. It can lose one,
 - **Keys.** Each node signs with its own. If they all sit in one backup, stealing that backup is enough.
 - **Updates.** Never all on the same night. A shared bug would bring them down at once.
 
-The other half of the setup is [your own rules](/en/features/rhai-policies/). With them you can change when the plan asks your friends and how long it waits for them. Still, [the rule proposes and the plan keeps the bounds](/en/rules/policy-proposes-host-enforces/). In the sample the wait may take from 1 day to 7 days. The number of signatures can only go up. A rule sees no clock, no network and no files, and when it fails, the plan stops.
+The other half of the setup is [your own rules](/en/features/rhai-policies/). With them you can change when the plan asks your friends and how long it waits for them. Still, [the rule proposes and the plan keeps the bounds](/en/rules/policy-proposes-host-enforces/). In the sample the wait may take from 1 day to 7 days. The number of signatures can only go up. A rule sees no clock, no network and no files, and when it fails, the plan stops. And when you want to connect the plan to a real service, you can fill in and check its [settings](/en/features/service-settings/) in a form beforehand.
 
 You can read the whole text of the plan and change it in the [editor](/en/features/visual-editor/) too. It is a form, so you cannot draw in it. Any change of content voids the signature, and the edited plan waits until you approve it again."""
 id = "article-setup"
@@ -791,6 +801,13 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.features]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+id = "connector-settings"
+path = "en/features/service-settings/"
+status = "implemented"
+title = "Service settings"
+
 [[extra.guide]]
 key = "people"
 title = "People and roles"
@@ -828,6 +845,11 @@ title = "Plan editor"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[[extra.limits]]
+path = "en/features/service-settings/"
+text = "A password or a key is never typed into the form, only its name. Correct settings do not show that the service really answers; so far the connectors are verified against emulators only."
+title = "Service settings"
 
 [extra.masthead]
 first = true

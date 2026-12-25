@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 72
+count = 76
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -297,6 +297,16 @@ description = "Every reply must belong to your plan, this cycle and this challen
 path = "en/features/evidence-verification/"
 title = "Evidence verification"
 
+[[extra.groups.items]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+path = "en/features/service-settings/"
+title = "Service settings"
+
+[[extra.groups.items]]
+description = "What Grand Finale can do and how far along each part is: from proposed through simulated to operationally verified."
+path = "en/features/"
+title = "Features"
+
 [[extra.groups]]
 at = "en/rules/"
 title = "Rules"
@@ -360,9 +370,19 @@ at = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
+description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
+path = "en/academy/"
+title = "Academy"
+
+[[extra.groups.items]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[[extra.groups.items]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
 
 [[extra.groups]]
 at = "en/faq/"

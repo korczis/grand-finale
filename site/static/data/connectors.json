@@ -13,7 +13,24 @@
         "researchers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The person's own account or address at the provider; a reply from any other is refused.",
+            "list": false,
+            "name": "account",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -70,7 +87,24 @@
         "walking-home"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The person's own account or address at the provider; a reply from any other is refused.",
+            "list": false,
+            "name": "account",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -123,7 +157,17 @@
         "solo-travellers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -168,7 +212,24 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The secret token the bot's webhook was registered with.",
+            "list": false,
+            "name": "secret_token",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The person's own account or address at the provider; a reply from any other is refused.",
+            "list": false,
+            "name": "account",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -212,7 +273,31 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The token the homeserver presents to the application service.",
+            "list": false,
+            "name": "hs_token",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The plan's room.",
+            "list": false,
+            "name": "room",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The person's own account or address at the provider; a reply from any other is refused.",
+            "list": false,
+            "name": "account",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -258,7 +343,24 @@
         "family-friends"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          },
+          {
+            "about": "The person's own account or address at the provider; a reply from any other is refused.",
+            "list": false,
+            "name": "account",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -307,7 +409,17 @@
         "maintainers-founders"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -500,7 +612,9 @@
         "self-hosters"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [],
         "state": "built",
         "verified": "emulator"
       },
@@ -545,7 +659,17 @@
         "researchers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -588,7 +712,24 @@
         "researchers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The name of the one source whose heartbeat this binding records.",
+            "list": false,
+            "name": "source",
+            "required": true,
+            "secret": false
+          },
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -634,7 +775,17 @@
         "conflict-zones"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -682,7 +833,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -728,7 +889,9 @@
         "whistleblowers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [],
         "state": "built",
         "verified": "emulator"
       },
@@ -782,7 +945,17 @@
         "human-rights-defenders"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The plan verifiers, comma-separated, whose attestations this connector carries.",
+            "list": true,
+            "name": "attesters",
+            "required": false,
+            "secret": false
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -834,7 +1007,17 @@
         "solo-travellers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The plan verifiers, comma-separated, whose attestations this connector carries.",
+            "list": true,
+            "name": "attesters",
+            "required": true,
+            "secret": false
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -881,7 +1064,17 @@
         "digital-legacy"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The plan verifiers, comma-separated, whose attestations this connector carries.",
+            "list": true,
+            "name": "attesters",
+            "required": true,
+            "secret": false
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -1156,7 +1349,17 @@
         "self-hosters"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": 9223372036854775807,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -1255,7 +1458,17 @@
         "self-hosters"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": 9223372036854775807,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -1449,7 +1662,17 @@
         "self-hosters"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "Words put before each message, such as the team's name.",
+            "list": false,
+            "name": "prefix",
+            "required": false,
+            "secret": false
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -1938,7 +2161,9 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [],
         "state": "built",
         "verified": "emulator"
       },
@@ -1989,7 +2214,9 @@
         "walking-home"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [],
         "state": "built",
         "verified": "emulator"
       },
@@ -2037,7 +2264,9 @@
         "human-rights-defenders"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [],
         "state": "built",
         "verified": "emulator"
       },
@@ -2082,7 +2311,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "Words put before each message, such as the team's name.",
+            "list": false,
+            "name": "prefix",
+            "required": false,
+            "secret": false
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2132,7 +2371,9 @@
         "solo-travellers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [],
         "state": "built",
         "verified": "emulator"
       },
@@ -2227,7 +2468,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": 9223372036854775807,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2271,7 +2522,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2314,7 +2575,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": 3600,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2358,7 +2629,17 @@
         "whistleblowers"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": 9223372036854775807,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2403,7 +2684,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2447,7 +2738,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": 9223372036854775807,
+        "settings": [
+          {
+            "about": "Where it publishes: the repository, site, account or store, as a secret reference.",
+            "list": false,
+            "name": "target",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },
@@ -2490,7 +2791,17 @@
         "journalists"
       ],
       "contract": {
+        "config_version": 1,
         "idempotency_window": null,
+        "settings": [
+          {
+            "about": "The key the provider signs each request with, as the provider shows it.",
+            "list": false,
+            "name": "signing_secret",
+            "required": true,
+            "secret": true
+          }
+        ],
         "state": "built",
         "verified": "emulator"
       },

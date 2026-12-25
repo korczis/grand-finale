@@ -1,0 +1,93 @@
+# Passkey: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "passkey-webauthn"
+family = "detection"
+group = "crypto"
+role = "authenticator"
+simulated_by = []
+sensitivity = "medium"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+audiences = ["journalists", "human-rights-defenders"]
+related = ["mobile-push", "pgp-signed-challenge", "git-signed-commit", "email-check-in"]
+demo = "forged-replies"
+slug_cs = "pristupovy-klic"
+slug_en = "passkey-check-in"
+
+[cs]
+name = "Přístupový klíč (passkey)"
+title = "Potvrzení přístupovým klíčem bez hesla"
+description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
+what = "Otevřeš stránku plánu a potvrdíš výzvu přístupovým klíčem, stejně jako se přihlašuješ do banky nebo k e-mailu. Zařízení podepíše čerstvou výzvu a adresu stránky klíčem, který z něj nikdy neodejde. Plán z podpisu pozná, že jsi to byl ty, teď a na správné stránce."
+who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, přidá druhý kanál, kde odpoví kódem."
+valid = "Platí jen podpis klíčem, který jsi do plánu zaregistroval předem, nad výzvou s otiskem plánu, číslem cyklu a nonce, s ověřením uživatele (otisk, obličej nebo PIN) a pro adresu stránky plánu. Rozhoduje čas, kdy podpis přijal hostitel. Pouhé otevření stránky nebo přihlášení bez výzvy nic nepotvrzuje."
+threats = "Podvodná stránka podpis nezíská, protože je vázaný na adresu skutečné stránky plánu. Synchronizovaný přístupový klíč žije i ve tvém účtu u Applu, Googlu nebo správce hesel: kdo převezme ten účet, může odpovídat za tebe, proto ho chraň a zvaž hardwarový bezpečnostní klíč. Zopakovaný starý podpis neprojde, protože patří k jiné výzvě. Plán zná jen jeden tvůj klíč: když o něj přijdeš a nemáš druhý kanál, nebudeš se moci ozvat."
+permissions = [
+  "Veřejná část přístupového klíče zaregistrovaná v plánu.",
+  "Soukromá část zůstává v tvém zařízení, bezpečnostním klíči nebo správci hesel.",
+  "Stránka plánu nepotřebuje tvé heslo ani žádné jiné údaje.",
+]
+configure = [
+  "Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.",
+  "Přidej druhý kanál, na kterém odpovíš kódem, pro případ, že o klíč přijdeš.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail.",
+]
+failure = "Když stránka plánu nebo hostitel nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Podpis neznámým klíčem, bez ověření uživatele nebo pro jinou adresu se odmítne."
+timing = "Podpis je hotový za pár vteřin. Okno počítá s časem, kdy ho hostitel přijal."
+retention = "Do neměnného deníku se zapíše identifikátor klíče, výsledek ověření podpisu a čas přijetí. Biometrické údaje nikdy neopustí tvé zařízení a plán je nevidí."
+interacts = "Výzvu ti připomene jiný kanál, třeba e-mail nebo oznámení v telefonu; potvrzením je ale až podpis přístupovým klíčem. Stejný druh klíče používá i oznámení v aplikaci."
+demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podpis cizím klíčem i starý podpis na minulou výzvu, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
+not_built = "Neexistuje stránka, která by o přístupový klíč žádala, ani ověření takového podpisu v plánu, ani simulace; konektor je proto jen navržený."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podpis přístupovým klíčem s ověřením uživatele"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj přístupový klíč", "Stránka plánu", "Ověření podpisu a adresy", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Odkaz, který vedl jinam"
+story = "Eva dostane e-mail, který vypadá jako připomenutí od plánu, ale odkaz vede na podvodnou stránku. Prohlížeč jí tam přístupový klíč vůbec nenabídne, protože adresa nesedí. Eva zpozorní, otevře stránku plánu ze záložky a potvrdí výzvu otiskem prstu. Cyklus se uzavře a podvodník nemá nic."
+
+[[cs.faq]]
+q = "Co když ztratím telefon?"
+a = "Ozveš se kódem na jiném kanálu, který máš v plánu. Plán zná jen jeden tvůj klíč, nový do něj proto dostaneš až podepsanou novou verzí."
+
+[[cs.faq]]
+q = "Vidí plán můj otisk prstu?"
+a = "Ne. Otisk nebo obličej jen odemknou klíč ve tvém zařízení. Plán dostane podpis, nic víc."
+
+[en]
+name = "Passkey"
+title = "Checking in with a passkey, no password"
+description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
+what = "You open the plan's page and confirm the challenge with a passkey, the same way you sign in to your bank or email. Your device signs the fresh challenge and the page's address with a key that never leaves it. From the signature the plan learns it was you, now, and on the right page."
+who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device adds a second channel and answers there with a code."
+valid = "Only a signature by a key you registered in the plan beforehand, over a challenge with the plan's fingerprint, the cycle number and a nonce, with user verification (fingerprint, face or PIN) and for the plan page's address. The time the host received the signature decides. Merely opening the page or signing in without the challenge confirms nothing."
+threats = "A fake page cannot obtain the signature, because it is bound to the real page's address. A synced passkey also lives in your Apple, Google or password manager account: whoever takes over that account can answer for you, so protect it and consider a hardware security key. A replayed old signature fails, because it belongs to another challenge. The plan knows only one key of yours: if you lose it and have no second channel, you cannot check in."
+permissions = [
+  "The public half of the passkey, registered in the plan.",
+  "The private half stays on your device, security key or password manager.",
+  "The plan's page needs no password and no other personal data.",
+]
+configure = [
+  "Create a passkey on the plan's page and name it.",
+  "Add a second channel where you answer with a code, in case you lose the key.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Set the channel that reminds you of a challenge, such as email.",
+]
+failure = "When the plan's page or host is unreachable and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A signature by an unknown key, without user verification or for another address is refused."
+timing = "The signature takes a few seconds. The window counts the time the host received it."
+retention = "The append-only log keeps the key's identifier, the signature check result and the time of receipt. Biometric data never leaves your device and the plan never sees it."
+interacts = "Another channel, such as email or a phone notification, reminds you of the challenge; the confirmation is the passkey signature. The phone notification uses the same kind of key."
+demo = "No simulation covers this connector yet. How the host refuses a signature by someone else's key and an old signature for a past challenge is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
+not_built = "There is no page that asks for a passkey, no check of such a signature in the plan, and no simulation; the connector is therefore only proposed."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a passkey signature with user verification"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your passkey", "The plan's page", "Signature and address check", "Challenge and window check", "The plan's rule"]
+story_title = "A link that led elsewhere"
+story = "Eva receives an email that looks like a reminder from the plan, but its link leads to a fake page. Her browser does not even offer the passkey there, because the address does not match. Eva grows wary, opens the plan's page from her bookmark and confirms the challenge with her fingerprint. The cycle closes and the scammer gets nothing."
+
+[[en.faq]]
+q = "What if I lose my phone?"
+a = "You check in with a code on another channel in your plan. The plan knows only one key of yours, so a new one gets in only with a signed new version."
+
+[[en.faq]]
+q = "Does the plan see my fingerprint?"
+a = "No. Your fingerprint or face only unlocks the key on your device. The plan receives a signature and nothing more."

@@ -1,0 +1,102 @@
+# Email check-in: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "email-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = ["channel.email.simulated", "evidence.response"]
+adapter = "channel.email.smtp"
+sensitivity = "low"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+audiences = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
+related = ["sms-check-in", "pgp-signed-challenge", "provider-health-observer", "email-message"]
+demo = "activity-not-proof"
+slug_cs = "potvrzeni-e-mailem"
+slug_en = "email-check-in"
+
+[cs]
+name = "Potvrzení e-mailem"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+what = "Když začne nový cyklus, přijde ti e-mail s výzvou. Odpovíš na něj zprávou, která nese jednorázový kód právě z této výzvy. Plán z odpovědi pozná, že ses ozval ty a že reaguješ na aktuální výzvu, ne na nějakou starší."
+who = "Pro každého, kdo e-mail čte denně a nechce instalovat nic nového: rodiče, přátelé, lidé, kteří chtějí mít jistotu, že jejich blízcí nezůstanou bez informací. Kdo poštu otevírá jednou za týden, sáhne radši po SMS."
+valid = "Platí jen odpověď, která nese kód této výzvy (otisk plánu, číslo cyklu a nonce) a kterou hostitel plánu přijal, dokud bylo okno otevřené. Plán může navíc chtít podpis tvým klíčem. Otevření e-mailu, načtení obrázků, potvrzení o přečtení ani kliknutí na odkaz se nepočítají: to všechno zvládne poštovní program nebo bezpečnostní skener i bez tebe. Datum v hlavičce si nastavuje odesílatel, proto rozhoduje čas přijetí."
+threats = "Kdo se dostane do tvé schránky, může odpovědět za tebe; schránka proto patří pod dvoufázové přihlášení a plán může chtít podpis nebo druhý kanál. Firemní skenery otevírají odkazy v příchozí poště samy, a právě proto odkaz nic nepotvrzuje. Zkopírovaná stará odpověď neprojde, protože nese kód jiné výzvy. Plán tě nikdy nežádá o heslo ani jiné tajemství; e-mail, který to dělá, je podvod."
+permissions = [
+  "Adresa, na kterou ti budou chodit výzvy, ověřená při zakládání plánu.",
+  "Hostitel plánu potřebuje jen adresu, ze které výzvy posílá, a schránku pro odpovědi; do tvé pošty nevidí.",
+  "Volitelně veřejná část tvého klíče, pokud plán vyžaduje podepsané odpovědi.",
+]
+configure = [
+  "Zadej adresu a nech si poslat zkušební výzvu.",
+  "Přidej odesílatele výzev mezi důvěryhodné kontakty, aby výzva neskončila ve spamu.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Rozhodni, jestli plán bude chtít i podpis nebo druhý kanál, třeba SMS.",
+]
+failure = "Když poštovní server nepřijímá nebo pozorovatel kanálu hlásí výpadek, ticho se ti nepřičte: okno skončí stavem neznámo a plán počká. Odpověď, která přijde po zavření okna, cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Odpověď bez kódu nebo s poškozeným obsahem se odmítne s uvedeným důvodem."
+timing = "E-mail umí cestou zdržet fronta serveru nebo greylisting, proto bývá okno delší než u SMS. Počítá se chvíle, kdy odpověď přijal hostitel plánu, ne čas odeslání v hlavičce."
+retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly kódu a čas přijetí. Text odpovědi ani tvoje ostatní pošta se neukládají."
+interacts = "Často je jedním z několika kanálů téhož okna, třeba vedle SMS: stačí platná odpověď kterýmkoli z nich. Bez pozorovatele zdraví kanálu je ticho v e-mailu jen neznámý stav, nikdy důkaz, že se ti něco stalo."
+demo = "Simulace automatické aktivity ukáže skener, který v době okna otevře odkaz z výzvy. Hostitel to zaznamená a odmítne jako potvrzení; cyklus zůstane otevřený, dokud nepřijde skutečná odpověď."
+not_built = "Skutečné odesílání a příjem e-mailů zatím neexistuje: nosič je zaregistrovaný jako nečinný a odmítne se spustit, protože chybí ověřitelný způsob, jak doložit zdraví poštovního kanálu. Simulace používá syntetické zprávy a zveřejněné testovací klíče."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "tvoje odpověď s kódem výzvy"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvoje schránka", "Poštovní servery", "Ověření odesílatele a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Odkaz, na který nikdo neklikl"
+story = "Jana pracuje v nemocnici a výzvy plánu jí chodí do pracovní pošty. Jednoho rána ukáže deník, že odkaz z výzvy byl otevřen pár sekund po doručení. Nebyla to Jana, ale nemocniční skener, který prověřuje každý odkaz v příchozí poště. Plán to správně nepovažuje za potvrzení. Večer Jana na výzvu odpoví a cyklus se uzavře."
+
+[[cs.faq]]
+q = "Stačí, když e-mail otevřu?"
+a = "Ne. Otevření, potvrzení o přečtení i kliknutí na odkaz zvládne program bez tebe. Počítá se jen odpověď s kódem aktuální výzvy."
+
+[[cs.faq]]
+q = "Co když výzva skončí ve spamu?"
+a = "Pak se na ni ozveš pozdě nebo vůbec. Proto si při nastavení necháš poslat zkušební výzvu a plán může mít ještě druhý kanál. Pokud pozorovatel kanálu ukáže, že pošta nefungovala, ticho se ti nepřičte."
+
+[[cs.faq]]
+q = "Musím mít šifrovaný e-mail?"
+a = "Nemusíš. Výzva ani odpověď nenesou nic tajného. Kdo chce víc jistoty, může odpovědi podepisovat svým klíčem."
+
+[en]
+name = "Email check-in"
+title = "Email check-in: answer the challenge, not just open it"
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+what = "When a new cycle starts, an email with a challenge reaches you. You answer it with a reply that carries the one-time code from this very challenge. From the reply the plan learns that it was you, and that you are answering the current challenge, not an older one."
+who = "Anyone who reads email every day and does not want to install anything new: parents, friends, people who want to be sure their family is not left in the dark. Anyone who checks their mail once a week is better served by SMS."
+valid = "Only a reply that carries this challenge's code (the plan's fingerprint, the cycle number and a nonce) and that the plan's host received while the window was open. The plan can also require your key's signature. Opening the email, loading its images, a read receipt or a click on a link do not count: a mail program or a security scanner does all of that without you. The date in the header is set by the sender, so the time of receipt decides."
+threats = "Someone who gets into your mailbox can answer for you; protect it with two-step sign-in, and the plan can require a signature or a second channel. Company scanners open links in incoming mail on their own, which is exactly why a link confirms nothing. A copied old reply fails, because it carries another challenge's code. The plan never asks for a password or any other secret; an email that does is a scam."
+permissions = [
+  "The address where your challenges will arrive, verified when you set up the plan.",
+  "The plan's host needs only the address it sends from and a mailbox for replies; it cannot see your mail.",
+  "Optionally, the public half of your key, if the plan requires signed replies.",
+]
+configure = [
+  "Enter your address and have a test challenge sent.",
+  "Add the challenge sender to your trusted contacts so it does not land in spam.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Decide whether the plan also wants a signature or a second channel, such as SMS.",
+]
+failure = "When the mail server refuses or the channel observer reports an outage, the silence is not counted against you: the window ends as unknown and the plan waits. A reply that comes after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A reply without the code or with garbled content is refused with its reason."
+timing = "Email can be held up on the way by a server queue or greylisting, so its window is usually longer than for SMS. What counts is when the plan's host received the reply, not the sending time in the header."
+retention = "The append-only log keeps the message identifier, the result of the code check and the time of receipt. Neither the text of your reply nor any other mail of yours is stored."
+interacts = "Often one of several channels in the same window, for example beside SMS: a valid answer on any of them is enough. Without a channel health observer, silence on email is only an unknown state, never proof that something happened to you."
+demo = "The automated activity simulation shows a scanner opening the challenge link during the window. The host records it and refuses it as confirmation; the cycle stays open until a real reply arrives."
+not_built = "Real sending and receiving of email does not exist yet: the carrier is registered as inert and refuses to start, because there is no verifiable way yet to prove the mail channel healthy. The simulation uses synthetic messages and published test keys."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "your reply carrying the challenge code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your mailbox", "Mail servers", "Sender and code check", "Challenge and window check", "The plan's rule"]
+story_title = "The link nobody clicked"
+story = "Jana works at a hospital and the plan's challenges go to her work mailbox. One morning the log shows the challenge link opened seconds after delivery. It was not Jana but the hospital's scanner, which checks every link in incoming mail. The plan rightly does not take it as confirmation. In the evening Jana replies to the challenge and the cycle closes."
+
+[[en.faq]]
+q = "Is opening the email enough?"
+a = "No. Opening it, a read receipt and a click on the link can all happen without you. Only a reply with the current challenge's code counts."
+
+[[en.faq]]
+q = "What if the challenge lands in spam?"
+a = "Then you answer late or not at all. That is why setup sends a test challenge, and the plan can keep a second channel. If the channel observer shows that mail was not working, the silence is not counted against you."
+
+[[en.faq]]
+q = "Do I need encrypted email?"
+a = "No. Neither the challenge nor the reply carries anything secret. If you want more assurance, you can sign your replies with your key."

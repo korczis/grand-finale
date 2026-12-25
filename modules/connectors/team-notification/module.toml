@@ -1,0 +1,106 @@
+# Team notification: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "team-notification"
+family = "release"
+group = "messages"
+role = "notification"
+simulated_by = ["effect.simulated_notify"]
+sensitivity = "medium"
+visibility = "restricted"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+audiences = ["journalists"]
+related = ["secure-messenger-notice", "email-message", "cloud-drive-delegation"]
+demo = "archive-handover"
+slug_cs = "oznameni-tymu"
+slug_en = "team-notification"
+
+[cs]
+name = "Oznámení týmu"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
+what = "Plán pošle do kanálu tvého týmu předem připravenou zprávu: že nejsi k zastižení, kdo teď co přebírá a kde je postup pro předání služeb. Tým tak neztratí dny hádáním, proč neodpovídáš."
+who = "Členové konkrétního kanálu ve Slacku nebo na Discordu, typicky malý tým, který spravuje servery nebo redakční systém s tebou. Vidí to každý, kdo v kanálu je, i ten, kdo do něj přibude později."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku. Podmínky jsou stejné jako pro předání: ověřené mlčení na zdravých kanálech, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Tvoje neaktivita ve Slacku sama nic nespouští."
+threats = "Kanál čtou všichni jeho členové a správci pracovního prostoru, kteří mohou zprávy exportovat; do zprávy proto nepatří hesla, tokeny ani osobní věci. Adresa webhooku, přes který plán píše, je sama tajemství: kdo ji zná, může do kanálu psát. Přečtenou zprávu nejde vzít zpět."
+permissions = [
+  "Webhook nebo bot s právem psát do jednoho kanálu, ne do celého pracovního prostoru.",
+  "Adresa webhooku uložená jen u hostitele plánu.",
+  "Souhlas správce pracovního prostoru, pokud ho pravidla týmu vyžadují.",
+]
+configure = [
+  "Vyber kanál, který opravdu čtou ti, kdo mají převzít práci.",
+  "Napiš zprávu: že nejsi k zastižení, kdo přebírá co a kde je postup. Bez tajemství.",
+  "Vytvoř webhook jen pro tento kanál a ulož jeho adresu na hostitele plánu.",
+  "Pošli zkušební zprávu a dej týmu vědět, co by jednou znamenala.",
+]
+failure = "Když Slack nebo Discord zprávu odmítne, třeba proto, že webhook někdo zrušil, hostitel to zapíše k účinku. Jinou cestou to plán nezkusí, proto webhook občas ověř zkušební zprávou."
+timing = "Zpráva zůstane v kanálu, dokud ji někdo nesmaže; přečtenou ji nikdo neodnese. Hostitel účinek zapíše a podruhé ho nespustí. Převzetí přístupů pak řeší jiné konektory, ne tahle zpráva."
+retention = "Deník účinků uchová identifikátor účinku, kanál, čas odeslání a výsledek. Historii kanálu si uchovává Slack nebo Discord podle nastavení pracovního prostoru."
+interacts = "Bývá prvním krokem provozního předání: oznámí, co se děje, a ukáže na postup. Přístupy předávají konektory pro delegaci a správu kódu, ne zpráva v kanálu."
+demo = "Simulace předání archivu ukáže řetězec, kterým musí projít každý účinek, i oznámení týmu: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu."
+not_built = "Napojení na Slack ani Discord neexistuje a pro tento konektor není zaregistrovaný žádný nosič. V simulaci skončí zpráva pro tým v místní schránce odchozích účinků."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a cílový kanál"]
+outputs = ["zpráva v kanálu týmu (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Zpráva do kanálu", "Záznam výsledku"]
+payload = [
+  "Oznámení, že nejsi k zastižení, a od kdy.",
+  "Kdo přebírá jakou práci a kde tým najde postup.",
+]
+visibility_note = "Zprávu vidí všichni členové kanálu a správci pracovního prostoru. Není veřejná, ale není ani soukromá jednomu člověku."
+story_title = "Pondělí bez Ondry"
+story = "Ondra sám drží v chodu servery malé neziskovky a tým ve Slacku by si jeho výpadku všiml až ve chvíli, kdy něco spadne. Připravil proto zprávu do kanálu #provoz: že je mimo, že certifikáty a zálohy přebírá Eva a kde leží postup. Kdyby Ondra zmeškal okno, přátelé podepsali, že ho nezastihli, servery se shodly a uplynula ochranná lhůta, objevila by se zpráva v kanálu. Eva by otevřela postup a věděla, co dělat."
+
+[[cs.faq]]
+q = "Můžu do zprávy dát přihlašovací údaje k serverům?"
+a = "Ne. Kanál čte víc lidí a jeho historie se dá exportovat. Zpráva ukáže na postup; přístupy předávají konektory určené pro tajemství a delegaci."
+
+[[cs.faq]]
+q = "Co když mezitím z kanálu někdo odejde nebo přibude?"
+a = "Zprávu uvidí ti, kdo jsou v kanálu, až přijde, a kdokoli přibude potom. Kanál proto vyber podle role, ne podle konkrétních lidí, a čas od času ho zkontroluj."
+
+[en]
+name = "Team notification"
+title = "A Slack or Discord notice to your team when you drop out"
+description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+what = "The plan posts a prepared message to your team's channel: that you cannot be reached, who now takes over what, and where the runbook for handing over services lives. The team does not lose days guessing why you are not answering."
+who = "Members of one Slack or Discord channel, typically a small team that runs servers or a newsroom system with you. Everyone in the channel sees it, including anyone who joins later."
+valid = "Only the plan's decision under this effect's own rule. The conditions are the same as for a handover: verified silence on healthy channels, the friends' quorum, node agreement and a hold with no stand-down. Your inactivity on Slack starts nothing on its own."
+threats = "Every channel member reads it, and workspace administrators can export messages; passwords, tokens and personal matters do not belong in it. The webhook address the plan posts through is itself a secret: whoever knows it can post to the channel. A read message cannot be taken back."
+permissions = [
+  "A webhook or bot allowed to post to one channel, not to the whole workspace.",
+  "The webhook address kept on the plan's host only.",
+  "The workspace administrator's consent, where the team's rules require it.",
+]
+configure = [
+  "Pick a channel that the people who must take over actually read.",
+  "Write the message: that you are unreachable, who takes over what, and where the runbook is. No secrets.",
+  "Create a webhook for this channel only and keep its address on the plan's host.",
+  "Post a test message and tell the team what it would one day mean.",
+]
+failure = "When Slack or Discord refuses the message, for instance because someone removed the webhook, the host records it against the effect. The plan does not try another way, so test the webhook with a trial message from time to time."
+timing = "The message stays in the channel until someone deletes it; nobody can unread it. The host records the effect and never runs it twice. Handing over access is then the job of other connectors, not of this message."
+retention = "The effect log keeps the effect's id, the channel, the time of posting and the result. Slack or Discord keeps the channel history under the workspace's settings."
+interacts = "Usually the first step of an operational handover: it says what is happening and points to the runbook. Access is handed over by the delegation and code connectors, not by a channel message."
+demo = "The archive handover simulation shows the chain every effect must pass, a team notice included: verified silence, the friends' quorum, node agreement and the hold."
+not_built = "No Slack or Discord integration exists, and no carrier is registered for this connector. In the simulation the team's message ends in a local outbox of effects."
+inputs = ["the plan's decision that the effect may run", "a prewritten message and the target channel"]
+outputs = ["a message in the team's channel (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Channel post", "Outcome record"]
+payload = [
+  "A notice that you are unreachable, and since when.",
+  "Who takes over which work, and where the team finds the runbook.",
+]
+visibility_note = "Every channel member and the workspace administrators see it. It is not public, but it is not private to one person either."
+story_title = "Monday without Ondra"
+story = "Ondra alone keeps a small non-profit's servers running, and the team on Slack would only notice his absence once something broke. So he prepared a message for the #ops channel: that he is away, that Eva takes over certificates and backups, and where the runbook is. If Ondra missed the window, friends signed that they could not reach him, the nodes agreed and the hold passed, the message would appear in the channel. Eva would open the runbook and know what to do."
+
+[[en.faq]]
+q = "Can I put server credentials in the message?"
+a = "No. More people read the channel and its history can be exported. The message points to the runbook; access is handed over by the connectors built for secrets and delegation."
+
+[[en.faq]]
+q = "What if people leave or join the channel in the meantime?"
+a = "Whoever is in the channel when it arrives sees it, and so does anyone who joins later. Choose the channel by role rather than by person, and review it now and then."

@@ -9,22 +9,17 @@
 //! private one (ADR 0013).
 
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime, FOREVER};
+use crate::generated;
 use crate::transport::{http_delivery, Request, Transport};
 use crate::{
     sha256_hex, Command, ConnectorError, Delivery, Grant, Order, Outbound, Part, CONTRACT_VERSION,
 };
 use serde_json::json;
 
-const TARGET: Field = Field {
-    name: "target",
-    required: true,
-    secret: true,
-    about: "Where it publishes: the repository, site, account or store, as a secret reference.",
-};
-
 pub(crate) const fn publishes(
     id: &'static str,
     aliases: &'static [&'static str],
+    settings: &'static [Field],
     idempotency_window: Option<i64>,
 ) -> Descriptor {
     Descriptor {
@@ -41,7 +36,7 @@ pub(crate) const fn publishes(
             per_minute: 6,
             attempts: 3,
         },
-        settings: &[TARGET],
+        settings,
         proof: None,
         channels: false,
         idempotency_window,
@@ -52,39 +47,50 @@ pub(crate) const fn publishes(
 pub const GITHUB_RELEASE: Descriptor = publishes(
     "github-release",
     &["github-release-publication", "vydani-na-githubu"],
+    generated::GITHUB_RELEASE,
     Some(FOREVER),
 );
 pub const PAGES: Descriptor = publishes(
     "pages-publication",
     &["github-pages-publication", "zverejneni-github-pages"],
+    generated::PAGES_PUBLICATION,
     Some(FOREVER),
 );
 pub const STATIC_WEBSITE: Descriptor = publishes(
     "static-website",
     &["static-website-publication", "zverejneni-webove-stranky"],
+    generated::STATIC_WEBSITE,
     Some(FOREVER),
 );
 pub const BLOG: Descriptor = publishes(
     "blog-post",
     &["blog-post-publication", "clanek-na-blogu"],
+    generated::BLOG_POST,
     None,
 );
 /// Mastodon keeps an `Idempotency-Key` for an hour.
 pub const SOCIAL: Descriptor = publishes(
     "social-post",
     &["prispevek-na-socialni-siti", "social-media-post"],
+    generated::SOCIAL_POST,
     Some(3600),
 );
 pub const PUBLIC_DOCUMENT: Descriptor = publishes(
     "public-document",
     &["public-document-release", "zverejneni-dokumentu"],
+    generated::PUBLIC_DOCUMENT,
     Some(FOREVER),
 );
-pub const EVIDENCE_ARCHIVE: Descriptor =
-    publishes("public-evidence-archive", &["verejny-archiv-dukazu"], None);
+pub const EVIDENCE_ARCHIVE: Descriptor = publishes(
+    "public-evidence-archive",
+    &["verejny-archiv-dukazu"],
+    generated::PUBLIC_EVIDENCE_ARCHIVE,
+    None,
+);
 pub const CONTENT_ADDRESSED: Descriptor = publishes(
     "content-addressed-storage",
     &["obsahove-adresovane-uloziste"],
+    generated::CONTENT_ADDRESSED_STORAGE,
     Some(FOREVER),
 );
 

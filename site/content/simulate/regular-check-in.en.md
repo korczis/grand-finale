@@ -27,6 +27,12 @@ id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [[extra.counter]]
 path = "en/simulate/contact-outage/"
 state = "paused"

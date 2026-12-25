@@ -1,0 +1,101 @@
+# Trusted friend attestation: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "trusted-friend-attestation"
+family = "detection"
+group = "people"
+role = "attestation"
+simulated_by = ["attestation.friends", "evidence.attestation", "node.quorum"]
+sensitivity = "high"
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
+audiences = ["family-friends", "digital-legacy", "journalists", "conflict-zones", "maintainers-founders", "living-alone", "family-business", "solo-travellers", "human-rights-defenders"]
+related = ["emergency-contact", "independent-witness", "distributed-node-observation"]
+demo = "friend-confirmation"
+slug_cs = "potvrzeni-od-duveryhodnych-pratel"
+slug_en = "trusted-friend-attestation"
+
+[cs]
+name = "Potvrzení od důvěryhodných přátel"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
+what = "Když se v okně neozveš, plán se zeptá přátel, které sis do něj sám zapsal. Každý z nich podepíše jednoduchou odpověď: zastihl jsem ho, nebo jsem ho nezastihl. Jedno potvrzení, že jsi v pořádku, cyklus uzavře. Aby plán pokračoval dál, musí se na tom, že tě nikdo nezastihl, shodnout předem stanovený počet přátel."
+who = "Pro každého, kdo má pár lidí, kteří by si všimli, že zmizel: rodinu, blízké kamarády, kolegy z redakce. Hodí se i tam, kde ti technika může vypadnout, ale lidé kolem tebe zůstávají."
+valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; k uzavření cyklu ve vzorových plánech stačí jeden podpis, že tě někdo zastihl."
+threats = "Jeden přítel se může mýlit, nechat se oklamat nebo jednat ve vlastním zájmu, proto rozhoduje shoda několika z nich. Kdo ukradne příteli klíč, může podepsat za něj; ani tehdy nezíská víc než jeden hlas. Potvrzení přátel není povolení: neříká, že jsi mrtvý, jen že tě nezastihli. Co se stane potom, rozhoduje plán podle pravidla každého účinku, s ochrannou lhůtou, během níž tvé podepsané odvolání vyhrává."
+permissions = [
+  "Veřejné klíče přátel, které zaregistruješ v plánu.",
+  "Souhlas každého přítele, že bude na výzvy odpovídat.",
+  "Kanál, kterým výzva k příteli dojde (e-mail, Signal, Matrix).",
+]
+configure = [
+  "Vyber přátele a domluv se s nimi, co od nich čekáš.",
+  "Zaregistruj jejich veřejné klíče.",
+  "Stanov, kolik z nich se musí shodnout, než plán pokročí.",
+  "Vyzkoušej v simulaci, jak přítel potvrdí, že tě zastihl.",
+]
+failure = "Když se přátelé neozvou, shoda nevznikne a plán nepokročí. Když se odpovědi rozcházejí, rozhoduje „zastihl jsem“: tolik takových podpisů, kolik plán žádá, cyklus uzavře. Ticho přátel nikdy neznamená, že se ti něco stalo; znamená jen, že nevíme."
+timing = "Přátelé dostanou výzvu až po zavřeném okně bez tvé odpovědi a mají na ni vlastní lhůtu. Počítají se jen odpovědi, které hostitel přijal v této lhůtě."
+retention = "Hostitel si zapíše, kdo odpověděl, co odpověděl, výsledek ověření podpisu a čas přijetí do neměnného deníku. Soukromé zprávy mezi tebou a přáteli neukládá."
+interacts = "Navazuje na okno, které zůstalo bez odpovědi. Výsledek je jeden z důkazů, které plán vyhodnocuje; účinky spouští až plán podle vlastních pravidel. Doplňuje ho nezávislý svědek, jehož hlas nepatří nikomu z obdarovaných."
+demo = "Simulace potvrzení od přítele ukáže, jak Jana podepíše, že s tebou mluvila, a cyklus se uzavře, i když jsi sám na výzvu nestihl odpovědět."
+not_built = "Skutečné doručování výzev přátelům zatím neexistuje. Simulace používá syntetické přátele s testovacími klíči a nic nikam neposílá."
+inputs = ["výzva pro přítele s otiskem plánu, číslem cyklu a nonce", "podepsaná odpověď přítele: zastihl, nebo nezastihl"]
+outputs = ["počet shodných potvrzení proti požadovanému prahu", "záznam v deníku důkazů"]
+pipeline = ["Tvoji přátelé", "Jejich kanál", "Ověření podpisu", "Kontrola výzvy a prahu", "Pravidlo plánu"]
+story_title = "Jana to ví první"
+story = "Marek je tři týdny na horách bez signálu a na dvě výzvy neodpoví. Plán se zeptá jeho tří přátel. Jana ví, že se Marek ozval z chaty přes vypůjčený telefon, a podepíše, že ho zastihla. Cyklus se uzavře a nic dalšího se nestane. Marek se o tom dozví, až sjede do údolí."
+
+[[cs.faq]]
+q = "Může jeden přítel sám něco spustit?"
+a = "Ne. Jeden hlas nestačí ani k tomu, aby plán pokročil. A ani shoda všech přátel nic nespouští sama: účinky povoluje plán podle vlastních pravidel a s ochrannou lhůtou."
+
+[[cs.faq]]
+q = "Co když se přítel splete?"
+a = "Proto rozhoduje shoda několika lidí. A dokud běží ochranná lhůta, tvé podepsané odvolání vyhraje nad čímkoli, co přátelé podepsali."
+
+[[cs.faq]]
+q = "Dozví se přátelé, co plán obsahuje?"
+a = "Ne. Odpovídají jen na otázku, jestli tě zastihli. Co a komu se případně doručí, se z výzvy nedozví."
+
+[en]
+name = "Trusted friend attestation"
+title = "Friends you trust confirm whether they reached you"
+description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
+what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
+who = "Anyone with a few people who would notice they had gone quiet: family, close friends, colleagues in a newsroom. It also suits places where technology may fail you while the people around you remain."
+valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; in the sample plans one signature that somebody reached you is enough to close the cycle."
+threats = "One friend can be wrong, be deceived or act in their own interest, which is why agreement among several decides. Someone who steals a friend's key can sign as them, and still gains no more than one vote. A friend's attestation is not authorization: it does not say you are dead, only that they could not reach you. What happens next is the plan's decision under each effect's own rule, with a hold during which your signed stand-down wins."
+permissions = [
+  "The public keys of the friends you register in the plan.",
+  "Each friend's agreement to answer challenges.",
+  "A channel the challenge reaches them on (email, Signal, Matrix).",
+]
+configure = [
+  "Choose your friends and agree with them on what you expect.",
+  "Register their public keys.",
+  "Set how many of them must agree before the plan moves on.",
+  "Try in the simulation how a friend confirms they reached you.",
+]
+failure = "When friends do not answer, no agreement forms and the plan goes no further. When their answers differ, the word that somebody reached you decides: as many such signatures as the plan asks for close the cycle. Your friends' silence never means something happened to you; it only means nobody knows."
+timing = "Friends get the challenge only after a window closed without your reply, and they have their own deadline for it. Only answers the host received within that deadline count."
+retention = "The host writes who answered, what they answered, the signature check result and the time of receipt to an append-only log. It keeps no private messages between you and your friends."
+interacts = "It follows a window that went unanswered. Its result is one piece of evidence the plan weighs; only the plan starts effects, under its own rules. An independent witness, whose vote belongs to none of the beneficiaries, complements it."
+demo = "The friend confirmation simulation shows Jana signing that she spoke with you, and the cycle closing even though you missed the challenge yourself."
+not_built = "Real delivery of challenges to friends does not exist yet. The simulation uses synthetic friends with test keys and sends nothing anywhere."
+inputs = ["a challenge for the friend with the plan fingerprint, cycle number and nonce", "the friend's signed answer: reached, or not reached"]
+outputs = ["the number of agreeing attestations against the required threshold", "an entry in the evidence log"]
+pipeline = ["Your friends", "Their channel", "Signature check", "Challenge and threshold check", "The plan's rule"]
+story_title = "Jana knows first"
+story = "Marek spends three weeks in the mountains without signal and misses two challenges. The plan asks his three friends. Jana knows Marek called from the cabin on a borrowed phone, and signs that she reached him. The cycle closes and nothing else happens. Marek learns about it when he comes down to the valley."
+
+[[en.faq]]
+q = "Can one friend start something alone?"
+a = "No. One vote is not even enough for the plan to move on. And not even all your friends agreeing starts anything by itself: the plan authorizes effects under its own rules, with a hold."
+
+[[en.faq]]
+q = "What if a friend is wrong?"
+a = "That is why agreement among several people decides. And while the hold runs, your signed stand-down wins over anything your friends signed."
+
+[[en.faq]]
+q = "Do my friends learn what the plan contains?"
+a = "No. They answer only whether they reached you. The challenge tells them nothing about what might be delivered, or to whom."

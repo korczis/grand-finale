@@ -1,0 +1,93 @@
+# PGP-signed challenge: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "pgp-signed-challenge"
+family = "detection"
+group = "crypto"
+role = "authenticator"
+simulated_by = []
+sensitivity = "medium"
+use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+audiences = ["journalists", "whistleblowers", "self-hosters", "human-rights-defenders"]
+related = ["git-signed-commit", "email-check-in", "passkey-webauthn", "crypto-key-handover"]
+demo = "forged-replies"
+slug_cs = "vyzva-podepsana-pgp"
+slug_en = "pgp-signed-challenge"
+
+[cs]
+name = "Výzva podepsaná PGP"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
+what = "Výzva přijde jako krátký text. Podepíšeš ho svým OpenPGP klíčem, třeba v poštovním klientu nebo na příkazové řádce, a podepsaný text pošleš e-mailem nebo vložíš na stránku plánu. Podpis dokazuje, že ho vytvořil držitel tvého klíče, a text výzvy, že vznikl teď."
+who = "Novináři, zdroje a správci systémů, kteří PGP klíč mají a používají. Kdo s PGP nepracuje, zvolí přístupový klíč, který dá stejnou jistotu s menší námahou."
+valid = "Platí jen podpis klíčem, jehož otisk jsi do plánu zaregistroval předem, nad přesným textem aktuální výzvy (otisk plánu, číslo cyklu a nonce), který hostitel přijal během okna. Čas vytvoření zapsaný v podpisu si nastavuje podepisující, proto se nepočítá; rozhoduje čas přijetí. Podpis klíčem, který mezitím vypršel nebo byl odvolán, se nepřijme."
+threats = "Kdo ukradne tvůj soukromý klíč a heslo k němu, může odpovídat za tebe; klíč proto patří na hardwarový token. Zkopírovaný starý podpis neprojde, protože podepisuje jinou výzvu. Podpis pod jiným textem než pod výzvou nic nepotvrzuje. Kanál, kterým podpis pošleš, nehraje roli: podpis platí sám o sobě, a proto ho nikdo cestou nezmění bez odhalení."
+permissions = [
+  "Otisk a veřejná část tvého OpenPGP klíče zaregistrované v plánu.",
+  "Soukromý klíč zůstává jen u tebe, ideálně na hardwarovém tokenu.",
+  "Žádný kanál nepotřebuje přístup k tvému klíči.",
+]
+configure = [
+  "Zaregistruj otisk klíče a ověř ho podpisem zkušební výzvy.",
+  "Vyber kanál, kterým budeš podpisy posílat, třeba e-mail nebo stránku plánu.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Poznač si, kdy klíč vyprší, a obnov ho včas.",
+]
+failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podepsaný text, který dojde po zavření okna, cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
+timing = "Podpis vytvoříš za chvíli, doručení záleží na zvoleném kanálu. Okno počítá s časem přijetí u hostitele, ne s časem v podpisu."
+retention = "Do neměnného deníku se zapíše otisk klíče, výsledek ověření podpisu a čas přijetí. Tvůj soukromý klíč se nikam neukládá."
+interacts = "Podpis může jet po e-mailu nebo jiném kanálu, který plán sleduje; kanál ho jen doručí. Podepsaný Git commit je příbuzný postup pro ty, kdo pracují v Gitu."
+demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne cizí podpis i zopakovanou starou odpověď, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
+not_built = "Plán zatím neumí ověřit podpis OpenPGP a neexistuje ani simulace tohoto konektoru; je proto jen navržený."
+inputs = ["text výzvy s otiskem plánu, číslem cyklu a nonce", "podpis tohoto textu tvým OpenPGP klíčem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj klíč", "Libovolný kanál", "Ověření podpisu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Podpis bez ohledu na cestu"
+story = "Ondra je na reportáži v zemi, kde jeho e-mail někdo čte. Výzvu plánu podepíše svým klíčem z hardwarového tokenu a pošle ji přes hotelovou wifi. I kdyby zprávu cestou někdo zachytil, změnit podpis nedokáže a zopakovat ho nemá smysl. Hostitel podpis ověří a cyklus se uzavře."
+
+[[cs.faq]]
+q = "Musím použít e-mail?"
+a = "Ne. Podpis platí sám o sobě, takže ho můžeš poslat kterýmkoli kanálem, který plán sleduje, nebo ho vložit na stránku plánu."
+
+[[cs.faq]]
+q = "Co když můj klíč vyprší?"
+a = "Podpis vypršelým nebo odvolaným klíčem plán nepřijme. Klíč obnov včas a nový otisk zaregistruj, dokud starý ještě platí."
+
+[en]
+name = "PGP-signed challenge"
+title = "Signing the challenge with your PGP key"
+description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
+what = "The challenge arrives as a short text. You sign it with your OpenPGP key, in your mail client or on the command line, and send the signed text by email or paste it into the plan's page. The signature proves the holder of your key made it, and the challenge text proves it was made now."
+who = "Journalists, sources and system administrators who have and use a PGP key. Anyone who does not work with PGP chooses a passkey, which gives the same assurance with less effort."
+valid = "Only a signature by a key whose fingerprint you registered in the plan beforehand, over the exact text of the current challenge (the plan's fingerprint, the cycle number and a nonce), received by the host while the window was open. The creation time inside the signature is set by the signer, so it does not count; the time of receipt decides. A signature by a key that has since expired or been revoked is not accepted."
+threats = "Someone who steals your private key and its passphrase can answer for you; keep the key on a hardware token. A copied old signature fails, because it signs another challenge. A signature over any text other than the challenge confirms nothing. The channel you send it on does not matter: the signature stands on its own, so nobody can alter it on the way without being caught."
+permissions = [
+  "The fingerprint and public half of your OpenPGP key, registered in the plan.",
+  "The private key stays with you, ideally on a hardware token.",
+  "No channel needs access to your key.",
+]
+configure = [
+  "Register your key's fingerprint and prove it by signing a test challenge.",
+  "Pick the channel you will send signatures on, such as email or the plan's page.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Note when your key expires and renew it in time.",
+]
+failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signed text that arrives after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. An invalid signature, a foreign key or another text is refused with its reason."
+timing = "Signing takes a moment; delivery depends on the channel. The window counts the time of receipt at the host, not the time inside the signature."
+retention = "The append-only log keeps the key's fingerprint, the signature check result and the time of receipt. Your private key is never stored anywhere."
+interacts = "The signature can travel by email or any other channel the plan watches; the channel only delivers it. A signed Git commit is the related route for people who work in Git."
+demo = "No simulation covers this connector yet. How the host refuses a foreign signature and a replayed old reply is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
+not_built = "The plan cannot verify an OpenPGP signature yet and there is no simulation of this connector; it is therefore only proposed."
+inputs = ["the challenge text with the plan fingerprint, cycle number and nonce", "a signature over that text by your OpenPGP key"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your key", "Any channel", "Signature check", "Challenge and window check", "The plan's rule"]
+story_title = "A signature, whatever the route"
+story = "Ondra is on assignment in a country where someone reads his email. He signs the plan's challenge with the key on his hardware token and sends it over the hotel wifi. Even if someone intercepts the message, they cannot change the signature, and replaying it is pointless. The host verifies the signature and the cycle closes."
+
+[[en.faq]]
+q = "Do I have to use email?"
+a = "No. The signature stands on its own, so you can send it on any channel the plan watches, or paste it into the plan's page."
+
+[[en.faq]]
+q = "What if my key expires?"
+a = "The plan does not accept a signature by an expired or revoked key. Renew the key in time and register the new fingerprint while the old one is still valid."

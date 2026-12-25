@@ -1,0 +1,111 @@
+{#- The configuration form of any connector, made from its own settings (modules/connectors/<id>/config.toml,
+    xtask/src/connectors.rs `form`, component gfForm in js/gf-form.js). One component for every connector:
+    nothing here knows which one it is. The engine's `binding_check` judges what is filled in, in the
+    browser; nothing is sent, and a secret is given only by its name. Without JavaScript every setting,
+    rule and tested example is still on the page. -#}
+{% set f = ex.form %}
+{% set input = "block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand" %}
+{% set btn = "inline-flex min-h-11 items-center justify-center rounded-base border border-default bg-neutral-primary px-4 text-base font-medium text-heading hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium" %}
+<section aria-labelledby="configure" class="gf-panel" data-connector-form="{{ f.connector }}" x-data="gfForm({{ f | json_encode }}, '{{ base }}{{ f.plans }}')" @focusin.once="start()">
+  <h2 id="configure" class="gf-h2 mb-2">{{ trans(key="cform_title", lang=lang) }}</h2>
+  <p class="text-base text-body">{{ trans(key="cform_lead", lang=lang) }}</p>
+  <noscript><p data-form-noscript class="mt-2 text-base text-body">{{ trans(key="cform_noscript", lang=lang) }}</p></noscript>
+  <form class="mt-5 space-y-6" @submit.prevent="check()" @input.debounce.150ms="check()" autocomplete="off" x-cloak data-js>
+    <div>
+      <label for="cf-plan" class="mb-1 block text-base font-semibold text-heading">{{ trans(key="cform_plan", lang=lang) }}</label>
+      <select id="cf-plan" class="{{ input }}" x-model="planId" @change="choose()" aria-describedby="cf-plan-help">
+        <template x-for="p in plans" :key="p.id"><option :value="p.id" x-text="p.title" :selected="p.id === planId"></option></template>
+      </select>
+      <p id="cf-plan-help" class="mt-1 text-base sm:text-sm text-body">{{ trans(key="cform_plan_help", lang=lang) }}</p>
+      <label class="{{ btn }} mt-2 cursor-pointer focus-within:ring-4 focus-within:ring-brand-medium">{{ trans(key="cform_own_plan", lang=lang) }}<input type="file" accept="application/json,.json" class="sr-only" @change="open($event)" data-form-plan-file></label>
+      <p class="mt-1 text-base text-fg-danger" role="alert" x-show="planBad" data-form-plan-bad>{{ trans(key="cform_plan_bad", lang=lang) }}</p>
+    </div>
+    {%- if f.channels %}
+    <fieldset class="min-w-0" data-form-field="channels">
+      <legend class="mb-1 text-base font-semibold text-heading">{{ trans(key="cform_channels", lang=lang) }}</legend>
+      <template x-for="c in readable" :key="c.id">
+        <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base text-heading"><input type="checkbox" :value="c.id" x-model="channels" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand"><span x-text="c.label"></span></label>
+      </template>
+      <p class="text-base text-body" x-show="plan && !readable.length">{{ trans(key="cform_channels_none", lang=lang) }}</p>
+      <p class="text-base text-fg-danger" x-show="said('channels')" x-text="said('channels')" data-form-problem></p>
+    </fieldset>
+    {%- endif %}
+    {%- if f.recipients %}
+    <fieldset class="min-w-0" data-form-field="recipients">
+      <legend class="mb-1 text-base font-semibold text-heading">{{ trans(key="cform_recipients", lang=lang) }}</legend>
+      <p class="mb-1 text-base sm:text-sm text-body">{{ trans(key="cform_recipients_help", lang=lang) }}</p>
+      <template x-for="p in people" :key="p.id">
+        <div class="py-1">
+          <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base text-heading"><input type="checkbox" :value="p.id" x-model="chosen" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand"><span x-text="p.label"></span></label>
+          <div x-show="chosen.includes(p.id)" class="flex items-center gap-2 ps-8">
+            <span class="font-mono text-base text-body" aria-hidden="true">secret:</span>
+            <input type="text" class="{{ input }}" :aria-label="p.label" x-model="addresses[p.id]" autocapitalize="off" spellcheck="false">
+          </div>
+          <p class="ps-8 text-base text-fg-danger" x-show="said(`recipients.${p.id}`)" x-text="said(`recipients.${p.id}`)" data-form-problem></p>
+        </div>
+      </template>
+      <p class="text-base text-body" x-show="plan && !people.length">{{ trans(key="cform_recipients_none", lang=lang) }}</p>
+      <p class="text-base text-fg-danger" x-show="said('recipients')" x-text="said('recipients')" data-form-problem></p>
+    </fieldset>
+    {%- endif %}
+    {%- for s in f.settings %}
+    {%- if s.kind == "list" %}
+    <fieldset class="min-w-0" data-form-field="{{ s.name }}">
+      <legend class="mb-1 text-base font-semibold text-heading">{{ s.label }}{% if not s.required %} <span class="font-normal text-body">({{ trans(key="cform_optional", lang=lang) }})</span>{% endif %}</legend>
+      <p class="mb-1 text-base sm:text-sm text-body">{{ s.help }}</p>
+      <template x-for="p in verifiers" :key="p.id">
+        <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base text-heading"><input type="checkbox" :value="p.id" x-model="lists.{{ s.name }}" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand"><span x-text="p.label"></span></label>
+      </template>
+      <p class="text-base text-body" x-show="plan && !verifiers.length">{{ trans(key="cform_people_none", lang=lang) }}</p>
+      <p class="text-base text-fg-danger" x-show="said('{{ s.name }}')" x-text="said('{{ s.name }}')" data-form-problem></p>
+    </fieldset>
+    {%- else %}
+    <div data-form-field="{{ s.name }}">
+      <label for="cf-{{ s.name }}" class="mb-1 block text-base font-semibold text-heading">{{ s.label }}{% if not s.required %} <span class="font-normal text-body">({{ trans(key="cform_optional", lang=lang) }})</span>{% endif %}</label>
+      <div class="flex items-center gap-2">
+        {%- if s.kind == "secret" %}<span class="font-mono text-base text-body" aria-hidden="true">secret:</span>{% endif %}
+        <input id="cf-{{ s.name }}" type="text" class="{{ input }}" x-model="values.{{ s.name }}" aria-describedby="cf-{{ s.name }}-help cf-{{ s.name }}-said" :aria-invalid="!!said('{{ s.name }}')" autocapitalize="off" spellcheck="false">
+      </div>
+      <p id="cf-{{ s.name }}-said" class="mt-1 text-base text-fg-danger" x-show="said('{{ s.name }}')" x-text="said('{{ s.name }}')" data-form-problem></p>
+      <p id="cf-{{ s.name }}-help" class="mt-1 text-base sm:text-sm text-body">{{ s.help }}{% if s.kind == "secret" %} {{ trans(key="cform_secret", lang=lang) }}{% endif %}{% if s.example %} {{ trans(key="cform_example", lang=lang) }}: {{ s.example }}.{% endif %}</p>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    {%- if f.settings | length == 0 %}
+    <p class="text-base text-body">{{ trans(key="cform_none", lang=lang) }}</p>
+    {%- endif %}
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="{{ btn }}" @click="fill()" data-form-fill>{{ trans(key="cform_fill", lang=lang) }}</button>
+      <button type="button" class="{{ btn }}" @click="clear()" data-form-clear>{{ trans(key="cform_clear", lang=lang) }}</button>
+    </div>
+    <div aria-live="polite" class="gf-card text-base" data-form-verdict :data-state="state">
+      <p x-show="state === 'waiting'" class="text-body">{{ trans(key="cform_waiting", lang=lang) }}</p>
+      <p x-show="state === 'failed'" class="text-fg-danger">{{ trans(key="cform_failed", lang=lang) }}</p>
+      <p x-show="state === 'ok'" class="font-semibold text-fg-success-strong">✓ {{ trans(key="cform_ok", lang=lang) }}</p>
+      <div x-show="state === 'bad'">
+        <p class="font-semibold text-heading">{{ trans(key="cform_bad", lang=lang) }}</p>
+        <ul class="mt-1 list-disc space-y-1 ps-5 text-body"><template x-for="(p, i) in problems" :key="i"><li><span x-show="name(p.field)" x-text="`${name(p.field)}: `"></span><span x-text="word(p)"></span></li></template></ul>
+      </div>
+    </div>
+    <div x-show="state === 'ok'">
+      <h3 class="mb-1 text-lg font-semibold text-heading">{{ trans(key="cform_result", lang=lang) }}</h3>
+      <p class="text-base text-body">{{ trans(key="cform_result_help", lang=lang) }}</p>
+      <pre class="mt-2 max-h-80 overflow-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading" data-lang="json" tabindex="0" data-form-result><code x-text="text"></code></pre>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <button type="button" class="{{ btn }}" @click="download()" data-form-download>{{ trans(key="cform_download", lang=lang) }}</button>
+      </div>
+    </div>
+  </form>
+  <details class="mt-6" data-form-rules>
+    <summary class="flex min-h-11 cursor-pointer items-center text-base font-semibold text-heading">{{ trans(key="cform_rules", lang=lang) }}</summary>
+    <p class="text-base text-body">{{ trans(key="cform_rules_help", lang=lang) }}</p>
+    <pre class="mt-2 overflow-x-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading" data-lang="rhai" tabindex="0"><code>{{ f.rules }}</code></pre>
+    <h3 class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="cform_cases", lang=lang) }}</h3>
+    <ul class="space-y-2 text-base text-body">
+      {%- for k in f.cases %}
+      <li data-form-case><code>{{ k.name }}</code> · {% if k.refused | length == 0 %}{{ trans(key="cform_case_ok", lang=lang) }}{% else %}{{ trans(key="cform_case_bad", lang=lang) }}: {{ k.refused | unique | join(sep=" ") }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    <p class="mt-2"><a href="{{ f.source }}" class="inline-flex min-h-11 items-center text-base text-fg-brand underline">{{ trans(key="cform_source", lang=lang) }}</a></p>
+  </details>
+</section>

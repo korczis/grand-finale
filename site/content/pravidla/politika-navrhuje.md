@@ -33,6 +33,12 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [extra.adr]
 id = "0005"
 path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
@@ -978,8 +984,8 @@ source = "crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn sandboxed_engine() -> Engine"
-text = "crates/gf-engine/src/policy.rs:74"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+text = "crates/gf-engine/src/policy.rs:75"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L75"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -996,7 +1002,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 292 · funkcí: 19"
+text = "řádků: 347 · funkcí: 21"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1759,10 +1765,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 74
+line = 75
 name = "sandboxed_engine"
 path = "crates/gf-engine/src/policy.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L75"
 
 [extra.enforced.test]
 line = 1228
@@ -1898,6 +1904,13 @@ id = "rhai-policies"
 path = "funkce/rhai-politiky/"
 status = "implemented"
 title = "Vlastní pravidla plánu"
+
+[[extra.features]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+id = "connector-settings"
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+title = "Nastavení služeb"
 
 [[extra.guide]]
 key = "people"

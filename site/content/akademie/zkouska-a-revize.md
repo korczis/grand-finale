@@ -294,6 +294,20 @@ minutes = 6
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[[extra.lessons]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+minutes = 5
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
+[extra.next]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+minutes = 5
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [extra.previous]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
 id = "recipient-and-control"

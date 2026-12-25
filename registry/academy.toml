@@ -414,3 +414,83 @@ cs.text = "Ano, když projdou všechny scénáře."
 en.text = "Yes, once every scenario passes."
 cs.why = "Ani všechny scénáře neověří to, co neobsahují: skutečné poskytovatele, klíče a lidi."
 en.why = "Even all scenarios together do not test what they leave out: real providers, keys and people."
+
+[[lesson]]
+id = "connect-a-service"
+slug_cs = "pripoj-sluzbu"
+slug_en = "connect-a-service"
+minutes = 5
+use_cases = ["regular-check-in", "forged-replies"]
+rules = ["evidence-binding", "policy-proposes-host-enforces"]
+features = ["connector-settings", "evidence-verification"]
+audiences = ["self-hosters", "maintainers-founders"]
+connectors = ["email-check-in", "signed-webhook", "scheduled-heartbeat"]
+cs.title = "Připoj službu a tajemství nech doma"
+en.title = "Connect a service and keep the secret at home"
+cs.description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+en.description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+cs.prompt = "Nastavuješ potvrzování e-mailem a formulář chce tajemství ke schránce. Co do něj napíšeš?"
+en.prompt = "You are setting up check-ins by e-mail and the form asks for the mailbox secret. What do you type?"
+cs.body = """
+## Jeden konektor, jedna složka
+
+Každý hotový konektor má na své stránce formulář. Ptá se jen na to, co ta služba opravdu potřebuje, a u každého pole říká proč.
+
+## Vyzkoušej si to
+
+1. Otevři stránku některého z konektorů pod touto lekcí.
+2. Vyber ukázkový plán a kanál, který má konektor číst.
+3. Jedno povinné pole nech prázdné a přečti si, co formulář odmítne.
+4. Doplň ho a zkopíruj hotové nastavení.
+
+## Tajemství má jméno
+
+Do pole pro tajemství patří jen jeho název. Samotné heslo nebo klíč zůstává v úschově na tvém stroji a přečte si ho až program, který tam běží. Nastavení tak můžeš ukázat kolegovi nebo uložit k plánu a nic neprozradíš.
+
+## Co kontrola neříká
+
+Zelený výsledek znamená, že nastavení je úplné a odpovídá plánu. Neznamená, že služba odpovídá. Pravidlo konektoru může nastavení jen odmítnout; co nedovolí společná kontrola, nedovolí ani ono.
+"""
+en.body = """
+## One connector, one folder
+
+Every built connector has a form on its page. It asks only for what that service really needs and says why beside each field.
+
+## Try it
+
+1. Open the page of one of the connectors below this lesson.
+2. Choose a sample plan and the channel the connector should read.
+3. Leave one required field empty and read what the form refuses.
+4. Fill it in and copy the finished settings.
+
+## A secret has a name
+
+The secret field takes only the secret's name. The password or key itself stays in the vault on your machine, and only the program running there reads it. You can show the settings to a colleague or keep them with the plan and give nothing away.
+
+## What the check does not say
+
+A green result means the settings are complete and fit the plan. It does not mean the service answers. A connector's rule may only refuse a setting; what the shared check forbids, it cannot allow.
+"""
+
+[lesson.proof]
+use_case = "forged-replies"
+engine_rule = "evidence.rejected.wrong_nonce"
+
+[[lesson.choice]]
+cs.text = "Heslo ke schránce, jinak to nepůjde."
+en.text = "The mailbox password, or it cannot work."
+cs.why = "Heslo by pak bylo v každé kopii nastavení. Formulář ho odmítne a chce jen název."
+en.why = "The password would then be in every copy of the settings. The form refuses it and wants only the name."
+
+[[lesson.choice]]
+right = true
+cs.text = "Název, pod kterým je heslo uložené."
+en.text = "The name the password is stored under."
+cs.why = "Nastavení pak nic neprozradí. Heslo si přečte až program na tvém stroji."
+en.why = "The settings then give nothing away. Only the program on your machine reads the password."
+
+[[lesson.choice]]
+cs.text = "Nic, tajemství doplním po spuštění."
+en.text = "Nothing, I will add the secret after the start."
+cs.why = "Bez názvu nastavení není úplné a kontrola ho odmítne dřív, než se cokoli spustí."
+en.why = "Without the name the settings are incomplete, and the check refuses them before anything starts."

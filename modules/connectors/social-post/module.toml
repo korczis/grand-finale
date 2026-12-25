@@ -1,0 +1,102 @@
+# Social media post: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "social-post"
+family = "release"
+group = "publication"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["journalists"]
+related = ["blog-post", "static-website", "public-document"]
+demo = "confidential-bundle"
+slug_cs = "prispevek-na-socialni-siti"
+slug_en = "social-media-post"
+
+[cs]
+name = "Příspěvek na sociální síti"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
+what = "Předem napíšeš krátký příspěvek pro lidi, kteří tě sledují: rozloučení, vysvětlení, odkaz na připravenou stránku nebo článek. Plán ho zveřejní na síti, kterou jsi vybral, přesně tak, jak jsi ho schválil. Pokud síť nabízí vlastní správu účtu po smrti nebo kontakt pro pozůstalost, má ta přednost."
+who = "Kdokoli, kdo tě sleduje nebo na příspěvek narazí. Sdílení ho během minut ponese k lidem, které neznáš."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé doručení."
+threats = "Zveřejnění je nevratné: sdílení, citace a snímky obrazovky se rozšíří rychleji, než příspěvek smažeš, a smazání je nevrátí. Příspěvek o tvém zmizení může ohrozit tebe i ostatní, pokud jsi jen bez signálu nebo v nebezpečí; proto ho chrání nezávislé podmínky a podepsané odvolání během zadržení. Někdo tě může nutit, aby vyšel dřív. Přístup k účtu je cenný: kdo ho ukradne, může psát tvým jménem, proto má mít co nejužší rozsah. Pravidla sítě se mohou změnit a příspěvek může síť zablokovat. Opakované spuštění by vytvořilo duplicitní příspěvek, proto ho deník efektů provede jen jednou."
+permissions = [
+  "Přístup k účtu s právem jen publikovat, pokud ho síť takto omezit dovolí.",
+  "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
+  "Síť musí publikování přes takový přístup povolovat; její pravidla mají přednost.",
+]
+configure = [
+  "Napiš příspěvek a nech ho přečíst někoho blízkého.",
+  "Zjisti, jestli síť nemá vlastní kontakt pro pozůstalost nebo správu účtu po smrti, a nastav ho.",
+  "Ujisti se, že příspěvek neprozrazuje místo, kontakty ani nic, co by mohlo ohrozit tebe nebo jiné.",
+  "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.",
+  "V simulaci si vyzkoušej, že podepsané odvolání během zadržení zveřejnění zastaví.",
+]
+failure = "Když síť příspěvek odmítne, přístup vypršel nebo je účet zablokovaný, nic se nezveřejní a plán zapíše výsledek s důvodem. Plán nezkouší jinou síť ani jiný účet."
+timing = "Příspěvek je veřejný hned a sdílení začne během minut. Plán už nic dalšího nedělá; na reakce neodpovídá."
+retention = "Do neměnného deníku efektů se zapíše otisk příspěvku, síť, čas, důkazy a odpověď sítě. Každý efekt se zapíše jen jednou."
+interacts = "Obvykle jen krátce odkazuje na připravenou stránku nebo článek. Lidé, kteří ti jsou nejblíž, by se to měli dozvědět dřív soukromou zprávou, ne ze sociální sítě."
+demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotný příspěvek simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace publikování na sociální síti nemodeluje a skutečný nosič neexistuje, takže nic nevyjde."
+inputs = ["schválený plán s pravidlem pro tento efekt", "připravený příspěvek s otiskem obsahu"]
+outputs = ["veřejný příspěvek na vybrané síti", "záznam v deníku efektů s odpovědí sítě"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Publikování příspěvku", "Záznam výsledku"]
+payload = ["krátký text příspěvku", "volitelně obrázek a odkaz, které jsi schválil"]
+visibility_note = "Veřejné pro kohokoli. Sdílení a snímky obrazovky přetrvají i smazaný příspěvek."
+story_title = "Pár řádků pro sledující"
+story = "Marek má na sociální síti pár tisíc sledujících, kteří s ním léta řešili staré počítače. Napíše pro ně pár řádků a odkaz na stránku, kam věnuje svou sbírku. Při nastavování zjistí, že síť má vlastní kontakt pro pozůstalost, a určí tam sestru Evu. Zprávu rodině má v jiném plánu s kratším oknem a příspěvku nastaví týden zadržení."
+
+[[cs.faq]]
+q = "Proč nepoužít jen vlastní nastavení sítě pro pozůstalost?"
+a = "Použij ho, má přednost. Obvykle ale jen zamkne nebo převede účet a neumí zveřejnit tvůj připravený text. Plán to doplní, s vlastními podmínkami."
+
+[[cs.faq]]
+q = "Co když příspěvek vyjde omylem?"
+a = "Smazat ho můžeš, ale sdílení a snímky zůstanou. Proto má zveřejnění přísnější podmínky a zadržení, během kterého ho tvoje podepsané odvolání zastaví."
+
+[en]
+name = "Social media post"
+title = "A prepared social media post, published by your plan"
+description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
+what = "You write a short post in advance for the people who follow you: a farewell, an explanation, a link to a prepared page or article. The plan publishes it on the network you chose, exactly as you approved it. If the network offers its own legacy contact or memorialisation, that comes first."
+who = "Anyone who follows you or comes across the post. Shares carry it to people you do not know within minutes."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
+threats = "Publishing is irreversible: shares, quotes and screenshots spread faster than you could delete the post, and a deletion does not undo them. A post about your disappearance can endanger you and others if you are merely out of signal or in danger, which is why independent conditions and a signed stand-down during the hold protect it. Someone may force you to publish early. Account access is valuable: whoever steals it can write in your name, so its scope is kept as narrow as possible. The network's rules may change and it may block the post. A second run would create a duplicate post, so the effect log performs it once."
+permissions = [
+  "Account access allowed to publish only, if the network lets you narrow it that way.",
+  "The credential is encrypted for the plan's host and never sits on a public page.",
+  "The network must allow publishing through such access; its rules come first.",
+]
+configure = [
+  "Write the post and have someone close to you read it.",
+  "Find out whether the network has its own legacy contact or memorialisation, and set it up.",
+  "Make sure the post reveals no location, contacts or anything else that could endanger you or others.",
+  "Give this effect a stricter quorum and a longer hold than a private delivery.",
+  "Check in the simulation that a signed stand-down during the hold stops the publication.",
+]
+failure = "When the network refuses the post, the access has expired or the account is blocked, nothing is published and the plan records the outcome with its reason. The plan tries neither another network nor another account."
+timing = "The post is public at once and sharing starts within minutes. The plan does nothing more; it does not answer replies."
+retention = "The append-only effect log records the post's fingerprint, the network, the time, the evidence and the network's answer. Each effect is recorded once."
+interacts = "Usually just points briefly to a prepared page or article. The people closest to you should hear first through a private message, not from a social network."
+demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the post itself yet."
+not_built = "This connector is only proposed: the simulator does not model social publishing and no real carrier exists, so nothing goes out."
+inputs = ["an authorized plan with a rule for this effect", "the prepared post with its content fingerprint"]
+outputs = ["a public post on the chosen network", "an entry in the effect log with the network's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Post publication", "Outcome record"]
+payload = ["the short text of the post", "optionally an image and a link you approved"]
+visibility_note = "Public to anyone. Shares and screenshots outlive a deleted post."
+story_title = "A few lines for the followers"
+story = "Marek has a few thousand followers on a social network who have talked old computers with him for years. He writes a few lines for them and a link to the page where he donates his collection. While setting it up, he finds that the network has its own legacy contact and names his sister Eva there. The message to his family sits in another plan with a shorter window, and he gives the post a week-long hold."
+
+[[en.faq]]
+q = "Why not just use the network's own legacy setting?"
+a = "Use it; it comes first. Usually, though, it only locks or hands over the account and cannot publish your prepared text. The plan adds that, under its own conditions."
+
+[[en.faq]]
+q = "What if the post goes out by mistake?"
+a = "You can delete it, but shares and screenshots remain. That is why publishing has stricter conditions and a hold during which your signed stand-down stops it."

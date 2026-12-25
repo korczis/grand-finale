@@ -1,0 +1,103 @@
+# Source code archive: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "source-archive"
+family = "release"
+group = "code"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+adapter = "action.encrypted_bundle"
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+audiences = ["self-hosters", "maintainers-founders", "researchers"]
+related = ["repository-succession", "infrastructure-runbook", "collaborator-access", "repository-visibility"]
+demo = "archive-handover"
+slug_cs = "archiv-zdrojoveho-kodu"
+slug_en = "source-code-archive"
+
+[cs]
+name = "Archiv zdrojového kódu"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
+what = "Předem připravíš úplnou kopii vybraných repozitářů: všechny větve, celou historii a export issues. Kopie se zašifruje pro lidi, které jsi jmenoval, a když plán rozhodne, doručí se jen jim. Na forge nezávisí, takže nástupci dostanou kód, i když převod repozitáře selže nebo forge mezitím účet zruší."
+who = "Jen jmenovaní nástupci: kolega, spoluautor, správce. Každý z nich archiv otevře svým klíčem; nikdo jiný, ani hostitel plánu, obsah nepřečte."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Podepsané odvolání během zadržení vyhraje."
+threats = "Doručenou kopii nejde vzít zpět: co nástupce jednou má, má. Historie může obsahovat hesla nebo cizí osobní údaje; archiv je sice šifrovaný, ale nástupce ho může později zveřejnit, proto historii projdi i tady. Kdo ukradne klíč nástupce, archiv otevře; proto může plán vyžadovat více klíčů najednou. Archiv je otisk určitého dne a postupně zastarává, takže ho obnovuj."
+permissions = [
+  "Právo číst vybrané repozitáře, abys mohl připravit kopii.",
+  "Veřejné klíče nástupců, pro které se archiv šifruje.",
+  "Hostitel plánu drží jen zašifrovaný archiv a nemá klíč k jeho obsahu.",
+]
+configure = [
+  "Vyber repozitáře a připrav jejich úplnou kopii včetně historie a issues.",
+  "Projdi historii a odstraň hesla, klíče a cizí osobní údaje.",
+  "Zaregistruj veřejné klíče nástupců a ověř je s nimi přímo.",
+  "Domluv si, jak často archiv obnovíš, aby nezastaral.",
+  "Vyzkoušej v simulaci celé předání: ticho, přátelé, kvorum, zadržení, doručení.",
+]
+failure = "Když doručení selže (nástupce je nedostupný, úložiště nefunguje), zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že archiv nesmí doručit dvakrát. Když se koordinátoři neshodnou, nic se nedoručí a plán počká."
+timing = "Po doručení má nástupce archiv natrvalo. Plán zapíše výsledek a s archivem už nic nedělá; co s kódem bude dál, rozhoduje nástupce."
+retention = "Hostitel drží jen zašifrovaný archiv a jeho otisk. Do neměnného deníku efektů se zapíše, komu, kdy a na základě kterých důkazů se doručil. Každý efekt se zapíše jen jednou."
+interacts = "Je to pojistka k převodu repozitáře nástupci a dobrý protějšek provozní příručky infrastruktury. Na rozdíl od zveřejnění repozitáře je soukromý, takže může přijít dřív a s mírnějšími podmínkami."
+demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
+not_built = "Simulace doručuje syntetický dokument, ne skutečnou kopii repozitáře. Šifrované balíčky pro jmenované příjemce jsou zatím jen naplánované a nosič se odmítne spustit; skutečné stažení kopie z forge neexistuje."
+inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaný archiv a seznam nástupců s klíči"]
+outputs = ["archiv doručený jmenovaným nástupcům", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace doručení", "Doručení šifrovaného archivu", "Záznam výsledku"]
+payload = ["úplná kopie vybraných repozitářů s historií a větvemi", "export issues a poznámka, jak archiv otevřít"]
+visibility_note = "Jen jmenovaní nástupci, každý svým klíčem. Hostitel plánu drží archiv zašifrovaný a obsah nevidí."
+story_title = "Kód, který nezmizel se zrušeným účtem"
+story = "Ondra má na forge desítky repozitářů s nástroji pro svou redakci a bojí se, co by se stalo, kdyby účet po čase zrušili. Jednou za čtvrtletí připraví úplnou kopii, zašifruje ji pro Janu a Marka a nahraje ji do plánu. Když ji v simulaci pustí, uvidí, že archiv dostanou jen oni dva a jen po kvoru a zadržení. Hostitel plánu přitom do archivu nikdy nevidí."
+
+[[cs.faq]]
+q = "Proč archiv, když může plán repozitář rovnou převést?"
+a = "Převod závisí na forge a na tom, jestli ho nástupce přijme. Archiv nezávisí na ničem: nástupci dostanou kód i tehdy, když převod selže."
+
+[[cs.faq]]
+q = "Vidí hostitel plánu můj kód?"
+a = "Ne. Drží jen zašifrovaný archiv a klíč k němu mají jen nástupci."
+
+[en]
+name = "Source code archive"
+title = "An encrypted source code archive for named successors"
+description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+what = "You prepare a full copy of chosen repositories in advance: every branch, the whole history and an export of the issues. The copy is encrypted for the people you named and, when the plan decides, delivered to them only. It does not depend on the forge, so your successors get the code even if a repository transfer fails or the forge closes the account in the meantime."
+who = "Only the named successors: a colleague, a co-author, an administrator. Each opens the archive with their own key; nobody else, not even the plan's host, can read it."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins."
+threats = "A delivered copy cannot be recalled: once a successor has it, they have it. The history may hold passwords or third-party personal data; the archive is encrypted, but a successor may publish it later, so review the history here too. Someone who steals a successor's key can open the archive, which is why the plan can require several keys together. An archive is a snapshot of one day and ages, so refresh it."
+permissions = [
+  "Read access to the chosen repositories, to prepare the copy.",
+  "The successors' public keys, which the archive is encrypted for.",
+  "The plan's host holds only the encrypted archive and has no key to its content.",
+]
+configure = [
+  "Pick the repositories and prepare a full copy with history and issues.",
+  "Review the history and remove passwords, keys and third-party personal data.",
+  "Register your successors' public keys and verify them with them directly.",
+  "Decide how often you refresh the archive so it does not go stale.",
+  "Run the whole handover in the simulation: silence, friends, quorum, hold, delivery.",
+]
+failure = "When delivery fails (a successor is unreachable, the storage is down), it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the archive must not be delivered twice. When the coordinators do not agree, nothing is delivered and the plan waits."
+timing = "Once delivered, the successor keeps the archive for good. The plan records the outcome and does nothing more with it; what happens to the code next is the successor's call."
+retention = "The host keeps only the encrypted archive and its fingerprint. The append-only effect log records to whom, when and on which evidence it was delivered. Each effect is recorded once."
+interacts = "It is the safety net for a repository transfer and a natural companion of the infrastructure runbook. Unlike making a repository public it stays private, so it can come earlier and under milder conditions."
+demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."
+not_built = "The simulation releases a synthetic document, not a real repository copy. Encrypted bundles for named recipients are only planned and the carrier refuses to start; real fetching of a copy from a forge does not exist."
+inputs = ["an authorized plan with a rule for this effect", "the encrypted archive and the list of successors with their keys"]
+outputs = ["the archive delivered to the named successors", "an entry in the effect log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Delivery authorization", "Encrypted archive delivery", "Outcome record"]
+payload = ["a full copy of the chosen repositories with history and branches", "an export of the issues and a note on how to open the archive"]
+visibility_note = "Only the named successors, each with their own key. The plan's host keeps the archive encrypted and cannot see its content."
+story_title = "Code that survived a closed account"
+story = "Ondra keeps dozens of repositories of newsroom tools on a forge and worries about what happens if the account is closed one day. Once a quarter he prepares a full copy, encrypts it for Jana and Marek and uploads it to the plan. When he runs it in the simulation, he sees that only the two of them receive it, and only after the quorum and the hold. The plan's host never sees inside the archive."
+
+[[en.faq]]
+q = "Why an archive, when the plan can transfer the repository?"
+a = "A transfer depends on the forge and on the successor accepting it. An archive depends on neither: your successors get the code even when the transfer fails."
+
+[[en.faq]]
+q = "Does the plan's host see my code?"
+a = "No. It holds only the encrypted archive, and only your successors hold the key."

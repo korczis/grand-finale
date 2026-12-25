@@ -1,0 +1,106 @@
+# API token handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "api-token-handover"
+family = "release"
+group = "secrets"
+role = "controlled-access"
+simulated_by = []
+sensitivity = "critical"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = false
+use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
+audiences = ["self-hosters"]
+related = ["ssh-key-handover", "operational-handover", "recovery-package"]
+demo = "no-node-agreement"
+slug_cs = "predani-api-tokenu"
+slug_en = "api-token-handover"
+
+[cs]
+name = "Předání API tokenu"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+what = "Automatizace, platby nebo nasazení často stojí na tokenech k API. Bezpečná cesta je, aby nástupce dostal vlastní token s co nejmenšími oprávněními, vydaný přes správu týmu nebo organizace dané služby. Jen kde to služba neumí, připravíš svůj token zašifrovaný na svém zařízení pro jmenovaného nástupce."
+who = "Technický nástupce, kterého předem jmenuješ: kolega, společník, správce, který po tobě převezme provoz. Musí mít u služby vlastní účet nebo vlastní klíč."
+valid = "Spustí ho jen pravidlo tohoto efektu: prokázané ticho, potvrzení přátel nebo kolegů, souhlas koordinátorů a ochranná lhůta. Neznámý stav kanálů plán pozastaví a bez shody koordinátorů se nevydá nic."
+threats = "Token dává stroji tvá práva, často širší, než je potřeba. Proto má nástupce dostat nový token s omezeným rozsahem a s dobou platnosti. Tvůj vlastní token v čitelné podobě nesmí ležet v repozitáři, v plánu ani ve webovém formuláři; kdyby se přesto předával, šifruje se pro nástupce předem a po předání se odvolá a nahradí. Každé opakované vydání by vytvořilo další token, proto ho deník efektů zapisuje jen jednou."
+permissions = [
+  "U služby: právo pozvat nástupce do týmu nebo organizace a nastavit mu role.",
+  "Veřejný klíč nástupce pro případ, že se předává tvůj vlastní token.",
+  "Hostitel plánu nedrží žádný token v čitelné podobě.",
+]
+configure = [
+  "Sepiš, které služby a tokeny provoz drží, a u každé zjisti, jestli umí pozvat dalšího člověka.",
+  "Kde to jde, připrav nástupci roli s co nejmenšími oprávněními, kterou plán jen aktivuje.",
+  "Kde to nejde, zašifruj svůj token na svém zařízení pro nástupce a ulož jen balíček.",
+  "Domluv s nástupcem, že si po převzetí vydá vlastní token, vymění ho za tvůj a ten pak odvolá.",
+]
+failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nevydá a plán čeká. Když služba vydání odmítne, výsledek se zapíše jako neúspěšný. Opakovat ho dnešní verze neumí; skutečný nosič by musel použít stejný záznam v deníku, aby nevznikl druhý token."
+timing = "Nástupce se přihlásí svým účtem a převezme provoz. Pokud dostal tvůj token, vydá si vlastní s užším rozsahem, nasadí ho, ověří provoz a teprve pak ten tvůj odvolá. Hned ho odvolá jen tehdy, když unikl. Tvé staré tokeny se pak vypnou podle seznamu, který jsi připravil."
+retention = "Deník zapíše, kterou roli nebo kterému nástupci se přístup vydal a kdy. Žádný token, ani jeho část, se do deníku nezapisuje."
+interacts = "Obvykle jde spolu s předáním SSH klíče a s provozním předáním, které nástupci řekne, co kde běží. Více tajemství najednou patří do balíčku pro obnovu."
+demo = "Simulace, ve které se koordinátoři neshodnou, ukáže, že bez shody se žádný přístup nevydá a plán zůstane stát."
+not_built = "Napojení na správu týmů jednotlivých služeb ani šifrování tokenu zatím neexistují a simulace tento kanál nemodeluje. Ukázka žádný skutečný token nikdy nežádá."
+inputs = ["seznam služeb a rolí pro nástupce", "případně šifrovaný balíček s tvým tokenem", "rozhodnutí plánu"]
+outputs = ["nástupci aktivovaný přístup nebo doručený šifrovaný balíček", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Vydání přístupu nástupci", "Záznam výsledku"]
+payload = [
+  "Vlastní omezený přístup nástupce ke službě, aktivovaný přes její správu týmu.",
+  "Jen kde to jinak nejde: tvůj token, šifrovaný pro nástupce, s pokynem k odvolání.",
+]
+visibility_note = "Omezené na jmenovaného nástupce a služby, kterých se týká. Veřejně se nic nezveřejňuje a ukázka žádný token nedrží."
+story_title = "Nový token místo starého"
+story = "Lea sama provozuje malý e-shop a platby i zálohy jí běží přes tokeny. Do plánu nastaví, že kolega Tomáš dostane roli správce v týmu platební služby, ne její vlastní token. Když se Lea po operaci dva týdny neozývá, přátelé potvrdí, koordinátoři se shodnou a po ochranné lhůtě se Tomášova role aktivuje. Tomáš si vydá vlastní token a ten Lein odvolá."
+
+[[cs.faq]]
+q = "Proč nepředat rovnou můj token?"
+a = "Protože nese tvá oprávnění a tvou identitu. Vlastní token nástupce se dá omezit, sledovat a kdykoli odvolat, aniž by se cokoli stalo tvému účtu."
+
+[[cs.faq]]
+q = "Co když služba týmové účty nemá?"
+a = "Pak připravíš svůj token zašifrovaný pro nástupce na svém zařízení. Nástupce si po převzetí vydá nový, vymění ho a tvůj pak odvolá; plán ho v čitelné podobě nikdy nemá."
+
+[en]
+name = "API token handover"
+title = "API access for your successor: a new token, not yours"
+description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. Only where the service cannot do that do you prepare your token, encrypted on your own device for the named successor."
+who = "A technical successor you name in advance: a colleague, a business partner, an administrator who takes over operations. They need an account or a key of their own at the service."
+valid = "Only this effect's own rule starts it: proven silence, attestations from friends or colleagues, the coordinators' agreement and a hold. An unknown channel state pauses the plan, and without the coordinators' agreement nothing is issued."
+threats = "A token gives a machine your rights, often wider than needed. So your successor should get a new token with a narrow scope and an expiry. Your own token never lies in the clear in a repository, in the plan or in a web form; if it is handed over at all, it is encrypted for the successor beforehand and revoked and replaced afterwards. Every repeated issue would create another token, which is why the effect ledger records it once."
+permissions = [
+  "At the service: the right to invite your successor to the team or organisation and set their role.",
+  "The successor's public key, in case your own token is handed over.",
+  "The plan's host holds no token in the clear.",
+]
+configure = [
+  "List the services and tokens your operations depend on, and check whether each can invite another person.",
+  "Where it can, prepare a least-privilege role for your successor that the plan only activates.",
+  "Where it cannot, encrypt your token on your own device for the successor and store only the bundle.",
+  "Agree with your successor that on receipt they issue their own token, swap it for yours and then revoke yours.",
+]
+failure = "Without the coordinators' agreement or with incomplete evidence, nothing is issued and the plan waits. When the service refuses, the outcome is recorded as failed. Today's version cannot retry; a real carrier would have to reuse the same ledger entry, so that no second token appears."
+timing = "Your successor signs in with their own account and takes over. If they received your token, they issue their own with a narrower scope, put it in place, check that everything runs and only then revoke yours. They revoke it at once only if it has leaked. Your old tokens are then switched off from the list you prepared."
+retention = "The log records which role or which successor got access, and when. No token, nor any part of one, is ever written to it."
+interacts = "It usually goes with the SSH key handover and the operational handover, which tells your successor what runs where. Several secrets at once belong in a recovery package."
+demo = "The no node agreement simulation shows that without agreement no access is issued and the plan stays where it is."
+not_built = "Links to each service's team settings and token encryption do not exist yet, and the simulator does not model this connector. The demo never asks for a real token."
+inputs = ["the list of services and roles for your successor", "an encrypted bundle with your token, where needed", "the plan's decision"]
+outputs = ["access activated for your successor, or the encrypted bundle delivered", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Access issued to successor", "Outcome record"]
+payload = [
+  "Your successor's own scoped access to a service, activated through its team settings.",
+  "Only where nothing else works: your token, encrypted for the successor, with a note to revoke it.",
+]
+visibility_note = "Restricted to the named successor and the services concerned. Nothing is published, and the demo holds no token."
+story_title = "A new token instead of the old one"
+story = "Lea runs a small online shop on her own, and her payments and backups run on API tokens. In her plan, her colleague Tomáš gets an administrator role in the payment service's team, not her own token. When Lea does not check in for two weeks after an operation, friends attest, the coordinators agree, and after the hold Tomáš's role is activated. Tomáš issues his own token and revokes Lea's."
+
+[[en.faq]]
+q = "Why not simply hand over my token?"
+a = "Because it carries your permissions and your identity. A token of your successor's own can be scoped, watched and revoked at any time without touching your account."
+
+[[en.faq]]
+q = "What if the service has no team accounts?"
+a = "Then you prepare your token encrypted for your successor on your own device. On receipt they issue a new one, swap it in and then revoke yours; the plan never has it in the clear."

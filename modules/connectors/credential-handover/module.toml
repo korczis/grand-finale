@@ -1,0 +1,114 @@
+# Credential handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "credential-handover"
+family = "release"
+group = "secrets"
+role = "private-delivery"
+simulated_by = []
+sensitivity = "critical"
+visibility = "recipients"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["digital-legacy", "family-friends", "self-hosters"]
+related = ["password-manager-emergency-access", "recovery-codes", "recovery-package"]
+demo = "confidential-bundle"
+slug_cs = "predani-prihlasovacich-udaju"
+slug_en = "credential-handover"
+
+[cs]
+name = "Předání přihlašovacích údajů"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
+description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
+what = "Některé účty nemají žádný nouzový ani dědický přístup. Pro ně připravíš přihlašovací údaje předem a zašifruješ je na svém vlastním zařízení pro konkrétního člověka; plán pak uchovává jen šifrovaný balíček, který bez jeho klíče nikdo nepřečte. Je to poslední možnost: kde služba nabízí nouzový přístup nebo delegaci, použij radši ji."
+who = "Jeden nebo dva lidé, které jmenovitě určíš a kteří mají vlastní klíč: partner, sourozenec, společník. Nikdo jiný, ani provozovatel plánu, balíček neotevře."
+valid = "Předání spustí jen pravidlo tohoto efektu: ticho na kanálech, o kterých je prokázáno, že fungují, potvrzení přátel v potřebném počtu, souhlas koordinátorů a uplynulá ochranná lhůta. Samotné zmeškané potvrzení nestačí a neznámý stav plán zastaví."
+threats = "Nejhorší je heslo v čitelné podobě: proto se šifruje pro příjemce dřív, než ho cokoli uloží, a nikdy ho nevkládej do webového formuláře. Kdo ukradne příjemcův klíč, otevře balíček, a proto po předání heslo změníš ty nebo nástupce. Zastaralé heslo předání znehodnotí; balíček proto obnovuj spolu se změnou hesla. Nátlak na příjemce řeší ochranná lhůta, během níž tvé podepsané odvolání vyhrává."
+permissions = [
+  "Veřejný klíč každého příjemce, ověřený s ním osobně.",
+  "Tvé zařízení, na kterém údaje zašifruješ; nic jiného je v čitelné podobě nevidí.",
+  "Hostitel plánu drží jen šifrovaný balíček a nepotřebuje žádný přístup k účtu.",
+]
+configure = [
+  "Nejdřív zjisti, jestli služba nemá nouzový přístup nebo delegaci; pokud ano, použij je.",
+  "Pro zbylé účty sepiš na svém zařízení přihlašovací údaje a krátký návod.",
+  "Zašifruj je pro jmenovaného příjemce a do plánu ulož jen výsledný balíček.",
+  "Domluv se s příjemcem, že po převzetí heslo změní, a v simulaci si vyzkoušej odvolání během ochranné lhůty.",
+]
+failure = "Když chybí důkazy nebo se koordinátoři neshodnou, nic se nepředá a plán čeká. Když doručení selže, efekt zůstane v deníku jako nedokončený. Opakovat ho dnešní verze neumí; skutečný nosič by směl poslat jen tentýž šifrovaný balíček, ne nový."
+timing = "Příjemce dostane šifrovaný balíček a otevře ho svým klíčem. Pak se přihlásí, heslo hned změní a zapne si vlastní druhý faktor. Původní heslo tím přestane platit a únik balíčku už nic neotevře."
+retention = "Deník zaznamená, že a komu byl balíček doručen, otisk balíčku a čas. Obsah balíčku v deníku není a hostitel ho nikdy nevidí rozšifrovaný."
+interacts = "Patří vedle nouzového přístupu správce hesel a kódů pro obnovu, které jsou bezpečnější cestou. Více údajů najednou je lepší svázat do balíčku pro obnovu, který jde jedním pravidlem."
+demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zruší. Žádné skutečné heslo v ní není: dokument je syntetický."
+not_built = "Šifrování na tvém zařízení ani doručení příjemci zatím neexistují a tento kanál simulace nemodeluje. Veřejná ukázka o heslo nikdy nežádá a ani žádné nepřijme."
+inputs = ["šifrovaný balíček s přihlašovacími údaji pro jmenovaného příjemce", "rozhodnutí plánu podle pravidla tohoto efektu"]
+outputs = ["doručený šifrovaný balíček", "záznam o předání v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení šifrovaného balíčku", "Záznam výsledku"]
+payload = [
+  "Přihlašovací jméno a heslo k účtu bez nouzového přístupu, šifrované pro příjemce.",
+  "Krátký návod: kde se přihlásit, co zkontrolovat a že se heslo hned mění.",
+]
+visibility_note = "Jen jmenovaní příjemci. Veřejný web, repozitář ani ukázka heslo nikdy nedrží, ani v šifrované podobě."
+story_title = "Heslo, které přežije jen jedno přihlášení"
+story = "Jana spravuje starý účet rodinného fotoalba, který žádný nouzový přístup nenabízí. Heslo zašifruje na svém notebooku pro bratra Marka a do plánu uloží jen balíček. Než jednou na tři týdny odjede do hor bez signálu, podepíše novou verzi plánu s delším oknem: že nemá signál ona, by plán nepoznal a její ticho by počítal. Odvolat předem cyklus, který ještě nezačal, totiž nejde. Marek balíček nedostane a Jana po návratu odpoví na další výzvu."
+
+[[cs.faq]]
+q = "Můžu heslo zadat rovnou do stránky plánu?"
+a = "Ne, nikdy. Heslo zašifruješ na svém zařízení pro konkrétního příjemce a do plánu jde jen šifrovaný balíček. Veřejná ukázka o heslo nežádá a žádné nepřijme."
+
+[[cs.faq]]
+q = "Proč se má heslo po předání měnit?"
+a = "Protože od té chvíle existuje mimo tebe. Změnou hesla se zavře každá kopie, která by mohla uniknout, a nástupce si nastaví vlastní přihlášení a druhý faktor."
+
+[[cs.faq]]
+q = "Kdy je lepší tohle nepoužít?"
+a = "Kdykoli služba nabízí nouzový nebo dědický přístup, delegaci či sdílení účtu. Ty jsou bezpečnější, protože nástupce dostane vlastní přístup a tvé heslo nikam neputuje."
+
+[en]
+name = "Credential handover"
+title = "Handing over a password to someone you trust"
+description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
+what = "Some accounts have no emergency or legacy access at all. For those you prepare the login in advance and encrypt it on your own device for one specific person; the plan keeps only the encrypted bundle, which nobody can read without that person's key. It is the last resort: where a service offers emergency access or delegation, use that instead."
+who = "One or two people you name, each with their own key: a partner, a sibling, a business partner. Nobody else, not even whoever runs the plan, can open the bundle."
+valid = "Only this effect's own rule starts the handover: silence on channels proven to be working, the required number of friends' attestations, the coordinators' agreement and a hold that has run out. A missed check-in alone is not enough, and an unknown outcome pauses the plan."
+threats = "The worst case is a password in the clear: so it is encrypted for the recipient before anything stores it, and it never goes into a web form. Whoever steals the recipient's key can open the bundle, which is why you or your successor change the password after the handover. An outdated password makes the handover worthless, so renew the bundle whenever you change it. Pressure on the recipient is met by the hold, during which your signed stand-down wins."
+permissions = [
+  "Each recipient's public key, checked with them in person.",
+  "Your own device, where you encrypt the login; nothing else ever sees it in the clear.",
+  "The plan's host holds only the encrypted bundle and needs no access to the account.",
+]
+configure = [
+  "First check whether the service offers emergency access or delegation; if it does, use it.",
+  "For the remaining accounts, write down the login and a short note on your own device.",
+  "Encrypt it for the named recipient and store only the resulting bundle in the plan.",
+  "Agree with the recipient to change the password on receipt, and rehearse a stand-down during the hold in the simulation.",
+]
+failure = "When evidence is missing or the coordinators disagree, nothing is handed over and the plan waits. When delivery fails, the effect stays in the log as unfinished. Today's version cannot retry it; a real carrier could send only the same encrypted bundle, not a new one."
+timing = "The recipient receives the encrypted bundle and opens it with their key. They sign in, change the password at once and turn on their own second factor. The old password stops working, so a leaked bundle opens nothing any more."
+retention = "The log records that the bundle was delivered, to whom, its fingerprint and the time. The bundle's content is not in the log, and the host never sees it decrypted."
+interacts = "It sits beside password-manager emergency access and recovery codes, which are the safer routes. Several logins are better bound into one recovery package that goes under a single rule."
+demo = "The confidential bundle simulation shows your signed stand-down during the hold cancelling the handover. It holds no real password: the document is synthetic."
+not_built = "Encryption on your device and delivery to the recipient do not exist yet, and the simulator does not model this connector. The public demo never asks for a password and will not accept one."
+inputs = ["an encrypted bundle with the login, for a named recipient", "the plan's decision under this effect's rule"]
+outputs = ["the delivered encrypted bundle", "a handover entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Encrypted bundle delivery", "Outcome record"]
+payload = [
+  "The username and password of an account with no emergency access, encrypted for the recipient.",
+  "A short note: where to sign in, what to check, and that the password is changed at once.",
+]
+visibility_note = "Named recipients only. The public site, the repository and the demo never hold the password, not even encrypted."
+story_title = "A password good for one sign-in"
+story = "Jana looks after an old family photo account that offers no emergency access. She encrypts its password on her laptop for her brother Marek and stores only the bundle in the plan. Before she leaves for three weeks in the mountains without signal, she signs a new version of the plan with a longer window: the plan could not tell that only she has no signal, and would count her silence. A cycle that has not begun cannot be stood down beforehand. Marek does not receive the bundle, and back home Jana answers the next challenge."
+
+[[en.faq]]
+q = "Can I type the password straight into the plan's page?"
+a = "No, never. You encrypt it on your own device for a specific recipient, and only the encrypted bundle goes into the plan. The public demo never asks for a password and will not accept one."
+
+[[en.faq]]
+q = "Why should the password change after the handover?"
+a = "Because from then on it exists outside your hands. Changing it closes every copy that might leak, and your successor sets up their own sign-in and second factor."
+
+[[en.faq]]
+q = "When should I not use this?"
+a = "Whenever the service offers emergency or legacy access, delegation or account sharing. Those are safer: your successor gets access of their own and your password goes nowhere."

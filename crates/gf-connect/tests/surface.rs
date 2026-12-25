@@ -66,6 +66,24 @@ fn a_binding_is_judged_as_the_gateway_would() {
         check_binding(&plan, &other)["error"]["why"],
         "no connector nothing"
     );
+    // A binding that does not fit is refused with every reason, each at its field.
+    let mut stale = inbound(&plan, &[]);
+    stale.plan_digest = "sha256:other".into();
+    let v = check_binding(&plan, &stale);
+    let at: Vec<_> = v["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| (p["code"].as_str().unwrap(), p["field"].as_str().unwrap()))
+        .collect();
+    assert_eq!(v["ok"], false);
+    assert_eq!(
+        at,
+        [
+            ("other_revision", "plan_digest"),
+            ("channels_missing", "channels")
+        ]
+    );
     let mut broken = plan.clone();
     broken.nodes.clear();
     let v = check_binding(&broken, &inbound(&plan, &["ch.git"]));

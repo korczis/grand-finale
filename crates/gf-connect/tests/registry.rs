@@ -1,4 +1,4 @@
-//! The registry against the catalog: every connector of `registry/connectors/` once, with the
+//! The registry against the catalog: every folder of `modules/connectors/` once, with the
 //! same role and direction, and every pending one with the issue that builds it.
 mod support;
 
@@ -12,29 +12,18 @@ fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-/// id to (role, family, slugs) as the catalog states them.
+/// id to (role, family, slugs) as each connector's own folder states them.
 fn catalog() -> BTreeMap<String, (String, String, Vec<String>)> {
     let mut all = BTreeMap::new();
-    for entry in std::fs::read_dir(root().join("registry/connectors")).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().is_none_or(|e| e != "toml") {
-            continue;
-        }
-        let doc: toml::Table = std::fs::read_to_string(&path).unwrap().parse().unwrap();
-        for c in doc["connector"].as_array().unwrap() {
-            let s = |k: &str| c[k].as_str().unwrap().to_string();
-            let slugs = ["slug_cs", "slug_en"]
-                .iter()
-                .filter_map(|k| c.get(*k))
-                .map(|v| v.as_str().unwrap().to_string())
-                .collect();
-            assert!(
-                all.insert(s("id"), (s("role"), s("family"), slugs))
-                    .is_none(),
-                "{} twice in the catalog",
-                s("id")
-            );
-        }
+    for entry in std::fs::read_dir(root().join("modules/connectors")).unwrap() {
+        let path = entry.unwrap().path().join("module.toml");
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            continue; // the shared folder and the README
+        };
+        let c: toml::Table = text.parse().unwrap();
+        let s = |k: &str| c[k].as_str().unwrap().to_string();
+        let slugs = vec![s("slug_cs"), s("slug_en")];
+        all.insert(s("id"), (s("role"), s("family"), slugs));
     }
     all
 }

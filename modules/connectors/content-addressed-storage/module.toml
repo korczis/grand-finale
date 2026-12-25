@@ -1,0 +1,102 @@
+# Content-addressed storage: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 6
+id = "content-addressed-storage"
+family = "release"
+group = "publication"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "critical"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+audiences = ["whistleblowers", "journalists"]
+related = ["public-evidence-archive", "public-document", "static-website"]
+demo = "no-node-agreement"
+slug_cs = "obsahove-adresovane-uloziste"
+slug_en = "content-addressed-storage"
+
+[cs]
+name = "Obsahově adresované úložiště"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
+what = "Obsahově adresované úložiště, jako je IPFS, dává každému souboru adresu spočítanou z jeho obsahu. Kdo adresu zná, stáhne soubor z kteréhokoli počítače v síti, který ho drží, a ověří si, že je přesně ten. Plán sem zveřejní obsah, který jsi připravil, aby přežil i zánik jednoho webu nebo poskytovatele."
+who = "Kdokoli, kdo zná adresu. Počítače v síti, které si obsah stáhnou, ho mohou dál nabízet komukoli, bez tvého vědomí."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Protože jde o nejtrvalejší zveřejnění, nastav pro něj nejpřísnější podmínky ze všech efektů v plánu."
+threats = "Smazat to nejde z podstaty věci: můžeš přestat obsah sám nabízet, ale každý počítač v síti, který si ho stáhl, ho může držet a šířit dál a jeho adresa platí navždy. Nahrát obsah do sítě znamená ho zveřejnit; proto se nic nenahrává předem, ani na zkoušku. Obsah, který ohrožuje zdroje nebo třetí lidi, tu zůstane natrvalo. Někdo tě může nutit, aby obsah vyšel dřív; nezávislé podmínky a podepsané odvolání během zadržení vyhrají. Kdo zná adresu předem, pozná, že jde o tvůj obsah, jakmile se objeví, proto ji drž v tajnosti až do zveřejnění."
+permissions = [
+  "Vlastní server nebo služba, která obsah do sítě nahraje a nějakou dobu nabízí, s přístupem jen pro tento účel.",
+  "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
+  "Obsah čeká zašifrovaný mimo síť; do sítě se dostane až při zveřejnění.",
+]
+configure = [
+  "Připrav obsah a projdi ho tak přísně, jako by měl být veřejný navždy, protože bude.",
+  "Odstraň metadata a všechno, co by mohlo ohrozit zdroje nebo jiné lidi.",
+  "Nic nenahrávej předem; plán nahraje obsah až při zveřejnění.",
+  "Nastav pro tento efekt nejpřísnější kvorum a nejdelší zadržení v celém plánu.",
+  "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
+]
+failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Obsah, který nesedí s otiskem v plánu, se do sítě vůbec nepošle."
+timing = "Obsah je dostupný, jakmile ho nabídne první počítač v síti. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní počítače ho mohou držet, jak dlouho chtějí."
+retention = "Do neměnného deníku efektů se zapíše adresa obsahu, čas, důkazy a odpověď služby. Každý efekt se zapíše jen jednou; stejný obsah má vždy stejnou adresu, takže opakované nahrání nic nového nezveřejní."
+interacts = "Obvykle doplňuje veřejný archiv důkazů nebo dokument, aby přežily zánik jednoho místa. Nikdy by nemělo jít jako první krok ani bez soukromého předání téhož materiálu."
+demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tu záleží nejvíc: bez shody se nic nezveřejní. Samotné nahrání do sítě simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace nahrání do obsahově adresovaného úložiště nemodeluje a skutečný nosič neexistuje, takže se nic nenahraje."
+inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaný připravený obsah s otiskem"]
+outputs = ["adresa zveřejněného obsahu", "záznam v deníku efektů s odpovědí služby"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nejpřísnější autorizace", "Nahrání do sítě", "Záznam výsledku"]
+payload = ["připravený obsah: dokument, archiv nebo stránka", "jeho adresa spočítaná z obsahu"]
+visibility_note = "Veřejné pro kohokoli, kdo zná adresu, a navždy. Obsah z podstaty věci nejde smazat."
+story_title = "Kopie, kterou nikdo nevypne"
+story = "Lea dokumentuje porušování práv v regionu, kde se weby s nepohodlným obsahem rychle vypínají. Chce, aby její zpráva přežila, i kdyby zmizel web redakce. Při přípravě si uvědomí, že nahrát zprávu do sítě na zkoušku by znamenalo ji zveřejnit, a tak ji nechá zašifrovanou u plánu. Pro tento efekt nastaví pět nezávislých přátel a dva týdny zadržení."
+
+[[cs.faq]]
+q = "Můžu obsah později smazat?"
+a = "Ne. Můžeš ho přestat sám nabízet, ale každý počítač v síti, který si ho stáhl, ho může nabízet dál. Proto má tento efekt nejpřísnější podmínky v celém plánu."
+
+[[cs.faq]]
+q = "Můžu si nahrání předem vyzkoušet?"
+a = "Ne do skutečné sítě: nahrání je zveřejnění. Celý postup si vyzkoušej v simulaci, kde se nic nenahrává."
+
+[en]
+name = "Content-addressed storage"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
+what = "Content-addressed storage such as IPFS gives each file an address computed from its content. Anyone who knows the address can fetch the file from any node that holds it and check it is exactly that file. The plan publishes the content you prepared there, so it survives the end of any single website or provider."
+who = "Anyone who knows the address. Network nodes that fetch the content can keep offering it to anyone, without your knowledge."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. As the most lasting publication, it deserves the strictest conditions of any effect in the plan."
+threats = "It cannot be deleted, by design: you can stop offering the content yourself, but every node that fetched it can keep and spread it, and its address stays valid for ever. Uploading content to the network is publishing it, so nothing is uploaded in advance, not even as a test. Content that endangers sources or third parties stays there permanently. Someone may force you to publish early; independent conditions and a signed stand-down during the hold win. Whoever knows the address in advance will recognise your content the moment it appears, so keep the address secret until publication."
+permissions = [
+  "A node or service that uploads the content and offers it for a while, with access for this purpose only.",
+  "The credential is encrypted for the plan's host and never sits on a public page.",
+  "The content waits encrypted outside the network; it reaches the network only at publication.",
+]
+configure = [
+  "Prepare the content and review it as if it were public for ever, because it will be.",
+  "Strip metadata and anything that could endanger sources or other people.",
+  "Upload nothing in advance; the plan uploads the content only at publication.",
+  "Give this effect the strictest quorum and the longest hold in the whole plan.",
+  "Check in the simulation that nothing happens without coordinator agreement.",
+]
+failure = "When the node or service refuses the upload or is down, the plan records the outcome with its reason. Note that when an upload only partly succeeded, parts of the content may already have reached the network, and the plan records it that way. Content that does not match the fingerprint in the plan is not sent to the network at all."
+timing = "The content is available as soon as the first node offers it. How long your service keeps offering it depends on its settings and payment; other nodes may keep it for as long as they like."
+retention = "The append-only effect log records the content's address, the time, the evidence and the service's answer. Each effect is recorded once; the same content always has the same address, so a repeated upload publishes nothing new."
+interacts = "Usually complements a public evidence archive or a document so they survive the loss of any one place. It should never be the first step, nor go without a private handover of the same material."
+demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the upload to the network itself yet."
+not_built = "This connector is only proposed: the simulator does not model an upload to content-addressed storage and no real carrier exists, so nothing is uploaded."
+inputs = ["an authorized plan with a rule for this effect", "the encrypted prepared content with its fingerprint"]
+outputs = ["the address of the published content", "an entry in the effect log with the service's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Strictest authorization", "Upload to the network", "Outcome record"]
+payload = ["the prepared content: a document, an archive or a page", "its address, computed from the content"]
+visibility_note = "Public to anyone who knows the address, for ever. By design the content cannot be deleted."
+story_title = "A copy nobody can switch off"
+story = "Lea documents rights abuses in a region where websites with inconvenient content get switched off quickly. She wants her report to survive even if her newsroom's site disappears. While preparing, she realises that a test upload to the network would publish the report, so she keeps it encrypted with the plan. For this effect she requires five independent friends and a two-week hold."
+
+[[en.faq]]
+q = "Can I delete the content later?"
+a = "No. You can stop offering it yourself, but any node that fetched it can keep offering it. That is why this effect has the strictest conditions in the whole plan."
+
+[[en.faq]]
+q = "Can I test the upload beforehand?"
+a = "Not on the real network: uploading is publishing. Try the whole procedure in the simulation, where nothing is uploaded."

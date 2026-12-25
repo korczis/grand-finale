@@ -186,6 +186,15 @@ fn threshold(ctx) {
 
 A changed policy changes the plan digest, so it is a new revision the principal must authorize.
 
+## Connector rules
+
+A connector's folder may hold `rules.rhai` with `fn check(c)`. It runs in the same sandbox and gets
+the channels, recipients and settings of one binding; it returns a list of refusals, each with a
+code and the field it is about. It may only refuse: the contract judges first, and a rule that
+fails, or names a refusal its folder does not declare, refuses the binding
+([ADR 0026](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0026-a-connector-is-a-folder.md)).
+The rules of each built connector are shown on its page, with the cases they are tested with.
+
 ## Tests
 
 `crates/gf-engine/tests/semantics.rs`: `policies_only_propose_and_the_host_enforces_bounds`

@@ -667,6 +667,10 @@ path = "funkce/samohostovani/"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.groups.terms.uses]]
+path = "funkce/nastaveni-sluzeb/"
+title = "Nastavení služeb"
+
+[[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 

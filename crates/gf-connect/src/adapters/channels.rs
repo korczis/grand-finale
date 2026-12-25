@@ -4,8 +4,9 @@
 //! answer. Each provider's origin is checked first, and a reply from another account is refused.
 
 use super::formats::{code_reply, parse, require_json, same, verify_hmac, SignedReply};
-use super::{reads, ACCOUNT, SIGNING_SECRET};
-use crate::descriptor::{Capability, Descriptor, Field};
+use super::reads;
+use crate::descriptor::{Capability, Descriptor};
+use crate::generated;
 use crate::{ConnectorError, Context, Inbound, RawEvent, Reading};
 use gf_model::plan::ResponseProof;
 use gf_model::Evidence;
@@ -79,7 +80,7 @@ pub const EMAIL: Descriptor = reads(
         Capability::Read("link_fetch"),
         Capability::Read("malformed"),
     ],
-    &[SIGNING_SECRET, ACCOUNT],
+    generated::EMAIL_CHECK_IN,
     Some(ResponseProof::Code),
     true,
     64 * 1024,
@@ -155,7 +156,7 @@ pub const SMS: Descriptor = reads(
     "transport",
     &["potvrzeni-sms"],
     REPLIES,
-    &[SIGNING_SECRET, ACCOUNT],
+    generated::SMS_CHECK_IN,
     Some(ResponseProof::Code),
     true,
     4 * 1024,
@@ -206,7 +207,7 @@ pub const PUSH: Descriptor = reads(
     "transport",
     &["mobile-push-check-in", "oznameni-v-telefonu"],
     REPLIES,
-    &[SIGNING_SECRET],
+    generated::MOBILE_PUSH,
     Some(ResponseProof::Signature),
     true,
     8 * 1024,
@@ -258,15 +259,7 @@ pub const TELEGRAM: Descriptor = reads(
     "transport",
     &["telegram-bot-check-in"],
     REPLIES,
-    &[
-        Field {
-            name: "secret_token",
-            required: true,
-            secret: true,
-            about: "The secret token the bot's webhook was registered with.",
-        },
-        ACCOUNT,
-    ],
+    generated::TELEGRAM_BOT,
     Some(ResponseProof::Code),
     true,
     16 * 1024,
@@ -333,21 +326,7 @@ pub const MATRIX: Descriptor = reads(
     "transport",
     &["potvrzeni-pres-matrix"],
     REPLIES,
-    &[
-        Field {
-            name: "hs_token",
-            required: true,
-            secret: true,
-            about: "The token the homeserver presents to the application service.",
-        },
-        Field {
-            name: "room",
-            required: true,
-            secret: true,
-            about: "The plan's room.",
-        },
-        ACCOUNT,
-    ],
+    generated::MATRIX_CHECK_IN,
     Some(ResponseProof::Code),
     true,
     16 * 1024,
@@ -414,7 +393,7 @@ pub const TEAM_CHAT: Descriptor = reads(
     "transport",
     &["potvrzeni-pres-slack-a-discord", "slack-discord-check-in"],
     REPLIES,
-    &[SIGNING_SECRET, ACCOUNT],
+    generated::TEAM_CHAT_CHECK_IN,
     Some(ResponseProof::Code),
     true,
     16 * 1024,

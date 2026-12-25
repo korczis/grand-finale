@@ -1,0 +1,17 @@
+# The configuration of "Secure messenger notice": its settings, what its rules may refuse beyond the shared list, and
+# the cases its rules are tested with. Turned into Rust and the page's form by `cargo xtask gen`.
+
+version = 1
+uses = []
+
+[[case]]
+name = "two people, two addresses"
+refused = []
+recipients = { "r.eva" = "secret:eva", "r.petr" = "secret:petr" }
+settings = {}
+
+[[case]]
+name = "two people at one address"
+refused = ["shared_address"]
+recipients = { "r.eva" = "secret:one", "r.petr" = "secret:one" }
+settings = {}

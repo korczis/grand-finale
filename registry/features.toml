@@ -161,3 +161,19 @@ cs.body = "CLI `grand-finale` ověří, podepíše a přehraje plán lokálně a
 en.body = "The `grand-finale` CLI validates, signs and replays a plan locally and stores the log, trace and effect outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones."
 cs.limits = "Žádný síťový provoz mezi servery."
 en.limits = "No network traffic between nodes."
+
+[[feature]]
+id = "connector-settings"
+slug_cs = "nastaveni-sluzeb"
+slug_en = "service-settings"
+status = "implemented"
+config = "/channels/0"
+rules = ["evidence-binding", "policy-proposes-host-enforces"]
+cs.title = "Nastavení služeb"
+en.title = "Service settings"
+cs.description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+en.description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+cs.body = "Každý hotový konektor má vlastní složku: co potřebuje znát, pravidla v jazyce Rhai a vyzkoušené příklady. Z ní vzniká formulář i návod. Vyplněné údaje posuzuje stejný engine, který rozhoduje v plánu, a to přímo v prohlížeči. Pravidlo konektoru smí nastavení jen odmítnout, nikdy nepovolí to, co zakazuje společná kontrola."
+en.body = "Every built connector has a folder of its own: what it needs to know, its rules in Rhai and tested examples. The form and the guide are made from it. What you fill in is judged by the same engine that decides in the plan, right in the browser. A connector's rule may only refuse a setting; it never allows what the shared check forbids."
+cs.limits = "Heslo ani klíč se do formuláře nepíše, jen jeho název. Správné nastavení nedokazuje, že služba opravdu odpovídá; konektory jsou zatím ověřené jen proti emulátorům."
+en.limits = "A password or a key is never typed into the form, only its name. Correct settings do not show that the service really answers; so far the connectors are verified against emulators only."

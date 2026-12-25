@@ -65,6 +65,12 @@ id = "unknown-is-a-state"
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"

@@ -10,7 +10,7 @@ import { COVERAGE_DIR, LIVE, ROOT } from './fixtures.mjs';
 // so a new module is judged without a line here, and so is the module that composes them.
 const MODULES = fs.readdirSync(path.join(ROOT, 'site/static/js/capabilities'))
   .filter((f) => f.endsWith('.js')).sort().map((f) => `capabilities/${f}`);
-const GATED = ['gf-sim.js', 'gf-atlas.js', 'gf-graph.js', 'gf-keys.js', 'gf-session.js', 'gf-wasm.js', 'gf-tools.js', 'gf-webmcp.js', 'gf-console.js', 'gf-second-opinion.js',
+const GATED = ['gf-sim.js', 'gf-atlas.js', 'gf-graph.js', 'gf-keys.js', 'gf-session.js', 'gf-form.js', 'gf-wasm.js', 'gf-tools.js', 'gf-webmcp.js', 'gf-console.js', 'gf-second-opinion.js',
   'gf-table.js', ...MODULES, 'gen/capabilities.js'];
 const REPORTED = ['site.js'];
 const EXEMPT = {

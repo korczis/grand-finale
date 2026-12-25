@@ -3,7 +3,7 @@
 //! `binding_check`) print the same JSON, so they cannot disagree. Everything here reads: nothing
 //! sends, resolves a secret or writes a journal.
 
-use crate::binding::Binding;
+use crate::binding::{Binding, Problem};
 use crate::registry::{self, Connector};
 use crate::{ConnectorError, CONTRACT_VERSION};
 use gf_model::plan::Plan;
@@ -65,23 +65,25 @@ pub fn describe(name: &str) -> Result<Value, ConnectorError> {
 }
 
 /// Whether a binding fits its connector and this plan revision, as the gateway would judge it
-/// before any call. A pending connector's binding is judged against its descriptor too, so a host
-/// can prepare one before the connector is built.
+/// before any call: `error` is the first reason, `problems` every one, each with the field it is
+/// about. A pending connector's binding is judged against its descriptor too, so a host can prepare
+/// one before the connector is built.
 pub fn check_binding(plan: &Plan, binding: &Binding) -> Value {
+    let refused = |error: ConnectorError, problems: Vec<Problem>| json!({"ok": false, "connector": binding.connector, "error": error, "problems": problems});
     let report = validate(plan);
-    let verdict = if !report.ok {
-        Err(ConnectorError::validation("the plan is not valid"))
-    } else {
-        registry::find(&binding.connector)
-            .ok_or_else(|| {
-                ConnectorError::validation(format!("no connector {}", binding.connector))
-            })
-            .and_then(|c| {
-                binding.check(c.descriptor(), plan, report.digest.as_deref().unwrap_or(""))
-            })
+    if !report.ok {
+        let why = "the plan is not valid";
+        let p = Problem::new("plan_invalid", "plan", why);
+        return refused(ConnectorError::validation(why), vec![p]);
+    }
+    let Some(c) = registry::find(&binding.connector) else {
+        let why = format!("no connector {}", binding.connector);
+        let p = Problem::new("no_connector", "connector", &why);
+        return refused(ConnectorError::validation(why), vec![p]);
     };
-    match verdict {
+    let digest = report.digest.as_deref().unwrap_or("");
+    match binding.check(c.descriptor(), plan, digest) {
         Ok(()) => json!({"ok": true, "connector": binding.connector}),
-        Err(e) => json!({"ok": false, "connector": binding.connector, "error": e}),
+        Err(e) => refused(e, binding.problems(c.descriptor(), plan, digest)),
     }
 }

@@ -735,6 +735,10 @@ path = "en/features/self-hosting/"
 title = "Self-hosted independent nodes"
 
 [[extra.groups.terms.uses]]
+path = "en/features/service-settings/"
+title = "Service settings"
+
+[[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
 title = "Friends' quorum: at least as many friends as the plan asks"
 

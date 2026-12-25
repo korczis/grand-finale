@@ -1,0 +1,115 @@
+# Recovery package: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 7
+id = "recovery-package"
+family = "release"
+group = "secrets"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+adapter = "action.encrypted_bundle"
+sensitivity = "critical"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
+audiences = ["digital-legacy", "family-friends", "self-hosters"]
+related = ["credential-handover", "recovery-codes", "crypto-key-handover", "multi-recipient-package"]
+demo = "confidential-bundle"
+slug_cs = "balicek-pro-obnovu"
+slug_en = "recovery-package"
+
+[cs]
+name = "Balíček pro obnovu"
+title = "Šifrovaný balíček pro obnovu přístupů"
+description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
+what = "Hesla bez nouzového přístupu, kódy pro obnovu, klíče a návod k nim svážeš do jednoho balíčku. Zašifruješ ho na svém zařízení pro jmenovaného příjemce a plán drží jen výsledek, který bez jeho klíče nikdo nepřečte. Předání jde pod jedno pravidlo, takže nástupce dostane všechno najednou, nebo nic."
+who = "Jmenovaný nástupce s vlastním klíčem: partner, společník, právník. Balíček může mít i dva příjemce, každý dostane svou šifrovanou kopii."
+valid = "Pravidlo tohoto efektu, přísnější než u zpráv: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Neznámý stav plán zastaví."
+threats = "Balíček soustředí hodně moci na jedno místo, takže jeho předání je nevratné: co příjemce jednou rozšifruje, už neodnaučí. Proto se šifruje pro příjemce dřív, než ho cokoli uloží, a nikdy se nevkládá do webové stránky. Kde služba nabízí vlastní nouzový přístup nebo delegaci, ta má přednost a do balíčku ten účet nepatří. Po předání se mění všechna tajemství, která balíček obsahoval."
+permissions = [
+  "Veřejný klíč každého příjemce, ověřený osobně.",
+  "Tvé zařízení, na kterém balíček sestavíš a zašifruješ.",
+  "Hostitel plánu drží jen šifrovaný balíček a jeho otisk.",
+]
+configure = [
+  "Projdi účty a u každého použij nouzový přístup nebo delegaci, pokud je služba nabízí.",
+  "Zbytek sepiš na svém zařízení: hesla, kódy pro obnovu, klíče a návod.",
+  "Zašifruj balíček pro jmenované příjemce a do plánu ulož jen výsledek.",
+  "Nastav si připomínku, kdy balíček obnovit, a v simulaci vyzkoušej odvolání během ochranné lhůty.",
+]
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nepředá. Selhané doručení dnešní verze neopakuje; skutečný nosič by směl poslat jen tentýž balíček."
+timing = "Příjemce balíček otevře svým klíčem a podle návodu převezme účty. Hned potom mění hesla, vydává nové kódy pro obnovu a odvolává předané klíče, takže obsah balíčku přestane cokoli otevírat."
+retention = "Deník zapíše otisk balíčku, příjemce a čas doručení. Obsah balíčku hostitel nikdy nevidí a do deníku se nezapisuje."
+interacts = "Sdružuje předání hesel, kódů pro obnovu a kryptografických klíčů pod jedno pravidlo. Nouzový přístup správce hesel zůstává zvlášť, protože nic nepředává."
+demo = "Simulace důvěrného balíčku ukáže celou cestu: ticho, potvrzení přátel, shodu koordinátorů a ochrannou lhůtu, během které tvé podepsané odvolání předání zruší. Balíček je syntetický dokument bez jakéhokoli tajemství."
+not_built = "Simulace předává syntetický dokument jmenovaným příjemcům, ale skutečné šifrování na tvém zařízení ani doručení zatím neexistují: nosič šifrovaných balíčků je jen plánovaný. Ukázka nikdy nežádá skutečné heslo ani klíč."
+inputs = ["šifrovaný balíček pro jmenované příjemce", "rozhodnutí plánu podle pravidla tohoto efektu"]
+outputs = ["doručený šifrovaný balíček, nebo zrušení odvoláním", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení šifrovaného balíčku", "Záznam výsledku"]
+payload = [
+  "Hesla k účtům bez nouzového přístupu, kódy pro obnovu a klíče, šifrované pro příjemce.",
+  "Návod k převzetí: pořadí kroků a seznam tajemství, která se po předání mění.",
+]
+visibility_note = "Jen jmenovaní příjemci, každý se svou šifrovanou kopií. Veřejný web, repozitář ani ukázka balíček nedrží."
+story_title = "Balíček, který zůstal zavřený"
+story = "Marek spravuje rodinné účty i domácí server a všechno, co nemá nouzový přístup, svázal do balíčku pro manželku Leu. Když se mu na služební cestě rozbije telefon a tři dny se neozve, přátelé potvrdí, že ho nezastihli, a koordinátoři se shodnou. Během ochranné lhůty si Marek půjčí počítač v hotelu a pošle podepsané odvolání. Předání se zruší a Lea balíček nedostane."
+
+[[cs.faq]]
+q = "Proč jeden balíček a ne každé heslo zvlášť?"
+a = "Nástupce potřebuje převzít účty pohromadě a v určitém pořadí. Jeden balíček jde pod jedno přísné pravidlo, takže nevznikne stav, kdy má jen polovinu."
+
+[[cs.faq]]
+q = "Je šifrování už hotové?"
+a = "Ne. Simulace předává syntetický dokument a ukazuje rozhodování, ale šifrování na tvém zařízení a skutečné doručení se teprve připravují."
+
+[[cs.faq]]
+q = "Co když balíček zastará?"
+a = "Zastaralé heslo nic neotevře. Proto si nastav připomínku a balíček obnov pokaždé, když změníš něco, co obsahuje; nová verze potřebuje novou schválenou revizi plánu."
+
+[en]
+name = "Recovery package"
+title = "An encrypted recovery package for your accounts"
+description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
+what = "Passwords with no emergency access, recovery codes, keys and the instructions for them go into one bundle. You encrypt it on your own device for a named recipient, and the plan holds only the result, which nobody reads without their key. The handover goes under one rule, so your successor gets everything at once, or nothing."
+who = "A named successor with their own key: a partner, a business partner, a lawyer. A package can have two recipients, each getting their own encrypted copy."
+valid = "This effect's own rule, stricter than for messages: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. An unknown outcome pauses the plan."
+threats = "A package concentrates a lot of power in one place, so its handover is irreversible: what the recipient has decrypted once cannot be unlearned. That is why it is encrypted for the recipient before anything stores it, and never pasted into a web page. Where a service offers its own emergency access or delegation, that comes first and the account stays out of the package. After the handover, every secret the package held is changed."
+permissions = [
+  "Each recipient's public key, checked in person.",
+  "Your own device, where you put the package together and encrypt it.",
+  "The plan's host holds only the encrypted package and its fingerprint.",
+]
+configure = [
+  "Go through your accounts and use emergency access or delegation wherever the service offers it.",
+  "Write down the rest on your own device: passwords, recovery codes, keys and instructions.",
+  "Encrypt the package for the named recipients and store only the result in the plan.",
+  "Set a reminder to renew the package, and rehearse a stand-down during the hold in the simulation.",
+]
+failure = "Without enough evidence or the coordinators' agreement nothing is handed over. Today's version does not retry a failed delivery; a real carrier could send only the same package."
+timing = "The recipient opens the package with their key and takes over the accounts following the instructions. Right after, they change the passwords, issue new recovery codes and revoke the handed-over keys, so nothing in the package opens anything any more."
+retention = "The log records the package's fingerprint, the recipient and the delivery time. The host never sees the content, and it is never written to the log."
+interacts = "It gathers credential handover, recovery codes and cryptographic keys under one rule. Password-manager emergency access stays separate, because it hands nothing over."
+demo = "The confidential bundle simulation shows the whole path: silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down cancels the handover. The package is a synthetic document with no secret in it."
+not_built = "The simulation releases a synthetic document to named recipients, but real encryption on your device and real delivery do not exist yet: the encrypted bundle carrier is only planned. The demo never asks for a real password or key."
+inputs = ["an encrypted package for named recipients", "the plan's decision under this effect's rule"]
+outputs = ["the delivered encrypted package, or its cancellation by a stand-down", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Encrypted package delivery", "Outcome record"]
+payload = [
+  "Passwords of accounts with no emergency access, recovery codes and keys, encrypted for the recipient.",
+  "Takeover instructions: the order of steps and the list of secrets to change afterwards.",
+]
+visibility_note = "Named recipients only, each with their own encrypted copy. The public site, the repository and the demo never hold the package."
+story_title = "A package that stayed shut"
+story = "Marek looks after the family accounts and a home server, and everything without emergency access he bound into a package for his wife Lea. When his phone breaks on a business trip and he is silent for three days, friends attest they could not reach him and the coordinators agree. During the hold Marek borrows a hotel computer and sends a signed stand-down. The handover is cancelled, and Lea never receives the package."
+
+[[en.faq]]
+q = "Why one package rather than each password on its own?"
+a = "Your successor needs to take the accounts over together and in a certain order. One package goes under one strict rule, so they never end up holding only half."
+
+[[en.faq]]
+q = "Is the encryption built already?"
+a = "No. The simulation releases a synthetic document and shows the decision, but encryption on your device and real delivery are still being prepared."
+
+[[en.faq]]
+q = "What if the package goes stale?"
+a = "A stale password opens nothing. So set a reminder and renew the package whenever something in it changes; a new version needs a new authorized revision of the plan."

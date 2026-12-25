@@ -300,6 +300,13 @@ minutes = 6
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.lessons]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+minutes = 5
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.next]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
 id = "rehearse-then-review"

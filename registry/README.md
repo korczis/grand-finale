@@ -16,7 +16,6 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [articles/](articles/README.md) | The long texts of the site's page families: skeletons.toml declares what an article of each family has, one folder per family holds one TOML file per page in Czech and English; cargo xtask gen refuses one that misses the bar. |
 | [capabilities/](capabilities/README.md) | The capability modules (ADR 0025): each file declares one module's public tools, once, and every surface is derived from it. |
 | [catalog/](catalog/README.md) | The guide: one TOML file per kind (people, actions, feedback, activity), each entry rendered as its own bilingual page with motives, consequences, the situations it happens in and links shown both ways. |
-| [connectors/](connectors/README.md) | The connector atlas: detection connectors (how the plan learns you are there) and release connectors (what it may deliver), one TOML file per family and group; status derived from the engine. |
 | [images/](images/README.md) | The image manifest and the style contract of the editorial photographs: provenance, masters, served variants, crops, focal points and alt text, checked by scripts/images.mjs. |
 
 | File | What it is |

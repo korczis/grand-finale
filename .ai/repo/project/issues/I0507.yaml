@@ -1,0 +1,49 @@
+id: I0507
+milestone: M020
+title: "Every connector is its own module, with a form that checks its configuration"
+slug: connector-modules
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "Each connector has one folder with its text, settings, Rhai rules and generated documentation; the engine, the site and the API are generated from it, and one reused form on each built connector's page prepares a configuration and has the engine check it in the browser."
+why: "The owner, 2026-12-25: 'https://ifever.dev/ kazdy jeden konnektor musi mit vlastni modul, rhai, config, docs, genrqated, derived infered, dynamic form for configuration, reused'. A connector was spread over a group's TOML file, Rust constants and adapter code, and a reader could prepare a binding only by hand."
+scope:
+  - "modules/**"
+  - "registry/site.toml"
+  - "registry/connectors/**"
+  - "xtask/src/modules.rs"
+  - "xtask/src/connectors.rs"
+  - "xtask/src/nav.rs"
+  - "xtask/src/site.rs"
+  - "xtask/src/main.rs"
+  - "crates/gf-connect/**"
+  - "crates/gf-engine/src/policy.rs"
+  - "site/templates/**"
+  - "site/static/js/gf-form.js"
+  - "tests/e2e/connector-form.spec.mjs"
+  - "tests/e2e/coverage.mjs"
+  - "docs/wiki/**"
+  - "registry/**"
+  - "formal/**"
+  - ".ai/repo/adrs/0026-a-connector-is-a-folder.md"
+depends_on: []
+acceptance_criteria:
+  - "Every connector has its own folder, and no list of connectors is typed anywhere"
+  - "Every built connector has settings and rules; every refusal is worded in both languages and shown by a case a test runs"
+  - "A rule can only refuse, and a rule that fails refuses the configuration"
+  - "The form on every built connector's page comes from its settings through one component, and the engine's own check judges it"
+  - "The form never asks for a secret's value, sends nothing and connects nothing"
+  - "Each folder's README is generated from its files"
+  - "A Lean theorem holds for every rule anyone writes: what is accepted with the rules is accepted without them (INV-016)"
+  - "A benchmark judges every case of every connector against one budget, and CI runs it"
+  - "The site has the feature, its diagram and an academy lesson that leads a reader through the form"
+validation:
+  - "cargo test --workspace"
+  - "cargo bench -p gf-connect --bench rules"
+  - "cargo xtask formal --audit"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the form used in a real browser on production, on a phone and a desktop"
+created_at: 2026-12-25
+updated_at: 2026-12-25

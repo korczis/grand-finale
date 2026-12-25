@@ -1,0 +1,102 @@
+# Blog post: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "blog-post"
+family = "release"
+group = "publication"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["journalists"]
+related = ["static-website", "social-post", "public-document"]
+demo = "cautious-policy"
+slug_cs = "clanek-na-blogu"
+slug_en = "blog-post-publication"
+
+[cs]
+name = "Článek na blogu"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+description = "Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
+what = "Předem napíšeš článek: poslední text, vysvětlení, nedokončenou reportáž, poděkování. Plán ho zveřejní na tvém blogu nebo v redakčním systému přesně ve verzi, kterou jsi schválil. Sám nic nepíše a nic neupravuje."
+who = "Kdokoli. Článek vidí čtenáři blogu, odběratelé čteček a agregátory, které ho během minut převezmou a rozešlou dál."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé doručení."
+threats = "Zveřejnění je nevratné: čtečky a agregátory si článek stáhnou hned a pozdější smazání jejich kopie neodstraní. Koncept uložený v redakčním systému si může přečíst každý, kdo má k systému přístup, včetně provozovatele, ještě před zveřejněním; proto je bezpečnější držet ho zašifrovaný u plánu. Někdo tě může nutit, aby článek vyšel dřív; podepsané odvolání během zadržení vyhraje. Reportáž může ohrozit zdroje nebo další lidi, proto ji před schválením projdi s editorem. Opakované spuštění by vytvořilo druhý článek, proto deník efektů každý efekt zapíše a provede jen jednou."
+permissions = [
+  "Účet nebo klíč k blogu s právem publikovat jen nové články, ne mazat ani spravovat.",
+  "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
+  "Redakční systém musí publikování přes takový přístup povolovat.",
+]
+configure = [
+  "Napiš článek a nech ho přečíst někoho, komu věříš, u reportáže editora.",
+  "Projdi, jestli neprozrazuje zdroje nebo lidi, které by mohl ohrozit.",
+  "Rozhodni, jestli koncept bude čekat zašifrovaný u plánu, nebo v redakčním systému.",
+  "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.",
+  "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu.",
+]
+failure = "Když redakční systém publikování odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když článek po schválení někdo upraví, otisk nesedí a článek nevyjde."
+timing = "Článek je veřejný hned a čtečky si ho stáhnou během minut. Plán už nic dalšího nedělá; komentáře ani opravy nespravuje."
+retention = "Do neměnného deníku efektů se zapíše otisk článku, kde vyšel, čas, důkazy a odpověď systému. Každý efekt se zapíše jen jednou."
+interacts = "U novinářů obvykle přichází až po soukromém předání materiálu editorovi nebo právníkovi, nikdy jako první krok. Příspěvek na sociální síti může na článek odkázat."
+demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné publikování simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace publikování nemodeluje a skutečný nosič pro blog ani redakční systém neexistuje, takže nic nevyjde."
+inputs = ["schválený plán s pravidlem pro tento efekt", "připravený článek s otiskem obsahu"]
+outputs = ["veřejný článek na blogu nebo v redakčním systému", "záznam v deníku efektů s odpovědí systému"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Publikování článku", "Záznam výsledku"]
+payload = ["připravený článek s titulkem, textem a obrázky", "volitelně štítky a odkazy, které jsi schválil"]
+visibility_note = "Veřejné pro kohokoli. Čtečky a agregátory si článek stáhnou hned a smazání jejich kopie nevrátí."
+story_title = "Reportáž, která nesmí vyjít moc brzy"
+story = "Lea dokončuje reportáž o zakázkách v jednom městě a bojí se, co by se stalo, kdyby ji někdo umlčel. Text si připraví a nechá ho přečíst editorovi Markovi, který v něm najde detail, podle kterého by šlo poznat jeden zdroj. Lea ho přepíše a koncept nechá zašifrovaný u plánu, ne v redakčním systému. Materiál pro Marka má v jiném plánu s kratším oknem, aby ho dostal dřív, než by článek mohl vyjít."
+
+[[cs.faq]]
+q = "Je bezpečné nechat koncept v redakčním systému?"
+a = "Jen pokud věříš každému, kdo do systému vidí, včetně provozovatele. Bezpečnější je nechat koncept zašifrovaný u plánu a do systému ho poslat až při zveřejnění."
+
+[[cs.faq]]
+q = "Co když se plán spustí dvakrát?"
+a = "Deník efektů zapíše každý efekt jen jednou, takže druhé spuštění článek znovu nezveřejní."
+
+[en]
+name = "Blog post"
+title = "A prepared blog or CMS post, published by your plan"
+description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
+what = "You write a post in advance: a last piece, an explanation, an unfinished investigation, a thank-you. The plan publishes it on your blog or in a content management system exactly as you approved it. It writes nothing and edits nothing."
+who = "Anyone. The post reaches the blog's readers, feed subscribers and aggregators, which pick it up within minutes and pass it on."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
+threats = "Publishing is irreversible: feed readers and aggregators fetch the post at once, and deleting it later does not remove their copies. A draft stored in a content management system can be read before publication by anyone with access to it, its operator included, so it is safer to keep it encrypted with the plan. Someone may pressure you to publish early; a signed stand-down during the hold wins. An investigation can endanger sources or other people, so review it with an editor before approving it. A second run would create a second post, which is why the effect log records and performs each effect once."
+permissions = [
+  "An account or key for the blog allowed to publish new posts only, not to delete or administer.",
+  "The credential is encrypted for the plan's host and never sits on a public page.",
+  "The content management system must allow publishing through such access.",
+]
+configure = [
+  "Write the post and have someone you trust read it, an editor for an investigation.",
+  "Check that it reveals no sources or people it could endanger.",
+  "Decide whether the draft waits encrypted with the plan or inside the content management system.",
+  "Give this effect a stricter quorum and a longer hold than a private delivery.",
+  "Try the cautious policy in the simulation, which picks the safer route when things are unclear.",
+]
+failure = "When the content management system refuses or is down, nothing is published and the plan records the outcome with its reason. When someone edits the post after approval, the fingerprint no longer matches and the post does not go out."
+timing = "The post is public at once and feed readers fetch it within minutes. The plan does nothing more; it manages neither comments nor corrections."
+retention = "The append-only effect log records the post's fingerprint, where it appeared, the time, the evidence and the system's answer. Each effect is recorded once."
+interacts = "For journalists it usually comes only after the private handover of the material to an editor or a lawyer, never as the first step. A social post can link to it."
+demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publishing itself yet."
+not_built = "This connector is only proposed: the simulator does not model publishing and no real blog or CMS carrier exists, so nothing goes out."
+inputs = ["an authorized plan with a rule for this effect", "the prepared post with its content fingerprint"]
+outputs = ["a public post on the blog or in the content management system", "an entry in the effect log with the system's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Post publication", "Outcome record"]
+payload = ["the prepared post with its headline, text and images", "optionally tags and links you approved"]
+visibility_note = "Public to anyone. Feed readers and aggregators fetch the post at once, and deleting it does not recall their copies."
+story_title = "An investigation that must not run too early"
+story = "Lea is finishing an investigation into public contracts in one town and worries about what happens if someone silences her. She prepares the text and has her editor Marek read it; he spots a detail that would identify one source. Lea rewrites it and keeps the draft encrypted with the plan, not in the content management system. The material for Marek sits in another plan with a shorter window, so that he would have it before the post could run."
+
+[[en.faq]]
+q = "Is it safe to keep the draft in the content management system?"
+a = "Only if you trust everyone who can see into the system, its operator included. It is safer to keep the draft encrypted with the plan and send it to the system only at publication."
+
+[[en.faq]]
+q = "What if the plan runs twice?"
+a = "The effect log records each effect once, so a second run does not publish the post again."

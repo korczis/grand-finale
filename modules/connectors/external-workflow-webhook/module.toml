@@ -1,0 +1,102 @@
+# External workflow webhook: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 7
+id = "external-workflow-webhook"
+family = "release"
+group = "publication"
+role = "notification"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
+audiences = ["journalists"]
+related = ["public-document", "static-website"]
+demo = "no-node-agreement"
+slug_cs = "webhook-externiho-workflow"
+slug_en = "external-workflow-webhook"
+
+[cs]
+name = "Webhook pro externí workflow"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+description = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
+what = "Plán nespouští cizí systém sám. Pošle do něj krátkou podepsanou zprávu, že efekt, který jsi předem schválil, nastal: otisk plánu, číslo cyklu, který efekt a jednorázové číslo. Přijímající systém, třeba krizový protokol organizace nebo automatizace tvého týmu, si podpis ověří a sám rozhodne, co udělá."
+who = "Jeden systém, který jsi určil, a lidé, kteří ho provozují. Zpráva není veřejná, ale co s ní příjemce udělá, už plán neovlivní."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Podepsané odvolání během zadržení vyhraje."
+threats = "Odeslanou událost nejde vzít zpět: příjemce už mohl začít jednat. Proto nese jen minimum a žádná tajemství, hesla ani obsah dokumentů, jen to, že schválený efekt nastal. Podvrhnout ji nejde, protože je podepsaná klíčem plánu; zopakovat taky ne, protože nese jednorázové číslo, které si příjemce pamatuje. Pokud příjemce podpis neověřuje, může ho kdokoli zmást falešnou zprávou: to je jeho odpovědnost a patří to do dohody s ním. Kdo ovládne systém příjemce, ovládne i to, co událost spustí. Samotná adresa příjemce může prozradit, s kým spolupracuješ."
+permissions = [
+  "Adresa příjemce a jeho souhlas, že bude události přijímat a ověřovat.",
+  "Veřejný klíč plánu, který si příjemce zaregistruje k ověření podpisu.",
+  "Žádné přístupy do systému příjemce: plán jen posílá zprávu, nic v něm neovládá.",
+]
+configure = [
+  "Domluv se s provozovatelem přijímajícího systému, co událost spustí a kdo to schválí.",
+  "Dej mu veřejný klíč plánu a ověř, že podpis a jednorázové číslo opravdu kontroluje.",
+  "Ujisti se, že událost nenese nic víc než otisk plánu, cyklus, efekt a jednorázové číslo.",
+  "Rozhodni, co se má stát, když příjemce neodpoví nebo událost odmítne.",
+  "Vyzkoušej v simulaci, že bez shody koordinátorů se nic neodešle.",
+]
+failure = "Když příjemce neodpoví nebo událost odmítne, plán zapíše výsledek s důvodem. Opakovat událost dnešní verze neumí; skutečný nosič by ji poslal se stejným jednorázovým číslem, aby příjemce opakování poznal a nejednal dvakrát. Plán nikdy nepošle událost jinam, než jsi určil."
+timing = "Po doručení rozhoduje příjemce. Plán zapíše, že událost dorazila a co příjemce odpověděl; co se stane v jeho systému, už není jeho efekt a do jeho deníku nepatří."
+retention = "Do neměnného deníku efektů se zapíše otisk odeslané události, příjemce, čas, důkazy a odpověď příjemce. Každý efekt se zapíše jen jednou."
+interacts = "Hodí se tam, kde už existuje vlastní proces: krizový protokol organizace, rotace služby, automatizace týmu. Zveřejnění stránky nebo dokumentu jsou samostatné efekty; webhook je nenahrazuje."
+demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje, že bez shody se nic nestane a žádná událost neodejde. Samotné odeslání události simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace odeslání události nemodeluje a skutečný nosič neexistuje, takže se nic neodešle a žádný cizí systém se nespustí."
+inputs = ["schválený plán s pravidlem pro tento efekt", "adresa příjemce a jeho souhlas"]
+outputs = ["podepsaná událost doručená příjemci", "záznam v deníku efektů s odpovědí příjemce"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace efektu", "Podepsaná událost příjemci", "Záznam výsledku"]
+payload = ["podepsaná zpráva: otisk plánu, cyklus, efekt a jednorázové číslo", "nic dalšího: žádná tajemství ani obsah dokumentů"]
+visibility_note = "Jen určený příjemce a lidé, kteří jeho systém provozují. Co příjemce udělá dál, může být veřejné; to rozhoduje on."
+story_title = "Krizový protokol, který rozhodne sám"
+story = "Marek koordinuje dobrovolníky v oblasti, kde občas na dny vypadne spojení. Organizace má vlastní krizový protokol a nechce, aby ho spouštělo cokoli zvenku bez kontroly. Marek proto nastaví, aby plán poslal jen podepsanou událost, a koordinátorka Jana v protokolu určí, že ji musí ještě potvrdit člověk. Při společné zkoušce pošlou tutéž testovací událost dvakrát a protokol druhou pozná podle jednorázového čísla a nejedná."
+
+[[cs.faq]]
+q = "Pošle plán příjemci hesla nebo dokumenty?"
+a = "Ne. Událost nese jen to, že schválený efekt nastal. Tajemství a dokumenty se předávají jinými, šifrovanými efekty jen jmenovaným lidem."
+
+[[cs.faq]]
+q = "Co když příjemce událost přijme a nic neudělá?"
+a = "To je jeho rozhodnutí. Plán zapíše, že událost doručil, a víc neslibuje. Proto se s příjemcem předem domluv, co má událost spustit."
+
+[en]
+name = "External workflow webhook"
+title = "A signed event that triggers someone else's system or workflow"
+description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
+what = "The plan does not run another system itself. It sends it a short signed message saying that an effect you approved in advance has happened: the plan fingerprint, the cycle number, which effect and a one-time number. The receiving system, such as an organisation's crisis protocol or your team's automation, checks the signature and decides on its own what to do."
+who = "One system you named, and the people who run it. The message is not public, but what the receiver does with it is beyond the plan."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins."
+threats = "A sent event cannot be recalled: the receiver may already have acted. That is why it carries only the minimum and no secrets, passwords or document content, just that an approved effect happened. It cannot be forged, because it is signed with the plan's key, nor replayed, because it carries a one-time number the receiver remembers. If the receiver does not check the signature, anyone can fool it with a fake message: that is its responsibility and belongs in the agreement with it. Whoever takes over the receiver's system controls what the event triggers. The receiver's address alone can reveal whom you work with."
+permissions = [
+  "The receiver's address and its agreement to accept and verify the events.",
+  "The plan's public key, which the receiver registers to verify the signature.",
+  "No access to the receiver's system: the plan only sends a message and controls nothing there.",
+]
+configure = [
+  "Agree with the receiving system's operator what the event triggers and who approves it.",
+  "Give them the plan's public key and check that they really verify the signature and the one-time number.",
+  "Make sure the event carries nothing beyond the plan fingerprint, cycle, effect and one-time number.",
+  "Decide what should happen when the receiver does not answer or refuses the event.",
+  "Check in the simulation that nothing is sent without coordinator agreement.",
+]
+failure = "When the receiver does not answer or refuses the event, the plan records the outcome with its reason. Today's version cannot retry; a real carrier would send the event with the same one-time number, so that the receiver recognises the repeat and does not act twice. The plan never sends the event anywhere other than where you named."
+timing = "Once delivered, the receiver decides. The plan records that the event arrived and what the receiver answered; whatever happens inside the receiver's system is not the plan's effect and does not belong in its log."
+retention = "The append-only effect log records the sent event's fingerprint, the receiver, the time, the evidence and the receiver's answer. Each effect is recorded once."
+interacts = "Fits where a process already exists: an organisation's crisis protocol, a service rotation, a team's automation. Publishing a page or a document are separate effects; a webhook does not replace them."
+demo = "The simulation in which the coordinators do not agree shows that without agreement nothing happens and no event leaves. The simulator does not model sending the event itself yet."
+not_built = "This connector is only proposed: the simulator does not model sending the event and no real carrier exists, so nothing is sent and no outside system is triggered."
+inputs = ["an authorized plan with a rule for this effect", "the receiver's address and its agreement"]
+outputs = ["a signed event delivered to the receiver", "an entry in the effect log with the receiver's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Signed event to the receiver", "Outcome record"]
+payload = ["a signed message: plan fingerprint, cycle, effect and one-time number", "nothing else: no secrets and no document content"]
+visibility_note = "Only the named receiver and the people who run its system. What the receiver does next may be public; that is its decision."
+story_title = "A crisis protocol that decides for itself"
+story = "Marek coordinates volunteers in an area where the connection sometimes drops for days. His organisation has its own crisis protocol and does not want anything from outside to start it unchecked. So Marek sets the plan to send only a signed event, and the coordinator Jana makes the protocol require a person's confirmation as well. In a joint rehearsal they send the same test event twice, and the protocol recognises the second by its one-time number and does not act."
+
+[[en.faq]]
+q = "Does the plan send the receiver passwords or documents?"
+a = "No. The event only says that an approved effect happened. Secrets and documents travel through other, encrypted effects, to named people only."
+
+[[en.faq]]
+q = "What if the receiver accepts the event and does nothing?"
+a = "That is its decision. The plan records that it delivered the event and promises nothing more. That is why you agree with the receiver beforehand on what the event should trigger."

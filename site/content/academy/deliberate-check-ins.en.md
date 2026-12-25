@@ -334,6 +334,13 @@ minutes = 6
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.lessons]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+minutes = 5
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.next]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
 id = "unknown-is-a-state"

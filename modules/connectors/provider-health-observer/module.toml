@@ -1,0 +1,91 @@
+# Provider health observer: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "provider-health-observer"
+family = "detection"
+group = "observation"
+role = "observer"
+simulated_by = ["evidence.channel_health"]
+sensitivity = "low"
+use_cases = ["contact-outage", "recovery-after-outage"]
+audiences = ["self-hosters", "conflict-zones", "journalists"]
+related = ["monitoring-window-observer", "distributed-node-observation", "event-webhook"]
+demo = "contact-outage"
+slug_cs = "pozorovatel-zdravi-poskytovatele"
+slug_en = "provider-health-observer"
+
+[cs]
+name = "Pozorovatel zdraví poskytovatele"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
+what = "Výzva k tobě jde přes cizí služby: poštovního poskytovatele, SMS bránu, messenger. Ty občas vypadnou. Pozorovatel zdraví si každou službu po celé okno ověřuje vlastními zkušebními zprávami a zapisuje, kdy fungovala a kdy ne. Když služba vypadne, plán ví, že tvé ticho nic neznamená."
+who = "Pro každého, kdo spoléhá na cizí služby, tedy prakticky pro všechny. Nejvíc pro lidi v místech, kde se síť vypíná nebo filtruje."
+valid = "Kanál je zdravý jen tehdy, když zkušební zprávy prošly po celé okno. Rozhoduje čas, kdy hostitel zkoušku přijal. Stránka se stavem služby od poskytovatele je jen nápověda: poskytovatel ji píše o sobě a výpadek u tebe doma nevidí."
+threats = "Útočník, který chce tvé ticho uspěchat, může zablokovat kanál jen k tobě; zkoušky, které jdou jinou cestou než výzva, by to neviděly, proto má zkouška jít co nejblíž cestě výzvy. Falešná zpráva o zdraví by mohla ticho proměnit v zmeškání; proto pozorovatel podepisuje své zprávy a plán přijímá jen zaregistrované pozorovatele."
+permissions = [
+  "Zkušební schránka nebo číslo, na které pozorovatel posílá zkoušky (syntetické, ne tvoje).",
+  "Podpisový klíč pozorovatele zaregistrovaný v plánu.",
+]
+configure = [
+  "Pro každý kanál výzvy vyber, jak se ověří jeho zdraví.",
+  "Zaregistruj pozorovatele a jeho klíč.",
+  "Nastav, jak často zkoušky běží.",
+  "Vyzkoušej v simulaci výpadek kanálu a návrat po něm.",
+]
+failure = "Když pozorovatel sám vypadne, zprávy o zdraví chybějí a každé okno skončí jako neznámo. Plán se zastaví, místo aby hádal."
+timing = "Zkoušky běží po celé okno v rytmu z plánu. Po výpadku se zpožděné zprávy zpracují v pořadí, v jakém je hostitel přijal."
+retention = "Hostitel zapíše výsledky zkoušek, jejich časy a podpis pozorovatele do neměnného deníku. Obsah zkoušek je syntetický a nic neprozrazuje."
+interacts = "Dodává pozorovateli okna, z čeho pozná, jestli je ticho zmeškání, nebo neznámo. Bez něj je každé ticho jen neznámo."
+demo = "Simulace výpadku kontaktu ukáže, jak spadlý kanál promění okno v neznámo a plán se zastaví, místo aby se obrátil na přátele."
+not_built = "Skutečné zkoušky na skutečných službách zatím neexistují. Simulace modeluje zdraví kanálu jako důkaz: zdravý, nebo nedostupný po dobu okna."
+inputs = ["výsledky zkušebních zpráv na kanálech výzvy"]
+outputs = ["zdraví kanálu po celé okno: zdravý, nebo nedostupný", "záznam v deníku důkazů"]
+pipeline = ["Poskytovatel služby", "Zkušební zpráva", "Ověření podpisu pozorovatele", "Kontrola pokrytí okna", "Pravidlo plánu"]
+story_title = "Výpadek v celém městě"
+story = "Ve městě, kde žije Lea, vypnou na dva dny mobilní síť. Lea nedostane výzvu a neodpoví. Pozorovatel zdraví ale zapíše, že SMS brána k ní nedoručovala, a okno skončí jako neznámo. Plán se zastaví a přátel se neptá. Když síť naběhne, sám se znovu nerozběhne: Lea zkontroluje cesty a podepíše novou verzi plánu."
+
+[[cs.faq]]
+q = "Nestačí stránka se stavem služby od poskytovatele?"
+a = "Ne. Poskytovatel o sobě píše, co sám vidí. Výpadek jen k tobě nebo ve tvé zemi na ní často není."
+
+[[cs.faq]]
+q = "Co když výpadek trvá týdny?"
+a = "Plán stojí, dokud nepodepíšeš jeho novou verzi, třeba s jinými cestami. Neznámo se samo nikdy nepromění v zmeškání."
+
+[en]
+name = "Provider health observer"
+title = "When mail or the SMS gateway is down, silence does not count"
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
+what = "A challenge reaches you through other people's services: a mail provider, an SMS gateway, a messenger. Sometimes they go down. The health observer checks each service for the whole window with its own test messages, and records when it worked and when it did not. When a service fails, the plan knows your silence means nothing."
+who = "Anyone who relies on other people's services, which is practically everyone. Most of all people in places where the network is switched off or filtered."
+valid = "A channel is healthy only when the test messages went through for the whole window. What counts is when the host received each test. A provider's own status page is only a hint: the provider writes it about itself, and it does not see an outage at your home."
+threats = "An attacker who wants to hurry your silence along can block the channel to you alone; tests that take a different path from the challenge would miss that, so a test should follow the challenge's path as closely as possible. A forged health report could turn silence into a miss; that is why the observer signs its reports and the plan accepts registered observers only."
+permissions = [
+  "A test mailbox or number the observer sends tests to (synthetic, not yours).",
+  "The observer's signing key, registered in the plan.",
+]
+configure = [
+  "For each challenge channel, choose how its health is verified.",
+  "Register the observer and its key.",
+  "Set how often the tests run.",
+  "Try a channel outage and the recovery after it in the simulation.",
+]
+failure = "When the observer itself goes down, health reports are missing and every window ends as unknown. The plan stops instead of guessing."
+timing = "Tests run for the whole window at the plan's rhythm. After an outage, delayed reports are processed in the order the host received them."
+retention = "The host writes test results, their times and the observer's signature to an append-only log. Test content is synthetic and reveals nothing."
+interacts = "It gives the window observer what it needs to tell a miss from unknown. Without it, every silence is only unknown."
+demo = "The contact outage simulation shows a channel going down, the window turning unknown, and the plan stopping instead of turning to your friends."
+not_built = "Real tests against real services do not exist yet. The simulation models channel health as evidence: healthy, or down for the window."
+inputs = ["test message results on the challenge channels"]
+outputs = ["channel health for the whole window: healthy or down", "an entry in the evidence log"]
+pipeline = ["Service provider", "Test message", "Observer signature check", "Window coverage check", "The plan's rule"]
+story_title = "A citywide outage"
+story = "The mobile network in Lea's city is switched off for two days. Lea never gets the challenge and does not answer. The health observer records that the SMS gateway could not deliver to her, and the window ends as unknown. The plan stops and asks no friends. When the network comes back, it does not start again by itself: Lea checks the ways and signs a new version of the plan."
+
+[[en.faq]]
+q = "Isn't the provider's status page enough?"
+a = "No. A provider writes about itself what it sees. An outage affecting only you, or your country, is often not on it."
+
+[[en.faq]]
+q = "What if the outage lasts for weeks?"
+a = "The plan stands still until you sign a new version of it, perhaps with other ways. Unknown never turns into a miss by itself."
