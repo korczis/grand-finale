@@ -81,7 +81,7 @@
     <div aria-live="polite" class="gf-card text-base" data-form-verdict :data-state="state">
       <p x-show="state === 'waiting'" class="text-body">{{ trans(key="cform_waiting", lang=lang) }}</p>
       <p x-show="state === 'failed'" class="text-fg-danger">{{ trans(key="cform_failed", lang=lang) }}</p>
-      <p x-show="state === 'ok'" class="font-semibold text-fg-success-strong">✓ {{ trans(key="cform_ok", lang=lang) }}</p>
+      <p x-show="state === 'ok'" class="font-semibold text-fg-success-strong">✓ {% if f.operational %}{{ trans(key="cform_ok", lang=lang) }}{% else %}{{ trans(key="cform_ok_simulator", lang=lang) }}{% endif %}</p>
       <div x-show="state === 'bad'">
         <p class="font-semibold text-heading">{{ trans(key="cform_bad", lang=lang) }}</p>
         <ul class="mt-1 list-disc space-y-1 ps-5 text-body"><template x-for="(p, i) in problems" :key="i"><li><span x-show="name(p.field)" x-text="`${name(p.field)}: `"></span><span x-text="word(p)"></span></li></template></ul>

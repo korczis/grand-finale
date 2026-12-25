@@ -53,6 +53,17 @@ help = "Ověřovatelé z plánu, jejichž potvrzení tento konektor přijímá. 
 label = "Who may attest"
 help = "The verifiers from the plan whose attestations this connector carries. An attestation from anyone else is refused."
 
+[setting.resource]
+kind = "text"
+about = "The plan's id of the resource this binding acts on; an effect on another is refused."
+example = "repo.archive"
+[setting.resource.cs]
+label = "Zdroj v plánu"
+help = "Id, kterým plán zdroj pojmenovává, třeba repo.archive. Vazba platí jen pro něj a účinek na cokoli jiného konektor odmítne."
+[setting.resource.en]
+label = "The resource in the plan"
+help = "The id the plan names the resource by, such as repo.archive. The binding is for that one only, and the connector refuses an effect on any other."
+
 # What a rule may refuse, in both languages. A rule names a refusal by its key; one that is not
 # here fails the build and, on a host, refuses the binding.
 
@@ -90,3 +101,13 @@ en = "The same verifier is named twice; one person counts once."
 about = "A source's name is lower-case letters, digits, dots and hyphens."
 cs = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
 en = "A source's name is lower-case letters, digits, dots and hyphens."
+
+[refusal.resource_name]
+about = "A resource's id is at most 64 lower-case letters, digits, dots, underscores and hyphens, and starts with a letter."
+cs = "Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."
+en = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
+
+[refusal.one_successor]
+about = "Ownership passes to one successor; two addresses would leave it open who gets it."
+cs = "Vlastnictví přechází na jednoho nástupce. Se dvěma adresami by nebylo jasné, kdo ho dostane."
+en = "Ownership passes to one successor. With two addresses it would be unclear who gets it."

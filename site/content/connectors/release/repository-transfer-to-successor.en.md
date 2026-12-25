@@ -140,13 +140,9 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [extra.contract]
-issue = "I0328"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "effect types for delegation and state change"
+operational = false
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator, but not operational yet: it runs only in the simulator. Which account receives an access or an ownership is today said only by the host's unsigned configuration; until bindings are signed (ADR 0018, open), a host refuses to run it."
 
 [[extra.crumbs]]
 label = "Home"
@@ -187,6 +183,79 @@ path = "en/connectors/release/status/proposed/"
 [extra.facet_links.visibility]
 label = "Who can see it"
 path = "en/connectors/release/visibility/restricted/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "repository-succession"
+fill = 1
+operational = false
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// A transfer cannot be taken back by the plan, so it must be clear who the one next owner is.
+fn check(c) {
+    common(c) + named(c.resource) + one_successor(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/repository-succession"
+
+[[extra.form.cases]]
+name = "one resource and one successor"
+refused = []
+
+[[extra.form.cases]]
+name = "a resource named with a space"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "a resource that starts with a digit"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
+
+[[extra.form.cases]]
+name = "two successors"
+refused = ["Ownership passes to one successor. With two addresses it would be unclear who gets it."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+example = "repo.archive"
+help = "The id the plan names the resource by, such as repo.archive. The binding is for that one only, and the connector refuses an effect on any other."
+kind = "text"
+label = "The resource in the plan"
+name = "resource"
+required = true
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."

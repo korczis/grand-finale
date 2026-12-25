@@ -1,0 +1,30 @@
+# The configuration of "Repository visibility change": its settings, what its rules may refuse beyond the shared list, and
+# the cases its rules are tested with. Turned into Rust and the page's form by `cargo xtask gen`.
+
+version = 1
+uses = ["resource"]
+
+[setting.target]
+kind = "secret"
+about = "The repository made public, as a secret reference."
+[setting.target.cs]
+label = "Repozitář u poskytovatele"
+help = "Repozitář, který se zveřejní. Zadává se názvem v úložišti tajemství, aby jeho jméno nebylo vidět dřív, než ho plán otevře."
+[setting.target.en]
+label = "The repository at the provider"
+help = "The repository that is made public. It is given by its name in the secret store, so that nobody sees which one it is before the plan opens it."
+
+[[case]]
+name = "the resource and the repository as a secret reference"
+refused = []
+settings = { resource = "repo.archive", target = "secret:archive-repository" }
+
+[[case]]
+name = "a resource named with a space"
+refused = ["resource_name"]
+settings = { resource = "repo archive", target = "secret:archive-repository" }
+
+[[case]]
+name = "a resource that starts with a digit"
+refused = ["resource_name"]
+settings = { resource = "1repo.archive", target = "secret:archive-repository" }

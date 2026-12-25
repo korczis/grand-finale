@@ -21,6 +21,7 @@ and their witnesses.
 | [`Adapters.lean`](Adapters.lean) | `adapters.rs`: the outbox, executed once per effect id. |
 | [`Extensions.lean`](Extensions.lean) | Modelled extensions the engine does not have: revocation, audience, classification. |
 | [`Modules.lean`](Modules.lean) | A connector's own rules can only refuse, whatever they are (INV-016). |
+| [`Effects.lean`](Effects.lean) | `plan.rs` `Effect::class`, `reversibility`, `recipients` and `validate.rs` `path_refusal` over every effect, with the delegation and state-change effects of I0302: each is class C or D, unreachable from an SOS, and reached only by the full path. |
 | [`Invariants.lean`](Invariants.lean) | INV-001 to INV-016. |
 | [`Witnesses.lean`](Witnesses.lean) | One satisfiable instance per invariant, checked by `decide`. |
 
@@ -33,6 +34,7 @@ and their witnesses.
 | [Adapters.lean](Adapters.lean) | — |
 | [Checks.lean](Checks.lean) | — |
 | [Cycle.lean](Cycle.lean) | — |
+| [Effects.lean](Effects.lean) | — |
 | [Eval.lean](Eval.lean) | — |
 | [Extensions.lean](Extensions.lean) | — |
 | [Fixture.lean](Fixture.lean) | — |

@@ -240,6 +240,63 @@ pub enum Effect {
         recipients: Vec<String>,
         reason: NoticeReason,
     },
+    /// Give recipients access to a resource the principal controls (simulated): a collaborator on
+    /// a repository, an emergency contact of a password manager, an SSH key or an API token.
+    /// Class C, and revocable: the access can be withdrawn later. The resource is the plan's own
+    /// id for it; which account or repository it is, is the host's binding.
+    GrantAccess {
+        resource: String,
+        recipients: Vec<String>,
+        access: Access,
+        purpose: String,
+    },
+    /// Hand a resource over to recipients for good (simulated): a repository to a successor, a
+    /// domain to its new holder. Class C, and irreversible.
+    TransferOwnership {
+        resource: String,
+        recipients: Vec<String>,
+        purpose: String,
+    },
+    /// Change the state of a resource (simulated). Its class follows the change: making a
+    /// private resource public is class D and names no recipients, because everyone is.
+    ChangeState {
+        resource: String,
+        change: StateChange,
+        purpose: String,
+    },
+}
+
+/// What a granted access allows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum Access {
+    /// Read only.
+    Read,
+    /// Read and change.
+    Write,
+    /// Everything the principal could do, short of owning it.
+    Admin,
+}
+
+/// A change of a resource's state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum StateChange {
+    /// A private resource becomes readable by everyone (a repository's visibility).
+    MakePublic,
+}
+
+/// Whether an effect can be taken back once given. Derived from its type, never declared.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum Reversibility {
+    /// It can be withdrawn later (an access is revoked).
+    Revocable,
+    /// What it gave cannot be taken back (a message read, a document copied, an owner changed).
+    Irreversible,
 }
 
 /// Why a class A notice is raised; each reason has exactly one trigger.
@@ -328,6 +385,73 @@ impl Effect {
             }
             Effect::SimulatedPublish { .. } => EffectClass::PublicDisclosure,
             Effect::SafetyNotice { .. } => EffectClass::SafetyNotice,
+            // Access and ownership go to named people: class C, guarded like a release.
+            Effect::GrantAccess { .. } | Effect::TransferOwnership { .. } => {
+                EffectClass::SensitiveRelease
+            }
+            Effect::ChangeState {
+                change: StateChange::MakePublic,
+                ..
+            } => EffectClass::PublicDisclosure,
+        }
+    }
+
+    /// Whether what it gives can be taken back, derived from its type.
+    pub fn reversibility(&self) -> Reversibility {
+        match self {
+            Effect::GrantAccess { .. } => Reversibility::Revocable,
+            Effect::SimulatedRelease { .. }
+            | Effect::SimulatedNotify { .. }
+            | Effect::SimulatedPublish { .. }
+            | Effect::SafetyNotice { .. }
+            | Effect::TransferOwnership { .. }
+            | Effect::ChangeState { .. } => Reversibility::Irreversible,
+        }
+    }
+
+    /// The recipients it names: none for a class D effect, which reaches everyone.
+    pub fn recipients(&self) -> &[String] {
+        match self {
+            Effect::SimulatedRelease { recipients, .. }
+            | Effect::SimulatedNotify { recipients, .. }
+            | Effect::SafetyNotice { recipients, .. }
+            | Effect::GrantAccess { recipients, .. }
+            | Effect::TransferOwnership { recipients, .. } => recipients,
+            Effect::SimulatedPublish { .. } | Effect::ChangeState { .. } => &[],
+        }
+    }
+
+    /// The resource a delegation or state change acts on.
+    pub fn resource(&self) -> Option<&str> {
+        match self {
+            Effect::GrantAccess { resource, .. }
+            | Effect::TransferOwnership { resource, .. }
+            | Effect::ChangeState { resource, .. } => Some(resource),
+            _ => None,
+        }
+    }
+
+    /// The purpose the plan states for a delegation or state change.
+    pub fn purpose(&self) -> Option<&str> {
+        match self {
+            Effect::GrantAccess { purpose, .. }
+            | Effect::TransferOwnership { purpose, .. }
+            | Effect::ChangeState { purpose, .. } => Some(purpose),
+            _ => None,
+        }
+    }
+
+    /// The kind of the intent it yields (`gf_engine::eval::Intent::kind`), and of the capability a
+    /// connector declares to execute it.
+    pub fn intent_kind(&self) -> &'static str {
+        match self {
+            Effect::SimulatedRelease { .. } => "simulated_release",
+            Effect::SimulatedNotify { .. } => "simulated_notify",
+            Effect::SimulatedPublish { .. } => "simulated_publish",
+            Effect::SafetyNotice { .. } => "simulated_safety_notice",
+            Effect::GrantAccess { .. } => "simulated_grant_access",
+            Effect::TransferOwnership { .. } => "simulated_transfer_ownership",
+            Effect::ChangeState { .. } => "simulated_state_change",
         }
     }
 }
@@ -510,5 +634,77 @@ impl Plan {
         self.nodes
             .iter()
             .find(|n| matches!(n.spec, NodeSpec::Schedule { .. }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// What every effect says of itself, run in this crate: callers in other crates may inline
+    /// these small functions, so only a test here shows that their own lines run.
+    #[test]
+    fn every_effect_says_its_class_reversibility_recipients_and_kind() {
+        let to = || vec!["r".to_string()];
+        let (resource, purpose) = ("res".to_string(), "p".to_string());
+        let all = [
+            Effect::SimulatedRelease {
+                document: "d".into(),
+                recipients: to(),
+            },
+            Effect::SimulatedNotify {
+                recipients: to(),
+                message: "m".into(),
+            },
+            Effect::SimulatedPublish {
+                document: "d".into(),
+            },
+            Effect::SafetyNotice {
+                recipients: to(),
+                reason: NoticeReason::ContactLost,
+            },
+            Effect::GrantAccess {
+                resource: resource.clone(),
+                recipients: to(),
+                access: Access::Read,
+                purpose: purpose.clone(),
+            },
+            Effect::TransferOwnership {
+                resource: resource.clone(),
+                recipients: to(),
+                purpose: purpose.clone(),
+            },
+            Effect::ChangeState {
+                resource,
+                change: StateChange::MakePublic,
+                purpose,
+            },
+        ];
+        let said: Vec<_> = all
+            .iter()
+            .map(|e| {
+                (
+                    e.class().letter(),
+                    e.reversibility(),
+                    e.recipients().len(),
+                    e.resource().is_some(),
+                    e.purpose().is_some(),
+                    e.intent_kind(),
+                )
+            })
+            .collect();
+        use Reversibility::{Irreversible as I, Revocable as R};
+        assert_eq!(
+            said,
+            [
+                ('c', I, 1, false, false, "simulated_release"),
+                ('c', I, 1, false, false, "simulated_notify"),
+                ('d', I, 0, false, false, "simulated_publish"),
+                ('a', I, 1, false, false, "simulated_safety_notice"),
+                ('c', R, 1, true, true, "simulated_grant_access"),
+                ('c', I, 1, true, true, "simulated_transfer_ownership"),
+                ('d', I, 0, true, true, "simulated_state_change"),
+            ]
+        );
     }
 }

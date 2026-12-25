@@ -10,6 +10,7 @@ import GrandFinale.Run
 import GrandFinale.Adapters
 import GrandFinale.Extensions
 import GrandFinale.Modules
+import GrandFinale.Effects
 import GrandFinale.Checks
 import GrandFinale.Invariants
 import GrandFinale.Witnesses

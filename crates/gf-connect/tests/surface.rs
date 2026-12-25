@@ -15,7 +15,35 @@ fn the_list_holds_every_connector_with_its_state() {
     let all = l["connectors"].as_array().unwrap();
     assert_eq!(
         (l["built"].as_u64(), l["total"].as_u64(), all.len()),
-        (Some(31), Some(60), 60)
+        (Some(38), Some(60), 60)
+    );
+    // The code and secrets connectors of I0302 are built and say they are not operational.
+    let waiting: Vec<&str> = all
+        .iter()
+        .filter(|c| c["operational"] == false)
+        .map(|c| c["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        waiting,
+        [
+            "repository-visibility",
+            "repository-succession",
+            "collaborator-access",
+            "domain-dns-handover",
+            "api-token-handover",
+            "ssh-key-handover",
+            "password-manager-emergency-access"
+        ]
+    );
+    let d = describe("predani-api-tokenu").unwrap();
+    assert_eq!(
+        (&d["state"], &d["operational"], &d["awaits"], &d["runtimes"]),
+        (
+            &json!("built"),
+            &json!(false),
+            &json!(["signed-bindings"]),
+            &json!(["simulator"])
+        )
     );
     let built = all.iter().find(|c| c["id"] == "email-check-in").unwrap();
     assert_eq!(
@@ -91,4 +119,85 @@ fn a_binding_is_judged_as_the_gateway_would() {
         (v["ok"].as_bool(), v["error"]["why"].as_str()),
         (Some(false), Some("the plan is not valid"))
     );
+}
+
+/// `operational` is derived from the descriptor, never typed per connector: a built connector
+/// without a host runtime, or one whose safety still waits for signed bindings, never reads as
+/// operational, on any surface.
+#[test]
+fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
+    use gf_connect::descriptor::{Await, Descriptor, Runtime};
+    use gf_connect::registry::{find, Connector, ALL};
+    let Some(Connector::Built {
+        descriptor: email,
+        adapter,
+    }) = find("email-message")
+    else {
+        panic!("email-message is built");
+    };
+    let probe = |runtimes: &'static [Runtime], awaits: &'static [Await]| Connector::Built {
+        descriptor: Descriptor {
+            runtimes,
+            awaits,
+            ..*email
+        },
+        adapter: *adapter,
+    };
+    // The same connector, moved to the simulator only or made to wait: no longer operational.
+    let said = |c: &Connector| {
+        (
+            c.descriptor().operational(),
+            c.status()["operational"].clone(),
+        )
+    };
+    assert_eq!(said(&probe(&[Runtime::Host], &[])), (true, json!(true)));
+    for (runtimes, awaits) in [
+        (&[Runtime::Simulator][..], &[][..]),
+        (&[][..], &[][..]),
+        (&[Runtime::Host][..], &[Await::SignedBindings][..]),
+        (
+            &[Runtime::Simulator, Runtime::Host][..],
+            &[Await::SignedBindings][..],
+        ),
+    ] {
+        assert_eq!(
+            said(&probe(runtimes, awaits)),
+            (false, json!(false)),
+            "{runtimes:?} {awaits:?}"
+        );
+    }
+    // Every built connector of the registry says whether it is operational, as a boolean, in the
+    // list, in its description and in its status; one that cannot run on a host says false.
+    let l = list();
+    let entry = |id: &str| {
+        l["connectors"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["id"] == id)
+            .unwrap()
+            .clone()
+    };
+    let email = entry("email-message");
+    assert_eq!(
+        (&email["operational"], &email["awaits"]),
+        (&json!(true), &json!([]))
+    );
+    for c in ALL {
+        let Connector::Built { descriptor: d, .. } = c else {
+            continue;
+        };
+        let claims = |v: &serde_json::Value| {
+            v["operational"]
+                .as_bool()
+                .unwrap_or_else(|| panic!("{}: operational is not a boolean in {v}", d.id))
+        };
+        let reads = (
+            claims(&entry(d.id)),
+            claims(&describe(d.id).unwrap()),
+            claims(&c.status()),
+        );
+        let host = d.runtimes.contains(&Runtime::Host) && d.awaits.is_empty();
+        assert_eq!(reads, (host, host, host), "{}", d.id);
+    }
 }

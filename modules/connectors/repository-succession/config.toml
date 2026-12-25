@@ -1,0 +1,27 @@
+# The configuration of "Repository transfer to a successor": its settings, what its rules may refuse beyond the shared list, and
+# the cases its rules are tested with. Turned into Rust and the page's form by `cargo xtask gen`.
+
+version = 1
+uses = ["resource"]
+
+[[case]]
+name = "one resource and one successor"
+refused = []
+recipients = { "rcpt.lawyer" = "secret:lawyer-account" }
+settings = { resource = "repo.archive" }
+
+[[case]]
+name = "a resource named with a space"
+refused = ["resource_name"]
+settings = { resource = "repo archive" }
+
+[[case]]
+name = "a resource that starts with a digit"
+refused = ["resource_name"]
+settings = { resource = "1repo.archive" }
+
+[[case]]
+name = "two successors"
+refused = ["one_successor"]
+recipients = { "rcpt.editor" = "secret:editor-account", "rcpt.lawyer" = "secret:lawyer-account" }
+settings = { resource = "repo.archive" }

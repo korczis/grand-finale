@@ -155,6 +155,7 @@ path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [extra.contract]
+operational = true
 state = "built"
 text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
@@ -194,6 +195,8 @@ path = "en/connectors/detection/status/simulated/"
 channels = false
 config_version = 1
 connector = "distributed-node-observation"
+fill = 2
+operational = true
 plans = "gen/form/plans.json"
 recipients = false
 rules = """
@@ -220,6 +223,7 @@ channels_none = "This connector reads no channel of the plan."
 channels_outbound = "This connector only sends; it has no channels."
 config_version = "The configuration is for another version of the connector. Fill it in again."
 no_connector = "There is no such connector."
+one_successor = "Ownership passes to one successor. With two addresses it would be unclear who gets it."
 other_connector = "The configuration belongs to another connector."
 other_revision = "The configuration was approved for another revision of the plan."
 plan_invalid = "The plan is not valid."
@@ -230,6 +234,7 @@ recipients_inbound = "This connector only reads answers; it has no recipients."
 recipients_missing = "Choose at least one recipient."
 recipients_public = "This connector publishes to everyone; it has no recipients."
 required = "This has to be filled in."
+resource_name = "A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."
 rules_failed = "The connector's rules could not judge the configuration, so they refused it."
 same_reference = "Two settings name the same secret; each needs its own."
 schema = "The file has another format than the connector expects."
