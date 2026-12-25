@@ -1,0 +1,91 @@
+# Legal document verification: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "legal-document-verification"
+family = "detection"
+group = "people"
+role = "evidence"
+simulated_by = []
+sensitivity = "critical"
+use_cases = ["cautious-policy", "archive-handover"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["death-record-evidence", "independent-witness", "emergency-contact"]
+demo = "cautious-policy"
+slug_cs = "overeni-pravniho-dokumentu"
+slug_en = "legal-document-verification"
+
+[cs]
+name = "Ověření právního dokumentu"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+description = "Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu zpřísnit nebo být u některých účinků vyžadovány. Samy nikdy nic nepovolí."
+what = "Některé účinky jsou tak vážné, že nestačí ticho a shoda přátel. Plán může u nich vyžadovat i dokument zvenčí: plnou moc, rozhodnutí soudu, listinu o opatrovnictví. Dokument předloží člověk, kterého jsi k tomu určil, posoudí ho člověk, kterého jsi k tomu určil, a plán zapíše výsledek jako další důkaz. Dokument nikdy nic nespustí sám; jen doplní podmínky, které musí platit zároveň."
+who = "Pro plány, které předávají přístup k firmě, k majetku nebo k účtům, kde rozhoduje právní postavení člověka, ne jen to, že se neozýváš."
+valid = "Počítal by se jen dokument předložený určeným člověkem, posouzený určeným posuzovatelem a vázaný na aktuální cyklus. Výsledek posouzení je jedna podmínka vedle ostatních; plán ho může vyžadovat pro konkrétní účinek, ale nikdy ho nepovažuje za povolení."
+threats = "Dokument může být padělaný, neplatný, odvolaný nebo se může týkat jiného člověka. Posuzovatel se může splést. Proto dokument nikdy nestačí sám, rozhodnutí o něm se zapisuje se jménem posuzovatele a během ochranné lhůty vyhrává tvé podepsané odvolání. Plán nesmí z dokumentu o nezpůsobilosti vyvodit smrt, ani z pohřešování nezpůsobilost."
+permissions = [
+  "Určený člověk, který smí dokument předložit.",
+  "Určený posuzovatel s vlastním podpisovým klíčem.",
+  "Žádný přístup k úředním rejstříkům; plán je sám nekontaktuje.",
+]
+configure = [
+  "Rozhodni, u kterých účinků plán dokument vyžaduje a u kterých ne.",
+  "Urči, kdo smí dokument předložit a kdo ho posoudí.",
+  "Napiš, jaký druh dokumentu očekáváš, aby posuzovatel věděl, co hledá.",
+]
+failure = "Bez dokumentu nebo bez posouzení zůstane podmínka nesplněná a účinky, které ji vyžadují, se nestanou. Ostatní části plánu běží dál podle svých pravidel."
+timing = "Dokument lze předložit až ve chvíli, kdy plán čeká na podmínku, která ho vyžaduje. Posouzení má vlastní lhůtu; po ní platí, že podmínka splněná není."
+retention = "Návrh počítá s tím, že hostitel si zapíše otisk dokumentu, jméno posuzovatele, jeho rozhodnutí a čas. Kopii dokumentu by si nedržel; ta zůstává u lidí, kteří ji předložili."
+interacts = "Doplňuje potvrzení přátel a nezávislého svědka, nenahrazuje je. Plán může dokument vyžadovat zvlášť pro účinky, které nelze vzít zpět."
+demo = "Simulace opatrné politiky ukáže, jak plán při nejistých důkazech volí opatrnější cestu. Dokumenty sama zatím nemodeluje."
+not_built = "Nic z toho zatím neexistuje: simulace dokumenty nemodeluje, žádný posuzovací krok není postavený a plán neověřuje nic u žádného úřadu ani rejstříku. Toto je návrh."
+inputs = ["dokument předložený určeným člověkem", "podepsané rozhodnutí posuzovatele"]
+outputs = ["splněná, nebo nesplněná podmínka pro konkrétní účinek", "záznam v deníku důkazů"]
+pipeline = ["Předložený dokument", "Určený posuzovatel", "Ověření podpisu posuzovatele", "Kontrola podmínky účinku", "Pravidlo plánu"]
+story_title = "Plná moc nestačí sama"
+story = "Eva vede s bratrem malou dílnu a plán jí má po jeho dlouhém tichu předat přístup k firemním účtům. Pravidlo pro tento účinek chce shodu přátel a navíc soudní rozhodnutí o opatrovnictví. Přátelé se shodnou, ale dokument zatím není, a tak se nestane nic. Až ho Eva předloží a Lea, kterou bratr určil jako posuzovatelku, ho podepíše jako platný, začne běžet ochranná lhůta."
+
+[[cs.faq]]
+q = "Může někdo plán spustit jen tím, že předloží dokument?"
+a = "Ne. Dokument je jedna podmínka vedle ostatních. Bez ticha, shody lidí a ochranné lhůty se nic nestane, ať je dokument jakýkoli."
+
+[[cs.faq]]
+q = "Ověřuje plán dokument u úřadu?"
+a = "Ne. Dokument posuzuje člověk, kterého jsi určil, a plán zapíše jeho rozhodnutí. Padělek je proto výslovně součástí rizik, se kterými plán počítá."
+
+[en]
+name = "Legal document verification"
+title = "A legal document as a plan condition, never authorization"
+description = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
+what = "Some effects are serious enough that silence and agreement among friends are not enough. For those, the plan can require a document from outside as well: a power of attorney, a court decision, a guardianship order. A person you named presents it, a person you named reviews it, and the plan records the outcome as one more piece of evidence. A document never starts anything on its own; it only adds conditions that must hold together."
+who = "Plans that hand over access to a business, to property or to accounts, where a person's legal standing matters and not only that you have gone quiet."
+valid = "Only a document presented by the named person, reviewed by the named reviewer and bound to the current cycle would count. The review's outcome is one condition among others; the plan can require it for a specific effect, but never treats it as authorization."
+threats = "A document can be forged, invalid, revoked or about someone else. A reviewer can be wrong. That is why a document is never enough alone, the decision about it is logged with the reviewer's name, and during the hold your signed stand-down wins. The plan must never infer death from an incapacity document, nor incapacity from a missing-person report."
+permissions = [
+  "A named person who may present the document.",
+  "A named reviewer with a signing key of their own.",
+  "No access to official registers; the plan never contacts them itself.",
+]
+configure = [
+  "Decide which effects require a document and which do not.",
+  "Name who may present the document and who reviews it.",
+  "Write down what kind of document you expect, so the reviewer knows what to look for.",
+]
+failure = "Without a document or without a review, the condition stays unmet and the effects that require it do not happen. The rest of the plan carries on under its own rules."
+timing = "A document can be presented only once the plan is waiting on a condition that requires it. The review has its own deadline; after it, the condition counts as unmet."
+retention = "The design has the host record the document's fingerprint, the reviewer's name, their decision and the time. It would keep no copy of the document; that stays with the people who presented it."
+interacts = "It complements friend attestation and an independent witness, never replaces them. The plan can require it specifically for effects that cannot be undone."
+demo = "The cautious policy simulation shows how the plan takes the more cautious route when evidence is uncertain. It does not model documents yet."
+not_built = "None of this exists yet: the simulation does not model documents, no review step is built, and the plan checks nothing with any authority or register. This is a proposal."
+inputs = ["a document presented by the named person", "the reviewer's signed decision"]
+outputs = ["a met or unmet condition for a specific effect", "an entry in the evidence log"]
+pipeline = ["The presented document", "The named reviewer", "Reviewer signature check", "Effect condition check", "The plan's rule"]
+story_title = "A power of attorney is not enough alone"
+story = "Eva runs a small workshop with her brother, and after his long silence the plan is meant to hand her access to the business accounts. The rule for that effect wants friends to agree and, in addition, a court decision on guardianship. The friends agree, but there is no document yet, so nothing happens. Only when Eva presents it and Lea, whom her brother named as reviewer, signs it as valid does the hold begin."
+
+[[en.faq]]
+q = "Can someone start the plan just by presenting a document?"
+a = "No. A document is one condition among others. Without the silence, people agreeing and the hold, nothing happens, whatever the document says."
+
+[[en.faq]]
+q = "Does the plan check the document with an authority?"
+a = "No. A person you named reviews it, and the plan records their decision. A forgery is therefore explicitly part of the risks the plan accounts for."

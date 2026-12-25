@@ -1,0 +1,104 @@
+# Repository visibility change: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "repository-visibility"
+family = "release"
+group = "code"
+role = "state-change"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["self-hosters"]
+related = ["source-archive", "repository-succession", "github-release", "pages-publication"]
+demo = "confidential-bundle"
+slug_cs = "zverejneni-repozitare"
+slug_en = "repository-visibility-change"
+
+[cs]
+name = "Zveřejnění repozitáře"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+what = "Plán přepne vybraný soukromý repozitář na veřejný, třeba aby tvůj projekt mohl žít dál i bez tebe. Neudělá to hned: repozitář musí nejdřív projít kontrolou, kterou sis připravil předem, a splnit přísnější a nezávislé podmínky než soukromé předání. Samotnou změnu provede forge podle svých pravidel; plán o ni jen požádá s oprávněním, které mu dáš."
+who = "Kdokoli. Jakmile je repozitář veřejný, může ho číst, klonovat a kopírovat celý svět, i s celou historií commitů. Typicky komunita, uživatelé tvého kódu a lidé, kteří ho budou dál udržovat."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech, jejichž zdraví je prokázané, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější podmínky než pro soukromé předání, třeba víc přátel a delší zadržení. Ticho na kanálu, o jehož zdraví nic nevíme, je neznámo a plán počká."
+threats = "Zveřejnění nejde vrátit: i když repozitář hned skryješ, někdo ho mezitím mohl naklonovat, zrcadlit nebo archivovat, a pozdější smazání tyto kopie neodstraní. Největší riziko je historie: heslo nebo cizí osobní údaje ze starého commitu se zveřejní s ní, proto je kontrola před zveřejněním povinná. Někdo tě může nutit, aby se repozitář zveřejnil dřív; podepsané odvolání během zadržení vyhraje, ale proti nátlaku chrání hlavně nezávislé podmínky, které jeden člověk sám nesplní. Ukradený token se správcovským právem by stačil ke zveřejnění mimo plán, proto má mít co nejužší rozsah."
+permissions = [
+  "Token nebo aplikace s právem měnit nastavení jen u vybraných repozitářů, nic víc.",
+  "Token je zašifrovaný pro hostitele plánu; nikdy neleží v repozitáři ani na veřejné stránce.",
+  "Forge musí změnu viditelnosti na tvém účtu nebo v organizaci povolovat; pravidla organizace mají přednost.",
+]
+configure = [
+  "Vyber repozitáře, které se smí zveřejnit; ostatní nech stranou.",
+  "Projdi celou historii: žádná hesla, klíče, tokeny ani soukromá nastavení.",
+  "Odstraň nebo anonymizuj osobní údaje třetích lidí v kódu, issues i commitech.",
+  "Doplň licenci a README, aby bylo jasné, co smí ostatní s kódem dělat.",
+  "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.",
+  "V simulaci si vyzkoušej, že podepsané odvolání během zadržení efekt zastaví.",
+]
+failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Plán pak nezkouší jiný token ani jiný účet. Když kontrola historie najde tajemství nebo cizí osobní údaje, efekt se nespustí a čeká na novou schválenou verzi plánu."
+timing = "Po přepnutí je repozitář veřejný okamžitě a vyhledávače ani archivy už nikdo nezastaví. Plán dál nic nedělá: vydání, stránky nebo předání správy jsou samostatné efekty s vlastními pravidly."
+retention = "Do neměnného deníku efektů se zapíše, o který repozitář šlo, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
+interacts = "Obvykle jde spolu s předáním repozitáře nástupci, s posledním vydáním a se zveřejněním stránek. Každý z nich má vlastní pravidlo. Zveřejnění by mělo přijít až po soukromém předání, nikdy jako první krok."
+demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: když během zadržení dorazí tvoje podepsané odvolání, efekt se nespustí. Samotnou změnu viditelnosti simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace změnu viditelnosti nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nezveřejní. Automatická kontrola historie na tajemství a osobní údaje také ještě není postavená."
+inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů povolených ke zveřejnění", "výsledek kontroly historie"]
+outputs = ["žádost o změnu viditelnosti u forge", "záznam v deníku efektů s odpovědí forge"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola historie", "Změna viditelnosti", "Záznam výsledku"]
+payload = ["změna viditelnosti vybraného repozitáře ze soukromého na veřejný", "celý obsah a celá historie commitů ve stavu, v jakém je"]
+visibility_note = "Veřejné pro kohokoli. Jakmile je repozitář venku, kopie existují i mimo tvůj účet a pozdější skrytí je neodstraní."
+story_title = "Knihovna, která přežila autora"
+story = "Marek sám udržuje malou knihovnu, na které stojí pár desítek cizích projektů, a její repozitář je zatím soukromý. Rozhodne se, že když se přestane ozývat a přátelé to potvrdí, má se zveřejnit. Při přípravě najde v historii dva roky starý commit s testovacím heslem a e-mailem kolegyně. Obojí z historie odstraní dřív, než repozitář do plánu přidá. Pro tento efekt si pak nastaví tři přátele místo dvou a týden zadržení."
+
+[[cs.faq]]
+q = "Můžu repozitář později zase skrýt?"
+a = "Přepnout ho zpátky můžeš, ale zveřejnění tím nevrátíš. Kdo si ho mezitím naklonoval nebo archivoval, kopii má dál. Proto se zveřejnění chrání přísněji než soukromé předání."
+
+[[cs.faq]]
+q = "Proč nestačí stejné podmínky jako pro předání nástupci?"
+a = "Soukromé předání jde lidem, které sis vybral, zveřejnění jde všem. Chyba v soukromém předání má malý dosah, chyba ve zveřejnění je trvalá. Přísnější a nezávislé podmínky snižují riziko, že efekt spustí omyl nebo nátlak."
+
+[en]
+name = "Repository visibility change"
+title = "Making a private repository public if you go silent"
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the repository first passes a review you prepared in advance and meets stricter, independent conditions than a private delivery. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
+who = "Anyone. Once the repository is public, the whole world can read, clone and copy it, with its entire commit history. Typically the community, the people who use your code and whoever maintains it next."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publishing stricter conditions than a private delivery, such as more friends and a longer hold. Silence on a channel whose health is not known is unknown, and the plan waits."
+threats = "Going public cannot be undone: even if you hide the repository again at once, someone may already have cloned, mirrored or archived it, and a later deletion does not remove those copies. The biggest risk is the history: a password or someone else's personal data in an old commit goes public with it, which is why the review before publishing is mandatory. Someone may pressure you to make it public early; a signed stand-down during the hold wins, but what really protects against coercion is independent conditions that one person cannot meet alone. A stolen admin token would be enough to publish outside the plan, so its scope is kept as narrow as possible."
+permissions = [
+  "A token or app allowed to change settings of the chosen repositories only, nothing more.",
+  "The token is encrypted for the plan's host; it never sits in a repository or on a public page.",
+  "The forge must allow visibility changes on your account or organisation; the organisation's rules come first.",
+]
+configure = [
+  "Pick the repositories that may go public; leave the rest out.",
+  "Review the whole history: no passwords, keys, tokens or private configuration.",
+  "Remove or anonymise third parties' personal data in code, issues and commits.",
+  "Add a licence and a README so others know what they may do with the code.",
+  "Give this effect a stricter quorum and a longer hold than a private delivery.",
+  "Check in the simulation that a signed stand-down during the hold stops the effect.",
+]
+failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. The plan then tries no other token and no other account. When the history review finds a secret or third-party personal data, the effect does not start and waits for a new authorized plan revision."
+timing = "Once switched, the repository is public immediately, and nothing stops search engines or archives from that moment on. The plan does nothing more: a release, pages or a transfer of ownership are separate effects with their own rules."
+retention = "The append-only effect log records which repository, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
+interacts = "Usually paired with handing the repository to a successor, a final release and publishing its pages. Each has its own rule. Going public should come after the private handover, never as the first step."
+demo = "The confidential bundle simulation shows a rule that applies here too: when your signed stand-down arrives during the hold, the effect does not start. The simulator does not model the visibility change itself yet."
+not_built = "This connector is only proposed: the simulator does not model a visibility change and no real forge carrier exists, so nothing is made public. An automated review of the history for secrets and personal data is not built either."
+inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public", "the result of the history review"]
+outputs = ["a visibility change request to the forge", "an entry in the effect log with the forge's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and history review", "Visibility change", "Outcome record"]
+payload = ["the chosen repository's visibility changed from private to public", "its full content and full commit history as they stand"]
+visibility_note = "Public to anyone. Once the repository is out, copies exist beyond your account and hiding it later does not remove them."
+story_title = "The library that outlived its author"
+story = "Marek maintains a small library on his own that a few dozen other projects depend on, and its repository is still private. He decides that if he stops checking in and his friends confirm it, it should go public. While preparing, he finds a two-year-old commit with a test password and a colleague's email address in the history. He removes both from the history before adding the repository to the plan. For this effect he then asks for three friends instead of two and a week-long hold."
+
+[[en.faq]]
+q = "Can I hide the repository again later?"
+a = "You can switch it back, but that does not undo the publication. Anyone who cloned or archived it in the meantime keeps their copy. That is why going public is guarded more strictly than a private handover."
+
+[[en.faq]]
+q = "Why are the conditions for a successor handover not enough?"
+a = "A private handover reaches people you chose; going public reaches everyone. A mistake in a private handover has a small reach, a mistake in a publication is permanent. Stricter, independent conditions lower the chance that an error or coercion triggers it."

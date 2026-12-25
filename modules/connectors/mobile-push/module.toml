@@ -1,0 +1,93 @@
+# Phone notification: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "mobile-push"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+audiences = ["family-friends", "digital-legacy", "walking-home", "solo-travellers"]
+related = ["passkey-webauthn", "sms-check-in", "email-check-in"]
+demo = "regular-check-in"
+slug_cs = "oznameni-v-telefonu"
+slug_en = "mobile-push-check-in"
+
+[cs]
+name = "Oznámení v telefonu"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
+what = "Plán ti pošle oznámení do aplikace v telefonu. Ťukneš na něj, odemkneš ho otiskem prstu nebo obličejem a aplikace podepíše odpověď na tuto výzvu klíčem, který nikdy neopustí bezpečný čip telefonu. Pro tebe je to pár vteřin, pro plán podepsaný důkaz."
+who = "Pro ty, kdo nosí telefon pořád u sebe a chtějí co nejmenší námahu. Kdo telefon často mění nebo ho nemá u sebe, doplní ho e-mailem nebo SMS."
+valid = "Platí jen podpis klíčem zaregistrovaného telefonu nad výzvou s otiskem plánu, číslem cyklu a nonce, který hostitel přijal během okna. Že se oznámení doručilo, zobrazilo nebo že jsi aplikaci otevřel, se nepočítá: to je jen aktivita. Čas z telefonu nerozhoduje, rozhoduje čas přijetí."
+threats = "Doručení oznámení zajišťuje Apple nebo Google; vidí, že ti něco přišlo a kdy, i když obsah zůstane prázdný. Odemčený telefon v cizích rukou může odpovědět za tebe, proto aplikace žádá biometrii při každé odpovědi. Ztracený telefon znamená ztracený klíč a plán zná jen jeden tvůj klíč: měj proto druhý kanál, kde odpovíš kódem. Doručovací služby oznámení občas zdrží nebo zahodí."
+permissions = [
+  "Povolená oznámení pro aplikaci plánu.",
+  "Veřejná část klíče, který aplikace vytvoří v bezpečném čipu telefonu.",
+  "Aplikace nepotřebuje přístup k poloze, kontaktům ani fotkám.",
+]
+configure = [
+  "Nainstaluj aplikaci a spáruj ji s plánem.",
+  "Nech aplikaci vytvořit klíč a zaregistruj jeho veřejnou část.",
+  "Zapni oznámení a vyzkoušej si jednu odpověď.",
+  "Přidej záložní kanál pro případ ztráty telefonu.",
+]
+failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Klepnutí na staré oznámení po zavření okna cyklus nepotvrdí, ale platná odpověď ho ještě zastaví, dokud neskončí ochranná lhůta. Podpis cizím klíčem se odmítne."
+timing = "Oznámení obvykle dorazí během vteřin, ale telefon v úsporném režimu ho může doručit až po odemčení. Okno počítá s časem, kdy hostitel přijal podepsanou odpověď."
+retention = "Do neměnného deníku se zapíše otisk klíče telefonu, výsledek ověření podpisu a čas přijetí. O tvém telefonu se nic dalšího neukládá."
+interacts = "Dobře se doplňuje s SMS nebo e-mailem ve stejném okně. Klíč v telefonu je stejného druhu jako u přístupového klíče, takže oba mohou sdílet jedno zařízení."
+demo = "Tento kanál zatím simulace nepokrývá. Totéž pravidlo, podepsanou odpověď na čerstvou výzvu přijatou v okně, ukazuje simulace pravidelného potvrzení na simulovaném e-mailu a SMS."
+not_built = "Neexistuje aplikace, odesílání oznámení ani simulovaný kanál pro oznámení; proto je tento konektor jen navržený. Nic se zatím neposílá."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce doručená jako oznámení", "podpis výzvy klíčem z telefonu"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj telefon", "Služba oznámení", "Ověření podpisu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Ťuknutí na zastávce"
+story = "Lea čeká ráno na tramvaj, když jí na displeji naskočí výzva plánu. Ťukne na ni, telefon pozná její obličej a aplikace odešle podepsanou odpověď. Celé to trvá kratší dobu, než tramvaj přijede. Když jednou telefon zapomene v práci, oznámení zůstane nepřečtené a plán počká na její odpověď e-mailem."
+
+[[cs.faq]]
+q = "Stačí, když oznámení uvidím?"
+a = "Ne. Zobrazení nebo otevření aplikace nic nepotvrzuje. Počítá se jen podepsaná odpověď po odemčení."
+
+[[cs.faq]]
+q = "Vidí Apple nebo Google, co mi plán posílá?"
+a = "Obsah oznámení může zůstat prázdný a výzvu si aplikace stáhne sama. Doručovací služba ale vidí, že ti něco přišlo a kdy."
+
+[en]
+name = "Phone notification"
+title = "Check in from a phone notification with one tap"
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+what = "The plan sends a notification to an app on your phone. You tap it, unlock with your fingerprint or face, and the app signs the answer to this challenge with a key that never leaves the phone's secure chip. For you it takes seconds; for the plan it is signed evidence."
+who = "People who always carry their phone and want the least effort. Anyone who changes phones often or leaves it behind adds email or SMS."
+valid = "Only a signature by the registered phone's key over a challenge with the plan's fingerprint, the cycle number and a nonce, received by the host while the window was open. That the notification was delivered, displayed, or that you opened the app does not count: that is only activity. The phone's clock does not decide; the time of receipt does."
+threats = "Apple or Google deliver the notification; they see that something reached you and when, even if the content stays empty. An unlocked phone in someone else's hands could answer for you, so the app asks for biometrics on every answer. A lost phone is a lost key, and the plan knows only one key of yours: keep a second channel where you answer with a code. Notification services sometimes delay or drop messages."
+permissions = [
+  "Notifications allowed for the plan's app.",
+  "The public half of a key the app creates in the phone's secure chip.",
+  "The app needs no access to your location, contacts or photos.",
+]
+configure = [
+  "Install the app and pair it with the plan.",
+  "Let the app create a key and register its public half.",
+  "Turn on notifications and try one answer.",
+  "Add a fallback channel in case the phone is lost.",
+]
+failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes does not confirm the cycle, but a valid answer still stops it until the hold ends. A signature by another key is refused."
+timing = "A notification usually arrives within seconds, but a phone in power saving may deliver it only once unlocked. The window counts the time the host received the signed answer."
+retention = "The append-only log keeps the phone key's fingerprint, the signature check result and the time of receipt. Nothing else about your phone is stored."
+interacts = "Pairs well with SMS or email in the same window. The key in the phone is of the same kind as a passkey, so both can share one device."
+demo = "No simulation covers this channel yet. The same rule, a signed answer to a fresh challenge received within the window, is shown by the regular check-in simulation on simulated email and SMS."
+not_built = "There is no app, no notification sending and no simulated notification channel; that is why this connector is only proposed. Nothing is sent yet."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce, delivered as a notification", "a signature over the challenge by the phone's key"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your phone", "Notification service", "Signature check", "Challenge and window check", "The plan's rule"]
+story_title = "A tap at the tram stop"
+story = "Lea is waiting for the morning tram when the plan's challenge pops up on her screen. She taps it, the phone recognises her face and the app sends a signed answer. It all takes less time than the tram needs to arrive. When she once leaves her phone at work, the notification stays unread and the plan waits for her answer by email."
+
+[[en.faq]]
+q = "Is it enough that I see the notification?"
+a = "No. Seeing it or opening the app confirms nothing. Only a signed answer after unlocking counts."
+
+[[en.faq]]
+q = "Can Apple or Google see what the plan sends me?"
+a = "The notification can stay empty and the app fetches the challenge itself. The delivery service still sees that something reached you and when."

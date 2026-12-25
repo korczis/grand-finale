@@ -1,0 +1,94 @@
+# Signed Git commit: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "git-signed-commit"
+family = "detection"
+group = "crypto"
+role = "authenticator"
+simulated_by = ["channel.git.simulated", "evidence.response"]
+adapter = "channel.git.signed"
+sensitivity = "medium"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+audiences = ["self-hosters", "journalists", "maintainers-founders"]
+related = ["pgp-signed-challenge", "passkey-webauthn", "signed-webhook", "email-check-in"]
+demo = "forged-replies"
+slug_cs = "podepsany-git-commit"
+slug_en = "signed-git-commit"
+
+[cs]
+name = "Podepsaný Git commit"
+title = "Potvrzení podepsaným Git commitem"
+description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
+what = "Když ti přijde výzva, odpovíš commitem podepsaným tvým klíčem do repozitáře, který plán sleduje. Commit nese odpověď na tuto jednu výzvu. Plán z něj pozná, že jsi to byl ty, a že jsi to udělal teď, ne před měsícem."
+who = "Vývojáři, správci infrastruktury a novináři, kteří podepisují commity každý den a nechtějí další aplikaci. Kdo Git nepoužívá, sáhne radši po e-mailu nebo SMS."
+valid = "Platí jen commit, jehož podpis ověří klíč, který jsi do plánu zaregistroval předem, a jehož zpráva nese otisk plánu, číslo cyklu a čerstvou výzvu. Rozhoduje čas, kdy odpověď přijal hostitel plánu, ne datum zapsané v commitu: to si odesílatel může nastavit libovolně."
+threats = "Datum commitu lze podvrhnout, proto se nepočítá. Starý podepsaný commit lze zkopírovat; neprojde, protože odpovídá na jinou výzvu. Automat, který commituje za tebe (CI, bot), commit podepíše jiným klíčem nebo bez výzvy, takže to není tvé potvrzení. Když ti někdo ukradne podpisový klíč, může odpovídat za tebe: proto klíč patří na hardwarový token a plán může vyžadovat ještě druhé potvrzení."
+permissions = [
+  "Veřejná část tvého podpisového klíče (SSH nebo OpenPGP) zaregistrovaná v plánu.",
+  "Právo číst sledovaný repozitář; hostitel plánu nepotřebuje právo zápisu.",
+  "Soukromý klíč zůstává jen u tebe, ideálně na hardwarovém tokenu.",
+]
+configure = [
+  "V plánu vyber repozitář a větev, kam budeš odpovídat.",
+  "Zaregistruj veřejnou část klíče, kterým commity podepisuješ.",
+  "Zvol, jak často přijde výzva a jak dlouho je okno na odpověď.",
+  "Vyzkoušej si v simulaci jednu odpověď včas, jednu pozdě a jednu podvrženou.",
+]
+failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Commit, který dorazí po zavření okna, cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta."
+timing = "Okno se otevře s výzvou a zavře po lhůtě z plánu. Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením; datum v commitu nic nemění."
+retention = "Hostitel si zapíše otisk commitu, výsledek ověření podpisu a čas přijetí do neměnného deníku. Obsah repozitáře si neukládá."
+interacts = "Bývá jedním z několika kanálů téhož okna: stačí platná odpověď kterýmkoli z nich. Zdraví kanálu hlídá pozorovatel kanálů; bez něj je ticho na Gitu jen neznámý stav."
+demo = "Simulace podvržených a zopakovaných odpovědí ukáže, jak hostitel odmítne odpověď s cizím podpisem i starou odpověď na minulou výzvu, a proč cyklus zůstane otevřený."
+not_built = "Skutečné sledování forge zatím neexistuje: nosič je zaregistrovaný jako nečinný a odmítne se spustit. Simulace používá syntetické podpisy se zveřejněnými testovacími klíči."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsaný commit ve sledované větvi"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty, tvůj klíč", "Forge a repozitář", "Ověření podpisu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Commit místo hesla"
+story = "Ondra spravuje servery malé redakce a podepisuje commity každý den. Výzvu plánu dostane jako issue; odpoví commitem s krátkou zprávou, kterou mu výzva předepíše. Jednou mu kolega pro legraci zkopíruje starý podepsaný commit z minulého měsíce. Plán ho odmítne: patří k jiné výzvě. Ondrův skutečný commit o hodinu později cyklus potvrdí."
+
+[[cs.faq]]
+q = "Musí být repozitář veřejný?"
+a = "Ne. Hostitel plánu potřebuje jen právo číst. Soukromý repozitář je pro tento účel lepší, protože neprozradí, jak často se ozýváš."
+
+[[cs.faq]]
+q = "Počítá se každý můj commit?"
+a = "Ne. Běžná práce v repozitáři nic nepotvrzuje. Počítá se jen commit, který odpovídá na aktuální výzvu a je podepsaný zaregistrovaným klíčem."
+
+[en]
+name = "Signed Git commit"
+title = "Checking in with a signed Git commit"
+description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
+what = "When a challenge arrives, you answer with a commit signed by your key in a repository the plan watches. The commit carries the answer to this one challenge. The plan learns that it was you, and that you did it now, not a month ago."
+who = "Developers, infrastructure owners and journalists who sign commits every day and do not want another app. Anyone who does not use Git is better served by email or SMS."
+valid = "Only a commit whose signature verifies against a key you registered in the plan beforehand, and whose message carries the plan's fingerprint, the cycle number and the fresh challenge. What counts is when the plan's host received the reply, not the date written in the commit: a sender can set that to anything."
+threats = "A commit date can be forged, so it does not count. An old signed commit can be copied; it fails because it answers another challenge. An automation that commits for you (CI, a bot) signs with another key or without the challenge, so it is not your confirmation. Someone who steals your signing key can answer for you: keep the key on a hardware token, and the plan can require a second confirmation."
+permissions = [
+  "The public half of your signing key (SSH or OpenPGP), registered in the plan.",
+  "Read access to the watched repository; the plan's host needs no write access.",
+  "The private key stays with you, ideally on a hardware token.",
+]
+configure = [
+  "Pick the repository and branch you will answer in.",
+  "Register the public half of the key you sign commits with.",
+  "Choose how often a challenge comes and how long the window for an answer stays open.",
+  "Try one timely, one late and one forged answer in the simulation.",
+]
+failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends."
+timing = "The window opens with the challenge and closes after the plan's timeout. Only a reply the host received between opening and closing belongs to it; the date in the commit changes nothing."
+retention = "The host writes the commit's hash, the signature check result and the time of receipt to an append-only log. It keeps no copy of the repository."
+interacts = "Usually one of several channels in the same window: a valid answer on any of them is enough. A channel observer watches the channel's health; without one, silence on Git is only unknown."
+demo = "The forged and replayed replies simulation shows the host refusing a reply with someone else's signature and an old reply to a past challenge, and why the cycle stays open."
+not_built = "Real forge watching does not exist yet: the carrier is registered as inert and refuses to start. The simulation uses synthetic signatures with published test keys."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a signed commit on the watched branch"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your key", "Forge and repository", "Signature check", "Challenge and window check", "The plan's rule"]
+story_title = "A commit instead of a password"
+story = "Ondra runs the servers of a small newsroom and signs commits every day. The plan's challenge reaches him as an issue; he answers with a commit carrying the short message the challenge asks for. One day a colleague, as a joke, copies an old signed commit from last month. The plan refuses it: it belongs to another challenge. Ondra's real commit an hour later confirms the cycle."
+
+[[en.faq]]
+q = "Does the repository have to be public?"
+a = "No. The plan's host needs read access only. A private repository suits this better, because it does not reveal how often you check in."
+
+[[en.faq]]
+q = "Does every commit of mine count?"
+a = "No. Ordinary work in the repository confirms nothing. Only a commit that answers the current challenge and is signed by a registered key counts."

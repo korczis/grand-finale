@@ -70,7 +70,7 @@ slug_cs = "nastavit-plan"
 slug_en = "set-up-the-plan"
 cs = "Nastavit plán"
 en = "Set up the plan"
-items = ["visual-editor", "regular-challenges", "trusted-contacts"]
+items = ["visual-editor", "regular-challenges", "trusted-contacts", "connector-settings"]
 
 [[task]]
 section = "features"
@@ -471,6 +471,7 @@ simulator = "recovery-after-outage"
 rhai-policies = "cautious-policy"
 visual-editor = "cautious-policy"
 self-hosting = "no-node-agreement"
+connector-settings = "regular-check-in"
 email-check-in = "regular-check-in"
 sms-check-in = "regular-check-in"
 encrypted-archive = "archive-handover"

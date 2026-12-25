@@ -649,7 +649,7 @@ cd grand-finale
 cargo test --workspace --locked
 cargo run -p gf-cli -- check fixtures/scenarios
 cargo xtask gen --check
-python3 formal/threats.py --check
+cargo xtask formal
 ```
 
 Důkazy sestaví `lake build` ve složce {{repo:formal/GrandFinale|formal/GrandFinale}}. Bez instalace stačí otevřít kteroukoli {{page:simulate|simulaci}} a nechat prohlížeč porovnat otisk.
@@ -665,7 +665,7 @@ cd grand-finale
 cargo test --workspace --locked
 cargo run -p gf-cli -- check fixtures/scenarios
 cargo xtask gen --check
-python3 formal/threats.py --check
+cargo xtask formal
 ```
 
 The proofs build with `lake build` in {{repo:formal/GrandFinale|formal/GrandFinale}}. Without installing anything, open any {{page:simulate|simulation}} and let the browser compare the digest.

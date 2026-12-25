@@ -91,6 +91,13 @@ path = "en/features/self-hosting/"
 status = "proposed"
 title = "Self-hosted independent nodes"
 
+[[extra.arch_features]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+id = "connector-settings"
+path = "en/features/service-settings/"
+status = "implemented"
+title = "Service settings"
+
 [[extra.arch_more]]
 description = "What you declare, what is inferred and what the runtime enforces"
 path = "en/architecture/plan-model/"
@@ -198,6 +205,11 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
@@ -206,11 +218,6 @@ title = "Deliberate confirmation"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
 +++
 The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomness or I/O. The CLI and the browser call the same code; the browser through one entry point `gf_call(json) -> json` over a raw C ABI (the AlgoGlyph pattern, no wasm-bindgen). Tests compare the decision-trace digest of both paths.
 

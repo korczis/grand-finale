@@ -1,0 +1,89 @@
+# Scheduled heartbeat: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "scheduled-heartbeat"
+family = "detection"
+group = "observation"
+role = "evidence"
+simulated_by = ["evidence.activity"]
+sensitivity = "low"
+use_cases = ["activity-not-proof", "regular-check-in"]
+audiences = ["self-hosters", "researchers"]
+related = ["event-webhook", "monitoring-window-observer", "provider-health-observer"]
+demo = "activity-not-proof"
+slug_cs = "pravidelny-heartbeat"
+slug_en = "scheduled-heartbeat"
+
+[cs]
+name = "Pravidelný heartbeat"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
+what = "Heartbeat je pravidelný signál od zařízení nebo skriptu: telefon, server nebo plánovaná úloha se ozve každou hodinu. Je to lákavé, protože nevyžaduje žádnou práci. Právě proto to není potvrzení. Plán heartbeat zapíše jako automatickou činnost, ukáže ho v časové ose a cyklus potvrdí jen tvá podepsaná odpověď."
+who = "Pro každého, kdo by si přál, aby se plán potvrzoval sám. Tento konektor existuje hlavně proto, aby bylo vidět, proč to nejde, a co heartbeat naopak říct umí."
+valid = "Heartbeat se zapíše jako činnost, pokud přijde od zaregistrovaného zdroje. Rozhoduje čas přijetí na hostiteli. Za potvrzení cyklu se nepočítá nikdy, ani když přijde přesně v okně."
+threats = "Automat běží dál, když jsi nemocný, zadržený nebo se ozvat nemůžeš; heartbeat by v tu chvíli lhal. Kdo ti vezme telefon, heartbeat nezastaví. Kdo zná formát, může heartbeat napodobit. Plán, který by heartbeat bral jako potvrzení, by v nejhorší chvíli mlčel, nebo by ho šlo udržet v chodu bez tebe."
+permissions = [
+  "Zaregistrovaný zdroj heartbeatu (zařízení nebo úloha).",
+  "Žádný přístup k tvým účtům ani zprávám.",
+]
+configure = [
+  "Zaregistruj zařízení nebo úlohu, která se má ozývat.",
+  "Rozhodni, jestli má heartbeat sloužit jako zpráva o zdraví zařízení, nebo jen jako záznam v deníku.",
+  "Nastav vedle něj skutečnou výzvu s podepsanou odpovědí.",
+]
+failure = "Když heartbeat zmizí, plán z toho nevyvozuje nic o tobě; zařízení se mohlo vybít nebo ztratit síť. Zapíše výpadek a dál čeká na tvou odpověď."
+timing = "Heartbeat chodí ve vlastním rytmu, nezávisle na oknech výzev. Plán ho řadí podle času přijetí."
+retention = "Hostitel zapíše zdroj a čas přijetí do neměnného deníku. Nic dalšího heartbeat nenese."
+interacts = "Může doplnit pozorovatele okna jako důkaz, že zařízení na tvé straně žije. Tvé potvrzení nenahradí nikdy; to dělá odpověď na výzvu některým z kanálů."
+demo = "Simulace „činnost není důkaz“ ukáže commit, naplánovaný příspěvek a transakci, které plán zapíše a nic jimi nepotvrdí. S heartbeatem by naložil stejně."
+not_built = "Skutečný příjem heartbeatu ze zařízení zatím neexistuje. Simulace modeluje automatickou činnost jako druh důkazu, který plán odmítne jako potvrzení."
+inputs = ["pravidelný signál od zaregistrovaného zařízení nebo úlohy"]
+outputs = ["záznam činnosti v deníku, nikdy potvrzení"]
+pipeline = ["Zařízení nebo úloha", "Doručení signálu", "Kontrola zdroje", "Zápis jako činnost", "Pravidlo plánu"]
+story_title = "Telefon v šuplíku"
+story = "Lea si nastaví, aby se její telefon ozýval plánu každou hodinu. Pak ho zapomene v šuplíku a odjede na tři týdny bez něj. Telefon se ozývá dál a plán každou zprávu zapíše. Výzvy ale zůstanou bez odpovědi a plán se zeptá Leiných přátel. Kdyby heartbeat potvrzoval, plán by tři týdny tvrdil, že je Lea v pořádku, a nevěděl by nic."
+
+[[cs.faq]]
+q = "Nešlo by heartbeat počítat aspoň napůl?"
+a = "Ne. Buď jsi rozhodl ty, nebo ne. Heartbeat může ukázat, že zařízení žije, ale ne, že jsi tu ty."
+
+[[cs.faq]]
+q = "K čemu je tedy dobrý?"
+a = "Odliší rozbitý telefon od mlčení. Když heartbeat chodí a ty neodpovídáš, víš, že zařízení funguje a ticho má jiný důvod."
+
+[en]
+name = "Scheduled heartbeat"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+what = "A heartbeat is a regular signal from a device or script: a phone, a server or a scheduled job pings every hour. It is tempting because it takes no effort. That is exactly why it is not confirmation. The plan records a heartbeat as automated activity, shows it on the timeline, and only your signed answer confirms the cycle."
+who = "Anyone who wishes the plan would confirm itself. This connector exists mostly to show why that cannot work, and what a heartbeat can tell you instead."
+valid = "A heartbeat is recorded as activity when it comes from a registered source. The host's time of receipt counts. It never confirms a cycle, not even when it arrives right inside the window."
+threats = "Automation keeps running when you are ill, detained or unable to answer; at that moment a heartbeat would lie. Someone who takes your phone does not stop its heartbeat. Someone who knows the format can imitate it. A plan that took a heartbeat as confirmation would stay silent at the worst moment, or could be kept running without you."
+permissions = [
+  "A registered heartbeat source (a device or a job).",
+  "No access to your accounts or messages.",
+]
+configure = [
+  "Register the device or job that should ping.",
+  "Decide whether the heartbeat serves as a device health report or only as a log entry.",
+  "Set up a real challenge with a signed answer beside it.",
+]
+failure = "When the heartbeat disappears, the plan concludes nothing about you; the device may have run out of battery or lost the network. It records the gap and keeps waiting for your answer."
+timing = "A heartbeat keeps its own rhythm, independent of challenge windows. The plan orders it by the time of receipt."
+retention = "The host writes the source and time of receipt to an append-only log. A heartbeat carries nothing else."
+interacts = "It can complement the window observer as evidence that a device on your side is alive. It never replaces your confirmation; an answer to a challenge on one of the channels does that."
+demo = "The activity-is-not-proof simulation shows a commit, a scheduled post and a transaction being recorded and confirming nothing. A heartbeat would be treated the same way."
+not_built = "Real reception of a heartbeat from a device does not exist yet. The simulation models automated activity as a kind of evidence that the plan refuses as confirmation."
+inputs = ["a regular signal from a registered device or job"]
+outputs = ["an activity entry in the log, never a confirmation"]
+pipeline = ["Device or job", "Signal delivery", "Source check", "Recorded as activity", "The plan's rule"]
+story_title = "A phone in a drawer"
+story = "Lea sets her phone to ping the plan every hour. Then she leaves it in a drawer and goes away for three weeks without it. The phone keeps pinging and the plan records every ping. The challenges, though, go unanswered, and the plan asks Lea's friends. Had the heartbeat counted, the plan would have claimed for three weeks that Lea was fine, while knowing nothing."
+
+[[en.faq]]
+q = "Could a heartbeat count at least halfway?"
+a = "No. Either you decided, or you did not. A heartbeat can show that a device is alive, not that you are there."
+
+[[en.faq]]
+q = "Then what is it good for?"
+a = "It tells a broken phone from silence. When the heartbeat keeps coming and you do not answer, you know the device works and the silence has another cause."

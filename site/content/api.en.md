@@ -90,7 +90,7 @@ file = "api/v1/en/scenarios/automated-activity.json"
 title = "Only automation is active"
 
 [[extra.kinds]]
-count = 10
+count = 11
 id = "features"
 index = "api/v1/en/features/index.json"
 name = "Features"
@@ -138,7 +138,7 @@ file = "api/v1/en/connectors/email-check-in.json"
 title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.kinds]]
-count = 6
+count = 7
 id = "lessons"
 index = "api/v1/en/lessons/index.json"
 name = "Lessons"

@@ -1,0 +1,89 @@
+# Check-in window observer: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "monitoring-window-observer"
+family = "detection"
+group = "observation"
+role = "observer"
+simulated_by = ["evidence.channel_health", "node.window"]
+sensitivity = "low"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+audiences = ["self-hosters", "journalists", "conflict-zones"]
+related = ["provider-health-observer", "scheduled-heartbeat", "distributed-node-observation"]
+demo = "late-reply"
+slug_cs = "pozorovatel-okna"
+slug_en = "check-in-window-observer"
+
+[cs]
+name = "Pozorovatel okna"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
+what = "Každá výzva otevře okno, ve kterém můžeš odpovědět. Pozorovatel okna hlídá, kdy se otevřelo a kdy zavřelo, co v něm přišlo a jestli byly kanály po celou dobu prokazatelně zdravé. Z toho plyne jeden ze tří výsledků: potvrzeno, zmeškáno, nebo neznámo. Zmeškáno je jen ticho na kanálech, které po celé okno fungovaly; všechno ostatní je neznámo a plán počká."
+who = "Pro každého, kdo nechce, aby výpadek pošty nebo sítě vypadal jako jeho mlčení. Zvlášť pro lidi s nespolehlivým připojením: novináře na cestách, lidi v oblastech konfliktu."
+valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření okno už nepotvrdí, ale platná ještě zastaví cyklus, dokud neskončí ochranná lhůta."
+threats = "Čas v odpovědi si odesílatel může nastavit, proto rozhoduje jen čas přijetí. Kdo by chtěl tvé ticho uspěchat, mohl by zablokovat kanál; proto ticho na kanálu bez ověřeného zdraví znamená neznámo, ne zmeškání. Pozdní odpověď není podvrh: okno nepotvrdí, ale cyklus zastaví."
+permissions = [
+  "Přístup ke zprávám o zdraví kanálů, které výzva používá.",
+  "Žádný přístup k obsahu tvých zpráv.",
+]
+configure = [
+  "Zvol délku okna tak, aby ses do něj vešel i ve špatném týdnu.",
+  "Rozhodni, kterými kanály výzva přijde a kdo hlídá jejich zdraví.",
+  "Vyzkoušej v simulaci odpověď včas, odpověď pozdě a výpadek kanálu.",
+]
+failure = "Když zprávy o zdraví kanálu chybějí nebo ukazují výpadek, okno skončí jako neznámo a plán se zastaví. Nikdy z toho neudělá zmeškání."
+timing = "Okno se otevře s výzvou a zavře po lhůtě z plánu. Pozorovatel rozhoduje až po zavření, podle všeho, co hostitel do té doby přijal."
+retention = "Hostitel zapíše otevření, zavření, výsledek okna a důvod (která odpověď, který výpadek) do neměnného deníku."
+interacts = "Opírá se o pozorovatele zdraví poskytovatele. Jeho výsledek rozhoduje, jestli se plán vůbec obrátí na přátele: jen zmeškání vede dál, neznámo zastaví."
+demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá den po zavření okna cyklus nepotvrdí, ale zastaví: přátelé už byli osloveni, a přesto se nic nepředá."
+not_built = "Pozorovatel je v simulaci hotový: okno a zdraví kanálu jsou modelované. Skutečné kanály, jejichž zdraví by hlídal, zatím neexistují."
+inputs = ["otevření a zavření okna", "odpovědi přijaté hostitelem", "zprávy o zdraví kanálů"]
+outputs = ["výsledek okna: potvrzeno, zmeškáno, nebo neznámo", "záznam v deníku důkazů"]
+pipeline = ["Výzva a okno", "Kanály a jejich zdraví", "Časy přijetí", "Rozhodnutí o výsledku okna", "Pravidlo plánu"]
+story_title = "Minuta po půlnoci"
+story = "Tomáš má okno do půlnoci a odpoví v 0:01, protože mu ujel vlak. Pozorovatel okna ho uzavřel o půlnoci jako zmeškané a plán se obrátil na Tomášovy přátele. Podpis v odpovědi sedí, výzva taky, jen čas ne. Okno už to nezmění, ale platná odpověď cyklus zastaví a přátelé nemusí nic podepisovat."
+
+[[cs.faq]]
+q = "Proč pozdní odpověď okno nepotvrdí, když je zjevně moje?"
+a = "Protože okno je jediné pravidlo, které nelze ohýbat podle situace. Pozdní odpověď ale není zbytečná: když je platná, zastaví cyklus, dokud neskončí ochranná lhůta."
+
+[[cs.faq]]
+q = "Co když mi spadne e-mail přesně v době okna?"
+a = "Pokud byl výpadek zaznamenaný, okno skončí jako neznámo a plán počká. Tvé ticho se nezapočítá."
+
+[en]
+name = "Check-in window observer"
+title = "A window observer: when silence is a miss, and when it is unknown"
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+what = "Every challenge opens a window in which you can answer. The window observer watches when it opened and closed, what arrived in it, and whether the channels were provably healthy throughout. That gives one of three outcomes: confirmed, missed or unknown. Missed is only silence on channels that worked for the whole window; everything else is unknown, and the plan waits."
+who = "Anyone who does not want a mail or network outage to look like their silence. Especially people with unreliable connections: journalists on the road, people in conflict zones."
+valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing no longer confirms the window, but a valid one still stops the cycle until the hold ends."
+threats = "A sender can set the time in an answer, so only the time of receipt counts. Someone who wanted to hurry your silence along could block a channel; that is why silence on a channel without verified health is unknown, not a miss. A late answer is not a forgery: it does not confirm the window, but it stops the cycle."
+permissions = [
+  "Access to health reports for the channels the challenge uses.",
+  "No access to the content of your messages.",
+]
+configure = [
+  "Pick a window length you can meet even in a bad week.",
+  "Decide which channels the challenge uses and who watches their health.",
+  "Try a timely answer, a late answer and a channel outage in the simulation.",
+]
+failure = "When channel health reports are missing or show an outage, the window ends as unknown and the plan stops. It never turns that into a miss."
+timing = "The window opens with the challenge and closes after the plan's timeout. The observer decides only after closing, from everything the host received by then."
+retention = "The host writes the opening, the closing, the window's outcome and its reason (which answer, which outage) to an append-only log."
+interacts = "It relies on the provider health observer. Its outcome decides whether the plan turns to your friends at all: only a miss leads on, unknown stops."
+demo = "The late reply simulation shows an answer received a day after the window closed. It does not confirm the cycle, but it stops it: friends had already been asked, and still nothing is handed over."
+not_built = "The observer is complete in the simulation: the window and channel health are modelled. The real channels whose health it would watch do not exist yet."
+inputs = ["the window opening and closing", "answers the host received", "channel health reports"]
+outputs = ["the window's outcome: confirmed, missed or unknown", "an entry in the evidence log"]
+pipeline = ["Challenge and window", "Channels and their health", "Times of receipt", "Window outcome decision", "The plan's rule"]
+story_title = "A minute past midnight"
+story = "Tomáš's window closes at midnight and he answers at 0:01, because he missed his train. The window observer had closed it at midnight as missed, and the plan turned to Tomáš's friends. The signature fits, the challenge fits, only the time does not. The window stays missed, but a valid answer stops the cycle, and the friends need not sign anything."
+
+[[en.faq]]
+q = "Why does a late answer not confirm the window when it is clearly mine?"
+a = "Because the window is the one rule that cannot bend to circumstances. A late answer is not wasted, though: a valid one stops the cycle until the hold ends."
+
+[[en.faq]]
+q = "What if my email goes down right during the window?"
+a = "If the outage was recorded, the window ends as unknown and the plan waits. Your silence is not counted."

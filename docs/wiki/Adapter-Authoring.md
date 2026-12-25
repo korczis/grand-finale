@@ -58,6 +58,13 @@ labels of `project.honest-status`, a `synthetic` adapter is simulated, and an `i
 `construct(id)` returns the entry only for a synthetic adapter; for any other it fails with
 "adapter '<id>' is <status>: it cannot run in this release".
 
+## A connector's own folder
+
+What a connector is, what can be set in it and what its rules refuse stands in
+`modules/connectors/<id>/`, not beside the adapter's code. An adapter in `crates/gf-connect` takes
+its settings from the constants generated there. How to add or build one is in that folder's
+README.
+
 ## Capabilities: how a plan meets the registry
 
 The validator infers the capabilities a plan needs from its nodes and channels

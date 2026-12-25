@@ -1,0 +1,102 @@
+# Repository transfer to a successor: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "repository-succession"
+family = "release"
+group = "code"
+role = "state-change"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+audiences = ["self-hosters", "maintainers-founders"]
+related = ["collaborator-access", "source-archive", "repository-visibility", "domain-dns-handover"]
+demo = "archive-handover"
+slug_cs = "predani-repozitare-nastupci"
+slug_en = "repository-transfer-to-successor"
+
+[cs]
+name = "Předání repozitáře nástupci"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
+what = "Plán požádá forge, aby vybrané repozitáře převedla na člověka nebo organizaci, kterou jsi určil předem. Vlastnictví, issues a nastavení pak spravuje nástupce. Plán neslibuje nic, co forge nedovolí: převod se řídí jejími pravidly, nástupce ho musí přijmout a forge může mít vlastní nastavení nástupce účtu, které má přednost."
+who = "Jeden nástupce, kterého jsi jmenoval: kolega, spoluautor projektu nebo organizace. Viditelnost repozitáře se převodem nemění; soukromý zůstane soukromý."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Převod je stav, který vrátit nemůžeš, proto pro něj nastav přísnější podmínky než pro pouhé upozornění."
+threats = "Převod je v důsledku nevratný: zpátky ho může vrátit jen nový vlastník. Když se jako nástupce zaregistruje podvržený účet, dostane projekt cizí člověk; proto účet nástupce ověř předem přímo s ním a plán ho drží jako pevný údaj. Kdo tě donutí ke schválení nové verze plánu, může nástupce změnit; každá revize se proto podepisuje a zapisuje. Token s právem převodu je citlivý a patří jen hostiteli plánu, zašifrovaný. Převod nic nezveřejní, ale nástupce pak může repozitář zveřejnit sám: vyber proto někoho, komu to svěříš."
+permissions = [
+  "Právo vlastníka nebo správce u vybraných repozitářů, protože převod smí zahájit jen on.",
+  "Nástupce má na forge vlastní účet a právo převod přijmout, případně vytvářet repozitáře v organizaci.",
+  "Token je zašifrovaný pro hostitele plánu a má rozsah jen na tyto repozitáře.",
+]
+configure = [
+  "Vyber repozitáře a pro každý jednoho nástupce.",
+  "Ověř účet nástupce přímo s ním, ne podle jména na profilu.",
+  "Pokud forge nabízí vlastní nastavení nástupce účtu, použij ho; plán ho jen doplní.",
+  "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.",
+  "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou.",
+]
+failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji neopakuje a nikomu o tom sám nenapíše, proto se s nástupcem domluv, že bude žádost čekat."
+timing = "Po přijetí patří repozitář nástupci. Forge obvykle přesměruje staré adresy, ale jak dlouho, rozhoduje ona. Plán už s repozitářem nic nedělá: další kroky jsou na nástupci."
+retention = "Do neměnného deníku efektů se zapíše, který repozitář, komu, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
+interacts = "Dobře se doplňuje s předáním archivu zdrojového kódu, které nástupci dá kopii i tehdy, když převod selže, a s přístupem spolupracovníka jako mírnějším prvním krokem. Zveřejnění repozitáře je samostatný efekt s vlastním pravidlem."
+demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace převod nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nepřevádí."
+inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů a ověřený účet nástupce"]
+outputs = ["žádost o převod u forge", "záznam v deníku efektů s odpovědí forge"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace převodu", "Žádost u forge a přijetí", "Záznam výsledku"]
+payload = ["vlastnictví vybraných repozitářů včetně issues a nastavení", "žádost o převod, kterou nástupce přijme podle pravidel forge"]
+visibility_note = "Jen nástupce a ti, kdo k repozitáři měli přístup už předtím. Viditelnost repozitáře se nemění."
+story_title = "Server, který převezme Jana"
+story = "Tomáš píše nástroje pro malý spolek a všechny repozitáře má na svém osobním účtu. Do plánu zapíše Janu jako nástupkyni a nejdřív si s ní účet ověří přes videohovor. Jana mu řekne, že převod musí přijmout sama a že na to forge dává jen omezený čas. Upozornění předem by potřebovalo druhý plán, a tak jí Tomáš rovnou ukáže, jak žádost o převod vypadá a kam přijde."
+
+[[cs.faq]]
+q = "Může plán převést repozitář bez souhlasu nástupce?"
+a = "Ne. Převod se řídí pravidly forge a ta obvykle vyžadují, aby ho nástupce přijal. Plán jen požádá; nic, co forge nedovolí, neslibuje."
+
+[[cs.faq]]
+q = "Co když forge má vlastní nastavení nástupce účtu?"
+a = "Použij ho. Vlastní pravidla služby jsou spolehlivější než cokoli zvenku. Plán pak může nástupce jen upozornit, že nastal čas tuto možnost využít."
+
+[en]
+name = "Repository transfer to a successor"
+title = "Transferring a repository to a successor under forge rules"
+description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
+what = "The plan asks the forge to transfer chosen repositories to a person or organisation you named in advance. Ownership, issues and settings then belong to the successor. The plan promises nothing the forge does not allow: the transfer follows its rules, the successor must accept it, and the forge may have its own account successor setting, which comes first."
+who = "One successor you named: a colleague, a co-author of the project or an organisation. The transfer does not change the repository's visibility; a private one stays private."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A transfer is a state you cannot take back, so give it stricter conditions than a mere notification."
+threats = "A transfer is irreversible in effect: only the new owner can give the repository back. If a forged account is registered as the successor, a stranger gets the project, so verify the successor's account with them directly beforehand; the plan keeps it as a fixed value. Someone who forces you to authorize a new plan revision could change the successor, which is why every revision is signed and recorded. A token allowed to transfer is sensitive and belongs to the plan's host only, encrypted. A transfer publishes nothing, but the successor may later make the repository public on their own, so choose someone you trust with that."
+permissions = [
+  "Owner or admin rights on the chosen repositories, since only they may start a transfer.",
+  "The successor has their own forge account and may accept the transfer or create repositories in the organisation.",
+  "The token is encrypted for the plan's host and scoped to these repositories only.",
+]
+configure = [
+  "Pick the repositories and one successor for each.",
+  "Verify the successor's account with them directly, not by the name on a profile.",
+  "If the forge offers its own account successor setting, use it; the plan only complements it.",
+  "Agree with the successor that they will accept, and how long the forge gives them to do so.",
+  "Try in the simulation what happens when the coordinators do not agree.",
+]
+failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it and writes to nobody about it, so agree with the successor that they will watch for the request."
+timing = "Once accepted, the repository belongs to the successor. The forge usually redirects old addresses, but for how long is its decision. The plan does nothing more with the repository: what comes next is up to the successor."
+retention = "The append-only effect log records which repository, to whom, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
+interacts = "Pairs well with the source archive handover, which gives the successor a copy even if the transfer fails, and with collaborator access as a gentler first step. Making the repository public is a separate effect with its own rule."
+demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The simulator does not model the repository transfer itself yet."
+not_built = "This connector is only proposed: the simulator does not model a transfer and no real forge carrier exists, so nothing is transferred."
+inputs = ["an authorized plan with a rule for this effect", "the list of repositories and the successor's verified account"]
+outputs = ["a transfer request to the forge", "an entry in the effect log with the forge's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Transfer authorization", "Forge request and acceptance", "Outcome record"]
+payload = ["ownership of the chosen repositories, with their issues and settings", "a transfer request the successor accepts under the forge's rules"]
+visibility_note = "Only the successor and those who already had access to the repository. Its visibility does not change."
+story_title = "Jana takes over the tools"
+story = "Tomáš writes tools for a small association and keeps every repository on his personal account. He names Jana as his successor in the plan and first verifies her account with her on a video call. Jana tells him she has to accept the transfer herself and that the forge gives her only a limited time to do it. A warning beforehand would need a second plan, so Tomáš shows her right away what a transfer request looks like and where it arrives."
+
+[[en.faq]]
+q = "Can the plan transfer a repository without the successor's consent?"
+a = "No. The transfer follows the forge's rules, which usually require the successor to accept it. The plan only asks; it promises nothing the forge does not allow."
+
+[[en.faq]]
+q = "What if the forge has its own account successor setting?"
+a = "Use it. A service's own rules are more reliable than anything from outside. The plan can then simply tell the successor that the time to use it has come."

@@ -414,3 +414,21 @@ edge = [
   { from = "b", to = "protocol", cs = "hlas", en = "vote" },
   { from = "c", to = "protocol", cs = "hlas", en = "vote" },
 ]
+
+[[diagram]]
+entity = "feature:connector-settings"
+node = [
+  { id = "folder", kind = "contract", cs = "Složka konektoru", en = "The connector's folder" },
+  { id = "form", kind = "you", cs = "Vyplníš formulář", en = "You fill in the form" },
+  { id = "shared", kind = "check", cs = "Společná kontrola", en = "The shared check" },
+  { id = "own", kind = "check", cs = "Pravidla konektoru v Rhai", en = "The connector's rules in Rhai" },
+  { id = "mend", kind = "branch", cs = "U pole stojí, co opravit", en = "The field says what to mend" },
+  { id = "copy", kind = "complete", cs = "Hotové nastavení ke zkopírování", en = "Finished settings to copy" },
+]
+edge = [
+  { from = "folder", to = "form", cs = "vytvoří", en = "makes" },
+  { from = "form", to = "shared", cs = "bez odeslání", en = "nothing sent" },
+  { from = "shared", to = "own", cs = "přidá svá odmítnutí", en = "adds its refusals" },
+  { from = "own", to = "mend", cs = "něco chybí", en = "something is missing" },
+  { from = "own", to = "copy", cs = "nic nechybí", en = "nothing is missing" },
+]

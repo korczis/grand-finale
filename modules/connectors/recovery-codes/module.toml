@@ -1,0 +1,106 @@
+# Recovery codes: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "recovery-codes"
+family = "release"
+group = "secrets"
+role = "private-delivery"
+simulated_by = []
+sensitivity = "critical"
+visibility = "recipients"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "friend-confirmation"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["password-manager-emergency-access", "credential-handover", "recovery-package"]
+demo = "friend-confirmation"
+slug_cs = "kody-pro-obnovu"
+slug_en = "recovery-codes"
+
+[cs]
+name = "Kódy pro obnovu"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
+what = "Když účet chrání druhý faktor, samotné heslo nestačí. Služby k tomu dávají jednorázové kódy pro obnovu. Plán je umí předat jmenovanému člověku, zašifrované pro něj na tvém zařízení. Lepší je ale vlastní dědický nebo obnovovací kontakt služby, pokud ho nabízí: pak se nepředává nic."
+who = "Blízký člověk, který má přístup k účtu opravdu dostat: partner, dospělé dítě, sourozenec. Má vlastní klíč, pro který se kódy šifrují."
+valid = "Jen pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Když přítel potvrdí, že s tebou mluvil, cyklus se uzavře a nic se nepředá."
+threats = "Kódy pro obnovu obcházejí druhý faktor, takže kdo je má, dostane se do účtu. Proto se šifrují pro příjemce dřív, než je cokoli uloží, a nikdy je nepiš do webového formuláře. Starý seznam kódů je bezcenný, když jsi mezitím vygeneroval nové; balíček proto obnovuj spolu s nimi. Po předání a použití si příjemce nebo služba vydá nové kódy a staré přestanou platit."
+permissions = [
+  "Veřejný klíč příjemce, ověřený osobně.",
+  "Tvé zařízení, na kterém kódy zašifruješ.",
+  "Hostitel plánu drží jen šifrovaný balíček, nikdy kódy samotné.",
+]
+configure = [
+  "Zjisti, jestli služba nemá dědický nebo obnovovací kontakt; pokud ano, nastav ho tam.",
+  "Pro ostatní účty vygeneruj čerstvé kódy a zašifruj je na svém zařízení pro příjemce.",
+  "Do plánu ulož jen šifrovaný balíček a poznamenej si, kdy kódy obnovit.",
+  "V simulaci si vyzkoušej, že potvrzení přítele cyklus uzavře a nic se nepředá.",
+]
+failure = "Bez dostatečných důkazů se nic nepředá a plán čeká. Selhané doručení dnešní verze neopakuje; skutečný nosič by směl poslat jen tytéž zašifrované kódy."
+timing = "Příjemce balíček otevře svým klíčem, přihlásí se pomocí kódu a hned si nastaví vlastní druhý faktor. Pak si vygeneruje nové kódy pro obnovu, takže staré, včetně těch v balíčku, přestanou platit."
+retention = "Deník zapíše otisk balíčku, příjemce a čas. Kódy samotné v deníku ani v plánu nejsou."
+interacts = "Obvykle jde spolu s předáním hesla do jednoho balíčku pro obnovu. Kde existuje nouzový přístup správce hesel nebo dědický kontakt služby, má přednost."
+demo = "Simulace, ve které přítel potvrdí kontakt, ukáže, že se cyklus uzavře a žádné kódy se nepředají."
+not_built = "Šifrování na tvém zařízení ani doručení zatím neexistují a simulace tento kanál nemodeluje. Ukázka nikdy nežádá žádné skutečné kódy."
+inputs = ["šifrovaný balíček s kódy pro obnovu pro jmenovaného příjemce", "rozhodnutí plánu"]
+outputs = ["doručený šifrovaný balíček", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení šifrovaných kódů", "Záznam výsledku"]
+payload = [
+  "Jednorázové kódy pro obnovu nebo záložní klíče k vyjmenovaným účtům, šifrované pro příjemce.",
+  "Návod, jak kód použít a jak si potom vydat nové.",
+]
+visibility_note = "Jen jmenovaný příjemce. Veřejný web, repozitář ani ukázka kódy nikdy nedrží."
+story_title = "Kódy, které nebyly potřeba"
+story = "Eva má hlavní e-mail chráněný druhým faktorem a kódy pro obnovu zašifrované pro manžela Tomáše. Jednou zmešká dva cykly, protože je s dětmi u babičky bez telefonu. Její kamarádka Lea plánu podepsaně potvrdí, že s Evou včera mluvila. Cyklus se uzavře, Tomáš nic nedostane a Evě se po návratu nic nezměnilo."
+
+[[cs.faq]]
+q = "Nestačilo by kódy vytisknout a dát do obálky?"
+a = "Obálka funguje, ale otevře ji kdokoli a kdykoli. Plán předá kódy jen jmenovanému člověku a jen za podmínek, které jsi nastavil, a ty můžeš předání během ochranné lhůty zastavit."
+
+[[cs.faq]]
+q = "Co se stane s kódy po předání?"
+a = "Příjemce je použije a hned si vygeneruje nové. Staré tím přestanou platit, takže ani kopie balíčku už nic neotevře."
+
+[en]
+name = "Recovery codes"
+title = "Recovery codes and backup keys for the people close to you"
+description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
+what = "When an account is protected by a second factor, the password alone is not enough. Services give you one-time recovery codes for that. The plan can hand them to a named person, encrypted for them on your own device. Better still is the service's own legacy or recovery contact, where one exists: then nothing is handed over at all."
+who = "Someone close who should really get into the account: a partner, a grown-up child, a sibling. They have their own key, which the codes are encrypted for."
+valid = "Only this effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. When a friend attests that they spoke with you, the cycle closes and nothing is handed over."
+threats = "Recovery codes bypass the second factor, so whoever holds them gets into the account. That is why they are encrypted for the recipient before anything stores them, and never typed into a web form. An old list is worthless once you have generated new codes, so renew the bundle with them. After the handover and first use, the recipient or the service issues new codes and the old ones stop working."
+permissions = [
+  "The recipient's public key, checked in person.",
+  "Your own device, where you encrypt the codes.",
+  "The plan's host holds only the encrypted bundle, never the codes themselves.",
+]
+configure = [
+  "Check whether the service has a legacy or recovery contact; if it does, set it up there.",
+  "For other accounts, generate fresh codes and encrypt them on your own device for the recipient.",
+  "Store only the encrypted bundle in the plan, and note when to renew the codes.",
+  "In the simulation, see a friend's attestation close the cycle with nothing handed over.",
+]
+failure = "Without enough evidence nothing is handed over and the plan waits. Today's version does not retry a failed delivery; a real carrier could send only the same encrypted codes."
+timing = "The recipient opens the bundle with their key, signs in with a code and sets up their own second factor at once. Then they generate new recovery codes, so the old ones, including those in the bundle, stop working."
+retention = "The log records the bundle's fingerprint, the recipient and the time. The codes themselves are neither in the log nor in the plan."
+interacts = "Usually bound together with a credential handover into one recovery package. Where password-manager emergency access or a service's legacy contact exists, it comes first."
+demo = "The friend confirmation simulation shows the cycle closing with no codes handed over."
+not_built = "Encryption on your device and delivery do not exist yet, and the simulator does not model this connector. The demo never asks for real codes."
+inputs = ["an encrypted bundle of recovery codes, for a named recipient", "the plan's decision"]
+outputs = ["the delivered encrypted bundle", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Encrypted codes delivery", "Outcome record"]
+payload = [
+  "One-time recovery codes or backup keys for listed accounts, encrypted for the recipient.",
+  "A note on how to use a code and how to issue new ones afterwards.",
+]
+visibility_note = "The named recipient only. The public site, the repository and the demo never hold the codes."
+story_title = "Codes nobody needed"
+story = "Eva's main email is protected by a second factor, and its recovery codes are encrypted for her husband Tomáš. One week she misses two cycles while staying with the children at their grandmother's without a phone. Her friend Lea sends the plan a signed attestation that she spoke with Eva the day before. The cycle closes, Tomáš receives nothing, and nothing has changed when Eva gets home."
+
+[[en.faq]]
+q = "Wouldn't printing the codes into an envelope do?"
+a = "An envelope works, but anyone can open it at any time. The plan hands the codes only to a named person and only under the conditions you set, and you can stop it during the hold."
+
+[[en.faq]]
+q = "What happens to the codes after the handover?"
+a = "The recipient uses them and generates new ones at once. The old codes stop working, so even a copy of the bundle opens nothing any more."

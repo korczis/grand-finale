@@ -58,7 +58,8 @@ test('a connector is simulated only when an example runs what is its own', () =>
 });
 
 // I0174: what every connector page answers. A run is shown only where the connector's own part ran;
-// elsewhere the walk is labelled as an explanation, and nothing on the page looks like a form to use.
+// elsewhere the walk is labelled as an explanation, and
+// the only form is the settings of a built connector (I0507), which sends nothing.
 test('every connector page answers the same questions and shows a run only where one exists', () => {
   const both = ['what', 'who', 'valid', 'story', 'path', 'threats', 'prepare', 'timing', 'failure', 'retention', 'demo', 'faq', 'status', 'io', 'use-cases', 'related', 'audiences'];
   const asks = { detection: new Set(), release: new Set() };
@@ -80,7 +81,11 @@ test('every connector page answers the same questions and shows a run only where
         expect(card.split('</li>')[0], `${url}: hint`).toContain(hint);
       }
     }
-    expect(main, `${url}: a form`).not.toMatch(/<(form|input|textarea|select)\b/);
+    const [before, form] = main.split(/<section[^>]*data-connector-form=/);
+    expect(form !== undefined, `${url}: the settings form`).toBe(c.contract.state === 'built');
+    // Its fieldsets and its code frame hold no section of their own, so the first end is its own.
+    const rest = before + (form?.slice(form.indexOf('</section>')) ?? '');
+    expect(rest, `${url}: another form`).not.toMatch(/<(form|input|textarea|select)\b/);
   }
   // One question per family and language, and never the same one.
   expect([...asks.detection, ...asks.release]).toHaveLength(4);

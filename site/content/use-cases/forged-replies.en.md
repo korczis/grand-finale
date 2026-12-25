@@ -41,6 +41,12 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.article]
 characters = 7925
 checklist = ["Settle who opens the plan's record now and then. Refused attempts do not ring anybody by themselves.", "Protect your e-mail with two-step login for as long as you read the plan's codes there.", "Decide whether you want to answer with a code or only with a signature, and what you will do if you lose the key.", "Practise changing your key and signing the plan again before you need to do it in earnest.", "Go through all six attempts in the simulation and say for each what the forger was missing."]

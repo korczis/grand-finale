@@ -1,6 +1,6 @@
 //! Connectors: how evidence comes in from a provider and how an authorized effect goes out to one.
 //!
-//! Every connector of `registry/connectors/` has exactly one [`Descriptor`] in [`registry::ALL`]:
+//! Every connector of `modules/connectors/` has exactly one [`Descriptor`] in [`registry::ALL`]:
 //! its id, the versions of the contract and of its configuration, its role, the capabilities it
 //! declares, where it may run, its aliases and its limits. A connector that is not built yet says
 //! so and by which issue; it declares nothing it cannot do.
@@ -23,7 +23,10 @@ pub mod descriptor;
 pub mod emulator;
 pub mod error;
 pub mod gateway;
+#[rustfmt::skip]
+pub mod generated;
 pub mod journal;
+pub mod modules;
 pub mod registry;
 pub mod surface;
 pub mod transport;

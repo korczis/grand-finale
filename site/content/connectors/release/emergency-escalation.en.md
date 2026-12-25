@@ -214,6 +214,60 @@ path = "en/connectors/release/status/documented/"
 label = "Who can see it"
 path = "en/connectors/release/visibility/recipients/"
 
+[extra.form]
+channels = false
+config_version = 1
+connector = "emergency-escalation"
+plans = "gen/form/plans.json"
+recipients = true
+rules = """
+// Each person is told once: two recipients at one address are refused.
+fn check(c) {
+    common(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+settings = []
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-escalation"
+
+[[extra.form.cases]]
+name = "two people, two addresses"
+refused = []
+
+[[extra.form.cases]]
+name = "two people at one address"
+refused = ["Two recipients have the same address, so one person would get both messages."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"

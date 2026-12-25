@@ -29,6 +29,12 @@ title_tag = "A project that is not left without a maintainer · Grand Finale"
 view = "story"
 views = ["story", "a4"]
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [[extra.also]]
 description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"

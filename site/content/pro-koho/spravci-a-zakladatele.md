@@ -29,6 +29,12 @@ title_tag = "Projekt, který nezůstane bez správce · Grand Finale"
 view = "story"
 views = ["story", "a4"]
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [[extra.also]]
 description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"

@@ -1,0 +1,106 @@
+# Team escalation: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "team-escalation"
+family = "release"
+group = "continuity"
+role = "notification"
+simulated_by = ["effect.simulated_notify"]
+sensitivity = "medium"
+visibility = "restricted"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+audiences = ["conflict-zones", "self-hosters"]
+related = ["operational-handover", "emergency-escalation", "team-notification"]
+demo = "archive-handover"
+slug_cs = "upozorneni-tymu"
+slug_en = "team-escalation"
+
+[cs]
+name = "Upozornění týmu"
+title = "Upozornění týmu, když se člen přestane ozývat"
+description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
+what = "Redakce, malá firma nebo humanitární tým potřebuje vědět, že se člen odmlčel, dřív, než začne hádat. Plán týmu pošle zprávu, kterou jsi napsal předem: co se ví, co se neví a kdo je teď kontaktní osoba. Zpráva nic neprozradí, nic nepředává a nic nespouští."
+who = "Jmenovaní lidé z tvého týmu nebo celá předem určená skupina: editor, vedoucí směny, krizový koordinátor."
+valid = "Stejné podmínky jako u předání: prokázané ticho, podpisy přátel, souhlas koordinátorů a ochranná lhůta. Má-li tým dostat zprávu dřív než nástupce, potřebuje vlastní plán s kratším oknem."
+threats = "Upozornění se nedá vzít zpět, a kdyby přišlo omylem, zbytečně tým vyděsí; proto i tady platí ochranná lhůta a odvolání. Zpráva nesmí prozradit polohu, kontakty ani zdroje, protože by mohla ohrozit tebe nebo jiné. Odpověď kolegy na zprávu ani její přečtení nejsou potvrzením, že jsi v pořádku. Opakované odeslání by tým zmátlo, a proto deník efektů zapíše upozornění jen jednou."
+permissions = [
+  "Ověřené kontakty členů týmu nebo skupiny.",
+  "Text zprávy schválený jako součást plánu.",
+  "Žádný přístup do týmových nástrojů nad rámec odeslání zprávy.",
+]
+configure = [
+  "Napiš krátkou zprávu: co se ví, co se neví, kdo je kontaktní osoba a co dělat.",
+  "Urči, kdo z týmu ji dostane, a ověř jejich kontakty.",
+  "Upozornění dej do vlastního plánu s kratším oknem, aby mohlo odejít dřív než jakékoli předání.",
+  "Vyzkoušej si v simulaci, že bez shody koordinátorů neodejde nic.",
+]
+failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nepošle. Selhané doručení dnešní verze neopakuje, proto kontakty týmu občas ověř."
+timing = "Tým dostane upozornění a postupuje podle připraveného postupu: kontaktní osoba ověří, co se děje, a rozhodne o dalších krocích. Pozdější předání nebo zveřejnění mají vlastní, přísnější pravidla."
+retention = "Deník zapíše, komu a kdy upozornění odešlo, a otisk jeho textu."
+interacts = "Často má předcházet provoznímu předání; to dnes znamená dva plány, protože jeden cyklus provede jediný účinek. Nouzový kontakt rodiny je oddělený kanál s jinou zprávou."
+demo = "Simulace předání archivu ukáže, jak se efekt spustí až po tichu, potvrzení přátel, shodě koordinátorů a ochranné lhůtě. Simulace modeluje upozornění příjemců zprávou; v ukázkovém plánu je efektem uvolnění dokumentu, upozornění by šlo stejnou cestou."
+not_built = "Skutečné odesílání do týmových nástrojů zatím neexistuje: simulace jen zaznamená, komu by zpráva odešla."
+inputs = ["předem napsaná zpráva pro tým", "seznam příjemců", "rozhodnutí plánu"]
+outputs = ["(simulované) upozornění týmu", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Upozornění týmu", "Záznam výsledku"]
+payload = [
+  "Krátká předem napsaná zpráva: co se ví, co se neví a kdo je kontaktní osoba.",
+  "Odkaz na týmový krizový postup, bez polohy, kontaktů a tajemství.",
+]
+visibility_note = "Omezené na jmenované členy týmu. Nic se nezveřejňuje a zpráva neprozradí, kde jsi."
+story_title = "Zpráva, na kterou redakce čekala"
+story = "Jana je reportérka a posílá zprávy z oblasti, kde často vypadává spojení. S redakcí má dohodu, že když se dva dny neozve a její satelitní komunikátor prokazatelně funguje, dostane editor Tomáš krátké upozornění. Jednoho večera to nastane: dva přátelé potvrdí, že ji nezastihli, a koordinátoři se shodnou. Tomáš dostane zprávu s postupem a může začít jednat, aniž by se kdokoli dozvěděl, kde Jana byla."
+
+[[cs.faq]]
+q = "Pozná tým z odpovědi, že jsem v pořádku?"
+a = "Ne. Odpověď kolegy, přečtení zprávy ani kliknutí na odkaz nic nepotvrzují. Potvrdit můžeš jen ty sám, podepsanou odpovědí na čerstvou výzvu."
+
+[[cs.faq]]
+q = "Odejde zpráva hned po prvním zmeškaném potvrzení?"
+a = "Ne. Zmeškané potvrzení není ztráta kontaktu. Zpráva odejde až podle pravidla, které jsi nastavil, po shodě koordinátorů a ochranné lhůtě."
+
+[en]
+name = "Team escalation"
+title = "Alerting your team when a member stops checking in"
+description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+what = "A newsroom, a small company or a humanitarian team needs to know that a member has gone quiet, before it starts guessing. The plan sends the team a message you wrote in advance: what is known, what is not, and who the contact person is now. The message reveals nothing, hands nothing over and starts nothing."
+who = "Named people in your team, or a group set in advance: an editor, a shift lead, a crisis coordinator."
+valid = "The same conditions as for a handover: proven silence, friends' signatures, the coordinators' agreement and a hold. If the team should hear before a successor does, it needs a plan of its own with a shorter window."
+threats = "An alert cannot be taken back, and a mistaken one scares the team for nothing; so the hold and the stand-down apply here too. The message must not reveal a location, contacts or sources, because that could endanger you or others. A colleague's reply to it, or the message being read, is no confirmation that you are fine. Sending it twice would confuse the team, which is why the effect ledger records the alert once."
+permissions = [
+  "Verified contacts of the team members or the group.",
+  "The message text, authorized as part of the plan.",
+  "No access to the team's tools beyond sending the message.",
+]
+configure = [
+  "Write a short message: what is known, what is not, who the contact person is and what to do.",
+  "Choose who in the team receives it, and verify their contacts.",
+  "Put the alert in a plan of its own with a shorter window, so that it can go before any handover.",
+  "In the simulation, see that nothing goes without the coordinators' agreement.",
+]
+failure = "Without the coordinators' agreement or with incomplete evidence nothing is sent. Today's version does not retry a failed delivery, so check the team's contacts from time to time."
+timing = "The team receives the alert and follows the prepared procedure: the contact person checks what is going on and decides on the next steps. A later handover or publication has its own, stricter rules."
+retention = "The log records to whom and when the alert went, and the fingerprint of its text."
+interacts = "It is often meant to come before an operational handover; today that takes two plans, because one cycle carries out a single effect. A family emergency contact is a separate channel with a different message."
+demo = "The archive handover simulation shows the effect starting only after silence, friends' attestations, the coordinators' agreement and the hold. The simulator models notifying recipients with a message; in the sample plan the effect is a document release, and an alert would take the same path."
+not_built = "Real sending into team tools does not exist yet: the simulation only records who the message would go to."
+inputs = ["a message for the team, written in advance", "the list of recipients", "the plan's decision"]
+outputs = ["a (simulated) team alert", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Team alerted", "Outcome record"]
+payload = [
+  "A short message written in advance: what is known, what is not, and who the contact person is.",
+  "A pointer to the team's crisis procedure, with no location, contacts or secrets.",
+]
+visibility_note = "Restricted to named team members. Nothing is published, and the message does not reveal where you are."
+story_title = "The message the newsroom was waiting for"
+story = "Jana is a reporter filing from a region where the connection often drops. Her newsroom has agreed that if she is silent for two days while her satellite messenger is proven to be working, her editor Tomáš gets a short alert. One evening it happens: two friends attest they could not reach her, and the coordinators agree. Tomáš receives the message with the procedure and can act, without anyone learning where Jana had been."
+
+[[en.faq]]
+q = "Can my team tell from a reply that I am fine?"
+a = "No. A colleague's reply, a read message or a clicked link confirms nothing. Only you can confirm, with a signed answer to a fresh challenge."
+
+[[en.faq]]
+q = "Does the message go after the first missed check-in?"
+a = "No. A missed check-in is not lost contact. The message goes only under the rule you set, after the coordinators' agreement and the hold."

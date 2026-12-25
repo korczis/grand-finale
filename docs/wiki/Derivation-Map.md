@@ -15,7 +15,7 @@ inventory those steps start from, and it shrinks as they land.
 | Node kinds on the site (`how.html`) | `NODE_KINDS` in `crates/gf-model/src/plan.rs` plus `registry/site.toml` | `xtask/src/site.rs` | `cargo xtask gen --check`; a kind without its strings is refused |
 | Sidebar, catalogue trees, search index, visitor questions, links to a simulation step, the diagrams of features, rules, connectors and guide pages (`site/static/gen/nav/`, `gen/graph/{feature,rule,connector,guide}-*.json`) | `registry/navigation.toml`, `registry/diagrams.toml`, the entities' registries, the engine's traces | `cargo xtask gen` (`xtask/src/nav.rs`) | `gen --check`, `cargo test -p xtask`, `tests/e2e/nav.spec.mjs` |
 | The flowchart of every simulation, scenario, lesson and guide player (`gen/graph/run-*.json`) and the place of each step on it | the engine's trace of the run, words from `registry/site.toml` and `registry/trace.toml` | `cargo xtask gen` (`xtask/src/runs.rs`) | two runs with one picture, a diagram two pages share and a plan graph outside the pages about the plan are refused; `tests/e2e/runs.spec.mjs` |
-| Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `registry/connectors/` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
+| Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `modules/connectors/*/module.toml` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |
 | Terminal recording pictures | `scripts/terminal-session.json` | `scripts/illustrations.mjs` | `illustrations --check` (picture against JSON only) |
@@ -38,20 +38,20 @@ Ordered by how stale they already are.
 | Rule-id lists in the wiki (Cycle Evaluation, Evidence and Trust, Glossary, Build and Verify) | `eval.rs`: 42 literal ids plus `evidence.rejected.*`, `rhai.*`, `effect.*` | typed | S28 |
 | Rule labels `registry/trace.toml` (38) | `eval.rs` ids | partly checked: an unlabelled rule in a fixture trace is refused; a stale label or an id no fixture reaches is not | S28, S29 |
 | JSON Schemas | the contract types | **not generated**, though `README.md` and `xtask/src/main.rs` say they are; the wiki Plan Schema page and the Roadmap say correctly that they are not | S26 |
-| Invariant counts (`formal/README.md`, `.github/workflows/README.md`, the Lean folder's README) and the invariant table | `formal/invariants.toml` (15 rows) | no page renders the table; `check.py` fixes the count at 15 | S32 |
+| Invariant counts (`formal/README.md`, `.github/workflows/README.md`, the Lean folder's README) and the invariant table | `formal/invariants.toml` (15 rows) | no page renders the table; `cargo xtask formal` fixes the count at 15 | S32 |
 | README crates table, toolchain line, members | each crate's `Cargo.toml`, `rust-toolchain.toml` | typed | S23 (with the README tables) |
 | README "Who it is for", "What a plan can do", "First milestone" | `registry/audiences.toml`, the release families in `connectors.rs`, `M001.yaml` | typed; the audiences are grouped differently from the registry | S43 |
-| Status vocabulary: five-plus copies (`connectors.rs`, `check.py` in another order, `rules.toml`'s comment, `status.html`) and typed statuses in `features.toml`, `rules.toml`, `architecture.toml`; wiki Home links `honest-status.v1`, which does not exist | `project.honest-status` v2 | typed; only the label set is validated | S44 |
+| Status vocabulary: five-plus copies (`connectors.rs`, `formal.rs` in another order, `rules.toml`'s comment, `status.html`) and typed statuses in `features.toml`, `rules.toml`, `architecture.toml`; wiki Home links `honest-status.v1`, which does not exist | `project.honest-status` v2 | typed; only the label set is validated | S44 |
 | Wiki WASM request table, Ecosystem Dependencies | `gf-wasm/src/lib.rs`, `Cargo.toml` | typed | S26 |
 | `scripts/terminal-session.json` | the real commands | typed: the `cargo test`, "Compiling" and site-build lines are not real output | S34 |
 | README badges and the "scaffold" note, the site's status note | build, plan records | static | S44 |
-| Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-015") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
+| Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-016") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
 
 ## Seams: where the parts meet
 
 | Seam | Where the sides meet | What proves they agree | Gap |
 |---|---|---|---|
-| Rust and Lean | `formal/invariants.toml` against `formal/GrandFinale/*.lean`, test names in `crates/`, fixtures | `formal/check.py` and `check_test.py` (names only) | the Lean workflow runs only when `formal/` changes, so a renamed Rust test goes unnoticed; nothing shows the Lean fixture matches the Rust trace |
+| Rust and Lean | `formal/invariants.toml` against `formal/GrandFinale/*.lean`, test names in `crates/`, fixtures | `cargo xtask gen --check` (names only) | nothing shows the Lean fixture matches the Rust trace |
 | Rust and browser (ABI) | `crates/gf-wasm/src/lib.rs` against `site/static/js/gf-sim.js` | `gf-wasm` tests `ops` and `simulate_matches_the_native_engine` (one scenario, native build); `simulation.spec.mjs`, `editor.spec.mjs` | the browser never checks the ABI version |
 | Fixtures and site | `xtask` writes `site/static/sim/*.json` with `expect.trace_digest`; `gf-sim.js` compares | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` | the browser replays the 11 use-case scenarios only: `cancel-after-effect`, `conflicting-attestations`, `forged-attestations`, `malformed-and-duplicates` and `silent-release` never run there |
 | CLI and browser digests | `simulation.spec.mjs` with `GF_CLI` | runs in the Pages workflow on the same 11 scenarios | no golden file (S04); no test for an edited plan |

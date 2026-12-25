@@ -1,0 +1,93 @@
+# Matrix check-in: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "matrix-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+audiences = ["self-hosters", "journalists"]
+related = ["telegram-bot", "team-chat-check-in", "distributed-node-observation", "secure-messenger-notice"]
+demo = "recovery-after-outage"
+slug_cs = "potvrzeni-pres-matrix"
+slug_en = "matrix-check-in"
+
+[cs]
+name = "Potvrzení přes Matrix"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+what = "Plán má v Matrixu svého bota a s tebou soukromou místnost šifrovanou od konce ke konci. Na začátku cyklu do ní pošle výzvu a ty odpovíš zprávou s jejím kódem ze zařízení, které jsi předem ověřil. Klidně ze svého vlastního serveru."
+who = "Lidé, kteří chtějí mít komunikaci pod vlastní kontrolou: správci vlastních serverů, novináři a zdroje, kteří nechtějí, aby kdokoli třetí četl jejich zprávy. Kdo Matrix nepoužívá, zvolí e-mail nebo podepsanou výzvu."
+valid = "Platí jen zpráva z tvého ověřeného zařízení v místnosti plánu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Potvrzení o přečtení, indikátor psaní ani stav přítomnosti se nepočítají. Časové razítko, které zprávě přidělí server odesílatele, nerozhoduje; rozhoduje čas přijetí u hostitele plánu."
+threats = "Obsah místnosti je šifrovaný, ale servery vidí, kdo s kým a kdy komunikuje. Kdo převezme tvůj účet a ověří si nové zařízení, mohl by odpovídat za tebe; proto se počítá jen zařízení ověřené předem a nové zařízení plán upozorní. Server, který spravuješ ty, je tak bezpečný, jak dobře ho spravuješ. Zopakovaná stará zpráva neprojde."
+permissions = [
+  "Tvůj účet v Matrixu a pozvánka bota plánu do soukromé místnosti.",
+  "Ověření tvého zařízení vůči botovi předem.",
+  "Bot vidí jen tuto jednu místnost.",
+]
+configure = [
+  "Založ s botem plánu soukromou šifrovanou místnost.",
+  "Ověř vzájemně svoje zařízení a bota.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Pokud máš vlastní server, přidej i druhý kanál pro případ jeho výpadku.",
+]
+failure = "Když tvůj server nebo server plánu nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Zprávy, které uvízly cestou mezi servery, dorazí po obnovení spojení a zpracují se v pořadí, v jakém je hostitel přijal; po zavření okna už cyklus nepotvrdí, jen ho můžou zastavit, dokud neskončí ochranná lhůta."
+timing = "Mezi servery mohou zprávy čekat, když jeden z nich nefunguje. Okno počítá s časem, kdy odpověď skutečně přijal hostitel plánu, ne s razítkem odesílatele."
+retention = "Do neměnného deníku se zapíše identifikátor události, otisk zařízení, výsledek kontroly a čas přijetí. Obsah místnosti se mimo ni neukládá."
+interacts = "Dobře se doplňuje s e-mailem nebo podepsanou výzvou. Výpadky serverů sleduje pozorovatel, takže ticho při rozpadlé federaci není tvoje mlčení."
+demo = "Tento kanál zatím simulace nepokrývá. Jak se po obnovení spojení zpracují zpožděné události ve správném pořadí, ukazuje simulace zotavení po výpadku na simulovaném e-mailu, SMS a Gitu."
+not_built = "Neexistuje bot, napojení na Matrix ani simulovaný kanál pro Matrix; konektor je jen navržený a nic se neposílá."
+inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva z ověřeného zařízení s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a ověřené zařízení", "Servery Matrixu", "Kontrola zařízení a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Když vlastní server spadne"
+story = "Eva provozuje vlastní server Matrixu doma ve skříni. Jednou v noci vypadne proud a server je tři dny mimo; pozorovatel to zaznamená a okno skončí stavem neznámo, takže plán nic nespustí. Když se server vrátí, dorazí i Evina odpověď, kterou mezitím napsala. Okno už ale skončilo a plán stojí. Eva podepíše jeho novou verzi a další výzvu potvrdí včas."
+
+[[cs.faq]]
+q = "Můžu použít vlastní server?"
+a = "Ano. Je to dokonce jeden z hlavních důvodů, proč Matrix zvolit. Jen počítej s tím, že výpadek tvého serveru je výpadek kanálu, proto se hodí druhý kanál."
+
+[[cs.faq]]
+q = "Počítá se, že jsem si zprávu přečetl?"
+a = "Ne. Potvrzení o přečtení i stav přítomnosti jsou jen aktivita. Počítá se zpráva s kódem z ověřeného zařízení."
+
+[en]
+name = "Matrix check-in"
+title = "Check in over Matrix in an encrypted room"
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+what = "The plan has a Matrix bot and a private room with you, encrypted end to end. At the start of a cycle it posts a challenge there, and you reply with its code from a device you verified beforehand. Your own server works too."
+who = "People who want their communication under their own control: self-hosters, journalists and sources who do not want any third party reading their messages. Anyone who does not use Matrix picks email or a signed challenge."
+valid = "Only a message from your verified device in the plan's room that carries the current challenge's code and that the host received while the window was open. Read receipts, typing indicators and presence do not count. The timestamp the sender's server assigns does not decide; the time of receipt at the plan's host does."
+threats = "The room's content is encrypted, but servers see who talks to whom and when. Someone who takes over your account and verifies a new device could answer for you, so only a device verified in advance counts and a new device alerts the plan. A server you run is as safe as you keep it. A replayed old message fails."
+permissions = [
+  "Your Matrix account and an invitation of the plan's bot to a private room.",
+  "Verification of your device with the bot in advance.",
+  "The bot sees this one room only.",
+]
+configure = [
+  "Create a private encrypted room with the plan's bot.",
+  "Verify your devices and the bot with each other.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "If you run your own server, add a second channel in case it goes down.",
+]
+failure = "When your server or the plan's server is unreachable and the observer records it, the window ends as unknown and the plan waits. Messages stuck between servers arrive once the connection is back and are processed in the order the host received them; after the window closes they no longer confirm the cycle and can only stop it until the hold ends."
+timing = "Messages can wait between servers while one of them is down. The window counts the time the plan's host actually received the reply, not the sender's timestamp."
+retention = "The append-only log keeps the event identifier, the device fingerprint, the check result and the time of receipt. Nothing from the room is stored outside it."
+interacts = "Pairs well with email or a signed challenge. An observer watches server outages, so silence while federation is broken is not your silence."
+demo = "No simulation covers this channel yet. How delayed events are processed in the right order once a connection heals is shown by the recovery after outage simulation on simulated email, SMS and Git."
+not_built = "There is no bot, no Matrix connection and no simulated Matrix channel; the connector is only proposed and nothing is sent."
+inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your message from a verified device carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and a verified device", "Matrix servers", "Device and code check", "Challenge and window check", "The plan's rule"]
+story_title = "When your own server goes down"
+story = "Eva runs her own Matrix server in a cupboard at home. One night the power fails and the server is gone for three days; the observer records it and the window ends as unknown, so the plan starts nothing. When the server comes back, Eva's reply written in the meantime arrives too. The window has ended by then and the plan is paused. Eva signs a new version of it and confirms the next challenge on time."
+
+[[en.faq]]
+q = "Can I use my own server?"
+a = "Yes. That is one of the main reasons to choose Matrix. Just remember that an outage of your server is an outage of the channel, so a second channel helps."
+
+[[en.faq]]
+q = "Does it count that I read the message?"
+a = "No. Read receipts and presence are only activity. A message with the code from a verified device counts."

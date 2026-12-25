@@ -1,0 +1,91 @@
+# Telegram bot: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "telegram-bot"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+audiences = ["family-friends", "conflict-zones", "journalists"]
+related = ["matrix-check-in", "team-chat-check-in", "secure-messenger-notice"]
+demo = "forged-replies"
+slug_cs = "telegram-bot"
+slug_en = "telegram-bot-check-in"
+
+[cs]
+name = "Telegram bot"
+title = "Potvrzení přes Telegram bota"
+description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+what = "Plán má v Telegramu svého bota. Na začátku cyklu ti napíše výzvu s kódem a ty mu odpovíš zprávou s tímto kódem. Píšeš tam, kde stejně trávíš čas, a nepotřebuješ další aplikaci."
+who = "Lidé, pro které je Telegram hlavní komunikační nástroj, včetně těch v místech, kde jiné služby padají nebo jsou blokované. Kdo potřebuje důvěrnost, zvolí radši Matrix nebo podpis klíčem."
+valid = "Platí jen zpráva z tvého zaregistrovaného účtu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Dvě fajfky, stav naposledy online ani reakce na zprávu se nepočítají. Čas, který zprávě přiřadí Telegram nebo tvůj telefon, nerozhoduje; rozhoduje čas, kdy ji přijal hostitel plánu."
+threats = "Konverzace s botem není šifrovaná od konce ke konci: Telegram ji vidí a ukládá na svých serverech. Kdo převezme tvůj účet, třeba přes SMS kód při přihlášení, může odpovídat za tebe; zapni si proto heslo pro dvoufázové ověření. Kdo znovu pošle tvou starší zprávu, neuspěje: plán čeká kód té poslední výzvy. V zemi, kde je Telegram sledovaný, může samotný kontakt s botem něco prozradit."
+permissions = [
+  "Tvůj účet v Telegramu, spárovaný s plánem jednorázovým kódem.",
+  "Bot vidí jen zprávy, které mu sám pošleš; do ostatních konverzací nevidí.",
+]
+configure = [
+  "Otevři konverzaci s botem plánu a spáruj ji kódem z nastavení.",
+  "Zapni si v Telegramu heslo pro dvoufázové ověření.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Přidej druhý kanál pro případ, že Telegram přestane být dostupný.",
+]
+failure = "Když Telegram nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Když je blokovaný jen v tvé síti, pozorovatel to vidět nemusí a ticho se počítá. Kód poslaný botovi až po konci okna už cyklus nepotvrdí. Dokud běží ochranná lhůta, může ho ale ještě zastavit. Zpráva z jiného účtu nebo bez kódu se odmítne."
+timing = "Zprávy bývají okamžité, ale při blokování nebo výpadku mohou dorazit se zpožděním. Okno počítá s časem přijetí u hostitele."
+retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly a čas přijetí. Obsah konverzace se neukládá, Telegram si ho ale drží po svém."
+interacts = "Hodí se vedle e-mailu nebo SMS ve stejném okně. Pro citlivější situace je lepší Matrix nebo podepsaná odpověď, protože Telegram vidí, co botovi píšeš."
+demo = "Tento kanál zatím simulace nepokrývá. Že zkopírovaná stará zpráva neprojde, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
+not_built = "Neexistuje bot, napojení na Telegram ani simulovaný kanál pro Telegram; konektor je proto jen navržený a nic se neposílá."
+inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva botovi s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj účet", "Telegram a bot", "Kontrola účtu a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Kód z minulého týdne"
+story = "Tomáš píše rodině přes Telegram každý den, takže výzvy plánu chodí tam. Jednou omylem přepošle botovi starou zprávu s kódem z minulého týdne. Bot mu odpoví, že kód patří k jiné výzvě a nic se nepotvrdilo. Tomáš opíše kód z aktuální výzvy a cyklus se uzavře."
+
+[[cs.faq]]
+q = "Je to šifrované?"
+a = "Konverzace s botem ne: Telegram vidí její obsah. Výzva ani odpověď sice nenesou nic tajného, ale pokud ti vadí, že služba vidí, jak často se ozýváš, zvol Matrix."
+
+[[cs.faq]]
+q = "Počítá se, že jsem byl v Telegramu online?"
+a = "Ne. Stav online, fajfky ani reakce nic nepotvrzují. Počítá se jen zpráva s kódem aktuální výzvy."
+
+[en]
+name = "Telegram bot"
+title = "Check in through a Telegram bot"
+description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+what = "The plan has its own Telegram bot. At the start of a cycle it sends you a challenge with a code, and you reply with that code. You answer where you already spend your time, with no extra app."
+who = "People for whom Telegram is the main way to talk, including those in places where other services fail or are blocked. Anyone who needs confidentiality is better served by Matrix or a key signature."
+valid = "Only a message from your registered account that carries the current challenge's code and that the host received while the window was open. Two ticks, a last-seen status or a reaction do not count. The time Telegram or your phone assigns to the message does not decide; the time the plan's host received it does."
+threats = "A chat with a bot is not end-to-end encrypted: Telegram sees it and stores it on its servers. Someone who takes over your account, for example through the SMS login code, can answer for you, so turn on a two-step verification password. Someone who resends your older message fails: the plan expects the code of the latest challenge. In a country where Telegram is watched, contact with the bot can itself reveal something."
+permissions = [
+  "Your Telegram account, paired with the plan by a one-time code.",
+  "The bot sees only the messages you send it; it cannot see your other chats.",
+]
+configure = [
+  "Open a chat with the plan's bot and pair it with the code from setup.",
+  "Turn on a two-step verification password in Telegram.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Add a second channel in case Telegram becomes unreachable.",
+]
+failure = "When Telegram is down and the observer records it, the window ends as unknown and the plan waits. When it is blocked only on your network, the observer may not see it and the silence counts. A code sent to the bot after the window has ended no longer confirms the cycle. While the hold is running, it can still stop it. A message from another account or without the code is refused."
+timing = "Messages are usually instant, but blocking or an outage can delay them. The window counts the time of receipt at the host."
+retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The chat's content is not stored, although Telegram keeps it on its own terms."
+interacts = "Works beside email or SMS in the same window. For more sensitive situations Matrix or a signed reply is better, because Telegram sees what you write to the bot."
+demo = "No simulation covers this channel yet. That a copied old message fails is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
+not_built = "There is no bot, no Telegram connection and no simulated Telegram channel; the connector is therefore only proposed and nothing is sent."
+inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your message to the bot carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your account", "Telegram and the bot", "Account and code check", "Challenge and window check", "The plan's rule"]
+story_title = "Last week's code"
+story = "Tomáš writes to his family on Telegram every day, so the plan's challenges go there. One day he forwards the bot an old message with last week's code by mistake. The bot replies that the code belongs to another challenge and nothing was confirmed. Tomáš copies the code from the current challenge and the cycle closes."
+
+[[en.faq]]
+q = "Is it encrypted?"
+a = "The chat with the bot is not: Telegram can see its content. The challenge and reply carry nothing secret, but if you mind the service seeing how often you check in, choose Matrix."
+
+[[en.faq]]
+q = "Does being online on Telegram count?"
+a = "No. Online status, ticks and reactions confirm nothing. Only a message with the current challenge's code counts."

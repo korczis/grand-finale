@@ -1,0 +1,43 @@
+# The configuration of "Matrix check-in": its settings, what its rules may refuse beyond the shared list, and
+# the cases its rules are tested with. Turned into Rust and the page's form by `cargo xtask gen`.
+
+version = 1
+uses = ["account"]
+
+[setting.hs_token]
+kind = "secret"
+about = "The token the homeserver presents to the application service."
+[setting.hs_token.cs]
+label = "Token domovského serveru"
+help = "Token, kterým se domovský server Matrixu prokazuje aplikační službě. Zadává se názvem v úložišti tajemství."
+[setting.hs_token.en]
+label = "The homeserver's token"
+help = "The token the Matrix homeserver presents to the application service. It is given by its name in the secret store."
+
+[setting.room]
+kind = "secret"
+about = "The plan's room."
+[setting.room.cs]
+label = "Místnost plánu"
+help = "Místnost, ve které výzva přijde a kde se čeká odpověď. Zprávy z jiných místností se nečtou. Zadává se názvem v úložišti tajemství."
+[setting.room.en]
+label = "The plan's room"
+help = "The room the challenge arrives in and the answer is expected in. Messages from other rooms are not read. It is given by its name in the secret store."
+
+[[case]]
+name = "three settings, each its own"
+refused = []
+channels = ["ch.one"]
+settings = { hs_token = "secret:matrix-token", room = "secret:matrix-room", account = "secret:matrix-account" }
+
+[[case]]
+name = "the room given as the account"
+refused = ["same_reference"]
+channels = ["ch.one"]
+settings = { hs_token = "secret:matrix-token", room = "secret:one", account = "secret:one" }
+
+[[case]]
+name = "one secret for all three"
+refused = ["same_reference", "same_reference", "same_reference"]
+channels = ["ch.one"]
+settings = { hs_token = "secret:one", room = "secret:one", account = "secret:one" }

@@ -36,8 +36,14 @@ id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.article]
-characters = 7716
+characters = 7777
 checklist = ["Turn off message previews on your locked screen, so that nobody at the table can read the code from a text message.", "Decide whether one answer is enough for you, or whether you want to answer by two ways.", "Send your answer as soon as you come across the check-in. Putting it off gains you no time.", "Tell your friends that they will not hear about ordinary cycles, and that they should read nothing into it.", "Play both cycles in the simulation and find the place where the window closed earlier than it had to."]
 minutes = 8
 outside = []
@@ -54,6 +60,10 @@ title = "Evidence is bound to plan, cycle, purpose and challenge"
 [[extra.article.links]]
 path = "en/features/regular-check-ins/"
 title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/features/service-settings/"
+title = "Service settings"
 
 [[extra.article.links]]
 path = "en/feedback/plan-paused/"
@@ -145,7 +155,7 @@ Notice what the record lacks. There is not one report on whether e-mail, SMS or 
 
 The second time Klára replied with the code from the text message, and the result was the same, though it means something else. A signature says that someone with her key answered. A code says that someone who read her message answered. The plan takes the first valid answer, whichever way it comes. So it is exactly as strict as the least protected of its ways.
 
-Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](/en/features/regular-check-ins/) goes by the start of the cycle, not by when you answered."""
+Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](/en/features/regular-check-ins/) goes by the start of the cycle, not by when you answered. Which way it reaches you is decided in the [service settings](/en/features/service-settings/)."""
 id = "article-reasons"
 title = "What the plan checked, and what it never asked"
 
@@ -599,6 +609,13 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[[extra.features]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+id = "connector-settings"
+path = "en/features/service-settings/"
+status = "implemented"
+title = "Service settings"
 
 [[extra.guide]]
 key = "actions"

@@ -20,6 +20,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 |---|---|
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
 | [gf-console.js](gf-console.js) | The console of the API page: one form per tool, generated from the same registry, calling exactly what an assistant calls. |
+| [gf-form.js](gf-form.js) | The configuration form of a connector (parts/connector-form.html): one component for every connector, driven by the settings its folder declares. |
 | [gf-graph.js](gf-graph.js) | The one node-graph component of the site (rule project.graphs-are-responsive). |
 | [gf-keys.js](gf-keys.js) | "Try it with your own keys" (I0097, ADR 0013): the one path of a plan run with Ed25519 keys this browser makes. |
 | [gf-lesson.js](gf-lesson.js) | "Run it here" in a lesson of the ecosystem page (I0510): the algorithm's own reference case, run by AlgoGlyph's module (wasm/algoglyph_lab.wasm, built from the pinned sources) in the reader's browser and compared with the answer the package states. |

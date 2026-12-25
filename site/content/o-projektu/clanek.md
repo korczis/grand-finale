@@ -6,7 +6,7 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy 15 invariantů, z nichž 5 má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
+abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy 16 invariantů, z nichž 5 má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
 alt = "en/about/paper/"
 alt_lang = "en"
 graph_src = "gen/graph/journalist.cs.json"
@@ -391,6 +391,7 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 | INV-013 | Idempotentní záměr účinku | simulováno |
 | INV-014 | Správně utvořený stav se zachová | simulováno |
 | INV-015 | Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění | popsáno |
+| INV-016 | Vlastní pravidla konektoru umějí jen odmítat | simulováno |
 
 **Důkaz se týká modelu, ne programu.** Ukazuje, že pravidla platí pro každý plán a deník, který model připouští. Neukazuje, že kód v Rustu modelu přesně odpovídá. Tuto mezeru zmenšují testy a scénáře přiřazené ke každému invariantu, ale neuzavírají ji. Kryptografie je v modelu předpoklad: věty, které potřebují nezfalšovatelný podpis, ho uvádějí jako podmínku.
 
@@ -535,7 +536,7 @@ cd grand-finale
 cargo test --workspace --locked
 cargo run -p gf-cli -- check fixtures/scenarios
 cargo xtask gen --check
-python3 formal/threats.py --check
+cargo xtask formal
 ```
 
 Důkazy sestaví `lake build` ve složce [formal/GrandFinale](https://github.com/korczis/grand-finale/tree/main/formal/GrandFinale). Bez instalace stačí otevřít kteroukoli [simulaci](@/simulace/_index.md) a nechat prohlížeč porovnat otisk.

@@ -1,6 +1,6 @@
-//! The registry: every connector of `registry/connectors/`, built or pending, once.
+//! The registry: every connector of `modules/connectors/`, built or pending, once.
 //!
-//! A test reads `registry/connectors/*.toml` and refuses a connector missing here, one here and not
+//! A test reads `modules/connectors/*/module.toml` and refuses a connector missing here, one here and not
 //! there, a duplicate id or alias, and a role or direction that differs. A pending connector names
 //! the issue that builds it and what it waits for, and declares no capability.
 

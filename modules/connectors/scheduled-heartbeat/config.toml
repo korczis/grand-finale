@@ -1,0 +1,31 @@
+# The configuration of "Scheduled heartbeat": its settings, what its rules may refuse beyond the shared list, and
+# the cases its rules are tested with. Turned into Rust and the page's form by `cargo xtask gen`.
+
+version = 1
+uses = ["signing_secret"]
+
+[setting.source]
+kind = "text"
+about = "The name of the one source whose heartbeat this binding records."
+example = "home-server"
+[setting.source.cs]
+label = "Název zdroje"
+help = "Jméno jednoho zařízení nebo úlohy, jejíž pravidelné hlášení se zapisuje. Musí se přesně shodovat se jménem, které hlášení nese."
+[setting.source.en]
+label = "The source's name"
+help = "The name of the one device or job whose regular report is recorded. It must match the name the report carries exactly."
+
+[[case]]
+name = "a plain name"
+refused = []
+settings = { source = "home-server", signing_secret = "secret:heartbeat-key" }
+
+[[case]]
+name = "a name with a space"
+refused = ["source_name"]
+settings = { source = "home server", signing_secret = "secret:heartbeat-key" }
+
+[[case]]
+name = "a name with a capital"
+refused = ["source_name"]
+settings = { source = "Home", signing_secret = "secret:heartbeat-key" }

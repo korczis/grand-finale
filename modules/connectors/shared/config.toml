@@ -1,0 +1,92 @@
+# The settings several connectors share, once: a connector's own config.toml takes them by name.
+# Checked and turned into Rust by `cargo xtask gen` (xtask/src/modules.rs).
+
+[setting.signing_secret]
+kind = "secret"
+about = "The key the provider signs each request with, as the provider shows it."
+[setting.signing_secret.cs]
+label = "Podpisový klíč poskytovatele"
+help = "Klíč, kterým poskytovatel podepisuje každý požadavek. Sem patří jen název, pod kterým ho hostitel plánu najde ve svém úložišti tajemství, nikdy klíč samotný."
+[setting.signing_secret.en]
+label = "The provider's signing key"
+help = "The key the provider signs each request with. Only the name the plan's host finds it under in its secret store belongs here, never the key itself."
+
+[setting.account]
+kind = "secret"
+about = "The person's own account or address at the provider; a reply from any other is refused."
+[setting.account.cs]
+label = "Tvůj účet u poskytovatele"
+help = "Účet nebo adresa, ze které odpovídáš. Odpověď odjinud hostitel odmítne. Zadává se názvem v úložišti tajemství, aby se adresa neobjevila v nastavení ani v deníku."
+[setting.account.en]
+label = "Your account at the provider"
+help = "The account or address you answer from. The host refuses a reply from any other. It is given by its name in the secret store, so that the address appears neither in the settings nor in the log."
+
+[setting.target]
+kind = "secret"
+about = "Where it publishes: the repository, site, account or store, as a secret reference."
+[setting.target.cs]
+label = "Kam se zveřejňuje"
+help = "Repozitář, web, účet nebo úložiště, kam se obsah zapíše. Zadává se názvem v úložišti tajemství."
+[setting.target.en]
+label = "Where it publishes"
+help = "The repository, site, account or store the content is written to. It is given by its name in the secret store."
+
+[setting.prefix]
+kind = "text"
+required = false
+about = "Words put before each message, such as the team's name."
+example = "Redakce"
+[setting.prefix.cs]
+label = "Text před zprávou"
+help = "Několik slov, kterými začne každá zpráva, třeba název týmu. Nemusí tu být nic."
+[setting.prefix.en]
+label = "Words before the message"
+help = "A few words every message starts with, such as the team's name. It may stay empty."
+
+[setting.attesters]
+kind = "list"
+about = "The plan verifiers, comma-separated, whose attestations this connector carries."
+[setting.attesters.cs]
+label = "Kdo smí potvrzovat"
+help = "Ověřovatelé z plánu, jejichž potvrzení tento konektor přijímá. Potvrzení od nikoho jiného neprojde."
+[setting.attesters.en]
+label = "Who may attest"
+help = "The verifiers from the plan whose attestations this connector carries. An attestation from anyone else is refused."
+
+# What a rule may refuse, in both languages. A rule names a refusal by its key; one that is not
+# here fails the build and, on a host, refuses the binding.
+
+[refusal.channel_twice]
+about = "The same channel is named twice."
+cs = "Stejný kanál je uvedený dvakrát."
+en = "The same channel is named twice."
+
+[refusal.shared_address]
+about = "Two recipients have the same address, so one person would get both messages."
+cs = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+en = "Two recipients have the same address, so one person would get both messages."
+
+[refusal.same_reference]
+about = "Two settings name the same secret; each needs its own."
+cs = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+en = "Two settings name the same secret; each needs its own."
+
+[refusal.prefix_blank]
+about = "The words before the message are only spaces."
+cs = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+en = "The words before the message are only spaces. Leave it empty, or write words."
+
+[refusal.prefix_long]
+about = "The words before the message are longer than 40 characters."
+cs = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+en = "The words before the message are longer than 40 characters and would hide the message itself."
+
+[refusal.attester_twice]
+about = "The same attester is named twice; one person counts once."
+cs = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+en = "The same verifier is named twice; one person counts once."
+
+[refusal.source_name]
+about = "A source's name is lower-case letters, digits, dots and hyphens."
+cs = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+en = "A source's name is lower-case letters, digits, dots and hyphens."

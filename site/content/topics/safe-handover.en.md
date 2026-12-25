@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 56
+count = 55
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -292,11 +292,6 @@ title = "Separate conditions per effect"
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
 path = "en/features/encrypted-bundle/"
 title = "Encrypted bundle handover"
-
-[[extra.groups.items]]
-description = "What Grand Finale can do and how far along each part is: from proposed through simulated to operationally verified."
-path = "en/features/"
-title = "Features"
 
 [[extra.groups]]
 at = "en/rules/"

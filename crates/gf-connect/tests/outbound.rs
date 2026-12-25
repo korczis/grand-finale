@@ -433,6 +433,25 @@ fn a_notice_too_long_or_a_node_that_does_not_notify_is_refused() {
     let r = release();
     let mut b = outbound(&r.plan);
     b.settings.insert("prefix".into(), "x".repeat(20_000));
+    let command = gf_connect::Order {
+        binding: &b,
+        plan: &r.plan,
+        trace: &r.run.trace,
+        intent: r
+            .run
+            .trace
+            .intents
+            .iter()
+            .find(|i| i.kind == "simulated_notify")
+            .unwrap(),
+        secrets: &gf_connect::NoSecrets,
+    };
+    let err = gf_connect::Outbound::prepare(
+        &gf_connect::adapters::messages::TEAM_NOTIFICATION_SENDER,
+        &command,
+    )
+    .unwrap_err();
+    assert!(err.to_string().contains("larger than 16384"), "{err}");
     let mut sink = Memory::default();
     let mut g = Gateway::new(&r.plan, Runtime::Host, Journal::default(), &mut sink);
     let err = g
@@ -446,7 +465,7 @@ fn a_notice_too_long_or_a_node_that_does_not_notify_is_refused() {
             &mut Emulator::default(),
         )
         .unwrap_err();
-    assert!(err.to_string().contains("larger than 16384"), "{err}");
+    assert!(err.to_string().contains("longer than 200"), "{err}");
     use gf_connect::Outbound;
     let mut intent = r
         .run

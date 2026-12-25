@@ -1,0 +1,92 @@
+# SMS check-in: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "sms-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = ["channel.sms.simulated", "evidence.response"]
+adapter = "channel.sms.gateway"
+sensitivity = "low"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
+audiences = ["family-friends", "digital-legacy", "conflict-zones", "living-alone", "solo-travellers", "walking-home"]
+related = ["email-check-in", "mobile-push", "provider-health-observer", "sms-retrieval-notice"]
+demo = "contact-outage"
+slug_cs = "potvrzeni-sms"
+slug_en = "sms-check-in"
+
+[cs]
+name = "Potvrzení přes SMS"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+what = "Na začátku cyklu ti přijde krátká SMS s jednorázovým kódem. Odpovíš na ni zprávou s tímto kódem. Kód patří jen k této výzvě, takže plán pozná, že reaguješ teď, a ne zopakovanou starou zprávou."
+who = "Lidé, kteří mají telefon pořád u sebe, ale nechtějí další aplikaci, a starší členové rodiny. Hodí se i tam, kde mobilní data nefungují, ale obyčejná síť ano."
+valid = "Platí jen odpověď, která nese kód aktuální výzvy a kterou hostitel plánu přijal během otevřeného okna. Doručenka od operátora říká jen to, že zpráva dorazila do telefonu, ne že ji někdo četl, natož že jsi v pořádku: nepočítá se. Čas, který ukazuje telefon odesílatele, nehraje roli; rozhoduje čas přijetí."
+threats = "SMS není šifrovaná a operátor ji vidí. Kdo převezme tvé číslo (výměnou SIM nebo přesměrováním), může odpovídat za tebe; proto se SMS hodí spíš jako jeden z více kanálů a plán může chtít druhé potvrzení. Číslo odesílatele lze podvrhnout, ale bez kódu aktuální výzvy taková zpráva neprojde. V místech, kde operátora kontroluje stát, prozrazuje i samotný provoz, že se pravidelně ozýváš."
+permissions = [
+  "Tvoje telefonní číslo, ověřené zkušební zprávou.",
+  "Hostitel plánu potřebuje jen bránu, která SMS posílá a přijímá; tvůj telefon ani jeho obsah nevidí.",
+]
+configure = [
+  "Zadej číslo a potvrď zkušební kód.",
+  "Ulož si číslo, ze kterého výzvy chodí, abys je poznal.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě.",
+]
+failure = "Když brána nebo operátor nefunguje a pozorovatel kanálu to zaznamená, ticho se ti nepřičte: okno skončí stavem neznámo a plán se pozastaví. Odpověď po zavření okna cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Zpráva s cizím nebo neúplným kódem se odmítne."
+timing = "SMS bývá rychlá, ale v přetížené síti může dorazit i za hodiny. Okno počítá s časem, kdy hostitel odpověď přijal, ne kdy jsi ji odeslal."
+retention = "Do neměnného deníku se zapíše výsledek kontroly kódu, čas přijetí a zkrácená podoba čísla. Text zpráv se neukládá."
+interacts = "Obvykle stojí vedle e-mailu nebo oznámení v telefonu ve stejném okně: stačí platná odpověď kterýmkoli kanálem. Zdraví kanálu sleduje pozorovatel; bez něj je ticho v SMS jen neznámý stav."
+demo = "Simulace výpadku kontaktu ukáže SMS bránu, která po dvou dnech přestane fungovat. Okno pak nevyprší jako mlčení, ale jako neznámý stav, plán se zastaví a nikdo nic nedostane."
+not_built = "Skutečná SMS brána zatím neexistuje: nosič je zaregistrovaný jako nečinný a odmítne se spustit, protože doručenky zatím nejsou ověřené pozorování. Simulace používá syntetické zprávy."
+inputs = ["výzva s jednorázovým kódem vázaným na plán, cyklus a nonce", "tvoje odpověď s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj telefon", "Operátor a SMS brána", "Kontrola kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Doručeno neznamená přečteno"
+story = "Marek jezdí na hory, kde signál chvíli je a chvíli není. Výzva mu jednou přijde v pátek večer a operátor hlásí doručeno, jenže Marek je zrovna na hřebeni. Plán doručenku nebere jako odpověď a čeká. V neděli ráno Marek sejde do údolí a odpoví kódem z výzvy, okno je ještě otevřené a cyklus se uzavře."
+
+[[cs.faq]]
+q = "Počítá se, že mi SMS byla doručena?"
+a = "Ne. Doručenka jen říká, že zpráva dorazila do telefonu. Potvrzení je až tvoje odpověď s kódem."
+
+[[cs.faq]]
+q = "Co když nebudu mít signál?"
+a = "Když nefungovala celá síť a pozorovatel kanálu to ukáže, okno skončí stavem neznámo a plán počká. Když jsi byl bez signálu jen ty, plán to nepozná a ticho se počítá. Odpovědět můžeš i jiným kanálem, který máš v plánu."
+
+[en]
+name = "SMS check-in"
+title = "SMS check-in: reply with the code from the challenge"
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+what = "At the start of a cycle a short text with a one-time code reaches you. You reply with that code. The code belongs to this challenge only, so the plan knows you are answering now, not replaying an old message."
+who = "People who always have their phone with them but want no extra app, and older family members. It also works where mobile data does not but the ordinary network does."
+valid = "Only a reply that carries the current challenge's code and that the plan's host received while the window was open. The operator's delivery report only says the message reached the phone, not that anyone read it, let alone that you are fine: it does not count. The time shown on the sender's phone plays no role; the time of receipt decides."
+threats = "SMS is not encrypted and the operator can read it. Someone who takes over your number (a SIM swap or a forward) can answer for you, so SMS works best as one of several channels and the plan can require a second confirmation. A sender number can be spoofed, but without the current challenge's code such a message fails. Where the state controls the operator, the traffic alone reveals that you check in regularly."
+permissions = [
+  "Your phone number, verified with a test message.",
+  "The plan's host needs only the gateway that sends and receives texts; it cannot see your phone or its contents.",
+]
+configure = [
+  "Enter your number and confirm the test code.",
+  "Save the number the challenges come from, so you recognise them.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Add a second channel, such as email, in case the network goes down.",
+]
+failure = "When the gateway or the operator fails and the channel observer records it, the silence is not counted against you: the window ends as unknown and the plan pauses. A reply after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A message with someone else's or an incomplete code is refused."
+timing = "SMS is usually fast, but in a congested network it can take hours. The window counts the time the host received your reply, not when you sent it."
+retention = "The append-only log keeps the result of the code check, the time of receipt and a shortened form of the number. Message texts are not stored."
+interacts = "Usually sits beside email or a phone notification in the same window: a valid answer on any channel is enough. An observer watches the channel's health; without one, silence on SMS is only unknown."
+demo = "The contact outage simulation shows the SMS gateway failing after two days. The window then ends not as silence but as unknown, the plan stops and nobody receives anything."
+not_built = "A real SMS gateway does not exist yet: the carrier is registered as inert and refuses to start, because delivery reports are not yet a verified observation. The simulation uses synthetic messages."
+inputs = ["a challenge with a one-time code bound to the plan, cycle and nonce", "your reply carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your phone", "Operator and SMS gateway", "Code check", "Challenge and window check", "The plan's rule"]
+story_title = "Delivered is not read"
+story = "Marek goes to the mountains, where the signal comes and goes. One Friday evening a challenge arrives and the operator reports it delivered, but Marek is up on the ridge. The plan does not take the delivery report as an answer and waits. On Sunday morning Marek walks down to the valley and replies with the code; the window is still open and the cycle closes."
+
+[[en.faq]]
+q = "Does it count that the text was delivered?"
+a = "No. A delivery report only says the message reached the phone. Your reply with the code is the confirmation."
+
+[[en.faq]]
+q = "What if I have no signal?"
+a = "If the whole network was down and the channel observer shows it, the window ends as unknown and the plan waits. If only you had no signal, the plan cannot tell and the silence counts. You can also answer on another channel in your plan."

@@ -1,0 +1,106 @@
+# Personal letters: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 6
+id = "personal-letters"
+family = "release"
+group = "messages"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["personal-recording", "email-message", "sms-retrieval-notice"]
+demo = "archive-handover"
+slug_cs = "osobni-dopisy"
+slug_en = "personal-letters"
+
+[cs]
+name = "Osobní dopisy"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
+what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Aby dopis četl jen jeho adresát, patří každý do vlastního plánu: jeden plán dnes předá všem příjemcům totéž."
+who = "Děti, partner, rodiče, přátelé: každý adresát dostane svůj dopis a nic víc. O dopisech ostatních se nedozví, pokud mu to sám nenapíšeš."
+valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
+threats = "Dopis, který dorazí v nepravou chvíli, může ublížit, proto podléhá stejně přísnému řetězci jako předání dokumentů a podepsané odvolání během ochranné lhůty má vždy přednost. Dopis přečtený někým jiným je únik soukromí; doručuje se jen jmenovanému adresátovi. Po doručení ho nejde vzít zpět. Napsaný dopis může časem zastarat, proto ho pravidelně čti znovu."
+permissions = [
+  "Místo, kde dopisy čekají v šifrované podobě, dostupné jen hostiteli plánu.",
+  "Pro každého adresáta cesta, jak dopis převezme: e-mail, oznámení s vyzvednutím nebo předání v ruce.",
+  "Žádný z dopisů není nikde veřejně.",
+]
+configure = [
+  "Napiš dopis pro každého adresáta zvlášť a každý ulož do vlastního plánu.",
+  "U každého zvol, jak se k němu dopis dostane a jak se adresát dozví, že na něj čeká.",
+  "Nastav pro dopisy podmínky a ochrannou lhůtu; klidně přísnější než pro ostatní účinky.",
+  "Jednou za čas dopisy přečti a uprav; plán vždy předá poslední verzi, kterou jsi schválil.",
+]
+failure = "Když se dopis nepodaří doručit, hostitel to zapíše a dopis zůstane čekat na místě převzetí. Plán ho nedoručí nikomu jinému. Když nastane neshoda serverů, nestane se nic, dokud se neshodnou."
+timing = "Po doručení zůstane dopis u adresáta navždy. Hostitel účinek zapíše a znovu ho nespustí ani po výpadku a obnově sítě. Odvolání po doručení se zapíše jako pozdní; dopis už u adresáta je."
+retention = "Deník účinků uchová identifikátor účinku, adresáta a čas doručení, ne text dopisu. Dopis sám zůstane v plánu, dokud ho nesmažeš."
+interacts = "K dopisu se často přidává oznámení e-mailem nebo SMS, že na adresáta něco čeká. Pro zvukový nebo obrazový vzkaz je tu osobní nahrávka."
+demo = "Simulace předání archivu ukáže celou cestu dopisu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání jmenovaným příjemcům, jednou, se stálým identifikátorem účinku."
+not_built = "Skutečné doručení dopisů neexistuje; simulace předá syntetický dokument do místní schránky odchozích účinků. Šifrované uložení dopisů a jejich převzetí adresátem nejsou postavené."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "dopisy, každý se svým adresátem"]
+outputs = ["každý dopis u svého adresáta (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání dopisu", "Záznam výsledku"]
+payload = [
+  "Osobní dopis pro jednoho adresáta.",
+  "Volitelně krátká průvodní zpráva, proč dopis přichází právě teď.",
+]
+visibility_note = "Každý dopis čte jen jeho adresát. Nic se nezveřejňuje a ostatní adresáti cizí dopisy nevidí."
+story_title = "Dopisy v šuplíku plánu"
+story = "Eva má dvě dospívající děti a ví, co by jim chtěla říct, kdyby nemohla. Napsala Lee a Markovi každému vlastní dopis, každý má svůj plán a v něm přísnější podmínky než její ostatní plány. Každé narozeniny dopisy přečte znovu a jednu větu většinou přepíše. Plán vždycky drží jen poslední verzi, kterou schválila. Zatím žádný dopis neodešel a Eva doufá, že to tak dlouho zůstane."
+
+[[cs.faq]]
+q = "Uvidí adresát dopisy ostatních?"
+a = "Ne, pokud má každý dopis vlastní plán. Dopisy v jednom plánu by dostali všichni jeho příjemci. Pokud chceš, aby o sobě věděli, napiš jim to do dopisu sám."
+
+[[cs.faq]]
+q = "Můžu dopis kdykoli změnit?"
+a = "Ano, dokud neodešel. Plán předá poslední verzi, kterou jsi podepsal. Po doručení už dopis změnit nejde."
+
+[en]
+name = "Personal letters"
+title = "Farewell letters that reach only the person they are for"
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
+what = "You write letters to the people who matter to you, one each. The plan keeps them sealed and hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. For a letter to be read by its addressee alone, each belongs in a plan of its own: one plan gives all its recipients the same thing today."
+who = "Children, a partner, parents, friends: each addressee gets their own letter and nothing more. They do not learn about the others' letters unless you tell them yourself."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. You can set stricter conditions for letters than for practical messages."
+threats = "A letter that arrives at the wrong moment can hurt, so it goes through the same strict chain as a document handover, and a signed stand-down during the hold always wins. A letter read by someone else is a privacy breach; it is delivered to the named addressee only. Once delivered it cannot be taken back. A letter can go stale over time, so reread it now and then."
+permissions = [
+  "A place where the letters wait encrypted, reachable only by the plan's host.",
+  "For each addressee, a way to receive the letter: email, a retrieval notice, or a handover in person.",
+  "None of the letters is public anywhere.",
+]
+configure = [
+  "Write a letter for each addressee separately and store each in a plan of its own.",
+  "For each, choose how the letter will reach them and how they will learn it is waiting.",
+  "Set the conditions and the hold for letters; stricter than for other effects if you like.",
+  "Reread and revise the letters now and then; the plan always hands over the latest version you approved.",
+]
+failure = "When a letter cannot be delivered, the host records it and the letter keeps waiting at the pickup place. The plan never delivers it to anyone else. When the nodes disagree, nothing happens until they agree."
+timing = "Once delivered, the letter stays with the addressee for good. The host records the effect and never runs it again, not even after a network outage heals. A stand-down after delivery is recorded as late; the letter is already with its addressee."
+retention = "The effect log keeps the effect's id, the addressee and the time of delivery, not the letter's text. The letter itself stays in the plan until you delete it."
+interacts = "A letter is often paired with an email or SMS notice that something is waiting. For a voice or video message there is the personal recording."
+demo = "The archive handover simulation shows a letter's whole path: verified silence, the friends' quorum, node agreement, the hold and a simulated handover to the named recipients, once, under a stable effect id."
+not_built = "Real delivery of letters does not exist; the simulation hands a synthetic document to a local outbox of effects. Encrypted storage of the letters and the addressee's pickup are not built."
+inputs = ["the plan's decision that the effect may run", "the letters, each with its addressee"]
+outputs = ["each letter with its addressee (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Letter handover", "Outcome record"]
+payload = [
+  "A personal letter for one addressee.",
+  "Optionally a short covering note on why the letter arrives now.",
+]
+visibility_note = "Each letter is read by its addressee only. Nothing is published, and addressees do not see each other's letters."
+story_title = "Letters in the plan's drawer"
+story = "Eva has two teenage children and knows what she would want to tell them if she no longer could. She wrote Lea and Marek a letter each, each in a plan of its own with stricter conditions than her other plans. Every birthday she rereads the letters and usually rewrites a sentence. The plan only ever holds the latest version she approved. No letter has gone out yet, and Eva hopes it stays that way for a long time."
+
+[[en.faq]]
+q = "Will an addressee see the others' letters?"
+a = "Not if each letter has a plan of its own. Letters in one plan would go to all of its recipients. If you want them to know about each other, say so in the letters yourself."
+
+[[en.faq]]
+q = "Can I change a letter at any time?"
+a = "Yes, until it has gone out. The plan hands over the latest version you signed. Once delivered, a letter cannot be changed."

@@ -66,6 +66,7 @@ pub enum CtxValue {
     Int(i64),
     Str(String),
     Bool(bool),
+    List(Vec<String>),
 }
 
 pub type Ctx = BTreeMap<String, CtxValue>;
@@ -158,6 +159,9 @@ impl Policy {
                 CtxValue::Int(i) => Dynamic::from(*i),
                 CtxValue::Str(s) => Dynamic::from(s.clone()),
                 CtxValue::Bool(b) => Dynamic::from(*b),
+                CtxValue::List(l) => {
+                    Dynamic::from_array(l.iter().map(|s| Dynamic::from(s.clone())).collect())
+                }
             };
             map.insert(k.as_str().into(), d);
         }
@@ -178,6 +182,40 @@ impl Policy {
                 PolicyError::new(
                     "wrong_type",
                     format!("{}::{function} returned {t}, expected a string", self.id),
+                )
+            })
+    }
+
+    /// Call a function that must return a list of maps whose values are strings, such as the
+    /// refusals of a connector's rules.
+    pub fn call_maps(
+        &self,
+        function: &str,
+        ctx: &Ctx,
+    ) -> Result<Vec<BTreeMap<String, String>>, PolicyError> {
+        let d = self.call(function, ctx)?;
+        let t = d.type_name().to_string();
+        d.into_array()
+            .ok()
+            .and_then(|list| {
+                list.into_iter()
+                    .map(|m| {
+                        m.try_cast::<Map>()?
+                            .into_iter()
+                            .map(|(k, v)| {
+                                Some((k.to_string(), v.into_immutable_string().ok()?.to_string()))
+                            })
+                            .collect()
+                    })
+                    .collect()
+            })
+            .ok_or_else(|| {
+                PolicyError::new(
+                    "wrong_type",
+                    format!(
+                        "{}::{function} returned {t}, expected a list of maps of strings",
+                        self.id
+                    ),
                 )
             })
     }
@@ -282,6 +320,23 @@ mod tests {
             p.call_int("nope", &ctx()).unwrap_err().code,
             "missing_function"
         );
+    }
+
+    #[test]
+    fn a_list_goes_in_and_a_list_of_maps_comes_out() {
+        let mut c = ctx();
+        c.insert("names".into(), CtxValue::List(vec!["a".into(), "b".into()]));
+        let p = Policy::load("p", "fn f(ctx) { [#{ code: ctx.names[1], field: \"x\" }] }").unwrap();
+        let out = p.call_maps("f", &c).unwrap();
+        assert_eq!((out.len(), out[0]["code"].as_str()), (1, "b"));
+        for wrong in ["42", "[1]", "[#{ code: 1 }]", "#{ code: \"a\" }"] {
+            let p = Policy::load("p", &format!("fn f(ctx) {{ {wrong} }}")).unwrap();
+            assert_eq!(
+                p.call_maps("f", &c).unwrap_err().code,
+                "wrong_type",
+                "{wrong}"
+            );
+        }
     }
 
     #[test]

@@ -1,0 +1,107 @@
+# SMS retrieval notice: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "sms-retrieval-notice"
+family = "release"
+group = "messages"
+role = "notification"
+simulated_by = ["effect.simulated_notify"]
+adapter = "channel.sms.gateway"
+sensitivity = "medium"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+audiences = ["family-friends", "conflict-zones", "digital-legacy", "walking-home"]
+related = ["email-message", "private-document-handover", "encrypted-archive"]
+demo = "archive-handover"
+slug_cs = "sms-oznameni-o-vyzvednuti"
+slug_en = "sms-retrieval-notice"
+
+[cs]
+name = "SMS s oznámením o vyzvednutí"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
+what = "SMS je jen zvonek u dveří. Řekne příjemci, že pro něj něco čeká, a připomene mu, kde a jak si to vyzvedne: na místě, které zná z dřívější domluvy, a s něčím, co má jen on. Samotná zpráva, dopis ani dokument v SMS nikdy nejsou."
+who = "Lidé, kteří e-mail čtou málo nebo vůbec, ale telefon mají pořád u sebe: rodiče, sourozenci, kamarádi. Každý dostane jednu krátkou zprávu na číslo, které je v plánu u jeho jména."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku. Jeden cyklus dnes provede jediný účinek, proto SMS upozorňuje na něco, co už na domluveném místě leží. Platí pro ni: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
+threats = "SMS není šifrovaná a vidí ji operátor. Číslo mohl mezitím dostat někdo jiný a SIM lze podvodně přenést, proto SMS sama nic neotevře. Podvodné SMS s odkazy jsou běžné, takže příjemce má předem vědět, že pravá zpráva ho pošle jen na místo, které už zná, a odkazu v SMS věřit nemusí. Odeslanou SMS nejde vzít zpět."
+permissions = [
+  "SMS brána nebo služba, kterou hostitel plánu smí použít jen k tomuto účelu.",
+  "Telefonní čísla příjemců uložená v plánu, nikde veřejně.",
+  "Příjemce potřebuje pro vyzvednutí něco, co mu předáš předem: domluvené místo a vlastní klíč nebo heslo.",
+]
+configure = [
+  "S každým příjemcem se předem domluv, kde si případnou zprávu vyzvedne a čím se tam prokáže.",
+  "Napiš krátký text bez obsahu a bez tajemství: kdo píše, že něco čeká a kde.",
+  "Ověř čísla zkušební SMS a domluvte se, jak pravou zprávu pozná.",
+  "Ulož na domluvené místo předem to, na co SMS upozorní; plán v jednom cyklu obojí neudělá.",
+]
+failure = "Když brána nebo operátor SMS nedoručí, hostitel to zapíše k účinku. Co leží na domluveném místě, tam čeká dál, jen o tom příjemce neví. Jinou cestou to plán nezkusí, proto se na místě domluv předem."
+timing = "Po odeslání se SMS nedá změnit ani zrušit. Hostitel ji zapíše jako proběhlý účinek a podruhé ji neodešle. Co čeká na místě vyzvednutí, se řídí vlastními pravidly toho konektoru, například časem platnosti přístupu."
+retention = "Deník účinků uchová identifikátor účinku, číslo příjemce, čas odeslání a výsledek doručení podle brány. Text SMS zůstává v plánu."
+interacts = "Patří k předání dokumentů, šifrovanému archivu nebo osobním dopisům: upozorní, že něco čeká. Sama nic nedoručuje a nikdy nenese tajemství."
+demo = "Simulace předání archivu ukáže, kdy plán smí účinek spustit a že proběhne jednou. Oznámení SMS by bylo samostatný účinek, který prochází stejným řetězcem jako předání."
+not_built = "Skutečné posílání SMS neexistuje. Registrovaný SMS nosič je nečinný a odmítne se spustit; simulace zapíše zprávu jen do místní schránky odchozích účinků. Ověření, že si příjemce zprávu opravdu vyzvedl, není navržené."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "krátký text oznámení a číslo příjemce"]
+outputs = ["SMS příjemci (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Odeslání SMS", "Záznam výsledku"]
+payload = [
+  "Krátké oznámení, že pro příjemce něco čeká.",
+  "Připomenutí domluveného místa a způsobu, jak si to bezpečně vyzvednout.",
+]
+visibility_note = "SMS vidí příjemce a jeho operátor. Proto nenese žádný obsah ani tajemství, jen oznámení."
+story_title = "Zpráva pro tátu"
+story = "Marek ví, že jeho otec e-mail neotevře, ale telefon má pořád v kapse. Domluvili se proto, že kdyby se Markovi něco stalo, přijde tátovi SMS a dopis si vyzvedne u Markovy sestry Lei, která má jeho kopii. V SMS stojí jen: „Tady Markův plán. Čeká na tebe dopis, vyzvedni si ho u Ley, jak jsme se domluvili.“ Žádný odkaz, žádný text dopisu. Táta tak nemusí nic hledat v telefonu a podvodník by ze SMS nic nezískal."
+
+[[cs.faq]]
+q = "Proč SMS nenese rovnou celou zprávu?"
+a = "Protože ji vidí operátor, číslo mohlo změnit majitele a podvodné SMS vypadají stejně. Oznámení, které jen ukáže na domluvené místo, nic neprozradí, ani když skončí v cizím telefonu."
+
+[[cs.faq]]
+q = "Smí SMS obsahovat odkaz?"
+a = "Může, ale nemusí, a příjemce mu nemá věřit naslepo. Bezpečnější je místo, které zná z dřívější domluvy; SMS mu ho jen připomene."
+
+[en]
+name = "SMS retrieval notice"
+title = "An SMS that says where to collect a message securely"
+description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
+what = "The SMS is only a doorbell. It tells the recipient that something is waiting and reminds them where and how to collect it: at a place they know from an earlier agreement, with something only they hold. The message, letter or document itself is never in the SMS."
+who = "People who rarely read email but always have their phone: parents, siblings, friends. Each gets one short message to the number listed under their name in the plan."
+valid = "Only the plan's decision under this effect's own rule. One cycle carries out a single effect today, so the SMS announces something that already lies at the agreed place. It takes verified silence, the friends' quorum, node agreement and a hold with no stand-down. A carrier's delivery report does not mean the recipient read it, and it confirms nothing."
+threats = "An SMS is not encrypted and the carrier sees it. The number may have passed to someone else and a SIM can be fraudulently swapped, so the SMS opens nothing on its own. Scam texts with links are common, so the recipient should know beforehand that a genuine notice only points to a place they already know and that they need not trust a link in it. A sent SMS cannot be taken back."
+permissions = [
+  "An SMS gateway or service the plan's host may use for this purpose only.",
+  "The recipients' phone numbers, kept in the plan and nowhere public.",
+  "For the pickup, something the recipient receives from you beforehand: the agreed place and their own key or passphrase.",
+]
+configure = [
+  "Agree with each recipient beforehand where they would collect a message and how they prove it is them.",
+  "Write a short text with no content and no secret: who is writing, that something is waiting, and where.",
+  "Check the numbers with a test SMS and agree how the recipient will recognise the real one.",
+  "Put what the SMS announces at the agreed place beforehand; the plan does not do both in one cycle.",
+]
+failure = "When the gateway or carrier does not deliver the SMS, the host records it against the effect. What lies at the agreed place keeps waiting there, only the recipient does not know. The plan does not try another way, so agree on the place beforehand."
+timing = "Once sent, the SMS cannot be changed or recalled. The host records it as a completed effect and never sends it twice. What waits at the pickup place follows that connector's own rules, such as how long access stays valid."
+retention = "The effect log keeps the effect's id, the recipient's number, the time of sending and the delivery result reported by the gateway. The SMS text stays in the plan."
+interacts = "Belongs with a document handover, an encrypted archive or personal letters: it announces that something is waiting. It delivers nothing itself and never carries a secret."
+demo = "The archive handover simulation shows when the plan may run an effect and that it runs once. An SMS notice would be an effect of its own that goes through the same chain as a handover."
+not_built = "Real SMS sending does not exist. The registered SMS carrier is inert and refuses to start; the simulation only writes the message to a local outbox of effects. Confirming that the recipient actually collected the message is not designed."
+inputs = ["the plan's decision that the effect may run", "a short notice text and the recipient's number"]
+outputs = ["an SMS to the recipient (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "SMS delivery", "Outcome record"]
+payload = [
+  "A short notice that something is waiting for the recipient.",
+  "A reminder of the agreed place and how to collect it securely.",
+]
+visibility_note = "The recipient and their carrier see the SMS. That is why it carries no content and no secret, only a notice."
+story_title = "A message for Dad"
+story = "Marek knows his father will never open an email, but always has his phone in his pocket. So they agreed that if something happened to Marek, his father would get an SMS and collect the letter from Marek's sister Lea, who keeps a copy. The SMS says only: \"This is Marek's plan. A letter is waiting for you; collect it from Lea, as we agreed.\" No link, no text of the letter. His father has nothing to look for on the phone, and a fraudster would learn nothing from it."
+
+[[en.faq]]
+q = "Why does the SMS not carry the whole message?"
+a = "Because the carrier sees it, the number may have changed hands and scam texts look the same. A notice that only points to an agreed place reveals nothing, even if it lands on a stranger's phone."
+
+[[en.faq]]
+q = "May the SMS contain a link?"
+a = "It may, but it does not have to, and the recipient should not trust it blindly. A place they know from an earlier agreement is safer; the SMS only reminds them of it."

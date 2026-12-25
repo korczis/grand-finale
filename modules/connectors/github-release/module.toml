@@ -1,0 +1,102 @@
+# GitHub release: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "github-release"
+family = "release"
+group = "code"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["self-hosters"]
+related = ["repository-visibility", "source-archive", "pages-publication", "repository-succession"]
+demo = "confidential-bundle"
+slug_cs = "vydani-na-githubu"
+slug_en = "github-release-publication"
+
+[cs]
+name = "Vydání na GitHubu"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+description = "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou."
+what = "Plán zveřejní ve veřejném repozitáři vydání, které sis připravil předem: značku verze, poznámky k vydání a přiložené soubory. Typicky poslední stabilní verzi a vzkaz uživatelům, jestli projekt někdo převzal a kde hledat dál. Plán nic nepíše za tebe; zveřejní jen to, co jsi schválil."
+who = "Kdokoli. Vydání ve veřejném repozitáři vidí každý, upozornění dostanou sledující repozitáře a balíčkovací nástroje si ho mohou hned stáhnout."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé předání."
+threats = "Zveřejnění je nevratné: vydání si mohou stáhnout lidé, zrcadla i balíčkovací registry, a když ho pak smažeš, jejich kopie zůstanou. Někdo tě může nutit, aby vydání vyšlo dřív, nebo podstrčit jiný obsah; podepsané odvolání během zadržení vyhraje a obsah vydání je otištěný v plánu, takže jiný soubor neprojde. Přiložené soubory projdi předem: žádná tajemství, žádné cizí osobní údaje. Ukradený token s právem vydávat by stačil k vydání mimo plán, proto má co nejužší rozsah."
+permissions = [
+  "Token s právem vytvářet vydání jen ve vybraném repozitáři.",
+  "Token je zašifrovaný pro hostitele plánu a nikdy neleží v repozitáři ani na webu.",
+  "Repozitář musí být veřejný už předtím; zveřejnění repozitáře je samostatný efekt.",
+]
+configure = [
+  "Připrav značku verze, poznámky k vydání a soubory a nech si je od někoho přečíst.",
+  "Zkontroluj soubory: žádná hesla, klíče ani cizí osobní údaje.",
+  "Do poznámek napiš, kdo projekt převzal nebo že už ho nikdo neudržuje.",
+  "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.",
+  "V simulaci si vyzkoušej, že podepsané odvolání během zadržení vydání zastaví.",
+]
+failure = "Když forge vydání odmítne (značka už existuje, chybí právo, token vypršel), nic se nezveřejní a plán zapíše odmítnutí s důvodem. Když se obsah vydání neshoduje s otiskem v plánu, efekt se nespustí vůbec."
+timing = "Vydání je veřejné hned. Sledující dostanou upozornění a automatické nástroje si ho začnou stahovat. Plán už nic dalšího nedělá."
+retention = "Do neměnného deníku efektů se zapíše značka, otisk obsahu, čas, důkazy a odpověď forge. Každý efekt se zapíše jen jednou. Soubory vydání si hostitel neukládá."
+interacts = "Obvykle jde po zveřejnění repozitáře nebo po předání nástupci a spolu se zveřejněním stránek projektu. Každý z těchto efektů má vlastní pravidlo."
+demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné vydání simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace vydání nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nevydá."
+inputs = ["schválený plán s pravidlem pro tento efekt", "připravená značka, poznámky a soubory s otiskem"]
+outputs = ["veřejné vydání v repozitáři", "záznam v deníku efektů s odpovědí forge"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Zveřejnění vydání", "Záznam výsledku"]
+payload = ["značka verze a poznámky k vydání", "přiložené soubory, které jsi předem schválil"]
+visibility_note = "Veřejné pro kohokoli. Smazání vydání nevrátí kopie, které si lidé a nástroje mezitím stáhli."
+story_title = "Verze 3.0 a vzkaz na rozloučenou"
+story = "Eva vydává malý nástroj pro převod map a ví, že ho používá pár stovek lidí. Připraví si verzi 3.0 s opravami, které už nestihla ohlásit, a poznámku, že projekt převezme Marek. Kolega jí při kontrole upozorní, že jeden testovací soubor obsahuje adresy skutečných lidí. Eva ho nahradí syntetickými daty a teprve pak vydání do plánu přidá."
+
+[[cs.faq]]
+q = "Co když se vrátím a vydání už je venku?"
+a = "Můžeš ho upravit nebo smazat, ale kopie, které si mezitím stáhli lidé a nástroje, zůstanou. Proto má zveřejnění přísnější podmínky a zadržení, během kterého ho můžeš podepsaně zastavit."
+
+[[cs.faq]]
+q = "Napíše plán poznámky k vydání sám?"
+a = "Ne. Zveřejní jen to, co jsi připravil a schválil, a otisk obsahu hlídá, aby se nic nezměnilo."
+
+[en]
+name = "GitHub release"
+title = "A final GitHub release of your project, prepared in advance"
+description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
+what = "The plan publishes a release you prepared in advance in a public repository: a version tag, release notes and attached files. Typically the last stable version and a note to users on whether someone took the project over and where to look next. The plan writes nothing for you; it publishes only what you approved."
+who = "Anyone. A release in a public repository is visible to everyone, watchers are notified and package tools can fetch it at once."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
+threats = "Publishing is irreversible: people, mirrors and package registries may fetch the release, and deleting it later leaves their copies in place. Someone may pressure you to release early or slip in other content; a signed stand-down during the hold wins, and the release's content is fingerprinted in the plan, so a different file does not pass. Review the attached files beforehand: no secrets, no third-party personal data. A stolen token allowed to publish releases would be enough to publish outside the plan, so its scope is as narrow as possible."
+permissions = [
+  "A token allowed to create releases in the chosen repository only.",
+  "The token is encrypted for the plan's host and never sits in a repository or on the web.",
+  "The repository must already be public; making it public is a separate effect.",
+]
+configure = [
+  "Prepare the version tag, release notes and files, and have someone read them.",
+  "Check the files: no passwords, keys or third-party personal data.",
+  "Say in the notes who took the project over, or that nobody maintains it any more.",
+  "Give this effect a stricter quorum and a longer hold than a private delivery.",
+  "Check in the simulation that a signed stand-down during the hold stops the release.",
+]
+failure = "When the forge refuses the release (the tag already exists, a permission is missing, the token expired), nothing is published and the plan records the refusal with its reason. When the release's content does not match the fingerprint in the plan, the effect does not start at all."
+timing = "The release is public at once. Watchers are notified and automated tools start fetching it. The plan does nothing more."
+retention = "The append-only effect log records the tag, the content fingerprint, the time, the evidence and the forge's answer. Each effect is recorded once. The host keeps no copy of the release files."
+interacts = "Usually follows making the repository public or handing it to a successor, alongside publishing the project's pages. Each of these effects has its own rule."
+demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the release itself yet."
+not_built = "This connector is only proposed: the simulator does not model a release and no real forge carrier exists, so nothing is released."
+inputs = ["an authorized plan with a rule for this effect", "the prepared tag, notes and files with their fingerprint"]
+outputs = ["a public release in the repository", "an entry in the effect log with the forge's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Release publication", "Outcome record"]
+payload = ["a version tag and release notes", "attached files you approved in advance"]
+visibility_note = "Public to anyone. Deleting the release does not recall the copies people and tools fetched in the meantime."
+story_title = "Version 3.0 and a goodbye note"
+story = "Eva maintains a small map conversion tool and knows a few hundred people use it. She prepares version 3.0 with the fixes she never got to announce, and a note saying Marek will take the project over. While reviewing it, a colleague points out that one test file holds the addresses of real people. Eva replaces it with synthetic data and only then adds the release to the plan."
+
+[[en.faq]]
+q = "What if I come back and the release is already out?"
+a = "You can edit or delete it, but the copies people and tools fetched meanwhile remain. That is why publishing has stricter conditions and a hold during which a signed stand-down stops it."
+
+[[en.faq]]
+q = "Does the plan write the release notes itself?"
+a = "No. It publishes only what you prepared and approved, and the content fingerprint makes sure nothing changed."

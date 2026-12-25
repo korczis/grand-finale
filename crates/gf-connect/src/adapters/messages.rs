@@ -6,6 +6,7 @@
 
 use super::formats::hmac_hex;
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime};
+use crate::generated;
 use crate::transport::Request;
 use crate::{sha256_hex, Command, ConnectorError, Order, Outbound, Part, CONTRACT_VERSION};
 use gf_engine::eval::Request as Asked;
@@ -43,13 +44,6 @@ pub(crate) const fn sends(
     }
 }
 
-const PREFIX: Field = Field {
-    name: "prefix",
-    required: false,
-    secret: false,
-    about: "Words put before each message, such as the team's name.",
-};
-
 const NOTIFIES: &[Capability] = &[Capability::Execute("simulated_notify")];
 const NOTIFIES_AND_WARNS: &[Capability] = &[
     Capability::Execute("simulated_notify"),
@@ -61,7 +55,7 @@ pub const TEAM_NOTIFICATION: Descriptor = sends(
     "notification",
     &["oznameni-tymu"],
     NOTIFIES,
-    &[PREFIX],
+    generated::TEAM_NOTIFICATION,
     16 * 1024,
 );
 pub const TEAM_ESCALATION: Descriptor = sends(
@@ -69,7 +63,7 @@ pub const TEAM_ESCALATION: Descriptor = sends(
     "notification",
     &["upozorneni-tymu"],
     NOTIFIES,
-    &[PREFIX],
+    generated::TEAM_ESCALATION,
     16 * 1024,
 );
 pub const EMAIL: Descriptor = sends(
@@ -77,7 +71,7 @@ pub const EMAIL: Descriptor = sends(
     "notification",
     &["e-mailova-zprava"],
     NOTIFIES_AND_WARNS,
-    &[],
+    generated::EMAIL_MESSAGE,
     64 * 1024,
 );
 pub const SMS: Descriptor = sends(
@@ -85,7 +79,7 @@ pub const SMS: Descriptor = sends(
     "notification",
     &["sms-oznameni-o-vyzvednuti"],
     NOTIFIES_AND_WARNS,
-    &[],
+    generated::SMS_RETRIEVAL_NOTICE,
     1024,
 );
 pub const MESSENGER: Descriptor = sends(
@@ -93,7 +87,7 @@ pub const MESSENGER: Descriptor = sends(
     "notification",
     &["oznameni-v-messengeru"],
     NOTIFIES_AND_WARNS,
-    &[],
+    generated::SECURE_MESSENGER_NOTICE,
     16 * 1024,
 );
 pub const WORKFLOW: Descriptor = sends(
@@ -101,7 +95,7 @@ pub const WORKFLOW: Descriptor = sends(
     "notification",
     &["webhook-externiho-workflow"],
     NOTIFIES,
-    &[super::SIGNING_SECRET],
+    generated::EXTERNAL_WORKFLOW_WEBHOOK,
     16 * 1024,
 );
 pub const ESCALATION: Descriptor = sends(
@@ -109,7 +103,7 @@ pub const ESCALATION: Descriptor = sends(
     "notification",
     &["nouzova-eskalace"],
     &[Capability::Execute("simulated_escalation_notice")],
-    &[],
+    generated::EMERGENCY_ESCALATION,
     16 * 1024,
 );
 

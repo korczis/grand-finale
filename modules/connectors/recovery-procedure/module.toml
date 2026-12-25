@@ -1,0 +1,106 @@
+# Recovery procedure activation: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "recovery-procedure"
+family = "release"
+group = "continuity"
+role = "state-change"
+simulated_by = []
+sensitivity = "critical"
+visibility = "restricted"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+audiences = ["self-hosters", "conflict-zones"]
+related = ["authorized-workflow", "operational-handover", "ssh-key-handover"]
+demo = "recovery-after-outage"
+slug_cs = "spusteni-postupu-obnovy"
+slug_en = "recovery-procedure-activation"
+
+[cs]
+name = "Spuštění postupu obnovy"
+title = "Spuštění postupu obnovy, když správce chybí"
+description = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
+what = "Když správce zmizí, systém může být v ohrožení: jeho přístupy zůstávají platné a nikdo nehlídá zálohy. Postup obnovy, který připravíš předem, třeba odvolá tvé přihlašovací relace a klíče, přepne provoz na zálohu nebo uzamkne citlivá data. Plán ho spustí jen podle přísného pravidla a jen v podobě, kterou jsi schválil."
+who = "Nikdo nic nedostává; mění se stav tvých systémů. Nástupce a tým dostanou záznam o tom, co postup udělal."
+valid = "Pravidlo přísnější než u zpráv a předání: prokázané ticho, potvrzení více nezávislých přátel, souhlas koordinátorů s vyšším prahem a delší ochranná lhůta. Neznámý stav plán zastaví."
+threats = "Část kroků obnovy je nevratná: odvolaný klíč se už neobnoví, přepnutí na zálohu může zahodit změny od poslední zálohy. Kdyby se postup spustil, zatímco jsi jen bez signálu, zamkne tě to z vlastních systémů; proto přísné podmínky, ochranná lhůta a tvé podepsané odvolání. Opakované spuštění by mohlo obnovit starší zálohu přes novější data, a proto ho deník zapíše jen jednou. Postup potřebuje jen oprávnění na své kroky."
+permissions = [
+  "V systémech: oprávnění jen na kroky postupu, například odvolat relace nebo přepnout na zálohu.",
+  "Ověření, že spouštěcí požadavek pochází z tohoto plánu a cyklu.",
+  "Žádný klíč ani heslo v plánu nebo na webu.",
+]
+configure = [
+  "Sepiš kroky obnovy a u každého, jestli jde vrátit.",
+  "Nevratné kroky dej na konec a oddel je vlastním, přísnějším pravidlem.",
+  "Připrav oprávnění jen na tyto kroky a domluv s nástupcem, co udělá potom.",
+  "Vyzkoušej si v simulaci obnovu po výpadku: zpožděné události se zpracují ve správném pořadí.",
+]
+failure = "Bez dostatečných důkazů se nic nespustí. Když krok selže, postup se zastaví, zapíše, kde skončil, a další pokračování vyžaduje nové rozhodnutí; nic se samo neopakuje."
+timing = "Postup provede své kroky a zapíše výsledek. Nástupce pak převezme obnovený provoz a nastaví si vlastní přístupy; ty po návratu dostaneš nové přístupy jen přes něj nebo přes novou revizi plánu."
+retention = "Deník zapíše otisk postupu, provedené kroky, výsledek, čas a důkazy, na kterých rozhodnutí stálo."
+interacts = "Navazuje na provozní předání a předání SSH přístupu. Spuštění schváleného postupu je podobné, ale dělá jeden krok, ne celou obnovu."
+demo = "Simulace obnovy po výpadku ukáže, že když se síť znovu spojí, zpožděné události se zpracují v pořadí přijetí a rozhodnutí stojí jen na nich, ne na tom, co si kdo myslel během výpadku."
+not_built = "Skutečné spouštění obnovy zatím neexistuje a simulace tento kanál nemodeluje. Nic se mimo simulaci nespouští."
+inputs = ["schválený postup obnovy", "rozhodnutí plánu podle přísnějšího pravidla"]
+outputs = ["výsledek provedených kroků", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Spuštění obnovy", "Záznam výsledku"]
+payload = [
+  "Předem připravené kroky obnovy: odvolání tvých relací a klíčů, přepnutí na zálohu, uzamčení dat.",
+  "Záznam pro nástupce, co postup udělal a kde skončil.",
+]
+visibility_note = "Omezené na tvé systémy, nástupce a tým. Nic se nezveřejňuje."
+story_title = "Zámek, který se nezavřel"
+story = "Eva spravuje servery malé humanitární organizace a připravila postup obnovy: odvolat její přístupy a přepnout provoz na záložní stroj. Když se v oblasti na dva dny přeruší spojení, plánu se nedostávají ani její odpovědi, ani zprávy přátel. Po obnovení sítě dorazí zpožděné události v pořadí přijetí: Evina podepsaná odpověď přišla dřív, než by lhůta skončila. Postup se nespustí a Eva má přístupy dál."
+
+[[cs.faq]]
+q = "Co když se postup spustí a já se vrátím?"
+a = "Odvolané přístupy se nevrátí; nové dostaneš přes nástupce nebo novou revizi plánu. Proto platí přísné podmínky a ochranná lhůta, během které tvé odvolání vyhrává."
+
+[[cs.faq]]
+q = "Proč se postup sám neopakuje, když selže?"
+a = "Protože druhé spuštění by mohlo napáchat víc škody než první, třeba obnovit starší zálohu přes novější data. Pokračování proto vyžaduje nové rozhodnutí."
+
+[en]
+name = "Recovery procedure activation"
+title = "Starting a recovery procedure when the administrator is gone"
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
+what = "When an administrator disappears, a system can be at risk: their access stays valid and nobody watches the backups. A recovery procedure you prepare in advance might revoke your sessions and keys, switch operations to a standby, or lock sensitive data. The plan starts it only under a strict rule and only in the form you authorized."
+who = "Nobody receives anything; the state of your systems changes. Your successor and team receive a record of what the procedure did."
+valid = "A rule stricter than for messages and handovers: proven silence, attestations from more independent friends, the coordinators' agreement at a higher threshold and a longer hold. An unknown outcome pauses the plan."
+threats = "Some recovery steps are irreversible: a revoked key cannot be restored, and switching to a standby may drop the changes made since the last backup. Started while you are merely out of signal, it would lock you out of your own systems; hence strict conditions, a hold and your signed stand-down. Running it twice could restore an older backup over newer data, which is why the ledger records it once. The procedure needs permission for its own steps only."
+permissions = [
+  "In your systems: permission for the procedure's steps only, such as revoking sessions or switching to a standby.",
+  "A check that the start request comes from this plan and this cycle.",
+  "No key or password in the plan or on the web.",
+]
+configure = [
+  "List the recovery steps and, for each, whether it can be undone.",
+  "Put the irreversible steps last and give them a separate, stricter rule.",
+  "Grant permission for these steps only, and agree with your successor what they do next.",
+  "Try recovery after an outage in the simulation: delayed events are processed in the right order.",
+]
+failure = "Without enough evidence nothing starts. When a step fails, the procedure stops, records where it ended, and continuing needs a new decision; nothing repeats by itself."
+timing = "The procedure carries out its steps and records the result. Your successor then takes over the recovered operations and sets up their own access; if you return, you get new access only through them or a new revision of the plan."
+retention = "The log records the procedure's fingerprint, the steps taken, the result, the time and the evidence the decision rested on."
+interacts = "It follows the operational handover and the SSH access handover. An authorized workflow is similar, but it takes one step, not a whole recovery."
+demo = "The recovery after outage simulation shows that when the network heals, delayed events are processed in the order they were received, and the decision rests on them alone, not on what anyone assumed during the outage."
+not_built = "Real recovery execution does not exist yet, and the simulator does not model this connector. No recovery is started outside the simulation."
+inputs = ["the authorized recovery procedure", "the plan's decision under a stricter rule"]
+outputs = ["the result of the steps taken", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Recovery started", "Outcome record"]
+payload = [
+  "Prepared recovery steps: revoking your sessions and keys, switching to a standby, locking data.",
+  "A record for your successor of what the procedure did and where it ended.",
+]
+visibility_note = "Restricted to your systems, your successor and your team. Nothing is published."
+story_title = "The lock that did not close"
+story = "Eva runs the servers of a small humanitarian organisation and has prepared a recovery procedure: revoke her access and switch operations to a standby machine. When the connection in her region is cut for two days, the plan receives neither her replies nor her friends' messages. Once the network heals, the delayed events arrive in the order they were received: Eva's signed reply came in before the window would have closed. The procedure never starts, and Eva keeps her access."
+
+[[en.faq]]
+q = "What if the procedure runs and then I come back?"
+a = "Revoked access does not come back; you get new access through your successor or a new revision of the plan. That is why the conditions are strict and the hold lets your stand-down win."
+
+[[en.faq]]
+q = "Why does a failed procedure not retry by itself?"
+a = "Because a second run could do more harm than the first, such as restoring an older backup over newer data. So continuing needs a new decision."

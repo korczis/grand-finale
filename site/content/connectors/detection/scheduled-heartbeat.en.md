@@ -39,6 +39,12 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.article]
 characters = 5661
 checklist = ["Pick one thing whose quiet failure would upset you, such as the backup of your photos.", "Send the signal only at the end of the job, and only if it really went well.", "Have yourself alerted when the signal does not come, not every time it does.", "Switch the job off on purpose and make sure that somebody hears about it.", "Check that no script can get at the key you answer with yourself."]
@@ -189,6 +195,86 @@ path = "en/connectors/detection/sensitivity/low/"
 [extra.facet_links.status]
 label = "Status"
 path = "en/connectors/detection/status/documented/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "scheduled-heartbeat"
+plans = "gen/form/plans.json"
+recipients = false
+rules = """
+// A source is matched letter by letter with the name each heartbeat carries. A name with a space or
+// a capital would silently never match, so it is refused here, where the person can still see it.
+fn check(c) {
+    let found = common(c);
+    for letter in c.source {
+        if !"abcdefghijklmnopqrstuvwxyz0123456789.-".contains(letter) {
+            found.push(refuse("source_name", "source"));
+            break;
+        }
+    }
+    found
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/scheduled-heartbeat"
+
+[[extra.form.cases]]
+name = "a plain name"
+refused = []
+
+[[extra.form.cases]]
+name = "a name with a space"
+refused = ["A source's name is lower-case letters, digits, dots and hyphens."]
+
+[[extra.form.cases]]
+name = "a name with a capital"
+refused = ["A source's name is lower-case letters, digits, dots and hyphens."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+example = "home-server"
+help = "The name of the one device or job whose regular report is recorded. It must match the name the report carries exactly."
+kind = "text"
+label = "The source's name"
+name = "source"
+required = true
+
+[[extra.form.settings]]
+help = "The key the provider signs each request with. Only the name the plan's host finds it under in its secret store belongs here, never the key itself."
+kind = "secret"
+label = "The provider's signing key"
+name = "signing_secret"
+required = true
 
 [[extra.read_in]]
 path = "en/for/motorcycle-riders/"

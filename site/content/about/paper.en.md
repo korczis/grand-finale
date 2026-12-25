@@ -6,7 +6,7 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 15 invariants, 5 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
+abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 16 invariants, 5 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
 alt = "o-projektu/clanek/"
 alt_lang = "cs"
 graph_src = "gen/graph/journalist.en.json"
@@ -391,6 +391,7 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 | INV-013 | Idempotent effect intent | simulated |
 | INV-014 | Well-formed state is preserved | simulated |
 | INV-015 | A secret is never released through a public connector without declassification | documented |
+| INV-016 | A connector's own rules can only refuse | simulated |
 
 **A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
 
@@ -535,7 +536,7 @@ cd grand-finale
 cargo test --workspace --locked
 cargo run -p gf-cli -- check fixtures/scenarios
 cargo xtask gen --check
-python3 formal/threats.py --check
+cargo xtask formal
 ```
 
 The proofs build with `lake build` in [formal/GrandFinale](https://github.com/korczis/grand-finale/tree/main/formal/GrandFinale). Without installing anything, open any [simulation](@/simulate/_index.en.md) and let the browser compare the digest.

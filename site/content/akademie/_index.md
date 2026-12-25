@@ -14,7 +14,7 @@ og_image = "social/cs/page-academy.png"
 path = "akademie/"
 readers = ["everyone"]
 title_tag = "Akademie · Grand Finale"
-total_minutes = 30
+total_minutes = 35
 view = "story"
 
 [[extra.crumbs]]
@@ -63,10 +63,22 @@ minutes = 6
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.items]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+minutes = 5
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.tags]]
 id = "handover"
@@ -77,9 +89,4 @@ title = "Bezpečné předání"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 +++

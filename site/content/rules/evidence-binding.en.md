@@ -34,6 +34,12 @@ id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.adr]
 id = "0007"
 path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
@@ -1213,6 +1219,13 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[[extra.features]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+id = "connector-settings"
+path = "en/features/service-settings/"
+status = "implemented"
+title = "Service settings"
 
 [[extra.guide]]
 key = "people"

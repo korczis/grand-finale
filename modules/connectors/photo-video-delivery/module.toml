@@ -1,0 +1,106 @@
+# Photo and video delivery: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "photo-video-delivery"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["personal-recording", "cloud-drive-delegation", "object-storage-delivery"]
+demo = "archive-handover"
+slug_cs = "predani-fotek-a-videi"
+slug_en = "photo-and-video-delivery"
+
+[cs]
+name = "Předání fotek a videí"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
+what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Určíš i příjemce; jeden plán dnes předá všem totéž, takže jiný výběr pro někoho dalšího znamená další plán. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
+who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
+threats = "Na fotkách a videích jsou i jiní lidé, často děti; předání jim může zasáhnout do soukromí, proto vybírej s rozmyslem. Fotky nesou skrytá data, třeba polohu, kde vznikly; zvaž jejich odstranění. Velké soubory se lákavě posílají přes veřejné odkazy, které může otevřít kdokoli; tady se předávají jen jmenovaným lidem. Předanou kopii nejde vzít zpět."
+permissions = [
+  "Místo, kde vybraná alba čekají šifrovaná, dostupné jen hostiteli plánu.",
+  "Pro každého příjemce cesta převzetí; u velkých souborů raději časově omezený přístup než kopie.",
+  "Žádné album není nikde veřejně.",
+]
+configure = [
+  "Vyber alba a videa a urči příjemce; kdo má dostat něco jiného, potřebuje vlastní plán.",
+  "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.",
+  "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.",
+  "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil.",
+]
+failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Když se spojení přeruší a obnoví, výběr se nepředá dvakrát."
+timing = "Po předání mají příjemci svou kopii natrvalo. Když jde o přístup s omezenou platností, musí si soubory stáhnout, dokud platí. Hostitel účinek zapíše a znovu ho nespustí."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky předaných souborů a čas. Fotky ani videa v deníku nejsou."
+interacts = "K předání se hodí krátké oznámení e-mailem nebo SMS. Velké sbírky lépe předá delegace cloudového disku nebo přístup k objektovému úložišti. Hlasový nebo obrazový vzkaz je osobní nahrávka."
+demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
+not_built = "Skutečné předání fotek a videí neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Výběr alb, odstranění skrytých dat ani přenos velkých souborů postavené nejsou."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybraná alba a videa s jejich příjemci"]
+outputs = ["fotky a videa u jmenovaných příjemců (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání alb", "Záznam výsledku"]
+payload = [
+  "Vybraná alba a videa pro konkrétního příjemce.",
+  "Volitelně krátký popis, co v nich je a odkud jsou.",
+]
+visibility_note = "Fotky a videa vidí jen jmenovaní příjemci, každý jen svůj výběr. Nic se nezveřejňuje."
+story_title = "Alba pro Marka"
+story = "Ondra fotí rodinu dvacet let a všechno má na jednom disku, ke kterému nikdo jiný nemá přístup. Pro syna Marka vybral alba z jeho dětství a do druhého plánu fotky rodičů pro sestru Evu. Polohu ze snímků odstranil, protože některé vznikly u nich doma. Plán zatím nic nepředal; Ondra jen každé Vánoce přidá do výběru nový rok."
+
+[[cs.faq]]
+q = "Dostanou příjemci celé moje úložiště?"
+a = "Ne. Jen výběr, který jsi pro ně určil. Zbytek úložiště neuvidí."
+
+[[cs.faq]]
+q = "Co když jsou fotky moc velké na poslání?"
+a = "Pak je lepší předat časově omezený přístup k úložišti než kopii. Příjemce si soubory stáhne, dokud přístup platí."
+
+[en]
+name = "Photo and video delivery"
+title = "Family photos and videos for your people, when you no longer can"
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
+what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. You name the recipients too; one plan gives all of them the same thing today, so another selection for somebody else means another plan. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
+who = "Family and friends you name for specific albums. They receive a copy of the chosen photos and videos, or time-limited access to them; they see nothing else in your storage."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
+threats = "Other people appear in photos and videos, often children; handing them over can touch their privacy, so choose with care. Photos carry hidden data, such as where they were taken; consider stripping it. Large files tempt people to use public links that anyone can open; here they go to named people only. A delivered copy cannot be taken back."
+permissions = [
+  "A place where the chosen albums wait encrypted, reachable only by the plan's host.",
+  "For each recipient, a way to collect them; for large files, time-limited access rather than a copy.",
+  "No album is public anywhere.",
+]
+configure = [
+  "Choose the albums and videos and name the recipients; whoever should get something else needs a plan of their own.",
+  "Consider stripping location and other hidden data from the photos.",
+  "For large collections, choose delivery through storage access with a limited lifetime.",
+  "Update the selection now and then; the plan hands over the latest version you approved.",
+]
+failure = "When a delivery fails, the host records it and the selection keeps waiting; it is never handed to anyone else. When the connection drops and comes back, the selection is not handed over twice."
+timing = "Once delivered, the recipients keep their copy for good. When it is time-limited access, they need to download the files while it lasts. The host records the effect and never runs it again."
+retention = "The effect log keeps the effect's id, the recipients, the fingerprints of the delivered files and the time. No photos or videos are in the log."
+interacts = "A short email or SMS notice suits the delivery. Large collections are better handed over by cloud drive delegation or object storage access. A voice or video message is a personal recording."
+demo = "The archive handover simulation shows the path every photo delivery must take: verified silence, the friends' quorum, node agreement and the hold, then one simulated handover of a synthetic document."
+not_built = "Real delivery of photos and videos does not exist; the simulation hands a synthetic document to a local outbox of effects. Album selection, stripping hidden data and large file transfer are not built."
+inputs = ["the plan's decision that the effect may run", "the chosen albums and videos with their recipients"]
+outputs = ["photos and videos with the named recipients (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Album delivery", "Outcome record"]
+payload = [
+  "Chosen albums and videos for one specific recipient.",
+  "Optionally a short note on what is in them and where they come from.",
+]
+visibility_note = "Only the named recipients see the photos and videos, each only their own selection. Nothing is published."
+story_title = "Albums for Marek"
+story = "Ondra has photographed his family for twenty years and keeps everything on one drive nobody else can reach. For his son Marek he chose the albums of his childhood, and into a second plan he put photos of their parents for his sister Eva. He stripped the location from the pictures, because some were taken at home. The plan has handed over nothing yet; every Christmas Ondra just adds another year to the selection."
+
+[[en.faq]]
+q = "Will recipients get my whole storage?"
+a = "No. Only the selection you made for them. They see nothing else in your storage."
+
+[[en.faq]]
+q = "What if the photos are too large to send?"
+a = "Then time-limited access to storage is better than a copy. The recipient downloads the files while the access lasts."

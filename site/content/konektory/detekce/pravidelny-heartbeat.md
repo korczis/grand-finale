@@ -39,6 +39,12 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [extra.article]
 characters = 4932
 checklist = ["Vyber jednu věc, jejíž tiché selhání by tě mrzelo, třeba zálohu fotek.", "Pošli signál až na konci práce a jen tehdy, když opravdu dopadla dobře.", "Nech se upozornit, když signál nepřijde, a ne pokaždé, když přijde.", "Schválně úlohu vypni a ověř, že se o tom někdo dozví.", "Zkontroluj, že žádný skript nemá přístup ke klíči, kterým odpovídáš ty."]
@@ -189,6 +195,86 @@ path = "konektory/detekce/citlivost/nizka-citlivost/"
 [extra.facet_links.status]
 label = "Stav"
 path = "konektory/detekce/stav/popsano/"
+
+[extra.form]
+channels = false
+config_version = 1
+connector = "scheduled-heartbeat"
+plans = "gen/form/plans.json"
+recipients = false
+rules = """
+// A source is matched letter by letter with the name each heartbeat carries. A name with a space or
+// a capital would silently never match, so it is refused here, where the person can still see it.
+fn check(c) {
+    let found = common(c);
+    for letter in c.source {
+        if !"abcdefghijklmnopqrstuvwxyz0123456789.-".contains(letter) {
+            found.push(refuse("source_name", "source"));
+            break;
+        }
+    }
+    found
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/scheduled-heartbeat"
+
+[[extra.form.cases]]
+name = "a plain name"
+refused = []
+
+[[extra.form.cases]]
+name = "a name with a space"
+refused = ["Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."]
+
+[[extra.form.cases]]
+name = "a name with a capital"
+refused = ["Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."]
+
+[extra.form.problems]
+attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+channel_twice = "Stejný kanál je uvedený dvakrát."
+channel_unknown = "Takový kanál v plánu není."
+channels_missing = "Vyber aspoň jeden kanál."
+channels_none = "Tento konektor nečte žádný kanál plánu."
+channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+no_connector = "Takový konektor neexistuje."
+other_connector = "Nastavení patří jinému konektoru."
+other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+plan_invalid = "Plán není platný."
+prefix_blank = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+prefix_long = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+recipient_unknown = "Takový příjemce v plánu není."
+recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+recipients_missing = "Vyber aspoň jednoho příjemce."
+recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+required = "Tohle je potřeba vyplnit."
+rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+schema = "Soubor má jiný formát, než konektor čeká."
+secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+setting_long = "Text je delší než 200 znaků."
+setting_unknown = "Takové nastavení konektor nemá."
+shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+too_many = "Vybráno je víc než 64 položek."
+
+[[extra.form.settings]]
+example = "home-server"
+help = "Jméno jednoho zařízení nebo úlohy, jejíž pravidelné hlášení se zapisuje. Musí se přesně shodovat se jménem, které hlášení nese."
+kind = "text"
+label = "Název zdroje"
+name = "source"
+required = true
+
+[[extra.form.settings]]
+help = "Klíč, kterým poskytovatel podepisuje každý požadavek. Sem patří jen název, pod kterým ho hostitel plánu najde ve svém úložišti tajemství, nikdy klíč samotný."
+kind = "secret"
+label = "Podpisový klíč poskytovatele"
+name = "signing_secret"
+required = true
 
 [[extra.read_in]]
 path = "pro-koho/motorkari/"

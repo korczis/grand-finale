@@ -41,6 +41,12 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [extra.article]
 characters = 6678
 checklist = ["Určete, kdo občas otevře záznam plánu. Odmítnuté pokusy nikomu samy nezavolají.", "Zabezpeč e-mail dvoufázovým přihlášením, dokud v něm čteš kódy k plánu.", "Rozhodni se, jestli chceš odpovídat kódem, nebo jen podpisem, a co uděláš, když klíč ztratíš.", "Zkus si výměnu klíče a nový podpis plánu nanečisto dřív, než půjde do tuhého.", "Projdi v simulaci všech šest pokusů a u každého si řekni, co útočníkovi chybělo."]

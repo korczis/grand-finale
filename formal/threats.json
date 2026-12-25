@@ -1,6 +1,6 @@
 {
   "schema": "grand-finale.threats/v1",
-  "generated_by": "formal/threats.py from formal/threats.toml and formal/invariants.toml",
+  "generated_by": "cargo xtask gen from formal/threats.toml and formal/invariants.toml",
   "categories": [
     {
       "id": "forgery",
@@ -120,8 +120,8 @@
     }
   ],
   "statuses": {
-    "proposed": 5,
     "documented": 5,
+    "proposed": 5,
     "simulated": 16
   },
   "threats": [

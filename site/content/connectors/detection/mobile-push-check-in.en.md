@@ -188,6 +188,67 @@ path = "en/connectors/detection/sensitivity/low/"
 label = "Status"
 path = "en/connectors/detection/status/proposed/"
 
+[extra.form]
+channels = true
+config_version = 1
+connector = "mobile-push"
+plans = "gen/form/plans.json"
+proof = "signature"
+recipients = false
+rules = """
+// The phone's own signature is the proof, so the key is the only setting; the plan's channel must not come twice.
+fn check(c) {
+    common(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/mobile-push"
+
+[[extra.form.cases]]
+name = "the key alone"
+refused = []
+
+[[extra.form.cases]]
+name = "one channel named twice"
+refused = ["The same channel is named twice."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
+
+[[extra.form.settings]]
+help = "The key the provider signs each request with. Only the name the plan's host finds it under in its secret store belongs here, never the key itself."
+kind = "secret"
+label = "The provider's signing key"
+name = "signing_secret"
+required = true
+
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"

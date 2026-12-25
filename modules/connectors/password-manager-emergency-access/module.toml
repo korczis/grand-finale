@@ -1,0 +1,106 @@
+# Password manager emergency access: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 6
+id = "password-manager-emergency-access"
+family = "release"
+group = "secrets"
+role = "delegation"
+simulated_by = []
+sensitivity = "critical"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
+audiences = ["digital-legacy", "family-friends", "self-hosters", "family-business"]
+related = ["credential-handover", "recovery-codes", "recovery-package"]
+demo = "cautious-policy"
+slug_cs = "nouzovy-pristup-spravce-hesel"
+slug_en = "password-manager-emergency-access"
+
+[cs]
+name = "Nouzový přístup ke správci hesel"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správnou chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
+who = "Nouzový kontakt, kterého jsi nastavil přímo ve správci hesel a který má u téže služby vlastní účet."
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Teprve pak plán kontaktu napíše. Samotný přístup pak ještě hlídá čekací lhůta správce hesel."
+threats = "Je to doporučená cesta, protože heslo nikdy neopustí trezor a plán ho nemá. Riziko je předčasná žádost: proti ní chrání dvojí lhůta, ochranná lhůta plánu i čekací lhůta správce, během které žádost odmítneš. Kontakt se může stát terčem nátlaku; proto mu zpráva nic tajného nenese. Po převzetí má nástupce hesla důležitých účtů změnit."
+permissions = [
+  "Ve správci hesel: nastavený nouzový kontakt s čekací lhůtou.",
+  "Pro plán: jen způsob, jak kontaktu poslat zprávu.",
+  "Plán nepotřebuje žádný přístup k trezoru.",
+]
+configure = [
+  "Ve svém správci hesel nastav nouzový kontakt a čekací lhůtu, třeba týden.",
+  "V plánu zaregistruj tentýž kontakt a krátkou zprávu, co má udělat.",
+  "Nastav pravidlo efektu tak, aby zpráva odešla až po potvrzení přátel a ochranné lhůtě.",
+  "Vyzkoušej si v simulaci, že opatrná politika plán při nejistotě raději pozastaví.",
+]
+failure = "Když zpráva kontaktu nedorazí, dnešní verze ji nezopakuje; domluv se proto, že se po delším tichu ozve sám. Když kontakt požádá dřív a ty jsi v pořádku, žádost ve správci hesel prostě odmítneš."
+timing = "Kontakt ve správci hesel požádá o přístup. Po čekací lhůtě, kterou nikdo neodmítl, otevře trezor, převezme, co je potřeba, a hesla důležitých účtů změní."
+retention = "Deník zapíše, že a kdy byl kontakt vyzván. O trezoru, heslech ani o tom, co kontakt ve správci udělal, plán nic neví ani neukládá."
+interacts = "Má přednost před předáním hesel i kódů pro obnovu; ty zbývají jen pro účty mimo správce. Často jde ruku v ruce s osobními dopisy, které vysvětlí, co v trezoru najít."
+demo = "Simulace opatrné politiky ukáže, jak plán v nejasné situaci zvolí opatrnou cestu a kontakt nevyzve."
+not_built = "Napojení na konkrétní správce hesel neexistuje a ani nevznikne tak, aby plán do trezoru viděl; simulace tento kanál nemodeluje. Chybí i doručení výzvy kontaktu."
+inputs = ["nouzový kontakt nastavený ve správci hesel", "zpráva pro kontakt", "rozhodnutí plánu"]
+outputs = ["výzva kontaktu, aby požádal o nouzový přístup", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Výzva nouzovému kontaktu", "Záznam výsledku"]
+payload = [
+  "Zpráva nouzovému kontaktu, že nastal čas požádat o přístup, bez jakéhokoli tajemství.",
+  "Krátký návod, co v trezoru najít a která hesla změnit.",
+]
+visibility_note = "Omezené na tvůj nouzový kontakt. Trezor zůstává ve správci hesel; plán, web ani ukázka žádné heslo nedrží."
+story_title = "Dvě lhůty místo jedné"
+story = "Tomáš má všechna hesla ve správci hesel a sestru Evu tam nastavil jako nouzový kontakt s týdenní čekací lhůtou. V plánu je jen zpráva pro Evu, kdy o přístup požádat. Když Tomáš jednou neodpoví a nejde doložit, že cesty k němu fungovaly, skončí okno stavem neznámo a plán se pozastaví. Eva žádnou výzvu nedostane a trezor zůstane zavřený."
+
+[[cs.faq]]
+q = "Proč je tohle lepší než předání hesel?"
+a = "Heslo nikdy neopustí trezor a plán ho nikdy nemá. Přístup řídí správce hesel s vlastní čekací lhůtou, během které můžeš žádost odmítnout."
+
+[[cs.faq]]
+q = "Co když můj správce hesel nouzový přístup neumí?"
+a = "Pak zvaž přechod na takový, který to umí. Jinak zbývá zašifrovat potřebná hesla pro jmenovaného příjemce do balíčku pro obnovu."
+
+[en]
+name = "Password manager emergency access"
+title = "Password manager emergency access, with no password handed over"
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+what = "Many password managers offer emergency access: you name a trusted person, they can request access to your vault, and after a waiting period you set they get it, unless you deny the request first. The plan hands nothing over here. It only tells your named contact, at the right moment, that it is time to ask, and the password manager decides by its own rules."
+who = "The emergency contact you set up in the password manager itself, who has their own account with the same service."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. Only then does the plan write to your contact. The access itself is still guarded by the password manager's waiting period."
+threats = "This is the recommended route, because the password never leaves the vault and the plan never has it. The risk is an early request: two waits guard against it, the plan's hold and the manager's waiting period, during which you deny the request. Your contact may be pressured; so the message carries nothing secret. After taking over, your successor should change the passwords of important accounts."
+permissions = [
+  "In the password manager: an emergency contact with a waiting period.",
+  "For the plan: only a way to send your contact a message.",
+  "The plan needs no access to the vault.",
+]
+configure = [
+  "In your password manager, set an emergency contact and a waiting period, say one week.",
+  "In the plan, register the same contact and a short message on what to do.",
+  "Set the effect's rule so the message goes only after friends' attestations and the hold.",
+  "In the simulation, see a cautious policy pause the plan when things are unclear.",
+]
+failure = "When the message does not reach your contact, today's version does not send it again; so agree that they get in touch themselves after a longer silence. If your contact asks early and you are fine, you simply deny the request in the password manager."
+timing = "Your contact requests access in the password manager. After a waiting period nobody denied, they open the vault, take over what is needed and change the passwords of important accounts."
+retention = "The log records that and when your contact was prompted. The plan knows and stores nothing about the vault, the passwords or what your contact did in the manager."
+interacts = "It comes before credential handover and recovery codes; those remain only for accounts outside the manager. It often goes together with personal letters that explain what to find in the vault."
+demo = "The cautious policy simulation shows the plan choosing the cautious route in an unclear situation and not prompting your contact."
+not_built = "No link to any specific password manager exists, and none will be built that lets the plan see into a vault; the simulator does not model this connector. Delivering the prompt to your contact is missing too."
+inputs = ["an emergency contact set up in the password manager", "a message for that contact", "the plan's decision"]
+outputs = ["a prompt to your contact to request emergency access", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Emergency contact prompted", "Outcome record"]
+payload = [
+  "A message telling your emergency contact it is time to request access, with no secret in it.",
+  "A short note on what to find in the vault and which passwords to change.",
+]
+visibility_note = "Restricted to your emergency contact. The vault stays in the password manager; the plan, the site and the demo hold no password."
+story_title = "Two waits instead of one"
+story = "Tomáš keeps every password in a password manager, where his sister Eva is his emergency contact with a one-week waiting period. The plan holds only a message telling Eva when to ask. When Tomáš once does not answer and nothing proves that the ways to him worked, the window ends as unknown and the plan pauses. Eva receives no prompt, and the vault stays shut."
+
+[[en.faq]]
+q = "Why is this better than handing over passwords?"
+a = "The password never leaves the vault and the plan never has it. The password manager controls access with its own waiting period, during which you can deny the request."
+
+[[en.faq]]
+q = "What if my password manager has no emergency access?"
+a = "Then consider moving to one that does. Otherwise, the remaining route is to encrypt the needed passwords for a named recipient in a recovery package."

@@ -1,0 +1,106 @@
+# Cryptographic key handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "crypto-key-handover"
+family = "release"
+group = "secrets"
+role = "private-delivery"
+simulated_by = []
+sensitivity = "critical"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
+audiences = ["digital-legacy"]
+related = ["recovery-package", "recovery-codes", "credential-handover"]
+demo = "confidential-bundle"
+slug_cs = "predani-kryptografickych-klicu"
+slug_en = "cryptographic-key-handover"
+
+[cs]
+name = "Předání kryptografických klíčů"
+title = "Předání PGP a kryptografických klíčů nástupci"
+description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
+what = "Šifrovaná pošta, archivy nebo podpisy stojí na soukromých klíčích, bez kterých se k obsahu nikdo nedostane. Plán umí klíč předat jmenovanému příjemci, ale vždy zašifrovaný pro něj na tvém zařízení. Kde to jde, je lepší cesta nepředávat klíč vůbec: archiv zašifrovat rovnou i pro příjemce a pro tvůj klíč mít připravený odvolací certifikát."
+who = "Člověk, kterému věříš s celým obsahem, který klíč otevírá: partner, právník, editor. Má vlastní klíč, pro který se balíček šifruje."
+valid = "Spustí ho jen pravidlo tohoto efektu, a protože jde o nevratné předání, má být přísnější než u zprávy: prokázané ticho, potvrzení více přátel, souhlas koordinátorů a delší ochranná lhůta. Neznámý stav plán zastaví."
+threats = "Zkopírovaný soukromý klíč už nikdo nevezme zpět: příjemce s ním otevře vše, co klíč kdy otevíral, a může podepisovat tvým jménem. Proto pravidla přísnější než u běžné zprávy, ochranná lhůta s možností odvolání a zveřejnění tvého odvolacího certifikátu nebo přechod na nový klíč hned po předání. Klíč nikdy nevkládej do webové stránky; ukázka o něj nežádá."
+permissions = [
+  "Veřejný klíč příjemce, ověřený osobně.",
+  "Tvé zařízení, na kterém klíč zašifruješ; hostitel plánu drží jen šifrovaný balíček.",
+  "Připravený odvolací certifikát tvého klíče.",
+]
+configure = [
+  "Zvaž, jestli nestačí zašifrovat potřebné archivy rovnou i pro příjemce; pak klíč předávat nemusíš.",
+  "Připrav si odvolací certifikát a ulož ho odděleně.",
+  "Zašifruj soukromý klíč na svém zařízení pro jmenovaného příjemce a do plánu ulož jen balíček.",
+  "Nastav pravidlo přísněji než u zpráv: více potvrzení a delší ochrannou lhůtu.",
+]
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se balíček s klíčem nevydá. Selhané doručení dnešní verze neopakuje; skutečný nosič by směl poslat jen tentýž balíček a deník by předání zapsal jednou."
+timing = "Příjemce balíček otevře svým klíčem a získá přístup k obsahu, který tvůj klíč chrání. Pak se tvůj klíč odvolá a nikdo by ho už neměl používat pro nové podpisy; obsah, který chce příjemce uchovat, převede pod svůj klíč."
+retention = "Deník zapíše otisk balíčku, příjemce a čas doručení. Klíč samotný ani jeho část v deníku není."
+interacts = "Patří k balíčku pro obnovu, kam se dá svázat s dalšími tajemstvími. Podpisové klíče, kterými se ozýváš plánu, se nepředávají: příjemce by pak mohl odpovídat za tebe."
+demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zastaví dřív, než je nevratné. Dokument je syntetický, žádný skutečný klíč v něm není."
+not_built = "Šifrování na tvém zařízení, doručení a zveřejnění odvolacího certifikátu zatím neexistují a simulace tento kanál nemodeluje. Ukázka žádný klíč nepřijme."
+inputs = ["šifrovaný balíček se soukromým klíčem pro jmenovaného příjemce", "rozhodnutí plánu podle přísnějšího pravidla"]
+outputs = ["doručený šifrovaný balíček", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení šifrovaného klíče", "Záznam výsledku"]
+payload = [
+  "Soukromý PGP nebo jiný kryptografický klíč, šifrovaný pro příjemce.",
+  "Pokyny: co klíč otevírá, kde je odvolací certifikát a kdy klíč odvolat.",
+]
+visibility_note = "Jen jmenovaný příjemce. Veřejný web, repozitář ani ukázka klíč nedrží; zveřejnit se smí nanejvýš odvolací certifikát."
+story_title = "Klíč k archivu zpráv"
+story = "Marek léta šifruje korespondenci se zdroji svým PGP klíčem a chce, aby se k ní v nejhorším dostala jen jeho editorka Jana. Archiv proto šifruje i pro Janin klíč a samotný soukromý klíč do plánu dá jen jako zašifrovaný balíček pod přísné pravidlo. Když je jednou zadržen na hranici, přátelé potvrdí ztrátu kontaktu, ale Marek se během ochranné lhůty vrátí a pošle podepsané odvolání. Klíč nikam neodejde."
+
+[[cs.faq]]
+q = "Dá se předání klíče vzít zpět?"
+a = "Ne. Kdo má kopii soukromého klíče, má ji navždy. Proto je pravidlo přísnější a ochranná lhůta delší, a po předání se klíč odvolá a nahradí novým."
+
+[[cs.faq]]
+q = "Předávají se i klíče, kterými odpovídám plánu?"
+a = "Ne. Podpisový klíč pro potvrzování by příjemci umožnil ozývat se za tebe. Ten zůstává jen u tebe a nikdy nepatří do balíčku."
+
+[en]
+name = "Cryptographic key handover"
+title = "Handing over PGP and cryptographic keys to a successor"
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
+what = "Encrypted mail, archives and signatures rest on private keys, and without them nobody reaches the content. The plan can hand a key to a named recipient, always encrypted for them on your own device. Where possible, the better route is not to hand the key over at all: encrypt the archive for the recipient as well, and keep a revocation certificate ready for your key."
+who = "Someone you trust with everything the key opens: a partner, a lawyer, an editor. They have their own key, which the bundle is encrypted for."
+valid = "Only this effect's own rule starts it, and since the handover is irreversible, that rule should be stricter than for a message: proven silence, attestations from more friends, the coordinators' agreement and a longer hold. An unknown outcome pauses the plan."
+threats = "A copied private key cannot be taken back: the recipient opens everything the key ever opened and can sign in your name. Hence stricter rules than for an ordinary message, a hold during which you can stand down, and publishing your revocation certificate or moving to a new key right after the handover. Never paste the key into a web page; the demo never asks for it."
+permissions = [
+  "The recipient's public key, checked in person.",
+  "Your own device, where you encrypt the key; the plan's host holds only the encrypted bundle.",
+  "A revocation certificate for your key, prepared in advance.",
+]
+configure = [
+  "Consider whether encrypting the archives for the recipient as well is enough; then the key need not move.",
+  "Prepare a revocation certificate and store it separately.",
+  "Encrypt the private key on your own device for the named recipient and store only the bundle in the plan.",
+  "Make the rule stricter than for messages: more attestations and a longer hold.",
+]
+failure = "Without enough evidence or the coordinators' agreement the bundle with the key is not released. Today's version does not retry a failed delivery; a real carrier could send only the same bundle, and the ledger would record the handover once."
+timing = "The recipient opens the bundle with their key and reaches the content your key protects. Then your key is revoked and should no longer make new signatures; whatever the recipient wants to keep, they move under their own key."
+retention = "The log records the bundle's fingerprint, the recipient and the delivery time. Neither the key nor any part of it is in the log."
+interacts = "Belongs with the recovery package, where it can be bound together with other secrets. The signing keys you check in with are never handed over: the recipient could then answer for you."
+demo = "The confidential bundle simulation shows your signed stand-down during the hold stopping the handover before it becomes irreversible. The document is synthetic and holds no real key."
+not_built = "Encryption on your device, delivery and publishing the revocation certificate do not exist yet, and the simulator does not model this connector. The demo will not accept any key."
+inputs = ["an encrypted bundle with the private key, for a named recipient", "the plan's decision under a stricter rule"]
+outputs = ["the delivered encrypted bundle", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Encrypted key delivery", "Outcome record"]
+payload = [
+  "A private PGP or other cryptographic key, encrypted for the recipient.",
+  "Instructions: what the key opens, where the revocation certificate is, and when to revoke the key.",
+]
+visibility_note = "The named recipient only. The public site, the repository and the demo never hold the key; at most the revocation certificate may be published."
+story_title = "The key to a message archive"
+story = "For years Marek has encrypted his correspondence with sources under his PGP key, and in the worst case he wants only his editor Jana to reach it. So he encrypts the archive for Jana's key too, and puts the private key itself into the plan only as an encrypted bundle under a strict rule. When he is held at a border one day, friends attest that contact is lost, but Marek returns during the hold and sends a signed stand-down. The key goes nowhere."
+
+[[en.faq]]
+q = "Can a key handover be undone?"
+a = "No. Whoever holds a copy of a private key holds it forever. That is why the rule is stricter and the hold longer, and why the key is revoked and replaced after the handover."
+
+[[en.faq]]
+q = "Are the keys I check in with handed over too?"
+a = "No. A check-in signing key would let the recipient answer for you. It stays with you alone and never belongs in a bundle."

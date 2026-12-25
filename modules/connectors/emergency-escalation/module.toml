@@ -1,0 +1,106 @@
+# Emergency escalation: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "emergency-escalation"
+family = "release"
+group = "messages"
+role = "notification"
+simulated_by = ["node.attestation"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
+audiences = ["family-friends", "conflict-zones", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
+related = ["sms-retrieval-notice", "email-message", "personal-letters"]
+demo = "friend-confirmation"
+slug_cs = "nouzova-eskalace"
+slug_en = "emergency-escalation"
+
+[cs]
+name = "Nouzová eskalace"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
+what = "Dřív než se cokoli předá, plán napíše člověku, kterého jsi určil jako nouzový kontakt: neozýváš se, zkus ho zastihnout. Je to prosba o pomoc, ne oznámení, že se ti něco stalo. Mlčení neznamená nedosažitelnost a nedosažitelnost neznamená neštěstí."
+who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat: partner, soused, sourozenec. Dostanou krátkou zprávu, kterou jsi jim napsal předem, a návod, co dělat dál."
+valid = "Spustí ji jen ověřené mlčení: výzva vypršela bez odpovědi a kanály byly po celé okno prokazatelně zdravé. Když je stav kanálů neznámý, plán se pozastaví a nikoho neburcuje. Opatrnější plán počká i na druhý zmeškaný cyklus."
+threats = "Zbytečný poplach vyděsí lidi, kteří tě mají rádi, proto ji spouští jen ověřené mlčení, nikdy výpadek kanálu. Zpráva nesmí prozradit víc, než kontakt potřebuje: kde jsi, s kým a co máš v plánu dál, do ní nepatří. Kdo zprávu podvrhne jménem plánu, může někoho vylákat; kontakt má vědět, jak pravou zprávu pozná. Odeslanou nejde vzít zpět."
+permissions = [
+  "Kanál k nouzovému kontaktu (SMS, e-mail nebo messenger) s nosičem, který smí použít jen hostitel plánu.",
+  "Souhlas nouzového kontaktu, že tuto roli přijímá.",
+  "Pokud má kontakt výsledek potvrdit, jeho registrovaný klíč pro podepsané potvrzení.",
+]
+configure = [
+  "Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpráva znamená a co ne.",
+  "Domluv se s kontaktem předem, jak tě zkusí zastihnout a jak dá plánu vědět výsledek; vlastní text do žádosti dnes napsat nejde.",
+  "Zvol, po kolika zmeškaných cyklech se má eskalovat a jak dlouhou má kontakt lhůtu.",
+  "Vyzkoušej si v simulaci, jak potvrzení přítele cyklus uzavře.",
+]
+failure = "Když se zprávu nepodaří doručit, hostitel to zapíše a plán čeká na ostatní přátele, které oslovil zároveň. Když kontakt v lhůtě nic neoznámí, není to důkaz ničeho; plán se řídí dalšími podmínkami, ne domněnkou."
+timing = "Kontakt má lhůtu, aby tě zkusil zastihnout. Jeho podepsané potvrzení, že tě zastihl, cyklus uzavře a nic dalšího se nestane. Odeslaná zpráva zůstane u něj. Když se ozveš sám, plán mu to neoznámí: napiš mu hned ty."
+retention = "Deník účinků uchová identifikátor účinku, kontakt, čas odeslání a výsledek. Potvrzení od kontaktu se zapíše do deníku důkazů."
+interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je svědectví, ne povolení: rozhoduje plán."
+demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."
+not_built = "Skutečné doručení nouzové zprávy neexistuje; simulace zapíše oznámení jen do místní schránky odchozích účinků. Telefonní hovor ani hlasová zpráva navržené nejsou."
+inputs = ["ověřené mlčení na zdravých kanálech", "předem napsaná zpráva a nouzový kontakt"]
+outputs = ["zpráva nouzovému kontaktu (v této verzi simulovaně)", "záznam účinku a případné potvrzení kontaktu"]
+pipeline = ["Schválený plán", "Ověřené mlčení", "Povolení eskalace", "Zpráva kontaktu", "Záznam výsledku"]
+payload = [
+  "Klidná prosba, ať tě kontakt zkusí zastihnout.",
+  "Návod, jak dát plánu vědět, že tě zastihl.",
+]
+visibility_note = "Zprávu čte jen nouzový kontakt. Nic dalšího se nepředává a nic se nezveřejňuje."
+story_title = "Soused se podívá"
+story = "Lea žije sama a pracuje na volné noze, takže by si týden jejího mlčení nikdo nevšiml. Jako nouzový kontakt určila souseda Marka a předem mu vysvětlila, co zpráva znamená. Když Lea s chřipkou prospí dva dny a nereaguje na výzvy, plán napíše Markovi, ať zazvoní. Marek ji najde v posteli s čajem a podepíše, že ji zastihl. Cyklus se uzavře a nikomu dalšímu nic neodejde."
+
+[[cs.faq]]
+q = "Dozví se kontakt, co je v mém plánu dál?"
+a = "Ne. Dostane jen prosbu, ať tě zkusí zastihnout, a návod, jak výsledek oznámit. Komu a co se případně předá, se z eskalace nedozví."
+
+[[cs.faq]]
+q = "Co když kontakt napíše, že mě nezastihl?"
+a = "Je to jedno svědectví, ne rozhodnutí. Plán ho započítá podle svého prahu a dál čeká na ostatní podmínky a ochrannou lhůtu, během níž můžeš vše zastavit."
+
+[en]
+name = "Emergency escalation"
+title = "Alerting your emergency contact when you stop answering"
+description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
+what = "Before anything is handed over, the plan writes to the person you chose as your emergency contact: you are not answering, please try to reach them. It is a request for help, not an announcement that something happened. Silence is not unreachability, and unreachability is not tragedy."
+who = "One or two people who know you and can check on you quickly: a partner, a neighbour, a sibling. They get a short message you wrote for them beforehand, with what to do next."
+valid = "Only verified silence starts it: the challenge expired with no reply and the channels were provably healthy for the whole window. When channel health is unknown, the plan pauses and alarms nobody. A more cautious plan also waits for a second missed cycle."
+threats = "A false alarm frightens people who care about you, which is why only verified silence starts it, never a channel outage. The message must not reveal more than the contact needs: where you are, with whom, and what your plan does next do not belong in it. Someone who forges a message in the plan's name could lure a contact somewhere; the contact should know how to recognise the real one. A sent message cannot be taken back."
+permissions = [
+  "A channel to the emergency contact (SMS, email or messenger) whose carrier only the plan's host may use.",
+  "The emergency contact's consent to taking on this role.",
+  "If the contact is to confirm the outcome, their registered key for a signed confirmation.",
+]
+configure = [
+  "Ask the contact whether they accept the role, and explain what the message means and what it does not.",
+  "Agree with the contact beforehand how they will try to reach you and how they tell the plan the outcome; you cannot write a text of your own into the request today.",
+  "Choose after how many missed cycles to escalate and how long the contact has.",
+  "Try in the simulation how a friend's confirmation closes the cycle.",
+]
+failure = "When the message cannot be delivered, the host records it and the plan waits for the other friends it asked at the same time. When the contact reports nothing within the window, that proves nothing; the plan follows its other conditions, not an assumption."
+timing = "The contact has a window to try to reach you. Their signed confirmation that they reached you closes the cycle and nothing else happens. The sent message stays with them. When you get back in touch yourself, the plan does not tell them: write to them at once."
+retention = "The effect log keeps the effect's id, the contact, the time of sending and the result. The contact's confirmation goes into the evidence log."
+interacts = "Follows the channels that tried to reach you and comes before any handover. A contact's signed confirmation is an attestation, not an authorization: the plan decides."
+demo = "The friend confirmation simulation shows the escalation: the window expires on healthy channels, a friend, Ana, signs that she reached you, and the cycle closes with nothing handed over. The contact outage simulation shows that without verified silence nobody is alarmed."
+not_built = "Real delivery of an emergency message does not exist; the simulation only writes the notice to a local outbox of effects. A phone call or voice message is not designed."
+inputs = ["verified silence on healthy channels", "a prewritten message and the emergency contact"]
+outputs = ["a message to the emergency contact (simulated in this release)", "an effect entry and any confirmation from the contact"]
+pipeline = ["Authorized plan", "Verified silence", "Escalation authorization", "Message to the contact", "Outcome record"]
+payload = [
+  "A calm request to try to reach you.",
+  "How to tell the plan that they reached you.",
+]
+visibility_note = "Only the emergency contact reads it. Nothing else is handed over and nothing is published."
+story_title = "The neighbour checks in"
+story = "Lea lives alone and freelances, so nobody would notice a week of her silence. She chose her neighbour Marek as her emergency contact and explained beforehand what the message would mean. When Lea sleeps through two days of flu and misses the challenges, the plan asks Marek to ring her bell. Marek finds her in bed with a cup of tea and signs that he reached her. The cycle closes and nothing goes to anyone else."
+
+[[en.faq]]
+q = "Will the contact learn what else my plan does?"
+a = "No. They get only a request to try to reach you and instructions for reporting the outcome. Who would receive what is not revealed by the escalation."
+
+[[en.faq]]
+q = "What if the contact reports that they could not reach me?"
+a = "That is one attestation, not a decision. The plan counts it against its threshold and still waits for the other conditions and the hold, during which you can stop everything."

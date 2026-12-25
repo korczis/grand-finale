@@ -1,0 +1,106 @@
+# Messenger notice: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "secure-messenger-notice"
+family = "release"
+group = "messages"
+role = "notification"
+simulated_by = ["effect.simulated_notify"]
+sensitivity = "medium"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+audiences = ["journalists", "conflict-zones", "whistleblowers", "human-rights-defenders"]
+related = ["sms-retrieval-notice", "email-message", "encrypted-archive"]
+demo = "confidential-bundle"
+slug_cs = "oznameni-v-messengeru"
+slug_en = "secure-messenger-notice"
+
+[cs]
+name = "Oznámení v messengeru"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
+what = "Plán pošle tvou předem napsanou zprávu přes bota do soukromé konverzace s konkrétním člověkem nebo do malé uzavřené místnosti. Hodí se pro lidi, kteří žijí v messengeru víc než v e-mailu, a pro oznámení, že pro ně něco čeká jinde."
+who = "Kolegové z redakce, zdroje, přátelé v jiné zemi: lidé, které v plánu jmenuješ a kteří s botem předem navázali kontakt. Na Telegramu bot nesmí napsat nikomu, kdo s ním konverzaci sám nezačal; v Matrixu musí být bot pozvaný do místnosti."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Že tě někdo v messengeru vidí online nebo že si zprávu přečetl, nic nepotvrzuje."
+threats = "Šifrování od konce ke konci není samozřejmost: Matrix ho má v šifrovaných místnostech, ale běžné konverzace s botem na Telegramu šifrované od konce ke konci nejsou a provozovatel je vidí. Kdo převezme účet bota, může psát tvým jménem, proto jeho přístupové údaje patří jen hostiteli plánu. Smazání zprávy po odeslání nezaručí, že ji nikdo nečetl."
+permissions = [
+  "Účet bota v messengeru, jehož přístupové údaje zná jen hostitel plánu.",
+  "Konverzace nebo místnost, kterou s botem každý příjemce předem otevřel.",
+  "Žádný přístup k tvému osobnímu účtu v messengeru není potřeba.",
+]
+configure = [
+  "Založ bota a ulož jeho přístup na hostitele plánu, nikam jinam.",
+  "Požádej příjemce, aby s botem začali konverzaci nebo ho pozvali do soukromé místnosti; v Matrixu volte šifrovanou místnost.",
+  "Napiš zprávu bez hesel a citlivého obsahu; citlivé věci nech šifrovanému archivu nebo předání dokumentů.",
+  "Pošli zkušební zprávu a domluvte se, podle čeho příjemci pravou poznají.",
+]
+failure = "Když bot nemůže zprávu doručit, třeba proto, že ho příjemce zablokoval nebo místnost zanikla, hostitel to zapíše k účinku. Jinou cestou to plán nezkusí, proto místnost občas ověř."
+timing = "Po odeslání zůstane zpráva v konverzaci příjemce. Bot ji sice může smazat, ale přečtenou zprávu tím nikdo neodnese. Hostitel účinek zapíše a podruhé ho nespustí."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, čas odeslání a výsledek. Kopii zprávy si uchová i messenger podle svých pravidel."
+interacts = "Bývá oznámením k šifrovanému archivu nebo předání dokumentů. Pro skupinu kolegů se hodí spíš týmové oznámení, pro rodinu SMS nebo e-mail."
+demo = "Simulace odvolání v ochranné lhůtě ukáže, že i když jsou všechny podmínky splněné, podepsané odvolání účinek zastaví a nic neodejde. Stejně by se zastavilo i oznámení v messengeru."
+not_built = "Napojení na Matrix ani Telegram neexistuje a pro tento konektor není zaregistrovaný žádný nosič. Simulace zapíše zprávu jen do místní schránky odchozích účinků."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a konverzace příjemce"]
+outputs = ["zpráva v konverzaci příjemce (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Zpráva od bota", "Záznam výsledku"]
+payload = [
+  "Předem napsaná krátká zpráva pro konkrétního člověka nebo malou skupinu.",
+  "Oznámení, že pro příjemce něco čeká, a kde.",
+]
+visibility_note = "Zprávu čtou jmenovaní příjemci. V šifrované místnosti Matrixu jen oni; na Telegramu ji vidí i provozovatel služby."
+story_title = "Místnost pro tři"
+story = "Tomáš píše o korupci v regionu a se svými dvěma editory si zřídil šifrovanou místnost v Matrixu, kam pozval i bota svého plánu. Kdyby přestal odpovídat a plán prošel všemi podmínkami, objeví se tam zpráva, že pro ně čeká archiv a kdo z nich má druhou polovinu klíče. Jednou se Tomáš zdrží na cestě bez signálu a lhůta se rozběhne. Z hotelu podepíše odvolání a v místnosti se nikdy nic neobjeví."
+
+[[cs.faq]]
+q = "Proč tu není Signal?"
+a = "Tento konektor počítá s messengery, které automatizované zprávy oficiálně podporují. Pro Signal zatím žádné řešení navržené není."
+
+[[cs.faq]]
+q = "Je zpráva na Telegramu šifrovaná?"
+a = "Ne od konce ke konci. Konverzace s botem běží přes servery Telegramu, které ji vidí. Pro citlivé oznámení zvol šifrovanou místnost v Matrixu, nebo zprávu omez na to, že něco čeká jinde."
+
+[en]
+name = "Messenger notice"
+title = "A Matrix or Telegram message if you go silent"
+description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
+what = "The plan sends your prewritten message through a bot into a private conversation with one person or into a small closed room. It suits people who live in a messenger more than in email, and notices that something is waiting for them elsewhere."
+who = "Newsroom colleagues, sources, friends abroad: people you name in the plan who have opened contact with the bot beforehand. On Telegram a bot may not write to anyone who has not started a chat with it; on Matrix the bot must be invited to the room."
+valid = "Only the plan's decision under this effect's own rule: verified silence, the friends' quorum, node agreement and a hold with no stand-down. Being seen online in a messenger, or a message being read, confirms nothing."
+threats = "End-to-end encryption is not a given: Matrix has it in encrypted rooms, but ordinary chats with a Telegram bot are not end-to-end encrypted and the operator sees them. Whoever takes over the bot's account can write in your name, so its credentials belong to the plan's host only. Deleting a message after sending does not guarantee nobody read it."
+permissions = [
+  "A bot account in the messenger whose credentials only the plan's host holds.",
+  "A chat or room each recipient opened with the bot beforehand.",
+  "No access to your personal messenger account.",
+]
+configure = [
+  "Create the bot and keep its credentials on the plan's host, nowhere else.",
+  "Ask the recipients to start a chat with the bot or invite it to a private room; on Matrix, choose an encrypted room.",
+  "Write a message without passwords or sensitive content; leave those to the encrypted archive or the document handover.",
+  "Send a test message and agree how the recipients will recognise the real one.",
+]
+failure = "When the bot cannot deliver, because the recipient blocked it or the room is gone, the host records it against the effect. The plan does not try another way, so check the room from time to time."
+timing = "Once sent, the message stays in the recipient's conversation. The bot can delete it, but that does not unread it. The host records the effect and never runs it twice."
+retention = "The effect log keeps the effect's id, the recipients, the time of sending and the result. The messenger also keeps a copy under its own rules."
+interacts = "Usually a notice for an encrypted archive or a document handover. For a group of colleagues a team notification fits better; for family, SMS or email."
+demo = "The stand-down during the hold simulation shows that even with every condition met, a signed stand-down stops the effect and nothing goes out. A messenger notice would stop the same way."
+not_built = "No Matrix or Telegram integration exists, and no carrier is registered for this connector. The simulation only writes the message to a local outbox of effects."
+inputs = ["the plan's decision that the effect may run", "a prewritten message and the recipient's chat"]
+outputs = ["a message in the recipient's chat (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Bot message", "Outcome record"]
+payload = [
+  "A short prewritten message for one person or a small group.",
+  "A notice that something is waiting for the recipient, and where.",
+]
+visibility_note = "The named recipients read it. In an encrypted Matrix room only they do; on Telegram the service operator sees it too."
+story_title = "A room for three"
+story = "Tomáš reports on regional corruption and set up an encrypted Matrix room with his two editors, into which he also invited his plan's bot. If he stopped answering and the plan passed every condition, a message would appear there saying an archive is waiting and which of them holds the other half of the key. Once Tomáš is held up on a trip without signal and the hold starts. From the hotel he signs a stand-down, and nothing ever appears in the room."
+
+[[en.faq]]
+q = "Why is Signal not here?"
+a = "This connector relies on messengers that officially support automated messages. No design for Signal exists yet."
+
+[[en.faq]]
+q = "Is a Telegram message encrypted?"
+a = "Not end to end. A chat with a bot runs through Telegram's servers, which can read it. For a sensitive notice choose an encrypted Matrix room, or limit the message to saying that something is waiting elsewhere."

@@ -1,0 +1,107 @@
+# Email message: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "email-message"
+family = "release"
+group = "messages"
+role = "notification"
+simulated_by = ["effect.simulated_notify"]
+adapter = "channel.email.smtp"
+sensitivity = "medium"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+audiences = ["digital-legacy", "family-friends", "journalists"]
+related = ["sms-retrieval-notice", "personal-letters", "private-document-handover"]
+demo = "archive-handover"
+slug_cs = "e-mailova-zprava"
+slug_en = "email-message"
+
+[cs]
+name = "E-mailová zpráva"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
+what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Příjemci jednoho plánu dostanou stejnou zprávu a jen jednou; zpráva pro někoho dalšího patří do vlastního plánu."
+who = "Dostanou ji lidé, které v plánu jmenuješ: partner, sestra, redaktor, právník. Každý dostane jen text určený jemu. Kdo v plánu není, nedostane nic, ani kopii. Příjemci uvidí obyčejný e-mail z adresy, kterou plán používá, ne z tvé schránky."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Bezpečnostní upozornění u večerní procházky je jiný účinek: má podmínky mírnější, ale pevně daný text. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
+threats = "Běžný e-mail není šifrovaný od odesílatele k příjemci: obsah vidí poskytovatelé po cestě i u příjemce. Hesla a citlivé přílohy do něj proto nepatří; ty předávají jiné konektory. Nečekaná zpráva může příjemci připadat jako podvod, takže se s ním předem domluv, jak ji pozná. Stará adresa mezitím může patřit někomu jinému. Odeslaný e-mail už nejde vzít zpět."
+permissions = [
+  "Odesílací účet nebo služba, kterou hostitel plánu smí použít jen k tomuto účelu.",
+  "Adresy příjemců uložené v plánu, nikde veřejně.",
+  "Přístup do tvé osobní schránky není potřeba.",
+]
+configure = [
+  "Napiš zprávu a ulož ji do plánu; kdo má dostat jinou, potřebuje vlastní plán.",
+  "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.",
+  "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.",
+  "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty.",
+]
+failure = "Když se doručení nepovede, třeba proto, že adresa zanikla nebo server zprávu odmítne, hostitel to zapíše k účinku a nezkouší to donekonečna. Náhradní cestu plán nemá, proto adresy občas ověř. Nedoručený e-mail se nepočítá jako doručený a doručený neznamená přečtený."
+timing = "Po odeslání už zprávu nikdo nezmění. Hostitel zapíše, že účinek proběhl, a znovu ho nespustí ani při opakovaném vyhodnocení. Odvolání, které dorazí až po odeslání, se zapíše jako pozdní; historii nepřepíše."
+retention = "V deníku účinků zůstane identifikátor účinku, příjemci, čas odeslání a výsledek doručení. Text zprávy zůstává v plánu, do deníku se nekopíruje."
+interacts = "Často jde spolu s SMS nebo zprávou v messengeru, aby si ji příjemce všiml. Citlivý obsah nechává konektorům pro předání dokumentů a šifrovaný archiv; e-mail jen řekne, že něco čeká a kde."
+demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."
+not_built = "Skutečné odesílání e-mailů neexistuje. Registrovaný e-mailový nosič je nečinný a odmítne se spustit; simulace zapíše zprávu jen do místní schránky odchozích účinků. Šifrování obsahu e-mailu zatím není navržené."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a seznam příjemců"]
+outputs = ["zpráva pro každého příjemce (v této verzi simulovaně)", "záznam účinku v deníku se stálým identifikátorem"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Odeslání e-mailu", "Záznam výsledku"]
+payload = [
+  "Předem napsaný text pro konkrétního příjemce.",
+  "Pokud něco dalšího čeká, odkaz na místo, kde si to příjemce bezpečně vyzvedne.",
+]
+visibility_note = "Zprávu čtou jen jmenovaní příjemci a jejich poskytovatelé e-mailu, protože běžný e-mail není šifrovaný od konce ke konci. Nic se nezveřejňuje."
+story_title = "E-mail, který nikdy neodešel"
+story = "Jana jezdí sama na hory a nechce, aby se její sestra Eva o všem dozvídala od cizích lidí. Napsala jí proto krátký e-mail: kde najde klíče, komu zavolat a že ji má ráda. Plán ho pošle jen tehdy, když Jana mlčí na zdravých kanálech, přátelé potvrdí, že ji nezastihli, a uplyne ochranná lhůta. Jednou Jana po návratu z hřebene zjistí, že lhůta běží, a podepíše odvolání. E-mail nikdy neodešel."
+
+[[cs.faq]]
+q = "Pozná příjemce, že zprávu poslal automat?"
+a = "Ano. Přijde z adresy, kterou používá plán, ne z tvé schránky. Proto je dobré příjemcům předem říct, že taková zpráva může přijít, a domluvit se, podle čeho ji poznají."
+
+[[cs.faq]]
+q = "Můžu e-mail po odeslání vzít zpět?"
+a = "Ne. Odeslaná zpráva zůstává u příjemce. Zastavit ji můžeš jen před odesláním, podepsaným odvoláním během ochranné lhůty."
+
+[en]
+name = "Email message"
+title = "An automatic email to your people if you stop checking in"
+description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
+what = "You write the message now, calmly, and decide who it is for. The plan sends it only after it has verified your silence, your friends and independent nodes agree, and a hold has passed during which a signed stand-down stops everything. The recipients of one plan get the same message and only once; a message for somebody else belongs in a plan of its own."
+who = "The people you name in the plan: a partner, a sister, an editor, a lawyer. Each gets only the text written for them. Anyone not in the plan gets nothing, not even a copy. Recipients see an ordinary email from the address the plan uses, not from your mailbox."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. The safety notice in the evening walk is another effect: its conditions are milder, but its text is fixed. Activity on your accounts, a clicked link or a read receipt starts nothing and confirms nothing."
+threats = "Ordinary email is not encrypted end to end: providers along the way and at the recipient's end can read it. Passwords and sensitive attachments do not belong in it; other connectors hand those over. An unexpected message can look like a scam, so agree with each recipient beforehand how they will recognise it. An old address may by now belong to someone else. A sent email cannot be taken back."
+permissions = [
+  "A sending account or service the plan's host may use for this purpose only.",
+  "The recipients' addresses, kept in the plan and nowhere public.",
+  "No access to your personal mailbox.",
+]
+configure = [
+  "Write the message and store it in the plan; whoever should get a different one needs a plan of their own.",
+  "Check the addresses: send each recipient a test message now and tell them who another one might one day come from, and why.",
+  "Decide whether the email carries the whole text or only says that something is waiting and points to a secure pickup elsewhere.",
+  "Walk through the whole path in the simulation, including a stand-down during the hold.",
+]
+failure = "When delivery fails, because an address is gone or a server refuses the message, the host records it against the effect and does not retry forever. The plan has no fallback way, so check the addresses from time to time. An undelivered email is not counted as delivered, and a delivered one is not counted as read."
+timing = "Once sent, nobody can change the message. The host records that the effect ran and never runs it again, even when the plan is evaluated again. A stand-down that arrives after sending is recorded as late; it does not rewrite history."
+retention = "The effect log keeps the effect's id, the recipients, the time of sending and the delivery result. The text of the message stays in the plan and is not copied into the log."
+interacts = "Often paired with an SMS or a messenger notice so the recipient notices it. Sensitive content is left to the document handover and encrypted archive connectors; the email only says that something is waiting, and where."
+demo = "The archive handover simulation walks the whole path from silence to effect: verified silence, the friends' quorum, node agreement and the hold. It shows it on a document release; an email notice is a separate effect that goes through the same chain and is recorded once."
+not_built = "Real email sending does not exist. The registered email carrier is inert and refuses to start; the simulation only writes the message to a local outbox of effects. Encrypting the email's content is not designed yet."
+inputs = ["the plan's decision that the effect may run", "a prewritten message and the list of recipients"]
+outputs = ["a message for each recipient (simulated in this release)", "an effect entry in the log under a stable id"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Email delivery", "Outcome record"]
+payload = [
+  "Prewritten text for one specific recipient.",
+  "If something else is waiting, a pointer to where the recipient can collect it securely.",
+]
+visibility_note = "Only the named recipients read it, along with their email providers, because ordinary email is not end-to-end encrypted. Nothing is published."
+story_title = "The email that never went out"
+story = "Jana goes to the mountains alone and does not want her sister Eva to learn anything from strangers. So she wrote her a short email: where the keys are, whom to call, and that she loves her. The plan sends it only if Jana is silent on healthy channels, friends confirm they could not reach her, and the hold passes. One day, back from the ridge, Jana sees the hold running and signs a stand-down. The email never went out."
+
+[[en.faq]]
+q = "Will the recipient know the message came from an automation?"
+a = "Yes. It comes from the address the plan uses, not from your mailbox. That is why it helps to tell recipients beforehand that such a message may arrive, and agree how they will recognise it."
+
+[[en.faq]]
+q = "Can I take an email back after it is sent?"
+a = "No. A sent message stays with the recipient. You can stop it only before it is sent, with a signed stand-down during the hold."

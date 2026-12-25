@@ -33,6 +33,12 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.adr]
 id = "0005"
 path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
@@ -978,8 +984,8 @@ source = "crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn sandboxed_engine() -> Engine"
-text = "crates/gf-engine/src/policy.rs:74"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+text = "crates/gf-engine/src/policy.rs:75"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L75"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -996,7 +1002,7 @@ label = "The file"
 source = "crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 292 · functions: 19"
+text = "lines: 347 · functions: 21"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1763,10 +1769,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 74
+line = 75
 name = "sandboxed_engine"
 path = "crates/gf-engine/src/policy.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L75"
 
 [extra.enforced.test]
 line = 1228
@@ -1902,6 +1908,13 @@ id = "rhai-policies"
 path = "en/features/rhai-policies/"
 status = "implemented"
 title = "Your own plan rules"
+
+[[extra.features]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+id = "connector-settings"
+path = "en/features/service-settings/"
+status = "implemented"
+title = "Service settings"
 
 [[extra.guide]]
 key = "people"

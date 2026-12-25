@@ -49,29 +49,12 @@ pub(crate) const fn reads(
     }
 }
 
-/// The key a provider signs its requests with.
-pub(crate) const SIGNING_SECRET: Field = Field {
-    name: "signing_secret",
-    required: true,
-    secret: true,
-    about: "The key the provider signs each request with, as the provider shows it.",
-};
-
-/// The account a reply must come from.
-pub(crate) const ACCOUNT: Field = Field {
-    name: "account",
-    required: true,
-    secret: true,
-    about:
-        "The person's own account or address at the provider; a reply from any other is refused.",
-};
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// `reads` and `attesters` run when the descriptors are compiled; here they run once more, so
-    /// that what they build is seen to be what the registry holds.
+    /// `reads` runs when the descriptors are compiled; here it runs once more, so
+    /// that what it builds is seen to be what the registry holds.
     #[test]
     fn the_builders_build_what_the_registry_holds() {
         let d = channels::EMAIL;
@@ -86,15 +69,6 @@ mod tests {
             d.limits.max_body_bytes,
         );
         assert_eq!(format!("{again:?}"), format!("{d:?}"));
-        let w = people::WITNESS;
-        assert_eq!(
-            format!("{:?}", people::attesters(true)),
-            format!("{:?}", w.settings[0])
-        );
-        assert_eq!(
-            format!("{:?}", people::attesters(false)),
-            format!("{:?}", people::FRIENDS.settings[0])
-        );
         let m = messages::WORKFLOW;
         let again = messages::sends(
             m.id,
@@ -106,7 +80,7 @@ mod tests {
         );
         assert_eq!(format!("{again:?}"), format!("{m:?}"));
         let p = publication::SOCIAL;
-        let again = publication::publishes(p.id, p.aliases, p.idempotency_window);
+        let again = publication::publishes(p.id, p.aliases, p.settings, p.idempotency_window);
         assert_eq!(format!("{again:?}"), format!("{p:?}"));
     }
 }
