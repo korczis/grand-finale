@@ -10,7 +10,7 @@ Run with `lake env lean Audit.lean` (the library build does not include this fil
 2. `#audit_axioms` walks every theorem whose name starts with `GrandFinale`, collects the
    axioms it depends on, fails on any axiom outside Lean's standard three (`propext`,
    `Classical.choice`, `Quot.sound`) and on any `axiom` declared in the project, and prints one
-   summary line that `formal/check.py` reads.
+   summary line that `cargo xtask formal --audit` reads.
 -/
 
 open Lean Elab Command

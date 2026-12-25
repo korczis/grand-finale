@@ -1,0 +1,30 @@
+id: I0509
+milestone: M015
+title: "The repository holds no Python"
+slug: no-python
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The checks of formal/ are Rust in xtask, judged by cargo xtask gen on every run, and a gate refuses a Python file or a line that starts Python."
+why: "The owner on 2026-12-25, verbatim: 'nenavidim python, chci vsude kde to je mozne rhai/rust/wasm + full test bench lean coverage, enforced, always'. Four Python files judged the tables of formal/, with an interpreter of their own in CI."
+scope:
+  - "xtask/src/formal.rs"
+  - "xtask/src/languages.rs"
+  - "formal/"
+  - ".github/workflows/"
+  - ".githooks/pre-commit"
+  - ".ai/repo/rules/project/no-python.v1.md"
+depends_on: []
+acceptance_criteria:
+  - "Every defect the Python tests refused is refused by a Rust test"
+  - "formal/threats.json is written by cargo xtask gen and says the same as before"
+  - "cargo xtask languages refuses a Python file, a call, a shebang and the setup action; CI, the tests and the pre-commit hook run it"
+  - "The published article tells the reader to run the Rust command"
+validation:
+  - "cargo test -p xtask --locked"
+  - "cargo xtask formal --audit"
+  - "cargo xtask languages"
+evidence_required:
+  - "the merged pull request with green CI and the served article"
+created_at: 2026-12-25
+updated_at: 2026-12-25

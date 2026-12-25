@@ -58,18 +58,13 @@ jobs:
       - name: Every fixture scenario meets its expectation
         run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 
-      - name: The threat table is backed by the code and threats.json is current
-        # Here and not in lean.yml: the table names Rust tests, rule ids and scenarios, so a
-        # change to crates/ or fixtures/ must re-judge it, and lean.yml runs only on formal/.
-        working-directory: formal
-        run: |
-          python3 threats.py --check
-          python3 threats_test.py
+      - name: Every theorem, test, rule and scenario that formal/ names exists
+        # `gen --check` above refuses the same; this step names the findings on their own. Here and
+        # not in lean.yml: the tables name code outside formal/, and lean.yml runs only on formal/.
+        run: cargo xtask formal
 
-      - name: The invariant table names tests and scenarios that exist
-        # lean.yml judges a pull request only when formal/ changes, and every deploy. A Rust test
-        # renamed in crates/ is refused here, before it can stop a deploy (I0059).
-        run: python3 formal/check.py --no-audit
+      - name: No Python (rule project.no-python)
+        run: cargo xtask languages
 
       - name: wasm build (the browser engine)
         run: |

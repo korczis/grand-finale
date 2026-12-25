@@ -1,6 +1,6 @@
 # Grand Finale threats: each threat, the attack or failure it causes when nothing answers it, the
 # engine's answer, the rule ids that answer leaves in the trace, the invariants it rests on and
-# the Rust tests and scenario fixtures that exercise it. formal/threats.py validates this file
+# the Rust tests and scenario fixtures that exercise it. `cargo xtask gen` validates this file
 # against the code, joins it with formal/invariants.toml and writes formal/threats.json, the
 # threat -> failure -> mitigation -> invariant -> test -> status graph the architecture page draws.
 # Only the facts are written here; every join, count and flag is derived.
@@ -9,7 +9,7 @@
 #   least one threat.
 # cs.threat, cs.failure, cs.mitigation, cs.gap: the Czech twins (project.bilingual-parity); a row
 #   lacks none of them, and cs.gap exists exactly when gap does.
-# status: a label of project.honest-status v2. Refused by threats.py: a row above `simulated`
+# status: a label of project.honest-status v2. Refused by it: a row above `simulated`
 #   (this release runs only simulated carriers); a row above `documented` with no Rust test and
 #   no scenario; a row with `gap` above `documented`; a `proposed` row that names a Rust test,
 #   a scenario or a rule id (a control that is not built must not look operational).
