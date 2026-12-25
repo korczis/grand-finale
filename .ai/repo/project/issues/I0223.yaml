@@ -27,4 +27,18 @@ validation:
 evidence_required:
   - "the served commit and the browser suite on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-25T08:41:25Z
+started_at: 2026-12-25T08:41:14Z
+started_event: sha256:f05440f224c3ac8dc33282b975c9ff4f0f514f7f8ecd9e2902806143250aed9e
+verified_at: 2026-12-25T08:41:20Z
+verified_event: sha256:cf371af9f393937fb2e504ed0aea4db97d1abedf3620f34e45a8f032f0bae4b5
+completed_at: 2026-12-25T08:41:25Z
+completed_event: sha256:76bc3f10ce8275eb63c84f3fb1ad577269fe1c2eef039b6f1aece8b2a7af0a0e
+evidence:
+  - covers: "the served commit and the browser suite on production"
+    type: ci
+    command: "the pages workflow (.github/workflows/pages.yml)"
+    result: "verify job green on 2026-12-25: production served this commit and all 2845 browser tests passed on https://ifever.dev/, layout.spec.mjs among them"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/51747659101"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:41:18Z

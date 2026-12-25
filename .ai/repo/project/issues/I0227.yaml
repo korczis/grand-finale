@@ -29,4 +29,18 @@ validation:
 evidence_required:
   - "the served commit and the tool run in a real browser on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-25T08:42:00Z
+started_at: 2026-12-25T08:41:48Z
+started_event: sha256:f8cfefb0ecb2b726b51983d4ef0c707b536c7e53d4e931e3f38d994fefb0ff3b
+verified_at: 2026-12-25T08:41:55Z
+verified_event: sha256:cb64a3188aa04630322cf83766d26960386e80d5d7e5013fb4d9d8e2aeac4a53
+completed_at: 2026-12-25T08:42:00Z
+completed_event: sha256:5c48a10066cbf9084acca8bc6f8c800e56172ab126db43ab026123d95b387343
+evidence:
+  - covers: "the served commit and the tool run in a real browser on production"
+    type: manual
+    command: "a real browser on production"
+    result: "Chrome 159 on production, 2026-12-25: validate_plan run on /api/ with the journalist plan gave the question for algoglyph_graph_dijkstra, and AlgoGlyph's server agreed on the least time; the page made requests to ifever.dev only"
+    artifact: "https://ifever.dev/"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:41:52Z

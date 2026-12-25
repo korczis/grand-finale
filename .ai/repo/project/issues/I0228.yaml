@@ -39,4 +39,18 @@ validation:
 evidence_required:
   - "the served commit and the ecosystem page in a real browser on production"
 created_at: 2026-12-18
-updated_at: 2026-12-23
+updated_at: 2026-12-25T08:42:22Z
+started_at: 2026-12-25T08:42:06Z
+started_event: sha256:eded7294e9299c2876efa2f1625c4612c753e9aa6f9a543c4d1c7b977628275d
+verified_at: 2026-12-25T08:42:16Z
+verified_event: sha256:6a579718f9f7b063cf6b168252e052bc77d928b58ffa9b5439115eb4a7d6b610
+completed_at: 2026-12-25T08:42:22Z
+completed_event: sha256:df9319ade598e8d71ad580653342acf4893e33816d401f6d6d8a4280d6f8ebbe
+evidence:
+  - covers: "the served commit and the ecosystem page in a real browser on production"
+    type: manual
+    command: "a real browser on production"
+    result: "Chrome 159 on production, 2026-12-25: /architektura/majordomus-prismatic-algoglyph/ served this commit, named revision 76dbcb7d, linked nine algorithm pages of AlgoGlyph and showed no console error at 1440 and 390 px"
+    artifact: "https://ifever.dev/"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:42:12Z
