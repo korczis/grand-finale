@@ -20,6 +20,10 @@ fi
 if git diff --cached --name-only | grep -qE '^(registry/typography\.json|scripts/typography\.mjs|site/(styles|templates|static/js)/)'; then
   node scripts/typography.mjs --check || exit $?
 fi
+# No Python (rule project.no-python): the cheap half, by file name; CI reads every line.
+if git diff --cached --name-only --diff-filter=d | grep -E '(\.pyi?|\.ipynb|pyproject\.toml|requirements\.txt)$'; then
+  echo "pre-commit: write it in Rust, Rhai or WASM (rule project.no-python)" >&2; exit 1
+fi
 # One container, no width typed on an element (rule project.one-container).
 if git diff --cached --name-only | grep -qE '^(registry/containers\.toml|scripts/containers|site/(styles|templates)/)'; then
   node scripts/containers.mjs || exit $?

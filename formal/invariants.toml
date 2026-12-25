@@ -1,12 +1,12 @@
 # Grand Finale invariants INV-001 .. INV-016: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
-# status. formal/check.py validates this file in CI (.github/workflows/lean.yml).
+# status. `cargo xtask gen --check` validates this file in CI.
 #
 # status: one of the seven labels of project.honest-status v2 (proposed, illustrated,
 #   documented, simulated, implemented, integration-tested, operationally verified). It states
 #   what the evidence supports for the invariant in the product, not for the proof. This release
 #   runs only simulated carriers, so no row is above `simulated`.
-# Refused by check.py: a proved row claiming `operationally verified` (a proof is about the
+# Refused by it: a proved row claiming `operationally verified` (a proof is about the
 #   model, never about production); a row with `gap` claiming more than `documented`.
 # gap: a part of the invariant that no Rust test or scenario exercises, or that the engine does
 #   not implement at all (a modelled extension). An empty rust_tests list requires a gap.
@@ -110,7 +110,7 @@ scenarios = ["forged-attestations", "forged-and-replayed"]
 gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
 cs.gap = "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované."
 # documented: invalid proofs are simulated, but the invariant names revocation, which exists
-# only as a written model; check.py caps a row with a gap at documented.
+# only as a written model; it caps a row with a gap at documented.
 status = "documented"
 
 [[invariant]]

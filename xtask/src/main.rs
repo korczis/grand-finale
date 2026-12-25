@@ -2,6 +2,9 @@
 //!
 //! - `gen [--check]`: every derived file (fixture plans, safety fixtures and their recorded
 //!   traces, schemas, docs references, wiki pages, diagrams, site data and content). `--check` writes nothing and fails on drift.
+//! - `formal [--audit]`: the invariants and threats of formal/ judged against the code, writing nothing;
+//!   `gen` judges the same and derives formal/threats.json. `--audit` asks Lean for every theorem's axioms.
+//! - `languages`: refuses a Python file and a line that starts Python (rule project.no-python).
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
@@ -10,6 +13,8 @@
 //!   site/static/api/ (ignored).
 
 mod fixtures;
+mod formal;
+mod languages;
 mod modules;
 mod portrait;
 mod presence;
@@ -46,7 +51,8 @@ fn main() {
     let result = match args.first().map(String::as_str) {
         Some("gen") => {
             let mut out = Out::new(check);
-            let r = modules::write(&root, &mut out)
+            let r = formal::run(&root, &mut out)
+                .and_then(|_| modules::write(&root, &mut out))
                 .and_then(|_| fixtures::run(&root, &mut out))
                 .and_then(|_| fixtures::safety(&root, &mut out))
                 .and_then(|_| site::run(&root, &mut out));
@@ -66,13 +72,17 @@ fn main() {
                 }
             })
         }
+        Some("formal") => formal::report(&root, args.iter().any(|a| a == "--audit"))
+            .map(|said| println!("{said}")),
+        Some("languages") => languages::check(&root)
+            .map(|n| println!("languages: no Python in {n} tracked files")),
         Some("cards") => site::cards(&root).map(|n| println!("cards: {n} social card(s) written")),
         Some("articles") => site::articles(&root, &args[1..])
             .map(|_| println!("articles: every text meets the bar")),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| println!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     };

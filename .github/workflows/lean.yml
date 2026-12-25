@@ -1,7 +1,8 @@
-# The formal model: build the Lean 4 proofs of INV-001 to INV-016, audit their axioms and validate
-# formal/invariants.toml. The Lean toolchain comes from formal/GrandFinale/lean-toolchain (elan
-# reads it), so CI and local builds use one pin. A pull request runs it only when formal/ or this
-# file changes; on main the Pages workflow calls it before every deploy (I0059).
+# The formal model: build the Lean 4 proofs of INV-001 to INV-016, audit their axioms and judge the
+# tables of formal/ (cargo xtask formal --audit). The Lean toolchain comes from
+# formal/GrandFinale/lean-toolchain (elan reads it), so CI and local builds use one pin. A pull
+# request runs it only when formal/ or this file changes; on main the Pages workflow calls it before
+# every deploy (I0059).
 name: lean
 
 on:
@@ -27,10 +28,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
       - name: Cache the Lean toolchain
         uses: actions/cache@v4
         with:
@@ -53,10 +50,9 @@ jobs:
           lean --version
           time lake build
 
-      - name: Axiom audit, sources and invariant table
-        working-directory: formal
-        run: python3 check.py
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
 
-      - name: The check refuses what it exists for
-        working-directory: formal
-        run: python3 check_test.py
+      - name: Axiom audit, sources and both tables
+        working-directory: .
+        run: cargo xtask formal --audit

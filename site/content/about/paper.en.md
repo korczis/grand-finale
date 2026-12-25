@@ -536,7 +536,7 @@ cd grand-finale
 cargo test --workspace --locked
 cargo run -p gf-cli -- check fixtures/scenarios
 cargo xtask gen --check
-python3 formal/threats.py --check
+cargo xtask formal
 ```
 
 The proofs build with `lake build` in [formal/GrandFinale](https://github.com/korczis/grand-finale/tree/main/formal/GrandFinale). Without installing anything, open any [simulation](@/simulate/_index.en.md) and let the browser compare the digest.
