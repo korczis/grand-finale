@@ -37,3 +37,17 @@ tested, benchmarked, documented; all pages updated, extended, rich, presented, e
   stale one is refused, never updated by hand.
 - **One academy each.** Lessons for people with a plan stay in this site's academy, in plain words;
   lessons about algorithms live in AlgoGlyph's, and this site shows those of the algorithms it uses.
+
+# One pull request for the waiting AlgoGlyph work (asked 2026-12-25, between 14:45Z and 15:21Z)
+
+- Question, through the question dialog: "Fronta kontrol na GitHubu je plná a kvůli ní od 11:59 stojí
+  i nasazení webu AlgoGlyph. Smím zrušit dva své čekající běhy, které ještě nezačaly testovat (#176
+  akademie a #177 cykly), a poslat je v jednom společném pull requestu s vrstvami plánu, porovnáváním
+  slov a opraveným #170? Dřív jsi řekl(a) nerušit nic, proto se ptám."
+- Answer: "Spojit do jednoho (Recommended)".
+- Read as: these two runs only. The standing rule, that a queued run is waited for, is unchanged.
+- Done: AlgoGlyph runs 51792552463 and 51792941347 cancelled. In the second, two short checks had
+  already passed; neither had started its build or tests.
+- Correction: the question was wrong on one point. The site was not held back: the fast Pages run had
+  already deployed `91e23573`, then the head of `main`. Only the slower Pages run was waiting. The
+  owner was told so afterwards; the reason that stays is one long run in place of five.
