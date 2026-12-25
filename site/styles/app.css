@@ -25,6 +25,10 @@
 :root { color-scheme: light; scrollbar-width: thin; scrollbar-color: var(--color-default-medium) transparent; }
 :root.dark { color-scheme: dark; }
 
+/* A select keeps room for its arrow, whatever padding its field carries, so a
+   longer text ends before it. Outside a layer, so it holds over the utilities. */
+select:not([multiple]) { padding-inline-end: 2.5rem; }
+
 /* The player's slider: the part already played is filled (`--fill`), the rest is quiet. */
 .gf-range { appearance: none; background: transparent; }
 .gf-range::-webkit-slider-runnable-track { height: .375rem; border-radius: 99px; background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-neutral-quaternary) var(--fill, 0%)); }

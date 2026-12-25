@@ -192,3 +192,10 @@ test('on a phone the form fits and every control is big enough to touch', async 
     .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.outerHTML.slice(0, 120)));
   expect(small).toEqual([]);
 });
+
+test('the text of a select never runs under its arrow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, BUILT[0]);
+  const room = await page.locator('#cf-plan').evaluate((e) => parseFloat(getComputedStyle(e).paddingInlineEnd));
+  expect(room).toBe(40);
+});
