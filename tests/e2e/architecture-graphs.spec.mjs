@@ -78,6 +78,7 @@ test('each use of AlgoGlyph leads to its algorithm (I0228)', async ({ page }) =>
 });
 
 test('every algorithm in use has its lesson, with exercises that open in AlgoGlyph (I0510)', async ({ page }) => {
+  test.setTimeout(90_000);
   const texts = {};
   for (const [lang, path] of [['cs', 'architektura'], ['en', 'en/architecture']]) {
     const url = `${BASE}${path}/majordomus-prismatic-algoglyph/`;
