@@ -31,4 +31,18 @@ validation:
 evidence_required:
   - "the served commit and GF_LIVE=1 masthead.spec.mjs on production, with screenshots at 390 and 1280 px"
 created_at: 2026-12-19
-updated_at: 2026-12-19
+updated_at: 2026-12-19T19:04:51Z
+started_at: 2026-12-19T19:04:43Z
+started_event: sha256:8346a7b41430fcbda7fd23746d926d43e65e9fe81ef5e18dd2550ca96d85acd1
+verified_at: 2026-12-19T19:04:46Z
+verified_event: sha256:2bff86be00a723cc349f95ded75e81718a8194b68aceff09a51fa5d52d37a4cd
+completed_at: 2026-12-19T19:04:51Z
+completed_event: sha256:719bbbab9e1052936ac3185c34f727a597a96a149cb81f6cfde92de5d8d1f8f9
+evidence:
+  - covers: "the served commit and GF_LIVE=1 masthead.spec.mjs on production, with screenshots at 390 and 1280 px"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/masthead.spec.mjs"
+    result: "production serves fae0009a (#168, from 18:54:58Z); masthead.spec.mjs of that commit against https://ifever.dev/: 305 passed, 0 failed, every built page with a picture at 1280 px light, 1024 px dark and 390 px; screenshots at 390 and 1280 px of en/for/journalists/: the picture flush right and fading under the text, nothing scrolls sideways"
+    artifact: "https://ifever.dev/en/for/journalists/"
+    commit: fae0009a3c1b78b8c8207b6d7f9f94fee07db2ba
+    recorded_at: 2026-12-19T19:04:49Z

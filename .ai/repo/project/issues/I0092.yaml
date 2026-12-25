@@ -20,4 +20,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:54:44Z
+started_at: 2026-12-19T22:54:34Z
+started_event: sha256:d6f6efbcb52c557eab91c099c7735efff0e35aa3f968d91e0f8130798cc9f519
+verified_at: 2026-12-19T22:54:38Z
+verified_event: sha256:e559a6af8db3eb956c95f4868029d55f582666a197ca7d1a43af696fd810fcd4
+completed_at: 2026-12-19T22:54:44Z
+completed_event: sha256:961938a0c3b96b5708ef2b59dd040cffcff68410088edeb38f69425b42d91997
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/faq.spec.mjs (the served commit's tree)"
+    result: "76ee7226 (#139) is inside the served 469f21e6. faq.spec.mjs:8 passed on otazky/ and en/faq/ against https://ifever.dev/ from this host (EU), the run ending 22:47:33Z, and in the verify job of run 50524884802 (deploy of 469f21e6): the will, advance-declaration and deceased-data answers start as written and each links zakonyprolidi.cz, nkcr.cz or gdpr-text.com; hosting names MIT. xtask's no_text_may_call_a_plan_a_will passed in that run's engine / rust job (cargo test --workspace)."
+    artifact: "https://ifever.dev/otazky/"
+    commit: 76ee7226ca2b8e5fc99bfa09ecd010c57726a3a5
+    recorded_at: 2026-12-19T22:54:42Z

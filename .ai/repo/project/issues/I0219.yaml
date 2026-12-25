@@ -29,4 +29,18 @@ validation:
 evidence_required:
   - "the served commit and the browser suite on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:55:32Z
+started_at: 2026-12-19T22:55:23Z
+started_event: sha256:6e7efb15cf3b3bb8a6e8861fc77c2b63e1b13279b0847412a32a54f1191245e5
+verified_at: 2026-12-19T22:55:26Z
+verified_event: sha256:c966fd7700adae4bfa76026ad1483cc86d44a315517e4c9c85a2d21d5ec4912e
+completed_at: 2026-12-19T22:55:32Z
+completed_event: sha256:aa7667c6585451b7b363837692955baea161ac4b8c05a7d681cbf2f97b731307
+evidence:
+  - covers: "the served commit and the browser suite on production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/articles.spec.mjs (the served commit's tree)"
+    result: "f255be69 (#127) is inside the served 469f21e6. articles.spec.mjs, one test per page of the generated tests/e2e/articles.contract.json, passed 233 of 233 against https://ifever.dev/ from this host (EU), the run ending 22:52:04Z, and in the verify job of run 50524884802 (deploy of 469f21e6). The xtask articles tests (an undeclared family, a missing article, a template that does not extend skeleton.html, links that name a registry entity) passed in that run's engine / rust job, and gen --check keeps the contract current."
+    artifact: "https://ifever.dev/pro-koho/"
+    commit: f255be69956ee8462b6f0311004edbdf42535cce
+    recorded_at: 2026-12-19T22:55:30Z

@@ -1,0 +1,24 @@
+id: "I0497"
+milestone: "M016"
+title: "Every old address ends on https://ifever.dev/"
+slug: "old-addresses-end-on-https"
+priority: "p2"
+profile: "implementation"
+parallel_safe: true
+objective: "A reader who follows an old link, https://korczis.github.io/grand-finale/<path> or http://ifever.dev/<path>, ends on https://ifever.dev/<path> and is never served a page over plain http; the production check follows those redirects and refuses an end on http."
+why: "This is the remainder of I0473 (#168, site-on-ifever-dev). Its criterion 3 holds in part: the old address answers with a redirect to ifever.dev, but on plain http. Its criterion 4 is met by this record of the reason: GitHub Pages cannot switch on Enforce HTTPS for ifever.dev, because GitHub issues no certificate for a domain that sits behind Cloudflare's proxy. Measured on 2026-12-19 at 22:30Z, from a host in the EU: https://korczis.github.io/grand-finale/ answered 301 with location http://ifever.dev/, https://korczis.github.io/grand-finale/pravidla/ answered 301 with location http://ifever.dev/pravidla/, and http://ifever.dev/ answered 200 OK (Server: cloudflare) with no redirect to https. Only the owner's Cloudflare account can add the upgrade (Always Use HTTPS). The owner's answers on it, as recorded: \"I'll turn on Always Use HTTPS (Recommended)\" (session 7760404f, quoted in I0473's why); then, at about 20:00Z the same day, \"Teď nic\" to a question that session 5abbd1ee (process 43525) recorded in its local decision ledger as 'Cloudflare na ifever.dev ... Co s tím?', with \"Turn both off (recommended)\" and \"only Always Use HTTPS\" not chosen. The owner's later binding answer \"Vypnout + CSP (Recommended)\" (.ai/repo/knowledge/curated/cloudflare-analytics-decision-2026-12-19.md) covers the analytics beacon, not the upgrade, so the upgrade waits for the owner. Split from I0473 at the request of the session that delivered it (7760404f), so that I0473 closes on what it built."
+scope:
+  - "scripts/pages-address.mjs"
+  - "scripts/pages-address.test.mjs"
+  - ".github/workflows/pages.yml"
+depends_on: []
+acceptance_criteria:
+  - "The owner has turned on Always Use HTTPS for ifever.dev in Cloudflare, so http://ifever.dev/<path> answers with a permanent redirect to https://ifever.dev/<path>"
+  - "https://korczis.github.io/grand-finale/<path> ends on https://ifever.dev/<path> after its redirects, and no response on the way serves a page over http"
+  - "The production check (scripts/pages-address.mjs --former in the verify job) follows the redirects of the former address and of http://ifever.dev/ and refuses an end on http; scripts/pages-address.test.mjs covers each branch"
+validation:
+  - "node --test scripts/pages-address.test.mjs, then the verify job of the next pages run on main"
+evidence_required:
+  - "the owner's setting read from production (curl -sI http://ifever.dev/ answering a redirect to https), the merged commit of the stricter check, and its verify job passing on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

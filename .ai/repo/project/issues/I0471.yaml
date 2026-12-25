@@ -22,10 +22,24 @@ acceptance_criteria:
   - "MCP answers it as an internal error (-32603), never as a result"
   - "A registry whose output schema differs from the compiled one is refused"
   - "The compiled module is current (pre-commit and site build) and imports nothing"
-  - "Each new test fails with the check disabled"
+  - "Each new test fails when the part it guards is disabled"
 validation:
   - "node --test scripts/tools.test.mjs (after node scripts/site-build.mjs)"
 evidence_required:
   - "the merged commit, production serving it, and the pages run's tools tests passing on it"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: 2026-12-19T23:03:44Z
+started_at: 2026-12-19T23:03:35Z
+started_event: sha256:062cba258c919d343150a4101dc0b2b086f93149e3cfb913fde8581a9d214af3
+verified_at: 2026-12-19T23:03:39Z
+verified_event: sha256:28bbc793433d721aed9793b454be2596c2d61c0b0e16d2284408175145c0470f
+completed_at: 2026-12-19T23:03:44Z
+completed_event: sha256:8bf909643ada49909332b5201b2cd8d69d6479c6784c8b0b9fc971c616aa39d5
+evidence:
+  - covers: "the merged commit, production serving it, and the pages run's tools tests passing on it"
+    type: test
+    command: "node --test scripts/tools.test.mjs with mutants M1-M3; npx playwright test tests/e2e/api.spec.mjs -g 'a result outside its output schema is a defect' on a build of 469f21e6, before and with gf-tools.js:187 disabled"
+    result: "935c08b7 (#162) is inside the served 469f21e6 (build.json, built 2026-12-19T19:49:09Z). The site job of run 50524884802 ran scripts/tools.test.mjs on it (green; deploy needs it), and api.spec.mjs:240 passed against https://ifever.dev/ in that run's verify job. Criteria 1-4: tools.test.mjs:192-233 and api.spec.mjs:240. Criterion 5, narrowed by the session that delivered the issue (7760404f) from 'each new test fails with the check disabled' to 'each new test fails when the part it guards is disabled', because two of the tests guard other parts: mutation runs of the five tools.test.mjs tests on 0aba14e2 (which contains 469f21e6) by that session - baseline 5 pass; M1, gf-tools.js:187 'if (broken)' to 'if (broken && false)': 3 fail (a result outside its output schema, a registry whose output schema is not the compiled one, an MCP client gets an internal error); M2, a line appended to site/static/js/gen/tool-outputs.js: only 'compiled output checks are current' (:222) fails; M3, engineRequest to ({ op, ...request }): only 'the engine gets the operation that was checked' (:233) fails. The browser test, run here at 23:03Z on a fresh build of 469f21e6: api.spec.mjs:240 passed; with the built site/public/js/gf-tools.js:187 changed to 'if (broken && false)' it failed (expected 'list_entities returned a result outside its output schema: /count must be integer', received 'The tool gave no result: '); the built file was restored byte for byte."
+    artifact: "https://ifever.dev/en/api/"
+    commit: 935c08b7005b0278ab568dfcd22b8c8ded38005f
+    recorded_at: 2026-12-19T23:03:42Z
