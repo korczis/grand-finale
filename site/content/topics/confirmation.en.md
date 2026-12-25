@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 65
+count = 64
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -332,11 +332,6 @@ title = "Mechanisms and principles"
 
 [[extra.groups]]
 at = "en/academy/"
-title = "Academy"
-
-[[extra.groups.items]]
-description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
-path = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]

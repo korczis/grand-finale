@@ -30,6 +30,12 @@ title_tag = "Handing a project to a named successor · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.article]
 characters = 7358
 checklist = ["Measure how long it takes you when travelling to get to your key, or at least to your mail. The hold should be longer.", "Ask yourself whether you could live with it if the successor got the runbook and you came back the next day.", "Read the plan and check for each document whether some step really hands it over.", "Agree with the successor that they will try to ring you once more before they take the first step.", "Play the run to its end and name everyone who could have stopped it.", "Make a note that the plan ends after a handover and that the next one has yet to be signed."]

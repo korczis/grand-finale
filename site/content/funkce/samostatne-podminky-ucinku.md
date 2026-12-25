@@ -72,6 +72,12 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[[extra.academy_links]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [[extra.audiences]]
 description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
 id = "motorcycle-riders"

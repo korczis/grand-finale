@@ -41,6 +41,12 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.academy_links]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [extra.article]
 characters = 6510
 checklist = ["U každé cesty si napiš, kdo nebo co potvrdí, že po celé okno fungovala. Kde nenapíšeš nic, tam cestu nemáš.", "Rozhodni, kolik ověřených cest chceš, a nech si aspoň jednu navíc.", "Domluv se s jedním člověkem, že se po konci okna podívá do záznamu.", "Přehraj si běh s výpadkem a najdi řádek, na kterém plán píše, o které cestě nic neví.", "Najdi v tabulce výjimek řádek s odpovědí e-mailem a řekni si vlastními slovy, proč na výpadku najednou nesejde."]

@@ -358,6 +358,13 @@ minutes = 5
 path = "en/academy/connect-a-service/"
 title = "Connect a service and keep the secret at home"
 
+[[extra.lessons]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+minutes = 6
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.next]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"

@@ -41,6 +41,12 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.article]
 characters = 7662
 checklist = ["For each way, write down who or what will confirm that it worked for the whole window. Where you write nothing, you do not have that way.", "Decide how many verified ways you want, and keep at least one to spare.", "Agree with one person that they will look at the record after the window ends.", "Play the run with the outage and find the line where the plan says which way it knows nothing about.", "Find the row with an answer by e-mail in the table of exceptions, and say in your own words why the outage suddenly does not matter."]

@@ -22,6 +22,12 @@ timeline_alt = "Timeline (derived from the simulation): Handing a project to a n
 title_tag = "Simulation: Handing a project to a named successor · Grand Finale"
 view = "flow"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

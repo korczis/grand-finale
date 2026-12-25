@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 55
+count = 56
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -329,6 +329,11 @@ title = "Make your decisions before you make a plan"
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.groups.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
 
 [[extra.groups]]
 at = "en/connectors/"

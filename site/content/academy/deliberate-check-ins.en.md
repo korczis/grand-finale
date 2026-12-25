@@ -341,6 +341,13 @@ minutes = 5
 path = "en/academy/connect-a-service/"
 title = "Connect a service and keep the secret at home"
 
+[[extra.lessons]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+minutes = 6
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.next]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
 id = "unknown-is-a-state"
