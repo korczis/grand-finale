@@ -30,4 +30,18 @@ validation:
 evidence_required:
   - "the served commit and the tool run in a real browser on production"
 created_at: 2026-12-23
-updated_at: 2026-12-23
+updated_at: 2026-12-25T08:43:35Z
+started_at: 2026-12-25T08:43:16Z
+started_event: sha256:8fe61e68feceff365524c60523f7f17501116d47acc133d6979e9176c6eb08f0
+verified_at: 2026-12-25T08:43:26Z
+verified_event: sha256:6b20a70eee01928ed10d05da500128681470702f743a051b0be5e44a9502f39f
+completed_at: 2026-12-25T08:43:35Z
+completed_event: sha256:7c0510a57397d9b069eae40427dd876361ff9263cd89016cb30b9502f7f49c40
+evidence:
+  - covers: "the served commit and the tool run in a real browser on production"
+    type: manual
+    command: "a real browser on production"
+    result: "Chrome 159 on production, 2026-12-25: validate_plan run on /api/ with the journalist plan gave the question for algoglyph_dag-path-labels, and AlgoGlyph's server allowed the same effects; the page made requests to ifever.dev only"
+    artifact: "https://ifever.dev/"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:43:23Z

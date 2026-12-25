@@ -30,4 +30,18 @@ validation:
 evidence_required:
   - "the served commit, and a crossing outline refused by the engine production serves"
 created_at: 2026-12-24
-updated_at: 2026-12-24
+updated_at: 2026-12-25T08:44:54Z
+started_at: 2026-12-25T08:44:40Z
+started_event: sha256:aa1172959fed5f78517858fcf8970031075c2cc4518b712faf815e6ccf5d1d8b
+verified_at: 2026-12-25T08:44:47Z
+verified_event: sha256:75d5bef4b70216f44effbb7d0834cb732d2002d96fb083c312aafb836883794b
+completed_at: 2026-12-25T08:44:54Z
+completed_event: sha256:0aa35ec10f358297ed30c8a083c8b64a80d552a0633bd4bca45535ea5d3838a8
+evidence:
+  - covers: "the served commit, and a crossing outline refused by the engine production serves"
+    type: manual
+    command: "a real browser on production"
+    result: "Chrome 159 on production, 2026-12-25: the engine served at /wasm/gf_wasm.wasm refused a star-shaped area with fence_ring_crosses, edge 1 meets edge 3, and accepted the same five points joined without a crossing"
+    artifact: "https://ifever.dev/"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:44:44Z

@@ -36,4 +36,18 @@ validation:
 evidence_required:
   - "the served commit and the button used in a real browser on production, on a phone and a desktop"
 created_at: 2026-12-24
-updated_at: 2026-12-24
+updated_at: 2026-12-25T08:44:33Z
+started_at: 2026-12-25T08:44:10Z
+started_event: sha256:0316891acf4f773afbde6667121dd2001528d45e304525219b7dd2c33ab2bb11
+verified_at: 2026-12-25T08:44:25Z
+verified_event: sha256:b6ba9af35075d4f451d8c756552cf6154ab2c22cbd730958a5704bd4c0434e1e
+completed_at: 2026-12-25T08:44:33Z
+completed_event: sha256:7cd72a20f3d421f8f06593cbf7343ca8795377871ea6aafe58dde655542abdf3
+evidence:
+  - covers: "the served commit and the button used in a real browser on production, on a phone and a desktop"
+    type: manual
+    command: "a real browser on production"
+    result: "Chrome 159 on production, 2026-12-25: the button on /api/ used at 1440 and 390 px with the journalist plan: verdict agrees, two claims compared, nothing of AlgoGlyph loaded before the click, requests to ifever.dev only, no console error"
+    artifact: "https://ifever.dev/"
+    commit: 91ec3088cd8f1c501975e6c9a9299dcf8818f9dd
+    recorded_at: 2026-12-25T08:44:19Z
