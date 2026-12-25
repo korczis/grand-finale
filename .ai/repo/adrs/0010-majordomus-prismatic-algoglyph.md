@@ -25,10 +25,11 @@ exactly as it is.
 
 | Component | Source, revision, licence | How it is used | State |
 |---|---|---|---|
-| AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `47d0821a8512979654ad9cbea0048165a39890a4`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
+| AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `76dbcb7d2f41cf48f1e7d1614899edbb5fc7d5a4`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
 | AlgoGlyph `algoglyph-kernels` (`workflow::search`) | the same dependency and revision | Dijkstra's algorithm finds the least time from a due check-in to each action: `inferred.soonest`, one sentence with its route in the editor and in `grand-finale describe` (I0225) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`path-labels`, `dominators`) | the same dependency and revision | invariant S1 reads the routes to each action counted by their outcomes; `reference_not_passed` asks whether every route passes a step (`gf_model::passes`, I0228) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`one-euro`, `geo`) | the same dependency and revision | Safety Sessions: smoothed fixes and the signed margin to a geofence (I0128, I0228) | implemented |
+| AlgoGlyph `algoglyph-kernels` (`segments`) | the same dependency, package `ccw-intersection` | a polygon whose rings touch or cross, themselves or each other, is the problem `fence_ring_crosses` (I0502) | implemented |
 | AlgoGlyph `algoglyph-kernels` (`civil`, `cover`) | the same dependency and revision | the calendar of strict UTC instants; the online cover of a window by health reports (I0228) | implemented |
 | AlgoGlyph's MCP server (`algoglyph_graph_dijkstra`) | github.com/korczis/algoglyph, capability `algoglyph.graph.dijkstra` v1, MIT | optional, on the client's side: `validate_plan` gives the question as `second_opinion` (I0227) | implemented |
 | AlgoGlyph's MCP server (`algoglyph_dag-path-labels`) | the same server, capability `algoglyph.dag-path-labels` v1, MIT | optional, on the client's side: `validate_plan` gives the routes invariant S1 is decided on as `routes.second_opinion` (I0499) | implemented |

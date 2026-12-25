@@ -6,12 +6,18 @@
 //! and ignored); a `corridor` has `path` (two or more points) and `half_width_m`. A field that
 //! belongs to another kind is refused, so a shape means exactly one thing.
 //!
+//! The rings of a polygon may not touch or cross, themselves or each other: whether a place is
+//! inside is read from how often the outline goes round it, so the middle of a star drawn in one
+//! stroke would count as outside. AlgoGlyph's `ccw-intersection` decides it exactly on the integer
+//! coordinates, in which every edge is as straight as in the local frames.
+//!
 //! v1 refuses a shape that spans the antimeridian or touches a pole: the geometry works in local
 //! planar frames that are not valid there. This is a stated limit, and the message says so.
 
 use super::point::{Point, LAT_MAX_E7, LON_MAX_E7};
 use super::Problem;
 use algoglyph_kernels::geo::{check_circle, DomainError};
+use algoglyph_kernels::segments::meeting_pairs;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -130,6 +136,32 @@ fn check_band(p: &Point, metres: u32, path: &str, problems: &mut Vec<Problem>) {
     problem(problems, code, path, format!("the shape {limit}"));
 }
 
+/// One edge of a polygon: its ring, its place among that ring's edges, and how many those are.
+type Edge = (usize, usize, usize);
+
+/// The first two edges of a polygon that share a point they should not. Neighbours in one ring
+/// share their corner; a point written twice in a row makes no edge.
+fn crossing(rings: &[Vec<Point>]) -> Option<(Edge, Edge)> {
+    let mut segments = Vec::new();
+    let mut edges = Vec::new();
+    for (r, ring) in rings.iter().enumerate() {
+        let mut ring = open_ring(ring).to_vec();
+        ring.dedup();
+        for (i, a) in ring.iter().enumerate() {
+            let b = ring[(i + 1) % ring.len()];
+            segments.push([a.lon_e7, a.lat_e7, b.lon_e7, b.lat_e7]);
+            edges.push((r, i, ring.len()));
+        }
+    }
+    let neighbours = |(r, i, n): Edge, (s, j, _): Edge| r == s && (j == i + 1 || j + 1 == i + n);
+    // Every point is in range and no two in a row are equal, so the kernel takes every edge.
+    let found = meeting_pairs(&segments)
+        .ok()?
+        .map(|(i, j)| (edges[i], edges[j]))
+        .find(|(a, b)| !neighbours(*a, *b));
+    found
+}
+
 /// Every problem of one geofence; `path` names it in messages (e.g. `geofences[2]`).
 pub fn check_fence(f: &Geofence, path: &str, problems: &mut Vec<Problem>) {
     if f.id.trim().is_empty() {
@@ -210,6 +242,7 @@ pub fn check_fence(f: &Geofence, path: &str, problems: &mut Vec<Problem>) {
                     "a polygon needs an outline ring".into(),
                 );
             }
+            let before = problems.len();
             for (i, ring) in rings.iter().enumerate() {
                 let ring_path = format!("{path}.rings[{i}]");
                 if distinct(open_ring(ring)) < 3 {
@@ -221,6 +254,25 @@ pub fn check_fence(f: &Geofence, path: &str, problems: &mut Vec<Problem>) {
                     );
                 }
                 check_points(ring, &ring_path, problems);
+            }
+            // Only rings that are sound on their own are compared.
+            if problems.len() == before {
+                if let Some(((r, i, _), (s, j, _))) = crossing(rings) {
+                    problem(
+                        problems,
+                        "fence_ring_crosses",
+                        &format!("{path}.rings[{r}]"),
+                        format!(
+                            "edge {} of ring {} meets edge {} of ring {}: an outline may not \
+                             touch or cross itself or another ring, or a place inside it could \
+                             count as outside",
+                            i + 1,
+                            r + 1,
+                            j + 1,
+                            s + 1
+                        ),
+                    );
+                }
             }
         }
         FenceKind::Corridor => {

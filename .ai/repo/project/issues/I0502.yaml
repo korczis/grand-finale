@@ -1,0 +1,33 @@
+id: I0502
+milestone: M015
+title: "A safety area whose outline crosses itself is refused"
+slug: fence-outline-crosses-itself
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The validator refuses a polygon whose rings touch or cross, themselves or each other, and names the two edges; AlgoGlyph's ccw-intersection decides it, exactly on the integer coordinates."
+why: "Found 2026-12-24 while looking for algorithms AlgoGlyph should hold: a star drawn in one stroke passed validation with no problem, and its centre was decided 'outside, -309 m'. A person standing in the middle of the area they drew would be reported as having left it. The owner, the same day: 'pokud nejaky algoritmuj chybi, tak jej neimplmenetuj zde, ale v algoglyph'."
+scope:
+  - "Cargo.toml"
+  - "Cargo.lock"
+  - "crates/gf-model/src/safety/fence.rs"
+  - "crates/gf-model/tests/safety_fences.rs"
+  - "scripts/algoglyph-probes.mjs"
+  - "scripts/algoglyph-conformance.test.mjs"
+  - "registry/architecture.toml"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+  - ".ai/repo/adrs/0015-safety-sessions-and-geofencing.md"
+depends_on: [I0501]
+acceptance_criteria:
+  - "A star, a bow tie, a spike, two loops in one point, and holes that touch or cross are refused, and the message names both edges"
+  - "Outlines that only turn corners and holes inside them pass, open or closed, in both directions"
+  - "The session agrees with AlgoGlyph's independent oracle on every outline of the conformance probe, and the probe refuses a wrong answer"
+  - "No fixture changes its digest"
+validation:
+  - "cargo test -p gf-model"
+  - "npm run test:algoglyph-conformance"
+evidence_required:
+  - "the served commit, and a crossing outline refused by the engine production serves"
+created_at: 2026-12-24
+updated_at: 2026-12-24

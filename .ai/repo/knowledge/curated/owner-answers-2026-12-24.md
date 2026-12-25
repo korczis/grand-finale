@@ -58,3 +58,24 @@ later ones the answers are verbatim and the questions are told.
 - About 11:06Z, how to go on: "Podívej se sám v Chromu (Recommended)": look at the settings in the
   owner's signed-in Chrome and turn off only the measuring for ifever.dev. Not done yet: the browser
   extension was not connected.
+
+## Merging #182 (I0501)
+
+- Question: "PR #182 v korczis/grand-finale přidává na stránku API tlačítko, kterým si čtenář nechá
+  zkontrolovaný plán ověřit serverem AlgoGlyphu přímo v prohlížeči. Všechny kontroly PR jsou zelené.
+  Mám ho sloučit do main a tím nasadit na ifever.dev?"
+- Answer: "Sloučit a nasadit (Recommended)"
+- The option named its cost: no person read the code, only an independent agent, and the production
+  check may stay red while Cloudflare adds its script.
+- Consequence: #182 merged at its checked head `6b7ea255` as `bd8a4f17`.
+
+## 25 December: merging AlgoGlyph #166
+
+- Asked at 00:16Z on 25 December, answered by 00:57Z: "Mám sloučit PR #166 v AlgoGlyphu do hlavní
+  větve? Přidává celý balíček pro hledání průsečíků úseček (ccw-intersection), zrychluje start
+  laboratoře, opravuje spuštění příkladu před načtením stránky a zpřesňuje testy v prohlížeči. Všech
+  29 kontrol prošlo. Čekají na něj obě připravené změny v Grand Finale."
+- Answer: "Sloučit (Recommended)"
+- The option named a cost of two to three hours of the merge queue; GitHub merged it at once, with
+  no further run.
+- Consequence: #166 merged at its checked head `5f282b44` as `76dbcb7d`, the revision I0502 pins.

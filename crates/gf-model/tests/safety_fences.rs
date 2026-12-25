@@ -208,6 +208,76 @@ fn refuses_degenerate_shapes() {
     refused(&[polygon(vec![])], "fence_ring_degenerate", "outline ring");
 }
 
+fn ring(points: &[(i64, i64)]) -> Vec<Point> {
+    points
+        .iter()
+        .map(|&(lat, lon)| Point::new(lat, lon))
+        .collect()
+}
+
+#[test]
+fn refuses_an_outline_that_touches_or_crosses() {
+    let code = "fence_ring_crosses";
+    let star = [(10, 0), (-8, 6), (3, -9), (3, 9), (-8, -6)].map(|(a, b)| (a * 1000, b * 1000));
+    refused(
+        &[polygon(vec![ring(&star)])],
+        code,
+        "edge 1 of ring 1 meets edge 3 of ring 1",
+    );
+    // A bow tie, a spike that runs back along its own edge, and two loops joined in one point.
+    for shape in [
+        vec![(0, 0), (900, 900), (0, 900), (900, 0)],
+        vec![(0, 0), (0, 900), (0, 500), (900, 500)],
+        vec![
+            (0, 0),
+            (0, 900),
+            (500, 500),
+            (900, 900),
+            (900, 0),
+            (500, 500),
+        ],
+    ] {
+        refused(&[polygon(vec![ring(&shape)])], code, "count as outside");
+    }
+    // A hole across the outline, one that touches it, and two holes that overlap.
+    let outline = || square(0, 0, 1000);
+    for holes in [
+        vec![square(0, 900, 500)],
+        vec![square(0, 500, 500)],
+        vec![square(0, 0, 300), square(200, 200, 300)],
+    ] {
+        let mut rings = vec![outline()];
+        rings.extend(holes);
+        refused(&[polygon(rings)], code, "another ring");
+    }
+}
+
+#[test]
+fn accepts_an_outline_that_only_turns_corners() {
+    // Closed and open, both ways round, a point written twice, a corner on a straight side.
+    let shape = [
+        (0, 0),
+        (0, 500),
+        (0, 900),
+        (0, 900),
+        (400, 300),
+        (900, 900),
+        (900, 0),
+    ];
+    let mut closed = shape.to_vec();
+    closed.push(shape[0]);
+    let back: Vec<_> = shape.iter().rev().copied().collect();
+    for points in [&shape[..], &closed, &back, &[(0, 0), (0, 9), (9, 0)]] {
+        assert_eq!(problems(&[polygon(vec![ring(points)])]), []);
+    }
+    let holes = vec![
+        square(0, 0, 1000),
+        square(500, 500, 100),
+        square(-500, 0, 100),
+    ];
+    assert_eq!(problems(&[polygon(holes)]), []);
+}
+
 #[test]
 fn refuses_the_antimeridian_and_the_poles_naming_the_limit() {
     let limit = "which v1 does not support (ADR 0015 decision 8)";

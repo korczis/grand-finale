@@ -118,6 +118,9 @@ bounded safety: a child walking home, a motorcycle ride, a hike, a solo worker. 
    - `role` is one of `zone`, `start`, `destination` or `route`.
    - v1 refuses a shape that spans the antimeridian or a pole. This is a stated limit, not a
      silent error.
+   - v1 refuses a polygon whose rings touch or cross, themselves or each other (I0502). Inside is
+     read from how often the outline goes round a place, so the middle of a star drawn in one
+     stroke would be outside.
    - GeoJSON (RFC 7946, `[lon, lat]` in WGS84) is the import and export projection: a Feature
      with Point, Polygon or LineString geometry. Its `properties` carry the same keys. The
      conversion lives in Rust, is served through WASM and round-trips exactly at 7 decimals.
