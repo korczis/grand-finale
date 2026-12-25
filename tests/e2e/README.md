@@ -49,6 +49,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [own-keys.spec.mjs](own-keys.spec.mjs) | One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified by the Rust engine; a forged one is refused; the command line reaches the same trace from the downloaded files; and nothing leaves the page. |
 | [partner.spec.mjs](partner.spec.mjs) | The call for design partners (I0093, ADR 0013): the landing and the maintainers' page lead to an issue form that exists in this repository, in the reader's language, and say that it is public. |
 | [people-photographs.spec.mjs](people-photographs.spec.mjs) | The people of the guide are photographs of invented people (I0452). |
+| [plan-off-the-address.spec.mjs](plan-off-the-address.spec.mjs) | A plan never enters the address (I0496). |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [portable.spec.mjs](portable.spec.mjs) | The same build works under any host and any path (I0490). |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
