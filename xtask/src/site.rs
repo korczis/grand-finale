@@ -5125,6 +5125,19 @@ mod tests {
             gaps.is_empty(),
             "not whole at the pinned revision: {gaps:#?}"
         );
+        // The lessons the page shows are of these algorithms at this revision (I0510); what they say
+        // is held to the pinned packages by `scripts/algoglyph-lessons.mjs --check`.
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let learn: Value = serde_json::from_str(&read("site/static/algorithms.json")).unwrap();
+        let taught: BTreeSet<&str> = learn["algorithms"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|a| a["id"].as_str().unwrap())
+            .collect();
+        assert_eq!(taught, ids, "run node scripts/algoglyph-lessons.mjs");
+        let pinned = format!("rev = \"{}\"", learn["revision"].as_str().unwrap());
+        assert!(read("Cargo.toml").contains(&pinned), "{pinned}");
         // The check refuses what it must: a package that is not there lacks every part.
         assert_eq!(missing(&home.join("algorithms/no-such-algorithm")).len(), 8);
     }

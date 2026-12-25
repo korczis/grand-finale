@@ -21,6 +21,7 @@ Files Zola copies verbatim: the favicon and the site's own JavaScript (vendored 
 
 | File | What it is |
 |---|---|
+| [algorithms.json](algorithms.json) | — |
 | [favicon.svg](favicon.svg) | — |
 
 <!-- readme-index:end -->

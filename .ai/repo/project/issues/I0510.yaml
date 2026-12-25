@@ -1,0 +1,33 @@
+id: I0510
+milestone: M015
+title: "Every algorithm in use is explained by a demo, a tutorial and a measured run, kept in step by a gate"
+slug: algorithms-explained-and-in-step
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "For every algorithm the site takes from AlgoGlyph a reader finds, from the ecosystem page, what it does here, a demo that runs in the browser, the tutorial that teaches it and its measured time; a use without one of them fails the build."
+why: "The owner on 2026-12-25, verbatim: 'pokracuj pushuj deployuj landuj overuj updatuj prubezne veskere souvisiejici pages, views, components, docs, markdowns, //// pridej demos, tutoruials, academy, enforcni update, in sync, via tooling, tested, benchmarked, documented, all pages updated, extended, rich, presented, explained, visible'. Today the ecosystem page links each algorithm's page in AlgoGlyph and nothing says whether a tutorial or a measurement exists."
+scope:
+  - "registry/architecture.toml"
+  - "xtask/src/site.rs"
+  - "scripts/algoglyph-lessons.mjs"
+  - "site/static/algorithms.json"
+  - "site/static/js/gf-lesson.js"
+  - "scripts/gf-lesson.test.mjs"
+  - "site/templates/gf/parts"
+  - "docs/wiki/Ecosystem-Dependencies.md"
+  - "tests/e2e"
+depends_on: [I0485]
+acceptance_criteria:
+  - "Each use on the ecosystem page shows what to learn about its algorithm and links exercises that open ready to run, in Czech and English, taken from the pinned revision and never typed"
+  - "The build refuses a use whose package has no goal, no exercise, no Czech text, no reference case or no judged property, and names what is missing"
+  - "Each use can be run in the page on its reference case: the answer is compared with the stated one and the time is measured in the reader's browser, so no figure grows old"
+  - "The wiki's table of the algorithms is generated from the same data, and its check fails when it is stale"
+  - "The pages for people who plan stay free of technical text; the engineers' pages carry it"
+validation:
+  - "cargo test -p xtask"
+  - "npx playwright test tests/e2e/architecture-graphs.spec.mjs"
+evidence_required:
+  - "the ecosystem page on production at 390 and 1280 px, with one tutorial opened from it"
+created_at: 2026-12-25
+updated_at: 2026-12-25
