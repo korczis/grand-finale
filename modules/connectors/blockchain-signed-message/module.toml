@@ -1,0 +1,94 @@
+# Signed blockchain message: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "blockchain-signed-message"
+family = "detection"
+group = "crypto"
+role = "authenticator"
+simulated_by = ["channel.chain.simulated"]
+adapter = "channel.chain"
+sensitivity = "medium"
+use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+audiences = ["self-hosters"]
+related = ["pgp-signed-challenge", "git-signed-commit", "crypto-key-handover"]
+demo = "activity-not-proof"
+slug_cs = "podepsana-zprava-na-blockchainu"
+slug_en = "blockchain-signed-message"
+
+[cs]
+name = "Podepsaná zpráva na blockchainu"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
+what = "Na výzvu odpovíš zprávou, kterou podepíšeš klíčem své kryptoměnové peněženky a která nese kód výzvy. Zprávu může nést blockchain, takže nezávisí na žádném jednom provozovateli. Plán z podpisu pozná, že ji poslal držitel zaregistrovaného klíče a že odpovídá na tuto výzvu."
+who = "Lidé, kteří peněženku a její klíče běžně spravují a chtějí kanál, který nikdo jednoduše nevypne. Kdo s kryptoměnami nepracuje, nic tu nezíská a zvolí přístupový klíč nebo e-mail."
+valid = "Platí jen zpráva podepsaná klíčem adresy, kterou jsi do plánu zaregistroval předem, nesoucí otisk plánu, číslo cyklu a nonce, kterou hostitel přijal během okna. Běžná transakce, příchozí platba ani pohyb na účtu se nepočítají: to je jen aktivita a umí ji provést i automat. Čas bloku určuje síť, ne hostitel, proto rozhoduje čas, kdy zprávu přijal hostitel plánu."
+threats = "Co je na blockchainu, je navždy veřejné: kdokoli uvidí, kdy a jak často se ozýváš, a může tvou adresu spojit s plánem. Proto použij samostatnou adresu jen pro tento účel a nikdy tu, kde držíš peníze. Kdo ukradne klíč, může odpovídat za tebe. Zopakovaná stará zpráva neprojde, protože nese kód jiné výzvy. Zápis na blockchain stojí poplatek a může čekat ve frontě."
+permissions = [
+  "Veřejná adresa vyhrazená pro potvrzování, zaregistrovaná v plánu.",
+  "Soukromý klíč zůstává jen v tvé peněžence, ideálně hardwarové.",
+  "Plán nikdy nepotřebuje přístup k tvým prostředkům ani k frázi pro obnovu.",
+]
+configure = [
+  "Vytvoř si samostatnou adresu jen pro potvrzování a zaregistruj ji.",
+  "Podepiš zkušební výzvu, abys ověřil, že tvoje peněženka podpis zvládne.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď; počítej s frontou v síti.",
+  "Rozhodni, jestli ti stačí, že je časová stopa veřejná, nebo zvolíš jiný kanál.",
+]
+failure = "Když je síť přetížená nebo pozorovatel nevidí nové bloky, okno skončí stavem neznámo a plán počká. Zpráva, která se do bloku dostane po zavření okna, cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Zpráva podepsaná cizím klíčem nebo bez kódu se odmítne."
+timing = "Zápis na blockchain trvá od vteřin po hodiny podle sítě a poplatku, proto bývá okno delší. Rozhoduje čas, kdy hostitel zprávu přijal, ne čas bloku."
+retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek ověření podpisu a čas přijetí. Samotná zpráva zůstává navždy na blockchainu a smazat ji nelze."
+interacts = "Hodí se jako odolný doplněk k e-mailu nebo SMS. Pozorovatel okna sleduje, jestli síť po celé okno fungovala; bez něj je ticho jen neznámý stav."
+demo = "Simulace automatické aktivity ukáže běžnou transakci z peněženky během okna. Hostitel ji zaznamená a jako potvrzení odmítne, stejně jako commit nebo naplánovaný příspěvek."
+not_built = "Skutečné sledování blockchainu zatím neexistuje: nosič je zaregistrovaný jako nečinný a odmítne se spustit. Simulace zatím ukazuje jen to, že běžná transakce nic nepotvrzuje; podepsaná odpověď přes blockchain v ní ještě neprobíhá."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "zpráva podepsaná klíčem zaregistrované adresy"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvoje peněženka", "Blockchain", "Ověření podpisu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Platba, která nic nepotvrdila"
+story = "Tomáš má nastavenou automatickou měsíční platbu ze své peněženky. Jednoho měsíce leží v nemocnici, ale platba odejde jako obvykle. Plán ji vidí, jenže ji nebere jako potvrzení, protože nenese podpis výzvy. Když se Tomáš vrátí domů, podepíše výzvu ze samostatné adresy a cyklus se uzavře."
+
+[[cs.faq]]
+q = "Počítá se, že z peněženky odchází platby?"
+a = "Ne. Transakce je jen aktivita a umí ji poslat i automat. Počítá se jen zpráva podepsaná pro aktuální výzvu."
+
+[[cs.faq]]
+q = "Uvidí ostatní, že se ozývám?"
+a = "Ano, blockchain je veřejný a uvidí se, kdy zpráva vznikla. Proto použij samostatnou adresu a zvaž, jestli ti to v tvé situaci nevadí."
+
+[en]
+name = "Signed blockchain message"
+title = "Checking in with a message signed by your wallet key"
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
+what = "You answer the challenge with a message signed by your crypto wallet's key and carrying the challenge's code. A blockchain can carry the message, so it depends on no single operator. From the signature the plan learns that the holder of the registered key sent it and that it answers this challenge."
+who = "People who manage a wallet and its keys routinely and want a channel nobody can simply switch off. Anyone who does not work with crypto gains nothing here and chooses a passkey or email."
+valid = "Only a message signed by the key of an address you registered in the plan beforehand, carrying the plan's fingerprint, the cycle number and a nonce, and received by the host while the window was open. An ordinary transaction, an incoming payment or any movement on the account does not count: that is only activity, and automation can do it. Block time is set by the network, not the host, so the time the plan's host received the message decides."
+threats = "What goes on a blockchain is public forever: anyone can see when and how often you check in, and may link your address to the plan. Use a separate address for this purpose only, never the one that holds your money. Someone who steals the key can answer for you. A replayed old message fails, because it carries another challenge's code. Writing to a blockchain costs a fee and can wait in a queue."
+permissions = [
+  "A public address reserved for check-ins, registered in the plan.",
+  "The private key stays only in your wallet, ideally a hardware one.",
+  "The plan never needs access to your funds or your recovery phrase.",
+]
+configure = [
+  "Create a separate address just for check-ins and register it.",
+  "Sign a test challenge to make sure your wallet can produce the signature.",
+  "Choose how often a challenge comes and how long you have to answer; allow for network queues.",
+  "Decide whether a public timing trail is acceptable, or choose another channel.",
+]
+failure = "When the network is congested or the observer sees no new blocks, the window ends as unknown and the plan waits. A message that lands in a block after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A message signed by another key or without the code is refused."
+timing = "Writing to a blockchain takes seconds to hours depending on the network and the fee, so the window is usually longer. The time the host received the message decides, not the block time."
+retention = "The append-only log keeps the message identifier, the signature check result and the time of receipt. The message itself stays on the blockchain forever and cannot be deleted."
+interacts = "A resilient addition to email or SMS. A window observer watches whether the network worked for the whole window; without one, silence is only unknown."
+demo = "The automated activity simulation shows an ordinary wallet transaction during the window. The host records it and refuses it as confirmation, just like a commit or a scheduled post."
+not_built = "Real blockchain watching does not exist yet: the carrier is registered as inert and refuses to start. So far the simulation only shows that an ordinary transaction confirms nothing; a signed reply over a blockchain does not run in it yet."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a message signed by the registered address's key"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your wallet", "Blockchain", "Signature check", "Challenge and window check", "The plan's rule"]
+story_title = "A payment that confirmed nothing"
+story = "Tomáš has a monthly automatic payment set up from his wallet. One month he is in hospital, but the payment goes out as usual. The plan sees it but does not take it as confirmation, because it carries no signature over the challenge. When Tomáš gets home, he signs the challenge from his separate address and the cycle closes."
+
+[[en.faq]]
+q = "Does it count that payments leave my wallet?"
+a = "No. A transaction is only activity, and automation can send one. Only a message signed for the current challenge counts."
+
+[[en.faq]]
+q = "Will others see that I check in?"
+a = "Yes. A blockchain is public and shows when the message was made. Use a separate address and consider whether that matters in your situation."

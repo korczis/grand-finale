@@ -5,7 +5,8 @@
 
 use super::formats::attestation;
 use super::reads;
-use crate::descriptor::{Capability, Descriptor, Field};
+use crate::descriptor::{Capability, Descriptor};
+use crate::generated;
 use crate::{ConnectorError, Context, Inbound, RawEvent, Reading};
 
 const ATTESTS: &[Capability] = &[
@@ -13,21 +14,12 @@ const ATTESTS: &[Capability] = &[
     Capability::Read("malformed"),
 ];
 
-pub(crate) const fn attesters(required: bool) -> Field {
-    Field {
-        name: "attesters",
-        required,
-        secret: false,
-        about: "The plan verifiers, comma-separated, whose attestations this connector carries.",
-    }
-}
-
 pub const FRIENDS: Descriptor = reads(
     "trusted-friend-attestation",
     "attestation",
     &["potvrzeni-od-duveryhodnych-pratel"],
     ATTESTS,
-    &[attesters(false)],
+    generated::TRUSTED_FRIEND_ATTESTATION,
     None,
     false,
     8 * 1024,
@@ -38,7 +30,7 @@ pub const EMERGENCY_CONTACT: Descriptor = reads(
     "attestation",
     &["nouzovy-kontakt"],
     ATTESTS,
-    &[attesters(true)],
+    generated::EMERGENCY_CONTACT,
     None,
     false,
     8 * 1024,
@@ -49,7 +41,7 @@ pub const WITNESS: Descriptor = reads(
     "attestation",
     &["nezavisly-svedek"],
     ATTESTS,
-    &[attesters(true)],
+    generated::INDEPENDENT_WITNESS,
     None,
     false,
     8 * 1024,

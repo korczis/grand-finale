@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 72
+count = 76
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -297,6 +297,16 @@ description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a
 path = "funkce/overeni-dukazu/"
 title = "Ověření důkazů"
 
+[[extra.groups.items]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+path = "funkce/nastaveni-sluzeb/"
+title = "Nastavení služeb"
+
+[[extra.groups.items]]
+description = "Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
+path = "funkce/"
+title = "Funkce"
+
 [[extra.groups]]
 at = "pravidla/"
 title = "Pravidla"
@@ -360,9 +370,19 @@ at = "akademie/"
 title = "Akademie"
 
 [[extra.groups.items]]
+description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
+path = "akademie/"
+title = "Akademie"
+
+[[extra.groups.items]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.groups.items]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
 
 [[extra.groups]]
 at = "otazky/"

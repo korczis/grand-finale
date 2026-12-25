@@ -14,7 +14,7 @@ og_image = "social/en/page-academy.png"
 path = "en/academy/"
 readers = ["everyone"]
 title_tag = "Academy · Grand Finale"
-total_minutes = 30
+total_minutes = 35
 view = "story"
 
 [[extra.crumbs]]
@@ -63,10 +63,22 @@ minutes = 6
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.items]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+minutes = 5
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.tags]]
 id = "handover"
@@ -77,9 +89,4 @@ title = "Safe handover"
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
 +++

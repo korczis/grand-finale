@@ -46,7 +46,7 @@ Všimni si, co v záznamu chybí. Není tam jediná zpráva o tom, jestli fungov
 
 Podruhé Klára odepsala kódem z SMS a výsledek byl stejný, i když to znamená něco jiného. Podpis říká, že odpověděl někdo s jejím klíčem. Kód říká, že odpověděl někdo, kdo četl její zprávu. Plán bere první platnou odpověď, ať přijde kudykoli. Je tedy přesně tak přísný jako nejméně chráněná z jeho cest.
 
-A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](feature:regular-challenges) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl.
+A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](feature:regular-challenges) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl. Kudy výzva přijde, určuje [nastavení služby](feature:connector-settings).
 """
 en.body = """
 In the first cycle it checked the signature and what the signature was for. It had to be Klára's, and it had to belong to this check-in and no other. This is called [binding the evidence to the check-in](rule:evidence-binding). The plan needed nothing more to close.
@@ -55,7 +55,7 @@ Notice what the record lacks. There is not one report on whether e-mail, SMS or 
 
 The second time Klára replied with the code from the text message, and the result was the same, though it means something else. A signature says that someone with her key answered. A code says that someone who read her message answered. The plan takes the first valid answer, whichever way it comes. So it is exactly as strict as the least protected of its ways.
 
-Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](feature:regular-challenges) goes by the start of the cycle, not by when you answered.
+Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](feature:regular-challenges) goes by the start of the cycle, not by when you answered. Which way it reaches you is decided in the [service settings](feature:connector-settings).
 """
 
 [[section]]

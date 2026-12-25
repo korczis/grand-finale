@@ -1,7 +1,7 @@
 {#- One connector, customer first: what it does for you, who it is for, what counts (or what
     triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next,
     a way into the simulation, and its derived status. The engine references sit last, behind
-    one "For engineers" disclosure. Every fact comes from registry/connectors/*.toml. -#}
+    one "For engineers" disclosure. Every fact comes from the connector's own folder, modules/connectors/<id>/. -#}
 {% extends "gf/skeleton.html" %}
 {% block hero %}
 <header class="mb-8">
@@ -45,7 +45,7 @@
 </section>
 {%- endif %}
 <div class="gf-section grid gap-x-8 gap-y-12 lg:grid-cols-3">
-<div class="space-y-12 lg:col-span-2">
+<div class="min-w-0 space-y-12 lg:col-span-2">
   <section aria-labelledby="what">
     <h2 id="what" class="gf-h2 mb-2">{{ trans(key="c_what", lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.what }}</p>
@@ -85,7 +85,11 @@
     <ol class="list-decimal space-y-1 ps-6 text-base text-body">{% for s in t.configure %}<li>{{ s }}</li>{% endfor %}</ol>
     <h3 class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="c_permissions", lang=lang) }}</h3>
     <ul class="list-disc space-y-1 ps-6 text-base text-body">{% for s in t.permissions %}<li>{{ s }}</li>{% endfor %}</ul>
+    {%- if ex.form is not defined and ex.contract is defined and ex.contract.state == "pending" %}
+    <p class="mt-4 text-base text-body" data-form-pending>{{ trans(key="cform_pending", lang=lang) }}</p>
+    {%- endif %}
   </section>
+  {%- if ex.form is defined %}{% include "gf/parts/connector-form.html" %}{% endif %}
   <section aria-labelledby="timing">
     <h2 id="timing" class="gf-h2 mb-2">{{ trans(key="c_timing_" ~ fam, lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.timing }}</p>

@@ -152,6 +152,48 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
 surface = "docs"
 
+[[extra.groups.items]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+path = "en/features/service-settings/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Service settings"
+
+[[extra.groups.items.presence]]
+count = 8
+href = "en/features/service-settings/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/service-settings/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/service-settings/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/service-settings/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/service-settings/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/connector-settings.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#connector-settings"
+surface = "docs"
+
 [[extra.groups]]
 alt = "rozhodnout-kdy-zasahnout"
 id = "decide-when-to-act"
@@ -879,6 +921,48 @@ surface = "data"
 [[extra.items.presence]]
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
+
+[[extra.items]]
+description = "Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent."
+path = "en/features/service-settings/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Service settings"
+
+[[extra.items.presence]]
+count = 8
+href = "en/features/service-settings/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 1
+href = "en/features/service-settings/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "en/features/service-settings/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 3
+href = "en/features/service-settings/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 1
+href = "en/features/service-settings/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/en/features/connector-settings.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#connector-settings"
 surface = "docs"
 
 [extra.presence_table]
@@ -2008,6 +2092,111 @@ zero = false
 [extra.presence_table.rows.data]
 presence-row = "en/features/self-hosting/"
 
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/service-settings/"
+key = "feature"
+kind = "link"
+sort = "service settings"
+text = "Service settings"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/service-settings/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/service-settings/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/service-settings/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/service-settings/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/service-settings/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/connector-settings.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#connector-settings"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/service-settings/"
+
 [[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
@@ -2019,12 +2208,12 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
 +++

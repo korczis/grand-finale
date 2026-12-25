@@ -36,8 +36,14 @@ id = "confirmation-is-evidence"
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [extra.article]
-characters = 6556
+characters = 6600
 checklist = ["Vypni na zamčené obrazovce náhledy zpráv, ať kód z SMS nepřečte každý, kdo sedí u stolu.", "Rozhodni se, jestli ti stačí jedna odpověď, nebo chceš odpovídat dvěma cestami.", "Pošli odpověď, jakmile na výzvu narazíš. Odkládání ti žádný čas nepřidá.", "Řekni přátelům, že o běžných cyklech neuslyší, a že z toho nemají nic vyvozovat.", "Přehraj si oba cykly v simulaci a najdi místo, kde se okno zavřelo dřív, než muselo."]
 minutes = 6
 outside = []
@@ -54,6 +60,10 @@ title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 [[extra.article.links]]
 path = "funkce/pravidelne-vyzvy/"
 title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "funkce/nastaveni-sluzeb/"
+title = "Nastavení služeb"
 
 [[extra.article.links]]
 path = "zpetna-vazba/plan-pozastaven/"
@@ -145,7 +155,7 @@ Všimni si, co v záznamu chybí. Není tam jediná zpráva o tom, jestli fungov
 
 Podruhé Klára odepsala kódem z SMS a výsledek byl stejný, i když to znamená něco jiného. Podpis říká, že odpověděl někdo s jejím klíčem. Kód říká, že odpověděl někdo, kdo četl její zprávu. Plán bere první platnou odpověď, ať přijde kudykoli. Je tedy přesně tak přísný jako nejméně chráněná z jeho cest.
 
-A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](/funkce/pravidelne-vyzvy/) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl."""
+A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](/funkce/pravidelne-vyzvy/) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl. Kudy výzva přijde, určuje [nastavení služby](/funkce/nastaveni-sluzeb/)."""
 id = "article-reasons"
 title = "Co plán zkontroloval a na co se ani nezeptal"
 
@@ -599,6 +609,13 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[[extra.features]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+id = "connector-settings"
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+title = "Nastavení služeb"
 
 [[extra.guide]]
 key = "actions"

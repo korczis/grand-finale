@@ -85,14 +85,14 @@ maintainer-handover = ["regular-challenges", "trusted-contacts", "separate-effec
 no-node-agreement = ["self-hosting", "simulator"]
 planned-absence = ["separate-effect-conditions", "escalation-grace"]
 recovery-after-outage = ["self-hosting", "simulator"]
-regular-check-in = ["regular-challenges", "evidence-verification"]
+regular-check-in = ["regular-challenges", "evidence-verification", "connector-settings"]
 ride-without-a-return = ["regular-challenges", "separate-effect-conditions", "simulator"]
 trusted-person-reaches = ["regular-challenges", "trusted-contacts", "escalation-grace", "simulator"]
 
 [extra.atlas.connector_features]
 api-token-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
 authorized-workflow = ["separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
-blockchain-signed-message = ["regular-challenges", "evidence-verification"]
+blockchain-signed-message = ["regular-challenges", "evidence-verification", "connector-settings"]
 blog-post = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
 cloud-drive-delegation = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
 collaborator-access = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
@@ -102,30 +102,30 @@ crypto-key-handover = ["regular-challenges", "escalation-grace", "evidence-verif
 death-record-evidence = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
 distributed-node-observation = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
 domain-dns-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
-email-check-in = ["regular-challenges", "escalation-grace", "evidence-verification"]
+email-check-in = ["regular-challenges", "escalation-grace", "evidence-verification", "connector-settings"]
 email-message = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 emergency-contact = ["trusted-contacts", "escalation-grace", "separate-effect-conditions", "rhai-policies", "visual-editor"]
 emergency-escalation = ["regular-challenges", "trusted-contacts", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
 encrypted-archive = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 event-webhook = ["regular-challenges", "evidence-verification"]
 external-workflow-webhook = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
-git-signed-commit = ["regular-challenges", "escalation-grace", "evidence-verification"]
+git-signed-commit = ["regular-challenges", "escalation-grace", "evidence-verification", "connector-settings"]
 github-release = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
 independent-witness = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
 infrastructure-runbook = ["regular-challenges", "trusted-contacts", "escalation-grace", "evidence-verification", "separate-effect-conditions", "encrypted-bundle", "simulator"]
 legal-document-verification = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
-matrix-check-in = ["regular-challenges", "evidence-verification", "simulator", "self-hosting"]
-mobile-push = ["regular-challenges", "evidence-verification"]
-monitoring-window-observer = ["regular-challenges", "escalation-grace", "evidence-verification"]
+matrix-check-in = ["regular-challenges", "evidence-verification", "simulator", "self-hosting", "connector-settings"]
+mobile-push = ["regular-challenges", "evidence-verification", "connector-settings"]
+monitoring-window-observer = ["regular-challenges", "escalation-grace", "evidence-verification", "connector-settings"]
 multi-recipient-package = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 object-storage-delivery = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
 operational-handover = ["regular-challenges", "trusted-contacts", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
 pages-publication = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
-passkey-webauthn = ["regular-challenges", "escalation-grace", "evidence-verification"]
+passkey-webauthn = ["regular-challenges", "escalation-grace", "evidence-verification", "connector-settings"]
 password-manager-emergency-access = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
 personal-letters = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 personal-recording = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
-pgp-signed-challenge = ["regular-challenges", "escalation-grace", "evidence-verification"]
+pgp-signed-challenge = ["regular-challenges", "escalation-grace", "evidence-verification", "connector-settings"]
 photo-video-delivery = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 private-document-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
 provider-health-observer = ["regular-challenges", "evidence-verification", "simulator", "self-hosting"]
@@ -136,19 +136,19 @@ recovery-package = ["regular-challenges", "escalation-grace", "separate-effect-c
 recovery-procedure = ["separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
 repository-succession = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 repository-visibility = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
-scheduled-heartbeat = ["regular-challenges", "evidence-verification"]
+scheduled-heartbeat = ["regular-challenges", "evidence-verification", "connector-settings"]
 secure-messenger-notice = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
-signed-webhook = ["regular-challenges", "evidence-verification"]
-sms-check-in = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator"]
+signed-webhook = ["regular-challenges", "evidence-verification", "connector-settings"]
+sms-check-in = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator", "connector-settings"]
 sms-retrieval-notice = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 social-post = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
 source-archive = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
 ssh-key-handover = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
 static-website = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
-team-chat-check-in = ["regular-challenges", "evidence-verification"]
+team-chat-check-in = ["regular-challenges", "evidence-verification", "connector-settings"]
 team-escalation = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
 team-notification = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
-telegram-bot = ["regular-challenges", "evidence-verification"]
+telegram-bot = ["regular-challenges", "evidence-verification", "connector-settings"]
 trusted-friend-attestation = ["regular-challenges", "trusted-contacts", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator"]
 
 [extra.atlas.cs_connectors]
@@ -214,6 +214,7 @@ telegram-bot = { path = "konektory/detekce/telegram-bot/", title = "Potvrzení p
 trusted-friend-attestation = { path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/", title = "Když se neozveš: potvrzení od přátel, kterým věříš" }
 
 [extra.atlas.cs_features]
+connector-settings = { path = "funkce/nastaveni-sluzeb/", title = "Nastavení služeb" }
 encrypted-bundle = { path = "funkce/sifrovany-balik/", title = "Předání šifrovaného balíku" }
 escalation-grace = { path = "funkce/eskalace-a-ochranna-lhuta/", title = "Eskalace a ochranná lhůta" }
 evidence-verification = { path = "funkce/overeni-dukazu/", title = "Ověření důkazů" }
@@ -288,6 +289,7 @@ telegram-bot = { path = "en/connectors/detection/telegram-bot-check-in/", title 
 trusted-friend-attestation = { path = "en/connectors/detection/trusted-friend-attestation/", title = "Friends you trust confirm whether they reached you" }
 
 [extra.atlas.en_features]
+connector-settings = { path = "en/features/service-settings/", title = "Service settings" }
 encrypted-bundle = { path = "en/features/encrypted-bundle/", title = "Encrypted bundle handover" }
 escalation-grace = { path = "en/features/escalation-and-grace/", title = "Escalation and grace periods" }
 evidence-verification = { path = "en/features/evidence-verification/", title = "Evidence verification" }
@@ -300,6 +302,7 @@ trusted-contacts = { path = "en/features/trusted-contacts/", title = "Trusted co
 visual-editor = { path = "en/features/visual-editor/", title = "Plan editor" }
 
 [extra.atlas.feature_connectors]
+connector-settings = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook", "scheduled-heartbeat", "monitoring-window-observer"]
 encrypted-bundle = ["repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "infrastructure-runbook", "authorized-workflow", "multi-recipient-package", "encrypted-archive", "photo-video-delivery", "personal-recording", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "external-workflow-webhook", "credential-handover", "crypto-key-handover", "recovery-codes", "recovery-package"]
 escalation-grace = ["email-check-in", "sms-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "monitoring-window-observer", "distributed-node-observation", "trusted-friend-attestation", "emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "domain-dns-handover", "infrastructure-runbook", "operational-handover", "team-escalation", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "emergency-escalation", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
 evidence-verification = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook", "event-webhook", "scheduled-heartbeat", "monitoring-window-observer", "provider-health-observer", "trusted-friend-attestation", "infrastructure-runbook", "operational-handover", "emergency-escalation", "ssh-key-handover", "crypto-key-handover"]
@@ -594,6 +597,39 @@ cfacet_status_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odv
 cfacet_use_case = "Scénář"
 cfacet_visibility = "Kdo uvidí"
 cfacet_visibility_text = "Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezený okruh lidí, nebo kdokoli."
+cform_bad = "Tohle ještě chybí nebo nesedí:"
+cform_case_bad = "odmítne se"
+cform_case_ok = "projde"
+cform_cases = "Příklady, na kterých se pravidla testují"
+cform_channels = "Kterým kanálem odpovědi chodí"
+cform_channels_none = "Tenhle plán nemá žádný kanál, který by konektor uměl číst. Zkus jiný plán."
+cform_clear = "Vyprázdnit"
+cform_download = "Stáhnout soubor"
+cform_example = "Třeba"
+cform_failed = "Kontrolu se nepodařilo načíst. Zkus to znovu."
+cform_fill = "Vyplnit ukázkově"
+cform_lead = "Formulář vzniká z nastavení tohoto konektoru. Kontroluje ho stejný kód, který by ho kontroloval u hostitele plánu, a běží jen ve tvém prohlížeči. Nic neposílá a nic nepřipojuje."
+cform_none = "Tenhle konektor nemá žádné vlastní nastavení. Stačí vybrat plán."
+cform_noscript = "Formulář potřebuje JavaScript. Všechna nastavení jsou popsaná níže i bez něj."
+cform_ok = "V pořádku. Hostitel plánu by toto nastavení přijal."
+cform_optional = "nepovinné"
+cform_own_plan = "Otevřít vlastní plán"
+cform_pending = "Formulář se tu objeví, až bude konektor postavený. Do té doby by jeho nastavení nebylo podle čeho zkontrolovat."
+cform_people_none = "Tenhle plán nemá žádné ověřovatele. Zkus jiný plán."
+cform_plan = "Pro který plán"
+cform_plan_bad = "Tenhle soubor není platný plán."
+cform_plan_help = "Nastavení platí vždy pro jednu přesnou verzi plánu. Když se plán změní, schvaluje se znovu."
+cform_recipients = "Komu"
+cform_recipients_help = "Zaškrtni příjemce a napiš, pod jakým názvem má hostitel plánu jeho adresu ve svém úložišti tajemství."
+cform_recipients_none = "Tenhle plán nemá žádné příjemce. Zkus jiný plán."
+cform_result = "Hotové nastavení"
+cform_result_help = "Soubor obsahuje jen názvy tajemství, nikdy tajemství sama."
+cform_rules = "Pravidla, která nastavení kontrolují"
+cform_rules_help = "Pravidla jsou napsaná v jazyce Rhai a smí jen odmítat. Co odmítlo jádro, žádné pravidlo nepovolí, a pravidlo, které selže, nastavení odmítne."
+cform_secret = "Název v úložišti tajemství. Heslo, klíč ani adresu sem nepiš."
+cform_source = "Celý modul na GitHubu"
+cform_title = "Vyzkoušej si nastavení"
+cform_waiting = "Začni vyplňovat a kontrola se spustí sama."
 cgroup_channels = "Komunikační kanály"
 cgroup_channels_text = "Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS, telefon, chat. Samy nic nedokazují, jen doručují."
 cgroup_code = "Kód, repozitáře a infrastruktura"
@@ -621,6 +657,27 @@ config_example = "Příklad konfigurace (z referenčního plánu)"
 consequences = "Co se může stát"
 continue = "Pokračuj"
 cpipeline = "Cesta signálu"
+cproblem_channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+cproblem_channel_unknown = "Takový kanál v plánu není."
+cproblem_channels_missing = "Vyber aspoň jeden kanál."
+cproblem_channels_none = "Tento konektor nečte žádný kanál plánu."
+cproblem_channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+cproblem_config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+cproblem_no_connector = "Takový konektor neexistuje."
+cproblem_other_connector = "Nastavení patří jinému konektoru."
+cproblem_other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+cproblem_plan_invalid = "Plán není platný."
+cproblem_recipient_unknown = "Takový příjemce v plánu není."
+cproblem_recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+cproblem_recipients_missing = "Vyber aspoň jednoho příjemce."
+cproblem_recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+cproblem_required = "Tohle je potřeba vyplnit."
+cproblem_rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+cproblem_schema = "Soubor má jiný formát, než konektor čeká."
+cproblem_secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+cproblem_setting_long = "Text je delší než 200 znaků."
+cproblem_setting_unknown = "Takové nastavení konektor nemá."
+cproblem_too_many = "Vybráno je víc než 64 položek."
 crev_irreversible = "nevratné"
 crev_irreversible_text = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta."
 crev_reversible = "vratné"
@@ -2040,6 +2097,39 @@ cfacet_status_text = "How far the connector really is. Never estimated: derived 
 cfacet_use_case = "Use case"
 cfacet_visibility = "Who can see it"
 cfacet_visibility_text = "Who can see what a release produces: only the named recipients, a restricted circle, or anyone."
+cform_bad = "Still missing or wrong:"
+cform_case_bad = "is refused"
+cform_case_ok = "passes"
+cform_cases = "The examples the rules are tested with"
+cform_channels = "Which channel the answers use"
+cform_channels_none = "This plan has no channel this connector can read. Try another plan."
+cform_clear = "Clear"
+cform_download = "Download the file"
+cform_example = "For example"
+cform_failed = "The check could not be loaded. Try again."
+cform_fill = "Fill with an example"
+cform_lead = "The form is made from this connector's own settings. The code that checks it is the code a plan's host would check it with, and it runs only in your browser. It sends nothing and connects nothing."
+cform_none = "This connector has no settings of its own. Choosing the plan is enough."
+cform_noscript = "The form needs JavaScript. Every setting is described below without it."
+cform_ok = "All good. The plan's host would accept this configuration."
+cform_optional = "optional"
+cform_own_plan = "Open your own plan"
+cform_pending = "The form appears here once the connector is built. Until then there is nothing to check its configuration against."
+cform_people_none = "This plan has no verifiers. Try another plan."
+cform_plan = "For which plan"
+cform_plan_bad = "This file is not a valid plan."
+cform_plan_help = "A configuration is for one exact revision of a plan. When the plan changes, it is approved again."
+cform_recipients = "To whom"
+cform_recipients_help = "Tick a recipient and write the name the plan's host keeps their address under in its secret store."
+cform_recipients_none = "This plan has no recipients. Try another plan."
+cform_result = "The finished configuration"
+cform_result_help = "The file holds only the names of secrets, never the secrets themselves."
+cform_rules = "The rules that check the configuration"
+cform_rules_help = "The rules are written in Rhai and may only refuse. What the core refused no rule can allow, and a rule that fails refuses the configuration."
+cform_secret = "A name in the secret store. Never write a password, a key or an address here."
+cform_source = "The whole module on GitHub"
+cform_title = "Try the configuration"
+cform_waiting = "Start filling it in and the check runs by itself."
 cgroup_channels = "Communication channels"
 cgroup_channels_text = "The ways a challenge reaches you and your answer comes back: email, SMS, phone, chat. They prove nothing; they only carry."
 cgroup_code = "Code, repositories and infrastructure"
@@ -2067,6 +2157,27 @@ config_example = "Configuration example (from the reference plan)"
 consequences = "What can happen"
 continue = "Continue"
 cpipeline = "Signal path"
+cproblem_channel_proof = "The channel expects another kind of proof than this connector reads."
+cproblem_channel_unknown = "The plan has no such channel."
+cproblem_channels_missing = "Choose at least one channel."
+cproblem_channels_none = "This connector reads no channel of the plan."
+cproblem_channels_outbound = "This connector only sends; it has no channels."
+cproblem_config_version = "The configuration is for another version of the connector. Fill it in again."
+cproblem_no_connector = "There is no such connector."
+cproblem_other_connector = "The configuration belongs to another connector."
+cproblem_other_revision = "The configuration was approved for another revision of the plan."
+cproblem_plan_invalid = "The plan is not valid."
+cproblem_recipient_unknown = "The plan has no such recipient."
+cproblem_recipients_inbound = "This connector only reads answers; it has no recipients."
+cproblem_recipients_missing = "Choose at least one recipient."
+cproblem_recipients_public = "This connector publishes to everyone; it has no recipients."
+cproblem_required = "This has to be filled in."
+cproblem_rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+cproblem_schema = "The file has another format than the connector expects."
+cproblem_secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+cproblem_setting_long = "The text is longer than 200 characters."
+cproblem_setting_unknown = "The connector has no such setting."
+cproblem_too_many = "More than 64 items are chosen."
 crev_irreversible = "irreversible"
 crev_irreversible_text = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold."
 crev_reversible = "reversible"

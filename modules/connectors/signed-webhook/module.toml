@@ -1,0 +1,93 @@
+# Signed webhook: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "signed-webhook"
+family = "detection"
+group = "crypto"
+role = "authenticator"
+simulated_by = []
+sensitivity = "medium"
+use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+audiences = ["self-hosters"]
+related = ["event-webhook", "scheduled-heartbeat", "git-signed-commit", "pgp-signed-challenge"]
+demo = "forged-replies"
+slug_cs = "podepsany-webhook"
+slug_en = "signed-webhook"
+
+[cs]
+name = "Podepsaný webhook"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
+what = "Máš vlastní nástroj: zkratku v telefonu, tlačítko na stole nebo krátký příkaz. Když ho spustíš, stáhne aktuální výzvu, podepíše odpověď klíčem, který má jen on, a pošle ji plánu jako webhook. Plán z podpisu pozná, že odpověď přišla z tvého nástroje a patří k této výzvě."
+who = "Správci vlastních systémů a lidé, kteří si rádi zapojí věci po svém. Kdo nechce nic stavět, zvolí přístupový klíč nebo e-mail."
+valid = "Platí jen požadavek podepsaný klíčem, který jsi do plánu zaregistroval předem, nesoucí otisk plánu, číslo cyklu a nonce, který hostitel přijal během okna. Časové razítko v hlavičce požadavku si nastavuje odesílatel, proto se nepočítá. Pozor: když nástroj nastavíš tak, aby odpovídal sám, potvrzuje jen to, že běží stroj, ne že jsi v pořádku. Plán to nepozná, proto tak nástroj nenastavuj; pravidelný signál ze stroje patří pozorovateli, ne potvrzení."
+threats = "Kdo získá klíč z tvého nástroje, může odpovídat za tebe; ulož ho tam, kam se nikdo jiný nedostane. Sdílené tajemství (HMAC) zná i hostitel plánu, takže podpis dokazuje původ jen vůči němu; lepší je klíč, jehož soukromou část má jen tvůj nástroj. Zopakovaný starý požadavek neprojde, protože nese jinou výzvu. Největší riziko je pohodlí: automat, který odpovídá za tebe, by zakryl, že se ti něco stalo."
+permissions = [
+  "Veřejná část klíče tvého nástroje zaregistrovaná v plánu.",
+  "Adresa hostitele plánu, na kterou nástroj odpovědi posílá.",
+  "Hostitel plánu nepotřebuje žádný přístup do tvých systémů.",
+]
+configure = [
+  "Vytvoř nástroji vlastní klíč a zaregistruj jeho veřejnou část.",
+  "Nastav nástroj tak, aby výzvu stáhl a odpověď poslal jen po tvém ručním spuštění.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Vyzkoušej jednu platnou, jednu zopakovanou a jednu nepodepsanou odpověď.",
+]
+failure = "Když hostitel plánu nepřijímá požadavky nebo pozorovatel zaznamená výpadek, okno skončí stavem neznámo a plán počká. Požadavek přijatý po zavření okna cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Nepodepsaný, poškozený nebo zopakovaný požadavek se odmítne s důvodem."
+timing = "Webhook dorazí během vteřin. Okno počítá s časem, kdy ho hostitel přijal, ne s razítkem v hlavičce."
+retention = "Do neměnného deníku se zapíše identifikátor klíče, výsledek ověření podpisu a čas přijetí. Obsah požadavku nad rámec odpovědi se neukládá."
+interacts = "Obecný webhook událostí a plánovaný signál ze stroje jsou pozorování a nikdy nic nepotvrzují; podepsaný webhook je potvrzení jen proto, že ho spouštíš ty a odpovídá na výzvu."
+demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podvržené a zopakované odpovědi, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
+not_built = "Neexistuje adresa, která by webhooky přijímala, ani simulovaný kanál pro ně; konektor je proto jen navržený a plán zatím žádný webhook nepřijme."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsaný požadavek z tvého nástroje"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj nástroj", "Webhook", "Ověření podpisu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Tlačítko na stole"
+story = "Ondra si postavil malé tlačítko, které má na pracovním stole. Když ho ráno zmáčkne, tlačítko stáhne výzvu, podepíše odpověď a pošle ji plánu. Kamarád mu radí, ať to nechá odesílat samo každý den v osm. Ondra odmítne: pak by tlačítko odpovídalo, i kdyby on sám ležel v nemocnici."
+
+[[cs.faq]]
+q = "Můžu nechat nástroj odpovídat automaticky?"
+a = "Technicky ano, ale potvrzení tím ztratí smysl: dokazovalo by jen, že běží stroj. Pravidelný signál ze stroje patří pozorovateli, nikdy ne potvrzení."
+
+[[cs.faq]]
+q = "Stačí sdílené tajemství místo klíče?"
+a = "Funguje to, ale tajemství zná i hostitel plánu. Klíč, jehož soukromá část je jen v tvém nástroji, dává silnější důkaz."
+
+[en]
+name = "Signed webhook"
+title = "Checking in with a signed webhook from your own tool"
+description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
+what = "You have a tool of your own: a phone shortcut, a button on your desk or a short command. When you trigger it, it fetches the current challenge, signs the answer with a key only it holds and sends it to the plan as a webhook. From the signature the plan learns that the answer came from your tool and belongs to this challenge."
+who = "People who run their own systems and like to wire things up their own way. Anyone who does not want to build anything chooses a passkey or email."
+valid = "Only a request signed by a key you registered in the plan beforehand, carrying the plan's fingerprint, the cycle number and a nonce, and received by the host while the window was open. The timestamp in the request header is set by the sender, so it does not count. Careful: if you set the tool to answer by itself, it only confirms that a machine runs, not that you are well. The plan cannot tell, so do not set it up that way; a regular signal from a machine belongs to an observer, not to confirmation."
+threats = "Someone who gets the key out of your tool can answer for you; keep it where nobody else can reach it. A shared secret (HMAC) is known to the plan's host too, so it proves origin only towards the host; a key whose private half only your tool holds is better. A replayed old request fails, because it carries another challenge. The biggest risk is convenience: an automation that answers for you would hide that something happened to you."
+permissions = [
+  "The public half of your tool's key, registered in the plan.",
+  "The plan host's address your tool sends answers to.",
+  "The plan's host needs no access to your systems.",
+]
+configure = [
+  "Give the tool its own key and register its public half.",
+  "Set the tool to fetch the challenge and send the answer only when you trigger it by hand.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Try one valid, one replayed and one unsigned answer.",
+]
+failure = "When the plan's host does not accept requests or the observer records an outage, the window ends as unknown and the plan waits. A request received after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. An unsigned, malformed or replayed request is refused with its reason."
+timing = "A webhook arrives within seconds. The window counts the time the host received it, not the timestamp in the header."
+retention = "The append-only log keeps the key's identifier, the signature check result and the time of receipt. Nothing in the request beyond the answer is stored."
+interacts = "A generic event webhook and a scheduled machine heartbeat are observations and never confirm anything; a signed webhook is a confirmation only because you trigger it and it answers the challenge."
+demo = "No simulation covers this connector yet. How the host refuses forged and replayed answers is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
+not_built = "There is no address that accepts webhooks and no simulated channel for them; the connector is therefore only proposed, and the plan accepts no webhook yet."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a signed request from your tool"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your tool", "Webhook", "Signature check", "Challenge and window check", "The plan's rule"]
+story_title = "The button on the desk"
+story = "Ondra built a small button that sits on his desk. When he presses it in the morning, it fetches the challenge, signs the answer and sends it to the plan. A friend suggests letting it send on its own every day at eight. Ondra refuses: then the button would answer even if he were lying in hospital."
+
+[[en.faq]]
+q = "Can I let the tool answer automatically?"
+a = "Technically yes, but the confirmation would lose its meaning: it would only prove that a machine runs. A regular signal from a machine belongs to an observer, never to confirmation."
+
+[[en.faq]]
+q = "Is a shared secret enough instead of a key?"
+a = "It works, but the plan's host knows the secret too. A key whose private half lives only in your tool gives stronger evidence."

@@ -15,7 +15,7 @@ inventory those steps start from, and it shrinks as they land.
 | Node kinds on the site (`how.html`) | `NODE_KINDS` in `crates/gf-model/src/plan.rs` plus `registry/site.toml` | `xtask/src/site.rs` | `cargo xtask gen --check`; a kind without its strings is refused |
 | Sidebar, catalogue trees, search index, visitor questions, links to a simulation step, the diagrams of features, rules, connectors and guide pages (`site/static/gen/nav/`, `gen/graph/{feature,rule,connector,guide}-*.json`) | `registry/navigation.toml`, `registry/diagrams.toml`, the entities' registries, the engine's traces | `cargo xtask gen` (`xtask/src/nav.rs`) | `gen --check`, `cargo test -p xtask`, `tests/e2e/nav.spec.mjs` |
 | The flowchart of every simulation, scenario, lesson and guide player (`gen/graph/run-*.json`) and the place of each step on it | the engine's trace of the run, words from `registry/site.toml` and `registry/trace.toml` | `cargo xtask gen` (`xtask/src/runs.rs`) | two runs with one picture, a diagram two pages share and a plan graph outside the pages about the plan are refused; `tests/e2e/runs.spec.mjs` |
-| Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `registry/connectors/` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
+| Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `modules/connectors/*/module.toml` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |
 | Terminal recording pictures | `scripts/terminal-session.json` | `scripts/illustrations.mjs` | `illustrations --check` (picture against JSON only) |
@@ -45,7 +45,7 @@ Ordered by how stale they already are.
 | Wiki WASM request table, Ecosystem Dependencies | `gf-wasm/src/lib.rs`, `Cargo.toml` | typed | S26 |
 | `scripts/terminal-session.json` | the real commands | typed: the `cargo test`, "Compiling" and site-build lines are not real output | S34 |
 | README badges and the "scaffold" note, the site's status note | build, plan records | static | S44 |
-| Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-015") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
+| Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-016") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
 
 ## Seams: where the parts meet
 

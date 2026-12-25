@@ -1,0 +1,106 @@
+# Object storage access: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 6
+id = "object-storage-delivery"
+family = "release"
+group = "documents"
+role = "controlled-access"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
+audiences = ["journalists", "digital-legacy", "researchers"]
+related = ["cloud-drive-delegation", "encrypted-archive", "photo-video-delivery"]
+demo = "archive-handover"
+slug_cs = "pristup-k-objektovemu-ulozisti"
+slug_en = "object-storage-delivery"
+
+[cs]
+name = "Přístup k objektovému úložišti"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
+what = "Soubory zůstanou tam, kde jsou: v tvém úložišti kompatibilním s S3. Plán jmenovaným lidem vydá podepsané odkazy k vybraným souborům, které platí jen omezenou dobu a pak přestanou fungovat. Nic se nekopíruje a úložiště zůstává tvoje."
+who = "Lidé, které jmenuješ, často technicky zdatnější: kolega, který převezme zálohy, nebo redaktor, který si stáhne velký archiv. Dostanou odkaz, který otevřou v prohlížeči, a stáhnou soubor, dokud odkaz platí. Žádný účet u úložiště nepotřebují."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
+threats = "Podepsaný odkaz otevře každý, kdo ho má, dokud platí; proto se posílá jen jmenovaným lidem, s krátkou platností a nejlépe k souborům, které jsou samy šifrované. Jednotlivý odkaz nejde před vypršením zrušit; zastavit ho jde jen zneplatněním klíče, kterým byl podepsán, nebo odstraněním souboru. Klíč, kterým plán odkazy podepisuje, smí jen číst vybrané soubory. Stažené kopie nikdo nevrátí."
+permissions = [
+  "Přístupový klíč s právem jen číst vybrané soubory, uložený jen u hostitele plánu.",
+  "Žádné právo zapisovat, mazat ani spravovat úložiště.",
+  "Příjemci žádný účet ani klíč nepotřebují.",
+]
+configure = [
+  "Vyber soubory, nejlépe předem zašifrované pro jejich příjemce.",
+  "Vytvoř přístupový klíč jen pro čtení těchto souborů a ulož ho na hostitele plánu.",
+  "Zvol dobu platnosti odkazů; čím kratší, tím menší riziko, ale příjemce musí stihnout stahovat.",
+  "Rozhodni, jak se příjemci odkazy dozví; ideálně kanálem, který nevidí nikdo třetí.",
+]
+failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán nový nevydá: účinkem skončil. Platnost proto nastav raději delší. Neshoda serverů znamená, že se žádný odkaz nevydá."
+timing = "Odkaz po nastavené době sám přestane fungovat. Dřív ho zastavíš jen zneplatněním podpisového klíče nebo odstraněním souboru. Hostitel účinek zapíše a stejný odkaz znovu nevydá."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky souborů, dobu platnosti a případné zneplatnění. Samotné odkazy ani obsah souborů v deníku nejsou."
+interacts = "Velký šifrovaný archiv může ležet právě tady a klíč k němu se předá jinou cestou. Oznámení s odkazem nese e-mail nebo messenger. Pro lidi s účtem u cloudového disku se hodí spíš delegace složky."
+demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Vydání podepsaného odkazu sama nesimuluje: simuluje předání syntetického dokumentu."
+not_built = "Napojení na úložiště kompatibilní s S3 neexistuje a engine zatím nemá účinek pro vydání ani zneplatnění přístupu, proto je konektor jen návrh."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybrané soubory, příjemci a doba platnosti"]
+outputs = ["podepsané odkazy s omezenou platností pro jmenované příjemce (návrh)", "záznam vydání a případného zneplatnění v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Vydání odkazů", "Záznam výsledku"]
+payload = [
+  "Podepsaný odkaz ke každému vybranému souboru.",
+  "Doba, po které odkaz sám přestane platit.",
+]
+visibility_note = "Odkaz otevře každý, kdo ho má, dokud platí; posílá se proto jen jmenovaným lidem. Úložiště není veřejné."
+story_title = "Zálohy pro Evu"
+story = "Ondra provozuje pro pár přátel vlastní poštovní server a jeho šifrované zálohy leží v úložišti kompatibilním s S3. Kdyby vypadl, má je převzít Eva, která server umí obnovit. Plán jí v tu chvíli vydá odkazy platné sedm dní a klíč k záloze dostane zvlášť. Eva by tak měla týden na stažení a nic by se nekopírovalo předem. Ondra si to jednou za rok vyzkouší v simulaci."
+
+[[cs.faq]]
+q = "Můžu vydaný odkaz zrušit dřív, než vyprší?"
+a = "Jednotlivý odkaz ne. Zastavíš ho jen zneplatněním klíče, kterým byl podepsán, nebo odstraněním souboru. Proto zvol krátkou platnost."
+
+[[cs.faq]]
+q = "Potřebuje příjemce účet u úložiště?"
+a = "Ne. Odkaz otevře v běžném prohlížeči. Právě proto ho nesmí dostat nikdo jiný."
+
+[en]
+name = "Object storage access"
+title = "Time-limited links to files in S3-compatible storage"
+description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
+what = "The files stay where they are: in your S3-compatible storage. The plan issues the named people signed links to chosen files that work only for a limited time and then stop. Nothing is copied, and the storage stays yours."
+who = "The people you name, often more technical ones: a colleague taking over backups, or an editor downloading a large archive. They get a link they open in a browser and download the file while it is valid. They need no storage account."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
+threats = "A signed link opens for anyone who has it, as long as it is valid; so it goes only to named people, with a short lifetime and ideally to files that are themselves encrypted. A single link cannot be cancelled before it expires; it can only be stopped by disabling the key that signed it or removing the file. The key the plan signs links with may only read the chosen files. Downloaded copies cannot be recalled."
+permissions = [
+  "An access key allowed only to read the chosen files, kept on the plan's host only.",
+  "No right to write, delete or manage the storage.",
+  "Recipients need no account and no key.",
+]
+configure = [
+  "Choose the files, ideally encrypted beforehand for their recipients.",
+  "Create an access key that can only read those files and keep it on the plan's host.",
+  "Choose the links' lifetime; shorter is safer, but the recipient must have time to download.",
+  "Decide how recipients learn the links; ideally on a channel no third party sees.",
+]
+failure = "When the storage is down or a file is missing, the host records it and issues no link. When a link expires before the recipient opens it, the plan issues no new one: it ended with its effect. So set a longer rather than a shorter validity. If the nodes disagree, no link is issued."
+timing = "A link stops working by itself after the set time. You can stop it earlier only by disabling the signing key or removing the file. The host records the effect and never issues the same link again."
+retention = "The effect log keeps the effect's id, the recipients, the files' fingerprints, the lifetime and any disabling. Neither the links nor the files' content are in the log."
+interacts = "A large encrypted archive can live here, with its key handed over another way. The notice carrying the link goes by email or messenger. For people with an account on a cloud drive, folder delegation fits better."
+demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate issuing a signed link itself: it simulates handing over a synthetic document."
+not_built = "No integration with S3-compatible storage exists, and the engine has no effect yet for issuing or disabling access, so this connector is a proposal."
+inputs = ["the plan's decision that the effect may run", "the chosen files, the recipients and the lifetime"]
+outputs = ["signed, time-limited links for the named recipients (proposal)", "a log entry for issuing and any disabling"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Link issue", "Outcome record"]
+payload = [
+  "A signed link to each chosen file.",
+  "A lifetime after which the link stops working by itself.",
+]
+visibility_note = "Anyone holding a link can open it while it is valid, so it goes only to named people. The storage is not public."
+story_title = "Backups for Eva"
+story = "Ondra runs his own mail server for a few friends, and its encrypted backups sit in S3-compatible storage. If he dropped out, Eva, who knows how to restore the server, should take over. At that moment the plan would issue her links valid for seven days, and she would get the backup key separately. Eva would have a week to download, and nothing would be copied in advance. Once a year Ondra rehearses it in the simulation."
+
+[[en.faq]]
+q = "Can I cancel an issued link before it expires?"
+a = "Not a single link. You stop it only by disabling the key that signed it or by removing the file. That is why a short lifetime is the better choice."
+
+[[en.faq]]
+q = "Does the recipient need a storage account?"
+a = "No. They open the link in an ordinary browser. That is exactly why nobody else may get it."

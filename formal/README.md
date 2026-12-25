@@ -1,12 +1,12 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 10 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
+description: "A Lean 4 model of the engine: 16 of the 16 safety invariants INV-001 to INV-016 carry a theorem the CI builds; 11 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal
 
 A Lean 4 model of the engine with machine-checked proofs of the safety invariants INV-001 to
-INV-015, mapped to the Rust tests and scenarios that exercise them.
+INV-016, mapped to the Rust tests and scenarios that exercise them.
 
 The model restates the pure engine (`crates/gf-model`, `crates/gf-engine`) as total Lean
 functions: host ingest of the evidence log, the per-cycle walk over the plan graph, channel

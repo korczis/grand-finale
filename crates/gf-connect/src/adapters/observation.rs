@@ -4,8 +4,9 @@
 //! when the host receives it (ADR 0016); a provider's own status page is a hint, never health.
 
 use super::formats::{parse, require_json, verify_hmac, Acked};
-use super::{reads, SIGNING_SECRET};
-use crate::descriptor::{Capability, Descriptor, Field};
+use super::reads;
+use crate::descriptor::{Capability, Descriptor};
+use crate::generated;
 use crate::{ConnectorError, Context, Inbound, RawEvent, Reading};
 use gf_model::evidence::HealthStatus;
 use gf_model::time::{format_instant, parse_instant};
@@ -35,7 +36,7 @@ pub const EVENT_WEBHOOK: Descriptor = reads(
     "transport",
     &["generic-event-webhook", "obecny-webhook-udalosti"],
     &[Capability::Read("activity"), Capability::Read("malformed")],
-    &[SIGNING_SECRET],
+    generated::EVENT_WEBHOOK,
     None,
     false,
     16 * 1024,
@@ -81,15 +82,7 @@ pub const HEARTBEAT: Descriptor = reads(
     "evidence",
     &["pravidelny-heartbeat"],
     &[Capability::Read("activity"), Capability::Read("malformed")],
-    &[
-        SIGNING_SECRET,
-        Field {
-            name: "source",
-            required: true,
-            secret: false,
-            about: "The name of the one source whose heartbeat this binding records.",
-        },
-    ],
+    generated::SCHEDULED_HEARTBEAT,
     None,
     false,
     1024,
@@ -193,7 +186,7 @@ pub const PROVIDER_HEALTH: Descriptor = reads(
         Capability::Read("activity"),
         Capability::Read("malformed"),
     ],
-    &[SIGNING_SECRET],
+    generated::PROVIDER_HEALTH_OBSERVER,
     None,
     true,
     4 * 1024,
@@ -277,7 +270,7 @@ pub const WINDOW_OBSERVER: Descriptor = reads(
         Capability::Read("channel_health"),
         Capability::Read("malformed"),
     ],
-    &[SIGNING_SECRET],
+    generated::MONITORING_WINDOW_OBSERVER,
     None,
     true,
     4 * 1024,
@@ -337,7 +330,7 @@ pub const NODES: Descriptor = reads(
     "agreement",
     &["distributed-node-agreement", "shoda-nezavislych-uzlu"],
     &[Capability::Read("ack"), Capability::Read("malformed")],
-    &[],
+    generated::DISTRIBUTED_NODE_OBSERVATION,
     None,
     false,
     4 * 1024,

@@ -3,8 +3,9 @@
 //! verifies the signature; these connectors only take it out of the provider's envelope.
 
 use super::formats::{parse, require_json, verify_hmac, SignedReply};
-use super::{reads, SIGNING_SECRET};
+use super::reads;
 use crate::descriptor::{Capability, Descriptor};
+use crate::generated;
 use crate::{ConnectorError, Context, Inbound, RawEvent, Reading};
 use gf_model::plan::ResponseProof;
 use gf_model::Evidence;
@@ -22,7 +23,7 @@ pub const SIGNED_WEBHOOK: Descriptor = reads(
     "authenticator",
     &["podepsany-webhook"],
     &[Capability::Read("response"), Capability::Read("malformed")],
-    &[],
+    generated::SIGNED_WEBHOOK,
     Some(ResponseProof::Signature),
     true,
     8 * 1024,
@@ -59,7 +60,7 @@ pub const GIT: Descriptor = reads(
         Capability::Read("activity"),
         Capability::Read("malformed"),
     ],
-    &[SIGNING_SECRET],
+    generated::GIT_SIGNED_COMMIT,
     Some(ResponseProof::Signature),
     true,
     64 * 1024,

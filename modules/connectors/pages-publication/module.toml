@@ -1,0 +1,102 @@
+# GitHub Pages publication: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 6
+id = "pages-publication"
+family = "release"
+group = "code"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["self-hosters"]
+related = ["static-website", "repository-visibility", "github-release", "domain-dns-handover"]
+demo = "confidential-bundle"
+slug_cs = "zverejneni-github-pages"
+slug_en = "github-pages-publication"
+
+[cs]
+name = "Zveřejnění na GitHub Pages"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
+what = "Předem si připravíš stránku, třeba oznámení o stavu projektu, kdo ho převzal a kam se obrátit, a uložíš ji do repozitáře tak, aby zatím nebyla zveřejněná. Když plán rozhodne, požádá forge o zveřejnění přes GitHub Pages. Zveřejní se přesně ta verze, kterou jsi schválil."
+who = "Kdokoli. Stránka na GitHub Pages je veřejná pro celý internet, vyhledávače ji zaindexují a archivy si ji mohou uložit."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé předání."
+threats = "Zveřejnění je nevratné: stránku si uloží vyhledávače, archivy i čtenáři a pozdější smazání jejich kopie nevrátí. Někdo tě může nutit, aby stránka vyšla dřív; podepsané odvolání během zadržení vyhraje. Text, který čeká v repozitáři, si může přečíst každý, kdo do repozitáře vidí, ještě před zveřejněním: proto ho drž v soukromém repozitáři. Jestli forge dovolí Pages ze soukromého repozitáře, závisí na jejím tarifu; plán nic neslibuje. Ve stránce nesmí být tajemství ani cizí osobní údaje."
+permissions = [
+  "Token s právem zapnout Pages nebo zapsat do publikační větve jen ve vybraném repozitáři.",
+  "Token je zašifrovaný pro hostitele plánu a nikdy neleží v repozitáři ani na webu.",
+  "Tarif forge musí Pages pro daný repozitář povolovat.",
+]
+configure = [
+  "Připrav stránku a nech si ji od někoho přečíst.",
+  "Ulož ji do soukromého repozitáře nebo větve, která se zatím nezveřejňuje.",
+  "Zkontroluj, že tarif forge Pages pro tento repozitář dovoluje.",
+  "Pokud stránka poběží na vlastní doméně, domluv, kdo bude doménu dál platit.",
+  "Nastav pro tento efekt přísnější kvorum a delší zadržení a vyzkoušej si odvolání v simulaci.",
+]
+failure = "Když forge zveřejnění odmítne (Pages nejsou povolené, chybí právo, sestavení stránky selže), nic se nezveřejní a plán zapíše odmítnutí s důvodem. Když se obsah stránky neshoduje s otiskem v plánu, efekt se nespustí."
+timing = "Stránka je veřejná, jakmile ji forge nasadí, obvykle během několika minut. Zůstane online, dokud ji někdo nevypne nebo dokud repozitář existuje; plán už nic dalšího nedělá."
+retention = "Do neměnného deníku efektů se zapíše repozitář, otisk obsahu, čas, důkazy a odpověď forge. Každý efekt se zapíše jen jednou."
+interacts = "Obvykle jde se zveřejněním repozitáře a s posledním vydáním. Stránka na vlastní doméně potřebuje, aby doména nevypršela, proto se pojí s předáním domény a DNS."
+demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné nasazení stránky simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace nasazení na Pages nemodeluje a skutečný nosič neexistuje, takže se nic nezveřejní."
+inputs = ["schválený plán s pravidlem pro tento efekt", "připravená stránka s otiskem obsahu"]
+outputs = ["veřejná stránka na GitHub Pages", "záznam v deníku efektů s odpovědí forge"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Nasazení stránky", "Záznam výsledku"]
+payload = ["připravená stránka nebo malý web", "volitelně vlastní doména, která už je nastavená"]
+visibility_note = "Veřejné pro celý internet. Vypnutí stránky nevrátí kopie ve vyhledávačích a archivech."
+story_title = "Oznámení, které nikdo nemusel psát"
+story = "Marek provozuje nástroj pro sousedské sdílení nářadí a jeho uživatelé by nevěděli, co se stalo, kdyby zmizel. Napíše krátkou stránku: projekt převzal spolek, data jsou v bezpečí, tady je nový kontakt. Uloží ji do soukromé větve a v plánu jí dá čtyři dny zadržení. Když se v simulaci během zadržení ozve podepsaným odvoláním, stránka nevyjde."
+
+[[cs.faq]]
+q = "Musí být repozitář se stránkou veřejný?"
+a = "Záleží na tarifu forge. Text čekající na zveřejnění ale drž v soukromém repozitáři, jinak si ho kdokoli přečte dřív, než plán rozhodne."
+
+[[cs.faq]]
+q = "Co když stránku později vypnu?"
+a = "Přestane se zobrazovat na původní adrese, ale kopie ve vyhledávačích, archivech a u čtenářů zůstanou. Zveřejnění je nevratné."
+
+[en]
+name = "GitHub Pages publication"
+title = "A project page on GitHub Pages, published by your plan"
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
+what = "You prepare a page in advance, such as a notice on the project's status, who took it over and whom to contact, and keep it in the repository so that it is not published yet. When the plan decides, it asks the forge to publish it through GitHub Pages. Exactly the version you approved goes out."
+who = "Anyone. A GitHub Pages site is public to the whole internet; search engines index it and archives may store it."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
+threats = "Publishing is irreversible: search engines, archives and readers keep the page, and deleting it later does not recall their copies. Someone may force you to put the page out early; a signed stand-down during the hold wins. Text waiting in a repository can be read by anyone who sees the repository before it is published, so keep it in a private one. Whether the forge serves Pages from a private repository depends on its plan; this connector promises nothing. The page must hold no secrets and no third-party personal data."
+permissions = [
+  "A token allowed to enable Pages or write to the publishing branch of the chosen repository only.",
+  "The token is encrypted for the plan's host and never sits in a repository or on the web.",
+  "The forge's plan must allow Pages for that repository.",
+]
+configure = [
+  "Prepare the page and have someone read it.",
+  "Keep it in a private repository or a branch that is not published yet.",
+  "Check that the forge's plan allows Pages for this repository.",
+  "If the page runs on your own domain, agree who keeps paying for the domain.",
+  "Give this effect a stricter quorum and a longer hold, and try a stand-down in the simulation.",
+]
+failure = "When the forge refuses (Pages are not allowed, a permission is missing, the page build fails), nothing is published and the plan records the refusal with its reason. When the page's content does not match the fingerprint in the plan, the effect does not start."
+timing = "The page is public as soon as the forge deploys it, usually within minutes. It stays online until someone turns it off or the repository disappears; the plan does nothing more."
+retention = "The append-only effect log records the repository, the content fingerprint, the time, the evidence and the forge's answer. Each effect is recorded once."
+interacts = "Usually goes with making the repository public and a final release. A page on your own domain needs the domain to stay registered, so it pairs with the domain and DNS handover."
+demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the page deployment itself yet."
+not_built = "This connector is only proposed: the simulator does not model a Pages deployment and no real carrier exists, so nothing is published."
+inputs = ["an authorized plan with a rule for this effect", "the prepared page with its content fingerprint"]
+outputs = ["a public page on GitHub Pages", "an entry in the effect log with the forge's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Page deployment", "Outcome record"]
+payload = ["a prepared page or small site", "optionally a custom domain that is already set up"]
+visibility_note = "Public to the whole internet. Turning the page off does not recall the copies in search engines and archives."
+story_title = "A notice nobody had to write"
+story = "Marek runs a tool for sharing tools between neighbours, and its users would not know what happened if he vanished. He writes a short page: an association has taken the project over, the data is safe, here is the new contact. He keeps it on a private branch and gives it a four-day hold in the plan. When he sends a signed stand-down during the hold in the simulation, the page is not published."
+
+[[en.faq]]
+q = "Does the repository with the page have to be public?"
+a = "That depends on the forge's plan. Keep the text that waits for publication in a private repository, though, or anyone can read it before the plan decides."
+
+[[en.faq]]
+q = "What if I turn the page off later?"
+a = "It stops being served at its address, but the copies in search engines, archives and with readers remain. Publishing is irreversible."

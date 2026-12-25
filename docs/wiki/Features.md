@@ -20,6 +20,7 @@ surfaces (`xtask/src/presence.rs`). Every effect is simulated.
 | [Your own plan rules](#rhai-policies) | [8](https://ifever.dev/en/features/rhai-policies/#moments) | [1](https://ifever.dev/en/features/rhai-policies/#use-cases) | [1](https://ifever.dev/en/features/rhai-policies/#rules) | [2](https://ifever.dev/en/features/rhai-policies/#tests) | [1](https://ifever.dev/en/features/rhai-policies/#audiences) | [1](https://ifever.dev/api/v1/en/features/rhai-policies.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#rhai-policies) |
 | [Plan editor](#visual-editor) | [3](https://ifever.dev/en/features/visual-editor/#moments) | [1](https://ifever.dev/en/features/visual-editor/#use-cases) | [2](https://ifever.dev/en/features/visual-editor/#rules) | [1](https://ifever.dev/en/features/visual-editor/#tests) | [1](https://ifever.dev/en/features/visual-editor/#audiences) | [1](https://ifever.dev/api/v1/en/features/visual-editor.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#visual-editor) |
 | [Self-hosted independent nodes](#self-hosting) | [3](https://ifever.dev/en/features/self-hosting/#moments) | [2](https://ifever.dev/en/features/self-hosting/#use-cases) | [1](https://ifever.dev/en/features/self-hosting/#rules) | [3](https://ifever.dev/en/features/self-hosting/#tests) | [3](https://ifever.dev/en/features/self-hosting/#audiences) | [1](https://ifever.dev/api/v1/en/features/self-hosting.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#self-hosting) |
+| [Service settings](#connector-settings) | [8](https://ifever.dev/en/features/service-settings/#moments) | [1](https://ifever.dev/en/features/service-settings/#use-cases) | [2](https://ifever.dev/en/features/service-settings/#rules) | [3](https://ifever.dev/en/features/service-settings/#tests) | [1](https://ifever.dev/en/features/service-settings/#audiences) | [1](https://ifever.dev/api/v1/en/features/connector-settings.json) | [1](https://github.com/korczis/grand-finale/wiki/Features#connector-settings) |
 
 ## <a id="regular-challenges"></a>Regular check-ins
 
@@ -154,3 +155,16 @@ The goal is independent self-hosted nodes with no central server. Today a local 
 - Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
 - Test: [`fixtures/scenarios/no-agreement.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json)
 - Test: [`fixtures/scenarios/partition-recovery.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json)
+
+## <a id="connector-settings"></a>Service settings
+
+Fill in the form on a connector's own page and see at once what is missing. Copy the finished settings; nothing is sent.
+
+- Status: `implemented`
+- Limits: A password or a key is never typed into the form, only its name. Correct settings do not show that the service really answers; so far the connectors are verified against emulators only.
+- Page: <https://ifever.dev/en/features/service-settings/>
+- Rule: [Evidence is bound to plan, cycle, purpose and challenge](https://ifever.dev/en/rules/evidence-binding/)
+- Rule: [The policy proposes, the host enforces](https://ifever.dev/en/rules/policy-proposes-host-enforces/)
+- Test: [`crates/gf-engine/tests/semantics.rs`](https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs)
+- Test: [`fixtures/scenarios/cautious-policy.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json)
+- Test: [`fixtures/scenarios/forged-and-replayed.scenario.json`](https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json)

@@ -1,6 +1,6 @@
 //! The connector atlas: detection connectors (what collects, carries or judges a signal) and
 //! release connectors (what delivers, grants, changes or publishes once its own policy holds),
-//! one registry under `registry/connectors/*.toml`, projected into bilingual pages, the family
+//! one folder each under `modules/connectors/`, projected into bilingual pages, the family
 //! indexes with their explorer, a page for every facet and every value of it, inverse links on
 //! use cases and audiences, social cards and a public
 //! machine-readable inventory.
@@ -22,6 +22,7 @@ use super::{
     chars, crumb_home, nav, other, route, slug, social, Ctx, Kind, Page, Qa, Registry, Texts,
     DESC_MAX, DESC_MIN, LANGS, TITLE_MAX,
 };
+use crate::modules;
 use gf_engine::adapters::REGISTRY as ADAPTERS;
 use gf_model::plan::{NodeSpec, Plan};
 use gf_model::NODE_KINDS;
@@ -30,8 +31,8 @@ use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-/// The two families and their groups, in page order. A group id is the registry file's suffix
-/// (`registry/connectors/<family>-<group>.toml`) and a translation key (`cgroup_<group>`).
+/// The two families and their groups, in page order. A group id is also a
+/// translation key (`cgroup_<group>`).
 pub const FAMILIES: [(&str, &[&str]); 2] = [
     (
         "detection",
@@ -112,15 +113,11 @@ pub const RELATION_FACET: &str = "use_case";
 /// The explorer script, whose `FACETS` list must name exactly the facets that have pages.
 const EXPLORER_SCRIPT: &str = "site/static/js/gf-atlas.js";
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ConnectorFile {
-    connector: Vec<Connector>,
-}
-
 #[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 pub struct Connector {
+    /// Its place on its group's page.
+    pub weight: u32,
     pub id: String,
     pub family: String,
     pub group: String,
@@ -224,31 +221,37 @@ impl Connector {
     }
 }
 
-/// Every `registry/connectors/*.toml`, in file-name order.
+/// Every module's `module.toml`, in page order: by family and group, then by weight.
 pub fn load(root: &Path) -> Result<Vec<Connector>, String> {
-    let dir = root.join("registry/connectors");
-    let mut files: Vec<_> = std::fs::read_dir(&dir)
-        .map_err(|e| format!("registry/connectors: {e}"))?
-        .flatten()
-        .map(|e| e.file_name().to_string_lossy().into_owned())
-        .filter(|f| f.ends_with(".toml"))
-        .collect();
-    files.sort();
     let mut all = Vec::new();
-    for f in files {
-        let rel = format!("registry/connectors/{f}");
+    for id in modules::folders(root)? {
+        let rel = source(&id);
         let text = std::fs::read_to_string(root.join(&rel)).map_err(|e| format!("{rel}: {e}"))?;
-        let file: ConnectorFile = toml::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
-        let stem = f.trim_end_matches(".toml");
-        for c in &file.connector {
-            let want = format!("{}-{}", c.family, c.group);
-            if stem != want {
-                return Err(format!("{rel}: connector {} belongs in {want}.toml", c.id));
-            }
+        let c: Connector = toml::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+        if c.id != id {
+            return Err(format!(
+                "{rel}: connector {} belongs in its own folder",
+                c.id
+            ));
         }
-        all.extend(file.connector);
+        all.push(c);
+    }
+    // The families' groups by name, as their pages have always been written.
+    all.sort_by(|a, b| {
+        let key = |c: &Connector| (c.family.clone(), c.group.clone(), c.weight, c.id.clone());
+        key(a).cmp(&key(b))
+    });
+    if let Some(w) = all.windows(2).find(|w| {
+        (&w[0].family, &w[0].group, w[0].weight) == (&w[1].family, &w[1].group, w[1].weight)
+    }) {
+        return Err(format!("{} and {} have one weight", w[0].id, w[1].id));
     }
     Ok(all)
+}
+
+/// Where a connector is written down.
+pub fn source(id: &str) -> String {
+    format!("{}/{id}/module.toml", modules::DIR)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -759,6 +762,8 @@ pub fn contract(c: &Connector) -> Option<Value> {
             "state": "built",
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
+            "config_version": descriptor.config_version,
+            "settings": descriptor.settings,
         })),
         k @ C::Pending { issue, blocker, .. } => Some(json!({
             "state": if k.declined() { "declined" } else { "pending" },
@@ -797,6 +802,54 @@ fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
         let state = k["state"].as_str().unwrap_or_default();
         json!({"state": state, "issue": k["issue"], "text": reg.ui(lang, &format!("c_contract_{state}")), "waits_for": waits})
     })
+}
+
+/// The file of example plans the forms offer, read by the page when a form is first used.
+pub const FORM_PLANS: &str = "gen/form/plans.json";
+
+/// The configuration form of a built connector: its settings, the words of every refusal, its
+/// rules and the cases they are tested with, all from its folder.
+fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) -> Option<Value> {
+    let m = reg.modules.configs.get(&c.id)?;
+    let d = gf_connect::registry::find(&c.id)?.descriptor();
+    let refusals = || reg.modules.refusals.iter().chain(&m.refusals);
+    let word = |cs: &str, en: &str| if lang == "cs" { cs } else { en }.to_string();
+    let mut problems: Map<String, Value> = gf_connect::binding::CODES
+        .iter()
+        .map(|k| (k.to_string(), json!(reg.ui(lang, &format!("cproblem_{k}")))))
+        .collect();
+    problems.extend(refusals().map(|(k, r)| (k.clone(), json!(word(&r.cs, &r.en)))));
+    let settings: Vec<Value> = m
+        .settings
+        .iter()
+        .map(|(name, s)| {
+            let w = if lang == "cs" { &s.cs } else { &s.en };
+            json!({"name": name, "kind": s.kind.name(), "required": s.required,
+                   "label": w.label, "help": w.help, "example": s.example})
+        })
+        .collect();
+    let cases: Vec<Value> = m
+        .cases
+        .iter()
+        .map(|k| {
+            let why: Vec<&Value> = k.refused.iter().filter_map(|r| problems.get(r)).collect();
+            json!({"name": k.name, "refused": why})
+        })
+        .collect();
+    Some(json!({
+        "connector": c.id,
+        "schema": gf_connect::binding::BINDING_SCHEMA,
+        "config_version": m.version,
+        "channels": d.channels,
+        "recipients": c.family == "release" && !d.public,
+        "proof": d.proof,
+        "settings": settings,
+        "problems": problems,
+        "plans": FORM_PLANS,
+        "rules": m.rules,
+        "cases": cases,
+        "source": gh(&format!("{}/{}", modules::DIR, c.id)),
+    }))
 }
 
 /// The derived status of every connector, by id.
@@ -1577,6 +1630,9 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
             if let Some(k) = contract_text(reg, c, lang) {
                 extra.insert("contract".into(), k);
             }
+            if let Some(f) = form(reg, c, lang, |rel| ctx.gh(rel)) {
+                extra.insert("form".into(), f);
+            }
             extra.insert(
                 "status_label".into(),
                 json!(reg.ui(lang, &format!("status_{}", d.status))),
@@ -1883,12 +1939,38 @@ pub fn own_stage(c: &Connector) -> usize {
 
 /// The public inventory.
 pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<(), String> {
+    modules::readmes(root, &reg.modules, &reg.connectors, out)?;
+    out.write(
+        root,
+        &format!("site/static/{FORM_PLANS}"),
+        &crate::util::json_pretty(&form_plans(root)?),
+    )?;
     let base = format!("{}/", reg.site.base_url.trim_end_matches('/'));
     out.write(
         root,
         "site/static/data/connectors.json",
         &crate::util::json_pretty(&inventory(reg, &base)),
     )
+}
+
+/// The example plans, whole, in name order: a form reads a plan's channels and people from it and
+/// the engine judges the binding against it.
+fn form_plans(root: &Path) -> Result<Vec<Value>, String> {
+    let dir = root.join("fixtures/plans");
+    let mut files: Vec<_> = std::fs::read_dir(&dir)
+        .map_err(|e| format!("fixtures/plans: {e}"))?
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.to_string_lossy().ends_with(".plan.json"))
+        .collect();
+    files.sort();
+    files
+        .iter()
+        .map(|p| {
+            let text = std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
+            serde_json::from_str(&text).map_err(|e| format!("{}: {e}", p.display()))
+        })
+        .collect()
 }
 
 /// Writes one card: language, slug, kicker, title, description and an optional portrait.

@@ -1,0 +1,106 @@
+# Personal recording: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "personal-recording"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["personal-letters", "photo-video-delivery", "sms-retrieval-notice"]
+demo = "archive-handover"
+slug_cs = "osobni-nahravka"
+slug_en = "personal-recording"
+
+[cs]
+name = "Osobní nahrávka"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce si ho pustí, až bude chtít; že na něj jednou může čekat, mu řekni předem sám."
+who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
+threats = "Nahrávka tvého hlasu a tváře je cenná i pro podvodníky: kdyby unikla, dá se zneužít k napodobení tvého hlasu. Proto čeká šifrovaná a předává se jen jmenovanému příjemci. Vzkaz, který dorazí nečekaně, může zasáhnout; proto nejdřív oznámení. Po předání ho nejde vzít zpět."
+permissions = [
+  "Místo, kde nahrávky čekají šifrované, dostupné jen hostiteli plánu.",
+  "Pro každého příjemce cesta převzetí a oznámení, že vzkaz čeká.",
+  "Žádná nahrávka není nikde veřejně.",
+]
+configure = [
+  "Nahraj vzkaz v klidu a třeba víckrát; vzkaz pro někoho dalšího patří do vlastního plánu.",
+  "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.",
+  "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.",
+  "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi.",
+]
+failure = "Když se předání nepovede, hostitel to zapíše a nahrávka dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
+timing = "Po předání má příjemce nahrávku natrvalo a pustí si ji, kdy chce. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk nahrávky a čas předání. Nahrávka sama v deníku není."
+interacts = "Patří k osobním dopisům a předání fotek. Samostatné oznámení předem by potřebovalo druhý plán: jeden cyklus dnes provede jediný účinek."
+demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
+not_built = "Skutečné předání nahrávek neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Nahrávání, šifrované uložení ani přehrávač pro příjemce postavené nejsou."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "nahrávka a její příjemce"]
+outputs = ["nahrávka u příjemce (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání nahrávky", "Záznam výsledku"]
+payload = [
+  "Zvukový nebo video vzkaz pro jednoho příjemce.",
+  "Krátké oznámení předem, že vzkaz čeká.",
+]
+visibility_note = "Nahrávku slyší a vidí jen její příjemce. Nic se nezveřejňuje."
+story_title = "Ukolébavka"
+story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. Nahrála ji na telefon spolu s pár větami, které by jí chtěla říct, až bude starší. Nahrávku by dostal Janin muž, ne Lea přímo. Jana mu o ní řekla, aby sám rozhodl, kdy ji dceři pustí. Plán nic nepředal a Jana nahrávku každé jaro nahraje znovu, protože Lea roste."
+
+[[cs.faq]]
+q = "Může nahrávku slyšet někdo jiný než příjemce?"
+a = "Nemá. Čeká šifrovaná a předá se jen jmenovanému příjemci. V této verzi se však nic skutečného neukládá ani nepředává; simulace pracuje se syntetickým dokumentem."
+
+[[cs.faq]]
+q = "Musí si ji příjemce pustit hned?"
+a = "Ne. Pustí si ho, až bude připravený. Samostatné oznámení předem plán nepošle, proto mu o vzkazu řekni sám."
+
+[en]
+name = "Personal recording"
+title = "A voice or video message for your people, for later"
+description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
+what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient plays it when they choose; tell them yourself beforehand that one may be waiting some day."
+who = "The people you record for: children, a partner, parents, friends. Each gets only their own recording. It is better when they first get a notice about it, rather than playback straight away."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
+threats = "A recording of your voice and face is valuable to fraudsters too: if it leaked, it could be used to imitate your voice. That is why it waits encrypted and goes only to the named recipient. A message that arrives unexpectedly can hit hard, hence the notice first. Once delivered, it cannot be taken back."
+permissions = [
+  "A place where the recordings wait encrypted, reachable only by the plan's host.",
+  "For each recipient, a way to collect it and a notice that it is waiting.",
+  "No recording is public anywhere.",
+]
+configure = [
+  "Record the message calmly, as many takes as you like; a message for somebody else belongs in a plan of its own.",
+  "Choose how the recipient learns about the message and where they collect it.",
+  "Set the conditions and the hold; stricter than for practical messages if you like.",
+  "Replace older recordings over time; the plan hands over the latest approved version.",
+]
+failure = "When a delivery fails, the host records it and the recording keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
+timing = "Once delivered, the recipient keeps the recording for good and plays it whenever they want. The host records the effect and never runs it again. A stand-down after delivery is recorded as late."
+retention = "The effect log keeps the effect's id, the recipient, the recording's fingerprint and the time of delivery. The recording itself is not in the log."
+interacts = "Belongs with personal letters and photo delivery. A separate notice beforehand would need a second plan: one cycle carries out a single effect today."
+demo = "The archive handover simulation shows the whole path: verified silence, the friends' quorum, node agreement, the hold and one simulated handover. A synthetic document stands in for the recording."
+not_built = "Real delivery of recordings does not exist; the simulation hands a synthetic document to a local outbox of effects. Recording, encrypted storage and a player for the recipient are not built."
+inputs = ["the plan's decision that the effect may run", "a recording and its recipient"]
+outputs = ["the recording with its recipient (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Recording delivery", "Outcome record"]
+payload = [
+  "A voice or video message for one recipient.",
+  "A short notice beforehand that the message is waiting.",
+]
+visibility_note = "Only its recipient hears and sees the recording. Nothing is published."
+story_title = "A lullaby"
+story = "Every evening Jana sings the same lullaby to her small daughter Lea. She recorded it on her phone, together with a few sentences she would want to tell her when she is older. The recording would go to Jana's husband, not to Lea directly. Jana has told him about it, so that he decides when to play it for their daughter. The plan has handed over nothing, and Jana records it again every spring, because Lea keeps growing."
+
+[[en.faq]]
+q = "Can anyone other than the recipient hear it?"
+a = "They should not. It waits encrypted and goes only to the named recipient. In this release, though, nothing real is stored or delivered; the simulation uses a synthetic document."
+
+[[en.faq]]
+q = "Does the recipient have to play it straight away?"
+a = "No. They play it when they are ready. The plan sends no separate notice beforehand, so tell them about the message yourself."

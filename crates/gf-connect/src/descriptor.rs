@@ -50,12 +50,14 @@ pub struct Field {
     pub required: bool,
     /// Given only as a secret reference, never as a value.
     pub secret: bool,
+    /// Several values, separated by commas.
+    pub list: bool,
     pub about: &'static str,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub struct Descriptor {
-    /// The id of `registry/connectors/`.
+    /// The id of its folder under `modules/connectors/`.
     pub id: &'static str,
     /// The contract version it was written against.
     pub contract: u32,

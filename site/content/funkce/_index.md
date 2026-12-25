@@ -152,6 +152,48 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
 surface = "docs"
 
+[[extra.groups.items]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Nastavení služeb"
+
+[[extra.groups.items.presence]]
+count = 8
+href = "funkce/nastaveni-sluzeb/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "funkce/nastaveni-sluzeb/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "funkce/nastaveni-sluzeb/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "funkce/nastaveni-sluzeb/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "funkce/nastaveni-sluzeb/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/cs/features/connector-settings.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#connector-settings"
+surface = "docs"
+
 [[extra.groups]]
 alt = "decide-when-to-act"
 id = "rozhodnout-kdy-zasahnout"
@@ -879,6 +921,48 @@ surface = "data"
 [[extra.items.presence]]
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
+
+[[extra.items]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Nastavení služeb"
+
+[[extra.items.presence]]
+count = 8
+href = "funkce/nastaveni-sluzeb/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/nastaveni-sluzeb/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/nastaveni-sluzeb/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/nastaveni-sluzeb/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/nastaveni-sluzeb/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/connector-settings.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#connector-settings"
 surface = "docs"
 
 [extra.presence_table]
@@ -2008,6 +2092,111 @@ zero = false
 [extra.presence_table.rows.data]
 presence-row = "funkce/samohostovani/"
 
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/nastaveni-sluzeb/"
+key = "feature"
+kind = "link"
+sort = "nastavení služeb"
+text = "Nastavení služeb"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/nastaveni-sluzeb/#moments"
+key = "moments"
+kind = "number"
+sort = "8"
+text = "8"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/nastaveni-sluzeb/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/nastaveni-sluzeb/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/nastaveni-sluzeb/#tests"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "funkce/nastaveni-sluzeb/#audiences"
+key = "audiences"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/cs/features/connector-settings.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#connector-settings"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implementováno v simulovaném jádře"
+text = "implementováno v simulovaném jádře"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "funkce/nastaveni-sluzeb/"
+
 [[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
@@ -2019,12 +2208,12 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
 +++

@@ -25,6 +25,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [box_test.html](box_test.html) | The test that exercises a rule opens to its line and doc comment, `ex.detail.evidence.test` (I0451). |
 | [box_tests.html](box_tests.html) | A rule's test files open to what each holds and expects, `ex.detail.evidence.tests` (I0451). |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
+| [connector-form.html](connector-form.html) | The configuration form of any connector, made from its own settings (modules/connectors/<id>/config.toml, xtask/src/connectors.rs `form`, component gfForm in js/gf-form.js). |
 | [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [detail.html](detail.html) | What a box opens to (I0451): the facts xtask/src/rule_detail.rs derived for it, each with its items and the file it was read from. |

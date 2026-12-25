@@ -1,0 +1,102 @@
+# Static website publication: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "static-website"
+family = "release"
+group = "publication"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["journalists"]
+related = ["blog-post", "public-document", "pages-publication", "domain-dns-handover"]
+demo = "confidential-bundle"
+slug_cs = "zverejneni-webove-stranky"
+slug_en = "static-website-publication"
+
+[cs]
+name = "Zveřejnění webové stránky"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
+what = "Předem si připravíš stránku nebo malý web: vzpomínku, rozloučení, prohlášení, vysvětlení, co se stalo s tvými projekty. Plán ho nenapíše ani neupraví; když rozhodne, zveřejní přesně verzi, kterou jsi schválil, na hostingu, který sis vybral."
+who = "Kdokoli. Stránku najde každý, kdo zná adresu, a vyhledávače ji zaindexují. Typicky rodina, přátelé, známí a lidé, kteří tě znali jen z internetu."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé doručení. Ticho na kanálu s neověřeným zdravím je neznámo a plán počká."
+threats = "Zveřejnění je nevratné: stránku si uloží vyhledávače, archivy a čtenáři a pozdější smazání jejich kopie nevrátí. Někdo tě může nutit, aby stránka vyšla dřív, nebo ji chtít zveřejnit, když jsi jen bez signálu; proti tomu chrání nezávislé podmínky a podepsané odvolání během zadržení. Stránka může ohrozit jiné lidi: jména, fotky, místa nebo podrobnosti, podle kterých je lze poznat, proto ji před schválením projdi s ohledem na ně. Připravený text, který leží u poskytovatele hostingu, může poskytovatel přečíst dřív, než vyjde."
+permissions = [
+  "Přístup k hostingu s právem nasadit jen tuto jednu stránku nebo web.",
+  "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
+  "Hosting musí nasazení přes svůj přístup povolovat; jeho pravidla mají přednost.",
+]
+configure = [
+  "Napiš a připrav stránku a nech si ji od někoho, komu věříš, přečíst.",
+  "Projdi, jestli neprozrazuje nic o jiných lidech, co by je mohlo ohrozit.",
+  "Vyber hosting a adresu a zjisti, jak dlouho tam stránka vydrží, když ji nikdo neplatí.",
+  "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.",
+  "V simulaci si vyzkoušej, že podepsané odvolání během zadržení zveřejnění zastaví.",
+]
+failure = "Když hosting nasazení odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se připravené soubory webu liší od otisku v plánu, nenasadí se. Plán nehledá jiný hosting sám od sebe."
+timing = "Stránka je veřejná hned po nasazení. Zůstane online, dokud běží hosting a doména; plán už nic dalšího nedělá, o prodloužení se starají lidé, které jsi určil."
+retention = "Do neměnného deníku efektů se zapíše otisk obsahu, kam se nasadil, čas, důkazy a odpověď hostingu. Každý efekt se zapíše jen jednou."
+interacts = "Často jde po soukromém doručení dopisů blízkým: ti se mají dozvědět první, ne z internetu. Stránka na vlastní adrese potřebuje, aby doména nevypršela, proto se pojí s předáním domény a DNS."
+demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné nasazení stránky simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace nasazení stránky nemodeluje a skutečný nosič pro hosting neexistuje, takže se nic nezveřejní."
+inputs = ["schválený plán s pravidlem pro tento efekt", "připravená stránka s otiskem obsahu"]
+outputs = ["veřejná stránka na zvolené adrese", "záznam v deníku efektů s odpovědí hostingu"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Nasazení stránky", "Záznam výsledku"]
+payload = ["připravená stránka nebo malý web", "texty, fotky a odkazy, které jsi schválil"]
+visibility_note = "Veřejné pro kohokoli. Pozdější smazání nevrátí kopie ve vyhledávačích, archivech a u čtenářů."
+story_title = "Stránka pro ty, kdo ji znali z internetu"
+story = "Eva roky píše o horských túrách a sleduje ji pár tisíc lidí, kteří o ní jinak nic nevědí. Připraví si krátkou stránku na rozloučenou s pár oblíbenými fotkami. Při kontrole si všimne, že na jedné fotce je vidět poznávací značka auta jejího kamaráda, a fotku vymění. Dopisy rodině má v jiném plánu s kratším oknem, aby se to blízcí dozvěděli dřív než z internetu."
+
+[[cs.faq]]
+q = "Můžu stránku po zveřejnění smazat?"
+a = "Můžeš ji vypnout, ale kopie ve vyhledávačích, archivech a u lidí, kteří si ji uložili, zůstanou. Proto zveřejnění chrání přísnější podmínky než soukromé doručení."
+
+[[cs.faq]]
+q = "Vyjde stránka, i když jsem jen bez signálu?"
+a = "Může. Že nemáš signál jen ty, plán nepozná: když kanály fungovaly, tvoje ticho se počítá. Před delší cestou proto podepiš verzi s delším oknem. Navíc musí přátelé potvrdit, že tě nezastihli, a během zadržení tvoje podepsané odvolání vyhraje."
+
+[en]
+name = "Static website publication"
+title = "A web page that goes live only when your plan allows it"
+description = "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
+what = "You prepare a page or a small site in advance: a memorial, a farewell, a statement, an explanation of what happened to your projects. The plan neither writes nor edits it; when it decides, it publishes exactly the version you approved, on the hosting you chose."
+who = "Anyone. Anyone who knows the address can find the page, and search engines index it. Typically family, friends, acquaintances and people who knew you only online."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery. Silence on a channel whose health is not proven is unknown, and the plan waits."
+threats = "A published site cannot be taken back: search engines, archives and readers keep copies that a later deletion does not reach. Someone may force you to publish early, or want it published while you are merely out of signal; independent conditions and a signed stand-down during the hold guard against that. A page can endanger other people: names, photos, places or details that identify them, so review it with them in mind before you approve it. Prepared text stored with a hosting provider can be read by that provider before it goes live."
+permissions = [
+  "Access to the hosting allowed to deploy this one page or site only.",
+  "The credential is encrypted for the plan's host and never sits on a public page.",
+  "The hosting must allow deployment through that access; its rules come first.",
+]
+configure = [
+  "Write and prepare the page, and have someone you trust read it.",
+  "Check that it reveals nothing about other people that could endanger them.",
+  "Choose the hosting and address, and find out how long the page stays up when nobody pays.",
+  "Give this effect a stricter quorum and a longer hold than a private delivery.",
+  "Check in the simulation that a signed stand-down during the hold stops the publication.",
+]
+failure = "When the hosting refuses the deployment or is down, nothing is published and the plan records the outcome with its reason. When the prepared files of the site differ from the fingerprint in the plan, they are not deployed. The plan does not look for another hosting on its own."
+timing = "The page is public as soon as it is deployed. It stays online for as long as the hosting and the domain run; the plan does nothing more, and renewals are up to the people you named."
+retention = "The append-only effect log records the content fingerprint, where it was deployed, the time, the evidence and the hosting's answer. Each effect is recorded once."
+interacts = "Often follows the private delivery of letters to those closest to you: they should hear first, not from the internet. A page on your own address needs the domain to stay registered, so it pairs with the domain and DNS handover."
+demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the page deployment itself yet."
+not_built = "This connector is only proposed: the simulator does not model a page deployment and no real hosting carrier exists, so nothing is published."
+inputs = ["an authorized plan with a rule for this effect", "the prepared page with its content fingerprint"]
+outputs = ["a public page at the chosen address", "an entry in the effect log with the hosting's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Page deployment", "Outcome record"]
+payload = ["a prepared page or small site", "texts, photos and links you approved"]
+visibility_note = "Public to anyone. A later deletion does not recall the copies in search engines, archives and with readers."
+story_title = "A page for those who knew her online"
+story = "Eva has written about mountain hikes for years, and a few thousand people follow her without knowing anything else about her. She prepares a short farewell page with a few favourite photos. While reviewing it, she notices a friend's car number plate in one picture and swaps the photo. Her letters to the family sit in another plan with a shorter window, so that those closest to her hear it before the internet does."
+
+[[en.faq]]
+q = "Can I delete the page once it is published?"
+a = "You can take it down, but the copies in search engines, archives and with people who saved it remain. That is why publishing is guarded by stricter conditions than a private delivery."
+
+[[en.faq]]
+q = "Will the page go live if I am just out of signal?"
+a = "It can. The plan cannot tell that only you have no signal: if the channels worked, your silence counts. So before a longer trip, sign a version with a longer window. Friends must also attest that they could not reach you, and your signed stand-down during the hold wins."

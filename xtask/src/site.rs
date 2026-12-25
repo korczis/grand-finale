@@ -24,6 +24,9 @@ mod cases;
 mod catalog;
 #[path = "connectors.rs"]
 mod connectors;
+#[cfg(test)]
+pub use connectors::load as load_connectors;
+pub use connectors::Connector;
 #[path = "exceptions.rs"]
 mod exceptions;
 #[path = "glossary.rs"]
@@ -171,7 +174,7 @@ struct Faq {
 
 #[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
-struct Qa {
+pub struct Qa {
     q: String,
     a: String,
 }
@@ -692,6 +695,8 @@ struct Registry {
     /// The site's tags: every page inherits them from the rules and features it links to.
     topics: Vec<topics::Topic>,
     connectors: Vec<connectors::Connector>,
+    /// The connectors' settings, rules and cases (modules/connectors/).
+    modules: crate::modules::Modules,
     /// The guide: every kind and entry of registry/catalog/.
     catalog: catalog::Catalog,
     /// The sidebar, the task groups, the search words, the moments and the diagrams.
@@ -732,6 +737,7 @@ impl Registry {
             terms: load::<glossary::GlossaryFile>(root, "registry/glossary.toml")?.term,
             topics: load::<topics::TopicFile>(root, "registry/topics.toml")?.topic,
             connectors: connectors::load(root)?,
+            modules: crate::modules::load(root)?,
             catalog: catalog::Catalog::load(root)?,
             nav: nav::load(root)?,
             exercised: connectors::exercised(root)?,

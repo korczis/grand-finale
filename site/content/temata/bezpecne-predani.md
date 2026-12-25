@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 56
+count = 55
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -292,11 +292,6 @@ title = "Samostatné podmínky každého účinku"
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 path = "funkce/sifrovany-balik/"
 title = "Předání šifrovaného balíku"
-
-[[extra.groups.items]]
-description = "Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
-path = "funkce/"
-title = "Funkce"
 
 [[extra.groups]]
 at = "pravidla/"

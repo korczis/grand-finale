@@ -1,0 +1,106 @@
+# Operational handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "operational-handover"
+family = "release"
+group = "continuity"
+role = "delegation"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
+audiences = ["self-hosters", "maintainers-founders", "family-business"]
+related = ["ssh-key-handover", "api-token-handover", "team-escalation", "recovery-procedure"]
+demo = "archive-handover"
+slug_cs = "provozni-predani"
+slug_en = "operational-handover"
+
+[cs]
+name = "Provozní předání"
+title = "Provozní předání: kdo převezme servery a služby"
+description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
+what = "Provozní předání řekne nástupci, co všechno po tobě zůstalo běžet a jak to převzít: servery, domény, zálohy, platby, kontakty na dodavatele. Plán mu doručí připravený přehled a aktivuje role, které jsi pro něj u jednotlivých služeb nachystal. Sám nic nevypíná ani nemění; o provozu dál rozhoduje člověk."
+who = "Jmenovaný technický nástupce, případně jeho zástupce. Může to být kolega, společník nebo externí správce, se kterým máš dohodu."
+valid = "Pravidlo tohoto efektu: prokázané ticho na funkčních kanálech, potvrzení přátel nebo kolegů, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a plán čeká."
+threats = "Přehled provozu prozrazuje, co a kde běží, a útočníkovi by pomohl. Proto jde jen jmenovanému nástupci a nenese žádné heslo ani klíč; přístupy se řeší zvlášť, vlastními klíči nástupce. Předčasné předání by někomu dalo moc nad provozem, zatímco ty jsi jen bez signálu: chrání před tím ochranná lhůta a tvé podepsané odvolání. Role se dají kdykoli odebrat."
+permissions = [
+  "U služeb: právo přidat nástupci roli, kterou plán jen aktivuje.",
+  "Ověřený kontakt a veřejný klíč nástupce.",
+  "Plán nepotřebuje žádný správcovský přístup sám pro sebe.",
+]
+configure = [
+  "Sepiš, co provozuješ, kde to běží a na čem to závisí.",
+  "Domluv se s nástupcem a připrav mu u služeb role s co nejmenšími právy.",
+  "Přístupy k serverům a API řeš zvlášť, jeho vlastními klíči.",
+  "Přehled pravidelně obnovuj; každá změna je nová schválená revize plánu.",
+]
+failure = "Bez dostatečných důkazů se nic nepředá. Když se některou roli nepodaří aktivovat, zapíše se to. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože aktivace téže role podruhé nic nezmění."
+timing = "Nástupce dostane přehled a aktivované role, převezme provoz a postupně ho přesune pod svou správu. Tvé přístupy pak odebere podle přiloženého seznamu."
+retention = "Deník zapíše otisk přehledu, aktivované role a čas. Obsah přehledu hostitel nezveřejňuje a tajemství v něm nejsou."
+interacts = "Bývá prvním krokem, za kterým následují předání SSH přístupu a API tokenů. Upozornění týmu může jít dřív, aby lidé věděli, co se děje."
+demo = "Simulace předání archivu ukáže cestu od ticha přes potvrzení přátel a shodu koordinátorů až k ochranné lhůtě. Provozní předání by stálo na téže cestě, ale simulace ho zatím nemodeluje."
+not_built = "Doručení přehledu ani aktivace rolí u skutečných služeb zatím neexistují a simulace tento kanál nemodeluje."
+inputs = ["přehled provozu", "seznam rolí pro nástupce", "rozhodnutí plánu"]
+outputs = ["doručený přehled a aktivované role", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Předání nástupci", "Záznam výsledku"]
+payload = [
+  "Přehled provozu: služby, závislosti, zálohy, dodavatelé a co udělat jako první.",
+  "Aktivace předem připravených rolí nástupce u jednotlivých služeb.",
+]
+visibility_note = "Omezené na jmenovaného nástupce. Přehled se nezveřejňuje a nenese žádná tajemství."
+story_title = "Přehled místo pátrání"
+story = "Lea sama provozuje rezervační systém pro několik malých penzionů. Do plánu sepíše, co kde běží, a kolegovi Ondrovi připraví role u hostingu i u domény. Když po nehodě leží v nemocnici a týden se neozve, přátelé potvrdí ztrátu kontaktu a po ochranné lhůtě dostane Ondra přehled a aktivované role. Rezervace běží dál a nikdo nemusí hádat, co kde je."
+
+[[cs.faq]]
+q = "Převezme plán provoz sám?"
+a = "Ne. Plán jen doručí přehled a aktivuje připravené role. O provozu dál rozhoduje nástupce, plán nic nevypíná ani nemění."
+
+[[cs.faq]]
+q = "Jsou v přehledu hesla?"
+a = "Nejsou. Přístupy dostane nástupce zvlášť a vlastními klíči. Přehled říká, co kde je, ne čím se to otevírá."
+
+[en]
+name = "Operational handover"
+title = "Operational handover: who takes over your servers and services"
+description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+what = "An operational handover tells your successor everything you leave running and how to take it over: servers, domains, backups, payments, supplier contacts. The plan delivers the prepared map and activates the roles you set up for them at each service. It switches nothing off and changes nothing itself; a person keeps deciding about operations."
+who = "A named technical successor, or their deputy. A colleague, a business partner or an outside administrator you have an agreement with."
+valid = "This effect's own rule: proven silence on working channels, attestations from friends or colleagues, the coordinators' agreement and a hold. A channel outage gives an unknown outcome and the plan waits."
+threats = "A map of operations reveals what runs where, and would help an attacker. So it goes only to the named successor and carries no password or key; access is handled separately, with the successor's own keys. An early handover would give someone power over your operations while you are merely out of signal: the hold and your signed stand-down guard against that. The roles can be removed at any time."
+permissions = [
+  "At each service: the right to give your successor a role that the plan only activates.",
+  "Your successor's verified contact and public key.",
+  "The plan needs no administrative access of its own.",
+]
+configure = [
+  "Write down what you run, where it runs and what it depends on.",
+  "Agree with your successor and prepare least-privilege roles for them at each service.",
+  "Handle server and API access separately, with their own keys.",
+  "Keep the map current; every change is a new authorized revision of the plan.",
+]
+failure = "Without enough evidence nothing is handed over. When a role cannot be activated, that is recorded. Today's version cannot retry it; a later attempt would do no harm, because activating the same role twice changes nothing."
+timing = "Your successor receives the map and the activated roles, takes over and gradually moves operations under their own care. Then they remove your access from the attached list."
+retention = "The log records the map's fingerprint, the activated roles and the time. The host does not publish the map, and it holds no secrets."
+interacts = "Usually the first step, followed by the SSH access and API token handovers. A team escalation can come earlier, so people know what is going on."
+demo = "The archive handover simulation shows the path from silence through friends' attestations and the coordinators' agreement to the hold. An operational handover would follow the same path, but the simulator does not model it yet."
+not_built = "Delivering the map and activating roles at real services do not exist yet, and the simulator does not model this connector."
+inputs = ["the map of operations", "the list of roles for your successor", "the plan's decision"]
+outputs = ["the delivered map and activated roles", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Handover to successor", "Outcome record"]
+payload = [
+  "A map of operations: services, dependencies, backups, suppliers and what to do first.",
+  "Activation of your successor's prepared roles at each service.",
+]
+visibility_note = "Restricted to the named successor. The map is never published and carries no secrets."
+story_title = "A map instead of a search"
+story = "Lea runs the booking system for a few small guesthouses on her own. In her plan she writes down what runs where and prepares roles for her colleague Ondra at the hosting and the domain registrar. When she is in hospital after an accident and silent for a week, friends attest that contact is lost, and after the hold Ondra receives the map and the activated roles. Bookings keep running, and nobody has to guess where anything is."
+
+[[en.faq]]
+q = "Does the plan take over operations itself?"
+a = "No. The plan only delivers the map and activates the prepared roles. Your successor keeps deciding; the plan switches nothing off and changes nothing."
+
+[[en.faq]]
+q = "Are passwords in the map?"
+a = "No. Your successor gets access separately, with their own keys. The map says what is where, not what opens it."

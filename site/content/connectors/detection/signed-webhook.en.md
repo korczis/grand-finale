@@ -33,6 +33,12 @@ status_label = "proposed"
 title_tag = "Checking in with a signed webhook from your own tool"
 view = "reference"
 
+[[extra.academy_links]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.article]
 characters = 5161
 checklist = ["Write down what the tool should do when it gets no connection: try once more, or give up.", 'Give it a light or a message that tells "sent" from "accepted".', "Go through your own automations and find those that could trigger it without you.", "Keep the tool's key out of the backup and out of the repository with the code.", "Find somebody who could switch the tool off if it went haywire."]
@@ -166,6 +172,61 @@ path = "en/connectors/detection/sensitivity/medium/"
 [extra.facet_links.status]
 label = "Status"
 path = "en/connectors/detection/status/proposed/"
+
+[extra.form]
+channels = true
+config_version = 1
+connector = "signed-webhook"
+plans = "gen/form/plans.json"
+proof = "signature"
+recipients = false
+rules = """
+// The answer's own signature is the whole proof, so there is no setting to get wrong.
+fn check(c) {
+    common(c)
+}
+"""
+schema = "grand-finale.binding/v1"
+settings = []
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/signed-webhook"
+
+[[extra.form.cases]]
+name = "no settings"
+refused = []
+
+[[extra.form.cases]]
+name = "one channel named twice"
+refused = ["The same channel is named twice."]
+
+[extra.form.problems]
+attester_twice = "The same verifier is named twice; one person counts once."
+channel_proof = "The channel expects another kind of proof than this connector reads."
+channel_twice = "The same channel is named twice."
+channel_unknown = "The plan has no such channel."
+channels_missing = "Choose at least one channel."
+channels_none = "This connector reads no channel of the plan."
+channels_outbound = "This connector only sends; it has no channels."
+config_version = "The configuration is for another version of the connector. Fill it in again."
+no_connector = "There is no such connector."
+other_connector = "The configuration belongs to another connector."
+other_revision = "The configuration was approved for another revision of the plan."
+plan_invalid = "The plan is not valid."
+prefix_blank = "The words before the message are only spaces. Leave it empty, or write words."
+prefix_long = "The words before the message are longer than 40 characters and would hide the message itself."
+recipient_unknown = "The plan has no such recipient."
+recipients_inbound = "This connector only reads answers; it has no recipients."
+recipients_missing = "Choose at least one recipient."
+recipients_public = "This connector publishes to everyone; it has no recipients."
+required = "This has to be filled in."
+rules_failed = "The connector's rules could not judge the configuration, so they refused it."
+same_reference = "Two settings name the same secret; each needs its own."
+schema = "The file has another format than the connector expects."
+secret_ref = "Write a name in the secret store: letters, digits, dots, hyphens and underscores."
+setting_long = "The text is longer than 200 characters."
+setting_unknown = "The connector has no such setting."
+shared_address = "Two recipients have the same address, so one person would get both messages."
+source_name = "A source's name is lower-case letters, digits, dots and hyphens."
+too_many = "More than 64 items are chosen."
 
 [[extra.other_family]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."

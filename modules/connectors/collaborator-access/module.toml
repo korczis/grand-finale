@@ -1,0 +1,102 @@
+# Collaborator access: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "collaborator-access"
+family = "release"
+group = "code"
+role = "controlled-access"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["self-hosters", "maintainers-founders"]
+related = ["repository-succession", "infrastructure-runbook", "source-archive", "domain-dns-handover"]
+demo = "cautious-policy"
+slug_cs = "pristup-spolupracovnika"
+slug_en = "collaborator-access-grant"
+
+[cs]
+name = "Přístup spolupracovníka"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."
+what = "Plán pozve vybraného člověka jako spolupracovníka do zvolených repozitářů nebo do týmu v organizaci, s nejmenší rolí, která na údržbu stačí. Vlastnictví zůstává tobě, takže když se vrátíš, přístup jednoduše odebereš. Je to mírnější krok než převod a hodí se jako první."
+who = "Jeden nebo několik lidí, které jsi určil předem: spoluautor, kolega z redakce, správce, který zná tvé servery. Nikdo jiný přístup nedostane a viditelnost repozitářů se nemění."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Protože jde přístup vrátit, můžeš pro něj zvolit mírnější podmínky než pro převod nebo zveřejnění."
+threats = "Přístup jde odebrat, ale co si spolupracovník mezitím naklonoval nebo stáhl, zůstane mu. Příliš široká role (správce místo údržbáře) mu dovolí repozitář smazat, převést nebo zveřejnit, proto vybírej nejmenší roli. Podvržený účet by přístup dostal místo pravého člověka, proto účet ověř předem přímo s ním. Kdo ukradne token plánu, může zvát lidi i mimo plán; token má mít rozsah jen na pozvánky ve vybraných repozitářích."
+permissions = [
+  "Právo zvát spolupracovníky ve vybraných repozitářích nebo spravovat členy jednoho týmu.",
+  "Spolupracovník má vlastní účet na forge a pozvánku musí sám přijmout.",
+  "Token je zašifrovaný pro hostitele plánu a nikdy neleží v repozitáři.",
+]
+configure = [
+  "Vyber repozitáře nebo tým a pro každého člověka nejmenší roli, která stačí.",
+  "Ověř účet spolupracovníka přímo s ním.",
+  "Řekni mu předem, že pozvánka může přijít, a jak dlouho podle forge platí.",
+  "Zvaž, jestli přístup nemá v plánu sám vypršet, když se znovu ozveš.",
+  "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu.",
+]
+failure = "Když forge pozvánku odmítne (účet neexistuje, organizace pravidlem zakazuje externí spolupracovníky, došla místa v plánu), plán zapíše odmítnutí s důvodem a nic neobchází. Když spolupracovník pozvánku nepřijme včas, vyprší podle pravidel forge a plán ji sám neopakuje."
+timing = "Po přijetí pozvánky má spolupracovník přístup, dokud ho někdo s právem neodebere. Když se vrátíš, odebereš ho jedním krokem; plán to zaznamená jako tvoje rozhodnutí, ne jako chybu."
+retention = "Do neměnného deníku efektů se zapíše, komu, do kterých repozitářů, s jakou rolí, kdy a na základě kterých důkazů. Každý efekt se zapíše jen jednou."
+interacts = "Často je to první krok před převodem repozitáře nástupci a jde spolu s provozní příručkou infrastruktury, aby spolupracovník věděl, co dělat. Tajemství k serverům se předávají zvlášť, šifrovaně, ne přes repozitář."
+demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Samotnou pozvánku simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace pozvánku nemodeluje a skutečný nosič pro forge neexistuje, takže nikdo přístup nedostane."
+inputs = ["schválený plán s pravidlem pro tento efekt", "repozitáře nebo tým, ověřený účet a role"]
+outputs = ["pozvánka u forge s danou rolí", "záznam v deníku efektů s odpovědí forge"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace přístupu", "Pozvánka a přijetí", "Záznam výsledku"]
+payload = ["role spolupracovníka ve vybraných repozitářích nebo členství v týmu", "pozvánka, kterou musí přijmout"]
+visibility_note = "Jen pozvaný člověk a ti, kdo přístup měli už předtím. Repozitáře zůstávají stejně viditelné jako dřív."
+story_title = "Klíče od redakčního kódu"
+story = "Lea udržuje nástroje, kterými redakce zpracovává uniklé dokumenty, a je na ně sama. Do plánu zapíše kolegu Ondru s rolí údržbáře, ne správce, aby nemohl nic smazat ani zveřejnit. Když odjede na tři týdny bez signálu, plán po potvrzení přátel Ondru pozve. Po návratu Lea pozvánku jedním klikem zruší a v deníku vidí, kdy a proč přišla."
+
+[[cs.faq]]
+q = "Můžu přístup po návratu vzít zpět?"
+a = "Ano, odebereš ho jako jakéhokoli jiného spolupracovníka. Co si mezitím stáhl, mu ale zůstane, proto mu dej přístup jen tam, kde mu to nevadí."
+
+[[cs.faq]]
+q = "Jakou roli zvolit?"
+a = "Nejmenší, která stačí na údržbu: zápis do repozitáře, ne správu. Správce může repozitář smazat, převést nebo zveřejnit, a to by měly být samostatné efekty s přísnějšími podmínkami."
+
+[en]
+name = "Collaborator access"
+title = "Repository access for a trusted collaborator"
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
+what = "The plan invites a chosen person as a collaborator on selected repositories or into a team in your organisation, with the smallest role that is enough for maintenance. Ownership stays with you, so when you come back you simply remove the access. It is a gentler step than a transfer and makes a good first one."
+who = "One or a few people you named in advance: a co-author, a newsroom colleague, an administrator who knows your servers. Nobody else gets access, and the repositories' visibility does not change."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Since access can be taken back, you may give it milder conditions than a transfer or a publication."
+threats = "Access can be revoked, but whatever the collaborator cloned or downloaded meanwhile stays with them. Too broad a role (admin instead of maintainer) lets them delete, transfer or publish a repository, so choose the smallest role. A forged account would get access instead of the real person, so verify the account with them directly beforehand. Someone who steals the plan's token could invite people outside the plan; the token is scoped to invitations on the chosen repositories only."
+permissions = [
+  "The right to invite collaborators on the chosen repositories or to manage the members of one team.",
+  "The collaborator has their own forge account and accepts the invitation themselves.",
+  "The token is encrypted for the plan's host and never sits in a repository.",
+]
+configure = [
+  "Pick the repositories or team, and for each person the smallest role that is enough.",
+  "Verify the collaborator's account with them directly.",
+  "Tell them in advance that an invitation may come, and how long the forge keeps it open.",
+  "Consider whether the access should expire on its own once you check in again.",
+  "Try the cautious policy in the simulation, which picks the safer route when things are unclear.",
+]
+failure = "When the forge refuses the invitation (the account does not exist, an organisation rule forbids outside collaborators, the plan's seats are used up), the plan records the refusal with its reason and works around nothing. When the collaborator does not accept in time, the invitation expires under the forge's rules and the plan does not repeat it on its own."
+timing = "Once the invitation is accepted, the collaborator has access until someone with the right removes it. When you come back, you remove it in one step; the plan records that as your decision, not as an error."
+retention = "The append-only effect log records to whom, on which repositories, with which role, when and on which evidence. Each effect is recorded once."
+interacts = "Often the first step before transferring a repository to a successor, and paired with the infrastructure runbook so the collaborator knows what to do. Server secrets travel separately and encrypted, never through the repository."
+demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The simulator does not model the invitation itself yet."
+not_built = "This connector is only proposed: the simulator does not model the invitation and no real forge carrier exists, so nobody is given access."
+inputs = ["an authorized plan with a rule for this effect", "repositories or team, a verified account and a role"]
+outputs = ["an invitation on the forge with the given role", "an entry in the effect log with the forge's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Access authorization", "Invitation and acceptance", "Outcome record"]
+payload = ["a collaborator role on the chosen repositories, or team membership", "an invitation they have to accept"]
+visibility_note = "Only the invited person and those who already had access. The repositories stay exactly as visible as before."
+story_title = "The keys to the newsroom's code"
+story = "Lea maintains the tools her newsroom uses to process leaked documents, and she is the only one who does. She names her colleague Ondra in the plan with a maintainer role, not admin, so he can neither delete nor publish anything. When she spends three weeks out of signal, the plan invites Ondra once her friends have attested. Back home, Lea removes the access in one click and sees in the log when and why it was granted."
+
+[[en.faq]]
+q = "Can I take the access back when I return?"
+a = "Yes, you remove it like any other collaborator's. Whatever they downloaded in the meantime stays with them, though, so only give access where that is acceptable."
+
+[[en.faq]]
+q = "Which role should I choose?"
+a = "The smallest that is enough for maintenance: write access, not administration. An admin can delete, transfer or publish a repository, and those should be separate effects with stricter conditions."

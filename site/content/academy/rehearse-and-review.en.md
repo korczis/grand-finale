@@ -294,6 +294,20 @@ minutes = 6
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
+[[extra.lessons]]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+minutes = 5
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
+[extra.next]
+description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
+id = "connect-a-service"
+minutes = 5
+path = "en/academy/connect-a-service/"
+title = "Connect a service and keep the secret at home"
+
 [extra.previous]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
 id = "recipient-and-control"

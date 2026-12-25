@@ -41,6 +41,12 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.academy_links]]
+description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
+id = "connect-a-service"
+path = "akademie/pripoj-sluzbu/"
+title = "Připoj službu a tajemství nech doma"
+
 [[extra.also]]
 description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
@@ -49,7 +55,7 @@ sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [extra.article]
-characters = 7798
+characters = 7907
 checklist = ["Pusť si simulaci s vypnutými servery a u každého kroku si řekni, jestli bys rozhodl stejně.", "Sepiš, co mají tvoje servery společné: proud, poskytovatele, účet, zálohu klíčů i noc, kdy se aktualizují.", "Zeptej se jednoho správce mimo firmu, jestli by u sebe jednou nechal běžet třetí server.", "Zkus vlastní pravidlo hlavně na případech, kdy má všechno zůstat stát.", "Poznamenej si, co na tvých strojích skončí samo, když se o ně delší dobu nikdo nepostará.", "Nastav nouzový přístup k heslům. Na žádný plán kvůli tomu čekat nemusíš."]
 minutes = 7
 outside = ["https://bitwarden.com/help/emergency-access/", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
@@ -70,6 +76,10 @@ title = "Vlastní pravidla plánu"
 [[extra.article.links]]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.article.links]]
+path = "funkce/nastaveni-sluzeb/"
+title = "Nastavení služeb"
 
 [[extra.article.links]]
 path = "funkce/vizualni-editor/"
@@ -170,7 +180,7 @@ Vzorový plán má tři servery a chce souhlas dvou. Ztrátu jednoho tedy snese,
 - **Klíče.** Každý server podepisuje svým. Když všechny leží v jedné záloze, stačí ukrást tu zálohu.
 - **Aktualizace.** Nikdy všechny tutéž noc. Společná chyba by je položila najednou.
 
-Druhá půlka nastavení jsou [vlastní pravidla](/funkce/rhai-politiky/). Můžeš jimi měnit, kdy se plán zeptá přátel a jak dlouho na ně počká. Platí ale, že [pravidlo navrhuje a plán hlídá meze](/pravidla/politika-navrhuje/). Ve vzoru smí čekání trvat od 1 dne do 7 dnů. Počet podpisů jde jen zvýšit. Pravidlo nevidí hodiny, síť ani soubory, a když selže, plán se zastaví.
+Druhá půlka nastavení jsou [vlastní pravidla](/funkce/rhai-politiky/). Můžeš jimi měnit, kdy se plán zeptá přátel a jak dlouho na ně počká. Platí ale, že [pravidlo navrhuje a plán hlídá meze](/pravidla/politika-navrhuje/). Ve vzoru smí čekání trvat od 1 dne do 7 dnů. Počet podpisů jde jen zvýšit. Pravidlo nevidí hodiny, síť ani soubory, a když selže, plán se zastaví. A když chceš plán napojit na skutečnou službu, její [nastavení](/funkce/nastaveni-sluzeb/) si předem vyplníš a zkontroluješ ve formuláři.
 
 Text plánu si přečteš celý a upravíš ho i v [editoru](/funkce/vizualni-editor/). Je to formulář, nic v něm nenakreslíš. Každá změna obsahu zruší podpis, takže upravený plán čeká, až ho znovu schválíš."""
 id = "article-setup"
@@ -791,6 +801,13 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.features]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+id = "connector-settings"
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+title = "Nastavení služeb"
+
 [[extra.guide]]
 key = "people"
 title = "Lidé a role"
@@ -828,6 +845,11 @@ title = "Editor plánu"
 path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
+
+[[extra.limits]]
+path = "funkce/nastaveni-sluzeb/"
+text = "Heslo ani klíč se do formuláře nepíše, jen jeho název. Správné nastavení nedokazuje, že služba opravdu odpovídá; konektory jsou zatím ověřené jen proti emulátorům."
+title = "Nastavení služeb"
 
 [extra.masthead]
 first = true

@@ -1,0 +1,93 @@
+# Independent witness: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "independent-witness"
+family = "detection"
+group = "people"
+role = "attestation"
+simulated_by = ["evidence.attestation"]
+sensitivity = "high"
+use_cases = ["archive-handover", "cautious-policy"]
+audiences = ["whistleblowers", "journalists", "digital-legacy"]
+related = ["trusted-friend-attestation", "emergency-contact", "legal-document-verification"]
+demo = "archive-handover"
+slug_cs = "nezavisly-svedek"
+slug_en = "independent-witness"
+
+[cs]
+name = "Nezávislý svědek"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
+what = "Nezávislý svědek je člověk, kterého jsi vybral právě proto, že z plánu nic nemá: starý kolega, advokát, kterému věříš, přítel z jiného města. Plán se ho zeptá stejně jako ostatních, jestli tě zastihl. Pravidlo plánu může vyžadovat, aby mezi shodnými hlasy byl aspoň jeden nezávislý, než se pohne k citlivým účinkům."
+who = "Pro oznamovatele, novináře a každého, jehož plán by mohl někomu prospět nebo uškodit. Tam, kde by obdarovaní mohli mít zájem tvé ticho uspěchat, nebo naopak zamést pod koberec."
+valid = "Platí jen odpověď podepsaná klíčem svědka zaregistrovaného předem a označeného jako nezávislý, vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas přijetí na hostiteli. Nezávislost jsi určil ty při sestavení plánu; plán ji sám neověřuje."
+threats = "Svědka lze přemluvit, podplatit nebo mu ukrást klíč; jeho hlas je proto jeden z několika, ne rozhodující. Pokud se svědek a obdarovaní znají, nezávislost slábne: vyber někoho opravdu stranou. Ani podpis nezávislého svědka není povolení; účinky povoluje jen pravidlo plánu s ochrannou lhůtou, během níž vyhrává tvé podepsané odvolání."
+permissions = [
+  "Veřejný klíč svědka zaregistrovaný v plánu s označením nezávislý.",
+  "Souhlas svědka, že bude na výzvy odpovídat.",
+  "Kanál, kterým k němu výzva dojde.",
+]
+configure = [
+  "Vyber někoho, kdo z plánu nic nezíská a obdarované nezná.",
+  "Zaregistruj jeho veřejný klíč a označ ho jako nezávislého.",
+  "Rozhodni, pro které účinky plán vyžaduje aspoň jeden nezávislý hlas.",
+  "Vyzkoušej v simulaci předání archivu se shodou přátel a svědka.",
+]
+failure = "Když svědek neodpoví, podmínka nezávislého hlasu zůstane nesplněná a plán čeká. Ticho svědka nic neznamená."
+timing = "Svědek dostane výzvu ve stejné vlně jako přátelé a má stejnou lhůtu. Počítá se čas přijetí na hostiteli."
+retention = "Hostitel zapíše podpis svědka, výsledek ověření, čas přijetí a to, že šlo o nezávislý hlas, do neměnného deníku."
+interacts = "Patří do stejného prahu jako potvrzení od přátel, jen s vlastní rolí. Pro zveřejnění, které nelze vzít zpět, ho plán může vyžadovat vždy."
+demo = "Simulace předání archivu ukáže celou cestu: ticho, potvrzení přátel, dosažený práh, ochrannou lhůtu a teprve potom simulované doručení."
+not_built = "Simulace zatím nerozlišuje nezávislý hlas od ostatních; svědek v ní podepisuje jako další registrovaný přítel. Skutečné doručování výzev neexistuje."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsaná odpověď svědka"]
+outputs = ["nezávislý hlas započítaný do prahu, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Nezávislý svědek", "Jeho kanál", "Ověření podpisu", "Kontrola výzvy a nezávislosti", "Pravidlo plánu"]
+story_title = "Lea stojí stranou"
+story = "Ondra připravuje archiv dokumentů o praktikách svého bývalého zaměstnavatele. Do plánu zapíše tři přátele a Leu, bývalou spolužačku z jiného města, která nikoho z nich nezná. Když se Ondra půl roku neozve, dva přátelé podepíšou, že ho nezastihli, ale plán čeká. Teprve až to samé podepíše i Lea, práh je splněný a začne běžet ochranná lhůta."
+
+[[cs.faq]]
+q = "Kdo může být nezávislý svědek?"
+a = "Kdokoli, kdo z plánu nic nemá a obdarované nezná. Nemusí to být úřední osoba; důležité je, že nemá zájem na výsledku."
+
+[[cs.faq]]
+q = "Ověřuje plán, že svědek je opravdu nezávislý?"
+a = "Ne. Nezávislost určuješ ty, když plán sestavuješ. Plán jen hlídá, aby jeho hlas byl tam, kde ho pravidlo vyžaduje."
+
+[en]
+name = "Independent witness"
+title = "An independent witness with nothing to gain"
+description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+what = "An independent witness is someone you chose precisely because they gain nothing from the plan: an old colleague, a lawyer you trust, a friend in another city. The plan asks them, like the others, whether they reached you. The plan's rule can require at least one independent voice among the agreeing ones before it moves towards sensitive effects."
+who = "Whistleblowers, journalists and anyone whose plan could benefit or harm someone. Wherever beneficiaries might want to hurry your silence along, or bury it."
+valid = "Only an answer signed by the key of a witness registered beforehand and marked independent, bound to the current cycle and a fresh challenge. The host's time of receipt counts. You decided the independence when you built the plan; the plan does not check it."
+threats = "A witness can be persuaded, bribed or have their key stolen; their vote is one of several, never the deciding one. If the witness knows the beneficiaries, independence weakens: choose someone truly apart. Not even an independent witness's signature is authorization; only the plan's rule authorizes effects, with a hold during which your signed stand-down wins."
+permissions = [
+  "The witness's public key, registered in the plan and marked independent.",
+  "The witness's agreement to answer challenges.",
+  "A channel the challenge reaches them on.",
+]
+configure = [
+  "Choose someone who gains nothing from the plan and does not know the beneficiaries.",
+  "Register their public key and mark them independent.",
+  "Decide which effects require at least one independent voice.",
+  "Try the archive handover in the simulation, with friends and a witness agreeing.",
+]
+failure = "When the witness does not answer, the independent-voice condition stays unmet and the plan waits. The witness's silence means nothing."
+timing = "The witness gets the challenge in the same round as your friends and has the same deadline. The host's time of receipt counts."
+retention = "The host writes the witness's signature, the check result, the time of receipt and the fact that it was an independent voice to an append-only log."
+interacts = "It belongs to the same threshold as friend attestation, with a role of its own. For a public disclosure, which cannot be undone, the plan can always require it."
+demo = "The archive handover simulation shows the whole path: silence, friends attesting, the threshold reached, the hold, and only then the simulated delivery."
+not_built = "The simulation does not yet tell an independent voice from the others; the witness signs there as one more registered friend. Real delivery of challenges does not exist."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "the witness's signed answer"]
+outputs = ["an independent vote counted towards the threshold, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["Independent witness", "Their channel", "Signature check", "Challenge and independence check", "The plan's rule"]
+story_title = "Lea stands apart"
+story = "Ondra is preparing an archive of documents about his former employer's practices. He puts three friends in the plan, and Lea, a former classmate in another city who knows none of them. When Ondra goes quiet for half a year, two friends sign that they could not reach him, but the plan waits. Only when Lea signs the same is the threshold met, and the hold begins."
+
+[[en.faq]]
+q = "Who can be an independent witness?"
+a = "Anyone who gains nothing from the plan and does not know the beneficiaries. They need not hold any office; what matters is that they have no stake in the outcome."
+
+[[en.faq]]
+q = "Does the plan check that the witness is really independent?"
+a = "No. You decide independence when you build the plan. The plan only makes sure their vote is there wherever the rule requires it."

@@ -1,0 +1,102 @@
+# Domain and DNS handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 7
+id = "domain-dns-handover"
+family = "release"
+group = "code"
+role = "delegation"
+simulated_by = []
+sensitivity = "critical"
+visibility = "restricted"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
+audiences = ["self-hosters"]
+related = ["pages-publication", "static-website", "infrastructure-runbook", "repository-succession"]
+demo = "no-node-agreement"
+slug_cs = "predani-domeny-a-dns"
+slug_en = "domain-and-dns-handover"
+
+[cs]
+name = "Předání domény a DNS"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+description = "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
+what = "Doména je adresa tvého webu, e-mailu i služeb a když vyprší nebo ji nikdo nespravuje, všechno na ní přestane fungovat. Plán podle pravidel registrátora předá nástupci správu: nejlépe přes vlastní nástroje registrátora (přidání kontaktu nebo uživatele s rolí), u změny držitele přes jeho postup. Rozhoduje registrátor; plán neslibuje nic, co jeho pravidla nedovolí."
+who = "Jeden nástupce, kterého jsi jmenoval, s ověřeným účtem u registrátora nebo u poskytovatele DNS. Nikdo jiný správu nedostane; doména dál funguje pro všechny, kdo ji používají."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Kdo ovládá doménu, ovládá i e-mail a obnovu hesel ke všemu ostatnímu, proto si pro tento efekt nastav přísné podmínky."
+threats = "Kdo získá doménu, může přesměrovat e-mail a obnovit si hesla k tvým dalším účtům; je to jeden z nejcitlivějších efektů. Změna držitele je v důsledku nevratná: zpátky ji může vrátit jen nový držitel. Autorizační kód pro převod je tajemství a cestuje jen zašifrovaný pro nástupce, nikdy v e-mailu nebo na stránce. Registrátoři často po změně na čas zakazují další převod a mohou vyžadovat potvrzení od obou stran. Doména může vypršet dřív, než plán rozhodne, proto plať napřed a nastav automatické prodloužení."
+permissions = [
+  "Účet u registrátora s právem přidat kontakt nebo uživatele, případně zahájit změnu držitele.",
+  "Přístup ke správě DNS u poskytovatele, kde zóna běží, s co nejužší rolí.",
+  "Autorizační kód nebo jiné tajemství je zašifrované jen pro nástupce, nikdy ne pro veřejnost.",
+]
+configure = [
+  "Sepiš domény, u koho jsou registrované a kde běží jejich DNS.",
+  "Zjisti, co registrátor nabízí: přidání uživatele, změnu kontaktu, změnu držitele a jejich lhůty.",
+  "Zaplať doménu na delší dobu dopředu a zapni automatické prodloužení.",
+  "Ověř účet nástupce u registrátora přímo s ním.",
+  "Nastav pro tento efekt přísné podmínky a vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
+]
+failure = "Když registrátor změnu odmítne nebo vyžaduje potvrzení, které nepřijde, doména zůstává u tebe a plán zapíše výsledek s důvodem. Nic se nesnaží obejít. Když se koordinátoři neshodnou, nic se nepředá a plán počká."
+timing = "Předání trvá tak dlouho, jak stanoví registrátor, někdy i dny. Po jeho dokončení spravuje doménu nástupce a plán už nic nedělá; další prodloužení jsou na něm."
+retention = "Do neměnného deníku efektů se zapíše doména, nástupce, krok postupu registrátora, čas, důkazy a odpověď registrátora. Každý efekt se zapíše jen jednou. Autorizační kódy se do deníku nezapisují."
+interacts = "Na doméně závisí stránky na vlastní adrese, e-mail i servery, takže jde spolu s provozní příručkou infrastruktury a se zveřejněním stránek. Samotná tajemství k účtu registrátora patří do šifrovaného balíčku obnovy."
+demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo důležité právě tady: bez shody se nic nestane. Samotné předání domény simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace předání domény nemodeluje a skutečný nosič pro registrátory neexistuje, takže se nic nepředává."
+inputs = ["schválený plán s pravidlem pro tento efekt", "seznam domén, registrátor a ověřený účet nástupce", "zašifrovaný autorizační kód, pokud ho postup vyžaduje"]
+outputs = ["krok předání podle postupu registrátora", "záznam v deníku efektů s odpovědí registrátora"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace předání", "Postup registrátora", "Záznam výsledku"]
+payload = ["správa domény nebo zóny DNS předaná nástupci", "případně zahájená změna držitele podle pravidel registrátora"]
+visibility_note = "Jen nástupce a registrátor. Doména dál funguje pro všechny, ale nikdo další k její správě přístup nedostane."
+story_title = "Adresa, na které visí všechno"
+story = "Jana má rodinnou doménu, na které běží e-mail celé rodiny i web s fotkami. Při sepisování si všimne, že doména vyprší za tři měsíce a že nikdo jiný k účtu u registrátora nemá přístup. Zaplatí ji na pět let a přidá bratra Tomáše jako uživatele s rolí, kterou zatím nemůže použít. Plán mu ji zpřístupní až po kvoru, a i to jen tak, jak registrátor dovolí."
+
+[[cs.faq]]
+q = "Dostane nástupce autorizační kód e-mailem?"
+a = "Ne. Kód je tajemství a cestuje jen zašifrovaný pro nástupce. Kdo by ho zachytil, mohl by si doménu převést sám."
+
+[[cs.faq]]
+q = "Může plán převést doménu i bez souhlasu registrátora?"
+a = "Ne. Převod i změna držitele se řídí pravidly registrátora, včetně jeho potvrzení a lhůt. Plán postup jen zahájí."
+
+[en]
+name = "Domain and DNS handover"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
+what = "A domain is the address of your website, email and services, and if it expires or nobody manages it, everything on it stops. Following the registrar's rules, the plan hands management to a successor: preferably through the registrar's own tools (adding a contact or a user with a role), and for a change of registrant through its process. The registrar decides; the plan promises nothing its rules do not allow."
+who = "One successor you named, with a verified account at the registrar or the DNS provider. Nobody else gets management rights; the domain keeps working for everyone who uses it."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Whoever controls the domain controls its email and the password resets for everything else, so give this effect strict conditions."
+threats = "Whoever gets the domain can redirect email and reset passwords for your other accounts; this is one of the most sensitive effects. A change of registrant is irreversible in effect: only the new registrant can give it back. A transfer authorization code is a secret and travels only encrypted for the successor, never in an email or on a page. Registrars often lock further transfers for a while after a change and may require confirmation from both sides. The domain may expire before the plan decides, so pay ahead and turn on auto-renewal."
+permissions = [
+  "A registrar account allowed to add a contact or user, or to start a change of registrant.",
+  "Access to DNS management where the zone is hosted, with the narrowest role.",
+  "An authorization code or other secret is encrypted for the successor only, never for the public.",
+]
+configure = [
+  "List your domains, where they are registered and where their DNS is hosted.",
+  "Find out what the registrar offers: adding a user, a contact change, a registrant change, and their deadlines.",
+  "Pay for the domain well ahead and turn on auto-renewal.",
+  "Verify the successor's registrar account with them directly.",
+  "Give this effect strict conditions and check in the simulation that nothing happens without coordinator agreement.",
+]
+failure = "When the registrar refuses the change or requires a confirmation that never comes, the domain stays with you and the plan records the outcome with its reason. Nothing tries to work around it. When the coordinators do not agree, nothing is handed over and the plan waits."
+timing = "The handover takes as long as the registrar says, sometimes days. Once complete, the successor manages the domain and the plan does nothing more; renewals are up to them."
+retention = "The append-only effect log records the domain, the successor, the step of the registrar's process, the time, the evidence and the registrar's answer. Each effect is recorded once. Authorization codes are never written to the log."
+interacts = "Pages on a custom address, email and servers all depend on the domain, so it goes with the infrastructure runbook and the pages publication. The registrar account's own secrets belong in an encrypted recovery package."
+demo = "The simulation in which the coordinators do not agree shows a rule that matters most here: without agreement nothing happens. The simulator does not model the domain handover itself yet."
+not_built = "This connector is only proposed: the simulator does not model a domain handover and no real registrar carrier exists, so nothing is handed over."
+inputs = ["an authorized plan with a rule for this effect", "the domains, their registrar and the successor's verified account", "the encrypted authorization code, if the process needs one"]
+outputs = ["a handover step under the registrar's process", "an entry in the effect log with the registrar's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Handover authorization", "Registrar's process", "Outcome record"]
+payload = ["management of the domain or its DNS zone handed to the successor", "where applicable, a change of registrant started under the registrar's rules"]
+visibility_note = "Only the successor and the registrar. The domain keeps working for everyone, but nobody else gains access to manage it."
+story_title = "The address everything hangs on"
+story = "Jana holds a family domain that carries the whole family's email and a photo site. While writing it all down, she notices the domain expires in three months and that nobody else has access to the registrar account. She pays for five years and adds her brother Tomáš as a user with a role he cannot use yet. The plan makes it usable for him only after the quorum, and only in the way the registrar allows."
+
+[[en.faq]]
+q = "Does the successor get the authorization code by email?"
+a = "No. The code is a secret and travels only encrypted for the successor. Anyone who intercepted it could transfer the domain to themselves."
+
+[[en.faq]]
+q = "Can the plan transfer a domain without the registrar's consent?"
+a = "No. A transfer or a change of registrant follows the registrar's rules, including its confirmations and deadlines. The plan only starts the process."

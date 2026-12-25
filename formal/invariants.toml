@@ -1,4 +1,4 @@
-# Grand Finale invariants INV-001 .. INV-015: the Lean theorem that proves each one over the
+# Grand Finale invariants INV-001 .. INV-016: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
 # status. formal/check.py validates this file in CI (.github/workflows/lean.yml).
 #
@@ -242,3 +242,16 @@ gap = "Modelled extension: the engine has no classification, connector audience 
 cs.gap = "Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Ani jeho část v enginu, odmítnutí skutečného dokumentu ve validate.rs (real_document, unknown_document), nemá test v Rustu ani scénář."
 # documented: written and proved over the model only.
 status = "documented"
+
+[[invariant]]
+id = "INV-016"
+title = "A connector's own rules can only refuse"
+cs.title = "Vlastní pravidla konektoru umějí jen odmítat"
+theorem = "GrandFinale.inv016_connector_rules_only_refuse"
+rust_tests = [
+  "every_case_of_every_module_is_judged_as_it_says",
+]
+scenarios = []
+scenarios_note = "A scenario replays a plan; connector settings are judged before a plan runs."
+# simulated: the rules judge settings; every adapter is verified against an emulator only.
+status = "simulated"

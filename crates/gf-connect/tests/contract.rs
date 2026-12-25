@@ -21,12 +21,14 @@ const SETTINGS: &[Field] = &[
         name: "token",
         required: true,
         secret: true,
+        list: false,
         about: "a credential",
     },
     Field {
         name: "region",
         required: false,
         secret: false,
+        list: false,
         about: "where",
     },
 ];

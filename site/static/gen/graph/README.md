@@ -151,6 +151,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [evening-walk.en.json](evening-walk.en.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
 | [family-legacy.cs.json](family-legacy.cs.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [family-legacy.en.json](family-legacy.en.json) | Synthetic family legacy: the family archive goes to the brother alone |
+| [feature-connector-settings.cs.json](feature-connector-settings.cs.json) | — |
+| [feature-connector-settings.en.json](feature-connector-settings.en.json) | — |
 | [feature-encrypted-bundle.cs.json](feature-encrypted-bundle.cs.json) | — |
 | [feature-encrypted-bundle.en.json](feature-encrypted-bundle.en.json) | — |
 | [feature-escalation-grace.cs.json](feature-escalation-grace.cs.json) | — |

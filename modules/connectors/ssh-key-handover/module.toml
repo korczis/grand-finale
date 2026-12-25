@@ -1,0 +1,106 @@
+# SSH access handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 3
+id = "ssh-key-handover"
+family = "release"
+group = "secrets"
+role = "delegation"
+simulated_by = []
+sensitivity = "critical"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+audiences = ["self-hosters"]
+related = ["api-token-handover", "operational-handover", "recovery-procedure"]
+demo = "contact-outage"
+slug_cs = "predani-ssh-pristupu"
+slug_en = "ssh-key-handover"
+
+[cs]
+name = "Předání SSH přístupu"
+title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+description = "Na tvé servery se dostane nástupce vlastním klíčem: plán přidá jeho veřejný klíč, tvůj soukromý klíč nikam neputuje. Po převzetí se tvůj klíč odebere."
+what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč máš zaregistrovaný předem a po rozhodnutí plánu se přidá mezi povolené. Tvůj soukromý klíč zůstává jen u tebe."
+who = "Správce nebo kolega, kterého jmenuješ a jehož veřejný klíč jsi s ním ověřil osobně. Případně dva lidé, z nichž každý má vlastní klíč."
+valid = "Spustí ho jen pravidlo tohoto efektu: ticho na prokazatelně funkčních kanálech, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a ten plán pozastaví."
+threats = "Kdo zná tvůj soukromý klíč, je pro server tebou; proto se nepředává a nástupce dostane vlastní. Podvržený veřejný klíč by otevřel servery cizímu člověku, a proto ho ověř s nástupcem osobně. Přístup nástupce má mít jen ta práva, která potřebuje. Kdyby přece jen musel jít tvůj klíč, šifruje se pro nástupce na tvém zařízení a po předání se na všech serverech odebere a nahradí."
+permissions = [
+  "Ověřený veřejný klíč nástupce, zaregistrovaný v plánu.",
+  "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.",
+  "Žádný soukromý klíč v plánu, v repozitáři ani na webu.",
+]
+configure = [
+  "Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.",
+  "Ověř s nástupcem otisk jeho veřejného klíče a zaregistruj ho v plánu.",
+  "Připrav na serverech účet nebo záznam, který plán jen aktivuje.",
+  "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí.",
+]
+failure = "Když server není dosažitelný, aktivace se zapíše jako nedokončená. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože přidání téhož klíče podruhé nic nezmění. Bez dostatečných důkazů se nic nepřidá."
+timing = "Nástupce se přihlásí svým klíčem a převezme správu podle provozního předání. Pak tvůj klíč ze serverů odebere, takže přístup zůstane jen jemu a dalším, které sám určí."
+retention = "Deník zapíše otisk přidaného veřejného klíče, servery a čas. Soukromé klíče nikdo neukládá."
+interacts = "Bývá součástí provozního předání a postupu obnovy. Tokeny k API se předávají zvlášť, každý pod vlastním pravidlem."
+demo = "Simulace výpadku kontaktu ukáže, že ticho na kanálu, o kterém není prokázáno, že funguje, skončí stavem neznámo a žádný přístup se nepřidá."
+not_built = "Skutečné přidávání klíčů na servery zatím neexistuje a simulace tento kanál nemodeluje. Ukázka nikdy nežádá žádný klíč."
+inputs = ["ověřený veřejný klíč nástupce", "seznam serverů a práv", "rozhodnutí plánu"]
+outputs = ["aktivovaný přístup nástupce", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Aktivace klíče nástupce", "Záznam výsledku"]
+payload = [
+  "Přístup na vyjmenované servery pro veřejný klíč nástupce.",
+  "Pokyny, které servery převzít a kdy odebrat tvůj klíč.",
+]
+visibility_note = "Omezené na nástupce a vyjmenované servery. Žádný klíč ani adresa serveru se nezveřejňuje."
+story_title = "Server se otevře jinému klíči"
+story = "Ondra sám drží servery malé redakce. Do plánu zaregistruje veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán to nepozná, ale okno je delší než víkend a nic se nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
+
+[[cs.faq]]
+q = "Musí nástupce znát můj soukromý klíč?"
+a = "Ne. Dostane přístup svým vlastním klíčem. Tvůj soukromý klíč nikdy neopustí tvé zařízení, a když nástupce převezme správu, tvůj klíč ze serverů odebere."
+
+[[cs.faq]]
+q = "Co když nástupce svůj klíč ztratí?"
+a = "Do plánu můžeš zaregistrovat dva nástupce s vlastními klíči. Nový klíč vyžaduje novou schválenou revizi plánu; přes web se nepřidává."
+
+[en]
+name = "SSH access handover"
+title = "SSH access to your servers without sharing your key"
+description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
+what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you."
+who = "An administrator or colleague you name, whose public key you checked with them in person. Or two people, each with a key of their own."
+valid = "Only this effect's own rule starts it: silence on channels proven to be working, friends' attestations, the coordinators' agreement and a hold. A channel outage gives an unknown outcome, and unknown pauses the plan."
+threats = "Whoever knows your private key is you, as far as a server can tell; so it is not handed over and your successor gets their own. A forged public key would open your servers to a stranger, so check it with your successor in person. Their access should carry only the rights they need. If your own key must go after all, it is encrypted for your successor on your device, then removed and replaced on every server after the handover."
+permissions = [
+  "Your successor's verified public key, registered in the plan.",
+  "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.",
+  "No private key in the plan, the repository or on the web.",
+]
+configure = [
+  "List the servers your successor will take over and the rights they will need there.",
+  "Check the fingerprint of their public key with them and register it in the plan.",
+  "Prepare an account or entry on the servers that the plan only activates.",
+  "In the channel outage simulation, confirm that silence on a broken channel starts nothing.",
+]
+failure = "When a server cannot be reached, the activation is recorded as unfinished. Today's version cannot retry it; a later attempt would do no harm, because adding the same key twice changes nothing. Without enough evidence nothing is added."
+timing = "Your successor signs in with their key and takes over following the operational handover. Then they remove your key from the servers, so access stays with them and whoever they choose."
+retention = "The log records the added public key's fingerprint, the servers and the time. Nobody stores a private key."
+interacts = "Usually part of an operational handover and a recovery procedure. API tokens are handed over separately, each under its own rule."
+demo = "The contact outage simulation shows that silence on a channel not proven to be working ends as unknown and no access is added."
+not_built = "Adding keys to real servers does not exist yet, and the simulator does not model this connector. The demo never asks for any key."
+inputs = ["your successor's verified public key", "the list of servers and rights", "the plan's decision"]
+outputs = ["your successor's activated access", "an entry in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Successor key activated", "Outcome record"]
+payload = [
+  "Access to the listed servers for your successor's public key.",
+  "Instructions on which servers to take over and when to remove your key.",
+]
+visibility_note = "Restricted to your successor and the listed servers. No key and no server address is published."
+story_title = "A server opens to another key"
+story = "Ondra runs a small newsroom's servers on his own. He registers his colleague Eva's public key in the plan, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan cannot tell, but the window is longer than a weekend and nothing starts. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
+
+[[en.faq]]
+q = "Does my successor need my private key?"
+a = "No. They get access with their own key. Your private key never leaves your device, and once your successor takes over, they remove your key from the servers."
+
+[[en.faq]]
+q = "What if my successor loses their key?"
+a = "You can register two successors, each with their own key. A new key needs a new authorized revision of the plan; it is never added through a web page."

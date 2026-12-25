@@ -1,4 +1,4 @@
-# The formal model: build the Lean 4 proofs of INV-001 to INV-015, audit their axioms and validate
+# The formal model: build the Lean 4 proofs of INV-001 to INV-016, audit their axioms and validate
 # formal/invariants.toml. The Lean toolchain comes from formal/GrandFinale/lean-toolchain (elan
 # reads it), so CI and local builds use one pin. A pull request runs it only when formal/ or this
 # file changes; on main the Pages workflow calls it before every deploy (I0059).

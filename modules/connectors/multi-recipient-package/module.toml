@@ -1,0 +1,107 @@
+# Multi-recipient package: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "multi-recipient-package"
+family = "release"
+group = "continuity"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+adapter = "action.encrypted_bundle"
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+audiences = ["whistleblowers"]
+related = ["recovery-package", "encrypted-archive", "personal-letters"]
+demo = "archive-handover"
+slug_cs = "balicek-pro-vice-prijemcu"
+slug_en = "multi-recipient-package"
+
+[cs]
+name = "Balíček pro více příjemců"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
+what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou a celý balíček dostanou všichni příjemci, každý v něm ale otevře jen svou část."
+who = "Několik jmenovaných lidí, každý s vlastním klíčem: rodina, společník, právník, editor. Každý dostane jen to, co je určené jemu."
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Pravidlo platí pro všechny části stejně; citlivější obsah patří do vlastního plánu."
+threats = "Doručená část se nedá vzít zpět: co příjemce přečetl, ví. Proto se každá část šifruje jen pro svého příjemce a nikdo, ani provozovatel plánu, nevidí cizí část. Únik jednoho příjemcova klíče otevře jen jeho část. Pokud balíček obsahuje přístupové údaje, po předání se mění. Na webovou stránku nic z balíčku nepatří."
+permissions = [
+  "Veřejný klíč každého příjemce, ověřený osobně.",
+  "Tvé zařízení, na kterém části sestavíš a zašifruješ.",
+  "Hostitel plánu drží jen šifrované části a jejich otisky.",
+]
+configure = [
+  "Rozmysli, kdo má dostat co, a ke každé části urči příjemce.",
+  "Ověř s každým příjemcem jeho veřejný klíč.",
+  "Zašifruj každou část zvlášť na svém zařízení a do plánu ulož jen výsledky.",
+  "Citlivější části dej do vlastního plánu s přísnějším pravidlem a vyzkoušej si v simulaci celou cestu.",
+]
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nedoručí. Selhané doručení dnešní verze neopakuje, proto kontakty příjemců občas ověř."
+timing = "Každý příjemce dostane svou šifrovanou část a otevře ji svým klíčem. O ostatních částech ví jen to, co jsi mu sám napsal; pokud jeho část obsahovala přístupy, změní je."
+retention = "Deník zapíše otisk každé části, jejího příjemce a čas doručení. Obsah částí hostitel nikdy nevidí."
+interacts = "Sdružuje osobní dopisy, šifrované archivy a balíček pro obnovu pod jedno rozhodnutí s odděleným doručením. Zveřejnění k němu nepatří; to má vlastní, nezávislé podmínky."
+demo = "Simulace předání archivu ukáže celou cestu: ticho, potvrzení přátel, shodu koordinátorů, ochrannou lhůtu a (simulované) doručení syntetických dokumentů jmenovaným příjemcům."
+not_built = "Simulace doručuje syntetické dokumenty jmenovaným příjemcům, ale skutečné šifrování po částech na tvém zařízení ani doručení zatím neexistují: nosič šifrovaných balíčků je jen plánovaný."
+inputs = ["šifrované části, každá pro svého příjemce", "rozhodnutí plánu"]
+outputs = ["(simulovaně) doručené části", "záznam o každém doručení v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení po částech", "Záznam výsledku"]
+payload = [
+  "Oddělené šifrované části: dopisy, dokumenty, pokyny k provozu nebo přístupy, každá pro jiného příjemce.",
+  "Ke každé části krátká poznámka, co s ní dělat.",
+]
+visibility_note = "Každý příjemce vidí jen svou část. Nic se nezveřejňuje a veřejný web ani ukázka žádnou část nedrží."
+story_title = "Každému jeho obálku"
+story = "Tomáš chce, aby po něm dcera Lea dostala dopisy a fotky, společník Ondra pokyny k firmě a právnička Eva dokumenty. Do plánu proto připraví tři části, každou zašifrovanou jen pro jednoho z nich. Když se po pádu v horách měsíc neozve a přátelé i koordinátoři se shodnou, každý po ochranné lhůtě dostane balíček a otevře v něm svou část. Ondra nečte dopisy pro Leu a Lea nevidí firemní pokyny."
+
+[[cs.faq]]
+q = "Uvidí příjemci, co dostali ostatní?"
+a = "Ne. Každá část je zašifrovaná jen pro svého příjemce. Pokud chceš, aby o sobě věděli, napiš to do jejich částí sám."
+
+[[cs.faq]]
+q = "Můžou mít části různá pravidla?"
+a = "Zatím ne v jednom plánu. Jeden cyklus provede nejvýš jeden účinek, takže citlivější část s více potvrzeními a delší lhůtou dnes potřebuje samostatný plán."
+
+[en]
+name = "Multi-recipient package"
+title = "An encrypted package with a separate part for each recipient"
+description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
+what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once and every recipient gets the whole package, but each can open only their own part in it."
+who = "Several named people, each with their own key: family, a business partner, a lawyer, an editor. Each gets only what is meant for them."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. The rule is the same for every part; more sensitive content belongs in a plan of its own."
+threats = "A delivered part cannot be taken back: what a recipient has read, they know. So each part is encrypted for its recipient alone, and nobody, not even whoever runs the plan, sees another's part. A leak of one recipient's key opens only their part. If the package holds access details, they are changed after the handover. Nothing from the package belongs on a web page."
+permissions = [
+  "Each recipient's public key, checked in person.",
+  "Your own device, where you put the parts together and encrypt them.",
+  "The plan's host holds only the encrypted parts and their fingerprints.",
+]
+configure = [
+  "Decide who should get what, and name a recipient for each part.",
+  "Check each recipient's public key with them.",
+  "Encrypt each part separately on your own device and store only the results in the plan.",
+  "Put the more sensitive parts in a plan of their own with a stricter rule, and walk the whole path in the simulation.",
+]
+failure = "Without enough evidence or the coordinators' agreement nothing is delivered. Today's version does not retry a failed delivery, so check the recipients' contacts from time to time."
+timing = "Each recipient receives their encrypted part and opens it with their key. About the other parts they know only what you wrote them yourself; if their part held access details, they change them."
+retention = "The log records each part's fingerprint, its recipient and the delivery time. The host never sees the content of any part."
+interacts = "It gathers personal letters, encrypted archives and a recovery package under one decision with separate delivery. Publication does not belong here; it has its own, independent conditions."
+demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the coordinators' agreement, the hold and the (simulated) release of synthetic documents to named recipients."
+not_built = "The simulation releases synthetic documents to named recipients, but real per-part encryption on your device and real delivery do not exist yet: the encrypted bundle carrier is only planned."
+inputs = ["encrypted parts, each for its own recipient", "the plan's decision"]
+outputs = ["the (simulated) delivered parts", "an entry per delivery in the effect ledger"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Delivery part by part", "Outcome record"]
+payload = [
+  "Separate encrypted parts: letters, documents, operating instructions or access, each for a different recipient.",
+  "A short note with each part on what to do with it.",
+]
+visibility_note = "Each recipient sees only their own part. Nothing is published, and neither the public site nor the demo holds any part."
+story_title = "An envelope for each"
+story = "Tomáš wants his daughter Lea to receive letters and photos, his business partner Ondra the company instructions, and his lawyer Eva the documents. So his plan holds three parts, each encrypted for one of them alone. When he is silent for a month after a fall in the mountains and his friends and the coordinators agree, each of them receives the package after the hold and opens their own part in it. Ondra does not read Lea's letters, and Lea never sees the company instructions."
+
+[[en.faq]]
+q = "Will recipients see what the others received?"
+a = "No. Each part is encrypted for its recipient alone. If you want them to know about each other, write that into their parts yourself."
+
+[[en.faq]]
+q = "Can the parts have different rules?"
+a = "Not in one plan yet. One cycle performs at most one effect, so a more sensitive part with more attestations and a longer hold needs a plan of its own today."

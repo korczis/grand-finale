@@ -1,0 +1,102 @@
+# Public evidence archive: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 5
+id = "public-evidence-archive"
+family = "release"
+group = "publication"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "critical"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = false
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+audiences = ["whistleblowers", "journalists"]
+related = ["public-document", "content-addressed-storage", "blog-post"]
+demo = "no-node-agreement"
+slug_cs = "verejny-archiv-dukazu"
+slug_en = "public-evidence-archive"
+
+[cs]
+name = "Veřejný archiv důkazů"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
+what = "Předem připravíš soubor důkazů: dokumenty, fotky, záznamy, každý s otiskem, aby si kdokoli mohl ověřit, že se nic nezměnilo. Plán ho zveřejní jen za nejpřísnějších podmínek, obvykle až když ho soukromě dostal právník nebo redakce a nezávisle potvrdí, že zveřejnění je na místě. Sám nic nevybírá ani neupravuje."
+who = "Kdokoli: novináři, vyšetřovatelé, soudy, veřejnost. Jakmile je archiv venku, nikdo neurčuje, kdo si ho stáhne."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů, uplynulé zadržení a navíc nezávislé potvrzení od někoho, kdo archiv dostal soukromě. Když se koordinátoři neshodnou, nic se nestane."
+threats = "Zveřejnění je nevratné: archiv se stáhne a zrcadlí a pozdější smazání kopie nevrátí. Nejvážnější riziko je ohrožení zdrojů a třetích lidí: jména, tváře, hlasy, poznávací značky, metadata souborů, poloha ve fotkách i jedinečné podrobnosti, které zná jen pár lidí. Někdo tě může nutit, aby archiv vyšel dřív, nebo naopak hrozit tobě či zdrojům, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním; před druhým by chránilo rozdělení klíčů mezi víc nezávislých lidí, které je zatím jen návrh. Otisky chrání před podvržením, ale ne před tím, co v souborech je."
+permissions = [
+  "Přístup k místu zveřejnění s právem nahrát jen tento archiv.",
+  "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
+  "Archiv čeká zašifrovaný a klíč k němu může být rozdělený mezi víc nezávislých lidí.",
+]
+configure = [
+  "Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.",
+  "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.",
+  "Předání právníkovi nebo redakci dej do vlastního plánu s kratším oknem; jeden cyklus dnes provede jediný účinek.",
+  "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.",
+  "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
+]
+failure = "Když archiv soubory odmítne nebo je nedostupný, důkazy zůstanou nezveřejněné a plán zapíše proč. Když přestane odpovídat během nahrávání, část důkazů už může být veřejná a plán zapíše, že výsledek nezná. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
+timing = "Archiv je veřejný hned po nahrání a jeho kopie se začnou šířit. Plán už nic dalšího nedělá."
+retention = "Do neměnného deníku efektů se zapíší otisky souborů, kde archiv vyšel, čas, důkazy, nezávislé potvrzení a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
+interacts = "Vždy až po soukromém předání téhož materiálu právníkovi nebo redakci. Krátké prohlášení k archivu nese zveřejnění dokumentu; trvalou dostupnost může doplnit obsahově adresované úložiště, které už nejde smazat."
+demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tady záleží nejvíc: bez shody se nic nezveřejní. Samotné zveřejnění archivu simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace zveřejnění archivu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Nezávislé potvrzení příjemce soukromé kopie a automatické odstranění metadat také ještě nejsou postavené."
+inputs = ["schválený plán s pravidlem pro tento efekt", "očištěný archiv s otisky souborů", "nezávislé potvrzení příjemce soukromé kopie"]
+outputs = ["veřejný archiv se seznamem otisků", "záznam v deníku efektů s odpovědí místa zveřejnění"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nezávislé potvrzení", "Zveřejnění archivu", "Záznam výsledku"]
+payload = ["očištěné dokumenty, fotky a záznamy", "seznam otisků ke každému souboru a krátký popis archivu"]
+visibility_note = "Veřejné pro kohokoli. Stažené a zrcadlené kopie zůstanou navždy a smazání je nevrátí."
+story_title = "Důkazy, které nejdřív uvidí právnička"
+story = "Ondra pracoval v účtárně firmy a má kopie faktur, které ukazují, kam mizely peníze z dotací. Chce, aby ho nejdřív prošla jeho právnička Lea a aby bez jejího podepsaného souhlasu nic nevyšlo; takový souhlas zatím existuje jen jako návrh, a tak jí archiv předá sám. Lea při čtení najde v jedné tabulce jména dvou kolegyň, které s ničím neměly nic společného. Ondra je začerní, přepočítá otisky a teprve tu verzi zapíše do plánu."
+
+[[cs.faq]]
+q = "Proč nestačí, že se neozývám a přátelé to potvrdí?"
+a = "Protože zveřejnění důkazů může ohrozit lidi a nejde vzít zpět. Nezávislé potvrzení od někoho, kdo materiál zná, chrání před omylem i před tím, že by tě někdo donutil archiv vydat dřív."
+
+[[cs.faq]]
+q = "K čemu jsou otisky souborů?"
+a = "Kdokoli si může ověřit, že soubor, který stáhl, je přesně ten, který jsi připravil. Neochrání ale před tím, co v souborech je; to musíš projít ty a tvůj právník."
+
+[en]
+name = "Public evidence archive"
+title = "A public evidence archive with fingerprints, under strict rules"
+description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
+what = "You prepare a set of evidence in advance: documents, photos, recordings, each with a fingerprint so anyone can check nothing changed. The plan publishes it only under the strictest conditions, usually once a lawyer or a newsroom has received it privately and independently confirms that publication is warranted. It selects and edits nothing on its own."
+who = "Anyone: journalists, investigators, courts, the public. Once the archive is out, nobody decides who downloads it."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators, an elapsed hold, and on top an independent confirmation from someone who received the archive privately. When the coordinators do not agree, nothing happens."
+threats = "Publishing is irreversible: the archive gets downloaded and mirrored, and deleting it later does not recall the copies. The gravest risk is endangering sources and third parties: names, faces, voices, number plates, file metadata, locations in photos, and unique details only a few people know. Someone may force you to publish early, or threaten you or your sources so it never comes out; independent conditions and a signed stand-down during the hold guard against the first; against the second, keys split among several independent people would help, and that is only a design so far. Fingerprints protect against forgery, not against what the files contain."
+permissions = [
+  "Access to the publishing place allowed to upload this archive only.",
+  "The credential is encrypted for the plan's host and never sits on a public page.",
+  "The archive waits encrypted, and its key can be split among several independent people.",
+]
+configure = [
+  "Keep only what the matter needs, and compute a fingerprint for every file.",
+  "Strip metadata, blur faces and remove names and details that would identify sources.",
+  "Put the handover to a lawyer or a newsroom in a plan of its own with a shorter window; one cycle carries out a single effect today.",
+  "Require an independent confirmation from the recipient of the private copy before publication.",
+  "Check in the simulation that nothing happens without coordinator agreement.",
+]
+failure = "When the archive refuses the files or is down, the evidence stays unpublished and the plan records why. When it stops answering during the upload, part of the evidence may already be public, and the plan records that it does not know the result. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
+timing = "The archive is public as soon as it is uploaded, and its copies start to spread. The plan does nothing more."
+retention = "The append-only effect log records the files' fingerprints, where the archive appeared, the time, the evidence, the independent confirmation and the publishing place's answer. Each effect is recorded once."
+interacts = "Always after the private handover of the same material to a lawyer or a newsroom. A short statement about it goes out as a public document; content-addressed storage can add lasting availability, which can then no longer be deleted."
+demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the archive publication itself yet."
+not_built = "This connector is only proposed: the simulator does not model an archive publication and no real carrier exists, so nothing goes out. The independent confirmation by the private copy's recipient and automatic metadata stripping are not built either."
+inputs = ["an authorized plan with a rule for this effect", "the cleaned archive with the files' fingerprints", "an independent confirmation from the private copy's recipient"]
+outputs = ["a public archive with its list of fingerprints", "an entry in the effect log with the publishing place's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Independent confirmation", "Archive publication", "Outcome record"]
+payload = ["cleaned documents, photos and recordings", "a list of fingerprints for every file and a short description of the archive"]
+visibility_note = "Public to anyone. Downloaded and mirrored copies remain for good, and a deletion does not recall them."
+story_title = "Evidence the lawyer sees first"
+story = "Ondra worked in a company's accounts office and kept copies of invoices showing where subsidy money went. He wants his lawyer Lea to go through it first and nothing to come out without her signed agreement; such an agreement exists only as a design so far, so he hands her the archive himself. Reading it, Lea finds the names of two colleagues in one spreadsheet who had nothing to do with any of it. Ondra blacks them out, recomputes the fingerprints and records only that version in the plan."
+
+[[en.faq]]
+q = "Why is it not enough that I go silent and my friends attest?"
+a = "Because publishing evidence can endanger people and cannot be taken back. An independent confirmation from someone who knows the material protects against a mistake and against someone forcing you to release it early."
+
+[[en.faq]]
+q = "What are the file fingerprints for?"
+a = "Anyone can check that the file they downloaded is exactly the one you prepared. They do not protect against what the files contain; you and your lawyer have to review that."

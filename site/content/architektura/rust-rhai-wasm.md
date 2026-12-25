@@ -91,6 +91,13 @@ path = "funkce/samohostovani/"
 status = "proposed"
 title = "Nezávislé servery, které si provozuješ sám"
 
+[[extra.arch_features]]
+description = "Vyplň formulář přímo na stránce konektoru a hned uvidíš, co chybí. Hotové nastavení si zkopíruješ, nic se neposílá."
+id = "connector-settings"
+path = "funkce/nastaveni-sluzeb/"
+status = "implemented"
+title = "Nastavení služeb"
+
 [[extra.arch_more]]
 description = "Co deklaruješ, co se odvodí a co vynucuje běh"
 path = "architektura/model-planu/"
@@ -198,6 +205,11 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
@@ -206,11 +218,6 @@ title = "Vědomé potvrzení"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
 +++
 Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk [rozhodovací stopy](/slovnik/#trace) obou cest.
 

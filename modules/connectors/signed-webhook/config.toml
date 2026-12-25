@@ -1,0 +1,17 @@
+# The configuration of "Signed webhook": its settings, what its rules may refuse beyond the shared list, and
+# the cases its rules are tested with. Turned into Rust and the page's form by `cargo xtask gen`.
+
+version = 1
+uses = []
+
+[[case]]
+name = "no settings"
+refused = []
+channels = ["ch.one"]
+settings = {}
+
+[[case]]
+name = "one channel named twice"
+refused = ["channel_twice"]
+channels = ["ch.one", "ch.one"]
+settings = {}

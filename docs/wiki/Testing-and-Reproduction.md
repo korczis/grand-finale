@@ -85,6 +85,13 @@ counts, and rule ids that must or must not appear.
 Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time) and
 `gf-engine` (policy sandbox, adapters).
 
+## Connector rules: tests, a benchmark and a proof
+
+`crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
+`cargo bench -p gf-connect --bench rules` measures the same cases and fails when one takes over 2 ms.
+`formal/GrandFinale/GrandFinale/Modules.lean` proves that a rule can only refuse (INV-016). A new
+connector joins all three by having a folder.
+
 ## The browser tests
 
 `tests/e2e/` runs Playwright against the built site, in both languages:
@@ -131,9 +138,24 @@ grand-finale connectors check fixtures/plans/journalist.plan.json \
   settings (and which are secret), the proof it reads, its idempotency window, and whether it
   publishes to everyone.
 - `check` judges a `grand-finale.binding/v1` document the way the gateway would before any call,
-  and exits 1 when the binding does not fit its connector or this plan revision.
+  and exits 1 when the binding does not fit its connector or this plan revision. `problems` lists
+  every reason with its code and the field it is about; `error` is the first of them.
 - The browser's `connectors`, `connector` and `binding_check` operations give the same JSON; both
   come from `gf_connect::surface`.
+
+## Prepare a connector's configuration
+
+Each connector is one folder under `modules/connectors/`
+([ADR 0026](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0026-a-connector-is-a-folder.md)):
+its text, its settings (`config.toml`), its Rhai rules (`rules.rhai`) and a generated README. The page of
+every built connector has a form made from those settings. It checks what you fill in with
+`binding_check` in your browser and gives you the finished `grand-finale.binding/v1` file. It asks
+for a secret only by its name, and sends nothing.
+
+```sh
+cargo test -p gf-connect --test modules   # every case in every folder, and every refusal
+cargo xtask gen                           # the code, the pages and the READMEs from the folders
+```
 
 ## Replay a safety session
 

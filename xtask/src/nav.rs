@@ -1354,7 +1354,7 @@ fn relations(reg: &Registry, sims: &BTreeMap<String, Sim>) -> Value {
         );
     }
     for c in &reg.connectors {
-        let file = format!("registry/connectors/{}-{}.toml", c.family, c.group);
+        let file = super::connectors::source(&c.id);
         let walks = connector_walks(reg, sims, c, statuses[c.id.as_str()] == "simulated");
         add("connector", &c.id, &file, walks);
     }

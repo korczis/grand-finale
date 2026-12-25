@@ -10,6 +10,7 @@
 //!   site/static/api/ (ignored).
 
 mod fixtures;
+mod modules;
 mod portrait;
 mod presence;
 mod scene;
@@ -45,7 +46,8 @@ fn main() {
     let result = match args.first().map(String::as_str) {
         Some("gen") => {
             let mut out = Out::new(check);
-            let r = fixtures::run(&root, &mut out)
+            let r = modules::write(&root, &mut out)
+                .and_then(|_| fixtures::run(&root, &mut out))
                 .and_then(|_| fixtures::safety(&root, &mut out))
                 .and_then(|_| site::run(&root, &mut out));
             r.and_then(|_| {

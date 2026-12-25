@@ -95,6 +95,8 @@ jobs:
         run: >-
           cargo llvm-cov -p gf-connect --locked --show-missing-lines
           --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
+      - name: The rules of every connector answer within their budget
+        run: cargo bench -p gf-connect --bench rules --locked
 
   msrv:
     runs-on: ubuntu-latest

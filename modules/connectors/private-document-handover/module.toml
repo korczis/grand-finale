@@ -1,0 +1,106 @@
+# Private document handover: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "private-document-handover"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
+audiences = ["digital-legacy", "family-friends", "journalists", "family-business"]
+related = ["encrypted-archive", "sms-retrieval-notice", "email-message"]
+demo = "archive-handover"
+slug_cs = "predani-soukromych-dokumentu"
+slug_en = "private-document-handover"
+
+[cs]
+name = "Předání soukromých dokumentů"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
+what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Určíš i příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou. Jeden plán dnes předá všem příjemcům totéž; kdo má dostat něco jiného, potřebuje vlastní plán."
+who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých serverů a ochranná lhůta bez odvolání. Neshoda serverů znamená, že se nic nestane."
+threats = "Dokument předaný v nepravou chvíli nebo nepravému člověku nejde vrátit, proto mají dokumenty přísnější podmínky než prosté oznámení. Kopie závěti není závěť: právní platnost má originál podle práva tvé země. Zastaralá verze dokumentu může napáchat škodu, proto ji udržuj aktuální. Cizí osobní údaje v dokumentech (rodné číslo dítěte, údaje klientů) chraň stejně jako svoje."
+permissions = [
+  "Místo, kde dokumenty čekají šifrované a kam vidí jen hostitel plánu.",
+  "Pro každého příjemce cesta převzetí a ideálně jeho vlastní klíč.",
+  "Žádný dokument není nikde veřejně.",
+]
+configure = [
+  "Sepiš, které dokumenty patří kterému příjemci, a nahraj jejich aktuální verze.",
+  "U právních dokumentů napiš, kde je originál; plán předává kopii a informaci, ne právní úkon.",
+  "Zvol, jak se příjemce o dokumentech dozví: e-mail, SMS s oznámením o vyzvednutí, messenger.",
+  "Projdi si v simulaci celé předání a jednou i odvolání během ochranné lhůty.",
+]
+failure = "Když se předání nepovede, hostitel to zapíše a dokumenty dál čekají; nikomu jinému se nepředají. Když se servery neshodnou, nestane se nic. Po výpadku sítě a obnově proběhne účinek nejvýš jednou, se stejným identifikátorem."
+timing = "Po předání má příjemce svou kopii a tu mu nikdo nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní, historii nepřepíše."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, seznam předaných dokumentů podle otisku a čas. Obsah dokumentů v deníku není."
+interacts = "Oznámení o předání obvykle nese e-mail nebo SMS. Pro citlivý materiál se hodí šifrovaný archiv; pro velké soubory časově omezený přístup k úložišti místo kopírování."
+demo = "Simulace předání archivu projde celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání syntetického dokumentu redaktorovi a právníkovi, jednou, se stálým identifikátorem účinku."
+not_built = "Skutečné předání dokumentů neexistuje; simulace zapíše syntetický dokument do místní schránky odchozích účinků. Šifrované úložiště dokumentů a převzetí příjemcem nejsou postavené."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "dokumenty s jejich příjemci"]
+outputs = ["dokumenty u jmenovaných příjemců (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání dokumentů", "Záznam výsledku"]
+payload = [
+  "Kopie dokumentů určených konkrétnímu příjemci.",
+  "Průvodní pokyny: co dokument je, kde je originál a co s ním dělat.",
+]
+visibility_note = "Dokumenty vidí jen jmenovaní příjemci, každý jen své. Nic se nezveřejňuje."
+story_title = "Kde je závěť"
+story = "Tomáš sepsal závěť u notáře, ale jeho žena Jana neví, u kterého, ani kde leží pojistky na dům. Nahrál do plánu kopie a krátký pokyn, komu zavolat jako prvnímu, všechno v jednom balíku pro Janu. Část o firmě pro bratra má ve vlastním, druhém plánu. Když Tomáš po operaci dva týdny neodpovídá, plán požádá jeho přítele Ondru, ať ho zkusí zastihnout, a Ondra podepíše, že s ním v nemocnici mluvil. Nic se nepředá a Tomáš po návratu domů jen pokračuje v odpovědích na výzvy."
+
+[[cs.faq]]
+q = "Nahrazuje předání kopie závěti skutečnou závěť?"
+a = "Ne. Plán předá kopii a informaci, kde je originál. Právní platnost má závěť podle práva tvé země, ne tento konektor."
+
+[[cs.faq]]
+q = "Můžu dát jeden dokument více lidem?"
+a = "Ano. Každý jmenovaný příjemce dostane svou kopii. Ostatní dokumenty, které mu nepatří, nedostane."
+
+[en]
+name = "Private document handover"
+title = "Handing your will, contracts and instructions to named people"
+description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
+what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. You name the recipients too. The plan hands them over only after every condition and the hold. One plan gives all its recipients the same thing today; whoever should get something else needs a plan of their own."
+who = "The people you name for specific documents: a partner, an adult child, a lawyer, an editor. They receive the files, or access to them, as you set it up, and nothing that belongs to someone else."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, agreement of independent nodes and a hold with no stand-down. If the nodes disagree, nothing happens."
+threats = "A document handed over at the wrong moment or to the wrong person cannot be taken back, so documents carry stricter conditions than a plain notice. A copy of a will is not a will: the original is what has legal force under your country's law. An outdated version can do harm, so keep it current. Other people's personal data in the documents (a child's ID number, clients' details) deserves the same care as yours."
+permissions = [
+  "A place where the documents wait encrypted, visible only to the plan's host.",
+  "For each recipient, a way to collect them and ideally their own key.",
+  "No document is public anywhere.",
+]
+configure = [
+  "List which documents belong to which recipient, and upload their current versions.",
+  "For legal documents, write where the original is; the plan hands over a copy and information, not a legal act.",
+  "Choose how each recipient learns about the documents: email, an SMS retrieval notice, a messenger.",
+  "Walk through the whole handover in the simulation, and once with a stand-down during the hold.",
+]
+failure = "When a handover fails, the host records it and the documents keep waiting; they are never handed to anyone else. When the nodes disagree, nothing happens. After a network outage heals, the effect runs at most once, under the same id."
+timing = "Once handed over, the recipient has their copy and nobody can take it away. The host records the effect and never runs it again. A stand-down after the handover is recorded as late and does not rewrite history."
+retention = "The effect log keeps the effect's id, the recipients, the handed-over documents by fingerprint and the time. The documents' content is not in the log."
+interacts = "The notice of a handover is usually an email or an SMS. Sensitive material suits an encrypted archive; large files suit time-limited storage access rather than copying."
+demo = "The archive handover simulation walks the whole path: verified silence, the friends' quorum, node agreement, the hold and a simulated handover of a synthetic document to an editor and a lawyer, once, under a stable effect id."
+not_built = "Real document handover does not exist; the simulation writes a synthetic document to a local outbox of effects. Encrypted document storage and the recipient's pickup are not built."
+inputs = ["the plan's decision that the effect may run", "the documents with their recipients"]
+outputs = ["the documents with the named recipients (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Document handover", "Outcome record"]
+payload = [
+  "Copies of the documents meant for one specific recipient.",
+  "Covering instructions: what each document is, where the original is and what to do with it.",
+]
+visibility_note = "Only the named recipients see the documents, each only their own. Nothing is published."
+story_title = "Where the will is"
+story = "Tomáš made his will with a notary, but his wife Jana does not know which one, nor where the house insurance is. He uploaded copies to the plan with a short note on whom to call first, all in one bundle for Jana. The part about the business, for his brother, sits in a second plan of its own. When Tomáš does not answer for two weeks after an operation, the plan asks his friend Ondra to try to reach him, and Ondra signs that he spoke to him in hospital. Nothing is handed over, and back home Tomáš simply carries on answering the challenges."
+
+[[en.faq]]
+q = "Does handing over a copy of my will replace the will itself?"
+a = "No. The plan hands over a copy and where the original is. The will has legal force under your country's law, not through this connector."
+
+[[en.faq]]
+q = "Can one document go to several people?"
+a = "Yes. Each named recipient gets their own copy. They do not get the other documents that are not meant for them."

@@ -1,0 +1,102 @@
+# Public document release: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 4
+id = "public-document"
+family = "release"
+group = "publication"
+role = "public-disclosure"
+simulated_by = []
+sensitivity = "high"
+visibility = "public"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+audiences = ["journalists", "whistleblowers"]
+related = ["public-evidence-archive", "blog-post", "static-website", "content-addressed-storage"]
+demo = "cautious-policy"
+slug_cs = "zverejneni-dokumentu"
+slug_en = "public-document-release"
+
+[cs]
+name = "Zveřejnění dokumentu"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
+what = "Předem připravíš dokument: prohlášení, otevřený dopis, zprávu, vysvětlení. Plán ho zveřejní na místě, které jsi vybral, přesně ve schválené verzi a s otiskem, podle kterého si kdokoli ověří, že je pravý. Neměl by to být první krok: nejdřív obvykle dostane materiál soukromě editor nebo právník."
+who = "Kdokoli. Dokument si může stáhnout, citovat a dál šířit každý, kdo na něj narazí."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější a nezávislé podmínky, třeba potvrzení od editora, který materiál už soukromě dostal."
+threats = "Zveřejnění je nevratné: dokument se stáhne, ocituje a zrcadlí a pozdější smazání kopie nevrátí. Dokument může prozradit zdroje nebo další lidi: jména, podrobnosti, styl psaní, ale i metadata souboru, jako je autor, historie úprav nebo poloha ve fotkách; před schválením je očisti. Někdo tě může nutit, aby dokument vyšel dřív, nebo naopak, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním; před druhým by chránilo rozdělení klíčů mezi víc lidí, které je zatím jen návrh. Podvržená verze nepůjde vydávat za tvou, protože otisk schváleného dokumentu je v plánu."
+permissions = [
+  "Přístup k místu zveřejnění s právem nahrát jen tento dokument.",
+  "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
+  "Dokument čeká zašifrovaný; v čitelné podobě existuje až ve chvíli zveřejnění.",
+]
+configure = [
+  "Napiš dokument a nech ho přečíst editora nebo právníka.",
+  "Odstraň metadata souborů a podrobnosti, podle kterých by šlo poznat zdroje nebo jiné lidi.",
+  "Soukromé předání dej do vlastního plánu s kratším oknem; jeden cyklus dnes provede jediný účinek.",
+  "Nastav pro zveřejnění přísnější a nezávislé podmínky, třeba potvrzení editora.",
+  "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu.",
+]
+failure = "Když místo zveřejnění nahrání odmítne nebo je nedostupné, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí. Plán nehledá jiné místo sám od sebe."
+timing = "Dokument je veřejný hned po nahrání. Plán už nic dalšího nedělá; zda ho někdo převezme nebo okomentuje, neovlivní."
+retention = "Do neměnného deníku efektů se zapíše otisk dokumentu, kde vyšel, čas, důkazy a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
+interacts = "Přichází po soukromém předání dokumentů editorovi nebo právníkovi. Rozsáhlejší materiál s přílohami patří do veřejného archivu důkazů, krátký odkaz může nést článek nebo příspěvek."
+demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné zveřejnění simulace zatím nemodeluje."
+not_built = "Konektor je zatím jen navržený: simulace zveřejnění dokumentu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Podepsaný souhlas editora, rozdělení klíčů mezi víc lidí ani automatické odstranění metadat také ještě nejsou postavené."
+inputs = ["schválený plán s pravidlem pro tento efekt", "očištěný dokument s otiskem obsahu"]
+outputs = ["veřejný dokument s otiskem k ověření", "záznam v deníku efektů s odpovědí místa zveřejnění"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nezávislá autorizace", "Zveřejnění dokumentu", "Záznam výsledku"]
+payload = ["prohlášení, otevřený dopis nebo zpráva", "otisk obsahu, podle kterého si čtenáři ověří pravost"]
+visibility_note = "Veřejné pro kohokoli. Stažené a zrcadlené kopie zůstanou i po smazání."
+story_title = "Prohlášení, které čeká na editora"
+story = "Jana pracuje pro humanitární organizaci a má sepsané prohlášení o tom, co viděla v táboře na hranici. Chce, aby ho nejdřív četl editor Ondra a aby se bez jeho podepsaného souhlasu nezveřejnilo; takový souhlas zatím existuje jen jako návrh, a tak mu text pošle sama. Ondra při čtení upozorní, že soubor v metadatech nese jméno jejího kolegy z tábora. Jana soubor očistí a teprve tu verzi zapíše do plánu."
+
+[[cs.faq]]
+q = "Proč nejdřív soukromé předání?"
+a = "Protože soukromé předání dá materiál do správných rukou, kdežto zveřejnění už nejde vzít zpět. Editor nebo právník může materiál posoudit, ochránit zdroje a rozhodnout o načasování."
+
+[[cs.faq]]
+q = "Jak čtenáři poznají, že je dokument pravý?"
+a = "Otisk schváleného dokumentu je uložený v plánu a zveřejní se s ním. Kdokoli si může spočítat otisk staženého souboru a porovnat ho."
+
+[en]
+name = "Public document release"
+title = "Releasing a prepared statement or document to the public"
+description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
+what = "You prepare a document in advance: a statement, an open letter, a report, an explanation. The plan publishes it where you chose, exactly in the approved version and with a fingerprint anyone can use to check it is genuine. It should not be the first step: usually an editor or a lawyer receives the material privately first."
+who = "Anyone. Anyone who comes across the document can download, quote and spread it."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publication stricter, independent conditions, such as a confirmation from an editor who already received the material privately."
+threats = "Publishing is irreversible: the document gets downloaded, quoted and mirrored, and deleting it later does not recall the copies. It can expose sources or other people: names, details, writing style, and also file metadata such as the author, the edit history or the location in photos; strip it before approving. Someone may force you to publish early, or to never publish; independent conditions and a signed stand-down during the hold protect against the first; against the second, keys split among several people would help, and that is only a design so far. A forged version cannot pass as yours, because the approved document's fingerprint is in the plan."
+permissions = [
+  "Access to the publishing place allowed to upload this document only.",
+  "The credential is encrypted for the plan's host and never sits on a public page.",
+  "The document waits encrypted; it exists in readable form only at the moment of publication.",
+]
+configure = [
+  "Write the document and have an editor or a lawyer read it.",
+  "Strip file metadata and details that would identify sources or other people.",
+  "Put the private handover in a plan of its own with a shorter window; one cycle carries out a single effect today.",
+  "Give the publication stricter, independent conditions, such as an editor's confirmation.",
+  "Try the cautious policy in the simulation, which picks the safer route when things are unclear.",
+]
+failure = "When the publishing place refuses the upload or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprint in the plan, the effect does not start. The plan does not look for another place on its own."
+timing = "The document is public as soon as it is uploaded. The plan does nothing more; whether anyone picks it up or comments on it is beyond it."
+retention = "The append-only effect log records the document's fingerprint, where it appeared, the time, the evidence and the publishing place's answer. Each effect is recorded once."
+interacts = "Comes after the private handover of documents to an editor or a lawyer. Larger material with attachments belongs in a public evidence archive; an article or a post can carry a short link."
+demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publication itself yet."
+not_built = "This connector is only proposed: the simulator does not model a document publication and no real carrier exists, so nothing goes out. An editor's signed agreement, keys split among several people and automatic metadata stripping are not built either."
+inputs = ["an authorized plan with a rule for this effect", "the cleaned document with its content fingerprint"]
+outputs = ["a public document with a fingerprint to check it", "an entry in the effect log with the publishing place's answer"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Independent authorization", "Document publication", "Outcome record"]
+payload = ["a statement, open letter or report", "the content fingerprint readers use to check it is genuine"]
+visibility_note = "Public to anyone. Downloaded and mirrored copies remain after a deletion."
+story_title = "A statement that waits for the editor"
+story = "Jana works for a humanitarian organisation and has written a statement about what she saw in a border camp. She wants her editor Ondra to read it first and nothing to go public without his signed agreement; such an agreement exists only as a design so far, so she sends him the text herself. Reading it, Ondra points out that the file's metadata carries the name of her colleague from the camp. Jana cleans the file and records only that version in the plan."
+
+[[en.faq]]
+q = "Why a private handover first?"
+a = "Because a private handover puts the material in the right hands, and a publication cannot be taken back. An editor or a lawyer can assess it, protect the sources and decide on the timing."
+
+[[en.faq]]
+q = "How do readers know the document is genuine?"
+a = "The approved document's fingerprint is stored in the plan and published with it. Anyone can compute the fingerprint of the downloaded file and compare."

@@ -1,0 +1,107 @@
+# Encrypted archive: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 2
+id = "encrypted-archive"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+adapter = "action.encrypted_bundle"
+sensitivity = "critical"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
+audiences = ["journalists", "whistleblowers", "conflict-zones", "human-rights-defenders"]
+related = ["private-document-handover", "secure-messenger-notice", "object-storage-delivery"]
+demo = "confidential-bundle"
+slug_cs = "sifrovany-archiv"
+slug_en = "encrypted-archive"
+
+[cs]
+name = "Šifrovaný archiv"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
+what = "Materiál, který nesmí uniknout předčasně, třeba důkazy nebo zdroje, se zašifruje tak, aby ho otevřeli jen jmenovaní příjemci. Archiv může ležet u nich nebo na úložišti už dnes, protože bez klíče je k ničemu. Plán uvolní klíč, teprve až projde všemi podmínkami a ochrannou lhůtou. Tak to je navržené; postavené to zatím není."
+who = "Redaktor, právník nebo nezávislý správce, kterého jmenuješ. Každý potřebuje vlastní klíčový pár, který si vytvoří sám a jehož veřejnou část ti předá. Bez svého soukromého klíče archiv neotevře nikdo, ani ten, kdo ho drží."
+valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých serverů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
+threats = "Kdo ukradne soukromý klíč příjemce a zároveň archiv, otevře ho; proto se klíč uvolňuje až po splnění podmínek a podle návrhu po částech, které drží různé servery. Metadata prozradí víc, než se zdá: velikost archivu, kdy vznikl a komu patří. Pod nátlakem může někdo vynutit odvolání nebo naopak předání; plán proto počítá s nátlakem jako s hrozbou. Po otevření archivu příjemcem ho nejde vzít zpět."
+permissions = [
+  "Veřejné klíče příjemců zaregistrované v plánu.",
+  "Úložiště archivu, které vidí jen zašifrovaná data.",
+  "Podle návrhu části klíče u nezávislých serverů; žádný server sám archiv neotevře.",
+]
+configure = [
+  "Domluv se s příjemci, ať si vytvoří vlastní klíče a předají ti jejich veřejné části.",
+  "Připrav materiál a zvaž, co z metadat (názvy souborů, data) z něj odstranit.",
+  "Nastav podmínky a ochrannou lhůtu přísněji než pro běžné dokumenty.",
+  "Projdi si v simulaci odvolání během ochranné lhůty, abys věděl, jak předání zastavit.",
+]
+failure = "Když se servery neshodnou, klíč se neuvolní a nestane se nic. Když příjemce ztratí svůj soukromý klíč, archiv neotevře a nikdo mu nepomůže; proto je dobré mít dva příjemce. Výpadek úložiště předání odloží, neprozradí."
+timing = "Po uvolnění klíče může příjemce archiv otevřít kdykoli a nikdo mu to nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po uvolnění se zapíše jako pozdní."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk archivu a čas uvolnění. Obsah archivu ani klíče v deníku nejsou."
+interacts = "Oznámení, že archiv čeká, nese messenger, e-mail nebo SMS bez obsahu. Velký archiv může ležet na objektovém úložišti. Případné zveřejnění řeší konektory pro publikaci s vlastními, přísnějšími podmínkami."
+demo = "Simulace odvolání v ochranné lhůtě ukáže, že i při splněných podmínkách podepsané odvolání předání zastaví. Místo šifrovaného archivu se v této verzi simuluje syntetický dokument."
+not_built = "Šifrování archivu ani uvolňování klíče po částech postavené není; nosič šifrovaného balíku je v registru jen plánovaný. Simulace předává syntetický dokument bez šifrování. Do té doby sem nepatří skutečný citlivý materiál."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "archiv a veřejné klíče příjemců"]
+outputs = ["uvolněný klíč pro jmenované příjemce (v této verzi simulované předání dokumentu)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Uvolnění klíče", "Záznam výsledku"]
+payload = [
+  "Archiv zašifrovaný pro jmenované příjemce.",
+  "Klíč k jeho otevření, uvolněný až po splnění podmínek (návrh).",
+]
+visibility_note = "Otevřít ho mohou jen jmenovaní příjemci svým soukromým klíčem. Úložiště i servery vidí jen šifrovaná data. Nic se nezveřejňuje."
+story_title = "Archiv, který nikdo neotevřel"
+story = "Lea dokumentuje porušování práv v regionu, kam se novináři těžko dostanou. Svůj materiál chce mít připravený pro redaktora a právníka, kdyby ji zadrželi. Oba si vytvořili vlastní klíče a archiv mají u sebe, ale bez uvolněného klíče je k ničemu. Když se Lea vrací přes hranici o dva dny později, lhůta už běží; podepíše odvolání z prvního hotelu s internetem. Archiv zůstane zavřený."
+
+[[cs.faq]]
+q = "Je archiv opravdu šifrovaný?"
+a = "V této verzi ne. Šifrování a uvolnění klíče jsou návrh a simulace pracuje se syntetickým dokumentem. Skutečný citlivý materiál sem zatím nepatří."
+
+[[cs.faq]]
+q = "Proč nestačí poslat archiv a heslo e-mailem?"
+a = "Protože heslo v e-mailu přečte každý, kdo se k e-mailu dostane, a pošle se, i když nemá. Tady by klíč měl jen příjemce a uvolnil by se až po splnění podmínek."
+
+[en]
+name = "Encrypted archive"
+title = "An encrypted evidence archive for an editor or a lawyer"
+description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+what = "Material that must not leak early, such as evidence or sources, is encrypted so that only the named recipients can open it. The archive can sit with them or in storage today, because without the key it is useless. The plan releases the key only after every condition and the hold. That is the design; it is not built yet."
+who = "An editor, a lawyer or an independent custodian you name. Each needs their own key pair, which they create themselves and whose public half they give you. Without their private key nobody opens the archive, not even whoever holds it."
+valid = "Only the plan's decision under this effect's own rule releases the key: verified silence, the friends' quorum, agreement of independent nodes and a hold with no stand-down. A signed stand-down during the hold wins. Publishing the archive is a different effect with stricter conditions; this connector publishes nothing."
+threats = "Whoever steals a recipient's private key and the archive can open it; that is why the key is released only once the conditions hold and, by design, in shares held by different nodes. Metadata says more than it seems: the archive's size, when it was made and whom it is for. Under coercion someone may force a stand-down or a release; the plan treats coercion as a threat. Once a recipient has opened the archive, it cannot be taken back."
+permissions = [
+  "The recipients' public keys, registered in the plan.",
+  "Storage for the archive that sees only encrypted data.",
+  "By design, key shares held by independent nodes; no single node can open the archive.",
+]
+configure = [
+  "Ask the recipients to create their own keys and give you the public halves.",
+  "Prepare the material and consider which metadata (file names, dates) to strip from it.",
+  "Set the conditions and the hold more strictly than for ordinary documents.",
+  "Walk through a stand-down during the hold in the simulation, so you know how to stop it.",
+]
+failure = "When the nodes disagree, the key is not released and nothing happens. When a recipient loses their private key, they cannot open the archive and nobody can help, which is why two recipients are wise. A storage outage delays the handover; it does not expose anything."
+timing = "Once the key is released, the recipient can open the archive at any time and nobody can take that away. The host records the effect and never runs it again. A stand-down after the release is recorded as late."
+retention = "The effect log keeps the effect's id, the recipients, the archive's fingerprint and the time of release. Neither the archive's content nor any key is in the log."
+interacts = "The notice that an archive is waiting goes by messenger, email or SMS, without content. A large archive can sit in object storage. Any publication is a matter for the publication connectors, under their own stricter conditions."
+demo = "The stand-down during the hold simulation shows that even with every condition met, a signed stand-down stops the handover. In this release a synthetic document is simulated in place of an encrypted archive."
+not_built = "Neither the archive's encryption nor the key release in shares is built; the encrypted bundle carrier is only planned in the registry. The simulation hands over a synthetic, unencrypted document. Until then, real sensitive material does not belong here."
+inputs = ["the plan's decision that the effect may run", "the archive and the recipients' public keys"]
+outputs = ["the key released to the named recipients (in this release a simulated document handover)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Key release", "Outcome record"]
+payload = [
+  "An archive encrypted for the named recipients.",
+  "The key to open it, released only once the conditions hold (design).",
+]
+visibility_note = "Only the named recipients can open it, with their own private key. Storage and nodes see encrypted data only. Nothing is published."
+story_title = "The archive nobody opened"
+story = "Lea documents human rights abuses in a region journalists rarely reach. She wants her material ready for an editor and a lawyer in case she is detained. Both created their own keys and already hold the archive, but without the released key it is useless. When Lea crosses back over the border two days late, the hold is already running; she signs a stand-down from the first hotel with internet. The archive stays closed."
+
+[[en.faq]]
+q = "Is the archive really encrypted?"
+a = "Not in this release. The encryption and the key release are a design, and the simulation uses a synthetic document. Real sensitive material does not belong here yet."
+
+[[en.faq]]
+q = "Why not just email the archive and a password?"
+a = "Because anyone who gets into that email reads the password, and it goes out even when it should not. Here only the recipient would hold the key, and it would be released only once the conditions hold."

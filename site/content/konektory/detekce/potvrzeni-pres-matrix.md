@@ -174,6 +174,88 @@ path = "konektory/detekce/citlivost/nizka-citlivost/"
 label = "Stav"
 path = "konektory/detekce/stav/navrzeno/"
 
+[extra.form]
+channels = true
+config_version = 1
+connector = "matrix-check-in"
+plans = "gen/form/plans.json"
+proof = "code"
+recipients = false
+rules = """
+// The homeserver's token, the plan's room and the person's account are three different things.
+fn check(c) {
+    common(c)
+        + distinct(c, "hs_token", "room")
+        + distinct(c, "hs_token", "account")
+        + distinct(c, "room", "account")
+}
+"""
+schema = "grand-finale.binding/v1"
+source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/matrix-check-in"
+
+[[extra.form.cases]]
+name = "three settings, each its own"
+refused = []
+
+[[extra.form.cases]]
+name = "the room given as the account"
+refused = ["Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."]
+
+[[extra.form.cases]]
+name = "one secret for all three"
+refused = ["Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní.", "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní.", "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."]
+
+[extra.form.problems]
+attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
+channel_proof = "Kanál čeká jiný druh důkazu, než tento konektor umí přečíst."
+channel_twice = "Stejný kanál je uvedený dvakrát."
+channel_unknown = "Takový kanál v plánu není."
+channels_missing = "Vyber aspoň jeden kanál."
+channels_none = "Tento konektor nečte žádný kanál plánu."
+channels_outbound = "Tento konektor jen odesílá, kanály nemá."
+config_version = "Nastavení je pro jinou verzi konektoru. Vyplň ho znovu."
+no_connector = "Takový konektor neexistuje."
+other_connector = "Nastavení patří jinému konektoru."
+other_revision = "Nastavení bylo schválené pro jinou verzi plánu."
+plan_invalid = "Plán není platný."
+prefix_blank = "Text před zprávou tvoří jen mezery. Nech pole prázdné, nebo napiš slova."
+prefix_long = "Text před zprávou má víc než 40 znaků a zakryl by zprávu samotnou."
+recipient_unknown = "Takový příjemce v plánu není."
+recipients_inbound = "Tento konektor jen čte odpovědi, příjemce nemá."
+recipients_missing = "Vyber aspoň jednoho příjemce."
+recipients_public = "Tento konektor zveřejňuje pro všechny, příjemce nemá."
+required = "Tohle je potřeba vyplnit."
+rules_failed = "Pravidla konektoru nastavení nedokázala posoudit, proto ho odmítla."
+same_reference = "Dvě nastavení odkazují na stejné tajemství. Každé potřebuje vlastní."
+schema = "Soubor má jiný formát, než konektor čeká."
+secret_ref = "Napiš název v úložišti tajemství: písmena bez diakritiky, číslice, tečky, pomlčky a podtržítka."
+setting_long = "Text je delší než 200 znaků."
+setting_unknown = "Takové nastavení konektor nemá."
+shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."
+source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
+too_many = "Vybráno je víc než 64 položek."
+
+[[extra.form.settings]]
+help = "Token, kterým se domovský server Matrixu prokazuje aplikační službě. Zadává se názvem v úložišti tajemství."
+kind = "secret"
+label = "Token domovského serveru"
+name = "hs_token"
+required = true
+
+[[extra.form.settings]]
+help = "Místnost, ve které výzva přijde a kde se čeká odpověď. Zprávy z jiných místností se nečtou. Zadává se názvem v úložišti tajemství."
+kind = "secret"
+label = "Místnost plánu"
+name = "room"
+required = true
+
+[[extra.form.settings]]
+help = "Účet nebo adresa, ze které odpovídáš. Odpověď odjinud hostitel odmítne. Zadává se názvem v úložišti tajemství, aby se adresa neobjevila v nastavení ani v deníku."
+kind = "secret"
+label = "Tvůj účet u poskytovatele"
+name = "account"
+required = true
+
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 family = "release"

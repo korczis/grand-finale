@@ -1,0 +1,89 @@
+# Generic event webhook: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 1
+id = "event-webhook"
+family = "detection"
+group = "observation"
+role = "transport"
+simulated_by = []
+sensitivity = "medium"
+use_cases = ["activity-not-proof", "contact-outage"]
+audiences = ["self-hosters", "researchers"]
+related = ["scheduled-heartbeat", "provider-health-observer", "git-signed-commit"]
+demo = "activity-not-proof"
+slug_cs = "obecny-webhook-udalosti"
+slug_en = "generic-event-webhook"
+
+[cs]
+name = "Obecný webhook událostí"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
+what = "Webhook je adresa, na kterou ti jiné systémy pošlou krátkou zprávu, když se něco stane: proběhla záloha, někdo se přihlásil, doma se otevřely dveře. Plán takovou událost zapíše do deníku, aby bylo vidět, co se kolem tebe děje. Potvrzení, že jsi v pořádku, z ní ale nikdy nevyvodí; to umí jen tvá podepsaná odpověď na výzvu."
+who = "Pro lidi, kteří provozují vlastní servery nebo chytrou domácnost a chtějí mít v deníku plánu souvislosti. Kdo chce, aby událost něco potvrzovala, potřebuje podepsaný webhook s odpovědí na výzvu."
+valid = "Událost by se zapsala jen tehdy, když přijde na adresu, kterou jsi v plánu zaregistroval, a projde kontrolou formátu. Rozhoduje čas, kdy ji přijal hostitel plánu, ne čas uvedený v události. Ani platná událost ale nic nepotvrzuje: je to činnost, ne tvé rozhodnutí."
+threats = "Kdokoli, kdo zná adresu, může poslat falešnou událost; proto událost nikdy nic nepotvrzuje ani nespouští. Automat běží dál i tehdy, když ty už ne: pravidelná záloha po týdnu ticha neříká nic o tobě. Poškozená nebo podivná zpráva se zapíše jako vadný vstup a nepočítá se. Do události nikdy nedávej hesla ani tokeny."
+permissions = [
+  "Adresa webhooku, kterou plán vygeneruje a kterou vložíš do svých systémů.",
+  "Hostitel plánu nepotřebuje žádný přístup k tvým systémům.",
+]
+configure = [
+  "Vyber, které systémy mají události posílat a jaké.",
+  "Vlož adresu webhooku do jejich nastavení.",
+  "Počítej s tím, že událost zůstane jen v deníku; o tom, zda kanál funguje, smí vypovídat jen zaregistrovaný pozorovatel.",
+]
+failure = "Když události přestanou chodit, plán z toho nevyvozuje nic o tobě: mohl spadnout server, síť nebo jen automat. Zapíše výpadek a čeká na podepsanou odpověď nebo na ostatní důkazy."
+timing = "Události chodí kdykoli, nezávisle na oknech. Plán je řadí podle času přijetí na hostiteli."
+retention = "Hostitel by si zapsal druh události, zdroj a čas přijetí. Obsah zprávy by zkrátil na nutné minimum; citlivé údaje do deníku nepatří."
+interacts = "Doplňuje pravidelný heartbeat a pozorovatele zdraví poskytovatele. Kdo potřebuje událost, která potvrzuje, sáhne po podepsaném webhooku nebo po podepsaném Git commitu."
+demo = "Simulace „činnost není důkaz“ ukáže, jak plán zapíše automatickou činnost, ale cyklus jí nepotvrdí."
+not_built = "Obecný webhook zatím neexistuje ani v simulaci: ta zná automatickou činnost jako druh důkazu, ale ne příjem událostí zvenčí. Žádná adresa se zatím nevytváří."
+inputs = ["událost z tvého systému na zaregistrovanou adresu"]
+outputs = ["záznam činnosti v deníku, nikdy potvrzení", "nebo záznam vadného vstupu"]
+pipeline = ["Tvůj systém", "Webhook", "Kontrola adresy a formátu", "Zápis jako činnost", "Pravidlo plánu"]
+story_title = "Záloha běží, Marek ne"
+story = "Marek má doma server, který každou noc pošle plánu zprávu o hotové záloze. Když Marek odjede a přestane odpovídat na výzvy, zálohy chodí dál. Plán je poctivě zapisuje do deníku, ale za potvrzení je nepovažuje. Okno skončí bez odpovědi a plán se zeptá Markových přátel."
+
+[[cs.faq]]
+q = "Proč událost nepotvrzuje, že jsem v pořádku?"
+a = "Protože ji mohl poslat automat, který běží bez tebe, nebo kdokoli, kdo zná adresu. Potvrzení je tvé vědomé rozhodnutí, podepsané a vázané na výzvu."
+
+[[cs.faq]]
+q = "K čemu tedy webhook je?"
+a = "Dává souvislosti. V deníku je pak vidět, co se kolem tebe dělo, a lidé, kteří plán posuzují, mají víc podkladů."
+
+[en]
+name = "Generic event webhook"
+title = "An event webhook: what happens around you, not proof it is you"
+description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+what = "A webhook is an address your other systems send a short message to when something happens: a backup ran, someone logged in, a door opened at home. The plan records the event in its log, so it is clear what is going on around you. It never infers that you are fine from it; only your signed answer to a challenge can do that."
+who = "People who run their own servers or a smart home and want context in the plan's log. Anyone who wants an event to confirm something needs a signed webhook that answers a challenge."
+valid = "An event would be recorded only when it arrives at the address you registered in the plan and passes a format check. What counts is when the plan's host received it, not the time the event states. Even a valid event confirms nothing: it is activity, not your decision."
+threats = "Anyone who knows the address can send a fake event; that is why an event never confirms or starts anything. Automation keeps running when you no longer do: a nightly backup after a week of silence says nothing about you. A damaged or odd message is recorded as malformed input and does not count. Never put passwords or tokens in an event."
+permissions = [
+  "A webhook address the plan generates and you paste into your systems.",
+  "The plan's host needs no access to your systems.",
+]
+configure = [
+  "Choose which systems send events, and which ones.",
+  "Paste the webhook address into their settings.",
+  "Expect an event to stay in the log only; whether a channel works may be reported by a registered observer alone.",
+]
+failure = "When events stop arriving, the plan concludes nothing about you: a server, a network or just the automation may have failed. It records the gap and waits for a signed answer or other evidence."
+timing = "Events arrive at any time, independent of windows. The plan orders them by the host's time of receipt."
+retention = "The host would record the kind of event, its source and the time of receipt. It would trim the content to the minimum; sensitive details do not belong in the log."
+interacts = "It complements a scheduled heartbeat and the provider health observer. Anyone who needs an event that confirms reaches for a signed webhook or a signed Git commit."
+demo = "The activity-is-not-proof simulation shows the plan recording automated activity without confirming the cycle with it."
+not_built = "A generic webhook does not exist yet, not even in the simulation: it knows automated activity as a kind of evidence, but not receiving events from outside. No address is created yet."
+inputs = ["an event from your system at the registered address"]
+outputs = ["an activity entry in the log, never a confirmation", "or a malformed-input entry"]
+pipeline = ["Your system", "Webhook", "Address and format check", "Recorded as activity", "The plan's rule"]
+story_title = "The backup runs, Marek does not"
+story = "Marek has a server at home that tells the plan every night that a backup finished. When Marek goes away and stops answering challenges, the backups keep coming. The plan dutifully records them in its log, but does not count them as confirmation. The window closes without an answer and the plan asks Marek's friends."
+
+[[en.faq]]
+q = "Why does an event not confirm that I am fine?"
+a = "Because automation running without you could have sent it, or anyone who knows the address. A confirmation is your deliberate decision, signed and bound to a challenge."
+
+[[en.faq]]
+q = "Then what is the webhook for?"
+a = "Context. The log shows what was happening around you, and the people who weigh the plan have more to go on."

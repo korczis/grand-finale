@@ -1,0 +1,103 @@
+# Infrastructure runbook: what this connector is, does and needs, in both languages. Checked by xtask/src/connectors.rs.
+
+weight = 8
+id = "infrastructure-runbook"
+family = "release"
+group = "code"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+adapter = "action.encrypted_bundle"
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
+audiences = ["self-hosters", "maintainers-founders"]
+related = ["collaborator-access", "domain-dns-handover", "source-archive", "repository-succession"]
+demo = "archive-handover"
+slug_cs = "provozni-prirucka-infrastruktury"
+slug_en = "infrastructure-runbook-handover"
+
+[cs]
+name = "Provozní příručka infrastruktury"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
+what = "Sepíšeš, co kde běží, na čem to závisí, jak to bezpečně vypnout nebo předat, co a kdy prodloužit a kdo platí účty. Příručka se zašifruje pro lidi, které jsi jmenoval, a když plán rozhodne, doručí se jen jim. Hesla ani klíče v ní nejsou: odkazuje na ně jménem a předávají se zvlášť, přes nouzový přístup ve správci hesel nebo šifrovaný balíček obnovy."
+who = "Jen jmenovaní lidé: kolega správce, technicky zdatný příbuzný, nástupce v organizaci. Každý ji otevře svým klíčem; hostitel plánu obsah nevidí."
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Podepsané odvolání během zadržení vyhraje. Je to soukromé doručení, takže podmínky mohou být mírnější než u zveřejnění."
+threats = "Doručenou příručku nejde vzít zpět. Mapa infrastruktury je pro útočníka cenná, i když v ní nejsou hesla: proto je šifrovaná a jde jen jmenovaným lidem. Kdo ukradne klíč příjemce, příručku přečte; plán může vyžadovat víc klíčů najednou. Zastaralá příručka může nástupce poslat špatným směrem, proto u ní měj datum poslední kontroly."
+permissions = [
+  "Veřejné klíče příjemců, pro které se příručka šifruje.",
+  "Hostitel plánu drží jen zašifrovanou příručku a nemá klíč k jejímu obsahu.",
+  "Žádný přístup k serverům samotným: příručka je dokument, ne vzdálené ovládání.",
+]
+configure = [
+  "Sepiš služby, servery, domény, zálohy a účty, na kterých závisí.",
+  "U každé napiš, jak ji bezpečně vypnout nebo předat a co se stane, když se nic neudělá.",
+  "Hesla a klíče jen jmenuj; předej je zvlášť přes nouzový přístup nebo balíček obnovy.",
+  "Zaregistruj klíče příjemců a ověř je s nimi přímo.",
+  "Dej si připomínku, abys příručku pravidelně kontroloval, a vyzkoušej předání v simulaci.",
+]
+failure = "Když doručení selže, zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že příručku nesmí doručit dvakrát. Když je kanál k příjemci mimo provoz, výsledek je neznámo a plán počká."
+timing = "Po doručení má příjemce příručku natrvalo. Plán zapíše výsledek a nic dalšího nedělá; samotné kroky na serverech provádí člověk podle příručky."
+retention = "Hostitel drží jen zašifrovanou příručku a její otisk. Do neměnného deníku efektů se zapíše, komu, kdy a na základě kterých důkazů se doručila. Každý efekt se zapíše jen jednou."
+interacts = "Jde spolu s přístupem spolupracovníka a s předáním domény a DNS: příručka říká co, přístup dává jak. Archiv zdrojového kódu k ní přidá kód služeb."
+demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
+not_built = "Simulace doručuje syntetický dokument. Šifrované balíčky pro jmenované příjemce jsou zatím jen naplánované a nosič se odmítne spustit, takže skutečná příručka se nikam nedoručí."
+inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaná příručka a seznam příjemců s klíči"]
+outputs = ["příručka doručená jmenovaným příjemcům", "záznam v deníku efektů"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace doručení", "Doručení šifrované příručky", "Záznam výsledku"]
+payload = ["sepsaný přehled služeb, serverů, domén, záloh a plateb", "postupy, jak je bezpečně vypnout, předat nebo prodloužit"]
+visibility_note = "Jen jmenovaní příjemci, každý svým klíčem. Hostitel plánu drží příručku zašifrovanou a obsah nevidí."
+story_title = "Co dělat se serverem ve sklepě"
+story = "Tomáš provozuje doma server, na kterém běží zálohy fotek celé rodiny a web místního oddílu. Sepíše, co na něm běží, kde je záložní disk a že hosting webu se platí každý březen. Hesla do příručky nedá, jen napíše, že jsou ve správci hesel s nouzovým přístupem pro Evu. V simulaci pak vidí, že příručku dostane jen Eva, a to až po kvoru a zadržení."
+
+[[cs.faq]]
+q = "Proč v příručce nemají být hesla?"
+a = "Protože příručku čte víc lidí a déle než jednou a hesla se mění. Bezpečnější je předat je přes nouzový přístup správce hesel nebo zvláštní šifrovaný balíček a v příručce je jen jmenovat."
+
+[[cs.faq]]
+q = "Udělá plán kroky na serverech sám?"
+a = "Ne. Doručí jen dokument. Co se na serverech stane, rozhoduje a dělá člověk, který příručku dostal."
+
+[en]
+name = "Infrastructure runbook"
+title = "A server runbook for whoever takes your infrastructure over"
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
+what = "You write down what runs where, what it depends on, how to shut it down or hand it over safely, what to renew and when, and who pays the bills. The runbook is encrypted for the people you named and, when the plan decides, delivered to them only. It holds no passwords or keys: it names them, and they travel separately, through a password manager's emergency access or an encrypted recovery package."
+who = "Only the people you named: a fellow administrator, a technically minded relative, a successor in the organisation. Each opens it with their own key; the plan's host cannot see its content."
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins. It is a private delivery, so its conditions may be milder than a publication's."
+threats = "A delivered runbook cannot be recalled. A map of your infrastructure is valuable to an attacker even without passwords, so it is encrypted and goes only to the named people. Someone who steals a recipient's key can read it; the plan can require several keys together. An outdated runbook can send a successor the wrong way, so keep the date of its last review in it."
+permissions = [
+  "The recipients' public keys, which the runbook is encrypted for.",
+  "The plan's host holds only the encrypted runbook and has no key to its content.",
+  "No access to the servers themselves: the runbook is a document, not remote control.",
+]
+configure = [
+  "List the services, servers, domains, backups and accounts they depend on.",
+  "For each, write how to shut it down or hand it over safely, and what happens if nobody acts.",
+  "Only name passwords and keys; hand them over separately through emergency access or a recovery package.",
+  "Register the recipients' keys and verify them with them directly.",
+  "Set a reminder to review the runbook regularly, and try the handover in the simulation.",
+]
+failure = "When delivery fails, it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the runbook must not arrive twice. When the channel to a recipient is down, the outcome is unknown and the plan waits."
+timing = "Once delivered, the recipient keeps the runbook for good. The plan records the outcome and does nothing more; the steps on the servers are taken by a person following the runbook."
+retention = "The host keeps only the encrypted runbook and its fingerprint. The append-only effect log records to whom, when and on which evidence it was delivered. Each effect is recorded once."
+interacts = "Goes with collaborator access and the domain and DNS handover: the runbook says what, the access says how. The source code archive adds the services' code to it."
+demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."
+not_built = "The simulation releases a synthetic document. Encrypted bundles for named recipients are only planned and the carrier refuses to start, so no real runbook is delivered anywhere."
+inputs = ["an authorized plan with a rule for this effect", "the encrypted runbook and the list of recipients with their keys"]
+outputs = ["the runbook delivered to the named recipients", "an entry in the effect log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Delivery authorization", "Encrypted runbook delivery", "Outcome record"]
+payload = ["a written overview of services, servers, domains, backups and payments", "procedures to shut them down, hand them over or renew them safely"]
+visibility_note = "Only the named recipients, each with their own key. The plan's host keeps the runbook encrypted and cannot see its content."
+story_title = "What to do with the server in the basement"
+story = "Tomáš runs a home server that holds the whole family's photo backups and the website of a local club. He writes down what runs on it, where the backup disk is, and that the website's hosting is paid every March. He leaves the passwords out and notes that they sit in his password manager, with emergency access for Eva. In the simulation he sees that only Eva receives the runbook, and only after the quorum and the hold."
+
+[[en.faq]]
+q = "Why should the runbook hold no passwords?"
+a = "Because more people read it, more than once, and passwords change. It is safer to hand them over through a password manager's emergency access or a separate encrypted package and only name them in the runbook."
+
+[[en.faq]]
+q = "Does the plan act on the servers itself?"
+a = "No. It only delivers a document. What happens on the servers is decided and done by the person who received it."
