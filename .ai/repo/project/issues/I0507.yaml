@@ -46,4 +46,18 @@ validation:
 evidence_required:
   - "the served commit and the form used in a real browser on production, on a phone and a desktop"
 created_at: 2026-12-25
-updated_at: 2026-12-25
+updated_at: 2026-12-25T17:42:41Z
+started_at: 2026-12-25T17:41:07Z
+started_event: sha256:cdcd5046837638431624c0af71dde310ab6dac120501af67c161370a6ee69d01
+verified_at: 2026-12-25T17:42:16Z
+verified_event: sha256:7bb1383545824cb441e92ade4cf0c0811f22830335f35fd6ed7ada09f7e2463f
+completed_at: 2026-12-25T17:42:41Z
+completed_event: sha256:728a7beb4744d021e7280192e26c79032f6a0c4ae1c1517316e83ee2c7e575fc
+evidence:
+  - covers: "the served commit and the form used in a real browser on production, on a phone and a desktop"
+    type: manual
+    command: "GF_LIVE=1 npx playwright test -c tests/e2e/playwright.config.mjs connector-form"
+    result: "production served b3795348 (build.json) on 2026-12-25; the form's 41 browser checks passed against https://ifever.dev, and three pages at 390 and 1280 px answered 200 without overflow or a console error; the project's own production check of Pages run 51812499663 passed"
+    artifact: "https://ifever.dev/en/connectors/detection/provider-health-observer/"
+    commit: b37953483bb17b8068f854fafec2a8960078046e
+    recorded_at: 2026-12-25T17:42:06Z

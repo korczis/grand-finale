@@ -27,4 +27,18 @@ validation:
 evidence_required:
   - "the merged pull request with green CI and the served article"
 created_at: 2026-12-25
-updated_at: 2026-12-25
+updated_at: 2026-12-25T17:43:57Z
+started_at: 2026-12-25T17:43:05Z
+started_event: sha256:e7b178dc9893689db03adbfb6ae8acad5c5be87fde750942f788fa11623c88d7
+verified_at: 2026-12-25T17:43:33Z
+verified_event: sha256:fd2c496fcee43001e1c68eb79fbe7c9fe78a4912e2de964670298272db263daa
+completed_at: 2026-12-25T17:43:57Z
+completed_event: sha256:02ad60496652c2456649a8270bb8d94891372f4c94ff80c6a849af73f9745c33
+evidence:
+  - covers: "the merged pull request with green CI and the served article"
+    type: manual
+    command: "gh pr checks 187; curl https://ifever.dev/en/about/paper/"
+    result: "pull request 187 merged with every check green; the article served on 2026-12-25 from b3795348 names cargo xtask formal and no Python"
+    artifact: "https://ifever.dev/en/about/paper/"
+    commit: b37953483bb17b8068f854fafec2a8960078046e
+    recorded_at: 2026-12-25T17:43:26Z
