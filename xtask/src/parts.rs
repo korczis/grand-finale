@@ -166,7 +166,7 @@ pub fn table(reg: &Registry, lang: &str, rows: &[Row]) -> Value {
         let mut cells = vec![Cell::link(c.get(lang).name.clone(), c.path(lang))];
         cells.extend(r.parts.iter().zip(PARTS).map(|(e, p)| {
             let count = e.as_ref().map_or(0, |e| e.count);
-            Cell::number(count, e.as_ref().map(|e| e.at.clone())).data("part", p)
+            Cell::number(count, e.as_ref().map(|e| e.at.clone())).data("connector-part", p)
         }));
         t.row(cells, Some(("parts-row", c.id.clone())));
     }

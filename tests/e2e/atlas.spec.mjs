@@ -198,9 +198,9 @@ for (const [lang, url] of [['cs', 'konektory/'], ['en', 'en/connectors/']]) {
     await expect(rows).toHaveCount(built.length);
     // The tests, the proof and the benchmark are there for each one: no dash.
     for (const part of ['tests', 'proof', 'bench', 'rules']) {
-      await expect(rows.locator(`[data-part="${part}"] a`)).toHaveCount(built.length);
+      await expect(rows.locator(`[data-connector-part="${part}"] a`)).toHaveCount(built.length);
     }
-    const api = rows.first().locator('[data-part="api"] a');
+    const api = rows.first().locator('[data-connector-part="api"] a');
     expect((await request.get(new URL(await api.getAttribute('href'), page.url()).href)).ok()).toBe(true);
     // A dash (a part still missing) must not widen the page on a phone: the table scrolls, not the page.
     const size = page.viewportSize();
@@ -211,7 +211,7 @@ for (const [lang, url] of [['cs', 'konektory/'], ['en', 'en/connectors/']]) {
     const name = (await rows.nth(3).locator('th').innerText()).trim();
     await page.locator('#parts-q').fill(name);
     const found = page.locator('[data-table="parts"] tbody tr:not([hidden])').filter({ hasText: name });
-    await found.first().locator('[data-part="form"] a').click();
+    await found.first().locator('[data-connector-part="form"] a').click();
     await expect(page.locator('#configure')).toBeInViewport();
   });
 }

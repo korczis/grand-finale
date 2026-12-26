@@ -377,7 +377,7 @@ text = "3"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -389,7 +389,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -401,7 +401,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -413,7 +413,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -425,7 +425,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -435,7 +435,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -447,7 +447,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -459,7 +459,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -471,7 +471,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -483,7 +483,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "email-check-in"
@@ -509,7 +509,7 @@ text = "3"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -521,7 +521,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -533,7 +533,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -545,7 +545,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -557,7 +557,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -567,7 +567,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -579,7 +579,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -591,7 +591,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -603,7 +603,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -615,7 +615,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "sms-check-in"
@@ -641,7 +641,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -653,7 +653,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -665,7 +665,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -677,7 +677,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -689,7 +689,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -699,7 +699,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -711,7 +711,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -723,7 +723,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -735,7 +735,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -747,7 +747,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "mobile-push"
@@ -773,7 +773,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -785,7 +785,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -797,7 +797,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -809,7 +809,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -821,7 +821,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -831,7 +831,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -843,7 +843,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -855,7 +855,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -867,7 +867,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -879,7 +879,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "telegram-bot"
@@ -905,7 +905,7 @@ text = "3"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -917,7 +917,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -929,7 +929,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -941,7 +941,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -953,7 +953,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -963,7 +963,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -975,7 +975,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -987,7 +987,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -999,7 +999,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1011,7 +1011,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "matrix-check-in"
@@ -1037,7 +1037,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1049,7 +1049,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1061,7 +1061,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1073,7 +1073,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1085,7 +1085,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1095,7 +1095,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1107,7 +1107,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1119,7 +1119,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1131,7 +1131,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1143,7 +1143,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "team-chat-check-in"
@@ -1169,7 +1169,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1181,7 +1181,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1193,7 +1193,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1205,7 +1205,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1217,7 +1217,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1227,7 +1227,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1239,7 +1239,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1251,7 +1251,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1263,7 +1263,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1275,7 +1275,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "git-signed-commit"
@@ -1301,7 +1301,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1313,7 +1313,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1325,7 +1325,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1337,7 +1337,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1349,7 +1349,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1359,7 +1359,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1371,7 +1371,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1383,7 +1383,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1395,7 +1395,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1407,7 +1407,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "signed-webhook"
@@ -1433,7 +1433,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1445,7 +1445,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1457,7 +1457,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1469,7 +1469,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1481,7 +1481,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1491,7 +1491,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1503,7 +1503,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1515,7 +1515,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1527,7 +1527,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1539,7 +1539,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "event-webhook"
@@ -1565,7 +1565,7 @@ text = "3"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1577,7 +1577,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1589,7 +1589,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1601,7 +1601,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1613,7 +1613,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1623,7 +1623,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1635,7 +1635,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1647,7 +1647,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1659,7 +1659,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1671,7 +1671,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "scheduled-heartbeat"
@@ -1697,7 +1697,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1709,7 +1709,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1721,7 +1721,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1733,7 +1733,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1745,7 +1745,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1755,7 +1755,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1767,7 +1767,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1779,7 +1779,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1791,7 +1791,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1803,7 +1803,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "monitoring-window-observer"
@@ -1829,7 +1829,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1841,7 +1841,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1853,7 +1853,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1865,7 +1865,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1877,7 +1877,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -1887,7 +1887,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1899,7 +1899,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1911,7 +1911,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -1923,7 +1923,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1935,7 +1935,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "provider-health-observer"
@@ -1961,7 +1961,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1973,7 +1973,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1985,7 +1985,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -1997,7 +1997,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2009,7 +2009,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2019,7 +2019,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2031,7 +2031,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2043,7 +2043,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2055,7 +2055,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2067,7 +2067,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "distributed-node-observation"
@@ -2093,7 +2093,7 @@ text = "3"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2105,7 +2105,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2117,7 +2117,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2129,7 +2129,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2141,7 +2141,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2151,7 +2151,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2163,7 +2163,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2175,7 +2175,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2187,7 +2187,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2199,7 +2199,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "trusted-friend-attestation"
@@ -2225,7 +2225,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2237,7 +2237,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2249,7 +2249,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2261,7 +2261,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2273,7 +2273,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2283,7 +2283,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2295,7 +2295,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2307,7 +2307,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2319,7 +2319,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2331,7 +2331,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "emergency-contact"
@@ -2357,7 +2357,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2369,7 +2369,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2381,7 +2381,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2393,7 +2393,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2405,7 +2405,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2415,7 +2415,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2427,7 +2427,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2439,7 +2439,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2451,7 +2451,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2463,7 +2463,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "independent-witness"
@@ -2489,7 +2489,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2501,7 +2501,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2513,7 +2513,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2525,7 +2525,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2537,7 +2537,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2547,7 +2547,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2559,7 +2559,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2571,7 +2571,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2583,7 +2583,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2595,7 +2595,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "github-release"
@@ -2621,7 +2621,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2633,7 +2633,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2645,7 +2645,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2657,7 +2657,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2669,7 +2669,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2679,7 +2679,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2691,7 +2691,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2703,7 +2703,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2715,7 +2715,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2727,7 +2727,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "pages-publication"
@@ -2753,7 +2753,7 @@ text = "5"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2765,7 +2765,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2777,7 +2777,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2789,7 +2789,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2801,7 +2801,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2811,7 +2811,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2823,7 +2823,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2835,7 +2835,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2847,7 +2847,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2859,7 +2859,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "team-escalation"
@@ -2885,7 +2885,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2897,7 +2897,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2909,7 +2909,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2921,7 +2921,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2933,7 +2933,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -2943,7 +2943,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2955,7 +2955,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2967,7 +2967,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -2979,7 +2979,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -2991,7 +2991,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "email-message"
@@ -3017,7 +3017,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3029,7 +3029,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3041,7 +3041,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3053,7 +3053,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3065,7 +3065,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3075,7 +3075,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3087,7 +3087,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3099,7 +3099,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3111,7 +3111,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3123,7 +3123,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "sms-retrieval-notice"
@@ -3149,7 +3149,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3161,7 +3161,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3173,7 +3173,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3185,7 +3185,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3197,7 +3197,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3207,7 +3207,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3219,7 +3219,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3231,7 +3231,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3243,7 +3243,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3255,7 +3255,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "secure-messenger-notice"
@@ -3281,7 +3281,7 @@ text = "5"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3293,7 +3293,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3305,7 +3305,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3317,7 +3317,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3329,7 +3329,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3339,7 +3339,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3351,7 +3351,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3363,7 +3363,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3375,7 +3375,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3387,7 +3387,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "team-notification"
@@ -3413,7 +3413,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3425,7 +3425,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3437,7 +3437,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3449,7 +3449,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3461,7 +3461,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3471,7 +3471,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3483,7 +3483,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3495,7 +3495,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3507,7 +3507,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3519,7 +3519,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "emergency-escalation"
@@ -3545,7 +3545,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3557,7 +3557,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3569,7 +3569,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3581,7 +3581,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3593,7 +3593,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3603,7 +3603,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3615,7 +3615,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3627,7 +3627,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3639,7 +3639,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3651,7 +3651,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "static-website"
@@ -3677,7 +3677,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3689,7 +3689,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3701,7 +3701,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3713,7 +3713,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3725,7 +3725,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3735,7 +3735,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3747,7 +3747,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3759,7 +3759,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3771,7 +3771,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3783,7 +3783,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "blog-post"
@@ -3809,7 +3809,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3821,7 +3821,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3833,7 +3833,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3845,7 +3845,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3857,7 +3857,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3867,7 +3867,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3879,7 +3879,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3891,7 +3891,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3903,7 +3903,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3915,7 +3915,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "social-post"
@@ -3941,7 +3941,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3953,7 +3953,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3965,7 +3965,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -3977,7 +3977,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -3989,7 +3989,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -3999,7 +3999,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4011,7 +4011,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4023,7 +4023,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4035,7 +4035,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4047,7 +4047,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "public-document"
@@ -4073,7 +4073,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4085,7 +4085,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4097,7 +4097,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4109,7 +4109,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4121,7 +4121,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -4131,7 +4131,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4143,7 +4143,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4155,7 +4155,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4167,7 +4167,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4179,7 +4179,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "public-evidence-archive"
@@ -4205,7 +4205,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4217,7 +4217,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4229,7 +4229,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4241,7 +4241,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4253,7 +4253,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -4263,7 +4263,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4275,7 +4275,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4287,7 +4287,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4299,7 +4299,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4311,7 +4311,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "content-addressed-storage"
@@ -4337,7 +4337,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "tests"
+connector-part = "tests"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4349,7 +4349,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "proof"
+connector-part = "proof"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4361,7 +4361,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "bench"
+connector-part = "bench"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4373,7 +4373,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "rules"
+connector-part = "rules"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4385,7 +4385,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "form"
+connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
 key = "trial"
@@ -4395,7 +4395,7 @@ text = "0"
 zero = true
 
 [extra.parts_table.rows.cells.data]
-part = "trial"
+connector-part = "trial"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4407,7 +4407,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "example"
+connector-part = "example"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4419,7 +4419,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "docs"
+connector-part = "docs"
 
 [[extra.parts_table.rows.cells]]
 away = false
@@ -4431,7 +4431,7 @@ text = "1"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "api"
+connector-part = "api"
 
 [[extra.parts_table.rows.cells]]
 away = true
@@ -4443,7 +4443,7 @@ text = "2"
 zero = false
 
 [extra.parts_table.rows.cells.data]
-part = "mcp"
+connector-part = "mcp"
 
 [extra.parts_table.rows.data]
 parts-row = "external-workflow-webhook"
