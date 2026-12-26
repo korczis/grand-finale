@@ -119,14 +119,18 @@ pub fn load(root: &Path) -> Result<ToolsFile, String> {
     let mut problems: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
     problems.extend(strays(&file.tool).iter().map(ToString::to_string));
     problems.extend(check(&file));
+    sound(&problems).map(|_| file)
+}
+
+/// Refuses a capability registry with a problem, naming all of them.
+fn sound(problems: &[String]) -> Result<(), String> {
     if problems.is_empty() {
-        Ok(file)
-    } else {
-        Err(format!(
-            "the capability registry ({COMPOSITION}, {FILE}):\n  {}",
-            problems.join("\n  ")
-        ))
+        return Ok(());
     }
+    Err(format!(
+        "the capability registry ({COMPOSITION}, {FILE}):\n  {}",
+        problems.join("\n  ")
+    ))
 }
 
 /// A tool declared in the tools file, outside every module: no surface would offer it, so it is
@@ -1476,10 +1480,9 @@ mod tests {
         let with = |change: &dyn Fn(&mut ToolsFile)| {
             let mut reg = Registry::load(root).unwrap();
             change(&mut reg.tools);
-            let (mut ctx, pages) = super::super::assemble(root, &reg)?;
-            documents(&mut ctx, &pages).map(|_| ())
+            super::super::assemble(root, &reg).map(|_| ()).unwrap_err()
         };
-        let said = with(&|f| drop(f.page_kinds.remove("faq"))).unwrap_err();
+        let said = with(&|f| drop(f.page_kinds.remove("faq")));
         assert!(said.contains("pages of kind 'faq'"), "{said}");
         // A family of pages with no record is named by the page that lists it.
         let mut reg = Registry::load(root).unwrap();
@@ -1498,9 +1501,9 @@ mod tests {
         assert_eq!(rules["name"], json!(list.title));
         let tools = docs["api/v1/en/tools.json"].to_string();
         assert!(tools.contains("\"rules\""), "the tools offer it too");
-        let said = with(&|f| f.more.rules.push("moon".into())).unwrap_err();
+        let said = with(&|f| f.more.rules.push("moon".into()));
         assert!(said.contains("no entry 'moon'"), "{said}");
-        let said = with(&|f| f.kind[0].from = Some("nothing".into())).unwrap_err();
+        let said = with(&|f| f.kind[0].from = Some("nothing".into()));
         assert!(said.contains("both make audiences"), "{said}");
         let moons = |f: &mut ToolsFile, from: &str| {
             f.kind[0].id = "moons".into();
@@ -1509,21 +1512,20 @@ mod tests {
         let said = with(&|f| {
             moons(f, "nothing");
             f.kind[0].from = None;
-        })
-        .unwrap_err();
+        });
         assert!(said.contains("moons names no page kind"), "{said}");
-        let said = with(&|f| moons(f, "nothing")).unwrap_err();
+        let said = with(&|f| moons(f, "nothing"));
         assert!(said.contains("the site has no moons"), "{said}");
         let twice = |f: &mut ToolsFile| {
             f.kind[1].id = f.kind[0].id.clone();
             f.kind[1].from = f.kind[0].from.clone();
         };
         assert!(refusal(twice).contains("kind audiences is declared twice"));
-        let said = with(&twice).unwrap_err();
+        let said = with(&twice);
         assert!(said.contains("two entries are audiences/"), "{said}");
-        let said = with(&|f| f.more.keys.push("moon".into())).unwrap_err();
+        let said = with(&|f| f.more.keys.push("moon".into()));
         assert!(said.contains("no section 'moon'"), "{said}");
-        let said = with(&|f| moons(f, "connectors")).unwrap_err();
+        let said = with(&|f| moons(f, "connectors"));
         assert!(said.contains("without an id"), "{said}");
     }
 
@@ -1570,5 +1572,12 @@ mod tests {
         assert!(rules.join("new.json").exists());
         assert!(!rules.join("old.json").exists());
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_problem_of_the_registry_is_told_with_its_files() {
+        assert_eq!(sound(&[]), Ok(()));
+        let e = sound(&["one".into(), "two".into()]).unwrap_err();
+        assert!(e.contains(FILE) && e.ends_with("\n  one\n  two"), "{e}");
     }
 }

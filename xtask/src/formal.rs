@@ -28,7 +28,7 @@ pub const LABELS: [&str; 7] = [
 ];
 /// This release runs only simulated carriers, so no threat is answered by more.
 const CEILING: &str = "simulated";
-const INVARIANTS: usize = 16;
+const INVARIANTS: usize = 17;
 const ALLOWED_AXIOMS: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];
 const REJECTED: &str = "evidence.rejected.";
 
@@ -669,24 +669,28 @@ fn judge_audit(passed: bool, printed: &str) -> Result<String, String> {
     Ok(summary.trim().to_string())
 }
 
-/// `cargo xtask formal [--audit]`: judges `formal/` alone, writing nothing.
-pub fn report(root: &Path, audit: bool) -> Result<String, String> {
+/// `cargo xtask formal [--audit]`: judges `formal/` alone, writing nothing. The audit runs `lake`.
+pub fn report(root: &Path, lake: Option<&str>) -> Result<String, String> {
     run(root, &mut Out::new(true))?;
     let mut said = format!(
         "formal: {INVARIANTS} invariants and every threat are backed by the code; \
          no sorry, admit, native_decide or axiom"
     );
-    if audit {
-        let lean = std::process::Command::new("lake")
-            .args(["env", "lean", "Audit.lean"])
-            .current_dir(root.join("formal/GrandFinale"))
-            .output()
-            .map_err(|e| format!("lake: {e} (install elan, then run `lake build` first)"))?;
-        let printed = [lean.stdout, lean.stderr].concat();
-        let summary = judge_audit(lean.status.success(), &String::from_utf8_lossy(&printed))?;
-        said = format!("{said}\n{summary}");
+    if let Some(lake) = lake {
+        said = format!("{said}\n{}", audited(root, lake)?);
     }
     Ok(said)
+}
+
+/// Runs `Audit.lean` with `lake` and judges what it prints.
+fn audited(root: &Path, lake: &str) -> Result<String, String> {
+    let lean = std::process::Command::new(lake)
+        .args(["env", "lean", "Audit.lean"])
+        .current_dir(root.join("formal/GrandFinale"))
+        .output()
+        .map_err(|e| format!("{lake}: {e} (install elan, then run `lake build` first)"))?;
+    let printed = [lean.stdout, lean.stderr].concat();
+    judge_audit(lean.status.success(), &String::from_utf8_lossy(&printed))
 }
 
 #[cfg(test)]
@@ -738,7 +742,7 @@ mod tests {
         assert_eq!(judge(&e), Vec::<String>::new());
         let committed = std::fs::read_to_string(root().join("formal/threats.json")).unwrap();
         assert_eq!(derive(&e), committed);
-        assert!(report(&root(), false).unwrap().starts_with("formal: 16"));
+        assert!(report(&root(), None).unwrap().starts_with("formal: 17"));
     }
 
     #[test]
@@ -792,6 +796,7 @@ mod tests {
                 "cancel-during-hol.scenario.json not found",
             ),
             ("id = \"INV-015\"", "id = \"INV-016\"", "invariant ids"),
+            ("title = \"Identity", "title = \"\" #", "missing title"),
             (
                 "rust_tests = []",
                 "rust_tests = 1",
@@ -815,7 +820,7 @@ mod tests {
         refused(&e, "INV-015: no Rust test and no gap");
         refused(&e, "INV-015: no scenario and neither gap");
         let short = head.trim_end().strip_suffix("[[invariant]]").unwrap();
-        refused(&with(short, THREATS, ""), "holds 14 rows, not 16");
+        refused(&with(short, THREATS, ""), "holds 14 rows, not 17");
     }
 
     #[test]
@@ -1001,5 +1006,26 @@ mod tests {
         let why = run(&dir, &mut Out::new(false)).unwrap_err();
         assert!(why.starts_with("formal/threats.toml:"), "{why}");
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// The audit runs in lean.yml; here a program of the test's own answers in its place.
+    #[test]
+    fn the_audit_is_what_lean_prints_and_a_machine_without_it_is_told() {
+        use std::os::unix::fs::PermissionsExt;
+        let lake = std::env::temp_dir().join(format!("gf-lake-{}", std::process::id()));
+        let answer = |said: &str| {
+            std::fs::write(&lake, format!("#!/bin/sh\nprintf '{said}'\n")).unwrap();
+            std::fs::set_permissions(&lake, std::fs::Permissions::from_mode(0o755)).unwrap();
+            report(&root(), lake.to_str())
+        };
+        let sound = "%s\\n' \"'a' does not depend on any axioms\" 'AUDIT OK theorems=1";
+        assert!(answer(sound).unwrap().ends_with("\nAUDIT OK theorems=1"));
+        assert!(answer("").is_err());
+        std::fs::remove_file(&lake).unwrap();
+        let e = report(&root(), Some("no-such-lake")).unwrap_err();
+        assert!(
+            e.starts_with("no-such-lake: ") && e.contains("install elan"),
+            "{e}"
+        );
     }
 }

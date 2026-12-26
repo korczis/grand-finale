@@ -24,7 +24,6 @@ mod modules;
 mod papers;
 mod portrait;
 mod presence;
-mod scene;
 mod site;
 mod svg;
 mod table;
@@ -52,14 +51,31 @@ fn root_from(run_time: Option<std::ffi::OsString>) -> PathBuf {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if let Err(e) = run(root(), &args) {
-        eprintln!("xtask: {e}");
-        std::process::exit(1);
+    match run(root(), &args) {
+        Ok(said) => println!("{said}"),
+        Err(e) => {
+            eprintln!("xtask: {e}");
+            std::process::exit(1);
+        }
+    }
+}
+
+/// What a generation did, or which files a check found stale.
+fn generated(out: &Out) -> Result<String, String> {
+    if !out.stale.is_empty() {
+        Err(format!(
+            "generated files are stale (run `cargo xtask gen`):\n  {}",
+            out.stale.join("\n  ")
+        ))
+    } else if out.check {
+        Ok("gen --check: every generated file is current".into())
+    } else {
+        Ok(format!("gen: {} file(s) written", out.written))
     }
 }
 
 /// One command, by its name and arguments.
-fn run(root: PathBuf, args: &[String]) -> Result<(), String> {
+fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
     let check = args.iter().any(|a| a == "--check");
     match args.first().map(String::as_str) {
         Some("gen") => {
@@ -70,34 +86,22 @@ fn run(root: PathBuf, args: &[String]) -> Result<(), String> {
                 .and_then(|_| fixtures::safety(&root, &mut out))
                 .and_then(|_| site::run(&root, &mut out))
                 .and_then(|_| papers::run(&root, &mut out));
-            r.and_then(|_| {
-                if check && !out.stale.is_empty() {
-                    Err(format!(
-                        "generated files are stale (run `cargo xtask gen`):\n  {}",
-                        out.stale.join("\n  ")
-                    ))
-                } else {
-                    if !check {
-                        println!("gen: {} file(s) written", out.written);
-                    } else {
-                        println!("gen --check: every generated file is current");
-                    }
-                    Ok(())
-                }
-            })
+            r.and_then(|_| generated(&out))
         }
-        Some("formal") => formal::report(&root, args.iter().any(|a| a == "--audit"))
-            .map(|said| println!("{said}")),
+        Some("formal") => {
+            let audit = args.iter().any(|a| a == "--audit");
+            formal::report(&root, audit.then_some("lake"))
+        }
         Some("languages") => languages::check(&root)
-            .map(|n| println!("languages: no Python in {n} tracked files")),
-        Some("covered") => covered::check(&root, &args[1..]).map(|said| println!("{said}")),
-        Some("cards") => site::cards(&root).map(|n| println!("cards: {n} social card(s) written")),
+            .map(|n| format!("languages: no Python in {n} tracked files")),
+        Some("covered") => covered::check(&root, &args[1..]),
+        Some("cards") => site::cards(&root).map(|n| format!("cards: {n} social card(s) written")),
         Some("articles") => site::articles(&root, &args[1..])
-            .map(|_| println!("articles: every text meets the bar")),
+            .map(|_| "articles: every text meets the bar".into()),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
-            .map(|n| println!("api: {n} document(s) written")),
+            .map(|n| format!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> <base> | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     }
@@ -105,7 +109,8 @@ fn run(root: PathBuf, args: &[String]) -> Result<(), String> {
 
 #[cfg(test)]
 mod root_tests {
-    use super::{root, root_from, run};
+    use super::{generated, root, root_from, run};
+    use crate::util::Out;
     use std::path::PathBuf;
 
     #[test]
@@ -114,14 +119,47 @@ mod root_tests {
             let args: Vec<String> = args.iter().map(|a| a.to_string()).collect();
             run(root(), &args)
         };
-        assert_eq!(run(&["languages"]), Ok(()));
-        assert_eq!(run(&["gen", "--check"]), Ok(()));
+        assert!(run(&["languages"]).unwrap().contains("no Python in "));
+        let gen = run(&["gen", "--check"]).unwrap();
+        assert!(gen.ends_with("every generated file is current"));
+        assert!(run(&["formal"]).unwrap().starts_with("formal: "));
+        assert!(run(&["articles", "features"]).unwrap().contains("the bar"));
         assert!(run(&["covered"])
             .unwrap_err()
             .contains("needs an lcov file"));
         for args in [&[][..], &["dance"][..]] {
             assert!(run(args).unwrap_err().starts_with("usage: cargo xtask gen"));
         }
+    }
+
+    #[test]
+    fn a_generation_says_what_it_wrote_and_a_check_what_is_stale() {
+        let mut out = Out::new(false);
+        out.written = 3;
+        assert_eq!(generated(&out).unwrap(), "gen: 3 file(s) written");
+        let mut out = Out::new(true);
+        out.stale.push("a.md".into());
+        let e = generated(&out).unwrap_err();
+        assert!(
+            e.contains("cargo xtask gen") && e.ends_with("\n  a.md"),
+            "{e}"
+        );
+    }
+
+    /// The site's API and its cards go below the root they are asked for.
+    #[test]
+    fn the_api_and_the_cards_are_written_below_the_root() {
+        let root = crate::util::broken("written", "site");
+        for (name, file) in [
+            ("api", "site/static/api"),
+            ("cards", "site/static/social/en"),
+        ] {
+            let _ = std::fs::remove_dir_all(root.join(file));
+            let said = run(root.clone(), &[name.to_string()]).unwrap();
+            assert!(said.starts_with(name) && !said.contains(" 0 "), "{said}");
+            assert!(root.join(file).is_dir(), "{file}");
+        }
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

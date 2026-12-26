@@ -1,11 +1,11 @@
 ---
 title: "GrandFinale modules"
-description: "The Lean modules of the formal model, from the engine's types to the sixteen invariant theorems and their witnesses."
+description: "The Lean modules of the formal model, from the engine's types to the seventeen invariant theorems and their witnesses."
 ---
 
 # GrandFinale modules
 
-The Lean modules of the formal model, from the engine's types to the sixteen invariant theorems
+The Lean modules of the formal model, from the engine's types to the seventeen invariant theorems
 and their witnesses.
 
 | Module | Models |
@@ -21,6 +21,7 @@ and their witnesses.
 | [`Adapters.lean`](Adapters.lean) | `adapters.rs`: the outbox, executed once per effect id. |
 | [`Extensions.lean`](Extensions.lean) | Modelled extensions the engine does not have: revocation, audience, classification. |
 | [`Modules.lean`](Modules.lean) | A connector's own rules can only refuse, whatever they are (INV-016). |
+| [`Sos.lean`](Sos.lean) | The SOS of a window and the class boundary: a call for help raises a notice and nothing else (INV-017). |
 | [`Invariants.lean`](Invariants.lean) | INV-001 to INV-016. |
 | [`Witnesses.lean`](Witnesses.lean) | One satisfiable instance per invariant, checked by `decide`. |
 
@@ -44,6 +45,7 @@ and their witnesses.
 | [Modules.lean](Modules.lean) | — |
 | [Run.lean](Run.lean) | — |
 | [Scans.lean](Scans.lean) | — |
+| [Sos.lean](Sos.lean) | — |
 | [Witnesses.lean](Witnesses.lean) | — |
 
 <!-- readme-index:end -->

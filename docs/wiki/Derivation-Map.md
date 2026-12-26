@@ -44,7 +44,7 @@ Ordered by how stale they already are.
 | Wiki WASM request table, Ecosystem Dependencies | `gf-wasm/src/lib.rs`, `Cargo.toml` | typed | S26 |
 | `scripts/terminal-session.json` | the real commands | typed: the `cargo test`, "Compiling" and site-build lines are not real output | S34 |
 | README badges and the "scaffold" note, the site's status note | build, plan records | static | S44 |
-| Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-016") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
+| Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-017") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
 
 ## Seams: where the parts meet
 

@@ -548,6 +548,18 @@ mod tests {
             people.contains("If 2 of them sign that they reached you"),
             "{people}"
         );
+        // A connection led to another step names that step.
+        for (to, said_so) in [("window", "say_then_window"), ("quorum", "say_then_quorum")] {
+            let mut p = read("fixtures/plans/family-legacy.plan.json");
+            let edges = p["edges"].as_array_mut().unwrap();
+            let unmet = edges
+                .iter_mut()
+                .find(|e| e["from"] == "quorum" && e["on"] == "unmet");
+            unmet.unwrap()["to"] = to.into();
+            let word = read("site/static/gen/words.en.json")[said_so].clone();
+            let people = section(&said(&p, "en"), "people");
+            assert!(people.contains(word.as_str().unwrap()), "{to}: {people}");
+        }
         // A removed connection pauses the plan, and the sentence says so.
         let mut p = read("fixtures/plans/family-legacy.plan.json");
         let edges = p["edges"].as_array_mut().unwrap();

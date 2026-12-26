@@ -287,12 +287,11 @@ fn fixtures(ctx: &Ctx) -> Vec<(String, Value)> {
 fn invariants(ctx: &Ctx, scenarios: &[&str], lang: &str) -> Vec<Item> {
     const FILE: &str = "formal/invariants.toml";
     let text = std::fs::read_to_string(ctx.root.join(FILE)).unwrap_or_default();
-    let Ok(v) = toml::from_str::<toml::Value>(&text) else {
-        return Vec::new();
-    };
+    let table = toml::from_str::<toml::Table>(&text).unwrap_or_default();
     let paper = format!("{}#proofs", route(Kind::Paper, lang, None));
-    v["invariant"]
-        .as_array()
+    table
+        .get("invariant")
+        .and_then(|v| v.as_array())
         .into_iter()
         .flatten()
         .filter_map(|i| {
@@ -648,10 +647,8 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
     // rule, what each test file holds, and what the ADR decided.
     let mut evidence = Map::new();
     let enforced = extra.get("enforced").cloned();
-    for k in ["function", "test"] {
-        let Some(f) = enforced.as_ref().and_then(|e| e.get(k)) else {
-            continue;
-        };
+    let shown = |k| Some((k, enforced.as_ref()?.get(k)?));
+    for (k, f) in ["function", "test"].into_iter().filter_map(shown) {
         let (path, line) = (
             f["path"].as_str().unwrap_or_default(),
             f["line"].as_u64().unwrap_or_default() as usize,
@@ -980,7 +977,6 @@ fn examples(ctx: &Ctx, r: &Rule, lang: &str, extra: &Map<String, Value>) -> Vec<
                     })
                     .collect(),
             );
-            let step = e["step"].as_u64();
             let sim = e["use_case"]["sim"].as_str().unwrap_or_default();
             let changes: Vec<Item> = match e["changes"].as_array() {
                 Some(c) if !c.is_empty() => c
@@ -988,10 +984,12 @@ fn examples(ctx: &Ctx, r: &Rule, lang: &str, extra: &Map<String, Value>) -> Vec<
                     .filter_map(Value::as_str)
                     .map(|c| Item::new(c).path(e["use_case"]["path"].as_str().unwrap_or_default()))
                     .collect(),
-                _ => vec![Item::new(ui("detail_unchanged")).path(match step {
-                    Some(n) => format!("{sim}?step={n}#s{n}"),
-                    None => sim.to_string(),
-                })],
+                _ => {
+                    // An unchanged scenario is played on the site, so the step has a place there.
+                    let step = &e["step"];
+                    let at = format!("{sim}?step={step}#s{step}");
+                    vec![Item::new(ui("detail_unchanged")).path(at)]
+                }
             };
             d.fact(
                 "change",
@@ -1223,5 +1221,21 @@ mod tests {
                 assert_eq!(ids[0], "status", "{ids:?}");
             }
         }
+    }
+
+    #[test]
+    fn a_root_without_the_proofs_or_the_decision_gives_no_facts() {
+        let mut reg = super::super::Registry::load(root()).unwrap();
+        reg.rules[0].adr = "9999".into();
+        let ctx = Ctx {
+            reg: &reg,
+            root: Path::new("/nowhere"),
+            sims: BTreeMap::new(),
+            problems: vec![],
+            paths: BTreeMap::new(),
+        };
+        assert!(adr_items(&ctx, &reg.rules[0]).is_empty());
+        assert!(fixtures(&ctx).is_empty());
+        assert!(invariants(&ctx, &["silent-release"], "en").is_empty());
     }
 }

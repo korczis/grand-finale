@@ -66,11 +66,8 @@ fn beats(sim: &Sim) -> (Vec<Beat>, Vec<(usize, Option<usize>)>) {
             waiting.push(i);
             continue;
         }
-        let place = match (&e.node, out.last()) {
-            (Some(n), _) => n.clone(),
-            (None, Some(b)) => b.place.clone(),
-            (None, None) => String::new(),
-        };
+        let before = out.last().map(|b| &b.place);
+        let place = e.node.as_ref().or(before).cloned().unwrap_or_default();
         // Opening a cycle and sending its challenge are one thing to a reader.
         let goes_on = out.last().is_some_and(|b| {
             !b.closed && b.cycle == e.cycle && (b.place == place || opening(&b.place))

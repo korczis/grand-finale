@@ -39,7 +39,7 @@
 use gf_engine::adapters::REGISTRY;
 use gf_engine::eval::evaluate;
 use gf_engine::policy::LIMITS;
-use gf_engine::sim::{parse_scenario, run, run_until};
+use gf_engine::sim::{first_of, parse_scenario, run, run_until};
 use gf_model::canonical::to_canonical;
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::describe::describe;
@@ -53,7 +53,7 @@ use gf_model::safety::track::geo_evaluate;
 use gf_model::safety::Problem;
 use gf_model::time::{parse_instant, parse_span};
 use gf_model::validate::{authorize, parse_and_validate, plan_digest, Report};
-use gf_model::{plan_statement, Evidence, LogEntry, NodeSpec, Plan, NODE_KINDS};
+use gf_model::{plan_statement, Evidence, LogEntry, Plan, NODE_KINDS};
 use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -212,10 +212,7 @@ fn simulate_op(req: &Value) -> Result<Value, String> {
     let s = parse_scenario(&s)?;
     let result = match req.get("until").and_then(Value::as_str) {
         Some(u) => {
-            let first = match &p.schedule().ok_or("no schedule")?.spec {
-                NodeSpec::Schedule { first, .. } => parse_instant(first).map_err(|e| e.0)?,
-                _ => unreachable!(),
-            };
+            let first = first_of(&p).ok_or("no schedule")?;
             run_until(&p, &s, first + parse_span(u).map_err(|e| e.0)?)
         }
         None => run(&p, &s),
@@ -492,6 +489,14 @@ mod tests {
     /// empty request, never "unknown op"), each name is listed once, and an operation whose name
     /// names a key or a signature signs with a test key and is offered to no tool. The operations a
     /// tool may ask for are pinned: a change to them fails here, and in the gate and the executor.
+    /// The table is built by the compiler, so the entry that builds it is run once here.
+    #[test]
+    fn an_operation_is_the_one_it_was_declared_as() {
+        let v = operation("version").unwrap();
+        let again = op(v.name, v.class, v.offer, v.run);
+        assert_eq!((again.run)(&json!({})), (v.run)(&json!({})));
+    }
+
     #[test]
     fn every_operation_is_listed_once_with_its_class() {
         let mut names = BTreeSet::new();

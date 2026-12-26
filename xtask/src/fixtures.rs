@@ -336,3 +336,40 @@ pub fn safety(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A fixture with one flaw stops the generation and is named.
+    #[test]
+    fn a_flawed_plan_session_or_scenario_is_refused_by_name() {
+        let root = crate::util::broken("fixtures", "fixtures");
+        let refused = |rel: &str, from: &str, to: &str| {
+            let file = root.join("fixtures").join(rel);
+            let text = std::fs::read_to_string(&file).unwrap();
+            assert!(text.contains(from), "{rel}: {from}");
+            std::fs::write(&file, text.replacen(from, to, 1)).unwrap();
+            let mut out = Out::new(true);
+            let e = run(&root, &mut out).and_then(|_| safety(&root, &mut out));
+            std::fs::write(&file, text).unwrap();
+            e.unwrap_err()
+        };
+        let e = refused(
+            "plans/journalist.plan.json",
+            "\"threshold\": 2",
+            "\"threshold\": 9",
+        );
+        assert!(e.contains("threshold"), "{e}");
+        let ride = "safety/motorcycle-ride.session.json";
+        let e = refused(ride, "\"subject\": \"rider\"", "\"subject\": \"nobody\"");
+        assert!(
+            e.starts_with("motorcycle-ride.session.json: ") && e.contains(" at "),
+            "{e}"
+        );
+        let late = "safety/motorcycle-ride/late-return.scenario.json";
+        let e = refused(late, "\"phase\": \"resolved\"", "\"phase\": \"active\"");
+        assert!(e.starts_with("scenario late-return:"), "{e}");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+}

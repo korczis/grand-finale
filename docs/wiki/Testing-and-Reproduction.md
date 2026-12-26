@@ -47,10 +47,11 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `connectors` | cargo-llvm-cov |
 | `connectors` | 100 % of gf-connect |
 | `connectors` | The rules of every connector answer within their budget |
-| `changed-lines` | Toolchain (rust-toolchain.toml) with llvm-tools |
-| `changed-lines` | cargo-llvm-cov |
-| `changed-lines` | Measure the workspace |
-| `changed-lines` | Every changed line ran |
+| `connectors` | Every operation of the engine answers within its budget |
+| `every-line` | Toolchain (rust-toolchain.toml) with llvm-tools |
+| `every-line` | cargo-llvm-cov |
+| `every-line` | Measure the workspace |
+| `every-line` | Every line ran |
 | `msrv` | Rust 1.90 (rust-version in Cargo.toml) |
 | `msrv` | check |
 
@@ -120,18 +121,39 @@ list is `cargo test --workspace -- --list`.
 Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time) and
 `gf-engine` (policy sandbox, adapters).
 
-## Every changed line is run by a test
+## Every line of Rust is run by a test
 
-CI measures the whole workspace and judges the lines a change adds or modifies
+CI measures the whole workspace and judges every line of code in it, old and new
 (rule `project.new-code-is-proven`). The same on your machine:
 
 ```sh
-cargo llvm-cov --workspace --locked --lcov --output-path target/changed.lcov
-cargo xtask covered target/changed.lcov origin/main
+cargo llvm-cov --workspace --locked --lcov --output-path target/lines.lcov
+cargo xtask covered target/lines.lcov
 ```
 
-A line no test ran is named by its file and number. One that cannot be run in a test is listed in
+Measure without optimisation. With a `[profile.dev]` above `opt-level = 0` in your own cargo
+configuration the compiler inlines small functions into the tests and their lines read as unrun; put
+`CARGO_PROFILE_DEV_OPT_LEVEL=0` before the first command.
+
+A line no test ran is named by its file and number. A line of closing brackets, and one that only
+stops the program because nothing may reach it (`unreachable!`, `panic!`), asks for no test. That a
+line ran says that a test reached it, not that the test would notice every mistake in it. One that cannot be run in a test is listed in
 `xtask/coverage-exempt.toml` with its reason, and leaves the list when it runs.
+
+## Every operation of the engine has a benchmark
+
+`cargo bench -p gf-wasm --bench operations` measures every operation the engine offers the browser
+(`OPERATIONS` in `crates/gf-wasm/src/lib.rs`) on every fixture it applies to: the plans, the
+scenarios, the safety sessions and the connector bindings. The median of 31 runs may take 4 ms for an
+operation that reads or signs and 60 ms for one that runs a scenario. An operation nobody wrote a
+request for fails the run. The figures are of the native build on the machine that ran them; the
+WASM build is slower.
+
+## A call for help: tests and a proof
+
+`crates/gf-engine/tests/class_a.rs` and `class_boundary.rs` raise signed, forged and unrouted SOS
+calls. `formal/GrandFinale/GrandFinale/Sos.lean` proves over a model of the window and of the path that
+such a call raises a notice and nothing else (INV-017).
 
 ## Connector rules: tests, a benchmark and a proof
 

@@ -245,7 +245,7 @@ impl<'a> Run<'a> {
     fn fix(&mut self, e: &GeoEntry, at: Instant) {
         let obs = &e.observation;
         let (Some(p), Some(accuracy)) = (obs.position, obs.accuracy_m) else {
-            return;
+            unreachable!("a fix without its position was refused")
         };
         if let Some((prev_at, prev, prev_accuracy)) = self.last_fix {
             let net = distance_m(&prev, &p) - f64::from(prev_accuracy) - f64::from(accuracy);

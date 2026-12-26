@@ -226,8 +226,6 @@ impl Run<'_> {
     fn derived(&self) -> Phase {
         if let Some(end) = self.ended {
             end
-        } else if !self.started {
-            Phase::Scheduled
         } else if self.sos
             || self.candidate_escalated
             || self.contact_escalated
@@ -647,7 +645,8 @@ pub fn safety_evaluate(
     };
     let mut seen = BTreeSet::new();
     loop {
-        let timer = run.timers().into_iter().min();
+        // A session always has a timer: at the latest its expiry.
+        let (due, timer) = run.timers().into_iter().min().expect("an expiry");
         let entry_at = items
             .peek()
             .map(|e| parse_instant(&e.at).unwrap_or(Instant::MAX));
@@ -656,26 +655,14 @@ pub fn safety_evaluate(
             (Some(a), Some(b)) => Some(a.min(b)),
             (a, b) => a.or(b),
         };
-        let evidence_first = match (evidence_at, timer) {
-            // evidence on the start's own second is in the session
-            (Some(e), Some((t, Timer::Start))) => e < t,
-            (Some(e), Some((t, _))) => e <= t,
-            (Some(_), None) => true,
-            _ => false,
-        };
-        let at = if evidence_first {
-            evidence_at.unwrap()
-        } else {
-            match timer {
-                Some((t, _)) => t,
-                None => break,
-            }
-        };
+        // evidence on the start's own second is in the session
+        let first = evidence_at.filter(|&e| e < due || (e == due && timer != Timer::Start));
+        let at = first.unwrap_or(due);
         if at > end || run.ended.is_some() {
             break;
         }
-        if !evidence_first {
-            run.fire(at, timer.expect("checked above").1);
+        if first.is_none() {
+            run.fire(at, timer);
             continue;
         }
         if geo_at == Some(at) && entry_at.is_none_or(|e| e >= at) {

@@ -526,3 +526,35 @@ fn a_response_key_signs_no_revision() {
         report.authorization
     );
 }
+
+/// A wallet writes the last byte of one signature in two ways. Both are true, and both are one
+/// answer: a window that wants two channels is not closed by one channel heard twice.
+#[test]
+fn one_answer_written_in_two_ways_counts_once() {
+    let mut p = plan();
+    for n in &mut p.nodes {
+        if let NodeSpec::Window {
+            required_confirmations,
+            ..
+        } = &mut n.spec
+        {
+            *required_confirmations = 2;
+        }
+    }
+    let p = authorize(p, &test_signing_key("key.principal"));
+    let mut log = simulate(&p, vec![confirm(0, "1h", "ch.wallet", None)]).log;
+    let mut again = log[0].clone();
+    let Evidence::Response { proof, .. } = &mut again.evidence else {
+        panic!("{again:?}");
+    };
+    let v = u8::from_str_radix(&proof[proof.len() - 2..], 16).unwrap();
+    proof.truncate(proof.len() - 2);
+    proof.push_str(&format!("{:02x}", v - 27));
+    again.seq = 1;
+    log.push(again);
+    let t = evaluate(&p, &log, end(&p));
+    assert_eq!(about(&t, 0), [("accepted".into(), ACCEPTED.into())]);
+    let once = "evidence.counted_once".to_string();
+    assert_eq!(about(&t, 1), [("ignored".into(), once)]);
+    assert_ne!(result(&t, 0), "confirmed");
+}

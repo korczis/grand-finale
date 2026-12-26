@@ -1,4 +1,4 @@
-# Grand Finale invariants INV-001 .. INV-016: the Lean theorem that proves each one over the
+# Grand Finale invariants INV-001 .. INV-017: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
 # status. `cargo xtask gen --check` validates this file in CI.
 #
@@ -254,4 +254,22 @@ rust_tests = [
 scenarios = []
 scenarios_note = "A scenario replays a plan; connector settings are judged before a plan runs."
 # simulated: the rules judge settings; every adapter is verified against an emulator only.
+status = "simulated"
+
+[[invariant]]
+id = "INV-017"
+title = "A call for help raises a notice and nothing else"
+cs.title = "Volání o pomoc vyvolá upozornění a nic jiného"
+theorem = "GrandFinale.inv017_sos_raises_only_a_notice"
+rust_tests = [
+  "a_verified_sos_raises_a_notice_without_a_friend_quorum",
+  "a_forged_sos_is_rejected",
+  "an_sos_the_plan_does_not_route_is_recorded_and_changes_nothing",
+  "a_release_can_never_follow_an_sos",
+  "an_sos_never_releases_or_publishes",
+  "whatever_rhai_proposes_after_an_sos_no_release_or_publication_follows",
+]
+scenarios = []
+scenarios_note = "The Rust tests raise the calls; the recorded safety sessions are judged by another evaluator."
+# simulated: the engine enforces the class boundary on synthetic plans and logs.
 status = "simulated"

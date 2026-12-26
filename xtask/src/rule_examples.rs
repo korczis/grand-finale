@@ -731,4 +731,20 @@ mod tests {
             ["registry/rules.toml: words.cs.b has no words.en.b"]
         );
     }
+
+    #[test]
+    fn a_plan_that_only_tells_people_ends_notified() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let reg = super::super::Registry::load(root).unwrap();
+        let ctx = Ctx {
+            reg: &reg,
+            root,
+            sims: BTreeMap::new(),
+            problems: Vec::new(),
+            paths: BTreeMap::new(),
+        };
+        let told =
+            toml::from_str("scenario = \"evening-walk-missed\"\nrule = \"schedule.due\"").unwrap();
+        assert_eq!(ran(&ctx, "accepts", &told).unwrap().end, "notified");
+    }
 }

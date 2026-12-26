@@ -636,38 +636,6 @@ pub fn motif(name: &str) -> Result<String, String> {
     Ok(s)
 }
 
-/// Draws a whole scene into an open picture.
-type Draw = fn(&mut String);
-
-/// An audience's portrait (768x480, the editorial photographs' size) for an audience that has no
-/// photograph yet: the invented person of its motif (`crate::portrait`) on the cards' backdrop.
-pub fn portrait(motif: &str) -> Result<String, String> {
-    let scene: Option<(&str, Draw)> = match motif {
-        "away" => Some((
-            "A hiker with a backpack, seen from behind, above the valleys",
-            crate::scene::away,
-        )),
-        "ride" => Some((
-            "A motorcycle rider, seen from behind, on an open road",
-            crate::scene::ride,
-        )),
-        _ => None,
-    };
-    if let Some((label, draw)) = scene {
-        let mut s = open(768, 480, label);
-        draw(&mut s);
-        s.push_str("</svg>\n");
-        return Ok(s);
-    }
-    let person = crate::portrait::persona(motif)?;
-    let mut s = open(768, 480, "A drawn, invented person");
-    let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"768\" height=\"480\" fill=\"url(#g)\"/>");
-    s.push_str("<g transform=\"translate(217 0) scale(0.76)\">\n");
-    crate::portrait::group(&mut s, &[&person], 0.0);
-    s.push_str("</g>\n</svg>\n");
-    Ok(s)
-}
-
 /// The photograph a card is laid over by scripts/cards.mjs: a file under site/static, and where
 /// its frame begins; it reaches the card's right edge.
 #[derive(Clone, Debug, PartialEq)]
@@ -851,5 +819,28 @@ mod tests {
             "{cut:?}"
         );
         assert_eq!(wrap("abcdefghijklmnop qr", 5, 1), vec!["abcd…"]);
+    }
+
+    #[test]
+    fn a_motif_nobody_drew_is_refused_and_a_card_without_people_keeps_the_whole_width() {
+        let e = motif("nothing").unwrap_err();
+        assert!(e.contains("no illustration for motif 'nothing'"), "{e}");
+        let card = card_with("https://example.test/", "K", "T", "S", "cs", &[], None);
+        assert!(card.contains("text-anchor=\"end\""));
+    }
+
+    /// A long run is labelled by the week, or its days would print over one another.
+    #[test]
+    fn a_long_timeline_is_labelled_by_the_week() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let mut sim = super::super::site::simulated(&root, "silent-release").unwrap();
+        let day = |n: i64| {
+            let first = gf_model::time::parse_instant(&sim.trace.events[0].at).unwrap();
+            gf_model::time::format_instant(first + n * 86_400)
+        };
+        let (soon, late) = (timeline(&sim), day(60));
+        sim.trace.events.last_mut().unwrap().at = late;
+        let drawn = timeline(&sim);
+        assert_ne!(drawn, soon);
     }
 }

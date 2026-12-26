@@ -387,7 +387,9 @@ pub fn problems(n: &Navigation, reg: &Registry, sims: &BTreeMap<String, Sim>) ->
         let of: Vec<&Moment> = n.nav.moment.iter().filter(|m| m.scenario == u.id).collect();
         match of.as_slice() {
             [m] => {
-                if !records(&sims[&u.scenario], &m.rule) {
+                // A scenario that is not there is the registry check's to name.
+                let run = sims.get(&u.scenario);
+                if run.is_some_and(|sim| !records(sim, &m.rule)) {
                     out.push(format!(
                         "{file}: moment of '{}': the run of {} never records '{}'",
                         u.id, u.scenario, m.rule
@@ -1029,9 +1031,9 @@ pub fn enrich(ctx: &mut Ctx, pages: &mut [Page]) {
             Kind::UseCase => {
                 // Which of the connectors that name this scenario its run really uses.
                 for family in ["connectors_detection", "connectors_release"] {
-                    let Some(Value::Array(items)) = p.extra.get_mut(family) else {
-                        continue;
-                    };
+                    let mut none = Vec::new();
+                    let named = p.extra.get_mut(family).and_then(Value::as_array_mut);
+                    let items = named.unwrap_or(&mut none);
                     for it in items.iter_mut() {
                         let cid = it["id"].as_str().unwrap_or_default().to_string();
                         let c = reg

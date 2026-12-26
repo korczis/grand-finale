@@ -3,7 +3,7 @@
 
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, Trace};
-use gf_engine::sim::{parse_scenario, run, run_until, Scenario};
+use gf_engine::sim::{first_of, parse_scenario, run, run_until, Scenario};
 use gf_model::crypto::test_signing_key;
 use gf_model::describe::describe;
 use gf_model::safety::scenario::{self, SafetyRun, SafetyScenario};
@@ -201,13 +201,7 @@ fn simulate(args: &[String]) -> Result<ExitCode, String> {
     let plan = load_plan(&plan_path)?;
     let result = match flag("--until") {
         Some(u) => {
-            let first = plan
-                .schedule()
-                .and_then(|n| match &n.spec {
-                    gf_model::NodeSpec::Schedule { first, .. } => parse_instant(first).ok(),
-                    _ => None,
-                })
-                .ok_or("plan has no schedule")?;
+            let first = first_of(&plan).ok_or("plan has no schedule")?;
             run_until(&plan, &s, first + parse_span(&u).map_err(|e| e.0)?)
         }
         None => run(&plan, &s),

@@ -530,7 +530,9 @@ mod tests {
                 }
                 // Steps of one instant of one cycle never contradict each other.
                 let next = s.trace.events.get(i + 1);
-                if next.is_some_and(|n| n.at == s.trace.events[i].at && n.cycle.is_none()) {
+                if next.is_some_and(|n| {
+                    (&n.at, n.cycle) == (&s.trace.events[i].at, s.trace.events[i].cycle)
+                }) {
                     assert_eq!(who, super::super::who_can(&s, i + 1), "{name}");
                 }
             }

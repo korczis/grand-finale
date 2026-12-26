@@ -1,19 +1,20 @@
-//! Every changed Rust line is run by a test (rule `project.new-code-is-proven`): the lines a change
-//! adds or modifies, read from git, against the line counts `cargo llvm-cov --lcov` wrote.
+//! Every line of Rust in the repository is run by a test (rule `project.new-code-is-proven`):
+//! the tracked files, read from git, against the line counts `cargo llvm-cov --lcov` wrote.
 //!
-//! A line without a count is no code (a comment, a type) and asks for nothing, and neither does one
-//! of closing brackets alone. What stays
-//! unrun on purpose is listed in `xtask/coverage-exempt.toml` with its reason, printed on every
-//! run; an entry whose line is gone or runs by now is refused, so the list only shrinks.
+//! A line without a count is no code (a comment, a type) and asks for nothing. Neither does one of
+//! closing brackets alone, nor one that stops the program because nothing may reach it
+//! (`unreachable!`, `panic!`): a test that ran it would have failed. What else stays unrun on
+//! purpose is listed in `xtask/coverage-exempt.toml` with its reason, printed on every run; an
+//! entry whose line is gone or runs by now is refused, so the list only shrinks.
 
 use serde::Deserialize;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::path::Path;
 
 const EXEMPT: &str = "xtask/coverage-exempt.toml";
 
-/// Line numbers by the file's path from the repository's root.
-type Lines = BTreeMap<String, BTreeSet<usize>>;
+/// How often each line with code ran, by the file's path from the repository's root.
+type Counts = BTreeMap<String, BTreeMap<usize, u64>>;
 
 #[derive(Deserialize, Default)]
 #[serde(deny_unknown_fields)]
@@ -31,34 +32,18 @@ struct Exempt {
     because: String,
 }
 
-/// The new side of each hunk of a `git diff --unified=0`.
-fn changed(diff: &str) -> Result<Lines, String> {
-    let mut out = Lines::new();
-    let mut file = None;
-    for line in diff.lines() {
-        if let Some(path) = line.strip_prefix("+++ ") {
-            file = path.strip_prefix("b/").map(str::to_string);
-        } else if let Some(hunk) = line.strip_prefix("@@ ") {
-            let Some(file) = &file else { continue };
-            let bad = || format!("git diff: a hunk that cannot be read: {line}");
-            let new = hunk.split(' ').nth(1).and_then(|h| h.strip_prefix('+'));
-            let (from, count) = new
-                .map(|h| h.split_once(',').unwrap_or((h, "1")))
-                .ok_or_else(bad)?;
-            let from: usize = from.parse().map_err(|_| bad())?;
-            let count: usize = count.parse().map_err(|_| bad())?;
-            out.entry(file.clone())
-                .or_default()
-                .extend(from..from + count);
-        }
-    }
-    Ok(out)
+/// Whether a line asks for a test at all.
+fn asks(line: &str) -> bool {
+    let stops = ["unreachable!(", "panic!("]
+        .iter()
+        .any(|m| line.contains(m));
+    !stops && line.contains(char::is_alphanumeric)
 }
 
 /// The lines with code and how often each ran, from an lcov report. A file reported more than once
 /// (a library and its tests) counts a line as run when any of its records ran it.
-fn counts(lcov: &str, root: &Path) -> Result<BTreeMap<String, BTreeMap<usize, u64>>, String> {
-    let mut out: BTreeMap<String, BTreeMap<usize, u64>> = BTreeMap::new();
+fn counts(lcov: &str, root: &Path) -> Result<Counts, String> {
+    let mut out: Counts = BTreeMap::new();
     let mut file = String::new();
     for line in lcov.lines() {
         if let Some(path) = line.strip_prefix("SF:") {
@@ -86,17 +71,17 @@ fn counts(lcov: &str, root: &Path) -> Result<BTreeMap<String, BTreeMap<usize, u6
     Ok(out)
 }
 
-/// What the gate says: how many changed lines of code it judged and which exemptions it used.
+/// What the gate says: how many lines of code it judged and which exemptions it used.
 #[derive(Debug, PartialEq)]
 struct Verdict {
     judged: usize,
     exempt: Vec<String>,
 }
 
-/// `read` gives a file's text in the tree being judged.
+/// `files` are the repository's Rust files and `read` gives the text of one.
 fn judge(
-    changed: &Lines,
-    counts: &BTreeMap<String, BTreeMap<usize, u64>>,
+    files: &[&str],
+    counts: &Counts,
     exempt: &[Exempt],
     read: impl Fn(&str) -> Option<String>,
 ) -> Result<Verdict, String> {
@@ -128,7 +113,7 @@ fn judge(
         }
     }
     let mut judged = 0;
-    for (file, lines) in changed {
+    for &file in files {
         let Some(of_file) = counts.get(file) else {
             // A test's own file is not measured; a source file with code that no build measured is
             // a gap that would otherwise look like a pass.
@@ -138,16 +123,13 @@ fn judge(
             }
             continue;
         };
-        for n in lines {
-            let Some(ran) = of_file.get(n) else { continue };
+        for (n, ran) in of_file {
             let line = text(file, *n);
-            // A line of closing brackets says nothing of its own; its count is the error path of
-            // the call above it. The browser gate (tests/e2e/coverage.mjs) reads it the same way.
-            if !line.contains(char::is_alphanumeric) {
+            if !asks(&line) {
                 continue;
             }
             judged += 1;
-            if *ran == 0 && !exempt.iter().any(|e| e.file == *file && e.line == line) {
+            if *ran == 0 && !exempt.iter().any(|e| e.file == file && e.line == line) {
                 found.push(format!("{file}:{n}: no test ran: {line}"));
             }
         }
@@ -183,35 +165,25 @@ fn git(root: &Path, args: &[&str]) -> Result<String, String> {
     }
 }
 
-/// `covered <lcov file> <base>`: judges what the tree changed since it left `base`.
+/// `covered <lcov file>`: judges every Rust file git tracks or is about to.
 pub fn check(root: &Path, args: &[String]) -> Result<String, String> {
-    let [report, base] = args else {
-        return Err("covered needs an lcov file and the revision to compare with".into());
+    let [report] = args else {
+        return Err("covered needs an lcov file".into());
     };
     let lcov = std::fs::read_to_string(root.join(report)).map_err(|e| format!("{report}: {e}"))?;
-    let from = git(root, &["merge-base", base, "HEAD"])?;
-    let diff = git(
-        root,
-        &[
-            "diff",
-            "--unified=0",
-            "--no-color",
-            "--no-ext-diff",
-            from.trim(),
-            "--",
-            "*.rs",
-        ],
-    )?;
     let list = match std::fs::read_to_string(root.join(EXEMPT)) {
         Ok(text) => toml::from_str::<Exemptions>(&text).map_err(|e| format!("{EXEMPT}: {e}"))?,
         Err(_) => Exemptions::default(),
     };
-    let v = judge(&changed(&diff)?, &counts(&lcov, root)?, &list.exempt, |f| {
+    let known = ["ls-files", "--cached", "--others", "--exclude-standard"];
+    let files = git(root, &[&known[..], &["--", "*.rs"]].concat())?;
+    let files: Vec<&str> = files.lines().collect();
+    let v = judge(&files, &counts(&lcov, root)?, &list.exempt, |f| {
         std::fs::read_to_string(root.join(f)).ok()
     })?;
     let mut said = v.exempt;
     said.push(format!(
-        "covered: every one of {} changed line(s) of code ran in a test",
+        "covered: every one of {} line(s) of code ran in a test",
         v.judged
     ));
     Ok(said.join("\n"))
@@ -221,16 +193,12 @@ pub fn check(root: &Path, args: &[String]) -> Result<String, String> {
 mod tests {
     use super::*;
 
-    const DIFF: &str = "diff --git a/crates/a/src/lib.rs b/crates/a/src/lib.rs\n--- a/crates/a/src/lib.rs\n+++ b/crates/a/src/lib.rs\n@@ -1 +1,2 @@ fn x\n+one\n+two\n@@ -9,2 +8,0 @@\n-gone\n@@ -20 +19 @@\n+three\ndiff --git a/old.rs b/old.rs\n--- a/old.rs\n+++ /dev/null\n@@ -1 +0,0 @@\n-x\n";
+    const FILE: &str = "crates/a/src/lib.rs";
     const SOURCE: &str = "fn one() {\n    two();\n    three();\n}\n";
 
-    fn lines(file: &str, n: &[usize]) -> Lines {
-        [(file.to_string(), n.iter().copied().collect())].into()
-    }
-
-    fn report(ran: [u64; 3]) -> BTreeMap<String, BTreeMap<usize, u64>> {
+    fn report(ran: [u64; 3]) -> Counts {
         let lcov = format!(
-            "SF:/r/crates/a/src/lib.rs\nDA:1,{}\nDA:2,{}\nDA:3,{}\nend_of_record\n",
+            "SF:/r/{FILE}\nDA:1,{}\nDA:2,{}\nDA:3,{}\nDA:4,0\nend_of_record\n",
             ran[0], ran[1], ran[2]
         );
         counts(&lcov, Path::new("/r")).unwrap()
@@ -238,24 +206,14 @@ mod tests {
 
     fn exempt(line: &str, because: &str) -> Vec<Exempt> {
         vec![Exempt {
-            file: "crates/a/src/lib.rs".into(),
+            file: FILE.into(),
             line: line.into(),
             because: because.into(),
         }]
     }
 
-    fn verdict(changed: &Lines, ran: [u64; 3], ex: &[Exempt]) -> Result<Verdict, String> {
-        judge(changed, &report(ran), ex, |_| Some(SOURCE.into()))
-    }
-
-    #[test]
-    fn a_diff_gives_the_lines_of_its_new_side() {
-        let c = changed(DIFF).unwrap();
-        assert_eq!(c, lines("crates/a/src/lib.rs", &[1, 2, 19]));
-        for bad in ["@@ -1 @@", "@@ -1 +x @@", "@@ -1 +1,y @@"] {
-            let e = changed(&format!("+++ b/a.rs\n{bad}\n")).unwrap_err();
-            assert!(e.contains("cannot be read"), "{e}");
-        }
+    fn verdict(ran: [u64; 3], ex: &[Exempt], text: &str) -> Result<Verdict, String> {
+        judge(&[FILE], &report(ran), ex, |_| Some(text.into()))
     }
 
     #[test]
@@ -270,113 +228,81 @@ mod tests {
     }
 
     #[test]
-    fn a_changed_line_no_test_ran_is_refused_by_file_and_line() {
-        let c = lines("crates/a/src/lib.rs", &[1, 2, 4]);
-        let ok = verdict(&c, [1, 1, 0], &[]).unwrap();
-        assert_eq!((ok.judged, ok.exempt.len()), (2, 0), "line 4 is no code");
-        let e = verdict(&c, [1, 0, 0], &[]).unwrap_err();
-        assert!(
-            e.contains("crates/a/src/lib.rs:2: no test ran: two();"),
-            "{e}"
-        );
-        assert!(!e.contains(":3:"), "line 3 did not change: {e}");
+    fn a_line_no_test_ran_is_refused_by_file_and_line() {
+        let ok = verdict([1, 1, 1], &[], SOURCE).unwrap();
+        assert_eq!((ok.judged, ok.exempt.len()), (3, 0), "line 4 is a bracket");
+        let e = verdict([1, 0, 1], &[], SOURCE).unwrap_err();
+        assert!(e.contains(&format!("{FILE}:2: no test ran: two();")), "{e}");
+        assert!(e.starts_with("1 finding(s)"), "{e}");
+    }
+
+    #[test]
+    fn a_line_that_only_stops_the_program_asks_for_no_test() {
+        for stop in ["_ => unreachable!(),", "Ok(_) => panic!(\"accepted\"),"] {
+            let text = SOURCE.replace("two();", stop);
+            assert_eq!(verdict([1, 0, 1], &[], &text).unwrap().judged, 2);
+        }
     }
 
     #[test]
     fn an_exemption_needs_a_reason_and_leaves_when_its_line_runs() {
-        let c = lines("crates/a/src/lib.rs", &[2]);
-        let ok = verdict(&c, [1, 0, 1], &exempt("two();", "needs a disk that fails")).unwrap();
+        let because = exempt("two();", "needs a disk that fails");
+        let ok = verdict([1, 0, 1], &because, SOURCE).unwrap();
         assert!(ok.exempt[0].contains("needs a disk that fails"));
-        let e = verdict(&c, [1, 0, 1], &exempt("two();", " ")).unwrap_err();
+        let e = verdict([1, 0, 1], &exempt("two();", " "), SOURCE).unwrap_err();
         assert!(e.contains("has no reason"), "{e}");
         for (ran, line) in [([1, 1, 1], "two();"), ([1, 0, 1], "four();")] {
-            let e = verdict(&c, ran, &exempt(line, "why")).unwrap_err();
+            let e = verdict(ran, &exempt(line, "why"), SOURCE).unwrap_err();
             assert!(e.contains("runs or is gone"), "{e}");
         }
-        let elsewhere = judge(
-            &Lines::new(),
-            &BTreeMap::new(),
-            &exempt("two();", "why"),
-            |_| None,
-        );
+        let elsewhere = judge(&[], &Counts::new(), &exempt("two();", "why"), |_| None);
         assert!(elsewhere.unwrap_err().contains("runs or is gone"));
     }
 
     #[test]
     fn a_source_file_the_report_does_not_know_is_a_gap() {
-        let c = lines("crates/b/src/new.rs", &[1]);
-        let e = verdict(&c, [1, 1, 1], &[]).unwrap_err();
+        let of = |file, text: &str| {
+            let text = text.to_string();
+            judge(&[file], &report([1, 1, 1]), &[], move |_| {
+                Some(text.clone())
+            })
+        };
+        let e = of("crates/b/src/new.rs", SOURCE).unwrap_err();
         assert!(e.contains("does not know this file"), "{e}");
-        // A closing bracket is judged with the call it ends.
-        let bracket = judge(
-            &lines("crates/a/src/lib.rs", &[2]),
-            &report([1, 0, 1]),
-            &[],
-            |_| Some("fn one() {\n    )?;\n".into()),
-        );
-        assert_eq!(bracket.unwrap().judged, 0);
         // A file of types has no code to run, and a test's own file is not measured.
-        let types = judge(&c, &report([1, 1, 1]), &[], |_| Some("struct A;".into()));
-        assert_eq!(types.unwrap().judged, 0);
-        assert!(verdict(&lines("crates/b/tests/t.rs", &[1]), [1, 1, 1], &[]).is_ok());
+        assert_eq!(of("crates/b/src/new.rs", "struct A;").unwrap().judged, 0);
+        assert_eq!(of("crates/b/tests/t.rs", SOURCE).unwrap().judged, 0);
     }
 
-    /// Over a repository of its own: one commit, then a change on top of it.
+    /// Over a repository of its own, where a file nobody has added yet is judged too.
     #[test]
-    fn a_tree_is_judged_against_the_revision_it_left() {
+    fn a_tree_is_judged_whole() {
         let root = std::env::temp_dir().join(format!("gf-covered-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let src = root.join("crates/a/src");
         std::fs::create_dir_all(&src).unwrap();
         std::fs::create_dir_all(root.join("xtask")).unwrap();
-        let run = |args: &[&str]| git(&root, args).unwrap();
-        run(&["init", "-q"]);
-        std::fs::write(src.join("lib.rs"), "fn one() {\n}\n").unwrap();
-        run(&["add", "."]);
-        run(&[
-            "-c",
-            "user.name=t",
-            "-c",
-            "user.email=t@example.org",
-            "-c",
-            "commit.gpgsign=false",
-            "-c",
-            "core.hooksPath=/dev/null",
-            "commit",
-            "-qm",
-            "one",
-        ]);
         std::fs::write(src.join("lib.rs"), SOURCE).unwrap();
+        let args = ["c.lcov".to_string()];
+        assert!(check(&root, &args).unwrap_err().starts_with("c.lcov: "));
         let lcov = |ran: u8| {
             let sf = src.join("lib.rs");
             let text = format!("SF:{}\nDA:1,1\nDA:2,{ran}\nDA:3,1\n", sf.display());
             std::fs::write(root.join("c.lcov"), text).unwrap();
         };
-        let args = |base: &str| ["c.lcov".to_string(), base.to_string()];
         lcov(1);
-        assert!(check(&root, &args("HEAD"))
-            .unwrap()
-            .contains("2 changed line(s)"));
+        let e = check(&root, &args).unwrap_err();
+        assert!(e.contains("git ls-files: "), "no repository: {e}");
+        git(&root, &["init", "-q"]).unwrap();
+        assert!(check(&root, &args).unwrap().contains("3 line(s)"));
         lcov(0);
-        let e = check(&root, &args("HEAD")).unwrap_err();
+        let e = check(&root, &args).unwrap_err();
         assert!(e.contains("lib.rs:2: no test ran"), "{e}");
         let list = "[[exempt]]\nfile = \"crates/a/src/lib.rs\"\nline = \"two();\"\nbecause = \"planted\"\n";
         std::fs::write(root.join(EXEMPT), list).unwrap();
-        assert!(check(&root, &args("HEAD")).unwrap().contains("planted"));
+        assert!(check(&root, &args).unwrap().contains("planted"));
         std::fs::write(root.join(EXEMPT), "exempt = 1").unwrap();
-        assert!(check(&root, &args("HEAD")).unwrap_err().contains(EXEMPT));
-        assert!(check(&root, &args("nowhere"))
-            .unwrap_err()
-            .starts_with("git merge-base"));
-        assert!(check(&root, &["none.lcov".into(), "HEAD".into()])
-            .unwrap_err()
-            .contains("none.lcov"));
-        assert!(check(&root, &[])
-            .unwrap_err()
-            .contains("needs an lcov file"));
-        assert!(git(&root.join("nowhere"), &["status"])
-            .unwrap_err()
-            .starts_with("git: "));
+        assert!(check(&root, &args).unwrap_err().contains(EXEMPT));
         std::fs::remove_dir_all(&root).unwrap();
     }
 }

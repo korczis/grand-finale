@@ -19,3 +19,8 @@ serde_json.workspace = true
 
 [dev-dependencies]
 ed25519-dalek.workspace = true
+serde.workspace = true
+
+[[bench]]
+name = "operations"
+harness = false

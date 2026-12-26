@@ -1225,4 +1225,11 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn a_link_that_leads_nowhere_leaves_its_words() {
+        let page = read(&sound()).page("en", "https://example.test/", &[], &Places::new());
+        assert_eq!(page["links"], json!([]));
+        assert!(!page["sections"].to_string().contains("](/"));
+    }
 }

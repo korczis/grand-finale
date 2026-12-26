@@ -513,6 +513,7 @@ dependencies = [
  "gf-connect",
  "gf-engine",
  "gf-model",
+ "serde",
  "serde_json",
 ]
 

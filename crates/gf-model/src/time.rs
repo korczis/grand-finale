@@ -155,6 +155,10 @@ mod tests {
         );
         assert_eq!(format_instant(1_799_053_200), "2027-01-04T09:00:00Z");
         assert!(parse_instant("2027-02-29T00:00:00Z").is_err());
+        for bad in ["2027-01-04 09:00:00Z", "2027-01-0xT09:00:00Z"] {
+            let said = parse_instant(bad).unwrap_err().to_string();
+            assert!(said.contains(bad) && said.contains("YYYY-MM-DD"), "{said}");
+        }
         assert!(parse_instant("2028-02-29T00:00:00Z").is_ok());
         assert!(parse_instant("2027-01-04 09:00:00Z").is_err());
         assert!(parse_instant("2027-01-04T09:00:00+01:00").is_err());
