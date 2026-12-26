@@ -275,11 +275,21 @@ fn connector(req: &Value) -> Result<Value, String> {
 }
 
 fn binding_check(req: &Value) -> Result<Value, String> {
-    let (p, _) = plan_of(req)?;
-    let b = req.get("binding").ok_or("missing binding")?;
-    let b: gf_connect::binding::Binding =
-        serde_json::from_value(b.clone()).map_err(|e| format!("binding: {e}"))?;
-    Ok(gf_connect::surface::check_binding(&p, &b))
+    use gf_connect::{binding::Binding, surface, ConnectorError};
+    let text = match req.get("binding").ok_or("missing binding")? {
+        Value::String(s) => s.clone(),
+        v => v.to_string(),
+    };
+    let (plan, report) = report_of(req)?;
+    let Some(plan) = plan else {
+        let why: Vec<&str> = report.errors.iter().map(|e| e.message.as_str()).collect();
+        let e = ConnectorError::validation(why.join("; "));
+        return Ok(surface::unreadable("plan_invalid", "plan", e));
+    };
+    Ok(match Binding::parse(&text) {
+        Ok(b) => surface::check_binding(&plan, &b),
+        Err(e) => surface::unreadable("schema", "binding", e),
+    })
 }
 
 fn test_public_key_op(req: &Value) -> Result<Value, String> {
@@ -315,8 +325,8 @@ impl OpClass {
 }
 
 /// Whether a public tool may ask for an operation: a decision made once per operation in
-/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Only `validate` and
-/// `simulate` are; offering another to a tool is a change a reviewer sees here, in the API gate
+/// [`OPERATIONS`], never inferred from its class or its name (ADR 0025). Only `validate`,
+/// `simulate` and the three that read the connector contract are; offering another to a tool is a change a reviewer sees here, in the API gate
 /// (`scripts/api-gate.mjs`) and in the executor (`gf-tools.js`), each of which pins the same set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Offer {
@@ -354,9 +364,9 @@ pub const OPERATIONS: &[Operation] = &[
     op("project", OpClass::Read, Offer::Pages, project_op),
     op("describe", OpClass::Read, Offer::Pages, describe_op),
     op("registry", OpClass::Read, Offer::Pages, registry),
-    op("connectors", OpClass::Read, Offer::Pages, connectors),
-    op("connector", OpClass::Read, Offer::Pages, connector),
-    op("binding_check", OpClass::Read, Offer::Pages, binding_check),
+    op("connectors", OpClass::Read, Offer::Tool, connectors),
+    op("connector", OpClass::Read, Offer::Tool, connector),
+    op("binding_check", OpClass::Read, Offer::Tool, binding_check),
     op(
         "test_public_key",
         OpClass::TestSign,
@@ -504,7 +514,16 @@ mod tests {
             .filter(|o| o.public())
             .map(|o| o.name)
             .collect();
-        assert_eq!(public, ["validate", "simulate"]);
+        assert_eq!(
+            public,
+            [
+                "validate",
+                "simulate",
+                "connectors",
+                "connector",
+                "binding_check"
+            ]
+        );
         let classes: BTreeSet<&str> = OPERATIONS.iter().map(|o| o.class.name()).collect();
         assert_eq!(
             classes,
@@ -558,14 +577,21 @@ mod tests {
         );
         let v = ask(json!({"op": "binding_check", "plan": plan}));
         assert_eq!(v["error"], "missing binding");
-        let v = ask(json!({"op": "binding_check", "plan": plan, "binding": {}}));
-        assert!(
-            v["error"]
-                .as_str()
-                .unwrap()
-                .starts_with("binding: missing field"),
-            "{v}"
+        // Both may be given as text, as a form hands them over.
+        let v = ask(
+            json!({"op": "binding_check", "plan": plan.to_string(), "binding": binding.to_string()}),
         );
+        assert_eq!(v["result"]["ok"], true);
+        // What cannot be read is a refusal at its field, never a failed call.
+        for (p, b, field) in [
+            (plan.clone(), json!({}), "binding"),
+            (plan.clone(), json!("nonsense"), "binding"),
+            (json!("nonsense"), binding.clone(), "plan"),
+        ] {
+            let v = ask(json!({"op": "binding_check", "plan": p, "binding": b}));
+            assert_eq!(v["result"]["ok"], false, "{v}");
+            assert_eq!(v["result"]["problems"][0]["field"], field, "{v}");
+        }
     }
 
     /// The preview the editor shows: worded from the request's own strings, and an edit changes the

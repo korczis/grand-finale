@@ -40,8 +40,9 @@ const NAMED: [&str; 3] = ["console", "webmcp", "mcp"];
 /// network), and a cancellation is honoured before the handler starts and after it returns.
 const EFFECTS: &str = "none";
 const CANCELLATION: &str = "before_and_after";
-/// The types an argument may have; a plan is given as an object or as its JSON text.
-const TYPES: [&str; 3] = ["string", "integer", "plan"];
+/// The types an argument may have; a plan and a connector's binding are given as an object or as
+/// their JSON text.
+const TYPES: [&str; 4] = ["string", "integer", "plan", "binding"];
 /// The site's lists an argument may take its allowed values from.
 const FILLS: [&str; 3] = ["kinds", "langs", "scenarios"];
 /// A word of a name that starts with one of these names an effect or a secret, which no
@@ -111,6 +112,9 @@ pub struct Param {
     #[serde(default)]
     pub required: bool,
     pub fill: Option<String>,
+    /// Its allowed values with their words, when the site has no list of them.
+    #[serde(default)]
+    pub options: Vec<Choice>,
     pub pattern: Option<String>,
     pub min_length: Option<u32>,
     pub max_length: Option<u32>,
@@ -118,6 +122,15 @@ pub struct Param {
     pub maximum: Option<i64>,
     pub cs: ParamText,
     pub en: ParamText,
+}
+
+/// One allowed value of an argument and what a form calls it.
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Choice {
+    pub value: String,
+    pub cs: String,
+    pub en: String,
 }
 
 #[derive(Clone, Deserialize)]
@@ -953,6 +966,15 @@ pub fn check(caps: &[Capability]) -> Vec<Finding> {
                     );
                 }
             }
+            if p.fill.is_some() && !p.options.is_empty() {
+                let what = format!("{} has both a fill and its own options", p.name);
+                say("CAP010", what, "keep one of them".into());
+            }
+            let wordless = |o: &&Choice| o.cs.trim().is_empty() || o.en.trim().is_empty();
+            if let Some(o) = p.options.iter().find(wordless) {
+                let what = format!("{}: the option '{}' has no words", p.name, o.value);
+                say("CAP016", what, "name it in both languages".into());
+            }
             if p.required && !c.example.contains_key(&p.name) {
                 let what = format!("the example has no {}", p.name);
                 say(
@@ -1035,6 +1057,14 @@ mod tests {
     use super::*;
 
     const REPO: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/..");
+
+    fn choice(value: &str, words: &str) -> Choice {
+        Choice {
+            value: value.into(),
+            cs: words.into(),
+            en: words.into(),
+        }
+    }
 
     /// A copy of the repository's registry in a folder of its own, changed by `change`.
     fn planted(tag: &str, change: impl FnOnce(&Path)) -> Loaded {
@@ -1211,6 +1241,22 @@ mod tests {
                 Box::new(|c: &mut Capability| c.param[0].fill = Some("people".into())),
                 "CAP010",
                 "filled from 'people'",
+            ),
+            (
+                Box::new(|c: &mut Capability| {
+                    c.param[0].fill = Some("kinds".into());
+                    c.param[0].options = vec![choice("a", "a")];
+                }),
+                "CAP010",
+                "both a fill and its own options",
+            ),
+            (
+                Box::new(|c: &mut Capability| {
+                    c.param[0].fill = None;
+                    c.param[0].options = vec![choice("a", " ")];
+                }),
+                "CAP016",
+                "the option 'a' has no words",
             ),
             (
                 Box::new(|c: &mut Capability| c.example.clear()),

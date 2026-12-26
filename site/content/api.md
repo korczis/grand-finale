@@ -564,6 +564,115 @@ value = "{}"
 plan = "plan"
 
 [[extra.tools]]
+description = "Vypíše konektory z kontraktu jádra: směr, roli, co konektor umí a v jakém je stavu. Postavený je ověřený proti napodobené službě v testech, ne v ostrém provozu; čekající uvádí, na co čeká."
+id = "gf.connectors.list_connectors"
+name = "list_connectors"
+title = "Vypsat konektory"
+version = 1
+
+[extra.tools.example]
+direction = "inbound"
+state = "built"
+
+[[extra.tools.params]]
+help = "Vstupní přijímá odpovědi a pozorování, výstupní předává nebo zveřejňuje. Bez volby oba."
+label = "Směr"
+name = "direction"
+required = false
+type = "string"
+value = "inbound"
+
+[[extra.tools.params.options]]
+label = "Vstupní"
+value = "inbound"
+
+[[extra.tools.params.options]]
+label = "Výstupní"
+value = "outbound"
+
+[[extra.tools.params]]
+help = "Jak daleko konektor je. Bez volby všechny."
+label = "Stav"
+name = "state"
+required = false
+type = "string"
+value = "built"
+
+[[extra.tools.params.options]]
+label = "Postavený"
+value = "built"
+
+[[extra.tools.params.options]]
+label = "Čeká"
+value = "pending"
+
+[[extra.tools.params.options]]
+label = "Stavět se nebude"
+value = "declined"
+
+[extra.tools.types]
+direction = "string"
+state = "string"
+
+[[extra.tools]]
+description = "Vrátí celý kontrakt jednoho konektoru: nastavení a které z nich je tajemství, limity, důkaz, který čte, a jak dlouho je opakované odeslání bezpečné. K postavenému přidá platné ukázkové nastavení."
+id = "gf.connectors.describe_connector"
+name = "describe_connector"
+title = "Popsat konektor"
+version = 1
+
+[extra.tools.example]
+connector = "email-check-in"
+
+[[extra.tools.params]]
+help = "Identifikátor konektoru, nebo název jeho stránky, třeba potvrzeni-e-mailem."
+label = "Konektor"
+name = "connector"
+options = []
+pattern = "^[a-z0-9-]{1,64}$"
+required = true
+type = "string"
+value = "email-check-in"
+
+[extra.tools.types]
+connector = "string"
+
+[[extra.tools]]
+description = "Posoudí nastavení konektoru proti plánu stejně, jako to udělá hostitel před prvním odesláním, a vrátí každý problém s polem, kterého se týká. Tajemství se zadává jen názvem. Nic nikam neodesílá ani neukládá."
+id = "gf.connectors.check_connector_binding"
+name = "check_connector_binding"
+title = "Zkontrolovat nastavení konektoru"
+version = 1
+
+[extra.tools.example]
+binding = "{}"
+plan = "{}"
+
+[[extra.tools.params]]
+help = "Plán, pro který je konektor nastavený, jako objekt nebo jako text."
+label = "Plán (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+required = true
+type = "plan"
+value = "{}"
+
+[[extra.tools.params]]
+help = "Dokument podle schématu grand-finale.binding/v1, jak ho vytvoří formulář na stránce konektoru."
+label = "Nastavení konektoru (JSON)"
+max_length = 40000
+name = "binding"
+options = []
+required = true
+type = "binding"
+value = "{}"
+
+[extra.tools.types]
+binding = "binding"
+plan = "plan"
+
+[[extra.tools]]
 description = "Přehraje jednu z ukázkových situací skutečným jádrem. Vrátí, jak skončila, co by plán simulovaně udělal, a otisk průběhu, který musí sedět s příkazovou řádkou. Nic se nikam neposílá."
 id = "gf.simulation.simulate_scenario"
 name = "simulate_scenario"
@@ -820,6 +929,7 @@ endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Po
 entries = "Záznamů"
 example = "Ukázka"
 failed = "Nástroj nedal výsledek:"
+fits = "Nastavení k plánu sedí"
 full_text = "Text všech stránek v jednom souboru"
 index = "Seznam všech záznamů"
 invalid = "Plán má chyby:"
@@ -854,11 +964,12 @@ result = "Výsledek"
 run = "Spustit"
 running = "Běží…"
 same = "Otisk průběhu sedí s tím, který vyšel při sestavení webu."
-sample = "Vložit ukázkový plán"
+sample = "Vložit ukázku"
 scenario = "Skončí takto: {end}. Rozhodlo: {decided}. Počet kroků: {n}."
 server_how = "Nastavení asistenta"
 server_how_text = "Stáhni repozitář, sestav web a přidej tento server do nastavení asistenta:"
 tools_file = "Popis nástrojů"
+unfit = "Nastavení k plánu nesedí"
 valid = "Plán je v pořádku."
 way_browser = "Nástroje v prohlížeči"
 way_browser_text = "Pokud tvůj prohlížeč podporuje WebMCP, stránka mu nástroje sama nabídne a asistent v prohlížeči je může použít. Jinak si je vyzkoušíš níže ručně."

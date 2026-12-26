@@ -23,6 +23,7 @@ use super::{
     DESC_MAX, DESC_MIN, LANGS, TITLE_MAX,
 };
 use crate::modules;
+use gf_connect::binding::Binding;
 use gf_engine::adapters::REGISTRY as ADAPTERS;
 use gf_model::plan::{NodeSpec, Plan};
 use gf_model::NODE_KINDS;
@@ -1940,6 +1941,7 @@ pub fn own_stage(c: &Connector) -> usize {
 /// The public inventory.
 pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<(), String> {
     modules::readmes(root, &reg.modules, &reg.connectors, out)?;
+    examples(root, reg, out)?;
     out.write(
         root,
         &format!("site/static/{FORM_PLANS}"),
@@ -1951,6 +1953,108 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
         "site/static/data/connectors.json",
         &crate::util::json_pretty(&inventory(reg, &base)),
     )
+}
+
+/// A complete binding of a built connector to a plan, from its own settings: each secret under its
+/// own name, each text its declared example, the first channel whose proof it reads, the first two
+/// people it may name. The same choices the form's example fill makes (js/gf-form.js).
+fn example_binding(
+    d: &gf_connect::descriptor::Descriptor,
+    c: &modules::Config,
+    plan: &Plan,
+) -> Binding {
+    use gf_model::plan::Role;
+    let secret = |name: &str| format!("secret:{name}");
+    let channels = plan
+        .channels
+        .iter()
+        .filter(|ch| d.channels && d.proof.is_none_or(|p| ch.proof == p))
+        .take(1)
+        .map(|ch| ch.id.clone())
+        .collect();
+    let others = || plan.verifiers.iter().filter(|v| v.role != Role::Principal);
+    let friends = others().filter(|v| v.role == Role::Friend).map(|v| &v.id);
+    let named = d.direction == gf_connect::descriptor::Direction::Outbound && !d.public;
+    let recipients = plan
+        .recipients
+        .iter()
+        .map(|r| &r.id)
+        .chain(friends)
+        .take(if named { 2 } else { 0 })
+        .map(|id| (id.clone(), secret(&format!("{id}-address"))))
+        .collect();
+    let two: Vec<&str> = others().take(2).map(|v| v.id.as_str()).collect();
+    let settings = c
+        .settings
+        .iter()
+        .filter_map(|(name, s)| {
+            let value = match s.kind {
+                modules::Kind::Secret => Some(secret(&format!("{}.{name}", d.id))),
+                modules::Kind::List => Some(two.join(", ")),
+                modules::Kind::Text => s.example.clone(),
+            };
+            value.map(|v| (name.clone(), v))
+        })
+        .collect();
+    Binding {
+        schema: gf_connect::binding::BINDING_SCHEMA.into(),
+        connector: d.id.into(),
+        config_version: c.version,
+        plan_digest: gf_model::validate::validate(plan)
+            .digest
+            .unwrap_or_default(),
+        channels,
+        recipients,
+        settings,
+    }
+}
+
+/// The plan the example bindings are made for: it has channels of both proofs, recipients, friends
+/// and coordinators, so every connector has something to do in it.
+const EXAMPLE_PLAN: &str = "journalist";
+
+/// One example binding per built connector (I0511): the file a person runs `grand-finale connectors
+/// check` on, and the same for the site and the tools. One its own check refuses fails the build.
+fn examples(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<(), String> {
+    const DIR: &str = "fixtures/bindings";
+    let path = format!("fixtures/plans/{EXAMPLE_PLAN}.plan.json");
+    let text = std::fs::read_to_string(root.join(&path)).map_err(|e| format!("{path}: {e}"))?;
+    let plan: Plan = serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))?;
+    let mut kept = BTreeSet::new();
+    for (id, config) in &reg.modules.configs {
+        let c = gf_connect::registry::find(id).ok_or_else(|| format!("no connector {id}"))?;
+        let binding = example_binding(c.descriptor(), config, &plan);
+        let verdict = gf_connect::surface::check_binding(&plan, &binding);
+        if verdict["ok"] != true {
+            return Err(format!(
+                "{}/{id}: its example binding is refused: {}",
+                modules::DIR,
+                verdict["problems"]
+            ));
+        }
+        let name = format!("{EXAMPLE_PLAN}.{id}.binding.json");
+        out.write(
+            root,
+            &format!("{DIR}/{name}"),
+            &crate::util::json_pretty(&binding),
+        )?;
+        kept.insert(name);
+        out.write(
+            root,
+            &format!("site/static/gen/bindings/{id}.json"),
+            &crate::util::json_pretty(&json!({"plan": path, "binding": binding})),
+        )?;
+    }
+    for f in std::fs::read_dir(root.join(DIR))
+        .map_err(|e| format!("{DIR}: {e}"))?
+        .flatten()
+    {
+        let name = f.file_name().to_string_lossy().into_owned();
+        if name.ends_with(".binding.json") && !kept.contains(&name) {
+            out.remove(root, &format!("{DIR}/{name}"))?;
+        }
+    }
+    Ok(())
 }
 
 /// The example plans, whole, in name order: a form reads a plan's channels and people from it and
@@ -2070,6 +2174,58 @@ mod tests {
         // A connector may say its own sentence twice.
         all[1].en.not_built = "Not built. Not built.".into();
         assert_eq!(repeated_limits(&all), Vec::<String>::new());
+    }
+
+    /// Every built connector has an example of its own, made from its settings; one whose connector
+    /// is gone is taken away, and one its own check refuses stops the generation (I0511).
+    #[test]
+    fn every_built_connector_gets_an_example_its_check_accepts() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let mut out = crate::util::Out::new(true);
+        write(&root(), &reg, &mut out).unwrap();
+        assert_eq!(out.stale, Vec::<String>::new());
+
+        let dir = std::env::temp_dir().join(format!("gf-examples-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let plan = format!("fixtures/plans/{EXAMPLE_PLAN}.plan.json");
+        std::fs::create_dir_all(dir.join("fixtures/plans")).unwrap();
+        std::fs::create_dir_all(dir.join("fixtures/bindings")).unwrap();
+        std::fs::copy(root().join(&plan), dir.join(&plan)).unwrap();
+        let gone = dir.join("fixtures/bindings/journalist.gone.binding.json");
+        std::fs::write(&gone, "{}").unwrap();
+        let mut out = crate::util::Out::new(false);
+        examples(&dir, &reg, &mut out).unwrap();
+        assert!(!gone.exists());
+        let read = |id: &str| -> Binding {
+            let rel = format!("fixtures/bindings/{EXAMPLE_PLAN}.{id}.binding.json");
+            serde_json::from_str(&std::fs::read_to_string(dir.join(rel)).unwrap()).unwrap()
+        };
+        let mail = read("email-check-in");
+        assert_eq!(mail.channels, ["ch.email"]);
+        assert_eq!(mail.settings["account"], "secret:email-check-in.account");
+        assert_eq!(
+            read("signed-webhook").channels,
+            ["ch.git"],
+            "the proof decides"
+        );
+        assert_eq!(read("email-message").recipients.len(), 2);
+        assert_eq!(
+            read("trusted-friend-attestation").settings["attesters"]
+                .matches(',')
+                .count(),
+            1
+        );
+
+        let config = reg.modules.configs.get_mut("scheduled-heartbeat").unwrap();
+        for (_, s) in &mut config.settings {
+            s.example = None;
+        }
+        let e = examples(&dir, &reg, &mut out).unwrap_err();
+        assert!(
+            e.contains("scheduled-heartbeat: its example binding is refused"),
+            "{e}"
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

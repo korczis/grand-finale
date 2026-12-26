@@ -564,6 +564,115 @@ value = "{}"
 plan = "plan"
 
 [[extra.tools]]
+description = "Lists the connectors of the engine's contract: direction, role, what each does and its state. A built one is verified against an emulated provider in the tests, not in live use; a pending one says what it waits for."
+id = "gf.connectors.list_connectors"
+name = "list_connectors"
+title = "List the connectors"
+version = 1
+
+[extra.tools.example]
+direction = "inbound"
+state = "built"
+
+[[extra.tools.params]]
+help = "An input takes in answers and observations, an output hands over or publishes. Both when left out."
+label = "Direction"
+name = "direction"
+required = false
+type = "string"
+value = "inbound"
+
+[[extra.tools.params.options]]
+label = "Input"
+value = "inbound"
+
+[[extra.tools.params.options]]
+label = "Output"
+value = "outbound"
+
+[[extra.tools.params]]
+help = "How far the connector is. All when left out."
+label = "State"
+name = "state"
+required = false
+type = "string"
+value = "built"
+
+[[extra.tools.params.options]]
+label = "Built"
+value = "built"
+
+[[extra.tools.params.options]]
+label = "Pending"
+value = "pending"
+
+[[extra.tools.params.options]]
+label = "Will not be built"
+value = "declined"
+
+[extra.tools.types]
+direction = "string"
+state = "string"
+
+[[extra.tools]]
+description = "Returns one connector's whole contract: its settings and which of them are secret, its limits, the proof it reads and how long a repeated send is safe. A built one comes with a valid example binding."
+id = "gf.connectors.describe_connector"
+name = "describe_connector"
+title = "Describe a connector"
+version = 1
+
+[extra.tools.example]
+connector = "email-check-in"
+
+[[extra.tools.params]]
+help = "The connector's id, or the name of its page, such as potvrzeni-e-mailem."
+label = "Connector"
+name = "connector"
+options = []
+pattern = "^[a-z0-9-]{1,64}$"
+required = true
+type = "string"
+value = "email-check-in"
+
+[extra.tools.types]
+connector = "string"
+
+[[extra.tools]]
+description = "Judges a connector's settings against a plan the way a host does before anything is sent, and returns every problem with the field it is about. A secret is given only by its name. Nothing is sent or stored."
+id = "gf.connectors.check_connector_binding"
+name = "check_connector_binding"
+title = "Check a connector's settings"
+version = 1
+
+[extra.tools.example]
+binding = "{}"
+plan = "{}"
+
+[[extra.tools.params]]
+help = "The plan the connector is set up for, as an object or as text."
+label = "Plan (JSON)"
+max_length = 200000
+name = "plan"
+options = []
+required = true
+type = "plan"
+value = "{}"
+
+[[extra.tools.params]]
+help = "A document in the grand-finale.binding/v1 schema, as the form on a connector's page makes it."
+label = "The connector's settings (JSON)"
+max_length = 40000
+name = "binding"
+options = []
+required = true
+type = "binding"
+value = "{}"
+
+[extra.tools.types]
+binding = "binding"
+plan = "plan"
+
+[[extra.tools]]
 description = "Runs one of the sample scenarios through the real engine. Returns how it ended, what the plan would do (simulated) and the digest of the run, which must equal the command line's. Nothing is sent anywhere."
 id = "gf.simulation.simulate_scenario"
 name = "simulate_scenario"
@@ -820,6 +929,7 @@ endpoints_text = "Every kind has a list and one document per entry in it. The co
 entries = "Entries"
 example = "Example"
 failed = "The tool gave no result:"
+fits = "The settings fit the plan"
 full_text = "The text of every page in one file"
 index = "Index of every entry"
 invalid = "The plan has errors:"
@@ -854,11 +964,12 @@ result = "Result"
 run = "Run"
 running = "Running…"
 same = "The digest of the run equals the one computed when the site was built."
-sample = "Insert the sample plan"
+sample = "Insert a sample"
 scenario = "It ends like this: {end}. What decided: {decided}. Number of steps: {n}."
 server_how = "Setting up an assistant"
 server_how_text = "Get the repository, build the site and add this server to your assistant's settings:"
 tools_file = "Tool descriptions"
+unfit = "The settings do not fit the plan"
 valid = "The plan is valid."
 way_browser = "Tools in the browser"
 way_browser_text = "If your browser supports WebMCP, the page offers it the tools and an assistant in the browser can use them. Otherwise try them by hand below."

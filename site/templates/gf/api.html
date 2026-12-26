@@ -61,14 +61,14 @@
         {%- for p in t.params %}
         {%- set fid = t.name ~ "-" ~ p.name %}
         {%- set field = "mt-1 block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand" %}
-        <div{% if p.type == "plan" %} class="md:col-span-2"{% endif %}>
+        <div{% if p.type == "plan" or p.type == "binding" %} class="md:col-span-2"{% endif %}>
           <label for="{{ fid }}" class="text-base font-medium text-heading">{{ p.label }}{% if not p.required %} <span class="font-normal text-body">({{ w.optional }})</span>{% endif %}</label>
           {%- if p.options | length > 0 %}
           <select id="{{ fid }}" name="{{ p.name }}" class="{{ field }}" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help"{% if p.required %} required{% endif %}>
             {%- if not p.required %}<option value="">{{ w.any }}</option>{% endif %}
             {%- for o in p.options %}<option value="{{ o.value }}"{% if p.value is defined and p.value == o.value %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
           </select>
-          {%- elif p.type == "plan" %}
+          {%- elif p.type == "plan" or p.type == "binding" %}
           <textarea id="{{ fid }}" name="{{ p.name }}" rows="8" class="{{ field }} py-2 font-mono" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help" spellcheck="false" required>{{ p.value }}</textarea>
           {%- else %}
           <input id="{{ fid }}" name="{{ p.name }}" type="{% if p.type == 'integer' %}number{% else %}text{% endif %}" class="{{ field }}" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help" autocomplete="off"{% if p.required %} required{% endif %}{% if p.min is defined %} min="{{ p.min }}"{% endif %}{% if p.max is defined %} max="{{ p.max }}"{% endif %}{% if p.value is defined %} value="{{ p.value }}"{% endif %}>
@@ -100,6 +100,9 @@
             </div>
             <p class="mt-3 flex flex-wrap gap-x-4"><a href="https://korczis.github.io/algoglyph/#/p/dag-path-labels" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ w.opinion_routes_link }}</a><a href="https://korczis.github.io/algoglyph/#/p/dijkstra" class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline">{{ w.opinion_time_link }}</a></p>
           </div>
+          {%- elif t.name == "check_connector_binding" %}
+          <p class="mt-2 text-base text-heading" data-verdict x-text="result?.ok ? '✓ {{ w.fits }}' : '✕ {{ w.unfit }}'"></p>
+          <ul class="mt-2 space-y-2"><template x-for="(i, n) in issues" :key="n"><li class="gf-card text-base text-body" data-issue><code class="font-semibold text-heading" x-text="i.code"></code> <span x-text="i.path"></span>: <span x-text="i.message"></span></li></template></ul>
           {%- elif t.name == "simulate_scenario" %}
           <p class="mt-2 text-base text-heading"><span class="font-semibold" x-text="{{ ex.states | json_encode() }}[result?.state]" data-state></span></p>
           <p class="mt-2 text-base text-body" :data-digest="digest"><span x-show="digest === 'same'">✓ {{ w.same }}</span><span x-show="digest === 'partial'">{{ w.partial }}</span><span x-show="digest === 'differs'">✕ {{ w.differs }}</span> <code class="break-all" x-text="result?.trace_digest" data-trace-digest></code></p>

@@ -1,0 +1,34 @@
+id: I0513
+milestone: M022
+title: "Full coverage, a benchmark and a Lean theorem are mandatory for new code, and gates refuse what lacks them"
+slug: proof-bar-enforced
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "A blocking rule and its gates hold every change to the bar: a changed Rust or JavaScript line no test ran is refused by file and line; every built connector has its tests, its benchmark with a budget and its Lean theorem, each named as evidence in a derived matrix of connectors by parts; what is missing today stands in a list that only shrinks."
+why: "The owner on 2026-12-26, verbatim: 'kod musi mit 100 % test coverage, benchmarks, lean4, mandatory from now on, must be enforced'. Measured at e7ed2321: CI holds 100 % coverage for one crate of six (gf-connect) and three scripts; there is one benchmark, crates/gf-connect/benches/rules.rs; the Lean model proves 16 general invariants, and the only one about connectors is INV-016."
+scope:
+  - ".ai/repo/rules/project/"
+  - ".github/workflows/ci.yml"
+  - ".githooks/"
+  - "xtask/src/"
+  - "crates/"
+  - "formal/"
+  - "scripts/"
+  - "docs/wiki/Testing-and-Reproduction.md"
+  - "tests/"
+depends_on: [I0511]
+acceptance_criteria:
+  - "A pull request with a changed line no test ran is refused with the file and the line, for Rust and for JavaScript, and an exemption carries its reason and is printed on every run"
+  - "cargo xtask connectors --matrix shows each connector by its parts with the evidence of each cell: API, MCP, form, real trial, example, documentation in both languages, Rhai rules, tests, Lean, benchmark; --check refuses a new gap"
+  - "The list of accepted gaps only shrinks: a gap that is closed must leave it, and each entry names its issue"
+  - "A planted defect of each kind is refused in a test: an uncovered line, a connector without a benchmark, one over its budget, one without a theorem, a theorem that does not exist, a new entry in the list"
+  - "The rule is in .ai/repo/rules/project, blocking, and the matrix is shown on the site"
+validation:
+  - "cargo test --workspace --locked"
+  - "cargo xtask connectors --matrix --check"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "a CI run that refused a planted uncovered line, and the CI run on the merge"
+created_at: 2026-12-26
+updated_at: 2026-12-26

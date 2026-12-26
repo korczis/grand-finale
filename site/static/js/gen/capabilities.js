@@ -2,6 +2,7 @@
 // A module's handlers are the exports of site/static/js/capabilities/<module>.js.
 import * as catalog from '../capabilities/catalog.js';
 import * as plan from '../capabilities/plan.js';
+import * as connectors from '../capabilities/connectors.js';
 import * as simulation from '../capabilities/simulation.js';
 
-export const MODULES = Object.freeze({ catalog, plan, simulation });
+export const MODULES = Object.freeze({ catalog, plan, connectors, simulation });

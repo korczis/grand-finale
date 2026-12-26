@@ -68,8 +68,10 @@ The plan's own field types are already derived from Rust: `gf-model`'s `schema` 
      The same table drives its dispatch and is read by the generator. `ENGINE_OPS` disappears
      from the generator, and the set it held does not grow: whether a public tool may ask for an
      operation is a decision the table records per operation (`offer`), never inferred from the
-     class or the name. Today exactly `validate` and `simulate` are offered to tools, as before;
-     an operation that signs with a test key is never offered. The compiler refuses a binding to
+     class or the name. When this was decided exactly `validate` and `simulate` were offered to
+     tools. I0511 (2026-12-26) adds the three that read the connector contract, `connectors`,
+     `connector` and `binding_check`: they answer from the compiled registry, and they hold, resolve
+     and return no secret. An operation that signs with a test key is never offered. The compiler refuses a binding to
      any other operation (CAP005).
    - That set is pinned twice more, on purpose: in the API gate (`TOOL_OPERATIONS` in
      `scripts/api-gate.mjs`) and in the executor (`TOOL_OPERATIONS` in `gf-tools.js`). The gate

@@ -1,0 +1,141 @@
+# The connectors module (ADR 0025): what a tool may ask about the connector contract (ADR 0018). The
+# engine answers from its own registry, the one `grand-finale connectors` prints;
+# site/static/js/capabilities/connectors.js adds the filter and the example binding. Nothing connects
+# anywhere, and a binding names a secret and never holds one.
+
+[[capability]]
+name = "list_connectors"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = ["connectors"]
+untrusted = false
+example = { direction = "inbound", state = "built" }
+cs.title = "Vypsat konektory"
+en.title = "List the connectors"
+cs.description = "Vypíše konektory z kontraktu jádra: směr, roli, co konektor umí a v jakém je stavu. Postavený je ověřený proti napodobené službě v testech, ne v ostrém provozu; čekající uvádí, na co čeká."
+en.description = "Lists the connectors of the engine's contract: direction, role, what each does and its state. A built one is verified against an emulated provider in the tests, not in live use; a pending one says what it waits for."
+output = '''
+{"type": "object", "required": ["schema", "contract", "built", "total", "count", "connectors"], "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "grand-finale.connector-contract/v1"}, "contract": {"type": "integer"},
+  "built": {"type": "integer"}, "total": {"type": "integer"},
+  "count": {"type": "integer", "description": "How many the filter let through."},
+  "connectors": {"type": "array", "items": {"type": "object", "required": ["id", "title", "url", "aliases", "direction", "role", "capabilities", "state"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string"}, "title": {"type": "string"}, "url": {"type": "string", "description": "Its page, with the form that makes its settings."},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "direction": {"enum": ["inbound", "outbound"]}, "role": {"type": "string"},
+    "capabilities": {"type": "array", "items": {"type": "object", "required": ["op", "kind"], "additionalProperties": false,
+     "properties": {"op": {"enum": ["read", "execute"]}, "kind": {"type": "string"}}}},
+    "state": {"enum": ["built", "pending", "declined"]},
+    "verified": {"type": "string", "description": "What a built one was verified against."},
+    "issue": {"type": "string"}, "blocker": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "direction"
+type = "string"
+options = [
+  { value = "inbound", cs = "Vstupní", en = "Input" },
+  { value = "outbound", cs = "Výstupní", en = "Output" },
+]
+cs.label = "Směr"
+en.label = "Direction"
+cs.help = "Vstupní přijímá odpovědi a pozorování, výstupní předává nebo zveřejňuje. Bez volby oba."
+en.help = "An input takes in answers and observations, an output hands over or publishes. Both when left out."
+
+[[capability.param]]
+name = "state"
+type = "string"
+options = [
+  { value = "built", cs = "Postavený", en = "Built" },
+  { value = "pending", cs = "Čeká", en = "Pending" },
+  { value = "declined", cs = "Stavět se nebude", en = "Will not be built" },
+]
+cs.label = "Stav"
+en.label = "State"
+cs.help = "Jak daleko konektor je. Bez volby všechny."
+en.help = "How far the connector is. All when left out."
+
+[[capability]]
+name = "describe_connector"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = ["connectors", "connector"]
+untrusted = false
+example = { connector = "email-check-in" }
+cs.title = "Popsat konektor"
+en.title = "Describe a connector"
+cs.description = "Vrátí celý kontrakt jednoho konektoru: nastavení a které z nich je tajemství, limity, důkaz, který čte, a jak dlouho je opakované odeslání bezpečné. K postavenému přidá platné ukázkové nastavení."
+en.description = "Returns one connector's whole contract: its settings and which of them are secret, its limits, the proof it reads and how long a repeated send is safe. A built one comes with a valid example binding."
+output = '''
+{"type": "object", "required": ["id", "title", "url", "contract", "config_version", "direction", "role", "capabilities", "runtimes", "aliases", "limits", "settings", "proof", "channels", "idempotency_window", "public", "state", "example"], "additionalProperties": false,
+ "properties": {
+  "id": {"type": "string"}, "title": {"type": "string"}, "url": {"type": "string"}, "contract": {"type": "integer"}, "config_version": {"type": "integer"},
+  "direction": {"enum": ["inbound", "outbound"]}, "role": {"type": "string"},
+  "capabilities": {"type": "array", "items": {"type": "object", "required": ["op", "kind"], "additionalProperties": false,
+   "properties": {"op": {"enum": ["read", "execute"]}, "kind": {"type": "string"}}}},
+  "runtimes": {"type": "array", "items": {"enum": ["simulator", "host"]}},
+  "aliases": {"type": "array", "items": {"type": "string"}},
+  "limits": {"type": "object", "required": ["max_body_bytes", "per_minute", "attempts"], "additionalProperties": false,
+   "properties": {"max_body_bytes": {"type": "integer"}, "per_minute": {"type": "integer"}, "attempts": {"type": "integer"}}},
+  "settings": {"type": "array", "items": {"type": "object", "required": ["name", "required", "secret", "list", "about"], "additionalProperties": false,
+   "properties": {"name": {"type": "string"}, "required": {"type": "boolean"}, "secret": {"type": "boolean", "description": "Given only as a reference, secret:<name>, never as a value."}, "list": {"type": "boolean"}, "about": {"type": "string"}}}},
+  "proof": {"enum": ["code", "signature", null]}, "channels": {"type": "boolean"},
+  "idempotency_window": {"type": ["integer", "null"], "description": "Seconds in which the provider drops a repeat; null when it never does."},
+  "public": {"type": "boolean"}, "state": {"enum": ["built", "pending", "declined"]},
+  "verified": {"type": "string"}, "issue": {"type": "string"}, "blocker": {"type": "string"},
+  "example": {"type": ["object", "null"], "required": ["plan", "binding"], "additionalProperties": false, "description": "A binding its own check accepts, and the plan in the repository it is for.",
+   "properties": {"plan": {"type": "string"}, "binding": {"type": "object"}}}}}
+'''
+
+[[capability.param]]
+name = "connector"
+type = "string"
+required = true
+pattern = "^[a-z0-9-]{1,64}$"
+cs.label = "Konektor"
+en.label = "Connector"
+cs.help = "Identifikátor konektoru, nebo název jeho stránky, třeba potvrzeni-e-mailem."
+en.help = "The connector's id, or the name of its page, such as potvrzeni-e-mailem."
+
+[[capability]]
+name = "check_connector_binding"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = ["binding_check"]
+untrusted = true
+example = { plan = "{}", binding = "{}" }
+cs.title = "Zkontrolovat nastavení konektoru"
+en.title = "Check a connector's settings"
+cs.description = "Posoudí nastavení konektoru proti plánu stejně, jako to udělá hostitel před prvním odesláním, a vrátí každý problém s polem, kterého se týká. Tajemství se zadává jen názvem. Nic nikam neodesílá ani neukládá."
+en.description = "Judges a connector's settings against a plan the way a host does before anything is sent, and returns every problem with the field it is about. A secret is given only by its name. Nothing is sent or stored."
+output = '''
+{"type": "object", "required": ["ok", "connector"], "additionalProperties": false,
+ "properties": {
+  "ok": {"type": "boolean"}, "connector": {"type": ["string", "null"], "description": "null when the settings or the plan could not be read."},
+  "error": {"type": "object", "required": ["kind"], "additionalProperties": false, "description": "The first reason, in the connectors' one taxonomy of errors.",
+   "properties": {"kind": {"type": "string"}, "why": {"type": "string"}}},
+  "problems": {"type": "array", "items": {"type": "object", "required": ["code", "field", "why"], "additionalProperties": false,
+   "properties": {"code": {"type": "string"}, "field": {"type": "string"}, "why": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "plan"
+type = "plan"
+required = true
+max_length = 200000
+cs.label = "Plán (JSON)"
+en.label = "Plan (JSON)"
+cs.help = "Plán, pro který je konektor nastavený, jako objekt nebo jako text."
+en.help = "The plan the connector is set up for, as an object or as text."
+
+[[capability.param]]
+name = "binding"
+type = "binding"
+required = true
+max_length = 40000
+cs.label = "Nastavení konektoru (JSON)"
+en.label = "The connector's settings (JSON)"
+cs.help = "Dokument podle schématu grand-finale.binding/v1, jak ho vytvoří formulář na stránce konektoru."
+en.help = "A document in the grand-finale.binding/v1 schema, as the form on a connector's page makes it."

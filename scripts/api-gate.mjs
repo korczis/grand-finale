@@ -9,7 +9,7 @@
 //   schema    a document its published schema does not accept, or an OpenAPI path no file answers
 //             (and a file no path describes)
 //   tool      a tool without a schema that compiles, one that is not read-only, asks the engine for
-//             anything but validate and simulate, or is named after an effect or a secret; a tool
+//             an operation outside TOOL_OPERATIONS, or is named after an effect or a secret; a tool
 //             or capability listed twice; a fact a tool and its capability both state that differs
 //   shape     a list that is not one, named rather than stopping the gate
 //   private   a local path, a machine name, an address of a network or a mail address
@@ -28,7 +28,7 @@ const LANGS = ['cs', 'en'];
 // gate judges: the engine's table (crates/gf-wasm OPERATIONS, its `offer`) decides it, the executor
 // (gf-tools.js) pins it too, and a registry that offers tools any other operation is refused, so a
 // widening is a change a reviewer sees in all three places and in ADR 0025.
-export const TOOL_OPERATIONS = ['validate', 'simulate'];
+export const TOOL_OPERATIONS = ['validate', 'simulate', 'connectors', 'connector', 'binding_check'];
 // The surfaces that call a capability by its public name, so no alias may rename it there: the ones
 // tools.json serves, whose schema admits no alias (xtask capabilities.rs `NAMED`, CAP018).
 export const NAMED = ['console', 'webmcp', 'mcp'];

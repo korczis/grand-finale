@@ -2,7 +2,7 @@
 //! connector's state, one connector by id or alias, and a binding judged before any call.
 mod support;
 
-use gf_connect::surface::{check_binding, describe, list, LIST_SCHEMA};
+use gf_connect::surface::{check_binding, describe, list, unreadable, LIST_SCHEMA};
 use gf_connect::CONTRACT_VERSION;
 use serde_json::json;
 use support::*;
@@ -51,6 +51,18 @@ fn a_connector_is_described_by_its_alias_too() {
             "no connector nothing"
         ))
     );
+}
+
+#[test]
+fn what_cannot_be_read_is_refused_in_the_same_shape() {
+    let e = gf_connect::binding::Binding::parse("{}").unwrap_err();
+    let v = unreadable("schema", "binding", e);
+    assert_eq!((&v["ok"], &v["connector"]), (&json!(false), &json!(null)));
+    assert_eq!(v["error"]["kind"], "validation");
+    assert_eq!(v["problems"][0]["code"], "schema");
+    assert_eq!(v["problems"][0]["field"], "binding");
+    let why = v["problems"][0]["why"].as_str().unwrap();
+    assert!(why.contains("missing field"), "{why}");
 }
 
 #[test]

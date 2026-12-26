@@ -29,6 +29,14 @@ const refuses = (name, args, why) => assert.rejects(boxes.en.box.call(name, args
 const enumOf = (tool, param) => boxes.en.registry.tools.find((t) => t.name === tool).inputSchema.properties[param].enum;
 const scenarios = enumOf('simulate_scenario', 'scenario');
 
+// The command line, built once.
+let built = null;
+const commandLine = () => {
+  if (process.env.GF_CLI) return process.env.GF_CLI;
+  built ??= execFileSync('cargo', ['build', '--quiet', '--locked', '-p', 'gf-cli'], { cwd: ROOT, stdio: 'inherit' }) ?? true;
+  return path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'debug/grand-finale');
+};
+
 test('every example of every tool runs in both languages', async () => {
   for (const lang of ['cs', 'en']) for (const t of boxes[lang].registry.tools) await call(t.name, t.example, lang);
 });
@@ -60,8 +68,7 @@ test('a search finds an entry by its own title, whatever the case and accents', 
 });
 
 test('the command line and the WASM engine give the same digest for every scenario', async () => {
-  if (!process.env.GF_CLI) execFileSync('cargo', ['build', '--quiet', '--locked', '-p', 'gf-cli'], { cwd: ROOT, stdio: 'inherit' });
-  const cli = process.env.GF_CLI || path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'debug/grand-finale');
+  const cli = commandLine();
   assert.ok(scenarios.length > 0);
   assert.deepEqual([...scenarios], fs.readdirSync(path.join(ROOT, 'fixtures/scenarios')).filter((f) => f.endsWith('.scenario.json')).map((f) => f.replace('.scenario.json', '')).sort());
   for (const scenario of scenarios) {
@@ -87,6 +94,53 @@ test('a plan is checked, signed, unsigned, broken or given as text, and never si
   assert.deepEqual([unsigned.authorization, unsigned.digest], ['missing', good.digest]);
   assert.ok(authorization);
   assert.equal((await call('validate_plan', { plan: 'nonsense' })).ok, false);
+});
+
+// I0511: the connector contract, asked through a tool, is the command line's answer.
+test('the connectors are listed, filtered and described as the command line does', async () => {
+  const cli = commandLine();
+  const said = (...args) => JSON.parse(execFileSync(cli, ['connectors', ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }));
+  const { count, ...all } = await call('list_connectors', {});
+  // Each carries its page beside the contract's own words; the rest is the command line's answer.
+  const bare = (list) => list.map(({ title, url, ...c }) => { assert.ok(title && url.startsWith('https://'), c.id); return c; });
+  assert.deepEqual({ ...all, connectors: bare(all.connectors) }, said('list'));
+  assert.equal(count, all.total);
+  for (const state of ['built', 'pending', 'declined']) for (const direction of ['inbound', 'outbound']) {
+    const some = await call('list_connectors', { state, direction });
+    assert.deepEqual(some.connectors, all.connectors.filter((c) => c.state === state && c.direction === direction));
+    assert.equal(some.count, some.connectors.length);
+  }
+  // Each one is described, a built one with an example its own check accepts.
+  for (const c of all.connectors) {
+    const { example, title, url, ...about } = await call('describe_connector', { connector: c.id });
+    assert.deepEqual(about, said('describe', c.id), c.id);
+    assert.deepEqual([title, url], [c.title, c.url]);
+    assert.equal(example !== null, c.state === 'built', c.id);
+    if (!example) continue;
+    const plan = JSON.parse(fs.readFileSync(path.join(ROOT, example.plan), 'utf8'));
+    assert.deepEqual(await call('check_connector_binding', { plan, binding: example.binding }), { ok: true, connector: c.id });
+    for (const s of about.settings) if (s.secret && s.required) assert.match(example.binding.settings[s.name], /^secret:/, `${c.id} ${s.name}`);
+  }
+  assert.equal((await call('describe_connector', { connector: 'potvrzeni-e-mailem' })).id, 'email-check-in');
+  await refuses('describe_connector', { connector: 'nothing' }, /there is no connector 'nothing'/);
+  await refuses('describe_connector', { connector: 'A b' }, /connector must match/);
+  await refuses('list_connectors', { state: 'live' }, /state must be one of/);
+});
+
+test('a binding is refused at the field that is wrong, and one that cannot be read is no failed call', async () => {
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  const plan = read('fixtures/plans/journalist.plan.json');
+  const good = read('fixtures/bindings/journalist.email-check-in.binding.json');
+  const verdict = (binding, p = plan) => call('check_connector_binding', { plan: p, binding });
+  assert.equal((await verdict(JSON.stringify(good), JSON.stringify(plan))).ok, true);
+  const at = async (binding, p) => (await verdict(binding, p)).problems.map((x) => [x.code, x.field]);
+  assert.deepEqual(await at({ ...good, plan_digest: 'sha256:other' }), [['other_revision', 'plan_digest']]);
+  assert.deepEqual(await at({ ...good, settings: { ...good.settings, account: 'jana@example.org' } }), [['secret_ref', 'account']]);
+  assert.deepEqual(await at({ ...good, connector: 'nothing' }), [['no_connector', 'connector']]);
+  assert.deepEqual(await at('nonsense'), [['schema', 'binding']]);
+  assert.deepEqual(await at(good, 'nonsense'), [['plan_invalid', 'plan']]);
+  assert.deepEqual(await at(good, { ...plan, title: '' }), [['plan_invalid', 'plan']]);
+  await refuses('check_connector_binding', { plan }, /binding is required/);
 });
 
 // AlgoGlyph's MCP server answered this question once, and its answer is kept as it came. Our question
@@ -174,11 +228,11 @@ test('a tool reaches only what its record declares', async () => {
 
 test('no tool asks the engine for anything but the pinned operations, and no code reaches out', async () => {
   // The engine's table (as the generator published it), the API gate and the executor offer tools
-  // the same operations, and only these two (ADR 0025): a widening fails here until all agree.
+  // the same operations, and only these five (ADR 0025): a widening fails here until all agree.
   const { TOOL_OPERATIONS: gate } = await import('./api-gate.mjs');
   const { operations } = JSON.parse(fs.readFileSync(path.join(SITE, 'api/v1/capabilities.json'), 'utf8'));
   const offered = operations.filter((o) => o.public).map((o) => o.op).sort();
-  assert.deepEqual(offered, ['simulate', 'validate']);
+  assert.deepEqual(offered, ['binding_check', 'connector', 'connectors', 'simulate', 'validate']);
   assert.deepEqual([...gate].sort(), offered);
   assert.deepEqual([...TOOL_OPERATIONS].sort(), offered);
   for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(offered.includes(op), `${t.name} ${op}`);
@@ -287,7 +341,7 @@ test('the output contract is compiled from the composed modules alone, in their 
   fs.rmSync(root, { recursive: true });
   // The repository's own, in the composition's order.
   assert.deepEqual(declared().map((t) => t.name), boxes.en.registry.tools.map((t) => t.name));
-  assert.deepEqual(declared().map((t) => t.name), ['list_entities', 'get_entity', 'search_site', 'validate_plan', 'simulate_scenario', 'explain_run']);
+  assert.deepEqual(declared().map((t) => t.name), ['list_entities', 'get_entity', 'search_site', 'validate_plan', 'list_connectors', 'describe_connector', 'check_connector_binding', 'simulate_scenario', 'explain_run']);
 });
 
 test('a cancelled call stops', async () => {
