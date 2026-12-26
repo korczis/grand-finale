@@ -145,5 +145,15 @@ fn every_trial_names_its_means_and_what_it_skips() {
         assert!(matches!(c, Connector::Built { .. }));
         assert!(["message", "signature", "file"].contains(&t.means));
         assert!(!t.skipped.is_empty(), "{}", c.descriptor().id);
+        if t.means == "message" {
+            let (id, zeros) = (c.descriptor().id, "0".repeat(RANDOM));
+            let begun = open(id, support::journalist(), CHANNEL, &zeros, now()).unwrap();
+            let plan: Plan = serde_json::from_value(begun["plan"].clone()).unwrap();
+            let code = begun["code"].as_str().unwrap();
+            for (answer, outcome) in [(code, "confirmed"), ("I am well", "refused")] {
+                let v = judge(id, &plan, CHANNEL, answer, now()).unwrap();
+                assert_eq!(v["outcome"], outcome, "{id}: {v}");
+            }
+        }
     }
 }

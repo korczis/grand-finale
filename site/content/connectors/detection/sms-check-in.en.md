@@ -285,6 +285,37 @@ label = "Your account at the provider"
 name = "account"
 required = true
 
+[extra.form.trial]
+again = "Open the SMS again with the same challenge"
+answer = "The answer that arrived"
+body = """
+This is a trial challenge, nothing will be started.
+
+Answer this message and keep the code in your answer:
+
+{code}
+
+Valid until {until}."""
+lead = "One tap opens your messages with a challenge ready. Send it to your own number, answer it and paste the answer here. The code that judges it is the code that would read it at the plan's host. This page sends nothing; an SMS costs what your operator charges."
+link = "sms:?&body={body}"
+sent = "This is your challenge. If your messages did not open, copy it and send it to yourself from your phone:"
+skipped = ["The signature of the gateway that received the SMS. Only the plan's host holds its key.", "That the answer came from the account, number or address your plan names."]
+start = "Open an SMS with a challenge"
+subject = "Grand Finale trial challenge"
+title = "Try it for real"
+
+[extra.form.trial.outcomes]
+confirmed = "Valid. The plan would take this answer as your confirmation."
+late = "Late. The answer came after the window had ended."
+refused = "Not valid. The plan would go on waiting."
+
+[extra.form.trial.rules]
+"evidence.accepted.deliberate_confirmation" = "The code belongs to this challenge and came in time."
+"evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
+"evidence.ignored.activity_is_not_confirmation" = "There is no code in the text. A message alone confirms nothing."
+"evidence.rejected.bad_code" = "This code does not belong to this challenge. Each trial has its own."
+"trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
+
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"

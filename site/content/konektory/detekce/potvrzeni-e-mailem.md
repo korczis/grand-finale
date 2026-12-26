@@ -295,11 +295,10 @@ Odpověz na tuhle zprávu a nech v odpovědi kód:
 {code}
 
 Platí do {until}."""
-kind = "email"
 lead = "Jedním klepnutím se otevře tvoje pošta s připravenou výzvou. Pošli ji sobě, odpověz na ni a vlož odpověď sem. Posoudí ji stejný kód, který by ji četl u hostitele plánu. Naše stránka nic neposílá."
 link = "mailto:?subject={subject}&body={body}"
 sent = "Tohle je tvoje výzva. Když se pošta neotevřela, zprávu zkopíruj a pošli si ji sám:"
-skipped = ["Podpis poštovní služby, která zprávu přijala. Její klíč zná jen hostitel plánu.", "Že zprávu poslala doména odesílatele (DMARC). Výsledek zná jen přijímající služba.", "Že odpověď přišla z tvojí registrované adresy."]
+skipped = ["Podpis poštovní služby, která zprávu přijala. Její klíč zná jen hostitel plánu.", "Že zprávu poslala doména odesílatele (DMARC). Výsledek zná jen přijímající služba.", "Že odpověď přišla z účtu, čísla nebo adresy, které máš v plánu."]
 start = "Otevřít poštu s výzvou"
 subject = "Zkušební výzva Grand Finale"
 title = "Vyzkoušej ho doopravdy"

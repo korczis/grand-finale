@@ -10,11 +10,16 @@
   <div data-js x-cloak class="mt-4 space-y-5">
     <button type="button" class="{{ btn }} w-full border-transparent bg-brand text-white hover:bg-brand-strong sm:w-auto" @click="start()" :disabled="state === 'loading'" data-trial-start>{{ r.start }}</button>
     <p class="text-base text-fg-danger" role="alert" x-show="state === 'failed'" data-trial-failed>{{ trans(key="ctrial_failed", lang=lang) }}</p>
-    <div x-show="link" class="space-y-5" data-trial-open>
+    <div x-show="body" class="space-y-5" data-trial-open>
       <div>
         <p class="text-base text-body">{{ r.sent }}</p>
         <pre class="mt-2 whitespace-pre-wrap break-words rounded-base bg-neutral-secondary-medium p-3 text-base text-heading" tabindex="0" data-trial-message><code x-text="body"></code></pre>
+        {%- if r.link %}
         <a :href="link" class="mt-2 inline-flex min-h-11 items-center text-base text-fg-brand underline" data-trial-link>{{ r.again }}</a>
+        {%- else %}
+        <button type="button" class="mt-2 inline-flex min-h-11 items-center text-base text-fg-brand underline" @click="share()" data-trial-share>{{ r.again }}</button>
+        <p class="text-base text-body" role="status" x-text="copied ? '{{ trans(key="ctrial_copied", lang=lang) }}' : ''" data-trial-copied></p>
+        {%- endif %}
       </div>
       <form @submit.prevent="judge()" autocomplete="off">
         <label for="trial-answer" class="mb-1 block text-base font-semibold text-heading">{{ r.answer }}</label>

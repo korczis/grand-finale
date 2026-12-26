@@ -12,6 +12,7 @@ document.addEventListener('alpine:init', () => {
       words,
       state: 'idle',
       link: '',
+      copied: false,
       body: '',
       answer: '',
       verdict: null,
@@ -25,7 +26,7 @@ document.addEventListener('alpine:init', () => {
             window.gfEngine(),
             fetch(source).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))),
           ]);
-          const reads = (c) => (c.proof || 'code') === 'code' && c.kind === words.kind;
+          const reads = (c) => (c.proof || 'code') === 'code';
           const plan = plans.find((p) => p.channels.some(reads));
           open = engine({
             op: 'trial_open', id: connector, plan, channel: plan.channels.find(reads).id,
@@ -33,12 +34,24 @@ document.addEventListener('alpine:init', () => {
           });
           const until = new Date(open.expires_at).toLocaleString(document.documentElement.lang, { dateStyle: 'long', timeStyle: 'short' });
           this.body = words.body.replace('{code}', open.code).replace('{until}', until);
-          this.link = words.link.replace('{subject}', encodeURIComponent(words.subject)).replace('{body}', encodeURIComponent(this.body));
+          const parts = { subject: words.subject, body: this.body, page: location.origin + location.pathname };
+          this.link = words.link.replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(parts[k]));
           this.state = 'open';
           await this.$nextTick();
-          this.$root.querySelector('[data-trial-link]').click();
+          if (this.link) this.$root.querySelector('[data-trial-link]').click();
+          else await this.share();
         } catch {
           this.state = 'failed';
+        }
+      },
+      /** Hand the message to an application the reader picks; where that cannot be, copy it. */
+      async share() {
+        this.copied = false;
+        try {
+          await navigator.share({ text: this.body });
+        } catch (e) {
+          if (e.name === 'AbortError') return; // the reader closed the sheet; the message is still here
+          await navigator.clipboard.writeText(this.body).then(() => { this.copied = true; }, () => {});
         }
       },
       async judge() {

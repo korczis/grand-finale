@@ -1,35 +1,48 @@
-// A connector tried for real (I0512, ADR 0027). The test is the reader's mail application: it takes
-// the message the page hands over and brings an answer back. What the page says comes from
-// registry/site.toml, and the verdict from the engine in the browser.
-import { readFileSync } from 'node:fs';
+// Connectors tried for real (I0512, ADR 0027). The test is the reader's application: it takes the
+// message the page hands over and brings an answer back. Which connectors have a trial is read from
+// the built pages, what a page says from registry/site.toml, and the verdict from the engine.
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'smol-toml';
-import { BASE, expect, ROOT, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, siteText, test } from './fixtures.mjs';
 
 const UI = parse(readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8')).ui;
-const PAGES = { cs: 'konektory/detekce/potvrzeni-e-mailem/', en: 'en/connectors/detection/email-check-in/' };
+const DIR = path.join(ROOT, 'modules/connectors');
+const SECTION = { detection: ['konektory/detekce', 'en/connectors/detection'], release: ['konektory/predani', 'en/connectors/release'] };
+const TRIED = readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'shared').map((d) => {
+  const m = parse(readFileSync(path.join(DIR, d.name, 'module.toml'), 'utf8'));
+  return { id: d.name, cs: `${SECTION[m.family][0]}/${m.slug_cs}/`, en: `${SECTION[m.family][1]}/${m.slug_en}/` };
+}).filter((c) => siteText(`${c.cs}index.html`).includes('data-connector-trial='));
+/** The application each connector's message goes to; one without is handed to the share sheet. */
+const OPENS = { 'email-check-in': 'mailto:', 'sms-check-in': 'sms:', 'telegram-bot': 'tg:' };
+const EMAIL = TRIED.find((c) => c.id === 'email-check-in');
+const SHARED = TRIED.find((c) => !OPENS[c.id]);
 const verdict = (page) => page.locator('[data-trial-verdict]');
 
-/** The page with a mail application that keeps what it is given. */
-async function open(page, lang) {
-  await page.addInitScript(() => {
-    window.__mail = [];
+/** The page with applications that keep what they are given; `share` is what the sheet answers. */
+async function open(page, url, share = 'ok') {
+  await page.addInitScript((answer) => {
+    window.__sent = [];
     document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="mailto:"]');
-      if (a) { e.preventDefault(); window.__mail.push(a.href); }
+      const a = e.target.closest('[data-trial-link]');
+      if (a) { e.preventDefault(); window.__sent.push(a.href); }
     }, true);
-  });
-  await page.goto(BASE + PAGES[lang]);
+    navigator.share = async ({ text }) => {
+      if (answer !== 'ok') throw new DOMException('no', answer);
+      window.__sent.push(text);
+    };
+  }, share);
+  await page.goto(BASE + url);
 }
 /** One action, and the message that left the page. */
 async function start(page) {
-  const before = await page.evaluate(() => window.__mail.length);
+  const before = await page.evaluate(() => window.__sent.length);
   await page.locator('[data-trial-start]').click();
-  await expect.poll(() => page.evaluate(() => window.__mail.length)).toBe(before + 1);
-  const mail = new URL(await page.evaluate(() => window.__mail.at(-1)));
-  expect(mail.pathname, 'the page names no recipient').toBe('');
-  const [subject, body] = ['subject', 'body'].map((k) => mail.searchParams.get(k));
-  return { subject, body, code: body.match(/\b[0-9a-f]{10}\b/)[0] };
+  await expect.poll(() => page.evaluate(() => window.__sent.length)).toBe(before + 1);
+  const sent = await page.evaluate(() => window.__sent.at(-1));
+  const link = /^[a-z]+:/.test(sent) ? new URL(sent.replace('sms:?&', 'sms:?')) : null;
+  const body = link ? link.searchParams.get('body') || link.searchParams.get('text') : sent;
+  return { sent, subject: link?.searchParams.get('subject'), body, code: body.match(/\b[0-9a-f]{10}\b/)[0] };
 }
 async function answer(page, text, outcome) {
   await page.locator('#trial-answer').fill(text);
@@ -37,14 +50,23 @@ async function answer(page, text, outcome) {
   await expect(verdict(page)).toHaveAttribute('data-outcome', outcome);
 }
 
-for (const [lang, ui] of Object.entries({ cs: UI.cs, en: UI.en })) for (const width of [390, 1280]) {
-  test(`email ${lang} ${width}: a challenge leaves by mail and its answer is read`, async ({ page }) => {
+test('the connectors with a trial are the ones the list of gaps no longer names', () => {
+  const gaps = parse(readFileSync(path.join(ROOT, 'registry/connector-gaps.toml'), 'utf8')).gap.find((g) => g.part === 'trial').connectors;
+  expect(TRIED.length).toBeGreaterThan(0);
+  for (const { id } of TRIED) expect(gaps).not.toContain(id);
+});
+
+for (const c of TRIED) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
+  test(`${c.id} ${lang} ${width}: a challenge leaves in the reader's application and its answer is read`, async ({ page }) => {
+    const ui = UI[lang];
     await page.setViewportSize({ width, height: 844 });
     const asked = [];
     page.on('request', (r) => asked.push(r.url() + (r.postData() || '')));
-    await open(page, lang);
+    await open(page, c[lang]);
     const first = await start(page);
-    expect(first.subject).toBe(ui.ctrial_email_subject);
+    if (OPENS[c.id]) expect(first.sent, 'the page names no recipient').toMatch(new RegExp(`^${OPENS[c.id]}(//msg_url)?\\?`));
+    if (c.id === 'telegram-bot') expect(new URL(first.sent).searchParams.get('url')).toBe(page.url());
+    if (c === EMAIL) expect(first.subject).toBe(ui.ctrial_subject);
     await expect(page.locator('[data-trial-message]')).toContainText(first.code);
 
     await answer(page, 'OK', 'refused');
@@ -53,9 +75,8 @@ for (const [lang, ui] of Object.entries({ cs: UI.cs, en: UI.en })) for (const wi
     await expect(page.locator('[data-trial-reason]')).toHaveText(ui.ctrial_rule_bad_code);
     await answer(page, `Ano.\n\n> ${first.body.replaceAll('\n', '\n> ')}`, 'confirmed');
     await expect(verdict(page)).toContainText(ui.ctrial_outcome_confirmed);
-    for (const s of ['provider_signature', 'sender_domain', 'account']) {
-      await expect(page.locator('[data-trial-skipped]')).toContainText(ui[`ctrial_skip_${s}`]);
-    }
+    await expect(page.locator('[data-trial-skipped]')).toContainText(ui.ctrial_skip_account);
+    await expect(page.locator('[data-connector-trial]')).not.toContainText('missing ui.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
     // a second trial has its own challenge, and the first one's answer is refused by it
@@ -70,9 +91,21 @@ for (const [lang, ui] of Object.entries({ cs: UI.cs, en: UI.en })) for (const wi
   });
 }
 
+test('where the browser cannot share, the challenge is copied; a closed sheet copies nothing', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await open(page, SHARED.cs, 'NotAllowedError');
+  await page.locator('[data-trial-start]').click();
+  await expect(page.locator('[data-trial-copied]')).toHaveText(UI.cs.ctrial_copied);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  await answer(page, copied, 'confirmed');
+  await page.evaluate(() => { navigator.share = async () => { throw new DOMException('closed', 'AbortError'); }; });
+  await page.locator('[data-trial-share]').click();
+  await expect(page.locator('[data-trial-copied]')).toHaveText('');
+});
+
 test('an answer after the window is late, and says so', async ({ page }) => {
   await page.clock.install();
-  await open(page, 'en');
+  await open(page, EMAIL.en);
   const { code } = await start(page);
   await page.clock.setSystemTime(Date.now() + 7 * 24 * 3600e3 + 60e3);
   await answer(page, code, 'late');
@@ -83,7 +116,7 @@ test('an answer after the window is late, and says so', async ({ page }) => {
 });
 
 test('a trial that cannot load says so and is tried again', async ({ page }) => {
-  await open(page, 'cs');
+  await open(page, EMAIL.cs);
   await page.route('**/gen/form/plans.json', (r) => r.fulfill({ status: 503, body: '' }));
   await page.locator('[data-trial-start]').click();
   await expect(page.locator('[data-trial-failed]')).toBeVisible();
