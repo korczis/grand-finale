@@ -124,6 +124,35 @@ test('a plan is checked in the browser and never enters the address', async ({ p
   await expect(box.locator('[data-result]')).toBeHidden();
 });
 
+// I0511: the connectors answer in the console, in both languages.
+for (const [lang, path] of Object.entries(PAGES)) {
+  test(`api ${lang}: a connector is described, and its settings are checked and never enter the address`, async ({ page }) => {
+    await page.goto(BASE + path);
+    // Every connector it counted is shown and leads to its page; the filter is a choice, not typed.
+    const list = card(page, 'list_connectors');
+    const { count, connectors } = await run(page, 'list_connectors');
+    expect(count).toBeGreaterThan(0);
+    await expect(list.locator('[data-result] ul a')).toHaveCount(count);
+    await expect(list.locator('[data-result] ul a').first()).toHaveAttribute('href', connectors[0].url);
+    await expect(list.locator('[data-none]')).toBeHidden();
+    await list.locator('select[name="state"]').selectOption('declined');
+    await list.locator('select[name="direction"]').selectOption('outbound');
+    expect((await run(page, 'list_connectors')).count).toBe(0);
+    await expect(list.locator('[data-none]')).toBeVisible();
+    expect(await run(page, 'describe_connector')).toMatchObject({ id: 'email-check-in', state: 'built', example: { binding: { connector: 'email-check-in' } } });
+    await expect(card(page, 'describe_connector').locator('[data-result] ul a')).toHaveCount(1);
+    const box = card(page, 'check_connector_binding');
+    expect((await run(page, 'check_connector_binding')).ok).toBe(false);
+    await expect(box.locator('[data-issue]').first()).toBeVisible();
+    await expect(box.locator('[data-verdict]')).toContainText('✕');
+    await box.locator('[data-sample]').click();
+    await expect(box.locator('textarea[name="binding"]')).toHaveValue(/"grand-finale\.binding\/v1"/);
+    expect(await run(page, 'check_connector_binding')).toEqual({ ok: true, connector: 'email-check-in' });
+    await expect(box.locator('[data-verdict]')).toContainText('✓');
+    await expect(page).toHaveURL(/\?tool=check_connector_binding#tool-check_connector_binding$/);
+  });
+}
+
 // The second opinion (I0501): AlgoGlyph's server runs in the page, only when asked, from our own host.
 for (const [lang, path] of Object.entries(PAGES)) {
   test(`api ${lang}: AlgoGlyph checks a plan in the browser, when asked`, async ({ page }) => {

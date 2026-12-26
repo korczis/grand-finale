@@ -27,7 +27,12 @@ const engine = () => once('engine', async () => engineFrom(await load('wasm/gf_w
 
 // The tools one surface offers: the API page's console or the browser's agent (WebMCP).
 export const tools = (surface) => once(`tools:${surface}`, async () => toolbox({ registry: await read(`api/v1/${lang}/tools.json`), read, engine, surface }));
-export const sample = () => read('sim/plan.json');
+// What the console fills a form with: a plan, and a connector's binding made for it.
+const samples = {
+  plan: () => read('sim/plan.json'),
+  binding: async () => (await read('gen/bindings/email-check-in.json')).binding,
+};
+export const sample = (name) => samples[name]();
 
 // A second opinion on a report of validate_plan, by AlgoGlyph's own server run here (I0501).
 const second = () => once('second', () => import('./gf-second-opinion.js'));

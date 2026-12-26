@@ -19,7 +19,7 @@ export class ContractError extends Error {}
 // The engine operations any tool may ask for, whatever a served tools.json says: the engine's table
 // offers tools these and no other (crates/gf-wasm OPERATIONS), and the API gate pins the same set,
 // so a widening is a change a reviewer sees in all three places (ADR 0025).
-export const TOOL_OPERATIONS = Object.freeze(['validate', 'simulate']);
+export const TOOL_OPERATIONS = Object.freeze(['validate', 'simulate', 'connectors', 'connector', 'binding_check']);
 
 /** The request the engine gets: the operation that was checked against the tool's `engine`, never
  *  one a handler's request carries under the same key. */
@@ -44,8 +44,8 @@ export async function outputProblem(tool, result) {
   return `${tool.name} returned a result outside its output schema: ${e.instancePath || '/'} ${e.message}`;
 }
 
-// What a tool may read: the API, the recorded runs and their explanations.
-const READABLE = /^(?:api\/v1\/(?:cs|en)|sim|gen\/cases)\/[a-z0-9/.-]+\.json$/;
+// What a tool may read: the API, the recorded runs, their explanations and the example bindings.
+const READABLE = /^(?:api\/v1\/(?:cs|en)|sim|gen\/cases|gen\/bindings)\/[a-z0-9/.-]+\.json$/;
 
 const TYPES = {
   object: (v) => v !== null && typeof v === 'object' && !Array.isArray(v),

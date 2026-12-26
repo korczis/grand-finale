@@ -64,6 +64,13 @@ pub fn describe(name: &str) -> Result<Value, ConnectorError> {
     Ok(v)
 }
 
+/// The verdict on a request whose plan or binding cannot be read: a refusal like any other, so a
+/// caller that hands over something else learns where it is wrong, in the same shape.
+pub fn unreadable(code: &'static str, field: &str, error: ConnectorError) -> Value {
+    let p = Problem::new(code, field, error.to_string());
+    json!({"ok": false, "connector": null, "error": error, "problems": [p]})
+}
+
 /// Whether a binding fits its connector and this plan revision, as the gateway would judge it
 /// before any call: `error` is the first reason, `problems` every one, each with the field it is
 /// about. A pending connector's binding is judged against its descriptor too, so a host can prepare

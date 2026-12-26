@@ -540,7 +540,7 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Valu
         let text = pick(lang, &p.cs, &p.en);
         let mut s = Map::new();
         let ty = match p.ty.as_str() {
-            "plan" => json!(["object", "string"]),
+            "plan" | "binding" => json!(["object", "string"]),
             ty => json!(ty),
         };
         s.insert("type".into(), ty);
@@ -548,6 +548,10 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Valu
         s.insert("description".into(), json!(text.help));
         if let Some(f) = &p.fill {
             s.insert("enum".into(), json!(filled(ctx, kinds, f)));
+        }
+        if !p.options.is_empty() {
+            let values: Vec<&str> = p.options.iter().map(|o| o.value.as_str()).collect();
+            s.insert("enum".into(), json!(values));
         }
         for (k, v) in [
             ("pattern", p.pattern.as_ref().map(|v| json!(v))),
@@ -1224,6 +1228,9 @@ pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
                             .unwrap_or_default()
                             .iter()
                             .map(|v| json!({"value": v, "label": names[v.as_str()]}))
+                            .chain(p.options.iter().map(
+                                |o| json!({"value": o.value, "label": pick(lang, &o.cs, &o.en)}),
+                            ))
                             .collect();
                         json!({"name": p.name, "type": p.ty, "required": p.required, "label": pt.label,
                                "help": pt.help, "options": options, "pattern": p.pattern,
@@ -1386,6 +1393,9 @@ mod tests {
                 "gf.catalog.get_entity",
                 "gf.catalog.search_site",
                 "gf.plan.validate_plan",
+                "gf.connectors.list_connectors",
+                "gf.connectors.describe_connector",
+                "gf.connectors.check_connector_binding",
                 "gf.simulation.simulate_scenario",
                 "gf.simulation.explain_run",
             ]

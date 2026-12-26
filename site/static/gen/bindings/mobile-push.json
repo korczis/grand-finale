@@ -1,0 +1,16 @@
+{
+  "binding": {
+    "channels": [
+      "ch.git"
+    ],
+    "config_version": 1,
+    "connector": "mobile-push",
+    "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+    "recipients": {},
+    "schema": "grand-finale.binding/v1",
+    "settings": {
+      "signing_secret": "secret:mobile-push.signing_secret"
+    }
+  },
+  "plan": "fixtures/plans/journalist.plan.json"
+}

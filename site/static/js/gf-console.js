@@ -49,67 +49,74 @@ document.addEventListener('alpine:init', () => {
     },
   }));
 
-  window.Alpine.data('gfTool', (name, types, example) => ({
-    name,
-    values: {},
-    busy: false,
-    error: '',
-    result: null,
-    init() {
-      const asked = new URLSearchParams(window.location.search);
-      const mine = asked.get('tool') === name;
-      const shared = mine && !('plan' in types);
-      for (const key of Object.keys(types)) {
-        this.values[key] = String((shared ? asked.get(key) : example[key]) ?? '');
-      }
-      if (shared) this.run();
-    },
-    // The arguments as the tool takes them: an empty field is a parameter left out.
-    get args() {
-      const given = Object.entries(this.values).filter(([, v]) => v !== '');
-      return Object.fromEntries(given.map(([k, v]) => [k, types[k] === 'integer' ? Number(v) : v]));
-    },
-    get call() {
-      return JSON.stringify({ name, arguments: this.args }, null, 2);
-    },
-    get items() {
-      const r = this.result ?? {};
-      return (r.items ?? r.links ?? []).map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind, url: i.url }));
-    },
-    get issues() {
-      const r = this.result ?? {};
-      return [...(r.errors ?? []), ...(r.warnings ?? [])];
-    },
-    get digest() {
-      if (this.result?.as_published === undefined) return '';
-      return { true: 'same', false: 'differs', null: 'partial' }[this.result.as_published];
-    },
-    async insertSample() {
-      await this.attempt(async () => {
-        this.values.plan = JSON.stringify(await (await load()).sample(), null, 2);
-      });
-    },
-    async run() {
-      // A plan may be private and is long: it never goes into the address.
-      const { plan: _, ...shared } = this.args;
-      const url = new URL(window.location.href);
-      url.search = new URLSearchParams({ tool: name, ...shared });
-      url.hash = `tool-${name}`;
-      window.history.replaceState(null, '', url);
-      await this.attempt(async () => {
-        this.result = await (await (await load()).tools('console')).call(name, this.args);
-      });
-    },
-    async attempt(what) {
-      this.busy = true;
-      this.error = '';
-      this.result = null;
-      try {
-        await what();
-      } catch (e) {
-        this.error = e.message;
-      }
-      this.busy = false;
-    },
-  }));
+  window.Alpine.data('gfTool', (name, types, example) => {
+    // A plan or a binding may be private and is long: it never goes into the address.
+    const documents = Object.keys(types).filter((k) => types[k] === 'plan' || types[k] === 'binding');
+    return {
+      name,
+      values: {},
+      busy: false,
+      error: '',
+      result: null,
+      init() {
+        const asked = new URLSearchParams(window.location.search);
+        const mine = asked.get('tool') === name;
+        const shared = mine && !documents.length;
+        for (const key of Object.keys(types)) {
+          this.values[key] = String((shared ? asked.get(key) : example[key]) ?? '');
+        }
+        if (shared) this.run();
+      },
+      // The arguments as the tool takes them: an empty field is a parameter left out.
+      get args() {
+        const given = Object.entries(this.values).filter(([, v]) => v !== '');
+        return Object.fromEntries(given.map(([k, v]) => [k, types[k] === 'integer' ? Number(v) : v]));
+      },
+      get call() {
+        return JSON.stringify({ name, arguments: this.args }, null, 2);
+      },
+      get items() {
+        const r = this.result ?? {};
+        // A list of entries, of connectors, an entry's links, or the one page an answer is about.
+        const found = r.items ?? r.connectors ?? r.links ?? (r.url ? [r] : []);
+        return found.map((i) => ({ key: `${i.kind}/${i.id}`, title: i.title, text: i.description ?? i.kind ?? i.id, url: i.url }));
+      },
+      get issues() {
+        const r = this.result ?? {};
+        const problems = (r.problems ?? []).map((p) => ({ code: p.code, path: p.field, message: p.why }));
+        return [...(r.errors ?? []), ...(r.warnings ?? []), ...problems];
+      },
+      get digest() {
+        if (this.result?.as_published === undefined) return '';
+        return { true: 'same', false: 'differs', null: 'partial' }[this.result.as_published];
+      },
+      async insertSample() {
+        await this.attempt(async () => {
+          const { sample } = await load();
+          for (const key of documents) this.values[key] = JSON.stringify(await sample(key), null, 2);
+        });
+      },
+      async run() {
+        const shared = Object.fromEntries(Object.entries(this.args).filter(([k]) => !documents.includes(k)));
+        const url = new URL(window.location.href);
+        url.search = new URLSearchParams({ tool: name, ...shared });
+        url.hash = `tool-${name}`;
+        window.history.replaceState(null, '', url);
+        await this.attempt(async () => {
+          this.result = await (await (await load()).tools('console')).call(name, this.args);
+        });
+      },
+      async attempt(what) {
+        this.busy = true;
+        this.error = '';
+        this.result = null;
+        try {
+          await what();
+        } catch (e) {
+          this.error = e.message;
+        }
+        this.busy = false;
+      },
+    };
+  });
 });
