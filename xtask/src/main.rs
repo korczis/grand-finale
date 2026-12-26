@@ -5,10 +5,12 @@
 //! - `formal [--audit]`: the invariants and threats of formal/ judged against the code, writing nothing;
 //!   `gen` judges the same and derives formal/threats.json. `--audit` asks Lean for every theorem's axioms.
 //! - `languages`: refuses a Python file and a line that starts Python (rule project.no-python).
-//! - `covered <lcov> <base>`: refuses a Rust line changed since `base` that no test ran, from the report
+//! - `covered <lcov>`: refuses a line of Rust that no test ran, from the report
 //!   `cargo llvm-cov --lcov` wrote (rule project.new-code-is-proven).
 //!   `gen` also writes the lists and references of the technical documents and refuses a name they
 //!   give that the repository does not have (rule project.documents-are-papers).
+//! - `connectors --matrix [--check [<older list>]]`: every built connector by its parts with the evidence
+//!   of each; `--check` refuses one that is missing, or accepted anew in registry/connector-gaps.toml.
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
@@ -24,6 +26,7 @@ mod modules;
 mod papers;
 mod portrait;
 mod presence;
+mod rule_proofs;
 mod site;
 mod svg;
 mod table;
@@ -95,13 +98,14 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
         Some("languages") => languages::check(&root)
             .map(|n| format!("languages: no Python in {n} tracked files")),
         Some("covered") => covered::check(&root, &args[1..]),
+        Some("connectors") => site::parts(&root, &args[1..]),
         Some("cards") => site::cards(&root).map(|n| format!("cards: {n} social card(s) written")),
         Some("articles") => site::articles(&root, &args[1..])
             .map(|_| "articles: every text meets the bar".into()),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| format!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     }
@@ -123,6 +127,9 @@ mod root_tests {
         let gen = run(&["gen", "--check"]).unwrap();
         assert!(gen.ends_with("every generated file is current"));
         assert!(run(&["formal"]).unwrap().starts_with("formal: "));
+        assert!(run(&["connectors", "--matrix", "--check"])
+            .unwrap()
+            .contains(" parts each"));
         assert!(run(&["articles", "features"]).unwrap().contains("the bar"));
         assert!(run(&["covered"])
             .unwrap_err()

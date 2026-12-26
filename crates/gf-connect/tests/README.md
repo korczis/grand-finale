@@ -29,6 +29,7 @@ The connector contract's tests: the registry against the catalog, every built co
 | [properties.rs](properties.rs) | Properties over any order of provider faults, repeats and host restarts. |
 | [registry.rs](registry.rs) | The registry against the catalog: every folder of `modules/connectors/` once, with the same role and direction, and every pending one with the issue that builds it. |
 | [sending.rs](sending.rs) | The outbound connectors through the gateway: private messages, the friends' escalation and publication to everyone, each in its provider's format, each only for the intents it declares, with the idempotency its provider really keeps. |
+| [shared_rules.rs](shared_rules.rs) | The shared checks of `modules/connectors/shared/rules.rhai`, as the sandbox runs them, against what the Lean theorems say of them (`formal/GrandFinale/GrandFinale/Rules.lean`): on random configurations a check finds nothing exactly when its `_accepts` theorem says so. The proofs are about a model written by hand; this is what holds the model to the code beyond the stated cases. |
 | [suite.rs](suite.rs) | The contract suite, derived from the registry: every built inbound connector, bound from its own descriptor, refuses a body that is not JSON, an event its host cannot verify for lack of a secret, and an unsigned one; none of them crashes on garbage. |
 | [surface.rs](surface.rs) | What the CLI and the browser show of the contract (`surface`): the list with every connector's state, one connector by id or alias, and a binding judged before any call. |
 

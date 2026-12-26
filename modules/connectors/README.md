@@ -34,7 +34,9 @@ them and refuses any reference the engine does not have.
 
 To add a connector: make the folder, write `module.toml`, run `cargo xtask gen`. To build it: add
 its adapter in `crates/gf-connect`, then `config.toml` with at least one accepted case and one case
-per refusal, and `rules.rhai`.
+per refusal, and `rules.rhai`. The rules add up shared checks (`shared/rules.rhai`), from which its
+Lean theorem is generated; a new shared check is modelled in `formal/GrandFinale/GrandFinale/Rules.lean`.
+`cargo xtask connectors --matrix --check` names every part a connector still lacks.
 
 No file here may hold a real secret, contact or person: every story is synthetic, and the
 generator refuses credential-shaped text.

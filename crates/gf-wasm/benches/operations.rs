@@ -4,7 +4,8 @@
 //! reads or signs has to fit well inside a frame of the screen (16 ms), WASM being a few times
 //! slower than this. A run of a scenario answers one click and may take longer. Every operation of
 //! `gf_wasm::OPERATIONS` is measured on every fixture it applies to; one without a request here
-//! fails the run, and so does a median over its budget.
+//! fails the run, and so does a median over its budget. CI proves the latter with the variable
+//! `GF_BENCH_NO_TIME`, which allows no time at all.
 
 use gf_model::safety::evaluate::Item;
 use gf_model::safety::scenario::{materialize, SafetyScenario};
@@ -189,7 +190,12 @@ fn main() {
             took.sort();
             worst = worst.max(took[RUNS / 2]);
         }
-        let budget = budget(op.class);
+        let none = std::env::var_os("GF_BENCH_NO_TIME").is_some();
+        let budget = if none {
+            Duration::ZERO
+        } else {
+            budget(op.class)
+        };
         let (n, us, ms) = (all.len(), worst.as_micros(), budget.as_millis());
         println!("{:<18} {n:>6} {us:>9} µs {ms:>5} ms", op.name);
         if worst > budget {

@@ -55,6 +55,18 @@ jobs:
       - name: Generated files are current (cargo xtask gen --check)
         run: cargo xtask gen --check
 
+      - name: Every connector has its tests, benchmark, theorem and the other parts
+        # Against the list of accepted gaps on main, so that it only shrinks (I0513).
+        run: |
+          git fetch --quiet --depth 1 origin main
+          if git cat-file -e FETCH_HEAD:registry/connector-gaps.toml 2>/dev/null; then
+            git show FETCH_HEAD:registry/connector-gaps.toml > "$RUNNER_TEMP/gaps.toml"
+            cargo xtask connectors --matrix --check "$RUNNER_TEMP/gaps.toml"
+          else
+            echo "main has no list of gaps yet"
+            cargo xtask connectors --matrix --check
+          fi
+
       - name: Every fixture scenario meets its expectation
         run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 
@@ -94,6 +106,15 @@ jobs:
         run: cargo bench -p gf-connect --bench rules --locked
       - name: Every operation of the engine answers within its budget
         run: cargo bench -p gf-wasm --bench operations --locked
+      - name: A benchmark over its budget is refused
+        # With no time allowed both must fail, and for that reason: a budget nobody can break holds nothing.
+        run: |
+          for bench in "gf-connect --bench rules" "gf-wasm --bench operations"; do
+            if GF_BENCH_NO_TIME=1 cargo bench -p $bench --locked > /dev/null 2> said; then
+              echo "::error::$bench passed with no time allowed"; exit 1
+            fi
+            grep "over" said
+          done
 
   every-line:
     # Every line of Rust in the repository is run by a test (I0513, rule project.new-code-is-proven).

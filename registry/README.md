@@ -26,6 +26,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |
 | [author-projects.json](author-projects.json) | — |
 | [capabilities.toml](capabilities.toml) | The capability modules (ADR 0025), in the order their capabilities are offered. |
+| [connector-gaps.toml](connector-gaps.toml) | The parts a built connector still lacks, each under the issue that adds it. |
 | [containers.toml](containers.toml) | The widths that are not the layout's: each element or selector that limits its own width, with the reason, and each part of a page (a box, a title) that cannot take the shared one. |
 | [diagrams.toml](diagrams.toml) | One diagram per feature and per rule, drawn for that page alone: what comes in, what is checked, where it can go. |
 | [exceptions.toml](exceptions.toml) | Every exception in a use case's decision table is proved by at least one engine run: the use case's own scenario with a small change, and the end it must reach. |

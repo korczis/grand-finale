@@ -13,6 +13,7 @@ og_alt = "Konektory – Karta Grand Finale s obrázkem vymyšlených lidí, pro 
 og_image = "social/cs/page-connectors.png"
 path = "konektory/"
 readers = ["everyone"]
+tables = true
 title_tag = "Konektory · Grand Finale"
 view = "overview"
 
@@ -261,6 +262,4191 @@ count = 5
 group = "continuity"
 label = "Kontinuita a provoz"
 path = "konektory/predani/skupina/kontinuita-a-provoz/"
+
+[extra.parts_table]
+caption = "Co každý hotový konektor má"
+id = "parts"
+tools = true
+
+[[extra.parts_table.columns]]
+align = "start"
+facets = []
+key = "connector"
+kind = "link"
+label = "Konektor"
+sortable = true
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Vyzkoušené případy"
+sortable = true
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "proof"
+kind = "number"
+label = "Matematický důkaz"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "bench"
+kind = "number"
+label = "Měření rychlosti"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Vlastní pravidla"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "form"
+kind = "number"
+label = "Formulář"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "trial"
+kind = "number"
+label = "Skutečná zkouška"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "example"
+kind = "number"
+label = "Příklad"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Popis (jazyky)"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "api"
+kind = "number"
+label = "Data (API)"
+sortable = false
+
+[[extra.parts_table.columns]]
+align = "end"
+facets = []
+key = "mcp"
+kind = "number"
+label = "Nástroje pro AI"
+sortable = false
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-e-mailem/"
+key = "connector"
+kind = "link"
+sort = "potvrzení e-mailem"
+text = "Potvrzení e-mailem"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/email-check-in/config.toml"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/email-check-in/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-e-mailem/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.email-check-in.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-e-mailem/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/email-check-in.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "email-check-in"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-sms/"
+key = "connector"
+kind = "link"
+sort = "potvrzení přes sms"
+text = "Potvrzení přes SMS"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/sms-check-in/config.toml"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/sms-check-in/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-sms/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.sms-check-in.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-sms/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/sms-check-in.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "sms-check-in"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/oznameni-v-telefonu/"
+key = "connector"
+kind = "link"
+sort = "oznámení v telefonu"
+text = "Oznámení v telefonu"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/mobile-push/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/mobile-push/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/oznameni-v-telefonu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.mobile-push.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/oznameni-v-telefonu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/mobile-push.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "mobile-push"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/telegram-bot/"
+key = "connector"
+kind = "link"
+sort = "telegram bot"
+text = "Telegram bot"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/telegram-bot/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/telegram-bot/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/telegram-bot/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.telegram-bot.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/telegram-bot/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/telegram-bot.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "telegram-bot"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-pres-matrix/"
+key = "connector"
+kind = "link"
+sort = "potvrzení přes matrix"
+text = "Potvrzení přes Matrix"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/matrix-check-in/config.toml"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/matrix-check-in/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-pres-matrix/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.matrix-check-in.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-pres-matrix/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/matrix-check-in.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "matrix-check-in"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+key = "connector"
+kind = "link"
+sort = "potvrzení přes slack nebo discord"
+text = "Potvrzení přes Slack nebo Discord"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/team-chat-check-in/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/team-chat-check-in/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-pres-slack-a-discord/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.team-chat-check-in.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/team-chat-check-in.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "team-chat-check-in"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/podepsany-git-commit/"
+key = "connector"
+kind = "link"
+sort = "podepsaný git commit"
+text = "Podepsaný Git commit"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/git-signed-commit/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/git-signed-commit/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/podepsany-git-commit/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.git-signed-commit.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/podepsany-git-commit/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/git-signed-commit.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "git-signed-commit"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/podepsany-webhook/"
+key = "connector"
+kind = "link"
+sort = "podepsaný webhook"
+text = "Podepsaný webhook"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/signed-webhook/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/signed-webhook/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/podepsany-webhook/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.signed-webhook.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/podepsany-webhook/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/signed-webhook.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "signed-webhook"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/obecny-webhook-udalosti/"
+key = "connector"
+kind = "link"
+sort = "obecný webhook událostí"
+text = "Obecný webhook událostí"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/event-webhook/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/event-webhook/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/obecny-webhook-udalosti/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.event-webhook.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/obecny-webhook-udalosti/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/event-webhook.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "event-webhook"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pravidelny-heartbeat/"
+key = "connector"
+kind = "link"
+sort = "pravidelný heartbeat"
+text = "Pravidelný heartbeat"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/scheduled-heartbeat/config.toml"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/scheduled-heartbeat/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pravidelny-heartbeat/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.scheduled-heartbeat.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pravidelny-heartbeat/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/scheduled-heartbeat.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "scheduled-heartbeat"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pozorovatel-okna/"
+key = "connector"
+kind = "link"
+sort = "pozorovatel okna"
+text = "Pozorovatel okna"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/monitoring-window-observer/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/monitoring-window-observer/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pozorovatel-okna/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.monitoring-window-observer.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pozorovatel-okna/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/monitoring-window-observer.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "monitoring-window-observer"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+key = "connector"
+kind = "link"
+sort = "pozorovatel zdraví poskytovatele"
+text = "Pozorovatel zdraví poskytovatele"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/provider-health-observer/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/provider-health-observer/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pozorovatel-zdravi-poskytovatele/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.provider-health-observer.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/provider-health-observer.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "provider-health-observer"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/shoda-nezavislych-uzlu/"
+key = "connector"
+kind = "link"
+sort = "shoda nezávislých serverů"
+text = "Shoda nezávislých serverů"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/distributed-node-observation/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/distributed-node-observation/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/shoda-nezavislych-uzlu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.distributed-node-observation.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/shoda-nezavislych-uzlu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/distributed-node-observation.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "distributed-node-observation"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+key = "connector"
+kind = "link"
+sort = "potvrzení od důvěryhodných přátel"
+text = "Potvrzení od důvěryhodných přátel"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/trusted-friend-attestation/config.toml"
+key = "tests"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/trusted-friend-attestation/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.trusted-friend-attestation.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/trusted-friend-attestation.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "trusted-friend-attestation"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nouzovy-kontakt/"
+key = "connector"
+kind = "link"
+sort = "nouzový kontakt z rodiny"
+text = "Nouzový kontakt z rodiny"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-contact/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-contact/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nouzovy-kontakt/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.emergency-contact.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nouzovy-kontakt/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/emergency-contact.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "emergency-contact"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nezavisly-svedek/"
+key = "connector"
+kind = "link"
+sort = "nezávislý svědek"
+text = "Nezávislý svědek"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/independent-witness/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/independent-witness/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nezavisly-svedek/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.independent-witness.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nezavisly-svedek/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/independent-witness.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "independent-witness"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/vydani-na-githubu/"
+key = "connector"
+kind = "link"
+sort = "vydání na githubu"
+text = "Vydání na GitHubu"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/github-release/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/github-release/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/vydani-na-githubu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.github-release.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/vydani-na-githubu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/github-release.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "github-release"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-github-pages/"
+key = "connector"
+kind = "link"
+sort = "zveřejnění na github pages"
+text = "Zveřejnění na GitHub Pages"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/pages-publication/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/pages-publication/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-github-pages/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.pages-publication.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-github-pages/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/pages-publication.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "pages-publication"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/upozorneni-tymu/"
+key = "connector"
+kind = "link"
+sort = "upozornění týmu"
+text = "Upozornění týmu"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/team-escalation/config.toml"
+key = "tests"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/team-escalation/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/upozorneni-tymu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.team-escalation.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/upozorneni-tymu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/team-escalation.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "team-escalation"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/e-mailova-zprava/"
+key = "connector"
+kind = "link"
+sort = "e-mailová zpráva"
+text = "E-mailová zpráva"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/email-message/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/email-message/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/e-mailova-zprava/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.email-message.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/e-mailova-zprava/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/email-message.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "email-message"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+key = "connector"
+kind = "link"
+sort = "sms s oznámením o vyzvednutí"
+text = "SMS s oznámením o vyzvednutí"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/sms-retrieval-notice/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/sms-retrieval-notice/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/sms-oznameni-o-vyzvednuti/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.sms-retrieval-notice.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/sms-retrieval-notice.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "sms-retrieval-notice"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-v-messengeru/"
+key = "connector"
+kind = "link"
+sort = "oznámení v messengeru"
+text = "Oznámení v messengeru"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/secure-messenger-notice/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/secure-messenger-notice/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-v-messengeru/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.secure-messenger-notice.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-v-messengeru/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/secure-messenger-notice.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "secure-messenger-notice"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-tymu/"
+key = "connector"
+kind = "link"
+sort = "oznámení týmu"
+text = "Oznámení týmu"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/team-notification/config.toml"
+key = "tests"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/team-notification/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-tymu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.team-notification.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-tymu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/team-notification.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "team-notification"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/nouzova-eskalace/"
+key = "connector"
+kind = "link"
+sort = "nouzová eskalace"
+text = "Nouzová eskalace"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-escalation/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-escalation/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/nouzova-eskalace/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.emergency-escalation.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/nouzova-eskalace/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/emergency-escalation.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "emergency-escalation"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-webove-stranky/"
+key = "connector"
+kind = "link"
+sort = "zveřejnění webové stránky"
+text = "Zveřejnění webové stránky"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/static-website/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/static-website/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-webove-stranky/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.static-website.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-webove-stranky/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/static-website.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "static-website"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/clanek-na-blogu/"
+key = "connector"
+kind = "link"
+sort = "článek na blogu"
+text = "Článek na blogu"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/blog-post/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/blog-post/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/clanek-na-blogu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.blog-post.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/clanek-na-blogu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/blog-post.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "blog-post"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/prispevek-na-socialni-siti/"
+key = "connector"
+kind = "link"
+sort = "příspěvek na sociální síti"
+text = "Příspěvek na sociální síti"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/social-post/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/social-post/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/prispevek-na-socialni-siti/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.social-post.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/prispevek-na-socialni-siti/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/social-post.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "social-post"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-dokumentu/"
+key = "connector"
+kind = "link"
+sort = "zveřejnění dokumentu"
+text = "Zveřejnění dokumentu"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/public-document/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/public-document/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-dokumentu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.public-document.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-dokumentu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/public-document.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "public-document"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/verejny-archiv-dukazu/"
+key = "connector"
+kind = "link"
+sort = "veřejný archiv důkazů"
+text = "Veřejný archiv důkazů"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/public-evidence-archive/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/public-evidence-archive/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/verejny-archiv-dukazu/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.public-evidence-archive.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/verejny-archiv-dukazu/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/public-evidence-archive.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "public-evidence-archive"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/obsahove-adresovane-uloziste/"
+key = "connector"
+kind = "link"
+sort = "obsahově adresované úložiště"
+text = "Obsahově adresované úložiště"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/content-addressed-storage/config.toml"
+key = "tests"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/content-addressed-storage/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/obsahove-adresovane-uloziste/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.content-addressed-storage.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/obsahove-adresovane-uloziste/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/content-addressed-storage.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "content-addressed-storage"
+
+[[extra.parts_table.rows]]
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/webhook-externiho-workflow/"
+key = "connector"
+kind = "link"
+sort = "webhook pro externí workflow"
+text = "Webhook pro externí workflow"
+zero = false
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/external-workflow-webhook/config.toml"
+key = "tests"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "tests"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Connectors.lean"
+key = "proof"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "proof"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/crates/gf-connect/benches/rules.rs"
+key = "bench"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "bench"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/external-workflow-webhook/rules.rhai"
+key = "rules"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "rules"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/webhook-externiho-workflow/#configure"
+key = "form"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "form"
+
+[[extra.parts_table.rows.cells]]
+key = "trial"
+kind = "number"
+sort = "0"
+text = "0"
+zero = true
+
+[extra.parts_table.rows.cells.data]
+part = "trial"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/fixtures/bindings/journalist.external-workflow-webhook.binding.json"
+key = "example"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "example"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/webhook-externiho-workflow/"
+key = "docs"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "docs"
+
+[[extra.parts_table.rows.cells]]
+away = false
+href = "api/v1/cs/connectors/external-workflow-webhook.json"
+key = "api"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "api"
+
+[[extra.parts_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/blob/main/registry/capabilities/connectors.toml"
+key = "mcp"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.parts_table.rows.cells.data]
+part = "mcp"
+
+[extra.parts_table.rows.data]
+parts-row = "external-workflow-webhook"
 
 [[extra.tags]]
 id = "confirmation"

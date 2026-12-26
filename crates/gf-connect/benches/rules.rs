@@ -2,7 +2,8 @@
 //!
 //! The form judges on every keystroke, so one judgement has to fit well inside a frame of the screen
 //! (16 ms), WASM being a few times slower than this. Every built connector is measured on every case
-//! its `config.toml` states; none is named here. The median of a case over the budget fails the run.
+//! its `config.toml` states; none is named here. The median of a case over the budget fails the run; CI proves that with the
+//! variable `GF_BENCH_NO_TIME`, which allows no time at all.
 
 use gf_connect::binding::Binding;
 use gf_connect::generated::MODULES;
@@ -30,6 +31,8 @@ fn map(v: Option<&toml::Value>) -> BTreeMap<String, String> {
 
 fn main() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../modules/connectors");
+    let none = std::env::var_os("GF_BENCH_NO_TIME").is_some();
+    let budget = if none { Duration::ZERO } else { BUDGET };
     let mut slow = vec![];
     println!("{:<32} {:>6} {:>10}", "connector", "cases", "slowest");
     for m in MODULES {
@@ -64,12 +67,12 @@ fn main() {
             cases.len(),
             worst.as_micros()
         );
-        if worst > BUDGET {
+        if worst > budget {
             slow.push(m.id);
         }
     }
     if !slow.is_empty() {
-        eprintln!("over {} ms: {}", BUDGET.as_millis(), slow.join(", "));
+        eprintln!("over {} ms: {}", budget.as_millis(), slow.join(", "));
         std::process::exit(1);
     }
 }

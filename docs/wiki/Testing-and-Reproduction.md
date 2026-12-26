@@ -38,6 +38,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | clippy |
 | `rust` | test |
 | `rust` | Generated files are current (cargo xtask gen --check) |
+| `rust` | Every connector has its tests, benchmark, theorem and the other parts |
 | `rust` | Every fixture scenario meets its expectation |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |
 | `rust` | No Python (rule project.no-python) |
@@ -48,6 +49,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `connectors` | 100 % of gf-connect |
 | `connectors` | The rules of every connector answer within their budget |
 | `connectors` | Every operation of the engine answers within its budget |
+| `connectors` | A benchmark over its budget is refused |
 | `every-line` | Toolchain (rust-toolchain.toml) with llvm-tools |
 | `every-line` | cargo-llvm-cov |
 | `every-line` | Measure the workspace |
@@ -159,8 +161,24 @@ such a call raises a notice and nothing else (INV-017).
 
 `crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
 `cargo bench -p gf-connect --bench rules` measures the same cases and fails when one takes over 2 ms.
-`formal/GrandFinale/GrandFinale/Modules.lean` proves that a rule can only refuse (INV-016). A new
-connector joins all three by having a folder.
+`formal/GrandFinale/GrandFinale/Modules.lean` proves that a rule can only refuse (INV-016).
+
+A connector's rules are a sum of the shared checks of `modules/connectors/shared/rules.rhai`.
+`Rules.lean` models each check by hand and proves exactly when it finds nothing. From the sum
+`cargo xtask gen` writes `Connectors.lean`: for every built connector a theorem that says exactly
+which configurations its rules accept, and each case of its `config.toml` decided by the same model.
+The proof is about that model, not about the Rhai interpreter. Three things tie the two together: the
+sum is read from the Rhai source, both must give every case the same answer, and
+`crates/gf-connect/tests/shared_rules.rs` runs each shared check in the sandbox on 512 random
+configurations and requires the answer its theorem states.
+
+## Every connector by its parts
+
+`cargo xtask connectors --matrix` lists each built connector with the evidence of ten parts: the API
+document, the MCP tools, the form, the real trial, the example, the page in both languages, the Rhai
+rules, the tests, the Lean theorem and the benchmark. With `--check` it refuses a part that is
+missing. `registry/connector-gaps.toml` names the accepted gaps with their issue; CI compares it with
+the list on `main`, so it only shrinks. The page of all connectors shows the same matrix.
 
 ## The browser tests
 

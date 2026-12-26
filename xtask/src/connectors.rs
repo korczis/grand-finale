@@ -1491,6 +1491,8 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("connectors"));
         extra.insert("families".into(), json!(fams));
+        let rows = super::parts::rows(ctx.root, reg, lang);
+        extra.insert("parts_table".into(), super::parts::table(reg, lang, &rows));
         let title = sec.get("connectors").cloned().unwrap_or_default();
         out.push(Page {
             kind: Kind::Connectors,
@@ -2011,7 +2013,7 @@ fn example_binding(
 
 /// The plan the example bindings are made for: it has channels of both proofs, recipients, friends
 /// and coordinators, so every connector has something to do in it.
-const EXAMPLE_PLAN: &str = "journalist";
+pub const EXAMPLE_PLAN: &str = "journalist";
 
 /// One example binding per built connector (I0511): the file a person runs `grand-finale connectors
 /// check` on, and the same for the site and the tools. One its own check refuses fails the build.

@@ -35,6 +35,8 @@ mod glossary;
 mod lessons;
 #[path = "nav.rs"]
 mod nav;
+#[path = "parts.rs"]
+mod parts;
 #[cfg(test)]
 #[path = "refusals.rs"]
 mod refusals;
@@ -4413,6 +4415,11 @@ fn api_into(root: &Path, base_url: Option<&str>, site: &Path) -> Result<usize, S
     let (mut ctx, pages) = assemble(root, &reg)?;
     let docs = api::documents(&mut ctx, &pages)?;
     api::write(site, &docs)
+}
+
+/// `cargo xtask connectors`: every built connector by its parts, or the verdict on them.
+pub fn parts(root: &Path, args: &[String]) -> Result<String, String> {
+    parts::run(root, args)
 }
 
 /// What is wrong with the articles named (all of them when none is), without writing anything: an

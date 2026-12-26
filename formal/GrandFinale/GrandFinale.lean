@@ -10,6 +10,8 @@ import GrandFinale.Run
 import GrandFinale.Adapters
 import GrandFinale.Extensions
 import GrandFinale.Modules
+import GrandFinale.Rules
+import GrandFinale.Connectors
 import GrandFinale.Sos
 import GrandFinale.Checks
 import GrandFinale.Invariants

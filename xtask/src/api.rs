@@ -67,6 +67,14 @@ pub struct ToolsFile {
     pub capabilities: Vec<Capability>,
 }
 
+impl ToolsFile {
+    /// How many documents of the API an entry whose page is of this kind has, in one language.
+    pub fn documents(&self, from: &str) -> usize {
+        let of = |k: &&EntryKind| k.from.as_deref() == Some(from);
+        self.kind.iter().filter(of).count()
+    }
+}
+
 #[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct EntryKind {

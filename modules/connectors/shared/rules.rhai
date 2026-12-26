@@ -61,3 +61,13 @@ fn attesters(names) {
     }
     if repeats(list) { [refuse("attester_twice", "attesters")] } else { [] }
 }
+
+// The name of a source of events: a space or a capital in it would silently never match.
+fn source(name) {
+    for letter in name {
+        if !"abcdefghijklmnopqrstuvwxyz0123456789.-".contains(letter) {
+            return [refuse("source_name", "source")];
+        }
+    }
+    []
+}
