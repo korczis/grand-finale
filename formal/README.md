@@ -1,12 +1,12 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine: 17 of the 17 safety invariants INV-001 to INV-017 carry a theorem the CI builds; 13 exercised by the engine's Rust tests and scenarios, 4 with a recorded gap (INV-006, INV-008, INV-010, INV-015) that no test exercises or the engine does not implement."
+description: "A Lean 4 model of the engine: 18 of the 18 safety invariants INV-001 to INV-018 carry a theorem the CI builds; 14 exercised by the engine's Rust tests and scenarios, 4 with a recorded gap (INV-006, INV-008, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal
 
 A Lean 4 model of the engine with machine-checked proofs of the safety invariants INV-001 to
-INV-017, mapped to the Rust tests and scenarios that exercise them. The proofs are checked by Lean 4
+INV-018, mapped to the Rust tests and scenarios that exercise them. The proofs are checked by Lean 4
 ([de Moura and Ullrich, 2021](#ref-moura-2021)); most are safety properties, statements that something bad never happens ([Lamport, 1977](#ref-lamport-1977)).
 
 The model restates the pure engine (`crates/gf-model`, `crates/gf-engine`) as total Lean
@@ -29,6 +29,9 @@ hypotheses of the theorems that need them, never axioms.
   `safety_notice` or a `simulated_publish`. What an SOS may lead to is proved apart from it, over the
   scan of one window and the path of one cycle (INV-017, `Sos.lean`). INV-001 is proved for a
   release and a notification only; in the engine a safety notice needs no quorum ([S1a](../docs/wiki/Plan-Schema.md)).
+- **The static check is proved over its algorithm, not over the kernel's code.** `Static.lean` proves that
+  handing flags on in a topological order finds every route's flags and no other (INV-018). That
+  AlgoGlyph's kernel does the same is tested against every route written out one by one, on random graphs.
 - **Four invariants have a recorded gap**, listed in `invariants.toml`: a part the engine does not
   implement, or one no test runs.
 - **Time is discrete and cryptography is abstract.** The theorems that need it assume that a

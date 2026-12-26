@@ -40,7 +40,7 @@ path = "en/how-it-works/"
 
 [[extra.facts]]
 label = "proven invariants of the model"
-n = 17
+n = 18
 path = "en/about/paper/#proofs"
 
 [[extra.facts]]

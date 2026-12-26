@@ -13,6 +13,7 @@ import GrandFinale.Modules
 import GrandFinale.Rules
 import GrandFinale.Connectors
 import GrandFinale.Sos
+import GrandFinale.Static
 import GrandFinale.Checks
 import GrandFinale.Invariants
 import GrandFinale.Witnesses

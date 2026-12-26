@@ -829,6 +829,16 @@
           "theorem": "GrandFinale.inv001_no_effect_without_authorization",
           "status": "simulated",
           "gap": null
+        },
+        {
+          "id": "INV-018",
+          "title": "An accepted plan has no unsafe route (static invariant S1)",
+          "cs": {
+            "title": "Přijatý plán nemá žádnou nebezpečnou cestu (statický invariant S1)"
+          },
+          "theorem": "GrandFinale.inv018_accepted_plan_has_no_unsafe_route",
+          "status": "simulated",
+          "gap": null
         }
       ],
       "rust_tests": [
