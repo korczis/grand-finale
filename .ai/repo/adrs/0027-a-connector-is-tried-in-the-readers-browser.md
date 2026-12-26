@@ -82,6 +82,15 @@ verdict are never in the reader's hands.
 The table is the plan. Each row becomes true with its own change, and a pending connector is
 placed when it is built.
 
+## How a message is handed over
+
+| Application | Way | Source |
+|---|---|---|
+| mail | `mailto:?subject=&body=` | RFC 6068 |
+| SMS | `sms:?&body=` | RFC 5724 asks for a recipient; without one it is a convention of phones, not the standard. The page does not ask for the reader's number, so it accepts this and offers the message for copying. |
+| Telegram | `tg://msg_url?url=&text=` | Telegram's share link; the address is required and is the connector's page. Its `https://t.me` form is not used, because it would send the challenge to a server. |
+| Matrix, Slack, Discord | the system's share sheet, or the clipboard where the browser has none | Web Share API; none of the three is known to take a ready message from a link |
+
 ## Consequences
 
 - A `message` trial does not prove that the message travelled: a reader can paste the text without

@@ -295,11 +295,10 @@ Answer this message and keep the code in your answer:
 {code}
 
 Valid until {until}."""
-kind = "email"
 lead = "One tap opens your mail with a challenge ready. Send it to yourself, answer it and paste the answer here. The code that judges it is the code that would read it at the plan's host. This page sends nothing."
 link = "mailto:?subject={subject}&body={body}"
 sent = "This is your challenge. If your mail did not open, copy the message and send it to yourself:"
-skipped = ["The signature of the mail service that received the message. Only the plan's host holds its key.", "That the sender's domain sent the message (DMARC). Only the receiving service knows the result.", "That the answer came from your registered address."]
+skipped = ["The signature of the mail service that received the message. Only the plan's host holds its key.", "That the sender's domain sent the message (DMARC). Only the receiving service knows the result.", "That the answer came from the account, number or address your plan names."]
 start = "Open my mail with a challenge"
 subject = "Grand Finale trial challenge"
 title = "Try it for real"

@@ -854,8 +854,15 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
     }))
 }
 
-/// How the reader's application is opened with a message, by the kind of channel.
-const CARRIERS: [(&str, &str); 1] = [("email", "mailto:?subject={subject}&body={body}")];
+/// How the reader's application is opened with a message.
+/// One without a way to hand the message over is reached through the system's own share sheet.
+const CARRIERS: [(&str, &str); 5] = [
+    ("email", "mailto:?subject={subject}&body={body}"),
+    ("sms", "sms:?&body={body}"),
+    ("telegram", "tg://msg_url?url={page}&text={body}"),
+    ("matrix", ""),
+    ("team_chat", ""),
+];
 /// The verdicts of a trial by the rule that gave them, and the words for each.
 const TRIAL_RULES: [(&str, &str); 5] = [
     ("evidence.accepted.deliberate_confirmation", "confirmed"),
@@ -871,14 +878,14 @@ fn trial(reg: &Registry, t: &gf_connect::trial::Trial, lang: &str) -> Value {
     let ui = |key: String| json!(reg.ui(lang, &format!("ctrial_{key}")));
     let link = CARRIERS.iter().find(|(kind, _)| *kind == t.carrier);
     let mut out = json!({
-        "kind": t.carrier,
         "link": link.expect("a trial has a way to open its message").1,
         "skipped": t.skipped.iter().map(|s| ui(format!("skip_{s}"))).collect::<Vec<_>>(),
     });
-    for part in [
-        "title", "lead", "start", "sent", "again", "answer", "subject", "body",
-    ] {
+    for part in ["lead", "start", "sent", "again"] {
         out[part] = ui(format!("{}_{part}", t.carrier));
+    }
+    for part in ["title", "answer", "subject", "body"] {
+        out[part] = ui(part.to_string());
     }
     for outcome in ["confirmed", "late", "refused"] {
         out["outcomes"][outcome] = ui(format!("outcome_{outcome}"));

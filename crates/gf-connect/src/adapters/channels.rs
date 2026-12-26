@@ -69,6 +69,21 @@ fn channel<'a>(ctx: &Context<'a>) -> &'a str {
         .expect("the gateway names the channel of a connector that reads channels")
 }
 
+/// What a message on the event's channel says: where every channel of typed codes ends.
+fn said(ctx: &Context, text: &str) -> Evidence {
+    code_reply(ctx, channel(ctx), text)
+}
+
+/// A trial whose message the reader's own application carries (ADR 0027).
+fn by_message(carrier: &'static str, skipped: &'static [&'static str]) -> Option<Trial> {
+    Some(Trial {
+        means: "message",
+        carrier,
+        skipped,
+        read: said,
+    })
+}
+
 // --- e-mail ------------------------------------------------------------------------------------
 
 pub const EMAIL: Descriptor = reads(
@@ -104,19 +119,9 @@ struct Mail {
 
 pub struct EmailCheckIn;
 
-/// What a received message says: the code may stand in its subject or in its text.
-fn mail_text(ctx: &Context, text: &str) -> Evidence {
-    code_reply(ctx, channel(ctx), text)
-}
-
 impl Inbound for EmailCheckIn {
     fn trial(&self) -> Option<Trial> {
-        Some(Trial {
-            means: "message",
-            carrier: "email",
-            skipped: &["provider_signature", "sender_domain", "account"],
-            read: mail_text,
-        })
+        by_message("email", &["mail_signature", "sender_domain", "account"])
     }
 
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
@@ -148,7 +153,7 @@ impl Inbound for EmailCheckIn {
                 }
                 from_account(ctx, &mail.from)?;
                 read(
-                    mail_text(ctx, &format!("{}\n{}", mail.subject, mail.text)),
+                    said(ctx, &format!("{}\n{}", mail.subject, mail.text)),
                     "inbound mail",
                 )
             }
@@ -189,6 +194,10 @@ struct Text {
 pub struct SmsCheckIn;
 
 impl Inbound for SmsCheckIn {
+    fn trial(&self) -> Option<Trial> {
+        by_message("sms", &["gateway_signature", "account"])
+    }
+
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
         require_json(event, "an SMS gateway event")?;
         verify_hmac(
@@ -206,7 +215,7 @@ impl Inbound for SmsCheckIn {
         match sms.event.as_str() {
             "inbound" => {
                 from_account(ctx, &sms.from)?;
-                read(code_reply(ctx, channel(ctx), &sms.text), "inbound SMS")
+                read(said(ctx, &sms.text), "inbound SMS")
             }
             // The operator says the message reached the phone, not that anyone read it.
             "delivery_report" => activity("an SMS delivery report", "delivery report"),
@@ -304,6 +313,10 @@ struct Sender {
 pub struct TelegramBot;
 
 impl Inbound for TelegramBot {
+    fn trial(&self) -> Option<Trial> {
+        by_message("telegram", &["bot_token", "account"])
+    }
+
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
         require_json(event, "a Telegram update")?;
         let token = event
@@ -324,7 +337,7 @@ impl Inbound for TelegramBot {
             (Some(m), _) => {
                 from_account(ctx, &m.from.id.to_string())?;
                 match m.text {
-                    Some(text) => read(code_reply(ctx, channel(ctx), &text), "Telegram message"),
+                    Some(text) => read(said(ctx, &text), "Telegram message"),
                     None => activity("a Telegram message without text", "Telegram message"),
                 }
             }
@@ -362,6 +375,10 @@ struct RoomEvent {
 pub struct MatrixCheckIn;
 
 impl Inbound for MatrixCheckIn {
+    fn trial(&self) -> Option<Trial> {
+        by_message("matrix", &["homeserver_token", "room", "account"])
+    }
+
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
         require_json(event, "a Matrix event")?;
         let bearer = event
@@ -391,7 +408,7 @@ impl Inbound for MatrixCheckIn {
                     .get("body")
                     .and_then(|b| b.as_str())
                     .unwrap_or("");
-                read(code_reply(ctx, channel(ctx), text), "Matrix message")
+                read(said(ctx, text), "Matrix message")
             }
             "m.receipt" | "m.typing" | "m.presence" => {
                 activity(format!("Matrix {}", ev.kind), "Matrix event")
@@ -438,6 +455,10 @@ struct ChatEvent {
 pub struct TeamChatCheckIn;
 
 impl Inbound for TeamChatCheckIn {
+    fn trial(&self) -> Option<Trial> {
+        by_message("team_chat", &["platform_signature", "account"])
+    }
+
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
         require_json(event, "a chat platform event")?;
         let ts = event
@@ -471,7 +492,7 @@ impl Inbound for TeamChatCheckIn {
             )),
             ("event_callback", Some(e)) if e.kind == "message" => {
                 from_account(ctx, &e.user)?;
-                read(code_reply(ctx, channel(ctx), &e.text), "chat message")
+                read(said(ctx, &e.text), "chat message")
             }
             ("event_callback", Some(e)) => activity(format!("chat {}", e.kind), "chat event"),
             (kind, _) => malformed("chat platform event", format!("{kind} without an event")),

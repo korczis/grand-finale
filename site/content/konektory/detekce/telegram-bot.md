@@ -249,6 +249,37 @@ label = "Tvůj účet u poskytovatele"
 name = "account"
 required = true
 
+[extra.form.trial]
+again = "Otevřít Telegram znovu se stejnou výzvou"
+answer = "Odpověď, která ti přišla"
+body = """
+Tohle je zkušební výzva, nic se nespustí.
+
+Odpověz na tuhle zprávu a nech v odpovědi kód:
+
+{code}
+
+Platí do {until}."""
+lead = "Jedním klepnutím se otevře Telegram s připravenou výzvou. Pošli ji do Uložených zpráv, odpověz a vlož odpověď sem. Posoudí ji stejný kód, který by ji četl u hostitele plánu. Naše stránka nic neposílá."
+link = "tg://msg_url?url={page}&text={body}"
+sent = "Tohle je tvoje výzva. Když se Telegram neotevřel, zprávu zkopíruj a pošli si ji sám:"
+skipped = ["Že zprávu doručil Telegram botovi plánu. Token bota zná jen hostitel.", "Že odpověď přišla z účtu, čísla nebo adresy, které máš v plánu."]
+start = "Otevřít Telegram s výzvou"
+subject = "Zkušební výzva Grand Finale"
+title = "Vyzkoušej ho doopravdy"
+
+[extra.form.trial.outcomes]
+confirmed = "Platí. Plán by tuhle odpověď přijal jako tvoje potvrzení."
+late = "Pozdě. Odpověď přišla, až když okno skončilo."
+refused = "Neplatí. Plán by čekal dál."
+
+[extra.form.trial.rules]
+"evidence.accepted.deliberate_confirmation" = "Kód patří k téhle výzvě a přišel včas."
+"evidence.accepted.late_confirmation" = "Cyklus by ještě zastavila, ale nepotvrdí ho."
+"evidence.ignored.activity_is_not_confirmation" = "V textu není žádný kód. Samotná zpráva nic nepotvrzuje."
+"evidence.rejected.bad_code" = "Tenhle kód k téhle výzvě nepatří. Každá zkouška má svůj vlastní."
+"trial.window_over" = "Plán už na odpověď nečeká. Začni novou zkoušku."
+
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 family = "release"
