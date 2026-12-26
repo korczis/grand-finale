@@ -31,4 +31,12 @@ validation:
 evidence_required:
   - "a CI run that refused a planted uncovered line, and the CI run on the merge"
 created_at: 2026-12-26
-updated_at: 2026-12-26
+updated_at: 2026-12-26T18:54:37Z
+evidence:
+  - covers: "a CI run that refused a planted uncovered line, and the CI run on the merge"
+    type: ci
+    command: "pull request #198: two planted functions no test calls, closed unmerged"
+    result: "The job every-line refused crates/gf-model/src/canonical.rs:151 and :152 (run 51971603634), and the step 'Every line of the scripts is run by a test' refused scripts/typography.mjs:25 with all 242 tests passing (run 51971603645). The pages run of main at 1134fd90, which holds the gates, passed (run 51966736661)."
+    artifact: "https://github.com/korczis/grand-finale/pull/198"
+    commit: 1134fd90298017a0ba4d90c976c2cd05e4e3f43c
+    recorded_at: 2026-12-26T18:54:37Z

@@ -28,4 +28,12 @@ validation:
 evidence_required:
   - "the CI run on the merge, and scripts/wiki-sync.sh --check with no drift"
 created_at: 2026-12-26
-updated_at: 2026-12-26
+updated_at: 2026-12-26T18:54:48Z
+evidence:
+  - covers: "the CI run on the merge, and scripts/wiki-sync.sh --check with no drift"
+    type: manual
+    command: "bash scripts/wiki-sync.sh --apply 4744a842...; bash scripts/wiki-sync.sh --check"
+    result: "147 pages were published as wiki commit 3bdd0e6b8bba from 815b756d, and the check found the wiki equal to docs/wiki and the folder pages (174 pages). The independent review found 35 points, fixed in efad79bb. The pages run of main at 1134fd90 passed (run 51966736661)."
+    artifact: "https://github.com/korczis/grand-finale/wiki"
+    commit: 1134fd90298017a0ba4d90c976c2cd05e4e3f43c
+    recorded_at: 2026-12-26T18:54:48Z
