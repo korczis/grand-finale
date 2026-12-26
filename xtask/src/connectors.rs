@@ -2176,6 +2176,58 @@ mod tests {
         assert_eq!(repeated_limits(&all), Vec::<String>::new());
     }
 
+    /// Every built connector has an example of its own, made from its settings; one whose connector
+    /// is gone is taken away, and one its own check refuses stops the generation (I0511).
+    #[test]
+    fn every_built_connector_gets_an_example_its_check_accepts() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let mut out = crate::util::Out::new(true);
+        write(&root(), &reg, &mut out).unwrap();
+        assert_eq!(out.stale, Vec::<String>::new());
+
+        let dir = std::env::temp_dir().join(format!("gf-examples-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let plan = format!("fixtures/plans/{EXAMPLE_PLAN}.plan.json");
+        std::fs::create_dir_all(dir.join("fixtures/plans")).unwrap();
+        std::fs::create_dir_all(dir.join("fixtures/bindings")).unwrap();
+        std::fs::copy(root().join(&plan), dir.join(&plan)).unwrap();
+        let gone = dir.join("fixtures/bindings/journalist.gone.binding.json");
+        std::fs::write(&gone, "{}").unwrap();
+        let mut out = crate::util::Out::new(false);
+        examples(&dir, &reg, &mut out).unwrap();
+        assert!(!gone.exists());
+        let read = |id: &str| -> Binding {
+            let rel = format!("fixtures/bindings/{EXAMPLE_PLAN}.{id}.binding.json");
+            serde_json::from_str(&std::fs::read_to_string(dir.join(rel)).unwrap()).unwrap()
+        };
+        let mail = read("email-check-in");
+        assert_eq!(mail.channels, ["ch.email"]);
+        assert_eq!(mail.settings["account"], "secret:email-check-in.account");
+        assert_eq!(
+            read("signed-webhook").channels,
+            ["ch.git"],
+            "the proof decides"
+        );
+        assert_eq!(read("email-message").recipients.len(), 2);
+        assert_eq!(
+            read("trusted-friend-attestation").settings["attesters"]
+                .matches(',')
+                .count(),
+            1
+        );
+
+        let config = reg.modules.configs.get_mut("scheduled-heartbeat").unwrap();
+        for (_, s) in &mut config.settings {
+            s.example = None;
+        }
+        let e = examples(&dir, &reg, &mut out).unwrap_err();
+        assert!(
+            e.contains("scheduled-heartbeat: its example binding is refused"),
+            "{e}"
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     #[test]
     fn the_engine_index_holds_what_the_engine_has() {
         let idx = engine_index();
