@@ -144,7 +144,10 @@ test.describe('production as a reader opens it', () => {
       // page may never fall network-idle, and the finding, not a timeout, is what should fail.
       await page.goto(BASE + p, { waitUntil: 'load' });
       expect(seen.assets.length, 'stylesheets and scripts loaded').toBeGreaterThan(0);
-      expect(foreign(seen.assets, new URL(BASE).origin)).toEqual([]);
+      // A script the page starts by itself (the graph's libraries) may be asked for just before
+      // 'load' and still be on its way: status 0 is judged once it had time to be answered. One the
+      // browser blocks never is, so it still fails.
+      await expect.poll(() => foreign(seen.assets, new URL(BASE).origin), { timeout: 15_000 }).toEqual([]);
       expect(seen.mixed, 'no Mixed Content in the console').toEqual([]);
       expect(insecure).toEqual([]);
       const s = await styled(page);
