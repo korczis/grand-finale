@@ -6,7 +6,7 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy 16 invariantů, z nichž 5 má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
+abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy 16 invariantů, z nichž 4 má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
 alt = "en/about/paper/"
 alt_lang = "en"
 graph_src = "gen/graph/journalist.cs.json"
@@ -384,7 +384,7 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 | INV-006 | Neplatný nebo odvolaný důkaz se nikdy nepřijme | popsáno |
 | INV-007 | Potvrzení přátel není shoda uzlů | simulováno |
 | INV-008 | Aktivní cyklus si drží připnutou verzi plánu | popsáno |
-| INV-009 | Povolení příjemce | popsáno |
+| INV-009 | Povolení příjemce | simulováno |
 | INV-010 | Povolení soukromého doručení nikdy neznamená veřejné | popsáno |
 | INV-011 | Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně) | simulováno |
 | INV-012 | Nedostatečné důkazy nikdy nepovolí nevratný účinek | simulováno |
@@ -395,15 +395,14 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 
 **Důkaz se týká modelu, ne programu.** Ukazuje, že pravidla platí pro každý plán a deník, který model připouští. Neukazuje, že kód v Rustu modelu přesně odpovídá. Tuto mezeru zmenšují testy a scénáře přiřazené ke každému invariantu, ale neuzavírají ji. Kryptografie je v modelu předpoklad: věty, které potřebují nezfalšovatelný podpis, ho uvádějí jako podmínku.
 
-Invariantů s přiznanou mezerou je 5:
+Invariantů s přiznanou mezerou je 4:
 
 | Označení | Co chybí |
 |---|---|
 | INV-006 | Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované. |
 | INV-008 | Slabší než specifikace: věta dokazuje jen to, že nepovolená revize nevytvoří žádné záměry a že identifikátory záměrů vycházejí z otisku vyhodnoceného plánu. Povolená revize znovu vyhodnotí celý záznam pod novým plánem (evaluate_with) a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje; žádný důkaz, test v Rustu ani scénář neukazuje, že povolená revize nemůže znovu vyvolat účinek minulého cyklu (audit tvrzení 100e21b, zjištění 5). |
-| INV-009 | validate.rs odmítne neohlášeného příjemce (unknown_recipient), ale žádný test v Rustu ani scénář ho nepodá; scénáře uvolňují jen ohlášeným příjemcům. |
 | INV-010 | Modelované rozšíření: engine nemá okruh doručení; Audience, Grant a permits existují jen v Extensions.lean. |
-| INV-015 | Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Ani jeho část v enginu, odmítnutí skutečného dokumentu ve validate.rs (real_document, unknown_document), nemá test v Rustu ani scénář. |
+| INV-015 | Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Test v Rustu (simulation_only.rs) prověřuje jen jeho část v enginu: validate.rs odmítne skutečný nebo neohlášený dokument (real_document, unknown_document). |
 
 ## 12. Model hrozeb {#threats}
 

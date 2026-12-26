@@ -23,13 +23,13 @@ and verify all of it from source.
 | Simulator and WASM: `grand-finale.scenario/v1`, `gf_call` ABI, the browser editor | `sim.rs`, `crates/gf-wasm`, `site/static/js/gf-sim.js` | [[WASM and Browser Editor]] |
 | JSON API, the public tools, WebMCP and the MCP server | `registry/tools.toml`, `xtask/src/api.rs`, `scripts/mcp-server.mjs` | [[API and Tools]] |
 | Adapter traits and registry | `crates/gf-engine/src/adapters.rs` | [[Adapter Authoring]] |
-| CLI: `grand-finale validate, describe, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
+| CLI: `grand-finale` with `validate`, `describe`, `digest`, `sign`, `simulate`, `evaluate`, `check`, `safety`, `connectors` | `crates/gf-cli` | [[Build and Verify]] |
 | One plan from the site to your own machine, step by step | `tests/e2e/first-person.spec.mjs` | [[One Plan in Browser and CLI]] |
 | Threats, mitigations, limits, with the rule id and test for each | all of the above | [[Threat Model]] |
 | Tests, fixture scenarios, CI, reproducing a trace digest | `crates/gf-engine/tests`, `fixtures/`, `.github/workflows/ci.yml` | [[Testing and Reproduction]] |
 | Decision records | `.ai/repo/adrs/` | [[ADR Index]] |
 | AlgoGlyph, Majordomus, Prismatic | `Cargo.toml`, `.ai/`, `.githooks/` | [[Ecosystem Dependencies]] |
-| Milestones and issues on record | `.ai/repo/project/` | [[Roadmap]] |
+| Milestones on record, and where their state is | `.ai/repo/project/` | [[Roadmap]] |
 | Features, and every place that shows each one | `registry/features.toml`, `xtask/src/presence.rs` | [[Features]] |
 | Terms | | [[Glossary]] |
 | Repository tree, one page per folder | `README.md` in every folder | sidebar, "Repository tree" |
@@ -48,9 +48,10 @@ The toolchain pin is `rust-toolchain.toml` (1.98.1, MSRV 1.90). The details are 
 
 ## Component status
 
-This table uses the five labels of
-[`project.honest-status`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/honest-status.v1.md):
-proposed, illustrated, simulated, implemented, operationally verified.
+This table uses the seven labels of
+[`project.honest-status`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/honest-status.v2.md):
+proposed, illustrated, documented, simulated, implemented, integration-tested, operationally
+verified. *Documented* means that a contract is written and registered and nothing runs it.
 
 | Component | Status | Where |
 |---|---|---|
@@ -58,10 +59,10 @@ proposed, illustrated, simulated, implemented, operationally verified.
 | Deterministic evaluator, runtime invariant R1 | implemented | `crates/gf-engine` |
 | Sandboxed Rhai policy host | implemented | `crates/gf-engine/src/policy.rs` |
 | Check-ins, escalation, friends' quorum, node agreement, hold | simulated | `fixtures/scenarios` |
-| Release and notification effects | simulated | outbox only |
+| Release, notification, publication and safety notice | simulated | outbox only |
 | `grand-finale` CLI | implemented | `crates/gf-cli` |
 | Engine in WASM, browser editor | implemented | `crates/gf-wasm`, `site/static/js/gf-sim.js` |
-| Real carriers (e-mail, SMS, Git, social, chain) | proposed | registered inert |
+| Real carriers (e-mail, SMS, Git, social, chain) | documented | registered inert |
 | Network protocol between independent nodes | proposed | [[Coordination and Distribution]] |
 | Threshold custody of release material | proposed | ADR 0009 |
 
@@ -85,8 +86,8 @@ flowchart LR
 ```
 
 This is the fixture `fixtures/plans/journalist.plan.json`, reduced to its main edges. Every
-`unknown` outcome leads to a pause, and no path reaches the action without `window -> elapsed` and
-`quorum -> met` (S1, checked again at runtime as R1).
+`unknown` outcome leads to a pause, and no path reaches this release without `window -> elapsed`
+and `quorum -> met` (S1, checked again at runtime as R1).
 
 ## About this wiki
 

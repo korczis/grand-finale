@@ -1,6 +1,6 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine: 16 of the 16 safety invariants INV-001 to INV-016 carry a theorem the CI builds; 11 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
+description: "A Lean 4 model of the engine: 16 of the 16 safety invariants INV-001 to INV-016 carry a theorem the CI builds; 12 exercised by the engine's Rust tests and scenarios, 4 with a recorded gap (INV-006, INV-008, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal
@@ -25,10 +25,14 @@ hypotheses of the theorems that need them, never axioms.
 
 - **The model is written by hand.** Nothing extracts it from the Rust code or the code from it; a
   difference between them is found only by the mapped tests, or not at all.
-- **Five invariants have a recorded gap**, listed in `invariants.toml`: a part the engine does not
+- **The model is older than the safety notices.** It has no SOS, no `sos` outcome of a window, no
+  `safety_notice` and no `simulated_publish`. INV-001 is proved for a release and a notification
+  only; in the engine a safety notice needs no quorum ([S1a](../docs/wiki/Plan-Schema.md)).
+- **Four invariants have a recorded gap**, listed in `invariants.toml`: a part the engine does not
   implement, or one no test runs.
-- **Time is discrete and cryptography is ideal.** A forged signature is impossible in the model, not
-  merely infeasible.
+- **Time is discrete and cryptography is abstract.** The theorems that need it assume that a
+  signature fits one statement only. The model does not say who made a signature, so it proves
+  nothing about forgery or a stolen key.
 - **There is no liveness theorem.** Nothing proves that a plan which should act will act.
 
 ## Files
@@ -70,8 +74,10 @@ cargo test -p xtask formal      # the check refuses what it exists for
 ```
 
 The toolchain is pinned in [`GrandFinale/lean-toolchain`](GrandFinale/lean-toolchain);
-[`.github/workflows/lean.yml`](../.github/workflows/lean.yml) runs all of the above on every
-change under `formal/`.
+[`.github/workflows/lean.yml`](../.github/workflows/lean.yml) runs
+`lake build` and `cargo xtask formal --audit` on every change under `formal/`;
+[`ci.yml`](../.github/workflows/ci.yml) runs `cargo xtask gen --check` and the workspace's tests on
+every change.
 
 ## References
 

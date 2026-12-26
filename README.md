@@ -267,7 +267,7 @@ MIT.
 | [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
 | [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
 | [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, connector bindings, Rhai policies and scenarios. |
-| [formal/](formal/README.md) | A Lean 4 model of the engine: 16 of the 16 safety invariants INV-001 to INV-016 carry a theorem the CI builds; 11 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement. |
+| [formal/](formal/README.md) | A Lean 4 model of the engine: 16 of the 16 safety invariants INV-001 to INV-016 carry a theorem the CI builds; 12 exercised by the engine's Rust tests and scenarios, 4 with a recorded gap (INV-006, INV-008, INV-010, INV-015) that no test exercises or the engine does not implement. |
 | [modules/](modules/README.md) | The modules of the product: one folder per module, found by walking the folders and never listed by hand (ADR 0001). |
 | [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages, site settings and the connector atlas; cargo xtask gen generates the bilingual pages from it. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |

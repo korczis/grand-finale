@@ -6,7 +6,7 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 weight = 1
 
 [extra]
-abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 16 invariants, 5 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
+abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of 16 invariants, 4 of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
 alt = "o-projektu/clanek/"
 alt_lang = "cs"
 graph_src = "gen/graph/journalist.en.json"
@@ -384,7 +384,7 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 | INV-006 | An invalid or revoked proof is never accepted | documented |
 | INV-007 | Friend attestation is not node agreement | simulated |
 | INV-008 | An active cycle keeps its pinned plan version | documented |
-| INV-009 | Recipient authorization | documented |
+| INV-009 | Recipient authorization | simulated |
 | INV-010 | Private-delivery authorization never implies public | documented |
 | INV-011 | Cancel before the end of the hold wins (inclusive tie) | simulated |
 | INV-012 | Insufficient evidence never authorizes an irreversible effect | simulated |
@@ -395,15 +395,14 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 
 **A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
 
-The number of invariants with a stated gap is 5:
+The number of invariants with a stated gap is 4:
 
 | Id | What is missing |
 |---|---|
 | INV-006 | The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested. |
 | INV-008 | Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5). |
-| INV-009 | validate.rs refuses an undeclared recipient (unknown_recipient), but no Rust test or scenario feeds one; the scenarios only release to declared recipients. |
 | INV-010 | Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean. |
-| INV-015 | Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Its engine half, validate.rs refusing a real document (real_document, unknown_document), has no Rust test or scenario either. |
+| INV-015 | Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Only its engine half, validate.rs refusing a real or an undeclared document (real_document, unknown_document), is run by a Rust test (simulation_only.rs). |
 
 ## 12. The threat model {#threats}
 

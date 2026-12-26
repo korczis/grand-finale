@@ -46,11 +46,11 @@ node's `ui`. Moving a box in the editor changes no digest; changing anything els
 pauses the plan (`plan.unauthorized`).
 
 **Verifier.** A registered key: `id`, `label`, `role` (`principal`, `friend`, `coordinator`),
-`algorithm` (always `ed25519`) and a 32-byte public key in lowercase hex. Two verifiers may not
-share a key.
+`algorithm` and the public key. `ed25519` signs every statement; a response key (a passkey, an
+Ethereum account or an SSH key) only answers challenges. Two verifiers may not share a key.
 
 **Channel.** A response carrier the principal can answer on: `kind` (`email`, `sms`, `git`,
-`social`, `chain`), `proof` (`code` or `signature`) and `carrier`, which must be `simulated`.
+`social`, `chain`, `page`), `proof` (`code`, `signature`, `webauthn`, `eip191` or `git_commit`) and `carrier`, which must be `simulated`.
 
 **Code proof / signature proof.** On a code channel a deliberate reply carries the first 10 hex
 digits of SHA-256 over the GF-CJ1 challenge statement. On a signature channel it carries the
@@ -102,15 +102,24 @@ differ.
 still wins.
 
 **Stand-down.** The principal's signed `cancel` for a cycle, or a valid late reply to that
-cycle's challenge. Received at or before the end of the hold, it wins; after the effect it is
+cycle's challenge made with a code or the principal's own key. Received at or before the end of the hold, it wins; after the effect it is
 recorded as late (`cancel.after_effect`) and undoes nothing. Sent for a cycle that is not open, it is
 recorded (`cancel.cycle_not_open`) and stops nothing.
 
 **Effect.** What an `action` node would do: `simulated_release` (a synthetic document to
-recipients) or `simulated_notify` (a message to recipients). Both are written to a local outbox.
+recipients), `simulated_notify` (a message to recipients), `simulated_publish` (a synthetic document
+to everyone) or `safety_notice`. Each is written to a local outbox.
+
+**Safety notice.** A message to named people that the principal sent an SOS, or that contact was lost
+during a time they had asked to be watched over. Its text is derived from the reason, it discloses
+nothing else, and it needs no quorum (S1a).
+
+**SOS.** The principal's signed call for help in one cycle. It is never inferred from silence, and it
+can lead only to a safety notice.
 
 **Intent.** What the runtime would do, as a trace record: `simulated_challenge`,
-`simulated_escalation_notice`, `simulated_release` or `simulated_notify`. The evaluator never
+`simulated_escalation_notice`, `simulated_release`, `simulated_notify`, `simulated_publish` or
+`simulated_safety_notice`. The evaluator never
 executes an intent.
 
 **Effect id.** `fx-` followed by 16 hex digits of SHA-256 over
@@ -119,7 +128,8 @@ idempotent by effect id.
 
 **Evidence log.** The append-only list of evidence (`grand-finale.evidence/v1`). The host
 assigns each entry its position (`seq`) and its receive time (`at`); a sender's claimed time is
-never used. In this release every entry has `source: simulator`.
+never used. In this release an entry's `source` is `simulator`, or `browser` for one signed
+with a key the reader's browser made.
 
 **Trace.** The evaluator's output (`grand-finale.trace/v1`): status, cycles with their paths and
 deadlines, events with the rule that matched, intents, the requests the simulated parties answer,
@@ -130,11 +140,14 @@ and the trace digest.
 **Rule id.** The name of the rule that produced a trace event, such as `window.elapsed_healthy`
 or `evidence.rejected.wrong_nonce`. The site labels every rule id in `registry/trace.toml`.
 
-**S1.** The static safety invariant the validator checks: every path from the schedule to an
-`action` passes a `window` by `elapsed` and a `quorum` by `met`, and takes no `unknown` edge.
+**S1.** The static safety invariant the validator checks: every path from the schedule to a release, a
+notification or a publication passes a `window` by `elapsed` and a `quorum` by `met`, and takes no
+`unknown` or `sos` edge. **S1a** is its form for a safety notice: the window left by `sos` for an SOS
+notice, by `elapsed` for a lost-contact notice, no `unknown` edge, and no quorum.
 
-**R1.** The runtime invariant: the path a cycle actually took satisfies S1. A violation is the
-trace event `invariant.r1` and the action does not run.
+**R1.** The runtime invariant: the path a cycle actually took satisfies S1 (**R1a**: S1a). A violation
+is the trace event `invariant.r1`, `invariant.r1a` or `invariant.class_boundary`, and the action does
+not run.
 
 **Test keys.** Keys derived from `SHA-256("grand-finale/test-key/v1:" + verifier_id)`. They are
 public on purpose, valid against no service, and exist so fixtures and the browser can produce
@@ -144,5 +157,5 @@ verifiable signatures.
 external effect; inert adapters are registered and refuse to be constructed; planned ones are
 named only. See [[Adapter Authoring]].
 
-**Status labels.** proposed, illustrated, simulated, implemented, operationally verified, as
-defined on [[Home]].
+**Status labels.** proposed, illustrated, documented, simulated, implemented, integration-tested,
+operationally verified, as defined on [[Home]].

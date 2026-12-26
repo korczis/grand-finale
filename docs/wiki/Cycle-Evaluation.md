@@ -92,6 +92,7 @@ The `challenge` node issues a fresh challenge on its channels and records the in
 | `confirmed` | `required_confirmations` deliberate responses on distinct channels | `window.confirmed` |
 | `elapsed` | no confirmation, and at least `min_healthy_channels` channels verified healthy and complete for the whole window | `window.elapsed_healthy` |
 | `unknown` | no confirmation, and fewer channels verified | `window.unknown_observation` |
+| `sos` | a valid signed SOS while the window is open, in a plan that routes it | `window.sos` |
 
 While the window is open and `now` is before its end, the trace status is `awaiting` with the
 window's end as the next deadline. A window that ended without a confirmation waits for the channel
@@ -169,7 +170,8 @@ quorum of 2 of 3, and a release behind 2 of 3 coordinators, a 1-day acknowledgme
   `min_healthy_channels` above 1 only asks for more than one such mistake.
 - **Verified silence is about channels, not about a person.** It says that a reply would have
   arrived. It does not say why none came.
-- **Replay costs time linear in the log and the cycles.** One call evaluates at most 520 cycles.
+- **Replay costs time.** Each step reads the log from its start, so the cost grows with the number of
+  cycles times the length of the log. One call evaluates at most 520 cycles.
 - **Nothing calls the engine by itself.** A scheduler on a real clock is proposed, so today a missed
   evaluation is a missed deadline.
 

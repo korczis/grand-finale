@@ -28,7 +28,7 @@ checks use the same compiler.
 
 ## 2. Build and test
 
-These are the commands CI runs (`.github/workflows/ci.yml`):
+These are the main commands of CI; every step it runs is listed in [[Testing and Reproduction]]:
 
 ```sh
 cargo fmt --all --check
@@ -39,12 +39,13 @@ cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked
 ```
 
-`cargo test` without `--workspace` builds the default members (`gf-model`, `gf-engine`,
-`gf-cli`, `xtask`) and skips the WASM crate.
+`cargo test` without `--workspace` builds the default members of `Cargo.toml` and skips the WASM crate.
 
 ## 3. The command line
 
 The binary is `grand-finale` (crate `gf-cli`). Its usage text, from `crates/gf-cli/src/main.rs`:
+
+<!-- gf:usage:begin: written by cargo xtask gen -->
 
 ```text
 grand-finale <command>
@@ -59,9 +60,21 @@ grand-finale <command>
                                           the log, trace and outbox and resumes from them
   evaluate <plan.json> <log.jsonl> <now>  evaluate a log at a virtual instant (JSON trace)
   check [<scenarios-dir>]                 run every scenario and check its expectation
+  safety simulate <scenario.json> [--session <session.json>] [--json]
+                                          replay a safety session (a ride, a walk home): what was
+                                          observed, who would be told what, and the trace digest
+  safety check [<safety-dir>]             replay every case of every session and check it
+  connectors list                         every connector of the catalog and where it stands in
+                                          the connector contract (JSON)
+  connectors describe <id-or-alias>       one connector's descriptor and state (JSON)
+  connectors check <plan.json> <binding.json>
+                                          whether a binding fits its connector and this plan
+                                          revision (JSON; exit 1 when it does not)
 
 Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.
 ```
+
+<!-- gf:usage:end -->
 
 Use `cargo run -q -p gf-cli -- <command>` or build once and call `target/debug/grand-finale`.
 
@@ -135,9 +148,9 @@ one is refused. See [[Actions and Recovery]].
 cargo run -q -p gf-cli -- check fixtures/scenarios
 ```
 
-The fifteen fixtures and what each proves are listed in [[Testing and Reproduction]]. Two plans
-exist: `journalist` and `journalist-cautious`, the same graph under a stricter policy
-(`cautious-policy` runs it).
+The fixtures and what each proves are listed in [[Testing and Reproduction]]. Their plans are in
+`fixtures/plans/`. Two of them, `journalist` and `journalist-cautious`, are the same graph under a
+different policy (`cautious-policy` runs the stricter one).
 
 ## 8. The same engine in WASM
 

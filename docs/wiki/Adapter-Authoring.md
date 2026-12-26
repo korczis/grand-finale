@@ -35,25 +35,32 @@ intent of a trace once per effect id.
 
 Each entry has an id, a kind, a `status` field (`synthetic`: runs, no external effect; `inert`:
 registered, refuses to run; `planned`), the capabilities it provides and a summary. In the
-labels of `project.honest-status`, a `synthetic` adapter is simulated, and an `inert` or
-`planned` adapter is proposed.
+labels of `project.honest-status`, a `synthetic` adapter is simulated, an `inert` one is documented and
+a `planned` one is proposed.
+
+<!-- gf:adapters:begin: written by cargo xtask gen -->
 
 | Id | Kind | `status` field | Provides | Summary |
 |---|---|---|---|---|
 | `clock.virtual` | clock | synthetic | `clock.virtual` | Virtual time passed in by the caller; no wall clock. |
-| `evidence.simulator` | evidence | synthetic | `channel.{email,sms,git,social,chain}.simulated`, `attestation.friends` | Plays principal, friends and monitors from a scenario; signs with published test keys. |
+| `evidence.simulator` | evidence | synthetic | `channel.email.simulated`, `channel.sms.simulated`, `channel.git.simulated`, `channel.social.simulated`, `channel.chain.simulated`, `channel.page.simulated`, `attestation.friends` | Plays principal, friends and monitors from a scenario; signs with published test keys. |
 | `crypto.ed25519` | crypto | synthetic | `crypto.ed25519.verify` | Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements. |
+| `crypto.webauthn` | crypto | synthetic | `crypto.webauthn.verify` | Passkey assertions (W3C WebAuthn, ES256 with p256 or EdDSA): challenge, origin, RP ID, user presence and verification, over the statement's digest. |
+| `crypto.eip191` | crypto | synthetic | `crypto.eip191.verify` | Ethereum personal_sign (EIP-191): the address recovered with k256 and Keccak-256, a low s only (EIP-2); no chain is read. |
+| `crypto.sshsig` | crypto | synthetic | `crypto.sshsig.verify` | SSH-signed git commits: SSHSIG in the git namespace (ssh-key) over the payload git signs, the statement's digest in a trailer. |
 | `policy.rhai` | policy | synthetic | `rhai.policy` | Sandboxed Rhai: no imports, eval, clock, I/O; bounded operations and sizes. |
 | `coordination.simulated` | coordination | synthetic | `coordination.simulated` | Simulated independent nodes: delays, partitions, stale views, hold votes. |
 | `store.memory` | store | synthetic | `store.effect_ledger` | Append-only log and effect ledger in memory (browser, tests). |
 | `store.files` | store | synthetic | `store.effect_ledger` | Append-only JSONL log, trace and effect ledger in a local directory (CLI). |
-| `action.outbox` | action | synthetic | `effect.simulated_release`, `effect.simulated_notify` | Writes simulated effects to a local outbox, once per effect id. |
+| `action.outbox` | action | synthetic | `effect.simulated_release`, `effect.simulated_notify`, `effect.simulated_publish`, `effect.simulated_safety_notice` | Writes simulated effects to a local outbox, once per effect id. |
 | `channel.email.smtp` | evidence | inert | none | Real e-mail challenges and replies. Inert: needs carrier health attestation design. |
 | `channel.sms.gateway` | evidence | inert | none | Real SMS. Inert: delivery receipts are not yet a verified observation. |
 | `channel.git.signed` | evidence | inert | none | Signed responses on a Git host. Inert: key custody and host attestation pending. |
 | `channel.social` | evidence | inert | none | Social carriers may carry a signed response; activity never counts. |
 | `channel.chain` | evidence | inert | none | A chain may carry a signed response; public metadata leaks timing. |
 | `action.encrypted_bundle` | action | planned | none | Recipient-scoped encrypted bundles with threshold key release (ADR 0009). |
+
+<!-- gf:adapters:end -->
 
 `construct(id)` returns the entry only for a synthetic adapter; for any other it fails with
 "adapter '<id>' is <status>: it cannot run in this release".
@@ -69,9 +76,12 @@ README.
 
 The validator infers the capabilities a plan needs from its nodes and channels
 (`inferred.capabilities`): `clock.virtual`, `channel.<kind>.simulated` per channel,
-`crypto.ed25519.verify` for signature channels and attestations, `rhai.policy` for any policy
+`crypto.ed25519.verify` for signature channels and attestations, `crypto.webauthn.verify`,
+`crypto.eip191.verify` or `crypto.sshsig.verify` for a channel answered with a response key, `rhai.policy` for any policy
 call, `attestation.friends`, `effect.simulated_notify` for an escalation, `coordination.simulated`,
-`store.effect_ledger`, and `effect.simulated_release` or `effect.simulated_notify` per action.
+`store.effect_ledger`, and per action the capability of its effect
+(`effect.simulated_release`, `effect.simulated_notify`, `effect.simulated_publish` or
+`effect.simulated_safety_notice`).
 `missing_capabilities(required)` lists those no synthetic adapter provides, so a plan that needs
 a real carrier is visibly unrunnable.
 

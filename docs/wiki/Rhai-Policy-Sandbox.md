@@ -27,8 +27,8 @@ fail-safe defaults, so what is not explicitly allowed ends as `unknown`.
 
 A plan names a function with `{"policy": "<policy id>", "function": "<name>"}`. Three node fields
 take such a call. The host builds `ctx` from validated state: never evidence payloads, keys or
-addresses. The host type allows integers, strings and booleans; today every value it passes is
-an integer.
+addresses. The host type allows integers, strings, booleans and lists of strings. At the
+three call sites below every value is an integer; a connector's rules also get lists.
 
 | Call site | Must return | `ctx` keys | The host accepts |
 |---|---|---|---|
@@ -44,7 +44,8 @@ stood-down cycle resets it.
 
 Anything else becomes the outcome `unknown`, and unknown pauses: a compile error, a missing
 function, a wrong return type, a limit hit, or an answer outside the bounds. The trace records
-the rule `rhai.<policy>.<function>` with the decision or the refusal.
+the rule `rhai.<policy>.<function>` with the decision; for a call that failed the reason is appended to
+it (`rhai.<policy>.<function>.<code>`).
 
 ## The sandbox
 
@@ -184,7 +185,7 @@ fn threshold(ctx) {
 - Name a route the node does not declare (`policy proposed undeclared route`).
 - Lower a quorum, or set a grace period outside the node's bounds.
 - Reach an `action` by itself: S1 and R1 still require a verified `elapsed` window and a `met`
-  quorum on the path, then node agreement and the hold.
+  quorum on the path (for a safety notice only the window, S1a), then node agreement and the hold.
 - Read evidence, keys, the clock or anything outside `ctx`.
 
 A changed policy changes the plan digest, so it is a new revision the principal must authorize.

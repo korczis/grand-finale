@@ -19,7 +19,7 @@ engine reaches the same decisions, because they are a function of the log ([Schn
 | Part | Status |
 |---|---|
 | R1, node agreement, hold, stand-down, idempotent effects, replay recovery | implemented |
-| `simulated_release`, `simulated_notify` | simulated |
+| `simulated_release`, `simulated_notify`, `simulated_publish`, `safety_notice` | simulated |
 | Encrypted, per-recipient bundles with threshold key release (`action.encrypted_bundle`) | proposed |
 | Any real release, notification or transfer | proposed |
 
@@ -42,27 +42,32 @@ flowchart TB
 ```
 
 1. **R1.** The engine re-checks, on the path this cycle actually took, that it passed a window by
-   `elapsed` and a quorum by `met` and took no `unknown` edge. This holds even if validation was
-   bypassed.
+   `elapsed` and a quorum by `met` and took no `unknown` edge (`invariant.r1`). A safety notice has its
+   own condition and needs no quorum: an SOS notice a window left by `sos`, a lost-contact notice one
+   left by `elapsed` (`invariant.r1a`). An SOS never leads to any other effect
+   (`invariant.class_boundary`). All of it holds even if validation was bypassed.
 2. **Node agreement.** Rounds of signed acknowledgments, described on
    [[Coordination and Distribution]].
-3. **Hold.** After agreement, the hold (1 hour to 30 days; 24 hours in the reference plan) gives
+3. **Hold.** After agreement, the hold (1 hour to 30 days, 24 hours in the reference plan; for a
+   safety notice at most 1 hour, or none) gives
    the principal a last chance.
 4. **Stand-down.** A signed `cancel` for this cycle, or a valid late reply to this cycle's
-   challenge, received at or before the end of the hold wins; a tie goes to the stand-down. The
+   challenge made with a code or the principal's own key (a response key answers only inside the
+   window), received at or before the end of the hold wins; a tie goes to the stand-down. The
    cycle closes as cancelled and the miss counter resets.
 5. **The silence still holds.** A report received by then that a counted channel was down in the window
    takes the channel away; with too few left the cycle pauses (`pause.silence_withdrawn`).
-6. **Effect.** The intent `simulated_release` or `simulated_notify` is recorded with the reason
-   "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without
-   stand-down". The trace status becomes `effected`: the plan ends. The intent carries the end of the
+6. **Effect.** The intent `simulated_release`, `simulated_notify` or `simulated_publish` is recorded with
+   the reason "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without
+   stand-down"; the intent of a safety notice is `simulated_safety_notice`, and its reason is the
+   notice's own text. The trace status becomes `effected`: the plan ends. The intent carries the end of the
    hold as its time, and an evaluation gives it only from the next second on: the last second still
    takes a stand-down. Until then `next_deadline` names that next second, so a host that wakes at it
    has its answer, and nothing received later takes the effect back.
 
 ## Each effect has its own conditions
 
-Every `action` node carries its own `coordination` and `hold`, and S1 is checked for every
+Every `action` node carries its own `coordination` and `hold`, and S1 (or S1a) is checked for every
 path that reaches it, so two actions in one plan cannot share a weaker path. What the engine
 cannot check (that public disclosure is never the first effect, and that a public release needs
 stricter confirmation than a private handover) is a content rule,
@@ -121,8 +126,13 @@ Scenarios `silent-release`, `cancel-during-hold`, `cancel-after-effect`, `partit
 
 ## Limits
 
-- **"Once" holds for the local outbox.** The effect ledger and the outbox are files of one process. A
-  real carrier can accept a message and lose the answer, and then only the provider's own
+- **Once per revision, not once per plan.** An effect id contains the plan digest. A new revision has
+  new ids and evaluates the log from the start, so the local ledger does not recognise an effect of
+  the earlier revision (the recorded gap of INV-008 in `formal/invariants.toml`).
+- **In the local outbox it is at most once.** `crates/gf-cli/src/main.rs` writes the ledger before the
+  outbox, in separate files and without a lock. A crash between them marks an effect as executed
+  that the outbox never recorded, and two processes on one directory are not kept apart.
+- **A real carrier is harder.** It can accept a message and lose the answer, and then only the provider's own
   idempotency can prevent a second one.
 - **An effect cannot be taken back.** A stand-down after it is recorded and changes nothing.
 - **Liveness is not promised.** Coordinators who never agree pause the plan, by design.

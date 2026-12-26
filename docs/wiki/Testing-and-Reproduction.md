@@ -6,7 +6,9 @@ what is tested, where, and how to reproduce a result yourself. Every scenario is
 
 Three kinds of evidence are kept apart. A scenario shows one case. A property test looks for a
 counterexample among random ones, after [Claessen and Hughes, 2000](#ref-claessen-2000). A theorem in Lean 4 ([de Moura and Ullrich, 2021](#ref-moura-2021)) holds for every plan
-and log of the model, and says nothing about the Rust code by itself.
+and log of the model, and says nothing about the Rust code by itself. The model has
+its own limits: it is older than the safety notices, and does not cover them
+([`formal/README.md`](https://github.com/korczis/grand-finale/blob/main/formal/README.md)).
 
 > The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
@@ -93,7 +95,8 @@ counts, and rule ids that must or must not appear.
 
 ## The Rust tests
 
-`crates/gf-engine/tests/semantics.rs`:
+The tests the other pages rest on, a selection from `crates/gf-engine/tests/semantics.rs`. The whole
+list is `cargo test --workspace -- --list`.
 
 | Test | Checks |
 |---|---|

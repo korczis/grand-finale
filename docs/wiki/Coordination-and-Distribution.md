@@ -92,7 +92,9 @@ sequenceDiagram
 are bounded only by a threshold above half; the validator warns at a threshold of half the
 coordinators or less (`minority_threshold`), because two disjoint groups could then both proceed. A
 majority is enough when nodes only stop or lag ([Lamport, 1998](#ref-lamport-1998)). It is not enough when they lie: tolerating
-*m* such nodes with unsigned messages takes at least 3*m* + 1 of them ([Lamport et al., 1982](#ref-lamport-1982)).
+*m* such nodes with unsigned messages takes at least 3*m* + 1 of them ([Lamport et al., 1982](#ref-lamport-1982)). Acknowledgments
+here are signed, so that bound does not apply to them directly; it shows why a majority alone is no
+argument against a lying node.
 
 The simulator can make a node slow (`delay`), unreachable in given rounds (`offline_rounds`),
 stale in given rounds (`stale_rounds`) or vote hold (`hold_rounds`). The scenarios
@@ -123,6 +125,9 @@ logical quorum inside software an operator runs is advisory against that operato
 
 - **This is not a consensus protocol.** One engine opens the rounds and counts the votes. Nodes do
   not talk to each other and there is no leader to replace.
+- **One coordinator can stop an action.** A single signed `hold`, or a single different evidence
+  position, received before the threshold is reached fails the round. A faulty node that does this in
+  every round pauses the plan.
 - **Partitions are played, not suffered.** The simulator decides which node is stale; no test runs
   over a network.
 - **Nothing here says how a real protocol would behave** under load, clock drift or a hostile

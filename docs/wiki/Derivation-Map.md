@@ -4,8 +4,9 @@ Steps S01 and S02 of the plan of 2026-12-18 ([M015](https://github.com/korczis/g
 issue [I0160](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0160.yaml)).
 Taken on trunk commit `8a02b41`; each row was read from the file it names. A row marked
 **candidate** is typed by hand while a source of truth exists: the plan's rule 4 makes each one a
-step that generates it and adds a drift check. This page is itself typed by hand; it is the
-inventory those steps start from, and it shrinks as they land.
+step that generates it and adds a drift check. This page is itself typed by hand. It is the
+inventory those steps start from, so its counts are those of `8a02b41` and not today's; a row leaves
+the list when its step lands.
 
 ## What is derived today
 
@@ -18,6 +19,7 @@ inventory those steps start from, and it shrinks as they land.
 | Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `modules/connectors/*/module.toml` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |
+| In the technical documents: the references, the steps of CI, the scenarios, the decision records, the milestones, the adapters, the node kinds and the usage of the command line | `registry/references.toml`, `ci.yml`, `fixtures/scenarios/`, `.ai/repo/`, `adapters::REGISTRY`, `NODE_KINDS`, `gf-cli` | `xtask/src/papers.rs` | `gen --check`; a name in code type the repository lacks, a validator code or a WASM operation left out are refused |
 | Terminal recording pictures | `scripts/terminal-session.json` | `scripts/illustrations.mjs` | `illustrations --check` (picture against JSON only) |
 
 ## Candidates: typed by hand while a source exists
@@ -26,14 +28,11 @@ Ordered by how stale they already are.
 
 | Artifact | Source of truth | State at `8a02b41` | Plan step |
 |---|---|---|---|
-| Wiki Roadmap: milestones, issues, "Work in flight" | `.ai/repo/project/milestones/*.yaml`, `issues/*.yaml` | wrong: 2 milestones and 11 issues of 9 and 76; open changes are now a link to the pull requests | S33 |
 | "Part / Status" blocks across the wiki, `docs/cs/README.md` status table | plan records, merged pull requests | typed by hand; the notes that called merged changes unmerged are removed (I0203) | S33 |
-| Wiki ADR index | `.ai/repo/adrs/` | lists 10 of 14 ADRs | S33 (with the records) |
-| Wiki Testing and Reproduction: scenario and test lists | `fixtures/scenarios/` (16), `crates/gf-engine/tests/semantics.rs` | short: misses `family-archive-handover`, says fifteen, omits newer tests | S29, S39 |
-| Wiki Threat Model table | `eval.rs` rule ids, `semantics.rs` tests, fixtures | typed; no check that its ids and tests exist | S31 |
-| Wiki Adapter Authoring table | `adapters::REGISTRY` (14 entries) | a copy; the page says it is not generated | S24 |
-| Node-kind tables in `README.md` and the wiki WASM page | `NODE_KINDS` | typed and reworded; the README's "palette order" points at no palette (the editor is a per-node form, and the wasm `registry` op is never called) | S23 |
-| Wiki Plan Schema: validator codes and span bounds | `validate.rs` (51 codes; bounds spread through the file) | in sync today, unchecked | S27, S30 |
+| Wiki Testing and Reproduction: the selection of tests | `crates/gf-engine/tests/` | typed; that each named test exists is checked | S39 |
+| Wiki Threat Model table | `formal/threats.toml` | typed; that its ids and tests exist is checked | S31 |
+| Node-kind table in `README.md` | `NODE_KINDS` | typed and reworded; the README's "palette order" points at no palette (the editor is a per-node form, and the wasm `registry` op is never called) | S23 |
+| Wiki Plan Schema: span bounds | `validate.rs` | typed; that every validator code is named is checked | S27, S30 |
 | Wiki Rhai sandbox limits, ADR 0005 | `policy::LIMITS` | typed | S25 |
 | Rule-id lists in the wiki (Cycle Evaluation, Evidence and Trust, Glossary, Build and Verify) | `eval.rs`: 42 literal ids plus `evidence.rejected.*`, `rhai.*`, `effect.*` | typed | S28 |
 | Rule labels `registry/trace.toml` (38) | `eval.rs` ids | partly checked: an unlabelled rule in a fixture trace is refused; a stale label or an id no fixture reaches is not | S28, S29 |
@@ -41,7 +40,7 @@ Ordered by how stale they already are.
 | Invariant counts (`formal/README.md`, `.github/workflows/README.md`, the Lean folder's README) and the invariant table | `formal/invariants.toml` (15 rows) | no page renders the table; `cargo xtask formal` fixes the count at 15 | S32 |
 | README crates table, toolchain line, members | each crate's `Cargo.toml`, `rust-toolchain.toml` | typed | S23 (with the README tables) |
 | README "Who it is for", "What a plan can do", "First milestone" | `registry/audiences.toml`, the release families in `connectors.rs`, `M001.yaml` | typed; the audiences are grouped differently from the registry | S43 |
-| Status vocabulary: five-plus copies (`connectors.rs`, `formal.rs` in another order, `rules.toml`'s comment, `status.html`) and typed statuses in `features.toml`, `rules.toml`, `architecture.toml`; wiki Home links `honest-status.v1`, which does not exist | `project.honest-status` v2 | typed; only the label set is validated | S44 |
+| Status vocabulary: five-plus copies (`connectors.rs`, `formal.rs` in another order, `rules.toml`'s comment, `status.html`) and typed statuses in `features.toml`, `rules.toml`, `architecture.toml` | `project.honest-status` v2 | typed; only the label set is validated | S44 |
 | Wiki WASM request table, Ecosystem Dependencies | `gf-wasm/src/lib.rs`, `Cargo.toml` | typed | S26 |
 | `scripts/terminal-session.json` | the real commands | typed: the `cargo test`, "Compiling" and site-build lines are not real output | S34 |
 | README badges and the "scaffold" note, the site's status note | build, plan records | static | S44 |
@@ -58,11 +57,11 @@ Ordered by how stale they already are.
 | Registry and pages | `registry/*.toml` into `xtask/src/site.rs` and `connectors.rs` | `gen --check`; `the_registry_is_valid`, `a_connector_is_added_by_data_alone`; `routes.spec.mjs`, `atlas.spec.mjs` | none known |
 | Editor round trip | `gf-sim.js` editor through the wasm `validate`, `sign_test` and `simulate` | `editor.spec.mjs`; Rust `export_and_reimport_keep_semantics` | no browser test that export and import keep the plan digest, or that an edited plan gives the CLI's digest (M001, I0011, S36) |
 | Terminal recording and real commands | `scripts/terminal-session.json` against the commands it names | none | its closing lines are typed (S34) |
-| Wiki and code | `docs/wiki/` against the code | none: `wiki-sync.sh --check` compares the folder with the GitHub wiki only | every candidate above |
+| Wiki and code | `docs/wiki/` against the code | `cargo xtask gen --check` (`xtask/src/papers.rs`): lists are generated and names exist; `wiki-sync.sh --check` compares the folder with the GitHub wiki | the sentences themselves: a reviewer reads them against the code |
 
 ## Related
 
-- [Roadmap](Roadmap): the first candidate above.
+- [Roadmap](Roadmap): the milestones, generated from their records.
 - [Testing and Reproduction](Testing-and-Reproduction), [Threat Model](Threat-Model),
   [Plan Schema](Plan-Schema): pages with candidate tables.
 - [`PROGRESS.md`](https://github.com/korczis/grand-finale/blob/main/PROGRESS.md): the step log.

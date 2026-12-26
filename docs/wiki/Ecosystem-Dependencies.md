@@ -78,7 +78,8 @@ supervises how this repository is developed. It is not part of the product at ru
   and moments, and the plan (milestones and issues, see [[Roadmap]]).
 - `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` are projections of that layer.
 - Hooks (`.githooks`, wired by `policy.yaml` enforcement): pre-commit runs `majordomus doctor`
-  and the README signpost check on the staged tree; pre-push runs `majordomus finish --check`.
+  and the README signpost check on the staged tree, refuses Python, and judges tool outputs, front
+  matter, typography and containers when such files are staged; pre-push runs `majordomus finish --check`.
 
 ```sh
 majordomus context                           # what a worker needs before starting
@@ -99,9 +100,9 @@ claims an integration. This stays an open issue in ADR 0010.
 
 ## The `.ai` decisions that shape the ecosystem's role
 
-Three proposed ADRs on `main` under `.ai/repo/adrs/`: modules as folders discovered by
-convention (0001), the positioning as a safeguard rather than a dead man's switch (0002), and
-the content atlas as a typed bilingual registry (0003). See [[ADR Index]].
+Three decision records say what the project is to its neighbours: modules as folders discovered by
+convention (0001), the positioning as a safeguard rather than a dead man's switch (0002), and the
+content atlas as a typed bilingual registry (0003). All records are in the [[ADR Index]].
 
 ## Related
 

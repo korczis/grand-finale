@@ -2,13 +2,18 @@
 //! `project.documents-are-papers`).
 //!
 //! - A list a document would otherwise copy by hand is written between markers
-//!   (`<!-- gf:<name>:begin … -->`): its references, the steps of CI, the scenarios.
+//!   (`<!-- gf:<name>:begin … -->`): its references, the steps of CI, the scenarios, the decision
+//!   records, the milestones, the adapters, the node kinds and the usage of the command line.
 //! - A document that argues a design (`papers` of `registry/references.toml`) states its limits and
 //!   cites what it rests on; a citation names an entry of the bibliography, in the entry's words.
 //! - A name in code type (a file, a rule id, a test, a scenario) exists in the repository, and each
-//!   code of the validator is in the document of the plan's format.
+//!   code of the validator is in the document of the plan's format, each operation of the browser
+//!   build in the document of its interface.
 
 use crate::util::Out;
+use gf_engine::adapters::REGISTRY;
+use gf_model::NODE_KINDS;
+use gf_wasm::OPERATIONS;
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -17,6 +22,10 @@ use std::path::Path;
 const REFERENCES: &str = "registry/references.toml";
 const PLAN_DOC: &str = "docs/wiki/Plan-Schema.md";
 const VALIDATOR: &str = "crates/gf-model/src/validate.rs";
+const WASM_DOC: &str = "docs/wiki/WASM-and-Browser-Editor.md";
+const CLI: &str = "crates/gf-cli/src/main.rs";
+const ADRS: &str = ".ai/repo/adrs";
+const MILESTONES: &str = ".ai/repo/project/milestones";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -205,6 +214,99 @@ fn scenarios(root: &Path) -> Result<String, String> {
     ))
 }
 
+/// The value of a top-level `key: value` line of a record, without its quotes.
+fn field<'a>(record: &'a str, key: &str) -> &'a str {
+    record
+        .lines()
+        .find_map(|l| l.strip_prefix(key)?.strip_prefix(':'))
+        .unwrap_or_default()
+        .trim()
+        .trim_matches('"')
+}
+
+/// One row per record of a folder: its number, linked to it, then the fields asked for.
+fn records(root: &Path, dir: &str, ext: &str, fields: &[&str]) -> Result<Vec<String>, String> {
+    let mut rows = BTreeSet::new();
+    for f in std::fs::read_dir(root.join(dir))
+        .map_err(|e| format!("{dir}: {e}"))?
+        .flatten()
+    {
+        let name = f.file_name().to_string_lossy().into_owned();
+        let id = name.split(['-', '.']).next().unwrap_or_default();
+        if !name.ends_with(ext) || !id.ends_with(|c: char| c.is_ascii_digit()) {
+            continue;
+        }
+        let text = std::fs::read_to_string(f.path()).map_err(|e| format!("{dir}/{name}: {e}"))?;
+        let mut row =
+            format!("| [{id}](https://github.com/korczis/grand-finale/blob/main/{dir}/{name}) |");
+        for key in fields {
+            let said = field(&text, key);
+            if said.is_empty() {
+                return Err(format!("{dir}/{name}: no {key}"));
+            }
+            row += &format!(" {} |", said.replace('|', "\\|"));
+        }
+        rows.insert(row);
+    }
+    Ok(rows.into_iter().collect())
+}
+
+/// `a`, `b` or the word for none.
+fn quoted(names: &[&str]) -> String {
+    if names.is_empty() {
+        return "none".into();
+    }
+    let names: Vec<String> = names.iter().map(|n| format!("`{n}`")).collect();
+    names.join(", ")
+}
+
+fn adapters() -> String {
+    let rows = REGISTRY.iter().map(|a| {
+        let provides = quoted(a.provides);
+        format!(
+            "| `{}` | {} | {} | {provides} | {} |",
+            a.id, a.kind, a.status, a.summary
+        )
+    });
+    table(
+        "| Id | Kind | `status` field | Provides | Summary |\n|---|---|---|---|---|",
+        rows,
+    )
+}
+
+fn node_kinds() -> String {
+    let rows = NODE_KINDS.iter().map(|n| {
+        let own = if n.kind == "branch" {
+            "its declared routes, "
+        } else {
+            ""
+        };
+        let (outcomes, last) = (quoted(n.outcomes), if n.terminal { "yes" } else { "no" });
+        format!(
+            "| `{}` | {own}{outcomes} | {last} | {} |",
+            n.kind, n.summary
+        )
+    });
+    table(
+        "| Kind | Outcomes | Terminal | What it does |\n|---|---|---|---|",
+        rows,
+    )
+}
+
+fn table(head: &str, rows: impl IntoIterator<Item = String>) -> String {
+    let rows: Vec<String> = rows.into_iter().collect();
+    format!("{head}\n{}", rows.join("\n"))
+}
+
+/// The usage text of the command line, as it prints it.
+fn usage(source: &str) -> Result<String, String> {
+    source
+        .split_once("const USAGE: &str = \"")
+        .and_then(|(_, rest)| rest.split_once("\";"))
+        .map(|(text, _)| format!("```text\n{text}\n```"))
+        .ok_or_else(|| format!("{CLI}: no USAGE"))
+}
+
 /// The entries a document cites, in the order of the bibliography, as its References section.
 fn cited(text: &str, b: &Bibliography, probs: &mut Vec<String>) -> Vec<String> {
     let mut keys = BTreeSet::new();
@@ -247,10 +349,13 @@ fn is_document(p: &str) -> bool {
 
 fn validator_codes(source: &str) -> BTreeSet<&str> {
     let mut out = BTreeSet::new();
-    for (at, call) in source.match_indices("issue(") {
-        let rest = source[at + call.len()..].trim_start();
-        if let Some(code) = rest.strip_prefix('"').and_then(|r| r.split('"').next()) {
-            out.insert(code);
+    // An issue is made by `issue(code, …)`, or its code and message are returned as a pair.
+    for call in ["issue(", "ome(("] {
+        for (at, _) in source.match_indices(call) {
+            let rest = source[at + call.len()..].trim_start();
+            if let Some(code) = rest.strip_prefix('"').and_then(|r| r.split('"').next()) {
+                out.insert(code);
+            }
         }
     }
     out
@@ -269,6 +374,23 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let lists: BTreeMap<&str, String> = [
         ("ci", ci(&read(".github/workflows/ci.yml")?)),
         ("scenarios", scenarios(root)?),
+        (
+            "adrs",
+            table(
+                "| ADR | Decision | Record state |\n|---|---|---|",
+                records(root, ADRS, ".md", &["title", "status"])?,
+            ),
+        ),
+        (
+            "milestones",
+            table(
+                "| Id | Priority | Outcome aimed at |\n|---|---|---|",
+                records(root, MILESTONES, ".yaml", &["priority", "title"])?,
+            ),
+        ),
+        ("adapters", adapters()),
+        ("node-kinds", node_kinds()),
+        ("usage", usage(&read(CLI)?)?),
     ]
     .into();
     let mut used = BTreeSet::new();
@@ -316,6 +438,13 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             for code in validator_codes(&source) {
                 if !text.contains(&format!("`{code}`")) {
                     here.push(format!("the validator's code `{code}` is not in it"));
+                }
+            }
+        }
+        if p == WASM_DOC {
+            for op in OPERATIONS {
+                if !text.contains(&format!("\"op\": \"{}\"", op.name)) {
+                    here.push(format!("the operation `{}` is not in it", op.name));
                 }
             }
         }
@@ -374,6 +503,16 @@ mod tests {
                 r#"{"title":"B | b","expect":{"state":"paused"}}"#,
             );
             t.put("fixtures/scenarios/README.md", "");
+            t.put(CLI, "const USAGE: &str = \"gf <command>\";");
+            t.put(
+                &format!("{ADRS}/0001-a.md"),
+                "---\ntitle: \"A | b\"\nstatus: proposed\n---\n",
+            );
+            t.put(&format!("{ADRS}/README.md"), "");
+            t.put(
+                &format!("{MILESTONES}/M001.yaml"),
+                "id: M001\ntitle: One\npriority: p0\n",
+            );
             t.put("docs/wiki/P.md", PAPER);
             t
         }
@@ -459,6 +598,52 @@ mod tests {
             "gf:other:begin",
             "has no gf:references region",
         );
+    }
+
+    #[test]
+    fn what_the_code_and_the_records_hold_is_written_not_typed() {
+        let t = Tree::new("lists");
+        t.put(
+            "crates/gf-engine/src/adapters.rs",
+            include_str!("../../crates/gf-engine/src/adapters.rs"),
+        );
+        let marks = |n: &str| format!("<!-- gf:{n}:begin -->\n<!-- gf:{n}:end -->\n");
+        let lists = ["adrs", "milestones", "adapters", "node-kinds", "usage"].map(marks);
+        t.put("docs/wiki/P.md", &format!("{PAPER}{}", lists.concat()));
+        let text = t.run().unwrap();
+        let main = "https://github.com/korczis/grand-finale/blob/main";
+        for line in [
+            format!("| [0001]({main}/{ADRS}/0001-a.md) | A \\| b | proposed |"),
+            format!("| [M001]({main}/{MILESTONES}/M001.yaml) | p0 | One |"),
+            "```text\ngf <command>\n```".into(),
+        ] {
+            assert!(text.contains(&line), "{line}: {text}");
+        }
+        for a in REGISTRY {
+            assert!(text.contains(&format!("| `{}` | {} |", a.id, a.kind)));
+        }
+        assert!(text.contains("| `branch` | its declared routes, `unknown` | no |"));
+        assert!(text.contains("| `pause` | none | yes |"));
+
+        t.put(&format!("{ADRS}/0002-b.md"), "title: B\n");
+        assert!(t.run().unwrap_err().contains("0002-b.md: no status"));
+        t.put(CLI, "fn main() {}");
+        std::fs::remove_file(t.0.join(ADRS).join("0002-b.md")).unwrap();
+        assert!(t.run().unwrap_err().contains("no USAGE"));
+        std::fs::remove_dir_all(t.0.join(MILESTONES)).unwrap();
+        assert!(t.run().unwrap_err().starts_with(MILESTONES));
+    }
+
+    #[test]
+    fn an_operation_or_a_returned_code_a_document_leaves_out_is_refused() {
+        let t = Tree::new("ops");
+        t.put(WASM_DOC, "`{\"op\": \"version\"}`");
+        t.put(VALIDATOR, "x.then_some((\n  \"unsafe_path\", why))");
+        t.put(PLAN_DOC, "None.");
+        let e = t.run().unwrap_err();
+        assert!(e.contains("the operation `validate` is not in it"), "{e}");
+        assert!(!e.contains("`version`"), "{e}");
+        assert!(e.contains("the validator's code `unsafe_path`"), "{e}");
     }
 
     #[test]

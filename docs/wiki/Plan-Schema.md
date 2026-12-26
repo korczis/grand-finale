@@ -41,11 +41,16 @@ written from `crates/gf-model/src/plan.rs` and
 An **id** matches `^[a-z][a-z0-9._-]{0,63}$`. Ids are unique across every collection, and `input`
 is reserved (AlgoGlyph's planner uses it). A plan file is at most 256 KiB.
 
-**Verifier:** `id`, `label`, `role` (`principal`, `friend`, `coordinator`), `algorithm`
-(`ed25519`), `public_key` (32 bytes, lowercase hex). Two verifiers may not share a key.
+**Verifier:** `id`, `label`, `role` (`principal`, `friend`, `coordinator`), `algorithm` and
+`public_key`, encoded as the algorithm requires. `ed25519` (32 bytes, lowercase hex) signs every
+statement. A response key only answers challenges: `webauthn-es256` or `webauthn-ed25519` (a
+passkey, which also has `credential_id`), `eip191` (an Ethereum address) or `ssh-ed25519`. Two
+verifiers may not share a key.
 
-**Channel:** `id`, `label`, `kind` (`email`, `sms`, `git`, `social`, `chain`), `proof` (`code` or
-`signature`), `carrier` (`simulated`; anything else is the error `live_carrier`).
+**Channel:** `id`, `label`, `kind` (`email`, `sms`, `git`, `social`, `chain`, `page`), `proof`
+(`code`, `signature`, `webauthn`, `eip191` or `git_commit`), `carrier` (`simulated`; anything else is
+the error `live_carrier`), and optionally `verifier` (the response key that answers here; the
+principal's own key when absent) and `relying_party {id, origins}` for a passkey.
 
 **Node:** `id`, `label` (1 to 200 bytes), `spec` (tagged by `type`) and optional `ui: {x, y}`.
 
@@ -58,16 +63,18 @@ Spans are written `<n>d`, `<n>h`, `<n>m` or combinations in that order (`14d`, `
 |---|---|---|
 | `schedule` | `every`, `first` | `every` 1d to 365d; exactly one schedule per plan; no edge may enter it. |
 | `challenge` | `channels`, `purpose` | At least one declared channel; `purpose` is an id such as `liveness`. |
-| `window` | `challenge`, `duration`, `required_confirmations`, `min_healthy_channels` | `duration` 1h to 90d; `challenge` names a challenge node; `required_confirmations` 1 to 3; `min_healthy_channels` 1 to the challenge's channel count. |
+| `window` | `challenge`, `duration`, `required_confirmations`, `min_healthy_channels` | `duration` 1h to 90d; `challenge` names a challenge node; `required_confirmations` 1 to 3, and no more than the challenge has distinct channels; `min_healthy_channels` 1 to the challenge's channel count. |
 | `branch` | `call: {policy, function}`, `routes` | 1 to 8 routes, unique ids, none named `unknown`; the policy exists. |
 | `attestation` | `friends`, `duration`, `grace`?, `min_grace`, `max_grace`, `contact_threshold` | Spans 1h to 30d with `min_grace <= duration <= max_grace`; friends are verifiers with role `friend`; `contact_threshold` 1 to the friend count. |
 | `quorum` | `attestation`, `threshold`, `raise`? | `attestation` names an attestation node; `threshold` 1 to its friend count. |
-| `action` | `effect`, `coordination`, `hold` | `hold` 1h to 30d; `coordination.ack_window` 1h to 7d; `rounds` 1 to 5; `threshold` 1 to the coordinator count; coordinators are distinct verifiers with role `coordinator`. |
+| `action` | `effect`, `coordination`, `hold` | `hold` 1h to 30d, for a safety notice 0 to 1h; `coordination.ack_window` 1h to 7d; `rounds` 1 to 5; `threshold` 1 to the coordinator count; coordinators are distinct verifiers with role `coordinator`. |
 | `pause` | `reason` | 1 to 200 bytes. |
 | `complete` | `result` | `confirmed` or `missed`. |
 
-**Effects** (tagged by `type`): `simulated_release {document, recipients}` and
-`simulated_notify {recipients, message}` (message 1 to 200 bytes). Every recipient and document
+**Effects** (tagged by `type`): `simulated_release {document, recipients}`,
+`simulated_notify {recipients, message}` (message 1 to 200 bytes), `simulated_publish {document}`,
+which has no recipients because it is for everyone, and `safety_notice {recipients, reason}`, where
+`reason` is `sos` or `contact_lost` and the text is derived from it. Every recipient and document
 must be declared.
 
 **Coordination:** `coordinators`, `threshold`, `ack_window`, `rounds`. A threshold of half the
@@ -76,12 +83,19 @@ coordinators or less is the warning `minority_threshold`: two disjoint groups co
 ## Edges and outcomes
 
 Every non-terminal node must have an edge for each outcome it can produce (the table is on
-[[WASM and Browser Editor]]), with one exception: an `unknown` outcome without an edge is routed to a safe
-pause and listed in `inferred.implicit_pauses`. The graph must be acyclic; the validator orders
+[[WASM and Browser Editor]]), with two exceptions: an `unknown` outcome without an edge is
+routed to a safe pause and listed in `inferred.implicit_pauses`, and an `sos` without an edge is
+recorded when it comes (`evidence.ignored.sos_not_routed`) and changes nothing. The graph must be acyclic; the validator orders
 it with AlgoGlyph's implementation of Kahn's algorithm ([Kahn, 1962](#ref-kahn-1962); `algoglyph-kernels`, `workflow::planner::topo_order`).
 
-**S1.** Every path from the schedule to an `action` passes a `window` by `elapsed` and a `quorum`
-by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_path`.
+**S1.** Every path from the schedule to a release, a notification or a publication passes a `window`
+by `elapsed` and a `quorum` by `met`, and takes no `unknown` edge (`unsafe_path`) and no `sos` edge
+(`class_boundary`).
+
+**S1a.** A safety notice tells named people that help may be needed, and discloses nothing else, so
+it needs no quorum. Every path to an SOS notice leaves a `window` by `sos`; every path to a
+lost-contact notice leaves one by `elapsed` and takes no `sos` edge. Neither takes an `unknown` edge
+(`unsafe_notice_path`).
 
 ## The report
 
@@ -97,6 +111,7 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 | `inferred.implicit_pauses` | Outcomes without an edge that pause. |
 | `inferred.order` | The evaluation order. |
 | `inferred.action_paths` | Distinct schedule-to-action paths. |
+| `inferred.routes` | The routes S1 is decided on, written as a question another implementation can answer; none for a plan with a cycle, a dangling edge or no single schedule. |
 | `inferred.unreachable` | Nodes not reachable from the schedule. |
 | `inferred.soonest` | For each action of a valid plan, the least time from a due check-in to its effect and the route that takes it. A lower bound, never a forecast. |
 | `inferred.waits` | The plan's edges with the least time along each, in seconds: the graph `inferred.soonest` is found in, in the form AlgoGlyph's tools read. |
@@ -113,7 +128,7 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 `not_a_friend`, `bad_contact_threshold`, `bad_threshold`, `unknown_document`, `bad_message`,
 `no_recipients`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
 `dangling_edge`, `bad_outcome`, `duplicate_outcome`, `edge_into_schedule`,
-`unhandled_outcome`, `cycle`, `unsafe_path`.
+`unhandled_outcome`, `cycle`, `unsafe_path`, `unsafe_notice_path`, `class_boundary`.
 
 A channel that takes a proof made with the person's own key
 ([ADR 0020](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0020-a-response-proves-itself-with-the-persons-own-key.md))
@@ -208,8 +223,9 @@ keys from the test keys, derives the `journalist-cautious` variant and signs bot
 
 ## Limits
 
-- **S1 is about paths, not about sense.** It proves that no route reaches an effect without a
-  verified window and a met quorum. A plan with a one-hour window and one friend passes it.
+- **S1 is about paths, not about sense.** It proves that no route reaches a release, a notification or a
+  publication without a verified window and a met quorum; a safety notice needs the window only
+  (S1a). A plan with a one-hour window and one friend passes it.
 - **The digest covers the plan, not its surroundings.** What an address or a document id refers to
   can change without changing the digest.
 - **Bounds are chosen, not derived.** The limits on time and size are decisions of this version.

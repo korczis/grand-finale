@@ -45,7 +45,7 @@ defence: the design is open, as [Saltzer and Schroeder, 1975](#ref-saltzer-1975)
 | A partitioned or stale coordinator | Acknowledgments bind the evidence position; a mismatch fails the round | `coordination.disagreement` | `partition-recovery` |
 | Coordinators that never agree | Rounds run out and the action pauses | `coordination.pause` | `no-agreement` |
 | A tampered plan or a stale signature | The digest covers everything except layout; the runtime pauses | `plan.unauthorized` | `unauthorized_or_stale_revisions_pause` |
-| An unsafe graph | Refused by S1; caught again by R1 at runtime | `unsafe_path`, `invariant.r1` | `static_invariant_s1_refuses_unsafe_graphs`, `runtime_invariant_r1_holds_even_if_validation_is_bypassed` |
+| An unsafe graph | Refused by S1 and S1a; caught again by R1 at runtime | `unsafe_path`, `unsafe_notice_path`, `class_boundary`; `invariant.r1`, `invariant.r1a`, `invariant.class_boundary` | `static_invariant_s1_refuses_unsafe_graphs`, `runtime_invariant_r1_holds_even_if_validation_is_bypassed` |
 | A malicious or buggy policy | No host function, bounded operations and sizes, answers checked against bounds; failure is `unknown` | `rhai.` rule ids | `policies_only_propose_and_the_host_enforces_bounds` |
 | Random noise in the log | No release without the full path | none | property test `no_release_without_the_full_path` |
 
@@ -57,8 +57,13 @@ defence: the design is open, as [Saltzer and Schroeder, 1975](#ref-saltzer-1975)
   not built. It would split the release key so that no one holder has it ([Shamir, 1979](#ref-shamir-1979)).
 - **Code channels do not authenticate.** On e-mail and SMS the confirmation code is derived from
   the challenge statement the challenge delivers. It distinguishes a deliberate reply from a
-  link fetch or activity; it does not prove who typed it. Only a signature channel proves the
-  principal's key.
+  link fetch or activity; it does not prove who typed it. A signature channel proves the
+  principal's own key, and a passkey, EIP-191 or signed-commit channel proves the response key it
+  names.
+- **Channel health is taken on trust.** A health report carries no signature. Whoever can write to the
+  log can report a dead channel as healthy.
+- **One coordinator can stop a plan.** A signed `hold` in every round pauses it. The design prefers no
+  effect to a wrong one.
 - **Test keys are public.** Fixtures and the browser sign with keys anyone can derive from
   `SHA-256("grand-finale/test-key/v1:" + verifier_id)`. They are valid against no service and
   must never protect anything real.
