@@ -356,7 +356,7 @@ impl Truth {
         let len = |id: &str| match plan.node(id).map(|n| &n.spec) {
             Some(NodeSpec::Attestation { friends, .. }) => friends.len() as i64,
             Some(NodeSpec::Challenge { channels, .. }) => channels.len() as i64,
-            _ => 0,
+            _ => unreachable!("a validated plan names a challenge or an attestation here"),
         };
         for n in &plan.nodes {
             walk(&json!(n.spec), &mut t.minutes);

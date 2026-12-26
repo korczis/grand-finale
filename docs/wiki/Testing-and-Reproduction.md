@@ -38,6 +38,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | clippy |
 | `rust` | test |
 | `rust` | Generated files are current (cargo xtask gen --check) |
+| `rust` | Every connector has its tests, benchmark, theorem and the other parts |
 | `rust` | Every fixture scenario meets its expectation |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |
 | `rust` | No Python (rule project.no-python) |
@@ -47,10 +48,12 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `connectors` | cargo-llvm-cov |
 | `connectors` | 100 % of gf-connect |
 | `connectors` | The rules of every connector answer within their budget |
-| `changed-lines` | Toolchain (rust-toolchain.toml) with llvm-tools |
-| `changed-lines` | cargo-llvm-cov |
-| `changed-lines` | Measure the workspace |
-| `changed-lines` | Every changed line ran |
+| `connectors` | Every operation of the engine answers within its budget |
+| `connectors` | A benchmark over its budget is refused |
+| `every-line` | Toolchain (rust-toolchain.toml) with llvm-tools |
+| `every-line` | cargo-llvm-cov |
+| `every-line` | Measure the workspace |
+| `every-line` | Every line ran |
 | `msrv` | Rust 1.90 (rust-version in Cargo.toml) |
 | `msrv` | check |
 
@@ -120,25 +123,62 @@ list is `cargo test --workspace -- --list`.
 Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time) and
 `gf-engine` (policy sandbox, adapters).
 
-## Every changed line is run by a test
+## Every line of Rust is run by a test
 
-CI measures the whole workspace and judges the lines a change adds or modifies
+CI measures the whole workspace and judges every line of code in it, old and new
 (rule `project.new-code-is-proven`). The same on your machine:
 
 ```sh
-cargo llvm-cov --workspace --locked --lcov --output-path target/changed.lcov
-cargo xtask covered target/changed.lcov origin/main
+cargo llvm-cov --workspace --locked --lcov --output-path target/lines.lcov
+cargo xtask covered target/lines.lcov
 ```
 
-A line no test ran is named by its file and number. One that cannot be run in a test is listed in
+Measure without optimisation. With a `[profile.dev]` above `opt-level = 0` in your own cargo
+configuration the compiler inlines small functions into the tests and their lines read as unrun; put
+`CARGO_PROFILE_DEV_OPT_LEVEL=0` before the first command.
+
+A line no test ran is named by its file and number. A line of closing brackets, and one that only
+stops the program because nothing may reach it (`unreachable!`, `panic!`), asks for no test. That a
+line ran says that a test reached it, not that the test would notice every mistake in it. One that cannot be run in a test is listed in
 `xtask/coverage-exempt.toml` with its reason, and leaves the list when it runs.
+
+## Every operation of the engine has a benchmark
+
+`cargo bench -p gf-wasm --bench operations` measures every operation the engine offers the browser
+(`OPERATIONS` in `crates/gf-wasm/src/lib.rs`) on every fixture it applies to: the plans, the
+scenarios, the safety sessions and the connector bindings. The median of 31 runs may take 4 ms for an
+operation that reads or signs and 60 ms for one that runs a scenario. An operation nobody wrote a
+request for fails the run. The figures are of the native build on the machine that ran them; the
+WASM build is slower.
+
+## A call for help: tests and a proof
+
+`crates/gf-engine/tests/class_a.rs` and `class_boundary.rs` raise signed, forged and unrouted SOS
+calls. `formal/GrandFinale/GrandFinale/Sos.lean` proves over a model of the window and of the path that
+such a call raises a notice and nothing else (INV-017).
 
 ## Connector rules: tests, a benchmark and a proof
 
 `crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
 `cargo bench -p gf-connect --bench rules` measures the same cases and fails when one takes over 2 ms.
-`formal/GrandFinale/GrandFinale/Modules.lean` proves that a rule can only refuse (INV-016). A new
-connector joins all three by having a folder.
+`formal/GrandFinale/GrandFinale/Modules.lean` proves that a rule can only refuse (INV-016).
+
+A connector's rules are a sum of the shared checks of `modules/connectors/shared/rules.rhai`.
+`Rules.lean` models each check by hand and proves exactly when it finds nothing. From the sum
+`cargo xtask gen` writes `Connectors.lean`: for every built connector a theorem that says exactly
+which configurations its rules accept, and each case of its `config.toml` decided by the same model.
+The proof is about that model, not about the Rhai interpreter. Three things tie the two together: the
+sum is read from the Rhai source, both must give every case the same answer, and
+`crates/gf-connect/tests/shared_rules.rs` runs each shared check in the sandbox on 512 random
+configurations and requires the answer its theorem states.
+
+## Every connector by its parts
+
+`cargo xtask connectors --matrix` lists each built connector with the evidence of ten parts: the API
+document, the MCP tools, the form, the real trial, the example, the page in both languages, the Rhai
+rules, the tests, the Lean theorem and the benchmark. With `--check` it refuses a part that is
+missing. `registry/connector-gaps.toml` names the accepted gaps with their issue; CI compares it with
+the list on `main`, so it only shrinks. The page of all connectors shows the same matrix.
 
 ## The browser tests
 

@@ -1102,11 +1102,8 @@ mod tests {
         assert!(!loaded.capabilities.is_empty());
         assert_eq!(check(&loaded.capabilities), vec![]);
         for c in &loaded.capabilities {
-            assert!(
-                c.id().starts_with(&format!("gf.{}.", c.module)),
-                "{}",
-                c.id()
-            );
+            let id = c.id();
+            assert!(id.starts_with(&format!("gf.{}.", c.module)), "{id}");
             assert_eq!(c.file(), format!("{CONTRACTS}/{}.toml", c.module));
         }
     }

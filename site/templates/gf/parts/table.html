@@ -19,7 +19,8 @@
     {%- endif %}{% endfor %}
   </div>
   {%- endif %}
-  <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="{{ tid }}-caption">
+  {#- `relative`: the hidden word beside a dash is placed absolutely, and only a positioned frame clips it. #}
+  <div class="relative overflow-x-auto" tabindex="0" role="region" aria-labelledby="{{ tid }}-caption">
     <table class="w-full text-left text-base text-body sm:text-sm">
       <caption id="{{ tid }}-caption" class="sr-only">{{ table.caption }}</caption>
       <thead class="border-b border-default bg-neutral-secondary-soft text-sm text-heading">

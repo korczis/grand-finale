@@ -189,6 +189,33 @@ test('a use-case facet and a group page from the atlas root filter the release f
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(n));
 });
 
+for (const [lang, url] of [['cs', 'konektory/'], ['en', 'en/connectors/']]) {
+  test(`every built connector is shown by its parts, each leading to its evidence (${lang})`, async ({ page, request }) => {
+    await page.goto(BASE + url);
+    const rows = page.locator('[data-table="parts"] tbody tr');
+    const built = all.filter((c) => c.contract?.state === 'built');
+    expect(built.length).toBeGreaterThan(0);
+    await expect(rows).toHaveCount(built.length);
+    // The tests, the proof and the benchmark are there for each one: no dash.
+    for (const part of ['tests', 'proof', 'bench', 'rules']) {
+      await expect(rows.locator(`[data-connector-part="${part}"] a`)).toHaveCount(built.length);
+    }
+    const api = rows.first().locator('[data-connector-part="api"] a');
+    expect((await request.get(new URL(await api.getAttribute('href'), page.url()).href)).ok()).toBe(true);
+    // A dash (a part still missing) must not widen the page on a phone: the table scrolls, not the page.
+    const size = page.viewportSize();
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.setViewportSize(size);
+    // A search leaves the connector asked for, and its form is one click away.
+    const name = (await rows.nth(3).locator('th').innerText()).trim();
+    await page.locator('#parts-q').fill(name);
+    const found = page.locator('[data-table="parts"] tbody tr:not([hidden])').filter({ hasText: name });
+    await found.first().locator('[data-connector-part="form"] a').click();
+    await expect(page.locator('#configure')).toBeInViewport();
+  });
+}
+
 test('comparison: two to four connectors side by side, kept in the URL', async ({ page }) => {
   await page.goto(REL);
   const ids = family('release').slice(0, 5).map((c) => c.id);

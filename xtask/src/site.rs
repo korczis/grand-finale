@@ -35,6 +35,11 @@ mod glossary;
 mod lessons;
 #[path = "nav.rs"]
 mod nav;
+#[path = "parts.rs"]
+mod parts;
+#[cfg(test)]
+#[path = "refusals.rs"]
+mod refusals;
 #[path = "rule_detail.rs"]
 mod rule_detail;
 #[path = "rule_examples.rs"]
@@ -1170,6 +1175,12 @@ fn graph_stem(sim: &Sim) -> String {
         .to_string()
 }
 
+/// [`simulate`] for the tests of the drawings.
+#[cfg(test)]
+pub fn simulated(root: &Path, scenario: &str) -> Result<Sim, String> {
+    simulate(root, scenario)
+}
+
 fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
     let file = format!("fixtures/scenarios/{scenario}.scenario.json");
     let text = std::fs::read_to_string(root.join(&file)).map_err(|e| format!("{file}: {e}"))?;
@@ -1914,17 +1925,6 @@ impl masthead::Masthead for Audience {
     }
 }
 
-/// An audience's portrait: its editorial photograph when one exists, else the invented person of
-/// its motif that `cargo xtask gen` draws (`svg::portrait`).
-fn portrait(ctx: &Ctx, a: &Audience) -> String {
-    let photo = photograph(&a.id);
-    if ctx.exists(&format!("site/static/{photo}")) {
-        photo
-    } else {
-        format!("gen/persona-{}.svg", a.motif)
-    }
-}
-
 fn crumb_home(reg: &Registry, lang: &str) -> (String, String) {
     (reg.ui(lang, "home"), route(Kind::Home, lang, None))
 }
@@ -2099,7 +2099,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 let mut l = ctx.link_audience(&a.id, lang);
                 l["situation"] = json!(a.get(lang).situation);
                 l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
-                l["portrait"] = json!(portrait(ctx, a));
+                l["portrait"] = json!(photograph(&a.id));
                 l["opens"] = ctx.opens(a, lang);
                 l
             })
@@ -2307,7 +2307,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("audience"));
             extra.insert("id".into(), json!(a.id));
-            extra.insert("portrait".into(), json!(portrait(ctx, a)));
+            extra.insert("portrait".into(), json!(photograph(&a.id)));
             extra.insert(
                 "templates".into(),
                 json!(templates::for_audience(ctx, &a.id, lang)),
@@ -2448,12 +2448,6 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             // What both pages need to play and check the same run.
             let mut run = Map::new();
             let fixture = format!("fixtures/scenarios/{}.scenario.json", u.scenario);
-            if !ctx.root.join(&fixture).is_file() {
-                ctx.problem(format!(
-                    "{}: the CLI command names {fixture}, which does not exist",
-                    u.id
-                ));
-            }
             run.insert(
                 "cli".into(),
                 json!(format!("grand-finale simulate {fixture} --json")),
@@ -3320,10 +3314,9 @@ fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             }
             for field in fields.iter().chain(long) {
                 let mut parts = field.trim_start_matches('/').split('/');
-                let Some(value) = parts.next().and_then(|k| page.extra.get_mut(k)) else {
-                    continue;
-                };
-                linker.link_value(value, &parts.collect::<Vec<_>>());
+                if let Some(value) = parts.next().and_then(|k| page.extra.get_mut(k)) {
+                    linker.link_value(value, &parts.collect::<Vec<_>>());
+                }
             }
             for id in linker.used {
                 uses.entry(id.to_string())
@@ -4410,13 +4403,23 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
 /// The static JSON API (`site/static/api/`, ignored), from the pages the site is rendered from.
 /// `base_url` is where the site will be served from, when that is not the registry's address.
 pub fn api(root: &Path, base_url: Option<&str>) -> Result<usize, String> {
+    api_into(root, base_url, root)
+}
+
+/// [`api`] written below `site`, a root of its own in a test.
+fn api_into(root: &Path, base_url: Option<&str>, site: &Path) -> Result<usize, String> {
     let mut reg = Registry::load(root)?;
     if let Some(url) = base_url {
         reg.site.base_url = url.to_string();
     }
     let (mut ctx, pages) = assemble(root, &reg)?;
     let docs = api::documents(&mut ctx, &pages)?;
-    api::write(root, &docs)
+    api::write(site, &docs)
+}
+
+/// `cargo xtask connectors`: every built connector by its parts, or the verdict on them.
+pub fn parts(root: &Path, args: &[String]) -> Result<String, String> {
+    parts::run(root, args)
 }
 
 /// What is wrong with the articles named (all of them when none is), without writing anything: an
@@ -4436,6 +4439,12 @@ pub fn articles(root: &Path, ids: &[String]) -> Result<(), String> {
     Err(format!("articles:\n  {}", said.join("\n  ")))
 }
 
+/// Notes the page a file is written for, and says so when another page was written there.
+fn written_twice(paths: &mut BTreeMap<String, String>, file: &str, page: &str) -> Option<String> {
+    let prev = paths.insert(file.into(), page.into())?;
+    Some(format!("{file}: written by {prev} and {page}"))
+}
+
 pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let reg = Registry::load(root)?;
     let (mut ctx, pages) = assemble(root, &reg)?;
@@ -4443,9 +4452,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
         let text = p.front_matter(&reg)?;
-        if let Some(prev) = ctx.paths.insert(file.clone(), p.path.clone()) {
-            ctx.problem(format!("{file}: written by {prev} and {}", p.path));
-        }
+        let twice = written_twice(&mut ctx.paths, &file, &p.path);
+        ctx.problems.extend(twice);
         rendered.insert(file, text);
     }
     check_pages(&mut ctx, &pages, &rendered);
@@ -4618,24 +4626,13 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             &format!("site/static/gen/audience-{}-dark.svg", a.motif),
             &svg::dark(&svg::motif(&a.motif)?),
         )?;
-        let drawn = portrait(&ctx, a);
-        if drawn.starts_with("gen/") {
-            out.write(
-                root,
-                &format!("site/static/{drawn}"),
-                &svg::portrait(&a.motif)?,
-            )?;
-        }
     }
     // A stale generated page (its registry entry removed) is an error in --check and deleted
     // otherwise; the README tree under content/docs belongs to scripts/readme-index.mjs.
     let content = root.join("site/content");
     let mut stack = vec![content.clone()];
     while let Some(dir) = stack.pop() {
-        let Ok(rd) = std::fs::read_dir(&dir) else {
-            continue;
-        };
-        for e in rd.flatten() {
+        for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
             let p = e.path();
             let rel = p
                 .strip_prefix(root)
@@ -5060,11 +5057,8 @@ mod tests {
             .current_dir(root)
             .output()
             .unwrap();
-        assert!(
-            out.status.success(),
-            "{}",
-            String::from_utf8_lossy(&out.stderr)
-        );
+        let said = String::from_utf8_lossy(&out.stderr);
+        assert!(out.status.success(), "{said}");
         let meta: Value = serde_json::from_slice(&out.stdout).unwrap();
         let kernels = meta["packages"]
             .as_array()
@@ -5316,10 +5310,9 @@ mod tests {
     #[test]
     fn every_registered_promise_leads_to_a_page_that_exists() {
         let reg = Registry::load(&root()).expect("registry");
-        let has = |kind: &str, id: &str| match kind {
-            "rule" => reg.rules.iter().any(|r| r.id == id),
-            "feature" => reg.features.iter().any(|f| f.id == id),
-            _ => false,
+        let has = |kind: &str, id: &str| {
+            kind == "rule" && reg.rules.iter().any(|r| r.id == id)
+                || kind == "feature" && reg.features.iter().any(|f| f.id == id)
         };
         let all = promises();
         assert!(!all.is_empty());

@@ -24,6 +24,11 @@
   </section>
   {%- endfor %}
 </div>
+<section class="gf-section" aria-labelledby="parts" data-parts>
+  <h2 id="parts" class="gf-h2">{{ trans(key="parts", lang=lang) }}</h2>
+  <p class="mt-2 text-base text-body">{{ trans(key="parts_note", lang=lang) }}</p>
+  <div class="mt-4">{% set table = ex.parts_table %}{% include "gf/parts/table.html" %}</div>
+</section>
 {% endblock body %}
 
 {% block links %}

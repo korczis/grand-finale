@@ -425,7 +425,7 @@ pub fn value_of<'a>(c: &'a Connector, facet: &str, status: &'a str) -> Option<&'
         "sensitivity" => Some(&c.sensitivity),
         "visibility" => c.visibility.as_deref(),
         "reversibility" => c.reversibility.as_deref(),
-        _ => None,
+        _ => unreachable!("a facet of FACETS"),
     }
 }
 
@@ -1491,6 +1491,8 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("connectors"));
         extra.insert("families".into(), json!(fams));
+        let rows = super::parts::rows(ctx.root, reg, lang);
+        extra.insert("parts_table".into(), super::parts::table(reg, lang, &rows));
         let title = sec.get("connectors").cloned().unwrap_or_default();
         out.push(Page {
             kind: Kind::Connectors,
@@ -2011,7 +2013,7 @@ fn example_binding(
 
 /// The plan the example bindings are made for: it has channels of both proofs, recipients, friends
 /// and coordinators, so every connector has something to do in it.
-const EXAMPLE_PLAN: &str = "journalist";
+pub const EXAMPLE_PLAN: &str = "journalist";
 
 /// One example binding per built connector (I0511): the file a person runs `grand-finale connectors
 /// check` on, and the same for the site and the tools. One its own check refuses fails the build.
@@ -2138,8 +2140,108 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
 
 #[cfg(test)]
 mod tests {
+    use super::super::refusals::refused;
     use super::*;
     use std::path::PathBuf;
+
+    /// The catalogue's checks of a connector, each on the flaw it is there for.
+    #[test]
+    fn a_flaw_of_a_connector_is_refused() {
+        refused(&[
+            (": duplicate id", |r| {
+                r.connectors[1].id = r.connectors[0].id.clone()
+            }),
+            (": unknown family 'nothing'", |r| {
+                r.connectors[2].family = "nothing".into()
+            }),
+            (": unknown group 'nothing'", |r| {
+                r.connectors[3].group = "nothing".into()
+            }),
+            (": role 'nothing' is not a detection role", |r| {
+                r.connectors[3].role = "nothing".into()
+            }),
+            (": unknown sensitivity 'nothing'", |r| {
+                r.connectors[3].sensitivity = "nothing".into()
+            }),
+            (": visibility Some(\"public\") (release needs", |r| {
+                r.connectors[3].visibility = Some("public".into())
+            }),
+            (": reversibility Some(\"revocable\") (release needs", |r| {
+                r.connectors[3].reversibility = Some("revocable".into())
+            }),
+            (": idempotent is for release connectors only", |r| {
+                r.connectors[3].idempotent = Some(true)
+            }),
+            (": adapter 'nothing' is not in the engine's", |r| {
+                r.connectors[3].adapter = Some("nothing".into())
+            }),
+            (": unknown use case 'nothing'", |r| {
+                r.connectors[3].use_cases = vec!["nothing".into()]
+            }),
+            (": demo 'elsewhere' is not among its use cases", |r| {
+                r.connectors[3].demo = "elsewhere".into()
+            }),
+            (": names no use case", |r| r.connectors[4].use_cases.clear()),
+            (": names no audience", |r| r.connectors[4].audiences.clear()),
+            (": unknown audience 'nothing'", |r| {
+                r.connectors[3].audiences = vec!["nothing".into()]
+            }),
+            (": related 'nothing' is no other connector", |r| {
+                r.connectors[3].related = vec!["nothing".into()]
+            }),
+            (": both slugs are required", |r| {
+                r.connectors[4].slug_cs.clear()
+            }),
+            ("must declare visibility 'public'", |r| {
+                let public = |c: &&mut Connector| c.role == "public-disclosure";
+                r.connectors.iter_mut().find(public).unwrap().visibility = None
+            }),
+            ("connector group release/continuity is empty", |r| {
+                r.connectors.retain(|c| c.group != "continuity")
+            }),
+        ]);
+    }
+
+    #[test]
+    fn a_flaw_of_what_a_connector_says_is_refused() {
+        refused(&[
+            (" is taken", |r| {
+                r.connectors[1].slug_en = r.connectors[0].slug_en.clone()
+            }),
+            ("(cs): description with its status is", |r| {
+                r.connectors[1].cs.description = "x".into()
+            }),
+            ("(en): title is 66 characters", |r| {
+                r.connectors[1].en.title = "x".repeat(TITLE_MAX + 1)
+            }),
+            ("(en): pipeline has 1 stages, want 5", |r| {
+                r.connectors[1].en.pipeline.truncate(1)
+            }),
+            ("(en): at least two questions and answers", |r| {
+                r.connectors[1].en.faq.clear()
+            }),
+            ("(en): payload and visibility_note are for release", |r| {
+                r.connectors[1].en.visibility_note = Some("x".into())
+            }),
+            ("(en): text looks like a real credential", |r| {
+                r.connectors[1].en.story = "-----BEGIN PRIVATE KEY-----".into()
+            }),
+        ]);
+    }
+
+    #[test]
+    fn a_flaw_of_a_facets_route_is_refused() {
+        refused(&[
+            ("facet detection/group (cs): empty route segment", |r| {
+                r.site.ui.cs.insert("cfacet_group".into(), "?".into());
+                r.site.ui.cs.insert("cgroup_people".into(), "?".into());
+            }),
+            ("facet detection/group value people (cs): empty", |_| ()),
+            (" is connector ", |r| {
+                r.connectors[0].slug_cs = facet_segment(r, "role", "cs")
+            }),
+        ]);
+    }
 
     fn root() -> PathBuf {
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -2652,6 +2754,7 @@ mod tests {
         );
         assert_eq!(slugify("  — integration-tested —  "), "integration-tested");
         assert_eq!(slugify("…"), "");
+        assert_eq!(slugify("Ľudia"), "ludia");
     }
 
     #[test]
@@ -2954,6 +3057,61 @@ mod tests {
         assert_eq!(
             v["url"]["en"],
             "https://example.test/en/connectors/release/reversibility/reversible/"
+        );
+    }
+
+    #[test]
+    fn a_module_in_a_foreign_folder_and_two_of_one_weight_are_refused() {
+        let root = crate::util::broken("modules", "modules");
+        let sound = load(&root).unwrap();
+        let pair = sound
+            .windows(2)
+            .find(|w| (&w[0].family, &w[0].group) == (&w[1].family, &w[1].group))
+            .unwrap();
+        let file = root.join(source(&pair[1].id));
+        let text = std::fs::read_to_string(&file).unwrap();
+        let put = |from: String, to: String| {
+            assert!(text.contains(&from), "{from}");
+            std::fs::write(&file, text.replacen(&from, &to, 1)).unwrap();
+            load(&root).map(|_| ()).unwrap_err()
+        };
+        let weight = |n: i64| format!("weight = {n}\n");
+        let e = put(weight(pair[1].weight.into()), weight(pair[0].weight.into()));
+        assert!(e.ends_with(" have one weight"), "{e}");
+        let id = |id: &str| format!("id = \"{id}\"");
+        let e = put(id(&pair[1].id), id("elsewhere"));
+        assert!(
+            e.ends_with("connector elsewhere belongs in its own folder"),
+            "{e}"
+        );
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_schema_names_its_types_one_by_one_or_in_a_list() {
+        let tags = json!({"oneOf": [
+            {"properties": {"type": {"const": "a"}}},
+            {"properties": {"type": {"enum": ["b", "c"]}}},
+        ]});
+        let tags = type_tags(schemars::Schema::try_from(tags).unwrap());
+        assert_eq!(tags, BTreeSet::from(["a", "b", "c"].map(String::from)));
+    }
+
+    #[test]
+    fn a_site_without_its_explorer_cannot_filter() {
+        let reg = Registry::load(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/.."))).unwrap();
+        let ctx = Ctx {
+            reg: &reg,
+            root: Path::new("/nowhere"),
+            sims: BTreeMap::new(),
+            problems: vec![],
+            paths: BTreeMap::new(),
+        };
+        let mut said = vec![];
+        check_facets(&ctx, &mut said);
+        assert!(
+            said.iter().any(|p| p.starts_with(EXPLORER_SCRIPT)),
+            "{said:?}"
         );
     }
 }

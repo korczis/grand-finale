@@ -1002,7 +1002,7 @@ label = "The file"
 source = "crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 347 · functions: 21"
+text = "lines: 338 · functions: 20"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"
 
 [[extra.detail.evidence.test.facts]]

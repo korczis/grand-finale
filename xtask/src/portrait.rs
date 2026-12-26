@@ -832,13 +832,9 @@ mod tests {
         assert!(persona("unknown").is_err());
     }
 
-    /// An audience without an editorial photograph gets its motif's person drawn at the
-    /// photographs' size, and its illustration.
     #[test]
-    fn a_motif_without_a_photograph_is_drawn() {
-        let s = crate::svg::portrait("successor").unwrap();
-        assert!(s.contains("viewBox=\"0 0 768 480\"") && s.ends_with("</g>\n</svg>\n"));
-        assert!(crate::svg::portrait("unknown").is_err());
+    fn a_person_and_a_motif_are_drawn_by_name() {
+        assert!(persona("unknown").is_err());
         assert!(crate::svg::motif("successor")
             .unwrap()
             .ends_with("</svg>\n"));

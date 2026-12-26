@@ -139,7 +139,7 @@ pub fn load(root: &Path) -> Result<Vec<Session>, String> {
 fn key<T: Serialize>(v: &T) -> String {
     match serde_json::to_value(v) {
         Ok(Value::String(s)) => s,
-        other => format!("{other:?}"),
+        _ => unreachable!("the contract names its values by text"),
     }
 }
 
@@ -522,5 +522,15 @@ mod tests {
             assert!(run.failures.is_empty(), "{}", sc.id);
             assert!(run.trace_digest.starts_with("sha256:"), "{}", sc.id);
         }
+    }
+
+    #[test]
+    fn a_recorded_case_the_page_does_not_tell_is_refused() {
+        let root = crate::util::broken("sessions", "fixtures");
+        let case = "fixtures/safety/motorcycle-ride/another.scenario.json";
+        std::fs::write(root.join(case), "{}").unwrap();
+        let e = load(&root).map(|_| ()).unwrap_err();
+        assert!(e.contains("not the recorded ones: [\"another\"]"), "{e}");
+        std::fs::remove_dir_all(&root).unwrap();
     }
 }

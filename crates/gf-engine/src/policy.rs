@@ -105,8 +105,6 @@ fn classify(err: &EvalAltResult) -> PolicyError {
             "module_refused"
         }
         EvalAltResult::ErrorFunctionNotFound(..) => "missing_function",
-        EvalAltResult::ErrorMismatchOutputType(..) => "wrong_type",
-        EvalAltResult::ErrorParsing(..) => "compile",
         _ => "runtime",
     };
     PolicyError::new(code, err.to_string())
@@ -137,13 +135,6 @@ impl Policy {
         self.ast
             .iter_functions()
             .any(|f| f.name == name && f.params.len() == 1)
-    }
-
-    pub fn functions(&self) -> Vec<String> {
-        self.ast
-            .iter_functions()
-            .map(|f| f.name.to_string())
-            .collect()
     }
 
     fn call(&self, function: &str, ctx: &Ctx) -> Result<Dynamic, PolicyError> {

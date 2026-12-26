@@ -18,6 +18,7 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 
 | File | What it is |
 |---|---|
+| [every_refusal.rs](every_refusal.rs) | Every code of the validator, each earned by one change of the reference plan: the change is refused (or warned about) with that code at that place, and the unchanged plan has none of them. A code of the validator that no case here earns, and the proofs' own test does not name, fails the last test, so a new refusal arrives with the plan it refuses. |
 | [passes.rs](passes.rs) | `passes` against every route written out one by one: on random acyclic graphs both count the same routes by the same outcomes, and agree which steps no route goes around. |
 | [proofs_interop.rs](proofs_interop.rs) | Response proofs against independent implementations (I0301, ADR 0020): a commit that git itself signed with an SSH key, passkey assertions that a browser's authenticator made and a message that web3.js signed verify; changing any byte of them, their statement, their page or their key does not. |
 | [proofs_validate.rs](proofs_validate.rs) | The validator's rules for response keys (I0301, ADR 0020): a passkey, an Ethereum address or an SSH key answers challenges on a channel that names it, registered in the one spelling its algorithm has. The reference plan with all three passes every rule; each rule refuses one mutation of it with its own code. |
@@ -31,6 +32,7 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 | [safety_lifecycle.rs](safety_lifecycle.rs) | I0138: the session lifecycle, apart from observation and delivery, and `safety_evaluate`. |
 | [safety_observation.rs](safety_observation.rs) | The geo observation contract (I0112): an observation is evaluated only in the session and plan it names; a replay from another session or plan digest, an unknown observer, a malformed shape and a forged signature are refused with their own codes. |
 | [safety_point.rs](safety_point.rs) | The distance between two of the contract's positions (I0125). The trigonometry under it and its reference table are AlgoGlyph's and are tested there (I0228). |
+| [safety_rare.rs](safety_rare.rs) | The ways through a safety session that no published case takes: a signal sent twice, a stop that is malformed or too late, evidence before the start, and a case that expects the wrong end. |
 | [safety_session.rs](safety_session.rs) | The safety session contract and its validation (I0111): every invalid session is refused, a changed session needs a new signature, and every plan/v1 fixture keeps its digest. |
 | [safety_signal.rs](safety_signal.rs) | I0136: check-in, completion, heartbeat, SOS and incident candidate are distinct evidence. |
 | [safety_smooth.rs](safety_smooth.rs) | AlgoGlyph's One Euro smoothing before a geofence decision (I0128): a noisy track that stays inside a fence never exits once smoothed, while the same noise on a real crossing exits exactly once; a reset forgets the history. |

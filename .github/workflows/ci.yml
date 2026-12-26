@@ -55,6 +55,18 @@ jobs:
       - name: Generated files are current (cargo xtask gen --check)
         run: cargo xtask gen --check
 
+      - name: Every connector has its tests, benchmark, theorem and the other parts
+        # Against the list of accepted gaps on main, so that it only shrinks (I0513).
+        run: |
+          git fetch --quiet --depth 1 origin main
+          if git cat-file -e FETCH_HEAD:registry/connector-gaps.toml 2>/dev/null; then
+            git show FETCH_HEAD:registry/connector-gaps.toml > "$RUNNER_TEMP/gaps.toml"
+            cargo xtask connectors --matrix --check "$RUNNER_TEMP/gaps.toml"
+          else
+            echo "main has no list of gaps yet"
+            cargo xtask connectors --matrix --check
+          fi
+
       - name: Every fixture scenario meets its expectation
         run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 
@@ -92,15 +104,24 @@ jobs:
           --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
       - name: The rules of every connector answer within their budget
         run: cargo bench -p gf-connect --bench rules --locked
+      - name: Every operation of the engine answers within its budget
+        run: cargo bench -p gf-wasm --bench operations --locked
+      - name: A benchmark over its budget is refused
+        # With no time allowed both must fail, and for that reason: a budget nobody can break holds nothing.
+        run: |
+          for bench in "gf-connect --bench rules" "gf-wasm --bench operations"; do
+            if GF_BENCH_NO_TIME=1 cargo bench -p $bench --locked > /dev/null 2> said; then
+              echo "::error::$bench passed with no time allowed"; exit 1
+            fi
+            grep "over" said
+          done
 
-  changed-lines:
-    # Every Rust line a change adds or modifies is run by a test (I0513, rule
-    # project.new-code-is-proven). The whole workspace is measured, the change alone is judged.
+  every-line:
+    # Every line of Rust in the repository is run by a test (I0513, rule project.new-code-is-proven).
+    # An exemption is a row of xtask/coverage-exempt.toml with its reason, printed here.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: Toolchain (rust-toolchain.toml) with llvm-tools
         run: |
           rustup show active-toolchain || rustup toolchain install
@@ -108,12 +129,9 @@ jobs:
       - name: cargo-llvm-cov
         run: cargo install cargo-llvm-cov --version 0.9.1 --locked
       - name: Measure the workspace
-        run: cargo llvm-cov --workspace --locked --lcov --output-path target/changed.lcov
-      - name: Every changed line ran
-        env:
-          # A pull request against its base; the trunk against the commit before the merge.
-          BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || 'HEAD^1' }}
-        run: cargo xtask covered target/changed.lcov "$BASE"
+        run: cargo llvm-cov --workspace --locked --lcov --output-path target/lines.lcov
+      - name: Every line ran
+        run: cargo xtask covered target/lines.lcov
 
   msrv:
     runs-on: ubuntu-latest

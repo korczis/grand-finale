@@ -153,6 +153,14 @@ mod tests {
     use serde_json::json;
 
     #[test]
+    fn every_character_with_an_escape_of_its_own_uses_it() {
+        assert_eq!(
+            to_canonical(&json!("\\\u{8}\u{c}\r\t")).unwrap(),
+            r#""\\\b\f\r\t""#
+        );
+    }
+
+    #[test]
     fn sorts_keys_and_escapes() {
         let v = json!({"b": 1, "a": [true, null, "x\"\n\u{1}"], "c": {"z": -2, "y": "é"}});
         assert_eq!(

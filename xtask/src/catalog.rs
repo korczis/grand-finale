@@ -984,7 +984,87 @@ mod photos {
 
 #[cfg(test)]
 mod tests {
+    use super::super::refusals::refused;
     use super::*;
+
+    /// The catalogue's own checks, each on the flaw it is there for.
+    #[test]
+    fn a_flaw_of_the_catalogue_is_refused() {
+        refused(&[("registry/catalog: no kind is declared", |r| {
+            r.catalog.kinds.clear()
+        })]);
+        refused(&[("': covers names no kind 'nothing'", |r| {
+            r.catalog.kinds[0].kind.covers = vec!["nothing".into()]
+        })]);
+        refused(&[
+            (": the key is taken", |r| {
+                r.catalog.kinds[1].kind.key = "rules".into()
+            }),
+            ("(en) is taken", |r| {
+                r.catalog.kinds[1].kind.en.slug = r.catalog.kinds[0].kind.en.slug.clone()
+            }),
+            (": cs description is 5 characters\n", |r| {
+                r.catalog.kinds[1].kind.cs.description = "short".into()
+            }),
+            (": en name, singular or lead is empty", |r| {
+                r.catalog.kinds[1].kind.en.lead.clear()
+            }),
+            (": icon must be an SVG path starting with M", |r| {
+                r.catalog.kinds[1].kind.icon = "<svg>".into()
+            }),
+            ("' has no person in xtask/src/portrait.rs", |r| {
+                r.catalog.kinds[1].kind.portraits = true
+            }),
+            (": no entries", |r| {
+                r.catalog.kinds.last_mut().unwrap().entry.clear()
+            }),
+            ("': covers trace, but no entry explains '", |r| {
+                r.catalog.kinds.last_mut().unwrap().kind.covers = vec!["trace".into()]
+            }),
+        ]);
+    }
+
+    #[test]
+    fn a_flaw_of_a_catalogue_entry_is_refused() {
+        refused(&[
+            (": duplicate id", |r| {
+                let of = &mut r.catalog.kinds[0].entry;
+                of[1].id = of[0].id.clone()
+            }),
+            (": slug '' (cs) is invalid or taken", |r| {
+                r.catalog.kinds[0].entry[1].slug_cs.clear()
+            }),
+            (": cs description is 5 characters, want", |r| {
+                r.catalog.kinds[0].entry[1].cs.description = "short".into()
+            }),
+            (": en title is 66 characters, want at most", |r| {
+                r.catalog.kinds[0].entry[1].en.title = "x".repeat(TITLE_MAX + 1)
+            }),
+            (": en title, lead or body is empty", |r| {
+                r.catalog.kinds[0].entry[1].en.body.clear()
+            }),
+            (": cs needs at least", |r| {
+                r.catalog.kinds[0].entry[1].cs.motives.clear()
+            }),
+            (": cs has an empty list item", |r| {
+                r.catalog.kinds[0].entry[1].cs.consequences[0].clear()
+            }),
+            (": cs and en differ in shape", |_| ()),
+            (": links.rules is empty", |r| {
+                let links = &mut r.catalog.kinds[0].entry[1].links;
+                links.insert("rules".into(), vec![]);
+            }),
+            (": links.features names 'nothing' twice", |r| {
+                let links = &mut r.catalog.kinds[0].entry[1].links;
+                links.insert("features".into(), vec!["nothing".into(); 2]);
+            }),
+            ("names 'nothing', which does not resolve", |_| ()),
+            (": links.planets: no such kind", |r| {
+                let links = &mut r.catalog.kinds[0].entry[1].links;
+                links.insert("planets".into(), vec!["mars".into()]);
+            }),
+        ]);
+    }
 
     fn kind(key: &str) -> KindDef {
         let t = |slug: &str| KindText {
@@ -1255,5 +1335,33 @@ variant = [
         assert_eq!(hits.len(), 1);
         assert_eq!(hits[0]["n"], 1);
         assert!(moments(&run, |r| r == "plan.invalid").is_empty());
+    }
+
+    /// An entry whose rules no run records has nothing to play.
+    #[test]
+    fn an_entry_no_situation_shows_is_refused() {
+        let root = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/.."));
+        let mut reg = Registry::load(root).unwrap();
+        let e = &mut reg.catalog.kinds[0].entry[0];
+        e.links.clear();
+        e.links
+            .insert("trace".into(), vec!["never.recorded".into()]);
+        let mut ctx = Ctx {
+            reg: &reg,
+            root,
+            sims: BTreeMap::new(),
+            problems: vec![],
+            paths: BTreeMap::new(),
+        };
+        assert!(situations(&mut ctx, &reg.catalog.kinds[0].entry[0], "en").is_empty());
+        assert!(ctx.problems[0].contains("no situation records any of its trace rules"));
+    }
+
+    #[test]
+    fn a_kind_that_covers_another_names_what_it_leaves_out() {
+        refused(&[("but no entry explains", |r| {
+            let other = r.catalog.kinds[1].kind.key.clone();
+            r.catalog.kinds[0].kind.covers = vec![other]
+        })]);
     }
 }

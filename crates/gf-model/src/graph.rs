@@ -324,6 +324,35 @@ mod tests {
         assert!(action["source"].as_str().unwrap().contains("#/nodes/"));
     }
 
+    /// A message counts whom it reaches, and a count of friends nobody asked is of none.
+    #[test]
+    fn a_message_counts_its_recipients_and_a_lost_attestation_counts_nobody() {
+        let mut plan = reference();
+        let ui = |k: &str| match k {
+            "graph_sub_action" => "{recipients}".to_string(),
+            "graph_sub_quorum" | "graph_sub_quorum_policy" => "{threshold}/{n}".to_string(),
+            other => other.to_string(),
+        };
+        for n in &mut plan.nodes {
+            match &mut n.spec {
+                NodeSpec::Action { effect, .. } => {
+                    *effect = Effect::SimulatedNotify {
+                        recipients: vec!["rcpt.editor".into()],
+                        message: "x".into(),
+                    }
+                }
+                NodeSpec::Quorum { attestation, .. } => *attestation = "review".into(),
+                _ => {}
+            }
+        }
+        let line = |kind: &str| {
+            let n = plan.nodes.iter().find(|n| n.spec.kind() == kind).unwrap();
+            sub(&n.spec, &plan, &ui)
+        };
+        assert!(line("action").starts_with('1'), "{}", line("action"));
+        assert_eq!(line("quorum"), "2/0");
+    }
+
     /// A public effect names no recipients, so the drawing says who gets it instead of "0".
     #[test]
     fn a_public_effect_says_it_is_public_and_a_notice_counts_its_recipients() {
@@ -401,11 +430,8 @@ mod tests {
         assert_eq!(sub(&cs, "schedule"), "jednou za 14 dní");
         assert_eq!(sub(&en, "schedule"), "once every 14 days");
         assert_eq!(sub(&cs, "window"), "7 dní na odpověď");
-        assert!(
-            sub(&cs, "challenge").starts_with("na "),
-            "{}",
-            sub(&cs, "challenge")
-        );
+        let challenge = sub(&cs, "challenge");
+        assert!(challenge.starts_with("na "), "{challenge}");
         for g in [&cs, &en] {
             for n in g["nodes"].as_array().unwrap() {
                 let s = n["sub"].as_str().unwrap();
@@ -476,11 +502,8 @@ mod tests {
                 .filter(|w| !w.is_empty())
                 .collect();
             for pair in words.windows(2) {
-                assert!(
-                    !(pair[0] == "k" && ["různých", "distinct"].contains(&pair[1])),
-                    "{file}: `k {}` reads as a broken template",
-                    pair[1]
-                );
+                let broken = pair[0] == "k" && ["různých", "distinct"].contains(&pair[1]);
+                assert!(!broken, "{file}: `{pair:?}` reads as a broken template");
             }
         }
     }

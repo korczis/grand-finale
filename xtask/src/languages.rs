@@ -129,4 +129,22 @@ mod tests {
         }
         assert!(judge(".ai/repo/x.yaml", Some("python3 check.py")).is_empty());
     }
+
+    #[test]
+    fn a_tracked_python_file_is_refused_by_name() {
+        let root = std::env::temp_dir().join(format!("gf-languages-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("tool.py"), "pass\n").unwrap();
+        for args in [&["init", "-q"][..], &["add", "tool.py"][..]] {
+            let git = std::process::Command::new("git")
+                .args(args)
+                .current_dir(&root)
+                .status();
+            assert!(git.unwrap().success());
+        }
+        let e = check(&root).unwrap_err();
+        assert!(e.ends_with("\n  tool.py: a Python file"), "{e}");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 }

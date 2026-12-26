@@ -59,3 +59,61 @@ impl Out {
         Ok(())
     }
 }
+
+/// A root of a test's own: the repository, with the folder `own` copied so that it can be broken.
+/// Everything else is a link to the real one, so a test only reads it.
+#[cfg(test)]
+pub fn broken(name: &str, own: &str) -> std::path::PathBuf {
+    fn copy(from: &Path, to: &Path) {
+        std::fs::create_dir_all(to).unwrap();
+        for e in std::fs::read_dir(from).unwrap().flatten() {
+            let (from, to) = (e.path(), to.join(e.file_name()));
+            if from.is_dir() {
+                copy(&from, &to);
+            } else {
+                std::fs::copy(from, to).unwrap();
+            }
+        }
+    }
+    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let root = std::env::temp_dir().join(format!("gf-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(&root).unwrap();
+    for e in std::fs::read_dir(repository).unwrap().flatten() {
+        if e.file_name() == own {
+            copy(&e.path(), &root.join(own));
+        } else {
+            std::os::unix::fs::symlink(e.path(), root.join(e.file_name())).unwrap();
+        }
+    }
+    root
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_check_writes_and_removes_nothing_and_says_what_it_would() {
+        let root = std::env::temp_dir().join(format!("gf-out-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let mut out = Out::new(false);
+        out.write(&root, "a/b.txt", "one").unwrap();
+        out.write(&root, "a/b.txt", "one").unwrap();
+        assert_eq!(out.written, 1, "the same text is not written again");
+        let mut check = Out::new(true);
+        check.write(&root, "a/b.txt", "one").unwrap();
+        check.write(&root, "a/b.txt", "two").unwrap();
+        check.remove(&root, "a/b.txt").unwrap();
+        assert_eq!(check.stale, ["a/b.txt", "a/b.txt (no longer generated)"]);
+        let read = || std::fs::read_to_string(root.join("a/b.txt"));
+        assert_eq!(read().unwrap(), "one");
+        out.remove(&root, "a/b.txt").unwrap();
+        assert!(read().is_err());
+        assert!(out
+            .remove(&root, "a/b.txt")
+            .unwrap_err()
+            .starts_with("a/b.txt: "));
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+}

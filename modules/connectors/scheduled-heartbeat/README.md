@@ -40,6 +40,6 @@ Each case runs in `cargo test -p gf-connect --test modules`.
 |---|---|
 | [config.toml](config.toml) | The configuration of "Scheduled heartbeat": its settings, what its rules may refuse beyond the shared list, and the cases its rules are tested with. |
 | [module.toml](module.toml) | Scheduled heartbeat: what this connector is, does and needs, in both languages. |
-| [rules.rhai](rules.rhai) | A source is matched letter by letter with the name each heartbeat carries. |
+| [rules.rhai](rules.rhai) | A source is matched letter by letter with the name each heartbeat carries, so a name that could never match is refused here, where the person can still see it. |
 
 <!-- readme-index:end -->

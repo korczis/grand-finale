@@ -253,6 +253,11 @@ fn no_alert_claims_delivery_without_evidence() {
     assert_eq!(check_alert(&s, &a).unwrap_err().code, "alert_receipt");
     a.receipts[0].state = DeliveryState::Simulated;
     assert_eq!(check_alert(&s, &a).unwrap_err().code, "alert_receipt");
+    // a recorded failure stands, and the alert says it failed
+    a.receipts[0].state = DeliveryState::Failed;
+    a.receipts[0].record = Some("outbox/000002".into());
+    check_alert(&s, &a).unwrap();
+    assert!(a.render().ends_with("Delivery: failed"));
 }
 
 #[test]

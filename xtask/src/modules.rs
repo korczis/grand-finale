@@ -7,6 +7,7 @@
 //! this writes `crates/gf-connect/src/generated.rs`, so the engine, the command line, the browser
 //! and the form on a connector's page read one source.
 
+use crate::rule_proofs;
 use crate::site::Connector;
 use crate::util::Out;
 use serde::Deserialize;
@@ -78,11 +79,10 @@ pub struct Refusal {
 pub struct Case {
     pub name: String,
     pub refused: Vec<String>,
-    /// Read by the crate's own test, which runs the case.
-    #[serde(default, rename = "channels")]
-    pub _channels: Vec<String>,
-    #[serde(default, rename = "recipients")]
-    pub _recipients: BTreeMap<String, String>,
+    #[serde(default)]
+    pub channels: Vec<String>,
+    #[serde(default)]
+    pub recipients: BTreeMap<String, String>,
     pub settings: BTreeMap<String, String>,
 }
 
@@ -309,7 +309,9 @@ pub fn rust(m: &Modules) -> String {
 }
 
 pub fn write(root: &Path, out: &mut Out) -> Result<(), String> {
-    out.write(root, GENERATED, &rust(&load(root)?))
+    let m = load(root)?;
+    out.write(root, rule_proofs::LEAN, &rule_proofs::lean(&m))?;
+    out.write(root, GENERATED, &rust(&m))
 }
 
 /// The README of a connector's folder: what it is, its settings, what its rules refuse and the

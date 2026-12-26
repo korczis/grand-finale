@@ -15,7 +15,7 @@ use gf_model::canonical::sha256_tagged;
 use gf_model::crypto::{response_code, sign_statement, test_signing_key};
 use gf_model::proofs;
 use gf_model::time::{format_instant, parse_instant, parse_span, Instant};
-use gf_model::validate::{validate, Report};
+use gf_model::validate::validate;
 use gf_model::*;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -209,11 +209,12 @@ pub fn parse_scenario(text: &str) -> Result<Scenario, String> {
     Ok(s)
 }
 
-fn first_of(plan: &Plan) -> Option<Instant> {
-    match &plan.schedule()?.spec {
+/// When the plan's first cycle opens; nothing for a plan without a schedule that can be read.
+pub fn first_of(plan: &Plan) -> Option<Instant> {
+    plan.nodes.iter().find_map(|n| match &n.spec {
         NodeSpec::Schedule { first, .. } => parse_instant(first).ok(),
         _ => None,
-    }
+    })
 }
 
 /// Run a scenario to its `until` and check its expectation.
@@ -232,14 +233,11 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
     let mut unmaterialized: BTreeMap<usize, String> = BTreeMap::new();
     let mut log;
     let mut trace;
-    let mut iterations = 0;
+    // Each turn plays an event, answers a round or splits a report. There are finitely many of
+    // each, so the loop ends on its own and plays the scenario whole.
     loop {
-        iterations += 1;
         log = to_log(&mut pending);
         trace = evaluate_with(plan, &report, &log, until);
-        if iterations > 400 {
-            break;
-        }
         if at_window_ends(&trace, &mut pending) {
             continue;
         }
@@ -270,14 +268,10 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                 _ => None,
             })
             .min_by_key(|(c, _)| *c);
-        let mut progressed = false;
-        for c in cycles
-            .into_iter()
-            .filter(|c| next_round.as_ref().is_none_or(|(rc, _)| c <= rc))
-        {
-            if progressed {
-                break;
-            }
+        let due = |c: &u32| next_round.as_ref().is_none_or(|(rc, _)| c <= rc);
+        // The first cycle with anything to play; the trace is read again before the next one.
+        let progressed = cycles.into_iter().filter(due).any(|c| {
+            let mut progressed = false;
             for (i, e) in scenario.events.iter().enumerate() {
                 if e.cycle != c || done_events.contains(&i) {
                     continue;
@@ -307,7 +301,8 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
                     }
                 }
             }
-        }
+            progressed
+        });
         if progressed {
             continue;
         }
@@ -325,13 +320,11 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
             )) => {
                 done_rounds.insert((cycle, action.clone(), round));
                 let opened_at = parse_instant(&opened_at).unwrap_or(0);
-                let coordinators = match plan.node(&action).map(|n| &n.spec) {
-                    Some(NodeSpec::Action { coordination, .. }) => {
-                        coordination.coordinators.clone()
-                    }
-                    _ => vec![],
+                let node = plan.node(&action).map(|n| &n.spec);
+                let Some(NodeSpec::Action { coordination, .. }) = node else {
+                    unreachable!("only an action opens a round")
                 };
-                for (j, c) in coordinators.iter().enumerate() {
+                for (j, c) in coordination.coordinators.iter().enumerate() {
                     let b = scenario.coordinators.get(c).cloned().unwrap_or_default();
                     if b.offline_rounds.contains(&round) {
                         continue;
@@ -660,10 +653,10 @@ fn materialize(
         }
         Act::Cancel { of_cycle, tamper } => {
             let cycle = of_cycle.unwrap_or(e.cycle);
-            let signer = if tamper.as_deref() == Some("wrong_key") {
-                "key.attacker".to_string()
-            } else {
-                principal.clone()
+            let signer = match tamper.as_deref() {
+                None => principal.clone(),
+                Some("wrong_key") => "key.attacker".to_string(),
+                Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
             };
             let st = cancel_statement(digest, cycle);
             Evidence::Cancel {
@@ -723,9 +716,4 @@ pub fn check(x: &Expect, trace: &Trace) -> Vec<String> {
         }
     }
     f
-}
-
-/// Validate and return the report alongside (convenience for callers holding text).
-pub fn report(plan: &Plan) -> Report {
-    validate(plan)
 }
