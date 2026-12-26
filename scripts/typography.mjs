@@ -20,6 +20,11 @@ export const CONFIG = 'registry/typography.json';
 export const OUT = 'site/styles/typography.gen.css';
 const KEYS = ['baseFontSize', 'baseLineHeight', 'scaleRatio', 'headerWeight', 'bodyWeight', 'steps', 'print', 'prose'];
 
+/** Planted: no test calls it, so the coverage gate must refuse it (I0513). */
+export function planted(n) {
+  return n + 1;
+}
+
 export function load(text) {
   const c = JSON.parse(text);
   for (const k of Object.keys(c)) {

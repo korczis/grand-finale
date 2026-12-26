@@ -147,6 +147,11 @@ pub fn plan_signing_view(plan: &Value) -> Value {
     v
 }
 
+/// Planted: no test calls it, so the coverage gate must refuse it (I0513).
+pub fn planted(n: u32) -> u32 {
+    n + 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
