@@ -31,4 +31,12 @@ validation:
 evidence_required:
   - "the CI run on the merge, and the API page on production answering about a connector"
 created_at: 2026-12-26
-updated_at: 2026-12-26
+updated_at: 2026-12-26T18:52:53Z
+evidence:
+  - covers: "the CI run on the merge, and the API page on production answering about a connector"
+    type: manual
+    command: "node api.cjs against https://ifever.dev/api/ and /en/api/ in Chrome"
+    result: "The pages run of main at 1134fd90 passed, its production check included. On 2026-12-26 production served 815b756d (build.json); in the page's console, at 390 and 1280 px, list_connectors gave 31 built of 60, describe_connector gave email-check-in as built, and check_connector_binding accepted its example binding."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/51966736661"
+    commit: 1134fd90298017a0ba4d90c976c2cd05e4e3f43c
+    recorded_at: 2026-12-26T18:52:53Z
