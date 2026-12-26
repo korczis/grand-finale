@@ -1,13 +1,17 @@
 # Evidence and Trust: log ingestion, statement binding, signatures, and what is refused
 
 The engine decides only on evidence in an append-only log, and it is strict about what counts.
-Silence alone never confirms anything, and noise never releases anything. This page is written
+Silence alone never confirms anything, and noise never releases anything. Two choices carry the rest:
+the order of the log is the host's order of receipt, not the senders' clocks, which are not
+comparable without synchronisation ([Lamport, 1978](#ref-lamport-1978)); and every statement of a person or a node is signed over the exact question it answers, so it cannot be
+moved to another one. This page is written
 from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
 `crates/gf-engine/src/eval.rs`; the evaluator's own documentation points here.
 
 > **Source.** The decision is [ADR 0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md).
-> In this release every log entry comes from the simulator (`source: simulator`) and is signed with
-> the published test keys.
+> In this release an entry comes from the simulator (`source: simulator`), signed with the published
+> test keys, or from the own-keys page (`source: browser`), signed with keys the browser made. The
+> evaluator does not read `source`.
 > The reader's version: [Threat model and privacy](https://ifever.dev/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
@@ -57,6 +61,7 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
 | `attestation` | `friend`, `cycle`, `nonce`, `observation`, `basis_digest`, `expires_at`, `signature` | A friend's `contact` can close the cycle as confirmed. |
 | `ack` | `coordinator`, `cycle`, `action`, `round`, `evidence_position`, `deadline`, `vote`, `signature` | No; it is node agreement for an action. |
 | `cancel` | `cycle`, `signature` | No; it stands the cycle down. |
+| `sos` | `cycle`, `signature` | No; it takes the window's `sos` edge, which can lead only to a safety notice. |
 | `malformed` | `reason` | Never: recorded, never interpreted (`evidence.rejected.malformed`). |
 
 ## Statements and binding
@@ -68,12 +73,14 @@ challenge.
 | Tag | Signed by | Binds |
 |---|---|---|
 | `gf.plan/v1` | principal | plan id, revision, digest |
-| `gf.confirm/v1` | principal (or a code derived from it) | plan id, plan digest, cycle, purpose, nonce, channel, verifier, expiry |
+| `gf.confirm/v1` | principal, or the response key the channel names (or a code derived from the statement) | plan id, plan digest, cycle, purpose, nonce, channel, verifier, expiry |
 | `gf.attest/v1` | friend | plan digest, cycle, nonce, friend, observation, basis digest, expiry |
 | `gf.ack/v1` | coordinator | plan digest, cycle, action, round, evidence position, deadline, coordinator, vote |
 | `gf.cancel/v1` | principal | plan digest, cycle |
+| `gf.sos/v1` | principal | plan digest, cycle |
 
-Signatures are Ed25519 (`ed25519-dalek`, RFC 8032) with strict verification. Signature failures
+Except for an answer made with a response key, signatures are Ed25519 (`ed25519-dalek`; [RFC 8032](#ref-rfc-8032), [Bernstein et al., 2012](#ref-bernstein-2012)) with strict verification, digests are
+SHA-256 ([RFC 6234](#ref-rfc-6234)), and the signed bytes are a canonical form of JSON after [RFC 8785](#ref-rfc-8785). Signature failures
 appear as `evidence.rejected.signature_mismatch`, `.bad_signature_encoding`, `.bad_public_key`
 or `.not_canonical`. A stand-down that does not verify is named this way whenever it
 arrives, because its sender could otherwise believe that it worked.
@@ -84,13 +91,14 @@ A `response` counts only when all of these hold, checked in this order (the reje
 brackets):
 
 1. its channel was challenged in this cycle (`evidence.rejected.channel_not_challenged`);
-2. the verifier is the principal (`evidence.rejected.not_principal`);
+2. the verifier is the one the channel names, or the principal's own when it names none (`evidence.rejected.not_principal`);
 3. it names this cycle (`evidence.rejected.wrong_cycle`);
 4. it carries this challenge's nonce (`evidence.rejected.wrong_nonce`);
 5. it names the challenge's purpose (`evidence.rejected.wrong_purpose`);
 6. its expiry is the window's end (`evidence.rejected.wrong_expiry`);
 7. its proof verifies: the code on a code channel (`evidence.rejected.bad_code`) or the
-   principal's signature on a signature channel.
+   principal's signature on a signature channel, or the passkey, EIP-191 or signed-commit proof the
+   channel asks for.
 
 The window needs `required_confirmations` confirmations on **distinct** channels; a second
 response on the same channel counts once (`evidence.counted_once`).
@@ -181,6 +189,30 @@ Fixture scenarios, each with an expectation the CI checks: `timely-confirmation`
 `event_order_in_the_input_does_not_change_decisions`,
 `non_monotonic_and_misnumbered_entries_are_refused`, `cancellation_versus_decision_ordering`,
 and the property test `no_release_without_the_full_path` over random noise.
+
+## Limits
+
+- **The host is trusted for order and time.** Whoever writes the log can delay an entry or leave it
+  out. The engine sees neither.
+- **Health reports are not signed.** Whoever can write to the log can declare a channel healthy, and so
+  turn an outage into verified silence.
+- **A code is not an identity.** On e-mail and SMS it proves that somebody read the challenge.
+- **Independence is not checked.** The quorum counts distinct keys. Two keys of one person, or two
+  friends who asked the same third person, count as two.
+- **Keys do not expire and cannot be revoked** in the engine (the recorded gap of INV-006 in
+  `formal/invariants.toml`).
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-bernstein-2012"></a>**Bernstein et al., 2012.** D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. *High-speed high-security signatures*. Journal of Cryptographic Engineering 2(2), 77-89, 2012. <https://doi.org/10.1007/s13389-012-0027-1>
+- <a id="ref-lamport-1978"></a>**Lamport, 1978.** L. Lamport. *Time, clocks, and the ordering of events in a distributed system*. Communications of the ACM 21(7), 558-565, 1978. <https://doi.org/10.1145/359545.359563>
+- <a id="ref-rfc-6234"></a>**RFC 6234.** D. Eastlake 3rd, T. Hansen. *US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)*. RFC 6234, IETF, 2011. <https://www.rfc-editor.org/rfc/rfc6234>
+- <a id="ref-rfc-8032"></a>**RFC 8032.** S. Josefsson, I. Liusvaara. *Edwards-Curve Digital Signature Algorithm (EdDSA)*. RFC 8032, IRTF, 2017. <https://www.rfc-editor.org/rfc/rfc8032>
+- <a id="ref-rfc-8785"></a>**RFC 8785.** A. Rundgren, B. Jordan, S. Erdtman. *JSON Canonicalization Scheme (JCS)*. RFC 8785, 2020. <https://www.rfc-editor.org/rfc/rfc8785>
+
+<!-- gf:references:end -->
 
 ## Related
 

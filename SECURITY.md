@@ -13,17 +13,16 @@ We take reports seriously even though no real effect is possible today.
 
 This is a pre-release. Everything Grand Finale does is **simulated**:
 
-- Every channel (e-mail, SMS, Git, social, chain) is a simulated carrier fed by synthetic data.
-- The only action sink writes simulated effects (`effect.simulated_release`,
-  `effect.simulated_notify`) to a local outbox; nothing leaves the process.
+- Every channel (e-mail, SMS, Git, social, chain, the plan's own page) is a simulated carrier fed by synthetic data.
+- The only action sink writes simulated effects (a release, a notification, a publication or a safety
+  notice) to a local outbox; nothing leaves the process.
 - Every real adapter is registered as **inert**: it declares what it would need and refuses to
   be constructed.
 - Fixtures and the simulator sign with **public test keys**, derived from a published seed on
   purpose. They are valid against no service; finding them is not a vulnerability.
 
-The engine, simulator, CLI and WASM build are on the branch `feat/engine-simulator`
-([pull request #1](https://github.com/korczis/grand-finale/pull/1)) and not yet merged; `main`
-holds the documentation site and the repository tooling. Reports against either are welcome.
+The engine, the simulator, the command line, the WASM build and the site are all on `main`. Reports
+against any of them are welcome.
 
 Do not use Grand Finale to protect a real person, real evidence or real credentials. No
 security audit has been carried out, and nothing here claims that the system cannot be bypassed,
@@ -36,9 +35,10 @@ Examples of what we want to hear about:
 - **A path to a real effect.** Anything that lets the engine, the CLI, the WASM build or an
   adapter send, publish, transfer or delete something outside the process, or construct an
   adapter registered as inert.
-- **A bypass of the decision semantics.** An `action` reached without a `window` that ended
-  `elapsed` and a `quorum` that was `met`, or through an `unknown` outcome (invariants S1 and
-  R1); a quorum met by fewer distinct friends or keys than the plan requires; coordinator
+- **A bypass of the decision semantics.** A release, a notification or a publication reached
+  without a `window` that ended `elapsed` and a `quorum` that was `met`, or through an `unknown` or
+  `sos` outcome (invariants S1 and R1). A safety notice needs no quorum by design; one reached
+  through `unknown`, or without the window outcome its reason names, is a bypass (S1a and R1a); a quorum met by fewer distinct friends or keys than the plan requires; coordinator
   acknowledgments that do not match the plan digest, cycle, action, round, evidence position
   and deadline; an effect that survives a signed stand-down received before its hold ends.
 - **A bypass of authorization.** A plan revision that runs without a valid signature of the

@@ -43,7 +43,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | [One-Plan-in-Browser-and-CLI.md](One-Plan-in-Browser-and-CLI.md) | One Plan in the Browser and on the Command Line: change it, simulate it, export it, replay it |
 | [Plan-Schema.md](Plan-Schema.md) | Plan Schema: the fields of grand-finale.plan/v1, their bounds and the validator's codes |
 | [Rhai-Policy-Sandbox.md](Rhai-Policy-Sandbox.md) | Rhai Policy Sandbox: where policies are called, the ctx they get, the limits, and the bounds the host enforces |
-| [Roadmap.md](Roadmap.md) | Roadmap: the milestones and issues on record, their dependencies, and what is open |
+| [Roadmap.md](Roadmap.md) | Roadmap: what is planned, where its state is recorded, and what is only designed |
 | [Testing-and-Reproduction.md](Testing-and-Reproduction.md) | Testing and Reproduction: the gates, the fixtures, and how to reproduce any trace |
 | [Threat-Model.md](Threat-Model.md) | Threat Model: each threat with the engine's answer, its rule id and its test, and the known limits |
 | [WASM-and-Browser-Editor.md](WASM-and-Browser-Editor.md) | WASM and Browser Editor: the gf_call ABI, the editor component that drives it, and their tests |

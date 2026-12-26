@@ -8,31 +8,46 @@ The reader's version: [Architecture overview](https://ifever.dev/en/architecture
 
 ## Decisions
 
-| ADR | Decision | Record state | Capability status |
-|---|---|---|---|
-| [0001](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0001-a-module-is-a-folder-markdown-lean-rhai-wiring-front-end-and.md) | A module is a folder (Markdown, Lean, Rhai, wiring, front end, meta), discovered by convention. | proposed | proposed |
-| [0002](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md) | Grand Finale is a safeguard for when a person cannot act, not a dead man's switch. | proposed | — |
-| [0003](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md) | The content atlas is a typed bilingual registry projected into Zola. | proposed | implemented |
-| [0004](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md) | The public site sells the product to the customer; the technology lives behind the engineers' door. | proposed | implemented |
-| [0005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md) | Rhai for changeable policy, pinned by the plan digest; native dynamic libraries are never loaded. | accepted | implemented |
-| [0006](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md) | One plan model, GF-CJ1 canonical digest without layout, authorized revisions, S1 and R1. | accepted | implemented; reauthorization rules for riskier changes proposed |
-| [0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md) | Deliberate confirmation only, evidence binding by domain tags, host time, the stand-down. | accepted | implemented |
-| [0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md) | Unknown is not silence; node agreement rounds bound to the evidence position; partitions. | accepted for the simulation; the production protocol is a design | simulated; network protocol proposed |
-| [0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md) | Per-recipient encryption, threshold release of the content key, no operator with a publishing credential. | proposed | proposed |
-| [0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md) | What is reused from AlgoGlyph, Majordomus and Prismatic, at which revision and licence. | accepted | see [[Ecosystem Dependencies]] |
-| [0016](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0016-a-health-report-vouches-only-for-the-past.md) | A health report counts only up to its receive time; a window that ended waits up to an hour for true reports. | accepted | simulated |
-| [0017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0017-a-late-outage-report-withdraws-the-silence.md) | An outage reported after the window decided takes the channel away; with too few left the cycle pauses before any effect. | accepted | simulated |
+<!-- gf:adrs:begin: written by cargo xtask gen -->
 
-"Record state" quotes the record's own field (accepted, proposed). "Capability status" uses the five
-labels of `project.honest-status` for what the decision describes.
+| ADR | Decision | Record state |
+|---|---|---|
+| [0001](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0001-a-module-is-a-folder-markdown-lean-rhai-wiring-front-end-and.md) | A module is a folder: Markdown, Lean, Rhai, wiring, front end and meta, discovered by convention | proposed |
+| [0002](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md) | Grand Finale is a safeguard for when a person cannot act, not a dead man's switch | proposed |
+| [0003](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md) | The content atlas is a typed bilingual registry projected into Zola | proposed |
+| [0004](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md) | The public site sells the product to the customer; the technology lives behind the engineers' door | proposed |
+| [0005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md) | Rhai for changeable policy, no native dynamic libraries | accepted |
+| [0006](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md) | One plan model, canonical digest and authorized revisions | accepted |
+| [0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md) | Evidence binding, deliberate confirmation and the stand-down | accepted |
+| [0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md) | Unknown is not silence; coordination rounds and partitions | accepted |
+| [0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md) | Threshold custody of release material | proposed |
+| [0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md) | Ecosystem integration: AlgoGlyph, Majordomus, Prismatic | accepted |
+| [0011](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0011-ghost-mesh-no-central-authority.md) | Ghost Mesh: Grand Finale without a server or a central authority | proposed |
+| [0012](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0012-graph-island-svelte-flow-and-elk.md) | Node graphs are Cytoscape.js laid out by ELK, projected from the plan, in the existing component layer | accepted |
+| [0013](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0013-productization-maintainers-first-shadow-mode.md) | Productization: maintainers and founders first, one real path in shadow mode, open core | proposed |
+| [0014](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0014-owner-design-principles-mapped.md) | The owner's succession design principles, mapped onto the invariants | proposed |
+| [0015](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0015-safety-sessions-and-geofencing.md) | Safety Sessions and geofencing: time-bounded monitoring that never reads silence or a lost fix as an incident | proposed |
+| [0016](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0016-a-health-report-vouches-only-for-the-past.md) | A health report vouches only for the time before it was received | accepted |
+| [0017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0017-a-late-outage-report-withdraws-the-silence.md) | A late report of an outage withdraws the silence it disproves | accepted |
+| [0018](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0018-one-contract-for-every-connector.md) | Every connector runs through one versioned contract, one registry and one guard | accepted |
+| [0019](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md) | Defensive scenarios: plan semantics 2 with duress replies, pinned content, guarded stand-downs, revocation and delivery states | proposed |
+| [0020](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0020-a-response-proves-itself-with-the-persons-own-key.md) | A response proves itself with a key the person already uses | proposed |
+| [0024](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0024-an-outside-document-is-never-evidence.md) | An outside document is never evidence | accepted |
+| [0025](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0025-one-capability-registry.md) | One capability registry, composed by module, every surface derived from it | proposed |
+| [0026](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0026-a-connector-is-a-folder.md) | A connector is a folder: its text, settings, rules and form come from one place | accepted |
+
+<!-- gf:adrs:end -->
+
+"Record state" is the record's own field. It says whether the decision was accepted, not whether it is
+built: a proposed record may describe code that runs, and an accepted one a design. What is built is
+on [[Home]] and in each page's status table.
 
 ## The rules the decisions serve
 
-The project rules under
+Every project rule is a file under
 [`.ai/repo/rules/project/`](https://github.com/korczis/grand-finale/tree/main/.ai/repo/rules/project)
-bind every change: `silence-is-not-death`, `honest-status`, `publication-safety`,
-`one-engine-for-simulation`, `bilingual-parity`, `content-is-a-typed-graph`,
-`stories-are-fictional-and-dignified`, `every-folder-has-a-readme`, `visual-stack`. The site
+and binds every change. Those most of these decisions serve are `silence-is-not-death`,
+`honest-status`, `publication-safety` and `one-engine-for-simulation`. The site
 explains the engine's own rules at <https://ifever.dev/en/rules/>.
 
 ## Which page covers which decision
@@ -47,4 +62,8 @@ explains the engine's own rules at <https://ifever.dev/en/rules/>.
 | 0010 | [[Ecosystem Dependencies]] |
 | 0016 | [[Evidence and Trust]], [[Cycle Evaluation]] |
 | 0017 | [[Evidence and Trust]], [[Actions and Recovery]] |
-| 0001 to 0004 | [[Roadmap]] |
+| 0012 | [[WASM and Browser Editor]] |
+| 0015 | [[Plan Schema]] (S1a), [[Actions and Recovery]] |
+| 0018, 0024, 0026 | [[Adapter Authoring]] |
+| 0020 | [[Plan Schema]], [[Evidence and Trust]] |
+| 0025 | [[API and Tools]] |

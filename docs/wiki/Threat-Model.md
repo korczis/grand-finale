@@ -3,7 +3,8 @@
 This page lists, for each threat the engine addresses, the mechanism, the rule id it leaves in
 the trace and the fixture or test that proves it, then the limits nothing in the code addresses.
 **Nothing here is deployed:** every carrier is simulated, every document is synthetic, and the
-defences below are proven in simulation and tests only.
+defences below are proven in simulation and tests only. The mechanism, not its secrecy, carries the
+defence: the design is open, as [Saltzer and Schroeder, 1975](#ref-saltzer-1975) ask.
 
 > **Source.** `crates/gf-model`, `crates/gf-engine`, the fixtures, and ADRs 0007 to 0009 under
 > `.ai/repo/adrs/`.
@@ -44,28 +45,33 @@ defences below are proven in simulation and tests only.
 | A partitioned or stale coordinator | Acknowledgments bind the evidence position; a mismatch fails the round | `coordination.disagreement` | `partition-recovery` |
 | Coordinators that never agree | Rounds run out and the action pauses | `coordination.pause` | `no-agreement` |
 | A tampered plan or a stale signature | The digest covers everything except layout; the runtime pauses | `plan.unauthorized` | `unauthorized_or_stale_revisions_pause` |
-| An unsafe graph | Refused by S1; caught again by R1 at runtime | `unsafe_path`, `invariant.r1` | `static_invariant_s1_refuses_unsafe_graphs`, `runtime_invariant_r1_holds_even_if_validation_is_bypassed` |
+| An unsafe graph | Refused by S1 and S1a; caught again by R1 at runtime | `unsafe_path`, `unsafe_notice_path`, `class_boundary`; `invariant.r1`, `invariant.r1a`, `invariant.class_boundary` | `static_invariant_s1_refuses_unsafe_graphs`, `runtime_invariant_r1_holds_even_if_validation_is_bypassed` |
 | A malicious or buggy policy | No host function, bounded operations and sizes, answers checked against bounds; failure is `unknown` | `rhai.` rule ids | `policies_only_propose_and_the_host_enforces_bounds` |
 | Random noise in the log | No release without the full path | none | property test `no_release_without_the_full_path` |
 
-## Known limits
+## Limits
 
 - **The operator.** Every quorum and agreement check runs inside software an operator runs. An
   operator who holds plaintext and a credential that can publish can skip them; today the logical
   quorum is advisory against the operator (ADR 0009). The proposed answer, threshold custody, is
-  not built.
+  not built. It would split the release key so that no one holder has it ([Shamir, 1979](#ref-shamir-1979)).
 - **Code channels do not authenticate.** On e-mail and SMS the confirmation code is derived from
   the challenge statement the challenge delivers. It distinguishes a deliberate reply from a
-  link fetch or activity; it does not prove who typed it. Only a signature channel proves the
-  principal's key.
+  link fetch or activity; it does not prove who typed it. A signature channel proves the
+  principal's own key, and a passkey, EIP-191 or signed-commit channel proves the response key it
+  names.
+- **Channel health is taken on trust.** A health report carries no signature. Whoever can write to the
+  log can report a dead channel as healthy.
+- **One coordinator can stop a plan.** A signed `hold` in every round pauses it. The design prefers no
+  effect to a wrong one.
 - **Test keys are public.** Fixtures and the browser sign with keys anyone can derive from
   `SHA-256("grand-finale/test-key/v1:" + verifier_id)`. They are valid against no service and
   must never protect anything real.
 - **Coercion.** A principal forced to confirm, or k friends or share holders coerced together,
   defeat the plan. Grand Finale never promises that a plan cannot be bypassed, compromised or
   coerced (rule `project.publication-safety`).
-- **Byzantine coordinators** are bounded only by a threshold above half; the validator warns at
-  half or less.
+- **Lying coordinators** (Byzantine, [Lamport et al., 1982](#ref-lamport-1982)) are bounded only by a threshold above half; the validator
+  warns at half or less.
 - **Key custody and rotation** of friends and nodes are open (ADR 0008).
 
 ## Privacy
@@ -92,8 +98,18 @@ legal ownership.
 
 ## Reporting
 
-The repository's security policy, `SECURITY.md`, is being written on a separate branch and is
-not on `main` yet; this page links it once it lands.
+What counts as a vulnerability and how to report one privately is in
+[SECURITY.md](https://github.com/korczis/grand-finale/blob/main/SECURITY.md).
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-lamport-1982"></a>**Lamport et al., 1982.** L. Lamport, R. Shostak, M. Pease. *The Byzantine generals problem*. ACM Transactions on Programming Languages and Systems 4(3), 382-401, 1982. <https://doi.org/10.1145/357172.357176>
+- <a id="ref-saltzer-1975"></a>**Saltzer and Schroeder, 1975.** J. H. Saltzer, M. D. Schroeder. *The protection of information in computer systems*. Proceedings of the IEEE 63(9), 1278-1308, 1975. <https://doi.org/10.1109/PROC.1975.9939>
+- <a id="ref-shamir-1979"></a>**Shamir, 1979.** A. Shamir. *How to share a secret*. Communications of the ACM 22(11), 612-613, 1979. <https://doi.org/10.1145/359168.359176>
+
+<!-- gf:references:end -->
 
 ## Related
 

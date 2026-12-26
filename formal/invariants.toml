@@ -149,12 +149,12 @@ id = "INV-009"
 title = "Recipient authorization"
 cs.title = "Povolení příjemce"
 theorem = "GrandFinale.inv009_recipient_authorization"
-rust_tests = []
+rust_tests = ["each_simulation_only_guard_refuses_its_mutation"]
 scenarios = []
-gap = "validate.rs refuses an undeclared recipient (unknown_recipient), but no Rust test or scenario feeds one; the scenarios only release to declared recipients."
-cs.gap = "validate.rs odmítne neohlášeného příjemce (unknown_recipient), ale žádný test v Rustu ani scénář ho nepodá; scénáře uvolňují jen ohlášeným příjemcům."
-# documented: the check is written and proved over the model; nothing runs its refusal.
-status = "documented"
+scenarios_note = "A scenario runs an authorized plan; a plan with an undeclared recipient is refused before any scenario can run it."
+# simulated: validate.rs refuses an undeclared recipient (unknown_recipient), and the test feeds it
+# one, on a synthetic plan.
+status = "simulated"
 
 [[invariant]]
 id = "INV-010"
@@ -238,8 +238,8 @@ cs.title = "Tajemství se nikdy neuvolní přes veřejný konektor bez odtajněn
 theorem = "GrandFinale.inv015_secret_needs_declassification"
 rust_tests = []
 scenarios = []
-gap = "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Its engine half, validate.rs refusing a real document (real_document, unknown_document), has no Rust test or scenario either."
-cs.gap = "Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Ani jeho část v enginu, odmítnutí skutečného dokumentu ve validate.rs (real_document, unknown_document), nemá test v Rustu ani scénář."
+gap = "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Only its engine half, validate.rs refusing a real or an undeclared document (real_document, unknown_document), is run by a Rust test (simulation_only.rs)."
+cs.gap = "Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Test v Rustu (simulation_only.rs) prověřuje jen jeho část v enginu: validate.rs odmítne skutečný nebo neohlášený dokument (real_document, unknown_document)."
 # documented: written and proved over the model only.
 status = "documented"
 

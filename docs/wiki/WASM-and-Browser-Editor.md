@@ -5,6 +5,9 @@ runs the same validator, simulator and evaluator as the CLI. The site's plan edi
 component over it: it edits node fields, validates, re-signs with the test key, saves, exports,
 imports and simulates. All decisions come from the module.
 
+WebAssembly gives the module a memory of its own and no way out but the functions its host hands it
+([Haas et al., 2017](#ref-haas-2017)). This module is handed none, so the page can ask it questions and it can ask for nothing.
+
 > **Source.** `crates/gf-wasm`; the editor is `site/static/js/gf-sim.js` with the template
 > `site/templates/gf/simulate.html`. On the site it is the `#editor` section of
 > <https://ifever.dev/en/simulate/>. The reader's version of the engine boundary:
@@ -15,10 +18,10 @@ imports and simulates. All decisions come from the module.
 
 | Part | Status |
 |---|---|
-| `gf_call` ABI v1 (`version`, `validate`, `sign_test`, `simulate`, `registry`, `test_public_key`) | implemented |
+| `gf_call` ABI v1 with every operation below | implemented |
 | Field editing, validation report, re-sign with the test key, save, reload, export, import | implemented |
 | Simulating the edited plan with a fixture scenario | simulated |
-| Drawing the graph, adding or removing nodes and edges in the browser | proposed |
+| Drawing the graph, adding and removing steps and connections, undo and redo | implemented |
 | Running one path with Ed25519 keys the browser makes (`/simulate/own-keys/`) | implemented (I0097); the release stays simulated |
 | Signing an edited plan with a key its owner keeps | proposed |
 
@@ -36,10 +39,16 @@ imports and simulates. All decisions come from the module.
 | `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
 | `{"op": "project", "plan": {...}, "words": {...}}` | the plan as the graph the editor draws, `grand-finale.graph/v1` |
 | `{"op": "describe", "plan": {...}, "words": {...}}` | the plan in plain sentences, `grand-finale.plan-in-words/v1` |
-| `{"op": "safety_simulate", "session": {...}, "scenario": {...}}` | one case of a safety session replayed: `trace`, `trace_digest`, `failures`, the same JSON as `grand-finale safety simulate --json` |
+| `{"op": "safety_simulate", "session": {...}, "scenario": {...}}` | one case of a safety session replayed: `trace`, `trace_digest`, `moments`, `failures`, the same JSON as `grand-finale safety simulate --json` |
 | `{"op": "evaluate", "plan": {...}, "log": [...], "now": "..."}` | the trace of a plan over an evidence log, as `grand-finale evaluate` gives it |
 | `{"op": "statement", "plan": {...}, "evidence"?: {...}}` | who signs this evidence (or, without it, the plan) and the exact text to sign |
-| `{"op": "registry"}` | the adapter registry |
+| `{"op": "safety_validate", "session": {...}}` | whether a safety session is valid: `ok`, `digest`, `problems` |
+| `{"op": "safety_sign_test", "session": {...}, "by": "id"}` | the session approved by `by` with its public test key |
+| `{"op": "geo_sign_test", "observation": {...}}` | a position observation signed with its observer's test key, for synthetic tracks |
+| `{"op": "geo_evaluate", "session": {...}, "entries": [...], "now": "..."}` | the trace of a session's geofences over those observations |
+| `{"op": "geo_to_geojson", "geofences": [...]}` | the geofences as a GeoJSON FeatureCollection |
+| `{"op": "geo_from_geojson", "geojson": {...}}` | `geofences` read from GeoJSON, with `problems` |
+| `{"op": "registry"}` | the node kinds, the adapter registry and the limits of a policy |
 | `{"op": "connectors"}` | every connector and where it stands in the connector contract, as `grand-finale connectors list` prints it |
 | `{"op": "connector", "id": "id-or-alias"}` | one connector's descriptor and state, as `grand-finale connectors describe` prints it |
 | `{"op": "binding_check", "plan": {...}, "binding": {...}}` | whether a binding fits its connector and this plan revision, with every reason why not (`problems`), as `grand-finale connectors check` judges it |
@@ -100,7 +109,8 @@ flowchart LR
 - **Loads on use.** The engine (`gf_wasm.wasm`) is fetched only when the editor scrolls into view.
   A failed load is reported in the editor's status line and retried on the next action.
 - **Starts from the reference plan.** The site serves the `journalist` fixture plan; a copy you
-  saved earlier wins if one exists in `localStorage` under the key `grand-finale.editor.plan/v1`.
+  saved earlier wins if one exists in `localStorage` under the key `grand-finale.editor.plan/v1`, and
+  a `?template=<scenario>` in the address wins over both.
 - **Edits node fields.** For each node the editor lists the fields that hold a string, a number
   or a list of strings, and lets you change them; a list is typed comma-separated. A field that
   names another step (a window's `challenge`, a quorum's `attestation`) is a choice of steps.
@@ -122,19 +132,21 @@ flowchart LR
 - **Exports** the plan as `<plan id>.plan.json` and **imports** a JSON file. Malformed JSON is
   reported, not loaded.
 - **Simulates** the plan with one of the site's fixture scenarios through the engine's `simulate`
-  operation. A scenario names its plan id; if your plan's id differs, the editor says so instead
-  of running it. An invalid plan is refused by the engine and the reason is shown.
+  operation. A scenario names its plan id, and the editor offers only scenarios written for the id of
+  your plan; when there is none, **Simulate** is disabled. An invalid plan is refused by the engine and the reason is shown.
 
 ## The palette
 
 The node kinds come from one list, `NODE_KINDS` in `crates/gf-model/src/plan.rs`, which the
 editor, the validator and the documentation read:
 
+<!-- gf:node-kinds:begin: written by cargo xtask gen -->
+
 | Kind | Outcomes | Terminal | What it does |
 |---|---|---|---|
 | `schedule` | `due` | no | Opens every cycle on the recurrence it declares. |
 | `challenge` | `issued`, `unknown` | no | Issues a fresh, cycle-bound challenge on the chosen channels. |
-| `window` | `confirmed`, `elapsed`, `unknown` | no | Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window. |
+| `window` | `confirmed`, `elapsed`, `unknown`, `sos` | no | Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window. |
 | `branch` | its declared routes, `unknown` | no | A Rhai policy picks one declared route; any failure is unknown. |
 | `attestation` | `contact`, `collected`, `unknown` | no | Escalates to registered friends and collects signed attestations. |
 | `quorum` | `met`, `unmet`, `unknown` | no | Counts distinct friends attesting no contact against the threshold. |
@@ -142,18 +154,37 @@ editor, the validator and the documentation read:
 | `pause` | none | yes | Stops safely until the principal authorizes a new revision. |
 | `complete` | none | yes | Closes the cycle as confirmed or missed. |
 
+<!-- gf:node-kinds:end -->
+
 ## Layout is not authority
 
 Each node may carry `ui: {x, y}` for its position on a canvas. The plan digest excludes `ui`, so
 moving a node never invalidates the principal's signature. Everything else does. The editor
-shows what the validator inferred (order, required capabilities, implicit pauses); it enforces
-nothing. The runtime decides.
+shows the validator's errors and warnings and the state of the authorization; it enforces nothing,
+and the rest of `inferred` stays in the report. The runtime decides.
 
 ## Tests
 
 `tests/e2e/editor.spec.mjs` drives the editor in a real browser: save, reload, edit
-(the signature goes stale), re-sign, simulate, list fields, export, import, invalid input, a
-plan id that does not match the scenario, and the engine failing to load (HTTP 500).
+(the signature goes stale), re-sign, simulate, list fields, export, import, invalid input
+and the engine failing to load (HTTP 500).
+
+## Limits
+
+- **The page around the module is trusted.** A script injected into the page could show another
+  result than the module gave. The site's Content-Security-Policy narrows this and does not end it.
+- **The test key proves nothing about its user.** Anyone can derive it.
+- **A saved plan lives in one browser**, unencrypted, until its data are cleared.
+- **Equal digests show equal engines**, not a correct one: the browser and the command line are built
+  from the same source, so they share its mistakes.
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-haas-2017"></a>**Haas et al., 2017.** A. Haas, A. Rossberg, D. L. Schuff, B. L. Titzer, M. Holman, D. Gohman, L. Wagner, A. Zakai, J. F. Bastien. *Bringing the web up to speed with WebAssembly*. Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation, 185-200, 2017. <https://doi.org/10.1145/3062341.3062363>
+
+<!-- gf:references:end -->
 
 ## Related
 

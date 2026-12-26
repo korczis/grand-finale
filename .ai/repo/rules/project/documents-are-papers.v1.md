@@ -1,0 +1,45 @@
+---
+id: project.documents-are-papers
+version: 1
+kind: rule
+title: A technical document is current, argued, bounded and sourced
+description: The wiki, the proofs' and the crates' READMEs and the security policy name only what the repository has, take their lists from the source, and, where they argue a design, state its limits and cite what it rests on.
+statement: Write a technical document like a paper. Say what is claimed and why, separate what is proven, tested, simulated and proposed, give the limits in a section of their own, and cite the source of every idea that is not this project's from `registry/references.toml`. Generate a list that exists elsewhere. Keep `cargo xtask gen --check` green.
+status: active
+class: blocking
+depends_on: ["project.honest-status@2", "project.every-folder-has-a-readme@1"]
+tags: [documentation, quality, doctrine]
+
+x-majordomus:
+  reviewed_because: the gate refuses a name the repository does not have, an unknown or unused source, a missing Limits section and a stale list; whether a sentence is true, and whether a cited work says what the text takes from it, a reviewer judges
+---
+
+# Rationale
+
+The owner on 2026-12-26, verbatim: "vsechny dokumenty, markdowns musi byt upd to date, and academic
+paper quality" (all documents, all Markdown, must be up to date and of academic paper quality).
+
+Measured that day: 22 pages of the wiki had no list of sources. The page on testing said "all fifteen
+scenarios" of 22 and left out steps of CI. The page on the plan's format did not name 14 codes of
+the validator. The security policy said that the engine was not on `main`. No gate saw any of it.
+
+# Required behaviour
+
+1. **Current.** A file, rule id, test or scenario in code type exists. A list that can be derived
+   stands between `gf:<name>:begin` and `gf:<name>:end` and is written by `cargo xtask gen`.
+2. **Argued.** The first paragraphs say what is claimed and on what ground.
+3. **Bounded.** A document listed in `papers` has a section `## Limits` with what its claims do not cover.
+4. **Sourced.** A citation is `[<cite>](#ref-<key>)`. An entry of the bibliography is read back from
+   Crossref or the publisher before it is added; a source nobody opened is not cited.
+5. **Customers' pages stay plain.** The site's product pages are held by
+   `project.long-texts-follow-a-skeleton`; they are accurate, not academic.
+
+# How it is checked
+
+`xtask/src/papers.rs`, run by `cargo xtask gen [--check]` in the job `rust` of `ci.yml`. Its tests
+plant each defect: an unknown source, a source in other words, no source, no limits, a missing file,
+a missing rule id, an open region, an unused entry and an undocumented code.
+
+# Failure behaviour
+
+The command exits 1 and names the document with what is wrong in it.

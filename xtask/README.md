@@ -14,6 +14,7 @@ Generation, drift checks, link checks, wasm build and publish previews.
 | Folder | What it holds |
 |---|---|
 | [src/](src/README.md) | `cargo xtask <command>`: the repository's generators and gates. |
+| [tests/](tests/README.md) | The program itself, started as CI starts it: its exit code and where it says what is wrong. |
 
 | File | What it is |
 |---|---|

@@ -1,75 +1,56 @@
-# Roadmap: the milestones and issues on record, their dependencies, and what is open
+# Roadmap: what is planned, where its state is recorded, and what is only designed
 
-This roadmap is read from the plan records on `main`: milestones `M001` and `M002` and issues
-`I0001` to `I0011` under `.ai/repo/project/`. It carries no dates, because the records carry
-none. The records hold no delivery state either; none is marked done, so every item below is
-open. The record is the source: if this page and a record differ, the record wins.
+The plan is a set of records in the repository: milestones under `.ai/repo/project/milestones/` and
+their issues under `.ai/repo/project/issues/`. This page lists the milestones from those records.
+It does not repeat how far each one is, because that changes with every issue and a copy would be
+wrong the next day.
 
 ## Milestones
 
-| Id | Priority | Outcome | Issues |
-|---|---|---|---|
-| [M001](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M001.yaml) | p0 | A person builds one scenario in the editor, exports it, loads it again and simulates it with the same trace digest in the browser (gf-wasm) and the command line (gf-cli); every effect is simulated. | I0011 |
-| [M002](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M002.yaml) | p0 | Seven categories and their twenty-two cases each have a use-case page, an application, an illustrated story and a simulation or labelled walkthrough, in Czech and English, generated and validated; both definition-of-done journeys work on production. | I0001 to I0010 |
+<!-- gf:milestones:begin: written by cargo xtask gen -->
 
-M001 is the owner's first milestone, kept unchanged in the product vision. Its acceptance
-criteria: the editor exports a plan that validates against `grand-finale.plan/v1`; reloading
-the export yields the same plan digest; the browser simulation and `grand-finale simulate` give
-the same trace digest for the same plan, log and now; no effect can leave the simulation. Both
-milestones require as evidence the served commit on <https://ifever.dev/>
-and a real-browser check of it.
+| Id | Priority | Outcome aimed at |
+|---|---|---|
+| [M001](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M001.yaml) | p0 | One complete scenario: built, exported, reloaded and simulated identically in the browser and the CLI |
+| [M002](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M002.yaml) | p0 | The bilingual content atlas: every seeded case reachable as a story, an application and a simulation |
+| [M005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M005.yaml) | p0 | Shipped and closed: the connector atlas live, the engineers' door, the records and the owner's report |
+| [M008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M008.yaml) | p0 | The presentation doctrine: audience first, switchable views, derived formats, enforced |
+| [M009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M009.yaml) | p0 | Honest claims: every overclaim the 100e21b audit found is fixed before any feature grows on it |
+| [M010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M010.yaml) | p1 | Ghost Mesh: a private handover of an encrypted bundle without an account or our server |
+| [M011](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M011.yaml) | p0 | Visual Graph Engine: the plan, its trace and the architecture as derived, laid-out, interactive graphs |
+| [M012](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M012.yaml) | p1 | Connectors finished, one theme, readable charts |
+| [M013](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M013.yaml) | p1 | Productization: the maintainer path, honest positioning and one real path in shadow mode |
+| [M014](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M014.yaml) | p2 | Safety Sessions and geofencing |
+| [M015](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M015.yaml) | p0 | The next clean push: safety fixes, everything derived, the parts connected, Pages verified live |
+| [M016](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M016.yaml) | p0 | The product atlas: every page inventoried, connected and explorable |
+| [M017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M017.yaml) | p0 | Defensive scenarios: duress, detention, evidence, identity and safe handover, under plan semantics 2 |
+| [M020](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M020.yaml) | p1 | Every connector runs through one enforced contract |
+| [M022](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/milestones/M022.yaml) | p1 | Every capability defined once, every surface derived from its verified contract |
 
-## Issues
+<!-- gf:milestones:end -->
 
-| Id | Milestone | Priority | Title | Depends on |
-|---|---|---|---|---|
-| [I0011](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0011.yaml) | M001 | p0 | Round-trip one scenario through the editor, the browser simulation and the CLI | none |
-| [I0001](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0001.yaml) | M002 | p1 | Define the typed atlas registry and its relations | none |
-| [I0002](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0002.yaml) | M002 | p1 | Generate localized routes for both languages and test the real URLs | I0001 |
-| [I0003](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0003.yaml) | M002 | p1 | Write the seven categories and twenty-two use cases in Czech and English | I0001 |
-| [I0004](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0004.yaml) | M002 | p1 | Write one application and one illustrated story per case | I0003 |
-| [I0005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0005.yaml) | M002 | p1 | Draw a distinct illustration per category and story, generated and seeded | I0001 |
-| [I0006](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0006.yaml) | M002 | p1 | Derive navigation, related content and backlinks from the graph | I0002 |
-| [I0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0007.yaml) | M002 | p1 | Drive every case with the engine, or label its walkthrough | I0004 |
-| [I0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0008.yaml) | M002 | p1 | Per-page SEO in both languages | I0002 |
-| [I0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0009.yaml) | M002 | p1 | Run the atlas validator in generation and in the Pages workflow | I0001 |
-| [I0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/project/issues/I0010.yaml) | M002 | p1 | Prove that a new case needs only a record | I0006, I0009 |
+## How to read the state
 
-```mermaid
-flowchart LR
-  subgraph M001
-    I0011
-  end
-  subgraph M002
-    I0001 --> I0002
-    I0001 --> I0003
-    I0001 --> I0005
-    I0001 --> I0009
-    I0003 --> I0004
-    I0004 --> I0007
-    I0002 --> I0006
-    I0002 --> I0008
-    I0006 --> I0010
-    I0009 --> I0010
-  end
+An issue record holds its acceptance criteria, what it depends on and, once finished, `completed_at`
+with the evidence: the command that was run, its result and the commit. A record without
+`completed_at` is open. In a clone, these print the current state from the records:
+
+```sh
+majordomus plan status        # every milestone and issue with its state
+majordomus plan next          # what can be started now
+majordomus plan validate      # the records are consistent
 ```
 
-An arrow points from an issue to the one that depends on it.
+An issue is done only when its change is on `main`, served on production and checked there in a real
+browser. Changes in flight are the [open pull requests](https://github.com/korczis/grand-finale/pulls).
 
-## Work in flight
+## Designed, not built
 
-Open changes are the [open pull requests](https://github.com/korczis/grand-finale/pulls) of the
-repository; this page does not repeat them. An issue is done only when its change is on `main`,
-served on production and checked in a real browser there.
-
-## Designed, not yet on the plan
-
-These are named in decision records as future work and have no issue yet: reauthorization rules
-for riskier plan changes (ADR 0006), the network agreement protocol, distributed time, witness
-storage, and key custody and rotation (ADR 0008), threshold custody of release material
-(ADR 0009), a versioned extension boundary for adapters (ADR 0005), modules as folders
-(ADR 0001), a generated JSON Schema for the plan, and real carriers (each inert adapter
-names what it lacks; see [[Adapter Authoring]]).
+These are named in decision records as future work: reauthorization rules for riskier plan changes
+(ADR 0006), the network agreement protocol, distributed time, witness storage, and key custody and
+rotation (ADR 0008), threshold custody of release material (ADR 0009) and a versioned extension
+boundary for third-party adapters (ADR 0005). Each inert adapter names what it lacks; see
+[[Adapter Authoring]].
 
 ## Related
 

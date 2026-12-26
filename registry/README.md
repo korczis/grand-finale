@@ -32,6 +32,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [features.toml](features.toml) | Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). |
 | [glossary.toml](glossary.toml) | The glossary: each term once, in both languages. |
 | [navigation.toml](navigation.toml) | How a visitor finds things: the sidebar's areas, the task groups of the features and of both connector families, the catalogue tree, and the words the search understands. |
+| [references.toml](references.toml) | The bibliography of the technical documents (rule project.documents-are-papers). |
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [sessions.toml](sessions.toml) | The safety sessions the site shows, minute by minute: what each recorded case is called and what its moments say. |
 | [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
