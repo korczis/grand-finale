@@ -3,7 +3,7 @@
 
 use gf_model::passes::{question, Routes, ELAPSED, MET, SOS, UNKNOWN};
 use gf_model::validate::{path_refusal, validate};
-use gf_model::{Edge, NodeSpec, Plan};
+use gf_model::{Edge, Effect, NodeSpec, Plan};
 use proptest::prelude::*;
 use std::collections::BTreeMap;
 
@@ -186,4 +186,28 @@ fn an_unsafe_plan_has_a_question_and_a_broken_one_has_none() {
         .retain(|n| !matches!(n.spec, NodeSpec::Schedule { .. }));
     none.edges.retain(|e| e.from != "schedule");
     assert!(question(&none).is_none());
+}
+
+/// The combinations of outcomes each kind of effect may follow, all sixteen judged: the same three
+/// lists as the example at the end of `formal/GrandFinale/GrandFinale/Static.lean` (INV-018).
+#[test]
+fn every_combination_of_outcomes_is_judged_as_the_proof_says() {
+    let effect = |json| serde_json::from_value::<Effect>(json).unwrap();
+    let notice = |reason: &str| {
+        effect(serde_json::json!({"type": "safety_notice", "reason": reason, "recipients": []}))
+    };
+    let release = journalist().nodes.into_iter().find_map(|n| match n.spec {
+        NodeSpec::Action { effect, .. } => Some(effect),
+        _ => None,
+    });
+    let of =
+        |e: &Effect| -> Vec<u8> { (0..16).filter(|f| path_refusal(e, *f).is_none()).collect() };
+    assert_eq!(
+        [ELAPSED, MET, UNKNOWN, SOS],
+        [1, 2, 4, 8],
+        "the bits the proof reads"
+    );
+    assert_eq!(of(&release.unwrap()), [3]);
+    assert_eq!(of(&notice("contact_lost")), [1, 3]);
+    assert_eq!(of(&notice("sos")), [8, 9, 10, 11]);
 }

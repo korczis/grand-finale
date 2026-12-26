@@ -25,7 +25,7 @@ is refused, because it trusts the compiler through an extra axiom.
 
 | Folder | What it holds |
 |---|---|
-| [GrandFinale/](GrandFinale/README.md) | The Lean modules of the formal model, from the engine's types to the seventeen invariant theorems and their witnesses. |
+| [GrandFinale/](GrandFinale/README.md) | The Lean modules of the formal model, from the engine's types to the invariant theorems and their witnesses. |
 
 | File | What it is |
 |---|---|

@@ -1,4 +1,4 @@
-# Grand Finale invariants INV-001 .. INV-017: the Lean theorem that proves each one over the
+# Grand Finale invariants INV-001 .. INV-018: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
 # status. `cargo xtask gen --check` validates this file in CI.
 #
@@ -272,4 +272,19 @@ rust_tests = [
 scenarios = []
 scenarios_note = "The Rust tests raise the calls; the recorded safety sessions are judged by another evaluator."
 # simulated: the engine enforces the class boundary on synthetic plans and logs.
+status = "simulated"
+
+[[invariant]]
+id = "INV-018"
+title = "An accepted plan has no unsafe route (static invariant S1)"
+cs.title = "Přijatý plán nemá žádnou nebezpečnou cestu (statický invariant S1)"
+theorem = "GrandFinale.inv018_accepted_plan_has_no_unsafe_route"
+rust_tests = [
+  "static_invariant_s1_refuses_unsafe_graphs",
+  "the_kernels_and_every_route_agree",
+  "every_combination_of_outcomes_is_judged_as_the_proof_says",
+]
+scenarios = []
+scenarios_note = "A scenario replays an accepted plan; a refused one never starts."
+# simulated: the validator refuses synthetic plans; no plan of this release has a real effect.
 status = "simulated"

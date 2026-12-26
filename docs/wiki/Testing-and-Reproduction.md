@@ -170,6 +170,15 @@ WASM build is slower.
 calls. `formal/GrandFinale/GrandFinale/Sos.lean` proves over a model of the window and of the path that
 such a call raises a notice and nothing else (INV-017).
 
+## The routes of a plan: tests and a proof
+
+Before a plan runs, the validator refuses one with a route to an effect that does not leave a window
+on `elapsed` and a quorum on `met` (invariant S1). `Static.lean` proves that its verdict is exact: it
+accepts a plan when, and only when, the evaluator would allow the effect after every route there is
+(INV-018). `crates/gf-model/tests/passes.rs` ties the proof to the code. On random graphs the kernel's
+answer equals that of walking every route, and each of the 16 combinations of outcomes is judged as
+in the proof.
+
 ## Connector rules: tests, a benchmark and a proof
 
 `crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
