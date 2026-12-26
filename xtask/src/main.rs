@@ -5,6 +5,8 @@
 //! - `formal [--audit]`: the invariants and threats of formal/ judged against the code, writing nothing;
 //!   `gen` judges the same and derives formal/threats.json. `--audit` asks Lean for every theorem's axioms.
 //! - `languages`: refuses a Python file and a line that starts Python (rule project.no-python).
+//! - `covered <lcov> <base>`: refuses a Rust line changed since `base` that no test ran, from the report
+//!   `cargo llvm-cov --lcov` wrote (rule project.new-code-is-proven).
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
@@ -12,6 +14,7 @@
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
 
+mod covered;
 mod fixtures;
 mod formal;
 mod languages;
@@ -46,9 +49,16 @@ fn root_from(run_time: Option<std::ffi::OsString>) -> PathBuf {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Err(e) = run(root(), &args) {
+        eprintln!("xtask: {e}");
+        std::process::exit(1);
+    }
+}
+
+/// One command, by its name and arguments.
+fn run(root: PathBuf, args: &[String]) -> Result<(), String> {
     let check = args.iter().any(|a| a == "--check");
-    let root = root();
-    let result = match args.first().map(String::as_str) {
+    match args.first().map(String::as_str) {
         Some("gen") => {
             let mut out = Out::new(check);
             let r = formal::run(&root, &mut out)
@@ -76,26 +86,39 @@ fn main() {
             .map(|said| println!("{said}")),
         Some("languages") => languages::check(&root)
             .map(|n| println!("languages: no Python in {n} tracked files")),
+        Some("covered") => covered::check(&root, &args[1..]).map(|said| println!("{said}")),
         Some("cards") => site::cards(&root).map(|n| println!("cards: {n} social card(s) written")),
         Some("articles") => site::articles(&root, &args[1..])
             .map(|_| println!("articles: every text meets the bar")),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| println!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> <base> | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
-    };
-    if let Err(e) = result {
-        eprintln!("xtask: {e}");
-        std::process::exit(1);
     }
 }
 
 #[cfg(test)]
 mod root_tests {
-    use super::root_from;
+    use super::{root, root_from, run};
     use std::path::PathBuf;
+
+    #[test]
+    fn a_command_answers_and_an_unknown_one_says_what_there_is() {
+        let run = |args: &[&str]| {
+            let args: Vec<String> = args.iter().map(|a| a.to_string()).collect();
+            run(root(), &args)
+        };
+        assert_eq!(run(&["languages"]), Ok(()));
+        assert_eq!(run(&["gen", "--check"]), Ok(()));
+        assert!(run(&["covered"])
+            .unwrap_err()
+            .contains("needs an lcov file"));
+        for args in [&[][..], &["dance"][..]] {
+            assert!(run(args).unwrap_err().starts_with("usage: cargo xtask gen"));
+        }
+    }
 
     #[test]
     fn the_run_time_manifest_dir_wins_over_the_compiled_one() {

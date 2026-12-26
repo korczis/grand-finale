@@ -199,3 +199,16 @@ diff that was shown. See [[Home]].
 
 [[Build and Verify]] · [[Evidence and Trust]] · [[Actions and Recovery]] ·
 [Simulations](https://ifever.dev/en/simulate/)
+
+## Every changed line is run by a test
+
+CI measures the whole workspace and judges the lines a change adds or modifies
+(rule `project.new-code-is-proven`). The same on your machine:
+
+```sh
+cargo llvm-cov --workspace --locked --lcov --output-path target/changed.lcov
+cargo xtask covered target/changed.lcov origin/main
+```
+
+A line no test ran is named by its file and number. One that cannot be run in a test is listed in
+`xtask/coverage-exempt.toml` with its reason, and leaves the list when it runs.

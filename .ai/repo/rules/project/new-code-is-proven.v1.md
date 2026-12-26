@@ -1,0 +1,44 @@
+---
+id: project.new-code-is-proven
+version: 1
+kind: rule
+title: New code comes with full coverage, its benchmark and its Lean theorem
+description: Every line a change adds or modifies is run by a test. A connector, a rule set or an engine operation that is added also comes with a benchmark with a budget, and a protocol property with its Lean theorem.
+statement: Run every changed line in a test. Give a new connector, rule set or engine operation a benchmark with a budget, and a new protocol property a theorem in `formal/` with its row in `formal/invariants.toml`. Keep `cargo xtask covered`, the browser coverage gate, `cargo bench` and `cargo xtask formal` green. An exemption carries its reason and leaves when its line runs.
+status: active
+class: blocking
+depends_on: ["project.no-python@1"]
+tags: [tests, coverage, benchmark, lean, doctrine]
+
+x-majordomus:
+  reviewed_because: the gates refuse a changed line no test ran and a theorem that does not exist; until the connector matrix of I0513 lands, a reviewer judges whether a new connector or operation has its benchmark and theorem
+---
+
+# Rationale
+
+The owner on 2026-12-26, verbatim: "kod musi mit 100 % test coverage, benchmarks, lean4, mandatory
+from now on, must be enforced" (code must have 100 % test coverage, benchmarks and Lean 4, mandatory
+from now on, and it must be enforced).
+
+Measured that day: one crate of six was held to 100 % (`gf-connect`); `gf-cli` stood at 33 %, the
+others between 91 and 96 %. Old code is brought up when it is touched; new code starts at the bar.
+
+# Required behaviour
+
+1. **Rust.** Each line added or modified since the change left its base runs in `cargo test`.
+   `gf-connect` keeps 100 % of all its lines, regions and functions.
+2. **JavaScript of the site.** Each executable line of the gated scripts runs in a real browser
+   (`tests/e2e/coverage.mjs`); a new capability module is gated without being listed.
+3. **Benchmark.** A new connector, rule set or engine operation has one, with a budget CI holds.
+4. **Lean.** A new property of the protocol is a theorem without `sorry`, bound to the code by its
+   row. Where only a general invariant applies, the record says which.
+
+# How it is checked
+
+The job `changed-lines` of `ci.yml` measures the workspace with `cargo llvm-cov` and runs
+`cargo xtask covered <lcov> <base>`. `cargo test -p xtask` runs the gate over a planted unrun line,
+an exemption without a reason, one that is no longer needed, and a file the report does not know.
+
+# Failure behaviour
+
+The command exits 1 and names each `<file>:<line>` with its text.
