@@ -8,6 +8,8 @@ use proptest::prelude::*;
 use std::collections::BTreeMap;
 
 const JOURNALIST: &str = include_str!("../../../fixtures/plans/journalist.plan.json");
+/// Its notices ask for an SOS edge, the highest flag, which no release may pass.
+const WALK_HOME: &str = include_str!("../../../fixtures/plans/walk-home.plan.json");
 const OUTCOMES: [&str; 5] = ["elapsed", "met", "unknown", "sos", "confirmed"];
 
 fn journalist() -> Plan {
@@ -128,16 +130,21 @@ fn a_count_past_the_cap_stops_and_keeps_its_flags() {
 /// same routes counted from it, and for each effect the flags the validator refuses nothing for.
 #[test]
 fn the_question_is_the_one_the_validator_decides() {
-    let plan = journalist();
-    let asked = validate(&plan).inferred.routes.unwrap();
-    assert_eq!(Some(&asked), question(&plan).as_ref());
+    decides(&journalist(), &[0b0011]);
+    decides(&serde_json::from_str(WALK_HOME).unwrap(), &[0b1011, 0b0011]);
+}
+
+/// `highest` is the highest flags each effect may pass, in the plan's order.
+fn decides(plan: &Plan, highest: &[u8]) {
+    let asked = validate(plan).inferred.routes.unwrap();
+    assert_eq!(Some(&asked), question(plan).as_ref());
     let ids: Vec<&String> = plan.nodes.iter().map(|n| &n.id).collect();
     assert_eq!(asked.steps.iter().collect::<Vec<_>>(), ids);
     assert_eq!(asked.steps[asked.source], plan.schedule().unwrap().id);
     assert_eq!(asked.edges.len(), plan.edges.len());
     for (e, &(from, to, flag)) in plan.edges.iter().zip(&asked.edges) {
         assert_eq!((&asked.steps[from], &asked.steps[to]), (&e.from, &e.to));
-        assert_eq!(flag, flags(&plan, &[e]), "{} on {}", e.from, e.on);
+        assert_eq!(flag, flags(plan, &[e]), "{} on {}", e.from, e.on);
     }
     let actions: Vec<_> = plan
         .nodes
@@ -147,7 +154,13 @@ fn the_question_is_the_one_the_validator_decides() {
             _ => None,
         })
         .collect();
-    assert_eq!((asked.effects.len(), actions.len()), (1, 1));
+    assert_eq!(asked.effects.len(), actions.len());
+    let top: Vec<u8> = asked
+        .effects
+        .iter()
+        .map(|e| *e.may_pass.iter().max().unwrap())
+        .collect();
+    assert_eq!(top, highest);
     for (e, (id, effect)) in asked.effects.iter().zip(actions) {
         assert_eq!(&e.action, id);
         for flags in 0..16 {
