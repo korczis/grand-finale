@@ -28,7 +28,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// A test gives a tree of its own.
+const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_URL = 'https://github.com/korczis/grand-finale';
 // --site renders asset URLs under this base (scripts/site-build.mjs passes the build's base URL).
 const SITE_BASE = (() => {
@@ -364,7 +365,7 @@ function rewriteLinks(body, dir, index, target) {
   return body.replace(/\]\(([^)\s]+)\)/g, (all, href) => {
     if (/^([a-z]+:|#|@\/)/i.test(href)) return all;
     const [p, frag] = href.split('#');
-    const resolved = path.posix.normalize(path.posix.join(dir || '.', p)).replace(/^\.\/?/, '').replace(/\/$/, '');
+    const resolved = path.posix.normalize(path.posix.join(dir || '.', p)).replace(/\/$/, '').replace(/^\.$/, '');
     const d = resolved.endsWith('README.md') ? path.posix.dirname(resolved).replace(/^\.$/, '') : resolved;
     if (index.has(d)) return `](${target(d)}${frag ? `#${frag}` : ''})`;
     const kind = fs.existsSync(path.join(ROOT, resolved)) && fs.statSync(path.join(ROOT, resolved)).isDirectory() ? 'tree' : 'blob';

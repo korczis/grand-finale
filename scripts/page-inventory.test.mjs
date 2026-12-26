@@ -276,5 +276,13 @@ test('the command writes both reports and exits by the verdict', () => {
   assert.match(r.stderr, /is not in the built sitemap/);
   assert.equal(JSON.parse(fs.readFileSync(json, 'utf8')).schema, 'grand-finale.page-inventory/v1');
   assert.match(fs.readFileSync(md, 'utf8'), /^# Page inventory/);
+  // A bar that allows nothing adds what the command alone does not refuse, and says nothing twice.
+  const bar = path.join(dir, 'bar.json');
+  fs.writeFileSync(bar, '{"allowed": []}');
+  const barred = run(dir, '--site', SITE.slice(0, -1), '--bar', bar);
+  assert.equal(barred.status, 1);
+  const said = barred.stderr.trim().split('\n');
+  assert.ok(said.length >= r.stderr.trim().split('\n').length);
+  assert.equal(new Set(said).size, said.length);
   fs.rmSync(dir, { recursive: true, force: true });
 });

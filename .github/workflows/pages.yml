@@ -125,6 +125,14 @@ jobs:
           node scripts/algoglyph-conformance.mjs --algoglyph .algoglyph \
             --out algoglyph-conformance.json
 
+      # Every line of the scripts that build and check the site (rule project.new-code-is-proven):
+      # after the build, whose wasm and API files the tests read, and with AlgoGlyph at the pin, so
+      # that no test is skipped.
+      - name: Every line of the scripts is run by a test
+        env:
+          ALGOGLYPH_DIR: ${{ github.workspace }}/.algoglyph
+        run: npm run test:scripts
+
       - uses: actions/upload-artifact@v4
         with:
           name: algoglyph-conformance

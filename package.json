@@ -14,6 +14,7 @@
     "site": "node scripts/site-build.mjs",
     "site:serve": "node scripts/site-build.mjs --serve",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs",
+    "test:scripts": "node --test --experimental-test-coverage --test-coverage-include='scripts/*.mjs' --test-coverage-exclude='scripts/*.test.mjs' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=target/scripts.lcov scripts/*.test.mjs && cargo xtask covered --scripts target/scripts.lcov",
     "front-matter": "node scripts/front-matter.mjs",
     "test:algoglyph-conformance": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include=scripts/algoglyph-conformance.mjs --test-coverage-include=scripts/algoglyph-probes.mjs scripts/algoglyph-conformance.test.mjs",
     "test:algoglyph-lessons": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include=scripts/algoglyph-lessons.mjs scripts/algoglyph-lessons.test.mjs",

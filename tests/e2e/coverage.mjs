@@ -1,25 +1,27 @@
-// The coverage gate for the site's own scripts. Each test writes the V8 coverage of every load of
-// site/static/js/gf-sim.js (and site.js); a byte counts as run when any load ran it (union across
-// loads and tests). A line is run when its first non-blank byte ran. GATED files must have every
-// executable line run, except the exemptions below, each with its reason, listed on every run.
+// The coverage gate for the site's own scripts. Each test writes the V8 coverage of every load of a
+// script under site/static/js; a byte counts as run when any load ran it (union across loads and
+// tests). A line is run when its first non-blank byte ran. Every script git tracks there, or is
+// about to, must have every executable line run; one that is not judged is listed with its reason.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { COVERAGE_DIR, LIVE, ROOT } from './fixtures.mjs';
 
-// Each file by its path under site/static/js. The capability modules are found on disk (ADR 0025),
-// so a new module is judged without a line here, and so is the module that composes them.
-const MODULES = fs.readdirSync(path.join(ROOT, 'site/static/js/capabilities'))
-  .filter((f) => f.endsWith('.js')).sort().map((f) => `capabilities/${f}`);
-const GATED = ['gf-sim.js', 'gf-atlas.js', 'gf-graph.js', 'gf-keys.js', 'gf-session.js', 'gf-form.js', 'gf-wasm.js', 'gf-tools.js', 'gf-webmcp.js', 'gf-console.js', 'gf-second-opinion.js', 'gf-lesson.js',
-  'gf-table.js', ...MODULES, 'gen/capabilities.js'];
-const REPORTED = ['site.js'];
-const EXEMPT = {
-  'gf-sim.js': [],
-  'gf-atlas.js': [],
-  'gf-graph.js': [],
-  'gf-keys.js': [],
-  'gf-session.js': [],
+const JS = 'site/static/js/';
+// Scripts not judged in a browser, each with its reason, said on every run.
+export const NOT_JUDGED = {
+  'gen/tool-outputs.js': 'Ajv compiles it from the output schemas; scripts/tool-outputs.test.mjs runs the compiler and what it writes',
 };
+
+/** The scripts to judge, by their path under site/static/js: found by git, never listed by hand. */
+export function gated(files, notJudged = NOT_JUDGED) {
+  const scripts = files.filter((f) => f.startsWith(JS) && f.endsWith('.js')).map((f) => f.slice(JS.length));
+  const gone = Object.keys(notJudged).filter((f) => !scripts.includes(f));
+  if (gone.length) throw new Error(`coverage gate: ${gone.join(', ')} is excused and is gone`);
+  return scripts.filter((f) => !(f in notJudged)).sort();
+}
+
+const tracked = () => execFileSync('git', ['ls-files', '-co', '--exclude-standard', JS], { cwd: ROOT, encoding: 'utf8' }).split('\n');
 
 function covered(source, entries) {
   const run = new Uint8Array(source.length);
@@ -56,16 +58,14 @@ export default function gate() {
     }
   }
   const failures = [];
-  for (const name of [...GATED, ...REPORTED]) {
+  for (const [name, why] of Object.entries(NOT_JUDGED)) console.log(`coverage: ${name} not judged: ${why}`);
+  for (const name of gated(tracked())) {
     const source = fs.readFileSync(path.join(ROOT, 'site/static/js', name), 'utf8');
     const entries = (byFile[name] || []).filter((e) => e.source === source);
     const lines = uncoveredLines(source, covered(source, entries));
-    const exempt = (EXEMPT[name] || []);
-    for (const x of exempt) console.log(`coverage: ${name}:${x.line} exempt: ${x.because}`);
-    const missing = lines.filter((l) => !exempt.some((x) => x.line === l));
     const total = uncoveredLines(source, new Uint8Array(source.length)).length;
-    console.log(`coverage: ${name} ${total - lines.length}/${total} lines run (${entries.length} load(s))${missing.length ? `; not run: ${missing.join(', ')}` : ''}`);
-    if (GATED.includes(name) && missing.length) failures.push(`${name}: lines ${missing.join(', ')} never ran`);
+    console.log(`coverage: ${name} ${total - lines.length}/${total} lines run (${entries.length} load(s))${lines.length ? `; not run: ${lines.join(', ')}` : ''}`);
+    if (lines.length) failures.push(`${name}: lines ${lines.join(', ')} never ran`);
   }
   if (failures.length) throw new Error(`coverage gate:\n  ${failures.join('\n  ')}`);
 }

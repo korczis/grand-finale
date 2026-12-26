@@ -142,6 +142,19 @@ stops the program because nothing may reach it (`unreachable!`, `panic!`), asks 
 line ran says that a test reached it, not that the test would notice every mistake in it. One that cannot be run in a test is listed in
 `xtask/coverage-exempt.toml` with its reason, and leaves the list when it runs.
 
+## Every line of the scripts is run by a test
+
+The scripts in `scripts/` build and check the site. Their tests are judged by the same gate, after a
+build of the site and with AlgoGlyph checked out at the revision `Cargo.toml` pins:
+
+```sh
+node scripts/site-build.mjs
+ALGOGLYPH_DIR=<checkout> npm run test:scripts
+```
+
+Without `ALGOGLYPH_DIR` the tests against the real oracles are skipped and the gate names the lines
+they would have run. One file is exempt: `scripts/site-build.mjs` is the build itself, which CI runs whole.
+
 ## Every operation of the engine has a benchmark
 
 `cargo bench -p gf-wasm --bench operations` measures every operation the engine offers the browser
@@ -191,7 +204,8 @@ the list on `main`, so it only shrinks. The page of all connectors shows the sam
 - `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
-- `coverage.mjs`: a gate that every executable line of the site's own scripts ran.
+- `coverage.mjs`: a gate that every executable line of every script under `site/static/js` ran. The
+  scripts are found by git; the generated output checks are not judged there, with the reason.
 
 ## Reproduce a trace
 

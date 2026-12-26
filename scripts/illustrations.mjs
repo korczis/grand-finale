@@ -13,7 +13,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// A test gives a tree of its own.
+const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'site/static/img');
 
 // mulberry32: a small seeded PRNG, so every run draws the same picture.
@@ -197,7 +198,6 @@ function terminal(theme) {
     const { start, dur } = timings[i];
     const y = top + i * lineH;
     const x0 = 28;
-    const width = (l.kind === 'cmd' ? l.text.length + 2 : l.text.length) * 9.6 + 10;
     css += `@keyframes l${i}{0%,${pct(start)}%{clip-path:inset(0 100% 0 0)}${pct(start + dur)}%,97%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}`;
     css += `.l${i}{animation:l${i} ${total}ms ${l.kind === 'cmd' ? `steps(${l.text.length})` : 'linear'} infinite}`;
     const color = l.kind === 'ok' ? term.ok : l.kind === 'out' ? term.dim : term.text;
@@ -212,7 +212,6 @@ function terminal(theme) {
       spans = `<tspan fill="${color}">${l.kind === 'ok' ? '✓ ' : ''}${esc(l.text)}</tspan>`;
     }
     body += `<g class="l${i}"><text x="${x0}" y="${y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" xml:space="preserve">${spans}</text></g>`;
-    void width;
   });
   const cursorY = top + (SESSION.lines.length - 1) * lineH + lineH - 16;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="A terminal session: ${esc(SESSION.lines.filter((l) => l.kind === 'cmd').map((l) => l.text).join('; '))}">
@@ -226,7 +225,6 @@ ${body}
 <rect class="cur" x="28" y="${cursorY}" width="9" height="18" fill="${term.text}" opacity="0.8"/>
 </svg>
 `;
-  void t;
 }
 
 function files() {
