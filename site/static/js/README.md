@@ -29,6 +29,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 | [gf-sim.js](gf-sim.js) | The simulation pages' Alpine components. |
 | [gf-table.js](gf-table.js) | The one table of the site (parts/table.html, rule project.tables-are-one-component). |
 | [gf-tools.js](gf-tools.js) | The public tools (rule project.public-data-has-an-api). |
+| [gf-trial.js](gf-trial.js) | A real trial of a connector (parts/connector-trial.html, ADR 0027). |
 | [gf-wasm.js](gf-wasm.js) | The Rust engine as a function, from the bytes of gf_wasm.wasm (crates/gf-wasm, raw C ABI. |
 | [gf-webmcp.js](gf-webmcp.js) | The site's tools in the browser: fetched once, run by gf-tools.js, and offered to the browser's agent where it has WebMCP (window.toolManager, the WebMCP draft of 2026-12-16). |
 | [site.js](site.js) | The site's shell: the theme toggle, the finder (its index loads on first open), the sidebar drawer bridge, the way back to a scenario and the code-window frames. |

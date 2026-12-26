@@ -1,0 +1,37 @@
+{#- A real trial of a connector in the reader's browser (ADR 0027, crates/gf-connect/src/trial.rs, component gfTrial in
+    js/gf-trial.js). One component for every connector that has one: the reader's own application carries a fresh
+    challenge, the pasted answer is read by the connector's own code, and what a browser had to skip is said. -#}
+{% set r = ex.form.trial %}
+{% set btn = "inline-flex min-h-11 items-center justify-center rounded-base border px-4 text-base font-medium focus:outline-none focus:ring-4 focus:ring-brand-medium" %}
+<section aria-labelledby="trial" class="gf-panel" data-connector-trial="{{ ex.form.connector }}" x-data="gfTrial({{ r | json_encode }}, '{{ ex.form.connector }}', '{{ base }}{{ ex.form.plans }}')">
+  <h2 id="trial" class="gf-h2 mb-2">{{ r.title }}</h2>
+  <p class="text-base text-body">{{ r.lead }}</p>
+  <noscript><p data-trial-noscript class="mt-2 text-base text-body">{{ trans(key="ctrial_noscript", lang=lang) }}</p></noscript>
+  <div data-js x-cloak class="mt-4 space-y-5">
+    <button type="button" class="{{ btn }} w-full border-transparent bg-brand text-white hover:bg-brand-strong sm:w-auto" @click="start()" :disabled="state === 'loading'" data-trial-start>{{ r.start }}</button>
+    <p class="text-base text-fg-danger" role="alert" x-show="state === 'failed'" data-trial-failed>{{ trans(key="ctrial_failed", lang=lang) }}</p>
+    <div x-show="link" class="space-y-5" data-trial-open>
+      <div>
+        <p class="text-base text-body">{{ r.sent }}</p>
+        <pre class="mt-2 whitespace-pre-wrap break-words rounded-base bg-neutral-secondary-medium p-3 text-base text-heading" tabindex="0" data-trial-message><code x-text="body"></code></pre>
+        <a :href="link" class="mt-2 inline-flex min-h-11 items-center text-base text-fg-brand underline" data-trial-link>{{ r.again }}</a>
+      </div>
+      <form @submit.prevent="judge()" autocomplete="off">
+        <label for="trial-answer" class="mb-1 block text-base font-semibold text-heading">{{ r.answer }}</label>
+        <textarea id="trial-answer" rows="4" class="block w-full rounded-base border border-default-medium bg-neutral-secondary-medium p-3 text-base text-heading focus:border-brand focus:ring-brand" x-model="answer" aria-describedby="trial-answer-help" spellcheck="false"></textarea>
+        <p id="trial-answer-help" class="mt-1 text-base sm:text-sm text-body">{{ trans(key="ctrial_answer_help", lang=lang) }}</p>
+        <button type="submit" class="{{ btn }} mt-3 border-default bg-neutral-primary text-heading hover:border-brand" data-trial-judge>{{ trans(key="ctrial_judge", lang=lang) }}</button>
+      </form>
+    </div>
+    <div aria-live="polite" data-trial-verdict :data-outcome="verdict?.outcome">
+      <template x-if="verdict">
+        <div class="gf-card text-base">
+          <p class="font-semibold text-heading"><span aria-hidden="true" x-text="verdict.outcome === 'confirmed' ? '✓ ' : '✕ '"></span><span x-text="words.outcomes[verdict.outcome]"></span></p>
+          <p class="mt-1 text-body" x-text="words.rules[verdict.rule]" data-trial-reason></p>
+          <h3 class="mt-3 font-semibold text-heading">{{ trans(key="ctrial_skipped", lang=lang) }}</h3>
+          <ul class="list-disc space-y-1 ps-5 text-body" data-trial-skipped>{% for s in r.skipped %}<li>{{ s }}</li>{% endfor %}</ul>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>

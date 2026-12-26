@@ -81,10 +81,16 @@ test('every connector page answers the same questions and shows a run only where
         expect(card.split('</li>')[0], `${url}: hint`).toContain(hint);
       }
     }
-    const [before, form] = main.split(/<section[^>]*data-connector-form=/);
-    expect(form !== undefined, `${url}: the settings form`).toBe(c.contract.state === 'built');
-    // Its fieldsets and its code frame hold no section of their own, so the first end is its own.
-    const rest = before + (form?.slice(form.indexOf('</section>')) ?? '');
+    // Its settings form and its trial are the page's only fields. Neither section holds another
+    // one, so the first end is its own.
+    const cut = (html, mark) => {
+      const [before, own] = html.split(new RegExp(`<section[^>]*${mark}=`));
+      return [before + (own?.slice(own.indexOf('</section>')) ?? ''), own !== undefined];
+    };
+    const [noForm, form] = cut(main, 'data-connector-form');
+    expect(form, `${url}: the settings form`).toBe(c.contract.state === 'built');
+    const [rest, trial] = cut(noForm, 'data-connector-trial');
+    if (trial) expect(c.contract.state, `${url}: only a built connector is tried`).toBe('built');
     expect(rest, `${url}: another form`).not.toMatch(/<(form|input|textarea|select)\b/);
   }
   // One question per family and language, and never the same one.

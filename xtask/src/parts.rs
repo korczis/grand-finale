@@ -111,7 +111,10 @@ fn evidence(
             source(tools, "registry/capabilities/connectors.toml")
         }
         "form" => some(1, format!("{}#configure", c.path(lang))),
-        "trial" => s.file(format!("{folder}/trial.toml")),
+        "trial" => some(
+            usize::from(gf_connect::trial::of(&c.id).is_some()),
+            format!("{}#trial", c.path(lang)),
+        ),
         "example" => s.file(format!(
             "fixtures/bindings/{}.{}.binding.json",
             connectors::EXAMPLE_PLAN,

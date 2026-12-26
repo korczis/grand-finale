@@ -284,6 +284,38 @@ label = "Your account at the provider"
 name = "account"
 required = true
 
+[extra.form.trial]
+again = "Open the mail again with the same challenge"
+answer = "The answer that arrived"
+body = """
+This is a trial challenge, nothing will be started.
+
+Answer this message and keep the code in your answer:
+
+{code}
+
+Valid until {until}."""
+kind = "email"
+lead = "One tap opens your mail with a challenge ready. Send it to yourself, answer it and paste the answer here. The code that judges it is the code that would read it at the plan's host. This page sends nothing."
+link = "mailto:?subject={subject}&body={body}"
+sent = "This is your challenge. If your mail did not open, copy the message and send it to yourself:"
+skipped = ["The signature of the mail service that received the message. Only the plan's host holds its key.", "That the sender's domain sent the message (DMARC). Only the receiving service knows the result.", "That the answer came from your registered address."]
+start = "Open my mail with a challenge"
+subject = "Grand Finale trial challenge"
+title = "Try it for real"
+
+[extra.form.trial.outcomes]
+confirmed = "Valid. The plan would take this answer as your confirmation."
+late = "Late. The answer came after the window had ended."
+refused = "Not valid. The plan would go on waiting."
+
+[extra.form.trial.rules]
+"evidence.accepted.deliberate_confirmation" = "The code belongs to this challenge and came in time."
+"evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
+"evidence.ignored.activity_is_not_confirmation" = "There is no code in the text. A message alone confirms nothing."
+"evidence.rejected.bad_code" = "This code does not belong to this challenge. Each trial has its own."
+"trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
+
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"

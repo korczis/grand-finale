@@ -15,6 +15,10 @@
 //! sign; the engine never sees their key), `{"op": "evaluate", "plan": {...}, "log": [...],
 //! "now": "..."}` (the trace of a given log, as `grand-finale evaluate`), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
 //!
+//! A connector tried in the reader's browser (ADR 0027): `{"op": "trial_open", "id", "plan",
+//! "channel", "random", "now"}` gives the trial's own plan, its challenge and the code an answer
+//! carries; `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
+//!
 //! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
 //! JavaScript:
 //!
@@ -271,6 +275,27 @@ fn connector(req: &Value) -> Result<Value, String> {
     gf_connect::surface::describe(name).map_err(|e| e.to_string())
 }
 
+fn text<'a>(req: &'a Value, name: &str) -> Result<&'a str, String> {
+    let given = req.get(name).and_then(Value::as_str);
+    given.ok_or_else(|| format!("missing {name}"))
+}
+
+/// A trial of a connector in the reader's browser (ADR 0027): its plan, challenge and code.
+fn trial_open(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let now = parse_instant(text(req, "now")?).map_err(|e| e.0)?;
+    let (id, channel) = (text(req, "id")?, text(req, "channel")?);
+    gf_connect::trial::open(id, p, channel, text(req, "random")?, now).map_err(|e| e.to_string())
+}
+
+/// The verdict on the answer the reader brought back.
+fn trial_judge(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let now = parse_instant(text(req, "now")?).map_err(|e| e.0)?;
+    let (id, channel) = (text(req, "id")?, text(req, "channel")?);
+    gf_connect::trial::judge(id, &p, channel, text(req, "answer")?, now).map_err(|e| e.to_string())
+}
+
 fn binding_check(req: &Value) -> Result<Value, String> {
     use gf_connect::{binding::Binding, surface, ConnectorError};
     let text = match req.get("binding").ok_or("missing binding")? {
@@ -364,6 +389,8 @@ pub const OPERATIONS: &[Operation] = &[
     op("connectors", OpClass::Read, Offer::Tool, connectors),
     op("connector", OpClass::Read, Offer::Tool, connector),
     op("binding_check", OpClass::Read, Offer::Tool, binding_check),
+    op("trial_open", OpClass::TestSign, Offer::Pages, trial_open),
+    op("trial_judge", OpClass::Read, Offer::Pages, trial_judge),
     op(
         "test_public_key",
         OpClass::TestSign,
@@ -549,6 +576,40 @@ mod tests {
         assert!(v["error"].as_str().unwrap().contains("unknown op"));
         let v: Value = serde_json::from_str(&call(r#"{"op":"registry"}"#)).unwrap();
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
+    }
+
+    /// A trial in the reader's browser: what it opens is what it judges, and a refusal is an error
+    /// with its reason (ADR 0027).
+    #[test]
+    fn trials() {
+        let ask = |v: Value| -> Value { serde_json::from_str(&call(&v.to_string())).unwrap() };
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let plan =
+            std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap();
+        let mut req = json!({"op": "trial_open", "id": "email-check-in", "channel": "ch.email",
+            "plan": plan, "random": "0".repeat(32), "now": "2026-12-26T18:30:00Z"});
+        let t = ask(req.clone())["result"].take();
+        let v = ask(
+            json!({"op": "trial_judge", "id": "email-check-in", "channel": "ch.email",
+            "plan": t["plan"], "answer": t["code"], "now": "2026-12-26T18:31:00Z"}),
+        );
+        assert_eq!(v["result"]["outcome"], "confirmed", "{v}");
+        req["id"] = "event-webhook".into();
+        assert!(ask(req.clone())["error"]
+            .as_str()
+            .unwrap()
+            .contains("no trial"));
+        req["op"] = "trial_judge".into();
+        assert_eq!(ask(req.clone())["error"], "missing answer");
+        req["answer"] = "".into();
+        assert!(ask(req.clone())["error"]
+            .as_str()
+            .unwrap()
+            .contains("no trial"));
+        req["now"] = "today".into();
+        assert_eq!(ask(req.clone())["ok"], false);
+        req["op"] = "trial_open".into();
+        assert_eq!(ask(req)["ok"], false);
     }
 
     /// The connector contract in the browser: the same JSON the CLI prints, read only.

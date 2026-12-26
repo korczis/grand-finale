@@ -7,6 +7,7 @@ use super::formats::{code_reply, parse, require_json, same, verify_hmac, SignedR
 use super::reads;
 use crate::descriptor::{Capability, Descriptor};
 use crate::generated;
+use crate::trial::Trial;
 use crate::{ConnectorError, Context, Inbound, RawEvent, Reading};
 use gf_model::plan::ResponseProof;
 use gf_model::Evidence;
@@ -103,7 +104,21 @@ struct Mail {
 
 pub struct EmailCheckIn;
 
+/// What a received message says: the code may stand in its subject or in its text.
+fn mail_text(ctx: &Context, text: &str) -> Evidence {
+    code_reply(ctx, channel(ctx), text)
+}
+
 impl Inbound for EmailCheckIn {
+    fn trial(&self) -> Option<Trial> {
+        Some(Trial {
+            means: "message",
+            carrier: "email",
+            skipped: &["provider_signature", "sender_domain", "account"],
+            read: mail_text,
+        })
+    }
+
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
         require_json(event, "an inbound-mail event")?;
         verify_hmac(
@@ -133,7 +148,7 @@ impl Inbound for EmailCheckIn {
                 }
                 from_account(ctx, &mail.from)?;
                 read(
-                    code_reply(ctx, ch, &format!("{}\n{}", mail.subject, mail.text)),
+                    mail_text(ctx, &format!("{}\n{}", mail.subject, mail.text)),
                     "inbound mail",
                 )
             }

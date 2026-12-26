@@ -89,6 +89,7 @@
     <p class="mt-4 text-base text-body" data-form-pending>{{ trans(key="cform_pending", lang=lang) }}</p>
     {%- endif %}
   </section>
+  {%- if ex.form is defined and ex.form.trial %}{% include "gf/parts/connector-trial.html" %}{% endif %}
   {%- if ex.form is defined %}{% include "gf/parts/connector-form.html" %}{% endif %}
   <section aria-labelledby="timing">
     <h2 id="timing" class="gf-h2 mb-2">{{ trans(key="c_timing_" ~ fam, lang=lang) }}</h2>
