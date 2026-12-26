@@ -10,7 +10,6 @@ connectors = [
   "blog-post",
   "content-addressed-storage",
   "distributed-node-observation",
-  "email-check-in",
   "email-message",
   "emergency-contact",
   "emergency-escalation",

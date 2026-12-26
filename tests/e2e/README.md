@@ -23,6 +23,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [audience-view.spec.mjs](audience-view.spec.mjs) | Every page says whom it is for and which view it is, and the home page sends each audience to its scenario in the view that audience starts with (I0044, rule project.presentation-doctrine, line 1). |
 | [audiences.spec.mjs](audiences.spec.mjs) | The bar every "who it is for" page meets (rule project.audience-pages-meet-the-bar), walked over every audience page the sitemap lists, in both languages: the story's parts, a way into the simulation, similar situations, rules and features, the person's own limit at the top of "what it does not do", and every link inside the page leading to a page that exists. |
 | [connector-form.spec.mjs](connector-form.spec.mjs) | The configuration form of the connectors (I0507): one component for every built connector, made from the settings in its folder and judged by the engine in the browser. |
+| [connector-trial.spec.mjs](connector-trial.spec.mjs) | A connector tried for real (I0512, ADR 0027). |
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage, so the gate judges this run only, and its copy of the live site. |
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [csp.spec.mjs](csp.spec.mjs) | Every page carries its own Content-Security-Policy (I0495). |

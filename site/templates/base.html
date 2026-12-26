@@ -93,6 +93,9 @@
 {%- if ex.form is defined %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 <script defer src="{{ get_url(path='js/gf-form.js', cachebust=true) }}"></script>
+{%- if ex.form.trial %}
+<script defer src="{{ get_url(path='js/gf-trial.js', cachebust=true) }}"></script>
+{%- endif %}
 {%- endif %}
 {%- if ex.session is defined %}
 <script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>

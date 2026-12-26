@@ -52,6 +52,8 @@ WebAssembly gives the module a memory of its own and no way out but the function
 | `{"op": "connectors"}` | every connector and where it stands in the connector contract, as `grand-finale connectors list` prints it |
 | `{"op": "connector", "id": "id-or-alias"}` | one connector's descriptor and state, as `grand-finale connectors describe` prints it |
 | `{"op": "binding_check", "plan": {...}, "binding": {...}}` | whether a binding fits its connector and this plan revision, with every reason why not (`problems`), as `grand-finale connectors check` judges it |
+| `{"op": "trial_open", "id", "plan", "channel", "random", "now"}` | a trial of a connector in the reader's browser ([ADR 0027](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0027-a-connector-is-tried-in-the-readers-browser.md)): the trial's own plan, its challenge's code and expiry, and the checks a browser skips |
+| `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` | the verdict on the pasted answer, read by the connector's own code: `confirmed`, `late` or `refused`, with the rule |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
 
 `words` are the site's strings for one language (`site/static/gen/words.<lang>.json`, generated from

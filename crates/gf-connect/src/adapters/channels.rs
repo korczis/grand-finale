@@ -113,6 +113,7 @@ impl Inbound for EmailCheckIn {
     fn trial(&self) -> Option<Trial> {
         Some(Trial {
             means: "message",
+            carrier: "email",
             skipped: &["provider_signature", "sender_domain", "account"],
             read: mail_text,
         })

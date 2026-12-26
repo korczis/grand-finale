@@ -839,6 +839,7 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
         .collect();
     Some(json!({
         "connector": c.id,
+        "trial": gf_connect::trial::of(&c.id).map(|t| trial(reg, &t, lang)),
         "schema": gf_connect::binding::BINDING_SCHEMA,
         "config_version": m.version,
         "channels": d.channels,
@@ -851,6 +852,41 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
         "cases": cases,
         "source": gh(&format!("{}/{}", modules::DIR, c.id)),
     }))
+}
+
+/// How the reader's application is opened with a message, by the kind of channel.
+const CARRIERS: [(&str, &str); 1] = [("email", "mailto:?subject={subject}&body={body}")];
+/// The verdicts of a trial by the rule that gave them, and the words for each.
+const TRIAL_RULES: [(&str, &str); 5] = [
+    ("evidence.accepted.deliberate_confirmation", "confirmed"),
+    ("evidence.ignored.activity_is_not_confirmation", "no_code"),
+    ("evidence.rejected.bad_code", "bad_code"),
+    ("evidence.accepted.late_confirmation", "late"),
+    (gf_connect::trial::WINDOW_OVER, "window_over"),
+];
+
+/// The real trial of a connector in the reader's browser (ADR 0027): its words, and how its
+/// message is opened.
+fn trial(reg: &Registry, t: &gf_connect::trial::Trial, lang: &str) -> Value {
+    let ui = |key: String| json!(reg.ui(lang, &format!("ctrial_{key}")));
+    let link = CARRIERS.iter().find(|(kind, _)| *kind == t.carrier);
+    let mut out = json!({
+        "kind": t.carrier,
+        "link": link.expect("a trial has a way to open its message").1,
+        "skipped": t.skipped.iter().map(|s| ui(format!("skip_{s}"))).collect::<Vec<_>>(),
+    });
+    for part in [
+        "title", "lead", "start", "sent", "again", "answer", "subject", "body",
+    ] {
+        out[part] = ui(format!("{}_{part}", t.carrier));
+    }
+    for outcome in ["confirmed", "late", "refused"] {
+        out["outcomes"][outcome] = ui(format!("outcome_{outcome}"));
+    }
+    for (rule, word) in TRIAL_RULES {
+        out["rules"][rule] = ui(format!("rule_{word}"));
+    }
+    out
 }
 
 /// The derived status of every connector, by id.

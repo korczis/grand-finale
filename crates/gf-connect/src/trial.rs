@@ -22,6 +22,8 @@ use std::collections::BTreeMap;
 pub struct Trial {
     /// `message`: the reader's own application carries the text there and back.
     pub means: &'static str,
+    /// The kind of channel that carries it, and the words of its page.
+    pub carrier: &'static str,
     /// What the connector checks at its provider and a browser cannot, each by its code.
     pub skipped: &'static [&'static str],
     /// The reading the connector ends with, once those checks have passed.
