@@ -35,6 +35,7 @@ The reader's version: [Architecture overview](https://ifever.dev/en/architecture
 | [0024](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0024-an-outside-document-is-never-evidence.md) | An outside document is never evidence | accepted |
 | [0025](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0025-one-capability-registry.md) | One capability registry, composed by module, every surface derived from it | proposed |
 | [0026](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0026-a-connector-is-a-folder.md) | A connector is a folder: its text, settings, rules and form come from one place | accepted |
+| [0027](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0027-a-connector-is-tried-in-the-readers-browser.md) | A connector is tried for real in the reader's browser, or its page says why it cannot be | accepted |
 
 <!-- gf:adrs:end -->
 
@@ -64,6 +65,6 @@ explains the engine's own rules at <https://ifever.dev/en/rules/>.
 | 0017 | [[Evidence and Trust]], [[Actions and Recovery]] |
 | 0012 | [[WASM and Browser Editor]] |
 | 0015 | [[Plan Schema]] (S1a), [[Actions and Recovery]] |
-| 0018, 0024, 0026 | [[Adapter Authoring]] |
+| 0018, 0024, 0026, 0027 | [[Adapter Authoring]] |
 | 0020 | [[Plan Schema]], [[Evidence and Trust]] |
 | 0025 | [[API and Tools]] |
