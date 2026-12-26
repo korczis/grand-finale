@@ -17,7 +17,8 @@ import standalone from 'ajv/dist/standalone/index.js';
 import { parse } from 'smol-toml';
 import { canonical } from '../site/static/js/gf-tools.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// A test gives a tree of its own.
+const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = 'site/static/js/gen/tool-outputs.js';
 
 /** The module's text for these tools ({name, output}), the same bytes for the same schemas. */
@@ -51,7 +52,6 @@ export function declared(root = ROOT) {
   return all;
 }
 
-/* c8 ignore start -- the command line, run by the site build and the pre-commit hook */
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const text = moduleFor(declared());
   const file = path.join(ROOT, OUT);
@@ -68,4 +68,3 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`tool-outputs: ${OUT} written`);
   }
 }
-/* c8 ignore stop */

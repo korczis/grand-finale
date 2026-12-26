@@ -24,6 +24,8 @@ test('a script a proxy added is named by page, blocked or not, and an empty page
     '/js/site.js': '',
     '/bare/': '',
   };
+  // First: a browser that is not installed must fail the test, not leave a server open for ever.
+  const browser = await chromium.launch();
   const server = http.createServer((q, r) => {
     const body = served[q.url];
     r.writeHead(body === undefined ? 404 : 200, {
@@ -33,7 +35,6 @@ test('a script a proxy added is named by page, blocked or not, and an empty page
   });
   await new Promise((done) => { server.listen(0, '127.0.0.1', done); });
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch();
   try {
     assert.deepEqual(await added(base, browser, ['', 'en/', 'bare/']), [
       `${base}en/ was served with ${BEACON}, which we do not ship`,

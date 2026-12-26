@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// A test gives a tree of its own.
+const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // 1 GiB, as in AlgoGlyph's scripts/wasm.sh: a run that grows without end stops there, not the tab.
 const MAX_MEMORY = 1073741824;
 

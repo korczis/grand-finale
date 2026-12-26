@@ -1,0 +1,8 @@
+# Code no test runs, each with the reason (rule project.new-code-is-proven). Read by
+# `cargo xtask covered`; `line = "*"` stands for a whole file no report knows. An entry whose code
+# runs by now is refused, so the list only shrinks.
+
+[[exempt]]
+file = "scripts/site-build.mjs"
+line = "*"
+because = "it is the build of the site: CI runs it whole for every pull request and deploy, and each step fails it"

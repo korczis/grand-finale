@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   site:
+    timeout-minutes: 90
     runs-on: ubuntu-latest
     env:
       CARGO_TERM_COLOR: always
@@ -125,16 +126,21 @@ jobs:
           node scripts/algoglyph-conformance.mjs --algoglyph .algoglyph \
             --out algoglyph-conformance.json
 
+      - name: Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # Every line of the scripts that build and check the site (rule project.new-code-is-proven):
+      # after the build, whose wasm and API files the tests read, with AlgoGlyph at the pin and with
+      # a browser, so that no test is skipped.
+      - name: Every line of the scripts is run by a test
+        env:
+          ALGOGLYPH_DIR: ${{ github.workspace }}/.algoglyph
+        run: npm run test:scripts
+
       - uses: actions/upload-artifact@v4
         with:
           name: algoglyph-conformance
           path: algoglyph-conformance.json
-
-      - name: Playwright browser
-        run: npx playwright install --with-deps chromium
-
-      - name: The check for scripts a proxy adds, on a server that adds one (I0495)
-        run: node --test scripts/served-scripts.test.mjs
 
       - name: End to end on the built site (served under the Pages base, coverage gate)
         env:

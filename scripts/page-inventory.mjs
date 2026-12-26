@@ -34,7 +34,8 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'smol-toml';
 import { graph, linksOf, mainOf, readSite } from './link-graph.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// A test gives a tree of its own.
+const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['cs', 'en'];
 export const PRIORITY = {
   broken: 1, misleading: 1, inconsistent: 2, missing: 2, disconnected: 2, inaccessible: 2,
@@ -404,4 +405,4 @@ function cli(argv) {
   return refused.length ? 1 : 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(cli(process.argv.slice(2)));
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = cli(process.argv.slice(2)); // exit() would cut a long report short

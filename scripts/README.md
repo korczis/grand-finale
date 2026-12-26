@@ -29,6 +29,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
 | [author-projects.mjs](author-projects.mjs) | The author's other projects (I0472), taken from the author's own public CV data. |
 | [author-projects.test.mjs](author-projects.test.mjs) | scripts/author-projects.mjs (I0472): only projects leave the CV, and a project text that names the CV's person is refused. |
+| [browser-coverage.test.mjs](browser-coverage.test.mjs) | Which of the site's scripts the browser coverage gate judges: every one git knows, so a new script cannot pass unseen, and an excuse goes when its script does. |
 | [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 PNG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
@@ -41,6 +42,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [front-matter.test.mjs](front-matter.test.mjs) | The front-matter gate refuses each kind of bad page on its own fixture and passes a sound pair. |
 | [gf-lesson.test.mjs](gf-lesson.test.mjs) | "Run it here" (I0510): the module the site ships answers every algorithm's reference case with the answer its package states, and a different answer is never called the same. |
 | [illustrations.mjs](illustrations.mjs) | Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README banner, the hero background, the four cycle slides of the landing carousel and an animated macOS-style terminal playing scripts/terminal-session.json, light and dark. |
+| [illustrations.test.mjs](illustrations.test.mjs) | The generated drawings: written once, the same bytes every time, and a changed one is named. |
 | [images.mjs](images.mjs) | The image manifest (I0401): registry/images/manifest.toml is the one source for every editorial photograph, its provenance, its served variants and their crops; registry/images/style.toml is the style contract it is made under. |
 | [images.test.mjs](images.test.mjs) | Tests of scripts/images.mjs (I0401): every kind of broken record in scripts/fixtures/images/ is refused for its own reason, the valid fixture holds and reproduces, and the crop, the canonical TOML and the projection gf/parts/photo.html reads are what they claim. |
 | [language-parity.mjs](language-parity.mjs) | The language-parity gate of the built site (rule project.languages-say-the-same): the Czech and the English page of one entity are the same page in two languages. |
@@ -58,6 +60,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [pictures.mjs](pictures.mjs) | No picture of this site is a JPEG (owner order 2026-12-19: "nikde nechceme jpeh, chceme png"). |
 | [pictures.test.mjs](pictures.test.mjs) | A JPEG is refused by its name, by its bytes and where a text names one; a PNG and a record that only speaks about the format are not. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
+| [readme-index.test.mjs](readme-index.test.mjs) | The signposts over a repository of their own: what is derived, what is refused, what the index decides for a commit, and the pages the site and the wiki get from the same tree. |
 | [relativize.mjs](relativize.mjs) | Every link and asset of the built site is relative, so the same build works under any host and any path: korczis.github.io/grand-finale/, ifever.dev/, a local preview (I0490). |
 | [relativize.test.mjs](relativize.test.mjs) | — |
 | [served-scripts.mjs](served-scripts.mjs) | What a reader's browser is really given (I0495): opens a few pages of the served site in Chromium and refuses any script that comes from another origin. |
@@ -65,8 +68,10 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
 | [tool-outputs.mjs](tool-outputs.mjs) | The output contract of the public tools (I0471), compiled once from the capability registry (ADR 0025): the capabilities of the modules registry/capabilities.toml composes. |
+| [tool-outputs.test.mjs](tool-outputs.test.mjs) | The compiled output checks: the command writes them from the registry it is given, notices a stale file, and refuses two capabilities of one name. |
 | [tools.test.mjs](tools.test.mjs) | The public tools over the built site (rule project.public-data-has-an-api): every tool does what its schemas say on every entry and every scenario, the command line gives the same digests, and no tool can reach further than its record. |
 | [typography.mjs](typography.mjs) | The site's typography, derived: typography.js (https://github.com/KyleAMathews/typography.js) over registry/typography.json writes site/styles/typography.gen.css. |
+| [typography.test.mjs](typography.test.mjs) | The type scale: a wrong configuration is refused by name, a size typed beside the scale is found, and the command line writes, checks and prints over a tree of its own. |
 | [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |
 | [wiki-sync.test.sh](wiki-sync.test.sh) | Self-test of scripts/wiki-sync.sh and of `readme-index.mjs --wiki`, hermetic: a seeded local bare repository stands in for the GitHub wiki, so nothing is cloned or pushed over the network. |
 

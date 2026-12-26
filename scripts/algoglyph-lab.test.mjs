@@ -2,7 +2,9 @@
 // answers AlgoGlyph's published server gave, agrees with the engine on every plan we ship, and the
 // comparison names a difference. scripts/site-build.mjs runs this after the build.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -103,4 +105,34 @@ test('it is built only from the pinned repository', () => {
   assert.equal(sourceOf(at('git+https://github.com/korczis/algoglyph?rev=1#1')), '/c');
   assert.throws(() => sourceOf(at('registry+https://github.com/rust-lang/crates.io-index')), /pinned AlgoGlyph repository/);
   assert.throws(() => sourceOf({ packages: [] }), /pinned AlgoGlyph repository/);
+});
+
+// A cargo of the test's own stands in for the compiler: it says where the sources are, notes how it
+// was called and leaves a module where the real one would.
+test('the build compiles the pinned sources with their lockfile and copies the module out', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-lab-'));
+  const run = (metadata) => {
+    fs.writeFileSync(path.join(dir, 'cargo'), `#!/bin/sh
+echo "$@" >> "${dir}/calls"
+if [ "$1" = metadata ]; then ${metadata}; exit; fi
+mkdir -p "$CARGO_TARGET_DIR/algoglyph-lab/wasm32-unknown-unknown/release"
+printf module > "$CARGO_TARGET_DIR/algoglyph-lab/wasm32-unknown-unknown/release/algoglyph_lab.wasm"
+`, { mode: 0o755 });
+    return spawnSync(process.execPath, [path.join(ROOT, 'scripts/algoglyph-lab.mjs'), path.join(dir, 'out/lab.wasm')], {
+      env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CARGO_TARGET_DIR: path.join(dir, 'target') }, encoding: 'utf8',
+    });
+  };
+  try {
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ packages: [{ name: 'algoglyph-kernels',
+      source: 'git+https://github.com/korczis/algoglyph?rev=1#1', manifest_path: '/c/crates/algoglyph-kernels/Cargo.toml' }] }));
+    const built = run(`cat "${dir}/metadata.json"`);
+    assert.equal(built.status, 0, built.stderr);
+    assert.equal(fs.readFileSync(path.join(dir, 'out/lab.wasm'), 'utf8'), 'module');
+    const calls = fs.readFileSync(path.join(dir, 'calls'), 'utf8');
+    assert.match(calls, /^metadata .*--locked\nrustc --locked --manifest-path \/c\/Cargo\.toml /);
+    assert.match(calls, /--max-memory=1073741824/);
+    const failed = run('false');
+    assert.notEqual(failed.status, 0);
+    assert.match(failed.stderr, /cargo metadata exited 1/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

@@ -19,5 +19,6 @@ Generation, drift checks, link checks, wasm build and publish previews.
 | File | What it is |
 |---|---|
 | [Cargo.toml](Cargo.toml) | Generation, drift checks, link checks, wasm build and publish previews. |
+| [coverage-exempt.toml](coverage-exempt.toml) | Code no test runs, each with the reason (rule project.new-code-is-proven). |
 
 <!-- readme-index:end -->

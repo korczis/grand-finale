@@ -14,7 +14,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Typography from 'typography';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// A test gives a tree of its own.
+const ROOT = process.env.GF_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CONFIG = 'registry/typography.json';
 export const OUT = 'site/styles/typography.gen.css';
 const KEYS = ['baseFontSize', 'baseLineHeight', 'scaleRatio', 'headerWeight', 'bodyWeight', 'steps', 'print', 'prose'];
@@ -104,7 +105,6 @@ export function typedSources(root = ROOT) {
     .flatMap((f) => typed(f, fs.readFileSync(path.join(root, f), 'utf8'))));
 }
 
-/* c8 ignore start: the command line, run by site-build and pre-commit */
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = process.argv[2];
   const s = scale(load(fs.readFileSync(path.join(ROOT, CONFIG), 'utf8')));
@@ -131,4 +131,3 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(2);
   }
 }
-/* c8 ignore stop */
