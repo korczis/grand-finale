@@ -30,6 +30,7 @@ pub mod modules;
 pub mod registry;
 pub mod surface;
 pub mod transport;
+pub mod trial;
 
 pub use binding::Binding;
 pub use descriptor::{Capability, Descriptor, Direction, Limits, Runtime};
@@ -125,6 +126,11 @@ pub trait Inbound: Sync {
     /// Read one event into evidence. A connector refuses an event whose origin it cannot verify
     /// (`denied`), records one it cannot read as `malformed`, and never decides that it confirms.
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError>;
+
+    /// How a reader tries it in a browser, without its provider (ADR 0027). None: a browser cannot.
+    fn trial(&self) -> Option<trial::Trial> {
+        None
+    }
 }
 
 /// One provider request, prepared from an authorized intent. Its digest binds the decision, the

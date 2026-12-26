@@ -39,8 +39,8 @@ verdict are never in the reader's hands.
 
 ## Decision
 
-1. **A trial is one of three means, declared in the connector's folder.** Nothing else is called a
-   trial.
+1. **A trial is one of three means, declared by the connector's own code** beside its reading.
+   Nothing else is called a trial.
 
    | Means | What really happens | What it proves |
    |---|---|---|
@@ -56,9 +56,10 @@ verdict are never in the reader's hands.
    steps the browser had to skip, each by name. The connector's own code decides which they are: a
    trial goes through a separate entry that cannot return evidence for a gateway's journal, so a
    skipped check can never be mistaken for a passed one.
-4. **A trial can fail.** An answer without the code, with another challenge's code, or after the
-   window is refused with the engine's own reason. The page offers no button that supplies an
-   answer.
+4. **A trial can fail.** Its verdict is `confirmed`, `late` or `refused`, with the reason. An answer
+   without the code or with another challenge's code is refused; one after the window is late, even
+   where the engine still accepts it to stand the cycle down. The page offers no button that
+   supplies an answer.
 5. **Nothing is kept or sent.** No recipient is asked for: the reader picks one in their own
    application. The challenge, key and answer live in the page's memory until it closes, and never
    in its address, its storage or a request.

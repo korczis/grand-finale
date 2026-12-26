@@ -5,7 +5,7 @@
 use crate::{Challenge, ConnectorError, Context, RawEvent};
 use gf_model::crypto::response_code;
 use gf_model::evidence::{response_statement, Observation, Vote};
-use gf_model::Evidence;
+use gf_model::{Evidence, Plan};
 use hmac::{Hmac, Mac};
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
@@ -97,11 +97,10 @@ pub fn codes(text: &str) -> Vec<String> {
         .collect()
 }
 
-fn statement(ctx: &Context, c: &Challenge, channel: &str) -> serde_json::Value {
-    let p = ctx.plan;
+fn statement(p: &Plan, digest: &str, c: &Challenge, channel: &str) -> serde_json::Value {
     response_statement(
         &p.id,
-        ctx.plan_digest,
+        digest,
         c.cycle,
         &c.purpose,
         &c.nonce,
@@ -109,6 +108,11 @@ fn statement(ctx: &Context, c: &Challenge, channel: &str) -> serde_json::Value {
         &p.principal.verifier,
         &c.expires_at,
     )
+}
+
+/// The code that answers a challenge on a channel.
+pub fn code_of(plan: &Plan, digest: &str, c: &Challenge, channel: &str) -> String {
+    response_code(&statement(plan, digest, c, channel))
 }
 
 fn response(ctx: &Context, c: &Challenge, channel: &str, proof: String) -> Evidence {
@@ -141,7 +145,7 @@ pub fn code_reply(ctx: &Context, channel: &str, text: &str) -> Evidence {
         .filter(|c| c.channels.iter().any(|x| x == channel))
         .collect();
     for c in sent.iter().rev() {
-        let expected = response_code(&statement(ctx, c, channel));
+        let expected = code_of(ctx.plan, ctx.plan_digest, c, channel);
         if found.contains(&expected) {
             return response(ctx, c, channel, expected);
         }

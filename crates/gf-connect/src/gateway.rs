@@ -9,10 +9,10 @@ use crate::journal::{Entry, Journal, Sink, State};
 use crate::registry::{self, Adapter, Connector};
 use crate::transport::Transport;
 use crate::{
-    evidence_digest, sha256_hex, Challenge, Context, Delivery, Grant, NoSecrets, Order, Outbound,
-    RawEvent, Secrets,
+    evidence_digest, sha256_hex, Context, Delivery, Grant, NoSecrets, Order, Outbound, RawEvent,
+    Secrets,
 };
-use gf_engine::eval::{evaluate_with, Intent, Request};
+use gf_engine::eval::{evaluate_with, Intent};
 use gf_model::plan::Plan;
 use gf_model::time::{format_instant, parse_instant, Instant, MINUTE};
 use gf_model::validate::{validate, Report};
@@ -210,27 +210,8 @@ impl<'a> Gateway<'a> {
             Some((_, entry)) => Some(entry.to_string()),
             None => None,
         };
-        let challenges = evaluate_with(self.plan, &self.report, log, event.received_at)
-            .requests
-            .into_iter()
-            .filter_map(|r| match r {
-                Request::Challenge {
-                    cycle,
-                    nonce,
-                    purpose,
-                    channels,
-                    expires_at,
-                    ..
-                } => Some(Challenge {
-                    cycle,
-                    nonce,
-                    purpose,
-                    channels,
-                    expires_at,
-                }),
-                _ => None,
-            })
-            .collect();
+        let trace = evaluate_with(self.plan, &self.report, log, event.received_at);
+        let challenges = crate::trial::challenges(trace);
         let ctx = Context {
             binding,
             plan: self.plan,

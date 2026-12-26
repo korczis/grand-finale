@@ -7,6 +7,7 @@
 //! fails the run, and so does a median over its budget. CI proves the latter with the variable
 //! `GF_BENCH_NO_TIME`, which allows no time at all.
 
+use gf_connect::trial;
 use gf_model::safety::evaluate::Item;
 use gf_model::safety::scenario::{materialize, SafetyScenario};
 use gf_model::safety::session::SafetySession;
@@ -102,6 +103,28 @@ fn requests(op: &str) -> Vec<Value> {
             let plan = fixture("fixtures/plans/journalist.plan.json");
             let all = fixtures("bindings", ".binding.json").into_iter();
             all.map(|b| json!({"plan": plan, "binding": b})).collect()
+        }
+        "trial_open" | "trial_judge" => {
+            let of = |c: &Value| {
+                let id = c["id"].as_str().expect("an id");
+                trial::of(id)?;
+                let ask = json!({"op": "trial_open", "id": id, "channel": "ch.email", "random": "0".repeat(trial::RANDOM),
+                    "plan": fixture("fixtures/plans/journalist.plan.json"), "now": "2027-01-04T09:00:00Z"});
+                if op == "trial_open" {
+                    return Some(ask);
+                }
+                let t = answer(&ask);
+                Some(
+                    json!({"id": id, "channel": "ch.email", "plan": t["plan"], "answer": t["code"], "now": ask["now"]}),
+                )
+            };
+            let all = answer(&json!({"op": "connectors"}));
+            all["connectors"]
+                .as_array()
+                .expect("a list")
+                .iter()
+                .filter_map(of)
+                .collect()
         }
         "simulate" => runs(),
         "evaluate" => {
