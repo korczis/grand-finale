@@ -124,4 +124,4 @@ export function main(argv, log = console.log, err = console.error) {
   return failures.length ? 1 : 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2)); // exit() would cut a long report short
