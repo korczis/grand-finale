@@ -287,6 +287,7 @@ required = true
 [extra.form.trial]
 again = "Open the mail again with the same challenge"
 answer = "The answer that arrived"
+answer_help = "The text stays on this page and is gone when you close it. The page cannot tell whether the message really travelled: it reads only what you paste."
 body = """
 This is a trial challenge, nothing will be started.
 
@@ -298,6 +299,7 @@ Valid until {until}."""
 lead = "One tap opens your mail with a challenge ready. Send it to yourself, answer it and paste the answer here. The code that judges it is the code that would read it at the plan's host. This page sends nothing."
 link = "mailto:?subject={subject}&body={body}"
 sent = "This is your challenge. If your mail did not open, copy the message and send it to yourself:"
+signed = false
 skipped = ["The signature of the mail service that received the message. Only the plan's host holds its key.", "That the sender's domain sent the message (DMARC). Only the receiving service knows the result.", "That the answer came from the account, number or address your plan names."]
 start = "Open my mail with a challenge"
 subject = "Grand Finale trial challenge"
@@ -313,6 +315,7 @@ refused = "Not valid. The plan would go on waiting."
 "evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
 "evidence.ignored.activity_is_not_confirmation" = "There is no code in the text. A message alone confirms nothing."
 "evidence.rejected.bad_code" = "This code does not belong to this challenge. Each trial has its own."
+other = "The answer does not match this challenge."
 "trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
 
 [[extra.other_family]]

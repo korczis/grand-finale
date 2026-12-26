@@ -12,11 +12,13 @@ const SECTION = { detection: ['konektory/detekce', 'en/connectors/detection'], r
 const TRIED = readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'shared').map((d) => {
   const m = parse(readFileSync(path.join(DIR, d.name, 'module.toml'), 'utf8'));
   return { id: d.name, cs: `${SECTION[m.family][0]}/${m.slug_cs}/`, en: `${SECTION[m.family][1]}/${m.slug_en}/` };
-}).filter((c) => siteText(`${c.cs}index.html`).includes('data-connector-trial='));
+}).map((c) => ({ ...c, html: siteText(`${c.cs}index.html`) })).filter((c) => c.html.includes('data-connector-trial='));
+const SIGNED = TRIED.filter((c) => !c.html.includes('data-trial-message'));
+const BY_MESSAGE = TRIED.filter((c) => !SIGNED.includes(c));
 /** The application each connector's message goes to; one without is handed to the share sheet. */
 const OPENS = { 'email-check-in': 'mailto:', 'sms-check-in': 'sms:', 'telegram-bot': 'tg:' };
 const EMAIL = TRIED.find((c) => c.id === 'email-check-in');
-const SHARED = TRIED.find((c) => !OPENS[c.id]);
+const SHARED = BY_MESSAGE.find((c) => !OPENS[c.id]);
 const verdict = (page) => page.locator('[data-trial-verdict]');
 
 /** The page with applications that keep what they are given; `share` is what the sheet answers. */
@@ -56,7 +58,7 @@ test('the connectors with a trial are the ones the list of gaps no longer names'
   for (const { id } of TRIED) expect(gaps).not.toContain(id);
 });
 
-for (const c of TRIED) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
+for (const c of BY_MESSAGE) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
   test(`${c.id} ${lang} ${width}: a challenge leaves in the reader's application and its answer is read`, async ({ page }) => {
     const ui = UI[lang];
     await page.setViewportSize({ width, height: 844 });
@@ -75,6 +77,7 @@ for (const c of TRIED) for (const lang of ['cs', 'en']) for (const width of [390
     await expect(page.locator('[data-trial-reason]')).toHaveText(ui.ctrial_rule_bad_code);
     await answer(page, `Ano.\n\n> ${first.body.replaceAll('\n', '\n> ')}`, 'confirmed');
     await expect(verdict(page)).toContainText(ui.ctrial_outcome_confirmed);
+    await expect(page.locator('[data-trial-reason]')).toHaveText(ui.ctrial_rule_confirmed);
     await expect(page.locator('[data-trial-skipped]')).toContainText(ui.ctrial_skip_account);
     await expect(page.locator('[data-connector-trial]')).not.toContainText('missing ui.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -90,6 +93,54 @@ for (const c of TRIED) for (const lang of ['cs', 'en']) for (const width of [390
     for (const { code } of [first, second]) expect(kept + asked.join(' ')).not.toContain(code);
   });
 }
+
+for (const c of SIGNED) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
+  test(`${c.id} ${lang} ${width}: a key made in the browser signs the challenge, and one changed character is refused`, async ({ page }) => {
+    const ui = UI[lang];
+    const reason = page.locator('[data-trial-reason]');
+    const field = page.locator('#trial-answer');
+    await page.setViewportSize({ width, height: 844 });
+    const asked = [];
+    page.on('request', (r) => asked.push(r.url() + (r.postData() || '')));
+    await open(page, c[lang]);
+    await page.locator('[data-trial-start]').click();
+    await expect(field).toHaveValue(/"signature":"[0-9a-f]{128}"/);
+    const signed = await field.inputValue();
+    await page.locator('[data-trial-judge]').click();
+    await expect(verdict(page)).toHaveAttribute('data-outcome', 'confirmed');
+    await expect(reason).toHaveText(ui.ctrial_rule_signed_confirmed);
+    await expect(page.locator('[data-trial-skipped]')).toContainText(ui.ctrial_skip_own_key);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+    await answer(page, signed.replace(/.(?="\}$)/, (d) => (d === '0' ? '1' : '0')), 'refused');
+    await expect(reason).toHaveText(ui.ctrial_rule_bad_signature);
+    await answer(page, signed.replace('"nonce"', '"once"'), 'refused');
+    await expect(reason).toHaveText(ui.ctrial_rule_malformed);
+    if (c.id === 'git-signed-commit') {
+      await answer(page, signed.split('\n')[0], 'refused');
+      await expect(reason).toHaveText(ui.ctrial_rule_no_answer);
+    }
+    // another trial has another key and another challenge
+    await page.locator('[data-trial-start]').click();
+    await expect(field).toHaveValue(/"signature"/);
+    expect(await field.inputValue()).not.toBe(signed);
+    await answer(page, signed, 'refused');
+    await expect(reason).toHaveText(ui.ctrial_rule_other);
+    await expect(page.locator('[data-connector-trial]')).not.toContainText('missing ui.');
+
+    const signature = signed.match(/[0-9a-f]{128}/)[0];
+    const kept = await page.evaluate(() => location.href + JSON.stringify({ ...localStorage, ...sessionStorage }));
+    expect(kept + asked.join(' ')).not.toContain(signature);
+  });
+}
+
+test('a browser without Ed25519 says so', async ({ page }) => {
+  await open(page, SIGNED[0].cs);
+  await page.evaluate(() => { crypto.subtle.generateKey = async () => { throw new DOMException('no', 'NotSupportedError'); }; });
+  await page.locator('[data-trial-start]').click();
+  await expect(page.locator('[data-trial-unsupported]')).toHaveText(UI.cs.ctrial_unsupported);
+  await expect(page.locator('[data-trial-open]')).toBeHidden();
+});
 
 test('where the browser cannot share, the challenge is copied; a closed sheet copies nothing', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

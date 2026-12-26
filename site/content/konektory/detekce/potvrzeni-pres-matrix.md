@@ -259,6 +259,7 @@ required = true
 [extra.form.trial]
 again = "Předat stejnou výzvu znovu"
 answer = "Odpověď, která ti přišla"
+answer_help = "Text zůstává na téhle stránce a zmizí, když ji zavřeš. Stránka nepozná, jestli zpráva opravdu cestovala: čte jen to, co vložíš."
 body = """
 Tohle je zkušební výzva, nic se nespustí.
 
@@ -270,6 +271,7 @@ Platí do {until}."""
 lead = "Jedním klepnutím předáš výzvu svojí aplikaci pro Matrix, třeba Elementu. Kde prohlížeč sdílet neumí, výzva se zkopíruje. Pošli ji sobě, odpověz a vlož odpověď sem. Naše stránka nic neposílá."
 link = ""
 sent = "Tohle je tvoje výzva. Pošli ji do místnosti, kde jsi jen ty:"
+signed = false
 skipped = ["Že zprávu předal domovský server Matrixu. Jeho token zná jen hostitel plánu.", "Že zpráva přišla do místnosti plánu.", "Že odpověď přišla z účtu, čísla nebo adresy, které máš v plánu."]
 start = "Předat výzvu do Matrixu"
 subject = "Zkušební výzva Grand Finale"
@@ -285,6 +287,7 @@ refused = "Neplatí. Plán by čekal dál."
 "evidence.accepted.late_confirmation" = "Cyklus by ještě zastavila, ale nepotvrdí ho."
 "evidence.ignored.activity_is_not_confirmation" = "V textu není žádný kód. Samotná zpráva nic nepotvrzuje."
 "evidence.rejected.bad_code" = "Tenhle kód k téhle výzvě nepatří. Každá zkouška má svůj vlastní."
+other = "Odpověď se neshoduje s touhle výzvou."
 "trial.window_over" = "Plán už na odpověď nečeká. Začni novou zkoušku."
 
 [[extra.other_family]]

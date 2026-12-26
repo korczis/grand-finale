@@ -228,6 +228,31 @@ shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy do
 source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
 too_many = "Vybráno je víc než 64 položek."
 
+[extra.form.trial]
+answer = "Podepsaná odpověď"
+answer_help = "Můžeš ji změnit. Klíč i odpověď zůstávají na téhle stránce a zmizí, když ji zavřeš."
+lead = "Prohlížeč vytvoří nový klíč a podepíše jím čerstvou výzvu, jako by to udělal tvůj vlastní nástroj. Podpis ověří stejný kód, který by ho četl u hostitele plánu. Pak zkus v odpovědi změnit jediný znak podpisu. Nic se nikam neposílá."
+link = ""
+signed = true
+skipped = ["Že odpověď dorazila k hostiteli plánu. Stránka nic neposlala.", "Že klíč je tvůj. Tenhle vznikl teď a zmizí se stránkou; v plánu máš svůj vlastní."]
+start = "Vytvořit klíč a podepsat výzvu"
+title = "Vyzkoušej ho doopravdy"
+
+[extra.form.trial.outcomes]
+confirmed = "Platí. Plán by tuhle odpověď přijal jako tvoje potvrzení."
+late = "Pozdě. Odpověď přišla, až když okno skončilo."
+refused = "Neplatí. Plán by čekal dál."
+
+[extra.form.trial.rules]
+"evidence.accepted.deliberate_confirmation" = "Podpis sedí k téhle výzvě a přišel včas."
+"evidence.accepted.late_confirmation" = "Cyklus by ještě zastavila, ale nepotvrdí ho."
+"evidence.ignored.activity_is_not_confirmation" = "Commit žádnou odpověď nenese. Běžná práce nic nepotvrzuje."
+"evidence.rejected.bad_signature_encoding" = "Podpis k odpovědi nepatří. Stačí jeden změněný znak."
+"evidence.rejected.malformed" = "Odpověď nejde přečíst. Chybí jí část, nebo má něco navíc."
+"evidence.rejected.signature_mismatch" = "Podpis k odpovědi nepatří. Stačí jeden změněný znak."
+other = "Odpověď se neshoduje s touhle výzvou."
+"trial.window_over" = "Plán už na odpověď nečeká. Začni novou zkoušku."
+
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 family = "release"

@@ -17,7 +17,8 @@
 //!
 //! A connector tried in the reader's browser (ADR 0027): `{"op": "trial_open", "id", "plan",
 //! "channel", "random", "now"}` gives the trial's own plan, its challenge and the code an answer
-//! carries; `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
+//! carries (with a `"public_key"`, the plan that key's owner has to authorize and what their signed
+//! answer travels in); `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
 //!
 //! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
 //! JavaScript:
@@ -285,7 +286,15 @@ fn trial_open(req: &Value) -> Result<Value, String> {
     let (p, _) = plan_of(req)?;
     let now = parse_instant(text(req, "now")?).map_err(|e| e.0)?;
     let (id, channel) = (text(req, "id")?, text(req, "channel")?);
-    gf_connect::trial::open(id, p, channel, text(req, "random")?, now).map_err(|e| e.to_string())
+    let random = text(req, "random")?;
+    match req.get("public_key") {
+        None => gf_connect::trial::open(id, p, channel, random, now),
+        Some(_) => {
+            let key = text(req, "public_key")?;
+            gf_connect::trial::open_signed(id, p, channel, random, key, now)
+        }
+    }
+    .map_err(|e| e.to_string())
 }
 
 /// The verdict on the answer the reader brought back.
@@ -594,6 +603,15 @@ mod tests {
             "plan": t["plan"], "answer": t["code"], "now": "2026-12-26T18:31:00Z"}),
         );
         assert_eq!(v["result"]["outcome"], "confirmed", "{v}");
+        let mut by_key = req.clone();
+        by_key["public_key"] = test_public_key("anyone").into();
+        assert_eq!(ask(by_key.clone())["ok"], false, "a message has no key");
+        by_key["id"] = "signed-webhook".into();
+        by_key["channel"] = "ch.git".into();
+        let t = ask(by_key.clone())["result"].take();
+        assert_eq!(t["means"], "signature", "{t}");
+        by_key["public_key"] = 1.into();
+        assert_eq!(ask(by_key)["error"], "missing public_key");
         req["id"] = "event-webhook".into();
         assert!(ask(req.clone())["error"]
             .as_str()

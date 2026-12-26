@@ -228,6 +228,31 @@ shared_address = "Two recipients have the same address, so one person would get 
 source_name = "A source's name is lower-case letters, digits, dots and hyphens."
 too_many = "More than 64 items are chosen."
 
+[extra.form.trial]
+answer = "The signed answer"
+answer_help = "You can change it. The key and the answer stay on this page and are gone when you close it."
+lead = "The browser makes a new key and signs a fresh challenge with it, as your own tool would. The code that checks the signature is the code that would read it at the plan's host. Then try changing one character of the signature. Nothing is sent anywhere."
+link = ""
+signed = true
+skipped = ["That the answer reached the plan's host. The page sent nothing.", "That the key is yours. This one was made now and goes with the page; your plan holds your own."]
+start = "Make a key and sign the challenge"
+title = "Try it for real"
+
+[extra.form.trial.outcomes]
+confirmed = "Valid. The plan would take this answer as your confirmation."
+late = "Late. The answer came after the window had ended."
+refused = "Not valid. The plan would go on waiting."
+
+[extra.form.trial.rules]
+"evidence.accepted.deliberate_confirmation" = "The signature fits this challenge and came in time."
+"evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
+"evidence.ignored.activity_is_not_confirmation" = "The commit carries no answer. Routine work confirms nothing."
+"evidence.rejected.bad_signature_encoding" = "The signature does not belong to the answer. One changed character is enough."
+"evidence.rejected.malformed" = "The answer cannot be read. A part is missing, or something is extra."
+"evidence.rejected.signature_mismatch" = "The signature does not belong to the answer. One changed character is enough."
+other = "The answer does not match this challenge."
+"trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
+
 [[extra.other_family]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 family = "release"
