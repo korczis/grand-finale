@@ -27,7 +27,8 @@ function planted() {
   const facts = { id: 'gf.m.look', version: 1, module: 'm', behavior: { class: 'simulation', effects: 'none' }, exposure: ['console', 'mcp'] };
   docs['capabilities.json'] = {
     operations: [{ op: 'validate', class: 'read', public: true }, { op: 'simulate', class: 'simulate', public: true },
-      { op: 'evaluate', class: 'simulate', public: false }, { op: 'sign_test', class: 'test_sign', public: false }],
+      { op: 'evaluate', class: 'simulate', public: false }, { op: 'sign_test', class: 'test_sign', public: false },
+      ...['connectors', 'connector', 'binding_check'].map((op) => ({ op, class: 'read', public: true }))],
     capabilities: [{ ...facts, name: 'look', engine: [{ op: 'simulate', class: 'simulate' }], output: open,
       input: { type: 'object', properties: { id: { type: 'string' } } }, untrusted: false, aliases: {} }], fingerprint,
   };
@@ -139,9 +140,9 @@ test('the capability registry is published, holds its schema and agrees with eve
   finds(/^cs\/tools.json: tool look is no capability of the registry/, (t) => { t.docs['capabilities.json'].capabilities = []; });
   // The operations offered to tools are the pinned ones, whatever the registry says: no more, no fewer.
   const ops = (t) => t.docs['capabilities.json'].operations;
-  finds(/^capabilities.json: it offers tools the operations sign_test, simulate, validate, not/, (t) => { ops(t)[3].public = true; });
-  finds(/^capabilities.json: it offers tools the operations evaluate, simulate, validate/, (t) => { ops(t)[2].public = true; });
-  finds(/^capabilities.json: it offers tools the operations simulate, not validate, simulate/, (t) => { ops(t)[0].public = false; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, sign_test, simulate, validate, not/, (t) => { ops(t)[3].public = true; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, evaluate, simulate, validate/, (t) => { ops(t)[2].public = true; });
+  finds(/^capabilities.json: it offers tools the operations binding_check, connector, connectors, simulate, not validate, simulate/, (t) => { ops(t)[0].public = false; });
   finds(/tool look: it asks the engine to evaluate/, (t) => { ops(t)[2].public = true; ['cs', 'en'].forEach((l) => { t.docs[`${l}/tools.json`].tools[0].engine = ['evaluate']; }); });
   // Every fact of a tool is the registry's, in every language.
   const told = (change) => (t) => change(t.docs['en/tools.json'].tools[0]);

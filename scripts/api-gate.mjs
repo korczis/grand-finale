@@ -9,7 +9,7 @@
 //   schema    a document its published schema does not accept, or an OpenAPI path no file answers
 //             (and a file no path describes)
 //   tool      a tool without a schema that compiles, one that is not read-only, asks the engine for
-//             anything but validate and simulate, or is named after an effect or a secret; a tool
+//             an operation outside TOOL_OPERATIONS, or is named after an effect or a secret; a tool
 //             or capability listed twice; a fact a tool and its capability both state that differs
 //   shape     a list that is not one, named rather than stopping the gate
 //   private   a local path, a machine name, an address of a network or a mail address
