@@ -21,9 +21,8 @@ This is a pre-release. Everything Grand Finale does is **simulated**:
 - Fixtures and the simulator sign with **public test keys**, derived from a published seed on
   purpose. They are valid against no service; finding them is not a vulnerability.
 
-The engine, simulator, CLI and WASM build are on the branch `feat/engine-simulator`
-([pull request #1](https://github.com/korczis/grand-finale/pull/1)) and not yet merged; `main`
-holds the documentation site and the repository tooling. Reports against either are welcome.
+The engine, the simulator, the command line, the WASM build and the site are all on `main`. Reports
+against any of them are welcome.
 
 Do not use Grand Finale to protect a real person, real evidence or real credentials. No
 security audit has been carried out, and nothing here claims that the system cannot be bypassed,

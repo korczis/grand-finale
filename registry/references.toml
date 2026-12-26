@@ -1,0 +1,180 @@
+# The bibliography of the technical documents (rule project.documents-are-papers). Each entry was
+# read back from Crossref or the RFC editor on 2026-12-26. A document cites an entry as
+# [<cite>](#ref-<key>); `cargo xtask gen` writes its References section and refuses an unknown key.
+schema = "grand-finale.references/v1"
+
+# The documents that argue a design: each states its limits and cites what it rests on.
+papers = [
+  "docs/wiki/Actions-and-Recovery.md",
+  "docs/wiki/Coordination-and-Distribution.md",
+  "docs/wiki/Cycle-Evaluation.md",
+  "docs/wiki/Evidence-and-Trust.md",
+  "docs/wiki/Plan-Schema.md",
+  "docs/wiki/Rhai-Policy-Sandbox.md",
+  "docs/wiki/Testing-and-Reproduction.md",
+  "docs/wiki/Threat-Model.md",
+  "docs/wiki/WASM-and-Browser-Editor.md",
+  "formal/README.md",
+]
+
+[[reference]]
+key = "bernstein-2012"
+cite = "Bernstein et al., 2012"
+authors = "D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang"
+title = "High-speed high-security signatures"
+in = "Journal of Cryptographic Engineering 2(2), 77-89"
+year = 2012
+url = "https://doi.org/10.1007/s13389-012-0027-1"
+
+[[reference]]
+key = "chandra-1996"
+cite = "Chandra and Toueg, 1996"
+authors = "T. D. Chandra, S. Toueg"
+title = "Unreliable failure detectors for reliable distributed systems"
+in = "Journal of the ACM 43(2), 225-267"
+year = 1996
+url = "https://doi.org/10.1145/226643.226647"
+
+[[reference]]
+key = "claessen-2000"
+cite = "Claessen and Hughes, 2000"
+authors = "K. Claessen, J. Hughes"
+title = "QuickCheck: a lightweight tool for random testing of Haskell programs"
+in = "Proceedings of the fifth ACM SIGPLAN International Conference on Functional Programming, 268-279"
+year = 2000
+url = "https://doi.org/10.1145/351240.351266"
+
+[[reference]]
+key = "fischer-1985"
+cite = "Fischer et al., 1985"
+authors = "M. J. Fischer, N. A. Lynch, M. S. Paterson"
+title = "Impossibility of distributed consensus with one faulty process"
+in = "Journal of the ACM 32(2), 374-382"
+year = 1985
+url = "https://doi.org/10.1145/3149.214121"
+
+[[reference]]
+key = "haas-2017"
+cite = "Haas et al., 2017"
+authors = "A. Haas, A. Rossberg, D. L. Schuff, B. L. Titzer, M. Holman, D. Gohman, L. Wagner, A. Zakai, J. F. Bastien"
+title = "Bringing the web up to speed with WebAssembly"
+in = "Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation, 185-200"
+year = 2017
+url = "https://doi.org/10.1145/3062341.3062363"
+
+[[reference]]
+key = "kahn-1962"
+cite = "Kahn, 1962"
+authors = "A. B. Kahn"
+title = "Topological sorting of large networks"
+in = "Communications of the ACM 5(11), 558-562"
+year = 1962
+url = "https://doi.org/10.1145/368996.369025"
+
+[[reference]]
+key = "lamport-1977"
+cite = "Lamport, 1977"
+authors = "L. Lamport"
+title = "Proving the correctness of multiprocess programs"
+in = "IEEE Transactions on Software Engineering SE-3(2), 125-143"
+year = 1977
+url = "https://doi.org/10.1109/TSE.1977.229904"
+
+[[reference]]
+key = "lamport-1978"
+cite = "Lamport, 1978"
+authors = "L. Lamport"
+title = "Time, clocks, and the ordering of events in a distributed system"
+in = "Communications of the ACM 21(7), 558-565"
+year = 1978
+url = "https://doi.org/10.1145/359545.359563"
+
+[[reference]]
+key = "lamport-1982"
+cite = "Lamport et al., 1982"
+authors = "L. Lamport, R. Shostak, M. Pease"
+title = "The Byzantine generals problem"
+in = "ACM Transactions on Programming Languages and Systems 4(3), 382-401"
+year = 1982
+url = "https://doi.org/10.1145/357172.357176"
+
+[[reference]]
+key = "lamport-1998"
+cite = "Lamport, 1998"
+authors = "L. Lamport"
+title = "The part-time parliament"
+in = "ACM Transactions on Computer Systems 16(2), 133-169"
+year = 1998
+url = "https://doi.org/10.1145/279227.279229"
+
+[[reference]]
+key = "moura-2021"
+cite = "de Moura and Ullrich, 2021"
+authors = "L. de Moura, S. Ullrich"
+title = "The Lean 4 theorem prover and programming language"
+in = "Automated Deduction (CADE 28), Lecture Notes in Computer Science, 625-635"
+year = 2021
+url = "https://doi.org/10.1007/978-3-030-79876-5_37"
+
+[[reference]]
+key = "rfc-6234"
+cite = "RFC 6234"
+authors = "D. Eastlake 3rd, T. Hansen"
+title = "US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)"
+in = "RFC 6234, IETF"
+year = 2011
+url = "https://www.rfc-editor.org/rfc/rfc6234"
+
+[[reference]]
+key = "rfc-8032"
+cite = "RFC 8032"
+authors = "S. Josefsson, I. Liusvaara"
+title = "Edwards-Curve Digital Signature Algorithm (EdDSA)"
+in = "RFC 8032, IRTF"
+year = 2017
+url = "https://www.rfc-editor.org/rfc/rfc8032"
+
+[[reference]]
+key = "rfc-8785"
+cite = "RFC 8785"
+authors = "A. Rundgren, B. Jordan, S. Erdtman"
+title = "JSON Canonicalization Scheme (JCS)"
+in = "RFC 8785"
+year = 2020
+url = "https://www.rfc-editor.org/rfc/rfc8785"
+
+[[reference]]
+key = "rfc-9591"
+cite = "RFC 9591"
+authors = "D. Connolly, C. Komlo, I. Goldberg, C. A. Wood"
+title = "The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures"
+in = "RFC 9591, IRTF"
+year = 2024
+url = "https://www.rfc-editor.org/rfc/rfc9591"
+
+[[reference]]
+key = "saltzer-1975"
+cite = "Saltzer and Schroeder, 1975"
+authors = "J. H. Saltzer, M. D. Schroeder"
+title = "The protection of information in computer systems"
+in = "Proceedings of the IEEE 63(9), 1278-1308"
+year = 1975
+url = "https://doi.org/10.1109/PROC.1975.9939"
+
+[[reference]]
+key = "schneider-1990"
+cite = "Schneider, 1990"
+authors = "F. B. Schneider"
+title = "Implementing fault-tolerant services using the state machine approach: a tutorial"
+in = "ACM Computing Surveys 22(4), 299-319"
+year = 1990
+url = "https://doi.org/10.1145/98163.98167"
+
+[[reference]]
+key = "shamir-1979"
+cite = "Shamir, 1979"
+authors = "A. Shamir"
+title = "How to share a secret"
+in = "Communications of the ACM 22(11), 612-613"
+year = 1979
+url = "https://doi.org/10.1145/359168.359176"

@@ -5,6 +5,10 @@ An effect is the last step of a long path, and every step can stop it. This page
 restart and how a paused plan resumes. **Every effect is simulated:** a release writes a synthetic
 document's id and its recipients to a local outbox, and nothing leaves the process.
 
+Two properties are claimed. The first is a safety property in the sense of [Lamport, 1977](#ref-lamport-1977): no effect
+happens unless its whole path was satisfied. The second is that recovery is replay: a restarted
+engine reaches the same decisions, because they are a function of the log ([Schneider, 1990](#ref-schneider-1990)).
+
 > **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-engine/src/adapters.rs`. Threshold
 > custody is [ADR 0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md),
 > status proposed.
@@ -102,10 +106,11 @@ change invalidates the signature until the principal signs again.
 
 A logical quorum inside software does not bind an operator who holds plaintext and a credential
 that can publish it. ADR 0009 proposes per-recipient encryption on the principal's device, a
-content key split k-of-n among friends or independent nodes and released only on a signature
+content key split k-of-n ([Shamir, 1979](#ref-shamir-1979)) among friends or independent nodes and released only on a signature
 over `(plan_digest, cycle, action_id, effect_id)`, and no operator holding a publishing
 credential. Coercion of k share holders could still release early, and recovery when shares are
-lost needs a documented procedure before any real release exists.
+lost needs a documented procedure before any real release exists. The signature that releases the key could
+itself be made by a threshold of nodes ([RFC 9591](#ref-rfc-9591)); no such protocol is chosen or built.
 
 ## Proven by
 
@@ -113,6 +118,26 @@ Scenarios `silent-release`, `cancel-during-hold`, `cancel-after-effect`, `partit
 `no-agreement`; tests `restart_replays_the_log_and_runs_each_effect_once`,
 `runtime_invariant_r1_holds_even_if_validation_is_bypassed`,
 `cancellation_versus_decision_ordering`.
+
+## Limits
+
+- **"Once" holds for the local outbox.** The effect ledger and the outbox are files of one process. A
+  real carrier can accept a message and lose the answer, and then only the provider's own
+  idempotency can prevent a second one.
+- **An effect cannot be taken back.** A stand-down after it is recorded and changes nothing.
+- **Liveness is not promised.** Coordinators who never agree pause the plan, by design.
+- **The operator can skip all of it** until threshold custody exists ([[Threat Model]]).
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-lamport-1977"></a>**Lamport, 1977.** L. Lamport. *Proving the correctness of multiprocess programs*. IEEE Transactions on Software Engineering SE-3(2), 125-143, 1977. <https://doi.org/10.1109/TSE.1977.229904>
+- <a id="ref-rfc-9591"></a>**RFC 9591.** D. Connolly, C. Komlo, I. Goldberg, C. A. Wood. *The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures*. RFC 9591, IRTF, 2024. <https://www.rfc-editor.org/rfc/rfc9591>
+- <a id="ref-schneider-1990"></a>**Schneider, 1990.** F. B. Schneider. *Implementing fault-tolerant services using the state machine approach: a tutorial*. ACM Computing Surveys 22(4), 299-319, 1990. <https://doi.org/10.1145/98163.98167>
+- <a id="ref-shamir-1979"></a>**Shamir, 1979.** A. Shamir. *How to share a secret*. Communications of the ACM 22(11), 612-613, 1979. <https://doi.org/10.1145/359168.359176>
+
+<!-- gf:references:end -->
 
 ## Related
 

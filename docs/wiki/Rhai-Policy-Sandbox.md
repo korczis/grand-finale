@@ -7,6 +7,9 @@ bounded operations and sizes, and returns a proposal the host checks against the
 **A policy proposes; the host enforces.** Any failure is the outcome `unknown`, so a policy
 cannot weaken an invariant or reach outside the evaluator.
 
+This follows two principles of [Saltzer and Schroeder, 1975](#ref-saltzer-1975): least privilege, so a policy holds no capability at all, and
+fail-safe defaults, so what is not explicitly allowed ends as `unknown`.
+
 > **Source.** The policy host is `crates/gf-engine/src/policy.rs` and the fixture policies are
 > `fixtures/policies/*.rhai`. The decision is
 > [ADR 0005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md).
@@ -29,9 +32,9 @@ an integer.
 
 | Call site | Must return | `ctx` keys | The host accepts |
 |---|---|---|---|
-| `branch.call` | a string | `cycle`, `missed_cycles`, `channels_healthy`, `channels_total`, `activity`, `rejected` | one of the node's declared `routes` |
-| `attestation.grace` | an integer (hours) | `cycle`, `missed_cycles`, `friends`, `default_grace_hours` | `min_grace <= hours <= max_grace` |
-| `quorum.raise` | an integer | `cycle`, `friends`, `threshold`, `missed_cycles` | `threshold <= value <= friends` (it may only raise) |
+| `call` of a `branch` | a string | `cycle`, `missed_cycles`, `channels_healthy`, `channels_total`, `activity`, `rejected` | one of the node's declared `routes` |
+| `grace` of an `attestation` | an integer (hours) | `cycle`, `missed_cycles`, `friends`, `default_grace_hours` | `min_grace <= hours <= max_grace` |
+| `raise` of a `quorum` | an integer | `cycle`, `friends`, `threshold`, `missed_cycles` | `threshold <= value <= friends` (it may only raise) |
 
 `channels_healthy`, `channels_total`, `activity` and `rejected` describe the window that just
 ended: channels verified healthy for the whole window, channels challenged, activity entries
@@ -201,6 +204,23 @@ The rules of each built connector are shown on its page, with the cases they are
 (an undeclared route, a grace of 9999 hours, a lowered threshold, an endless loop and a missing
 function each end as `unknown`) and `two_policies_change_behavior_without_recompiling`. The unit
 tests in `policy.rs` cover top-level statements, imports and `eval`, and the operation limit.
+
+## Limits
+
+- **A policy can still be a bad policy.** It may escalate too early or never, within the bounds. The
+  host checks the shape and the range of an answer, not its wisdom.
+- **The sandbox is as good as its interpreter.** It rests on Rhai at one pinned version; no proof
+  covers the interpreter, and no separate process or memory limit stands behind it.
+- **The operation limit is not a time limit.** 20,000 operations take a different time on every
+  machine.
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-saltzer-1975"></a>**Saltzer and Schroeder, 1975.** J. H. Saltzer, M. D. Schroeder. *The protection of information in computer systems*. Proceedings of the IEEE 63(9), 1278-1308, 1975. <https://doi.org/10.1109/PROC.1975.9939>
+
+<!-- gf:references:end -->
 
 ## Related
 

@@ -2,7 +2,8 @@
 
 A plan is one JSON document, `grand-finale.plan/v1`. The editor, the command line, the runtime,
 the WASM build and the site all read this one model. Every type refuses unknown fields
-(`deny_unknown_fields`). This page is written from `crates/gf-model/src/plan.rs` and
+(`deny_unknown_fields`), because a field that is read by nobody would still be signed. This page is
+written from `crates/gf-model/src/plan.rs` and
 `crates/gf-model/src/validate.rs`.
 
 > **Source.** `crates/gf-model/src/plan.rs`. A generated JSON
@@ -77,7 +78,7 @@ coordinators or less is the warning `minority_threshold`: two disjoint groups co
 Every non-terminal node must have an edge for each outcome it can produce (the table is on
 [[WASM and Browser Editor]]), with one exception: an `unknown` outcome without an edge is routed to a safe
 pause and listed in `inferred.implicit_pauses`. The graph must be acyclic; the validator orders
-it with AlgoGlyph's Kahn order (`algoglyph-kernels`, `workflow::planner::topo_order`).
+it with AlgoGlyph's implementation of Kahn's algorithm ([Kahn, 1962](#ref-kahn-1962); `algoglyph-kernels`, `workflow::planner::topo_order`).
 
 **S1.** Every path from the schedule to an `action` passes a `window` by `elapsed` and a `quorum`
 by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_path`.
@@ -114,6 +115,27 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 `dangling_edge`, `bad_outcome`, `duplicate_outcome`, `edge_into_schedule`,
 `unhandled_outcome`, `cycle`, `unsafe_path`.
 
+A channel that takes a proof made with the person's own key
+([ADR 0020](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0020-a-response-proves-itself-with-the-persons-own-key.md))
+adds these:
+
+| Code | Refused because |
+|---|---|
+| `bad_channel_verifier` | the verifier a channel names does not have the role `principal` |
+| `code_channel_names_verifier` | a code needs no key, so a code channel names no verifier |
+| `proof_kind_mismatch` | this kind of channel does not carry this kind of proof |
+| `proof_key_mismatch` | the verifier's algorithm cannot make the proof the channel asks for |
+| `response_key_role` | a passkey, an address or an SSH key only answers challenges, so its role is `principal` |
+| `principal_key_not_ed25519` | the principal's own key, which signs revisions and stand-downs, is not Ed25519 |
+| `no_credential_id` | a passkey does not name its credential |
+| `bad_credential_id` | the credential id is not base64url without padding, 16 to 1023 bytes |
+| `credential_id_not_passkey` | a verifier that is no passkey has a credential id |
+| `no_relying_party` | a passkey channel names no relying party |
+| `relying_party_not_passkey` | a channel that is no passkey channel names a relying party |
+| `bad_rp_id` | the relying party's id is not a domain name in lowercase |
+| `bad_origins` | the relying party has no origin, or too many |
+| `bad_origin` | an origin is not `https` (or `http` on localhost), or its host is not under the relying party's id |
+
 ### Warning codes
 
 `no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `window_fills_the_period` (the window
@@ -125,7 +147,8 @@ that failed is asked again for fewer friends on the way to an action), `unreacha
 
 ## Digest and authorization
 
-The digest is `sha256:` over GF-CJ1 of the plan with `authorization` removed and each node's
+GF-CJ1 is the canonical form of [RFC 8785](#ref-rfc-8785) restricted to integers, so that one plan has one sequence of
+bytes. The digest is `sha256:` over GF-CJ1 of the plan with `authorization` removed and each node's
 `ui` removed. The principal authorizes a revision by signing
 `{"type":"gf.plan/v1","plan":<id>,"revision":<n>,"digest":<digest>}` with Ed25519. The
 authorization is invalid when its digest is stale, when a verifier other than the principal
@@ -182,6 +205,23 @@ and two of its nodes:
 
 `cargo xtask gen` fills the fixture's policy sources from `fixtures/policies/*.rhai`, its public
 keys from the test keys, derives the `journalist-cautious` variant and signs both plans.
+
+## Limits
+
+- **S1 is about paths, not about sense.** It proves that no route reaches an effect without a
+  verified window and a met quorum. A plan with a one-hour window and one friend passes it.
+- **The digest covers the plan, not its surroundings.** What an address or a document id refers to
+  can change without changing the digest.
+- **Bounds are chosen, not derived.** The limits on time and size are decisions of this version.
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-kahn-1962"></a>**Kahn, 1962.** A. B. Kahn. *Topological sorting of large networks*. Communications of the ACM 5(11), 558-562, 1962. <https://doi.org/10.1145/368996.369025>
+- <a id="ref-rfc-8785"></a>**RFC 8785.** A. Rundgren, B. Jordan, S. Erdtman. *JSON Canonicalization Scheme (JCS)*. RFC 8785, 2020. <https://www.rfc-editor.org/rfc/rfc8785>
+
+<!-- gf:references:end -->
 
 ## Related
 

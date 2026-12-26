@@ -1,0 +1,31 @@
+id: I0514
+milestone: M022
+title: "Every technical document is current, argued, bounded and sourced, and a gate refuses what is not"
+slug: documents-are-papers
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The wiki, the READMEs of the crates and of the proofs, and the security policy name only what the repository has, take their lists from the source, state their limits and cite what they rest on."
+why: "The owner on 2026-12-26, verbatim: 'vsechny dokumenty, markdowns musi byt upd to date, and academic paper quality'. Measured at 3283caf7: no list of sources on any of 22 wiki pages, 14 codes of the validator undocumented, a scenario table of 17 rows for 22 scenarios, and a security policy that said the engine was not on main."
+scope:
+  - "docs/"
+  - "formal/"
+  - "crates/"
+  - "registry/references.toml"
+  - "xtask/src/"
+  - ".ai/repo/rules/project/"
+  - "SECURITY.md"
+  - "README.md"
+depends_on: [I0513]
+acceptance_criteria:
+  - "cargo xtask gen --check refuses a document that names a file, rule id, test or scenario the repository does not have, a stale list, an unknown or unused source and a paper without its limits"
+  - "Each document that argues a design states its limits and cites its sources, each read back from Crossref or the publisher"
+  - "Somebody who did not write the text read each paper against the code, and what they found is fixed"
+  - "The GitHub wiki shows the merged text"
+validation:
+  - "cargo test -p xtask --locked papers"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the CI run on the merge, and scripts/wiki-sync.sh --check with no drift"
+created_at: 2026-12-26
+updated_at: 2026-12-26

@@ -6,6 +6,12 @@ the log, then replays every cycle from the schedule's `first` instant up to `now
 plan's graph node by node. A plan is the graph of **one cycle**; the schedule repeats it. A
 missed check-in leads to escalation, never to a conclusion about the person.
 
+The design is a deterministic state machine replayed over an ordered log ([Schneider, 1990](#ref-schneider-1990)): the state is
+never stored, it is computed from the log each time. What the log cannot say is as important. From
+silence alone nobody can tell a stopped participant from a slow one ([Fischer et al., 1985](#ref-fischer-1985)), so the engine asks
+for a second kind of evidence, the health of the channels, and keeps `unknown` as an outcome of its
+own.
+
 > **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-model/src/time.rs`. Time in the engine
 > is virtual: it never reads a wall clock. Every instant comes from the plan, the evidence log or
 > the caller's `now`.
@@ -155,6 +161,27 @@ quorum of 2 of 3, and a release behind 2 of 3 coordinators, a 1-day acknowledgme
 `timely-confirmation`, `friend-confirms-contact`, `late-confirmation`, `channel-outage`,
 `cautious-policy`, `automated-activity`. Run them with `grand-finale simulate`
 ([[Build and Verify]]) or in the browser at <https://ifever.dev/en/simulate/>.
+
+## Limits
+
+- **The health reports are trusted.** They play the part of a failure detector, which may be wrong
+  ([Chandra and Toueg, 1996](#ref-chandra-1996)). A monitor that reports a dead channel as healthy turns an outage into verified silence;
+  `min_healthy_channels` above 1 only asks for more than one such mistake.
+- **Verified silence is about channels, not about a person.** It says that a reply would have
+  arrived. It does not say why none came.
+- **Replay costs time linear in the log and the cycles.** One call evaluates at most 520 cycles.
+- **Nothing calls the engine by itself.** A scheduler on a real clock is proposed, so today a missed
+  evaluation is a missed deadline.
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-chandra-1996"></a>**Chandra and Toueg, 1996.** T. D. Chandra, S. Toueg. *Unreliable failure detectors for reliable distributed systems*. Journal of the ACM 43(2), 225-267, 1996. <https://doi.org/10.1145/226643.226647>
+- <a id="ref-fischer-1985"></a>**Fischer et al., 1985.** M. J. Fischer, N. A. Lynch, M. S. Paterson. *Impossibility of distributed consensus with one faulty process*. Journal of the ACM 32(2), 374-382, 1985. <https://doi.org/10.1145/3149.214121>
+- <a id="ref-schneider-1990"></a>**Schneider, 1990.** F. B. Schneider. *Implementing fault-tolerant services using the state machine approach: a tutorial*. ACM Computing Surveys 22(4), 299-319, 1990. <https://doi.org/10.1145/98163.98167>
+
+<!-- gf:references:end -->
 
 ## Related
 

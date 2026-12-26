@@ -12,7 +12,7 @@ and their witnesses.
 |---|---|
 | [`Model.lean`](Model.lean) | `gf-model`: plan, nodes, edges, evidence, statements, abstract crypto. |
 | [`Ingest.lean`](Ingest.lean) | `eval.rs` `evaluate_with`: the host's ingest of the raw log, and its well-formedness. |
-| [`Eval.lean`](Eval.lean) | `eval.rs`: `check_response`, `stand_down`, `healthy`, each node, coordinator rounds, `find_cancel`, `action`, `run_cycle`, `evaluate`. |
+| [`Eval.lean`](Eval.lean) | `eval.rs`: `check_response`, `stand_down`, `healthy`, each node, coordinator rounds, `cancel_at`, `action`, `run_cycle`, `evaluate`. |
 | [`Fixture.lean`](Fixture.lean) | A concrete synthetic plan and log, the shape of the `silent-release` scenario. |
 | [`Lemmas.lean`](Lemmas.lean), [`Scans.lean`](Scans.lean), [`Checks.lean`](Checks.lean) | What each step and scan can and cannot do. |
 | [`Cycle.lean`](Cycle.lean) | The cycle invariant every step preserves. |

@@ -4,6 +4,10 @@ The engine is built to be checked by anyone: the same plan, log and `now` give a
 trace and trace digest on any machine, in the command line and in the browser. This page lists
 what is tested, where, and how to reproduce a result yourself. Every scenario is simulated.
 
+Three kinds of evidence are kept apart. A scenario shows one case. A property test looks for a
+counterexample among random ones, after [Claessen and Hughes, 2000](#ref-claessen-2000). A theorem in Lean 4 ([de Moura and Ullrich, 2021](#ref-moura-2021)) holds for every plan
+and log of the model, and says nothing about the Rust code by itself.
+
 > The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
@@ -12,7 +16,7 @@ what is tested, where, and how to reproduce a result yourself. Every scenario is
 |---|---|
 | Rust tests, property tests, fixture expectations, WASM build, MSRV | implemented |
 | Browser tests on the built site, WASM against CLI digests | implemented |
-| Wiki drift check (`scripts/wiki-sync.sh --check`) | implemented (this wiki's source branch) |
+| Wiki drift check (`scripts/wiki-sync.sh --check`) | implemented |
 
 ## Continuous integration
 
@@ -20,18 +24,35 @@ On `main` the Pages workflow (`.github/workflows/pages.yml`) calls the Rust gate
 proofs (`lean.yml`) and deploys only when both and the site job passed, so a commit with a red test
 or proof never reaches production. `scripts/deploy-gates.test.mjs` refuses a deploy that skips one.
 
-`.github/workflows/ci.yml`, job `rust`, in this order:
+The steps of `.github/workflows/ci.yml`, in order:
 
-1. `Cargo.lock` names only crates.io and the pinned AlgoGlyph repository.
-2. `cargo fmt --all --check`
-3. `cargo clippy --workspace --all-targets --locked -- -D warnings`
-4. `cargo test --workspace --locked`
-5. `cargo xtask gen --check`: the generated fixture plans are current.
-6. `cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios`: every scenario meets its
-   expectation.
-7. `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked`
+<!-- gf:ci:begin: written by cargo xtask gen from .github/workflows/ci.yml -->
 
-Job `msrv`: `cargo +1.90 check --workspace --exclude gf-wasm --all-targets --locked`.
+| Job | Step |
+|---|---|
+| `rust` | Toolchain (rust-toolchain.toml) |
+| `rust` | Lockfile resolves only public sources |
+| `rust` | fmt |
+| `rust` | clippy |
+| `rust` | test |
+| `rust` | Generated files are current (cargo xtask gen --check) |
+| `rust` | Every fixture scenario meets its expectation |
+| `rust` | Every theorem, test, rule and scenario that formal/ names exists |
+| `rust` | No Python (rule project.no-python) |
+| `rust` | wasm build (the browser engine) |
+| `rust` | The connector contract builds for the browser too (ADR 0018) |
+| `connectors` | Toolchain (rust-toolchain.toml) with llvm-tools |
+| `connectors` | cargo-llvm-cov |
+| `connectors` | 100 % of gf-connect |
+| `connectors` | The rules of every connector answer within their budget |
+| `changed-lines` | Toolchain (rust-toolchain.toml) with llvm-tools |
+| `changed-lines` | cargo-llvm-cov |
+| `changed-lines` | Measure the workspace |
+| `changed-lines` | Every changed line ran |
+| `msrv` | Rust 1.90 (rust-version in Cargo.toml) |
+| `msrv` | check |
+
+<!-- gf:ci:end -->
 
 ## The fixture scenarios
 
@@ -39,25 +60,36 @@ Each scenario (`fixtures/scenarios/*.scenario.json`, `grand-finale.scenario/v1`)
 situation and states its expectation: the final state, the result of each cycle, exact intent
 counts, and rule ids that must or must not appear.
 
-| Scenario | Expected state | What it proves |
+<!-- gf:scenarios:begin: written by cargo xtask gen from fixtures/scenarios -->
+
+22 scenarios.
+
+| Expected state | Scenario | What happens |
 |---|---|---|
-| `timely-confirmation` | awaiting | A signed Git response, then an SMS code: nothing escalates. |
-| `friend-confirms-contact` | awaiting | After verified silence, a friend's contact closes the cycle. |
-| `late-confirmation` | awaiting | A late valid reply during escalation stands the cycle down. |
-| `malformed-and-duplicates` | awaiting | Garbage is never interpreted; duplicates count once. |
-| `cancel-during-hold` | awaiting | A stand-down during the hold wins; nothing is released. |
-| `early-stand-down` | awaiting | A copy sent before its cycle does not swallow the stand-down that arrives in time. |
-| `automated-activity` | paused | Commits, posts and a link fetch confirm nothing. |
-| `channel-outage` | paused | An outage is `unknown`, not silence. |
-| `conflicting-attestations` | paused | A friend who changes their answer abstains; the quorum is indeterminate. |
-| `forged-and-replayed` | paused | Replayed, wrong-key, guessed-code and wrong-nonce replies are rejected. |
-| `forged-attestations` | paused | Attestations for another revision, with a wrong key or by a stranger do not count. |
-| `no-agreement` | paused | One acknowledgment is not node agreement; the action pauses. |
-| `cautious-policy` | paused | A different Rhai policy changes behaviour without recompiling. |
-| `silent-release` | effected | The full path ends in the simulated release. |
-| `partition-recovery` | effected | A stale view fails round 0; round 1 agrees after the partition heals. |
-| `evening-walk-missed` | effected | A missed check-in on a class A plan raises one safety notice: no quorum, no document. |
-| `cancel-after-effect` | effected | A forged stand-down is rejected; the genuine one after the effect is recorded late. |
+| awaiting | `cancel-during-hold` | Stand-down during the hold |
+| awaiting | `early-stand-down` | A stand-down sent early and again during the hold |
+| awaiting | `friend-confirms-contact` | A friend confirms contact |
+| awaiting | `friends-disagree` | Friends disagree |
+| awaiting | `late-confirmation` | A late confirmation stands the cycle down |
+| awaiting | `malformed-and-duplicates` | Malformed input and duplicates |
+| awaiting | `timely-confirmation` | Timely deliberate confirmation |
+| awaiting | `trusted-person-reaches` | A trusted person gets in touch |
+| effected | `cancel-after-effect` | A stand-down after the effect is recorded, not rewritten |
+| effected | `evening-walk-missed` | A missed check-in on an evening walk raises one safety notice |
+| effected | `family-archive-handover` | A family archive reaches the brother after verified silence |
+| effected | `maintainer-handover` | A handover runbook reaches the named successor after verified silence |
+| effected | `partition-recovery` | Divided network, then recovery |
+| effected | `ride-without-a-return` | A ride without a return |
+| effected | `silent-release` | Verified silence leads to a simulated release |
+| paused | `automated-activity` | Activity is not confirmation |
+| paused | `cautious-policy` | Same silence, cautious policy |
+| paused | `channel-outage` | Channel outage: unknown, not silence |
+| paused | `conflicting-attestations` | Conflicting attestations |
+| paused | `forged-and-replayed` | Forged and replayed responses |
+| paused | `forged-attestations` | Forged attestations |
+| paused | `no-agreement` | Coordinators never reach agreement |
+
+<!-- gf:scenarios:end -->
 
 ## The Rust tests
 
@@ -65,7 +97,7 @@ counts, and rule ids that must or must not appear.
 
 | Test | Checks |
 |---|---|
-| `every_fixture_scenario_meets_its_expectation` | all fifteen scenarios |
+| `every_fixture_scenario_meets_its_expectation` | every scenario in `fixtures/scenarios/` |
 | `evaluation_is_deterministic_and_replays_from_the_log` | same inputs, same trace digest |
 | `event_order_in_the_input_does_not_change_decisions` | order independence |
 | `restart_replays_the_log_and_runs_each_effect_once` | recovery and idempotency |
@@ -84,6 +116,19 @@ counts, and rule ids that must or must not appear.
 
 Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time) and
 `gf-engine` (policy sandbox, adapters).
+
+## Every changed line is run by a test
+
+CI measures the whole workspace and judges the lines a change adds or modifies
+(rule `project.new-code-is-proven`). The same on your machine:
+
+```sh
+cargo llvm-cov --workspace --locked --lcov --output-path target/changed.lcov
+cargo xtask covered target/changed.lcov origin/main
+```
+
+A line no test ran is named by its file and number. One that cannot be run in a test is listed in
+`xtask/coverage-exempt.toml` with its reason, and leaves the list when it runs.
 
 ## Connector rules: tests, a benchmark and a proof
 
@@ -195,20 +240,25 @@ non-zero when a page there differs from the live wiki, so it can gate drift; wit
 shows the diff of every page it would change, and `--apply <plan digest>` publishes exactly the
 diff that was shown. See [[Home]].
 
+## Limits
+
+- **Full line coverage is not correctness.** It shows that a line ran, not that its result was
+  checked.
+- **A property test samples.** That it found no counterexample is not a proof that none exists.
+- **The model and the code are linked by tests, not by a proof.** `formal/invariants.toml` names
+  them and records each gap.
+- **Everything runs on synthetic data.** No result here is about a real provider, network or person.
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-claessen-2000"></a>**Claessen and Hughes, 2000.** K. Claessen, J. Hughes. *QuickCheck: a lightweight tool for random testing of Haskell programs*. Proceedings of the fifth ACM SIGPLAN International Conference on Functional Programming, 268-279, 2000. <https://doi.org/10.1145/351240.351266>
+- <a id="ref-moura-2021"></a>**de Moura and Ullrich, 2021.** L. de Moura, S. Ullrich. *The Lean 4 theorem prover and programming language*. Automated Deduction (CADE 28), Lecture Notes in Computer Science, 625-635, 2021. <https://doi.org/10.1007/978-3-030-79876-5_37>
+
+<!-- gf:references:end -->
+
 ## Related
 
 [[Build and Verify]] · [[Evidence and Trust]] · [[Actions and Recovery]] ·
 [Simulations](https://ifever.dev/en/simulate/)
-
-## Every changed line is run by a test
-
-CI measures the whole workspace and judges the lines a change adds or modifies
-(rule `project.new-code-is-proven`). The same on your machine:
-
-```sh
-cargo llvm-cov --workspace --locked --lcov --output-path target/changed.lcov
-cargo xtask covered target/changed.lcov origin/main
-```
-
-A line no test ran is named by its file and number. One that cannot be run in a test is listed in
-`xtask/coverage-exempt.toml` with its reason, and leaves the list when it runs.

@@ -18,7 +18,7 @@ tools, each exactly what the registry exposes on it. The reader's page, with a f
 
 ## The API
 
-Start at [`/api/v1/index.json`](https://ifever.dev/api/v1/index.json): the kinds,
+Start at [/api/v1/index.json](https://ifever.dev/api/v1/index.json): the kinds,
 their counts and where everything is. A document carries `kind`, `id`, `lang`, `title`,
 `description`, the `url` of its page, its own address in `api`, its twin in `alternate`, `links` to
 related documents and the facts of the entry in `data`. The documents are written from the same
@@ -39,7 +39,7 @@ that rises with every change a caller can notice, the surfaces it is offered on,
 behaviour: a query or a simulation, no effect, deterministic, cancelled before or after its handler
 runs. The engine operations it may ask for come from the engine's own table (`OPERATIONS` in
 `crates/gf-wasm`), where every operation has a class: a tool may ask for `read` and `simulate`,
-never `test_sign`. [`/api/v1/capabilities.json`](https://ifever.dev/api/v1/capabilities.json)
+never `test_sign`. [/api/v1/capabilities.json](https://ifever.dev/api/v1/capabilities.json)
 publishes the compiled registry without its words, with the operations and a fingerprint (SHA-256
 over its GF-CJ1 form) that every `tools.json` repeats. The site's API gate (`scripts/api-gate.mjs`)
 compares each tool in both languages with its capability there, fact by fact: the input without

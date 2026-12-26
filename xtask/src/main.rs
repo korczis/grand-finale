@@ -7,6 +7,8 @@
 //! - `languages`: refuses a Python file and a line that starts Python (rule project.no-python).
 //! - `covered <lcov> <base>`: refuses a Rust line changed since `base` that no test ran, from the report
 //!   `cargo llvm-cov --lcov` wrote (rule project.new-code-is-proven).
+//!   `gen` also writes the lists and references of the technical documents and refuses a name they
+//!   give that the repository does not have (rule project.documents-are-papers).
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
@@ -19,6 +21,7 @@ mod fixtures;
 mod formal;
 mod languages;
 mod modules;
+mod papers;
 mod portrait;
 mod presence;
 mod scene;
@@ -65,7 +68,8 @@ fn run(root: PathBuf, args: &[String]) -> Result<(), String> {
                 .and_then(|_| modules::write(&root, &mut out))
                 .and_then(|_| fixtures::run(&root, &mut out))
                 .and_then(|_| fixtures::safety(&root, &mut out))
-                .and_then(|_| site::run(&root, &mut out));
+                .and_then(|_| site::run(&root, &mut out))
+                .and_then(|_| papers::run(&root, &mut out));
             r.and_then(|_| {
                 if check && !out.stale.is_empty() {
                     Err(format!(

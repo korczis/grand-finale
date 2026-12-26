@@ -5,6 +5,9 @@ runs the same validator, simulator and evaluator as the CLI. The site's plan edi
 component over it: it edits node fields, validates, re-signs with the test key, saves, exports,
 imports and simulates. All decisions come from the module.
 
+WebAssembly gives the module a memory of its own and no way out but the functions its host hands it
+([Haas et al., 2017](#ref-haas-2017)). This module is handed none, so the page can ask it questions and it can ask for nothing.
+
 > **Source.** `crates/gf-wasm`; the editor is `site/static/js/gf-sim.js` with the template
 > `site/templates/gf/simulate.html`. On the site it is the `#editor` section of
 > <https://ifever.dev/en/simulate/>. The reader's version of the engine boundary:
@@ -18,7 +21,7 @@ imports and simulates. All decisions come from the module.
 | `gf_call` ABI v1 (`version`, `validate`, `sign_test`, `simulate`, `registry`, `test_public_key`) | implemented |
 | Field editing, validation report, re-sign with the test key, save, reload, export, import | implemented |
 | Simulating the edited plan with a fixture scenario | simulated |
-| Drawing the graph, adding or removing nodes and edges in the browser | proposed |
+| Drawing the graph, adding and removing steps and connections, undo and redo | implemented |
 | Running one path with Ed25519 keys the browser makes (`/simulate/own-keys/`) | implemented (I0097); the release stays simulated |
 | Signing an edited plan with a key its owner keeps | proposed |
 
@@ -154,6 +157,23 @@ nothing. The runtime decides.
 `tests/e2e/editor.spec.mjs` drives the editor in a real browser: save, reload, edit
 (the signature goes stale), re-sign, simulate, list fields, export, import, invalid input, a
 plan id that does not match the scenario, and the engine failing to load (HTTP 500).
+
+## Limits
+
+- **The page around the module is trusted.** A script injected into the page could show another
+  result than the module gave. The site's Content-Security-Policy narrows this and does not end it.
+- **The test key proves nothing about its user.** Anyone can derive it.
+- **A saved plan lives in one browser**, unencrypted, until its data are cleared.
+- **Equal digests show equal engines**, not a correct one: the browser and the command line are built
+  from the same source, so they share its mistakes.
+
+## References
+
+<!-- gf:references:begin: written by cargo xtask gen from registry/references.toml -->
+
+- <a id="ref-haas-2017"></a>**Haas et al., 2017.** A. Haas, A. Rossberg, D. L. Schuff, B. L. Titzer, M. Holman, D. Gohman, L. Wagner, A. Zakai, J. F. Bastien. *Bringing the web up to speed with WebAssembly*. Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation, 185-200, 2017. <https://doi.org/10.1145/3062341.3062363>
+
+<!-- gf:references:end -->
 
 ## Related
 
