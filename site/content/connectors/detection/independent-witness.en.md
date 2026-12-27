@@ -236,6 +236,33 @@ label = "Who may attest"
 name = "attesters"
 required = true
 
+[extra.form.trial]
+answer = "The signed answer"
+answer_help = "You can change it. The key and the answer stay on this page and are gone when you close it."
+attests = true
+lead = "The trial starts when nobody has answered the challenge and the plan asks another person. The browser makes them a new key and signs with it that they could not reach you. The code that checks the signature is the code that would read it at the plan's host. Then try changing one character of the answer. Nothing is sent anywhere."
+link = ""
+signed = true
+skipped = ["That there really was a silence. The trial assumes that the challenges went unanswered and that every channel worked.", "That the answer reached the plan's host. The page sent nothing.", "That the key belongs to a person in your plan. This one was made now and goes with the page."]
+start = "Make a key and sign the challenge"
+title = "Try it for real"
+
+[extra.form.trial.outcomes]
+confirmed = "Valid. The plan would count this answer."
+late = "Too late. The answer came after its time had ended."
+refused = "Not valid. The plan would not count it."
+
+[extra.form.trial.rules]
+"attestation.no_contact" = "The signature fits. One person is not enough, though: the plan waits until more of them agree."
+"evidence.accepted.deliberate_confirmation" = "The signature fits this challenge and came in time."
+"evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
+"evidence.ignored.activity_is_not_confirmation" = "The commit carries no answer. Routine work confirms nothing."
+"evidence.rejected.bad_signature_encoding" = "The signature does not belong to the answer. One changed character is enough."
+"evidence.rejected.malformed" = "The answer cannot be read. A part is missing, or something is extra."
+"evidence.rejected.signature_mismatch" = "The signature does not belong to the answer. One changed character is enough."
+other = "The answer does not match this challenge."
+"trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
+
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 family = "release"

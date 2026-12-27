@@ -289,6 +289,7 @@ required = true
 again = "Open the SMS again with the same challenge"
 answer = "The answer that arrived"
 answer_help = "The text stays on this page and is gone when you close it. The page cannot tell whether the message really travelled: it reads only what you paste."
+attests = false
 body = """
 This is a trial challenge, nothing will be started.
 

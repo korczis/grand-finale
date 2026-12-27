@@ -15,6 +15,7 @@ const TRIED = readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirect
 }).map((c) => ({ ...c, html: siteText(`${c.cs}index.html`) })).filter((c) => c.html.includes('data-connector-trial='));
 const SIGNED = TRIED.filter((c) => !c.html.includes('data-trial-message'));
 const BY_MESSAGE = TRIED.filter((c) => !SIGNED.includes(c));
+const ATTESTS = ['trusted-friend-attestation', 'emergency-contact', 'independent-witness'];
 /** The application each connector's message goes to; one without is handed to the share sheet. */
 const OPENS = { 'email-check-in': 'mailto:', 'sms-check-in': 'sms:', 'telegram-bot': 'tg:' };
 const EMAIL = TRIED.find((c) => c.id === 'email-check-in');
@@ -108,8 +109,10 @@ for (const c of SIGNED) for (const lang of ['cs', 'en']) for (const width of [39
     const signed = await field.inputValue();
     await page.locator('[data-trial-judge]').click();
     await expect(verdict(page)).toHaveAttribute('data-outcome', 'confirmed');
-    await expect(reason).toHaveText(ui.ctrial_rule_signed_confirmed);
-    await expect(page.locator('[data-trial-skipped]')).toContainText(ui.ctrial_skip_own_key);
+    const attests = ATTESTS.includes(c.id);
+    await expect(reason).toHaveText(attests ? ui.ctrial_rule_attested : ui.ctrial_rule_signed_confirmed);
+    await expect(verdict(page)).toContainText(attests ? ui.ctrial_outcome_attested_confirmed : ui.ctrial_outcome_confirmed);
+    await expect(page.locator('[data-trial-skipped]')).toContainText(attests ? ui.ctrial_skip_friend_key : ui.ctrial_skip_own_key);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
     await answer(page, signed.replace(/.(?="\}$)/, (d) => (d === '0' ? '1' : '0')), 'refused');

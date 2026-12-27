@@ -856,7 +856,7 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
 
 /// How the reader's application is opened with a message.
 /// One without a way to hand the message over is reached through the system's own share sheet.
-const CARRIERS: [(&str, &str); 7] = [
+const CARRIERS: [(&str, &str); 8] = [
     ("email", "mailto:?subject={subject}&body={body}"),
     ("sms", "sms:?&body={body}"),
     ("telegram", "tg://msg_url?url={page}&text={body}"),
@@ -864,6 +864,7 @@ const CARRIERS: [(&str, &str); 7] = [
     ("team_chat", ""),
     ("webhook", ""),
     ("git", ""),
+    ("attestation", ""),
 ];
 /// The verdicts of a trial by the rule that gave them, and the words for each; a rule with no words
 /// of its own is `other`.
@@ -878,7 +879,8 @@ const CODE_RULES: [(&str, &str); 3] = [
     ("evidence.ignored.activity_is_not_confirmation", "no_code"),
     ("evidence.rejected.bad_code", "bad_code"),
 ];
-const SIGNED_RULES: [(&str, &str); 5] = [
+const SIGNED_RULES: [(&str, &str); 6] = [
+    ("attestation.no_contact", "attested"),
     (
         "evidence.accepted.deliberate_confirmation",
         "signed_confirmed",
@@ -900,6 +902,7 @@ fn trial(reg: &Registry, t: &gf_connect::trial::Trial, lang: &str) -> Value {
     });
     let signed = t.means == "signature";
     out["signed"] = json!(signed);
+    out["attests"] = json!(t.after_silence);
     let (own, shared): (&[&str], &[&str]) = if signed {
         (
             &["lead"],
@@ -919,7 +922,8 @@ fn trial(reg: &Registry, t: &gf_connect::trial::Trial, lang: &str) -> Value {
         out[part.trim_start_matches("signed_")] = ui(part.to_string());
     }
     for outcome in ["confirmed", "late", "refused"] {
-        out["outcomes"][outcome] = ui(format!("outcome_{outcome}"));
+        let whose = if t.after_silence { "attested_" } else { "" };
+        out["outcomes"][outcome] = ui(format!("outcome_{whose}{outcome}"));
     }
     let means: &[_] = if signed { &SIGNED_RULES } else { &CODE_RULES };
     for (rule, word) in TRIAL_RULES.iter().chain(means) {

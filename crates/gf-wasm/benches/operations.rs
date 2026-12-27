@@ -67,19 +67,27 @@ fn sign(t: &mut Value, now: &Value) {
         let statement = serde_json::from_str(&text).expect("a statement");
         sign_statement(&test_signing_key(BROWSER), &statement)
     };
-    let own = json!({"op": "statement", "plan": t["plan"]});
-    let signer = answer(&own);
-    t["plan"]["authorization"] = json!({"verifier": signer["signer"], "digest": signer["digest"],
-        "signature": signature(text(&own))});
-    let asked = answer(&json!({"op": "evaluate", "plan": t["plan"], "log": [], "now": now}))
-        ["requests"][0]
-        .take();
-    let mut reply = json!({"cycle": asked["cycle"], "nonce": asked["nonce"],
-        "purpose": asked["purpose"], "verifier": signer["signer"], "expires_at": asked["expires_at"]});
+    // A friend's attestation comes ready to be signed, in a plan the person authorized before.
+    let mut reply = t["reply"].clone();
     let mut evidence = reply.clone();
-    evidence["type"] = "response".into();
-    evidence["channel"] = t["channel"].clone();
-    evidence["proof"] = "".into();
+    if reply.is_null() {
+        let own = json!({"op": "statement", "plan": t["plan"]});
+        let signer = answer(&own);
+        t["plan"]["authorization"] = json!({"verifier": signer["signer"], "digest": signer["digest"],
+            "signature": signature(text(&own))});
+        let asked = answer(&json!({"op": "evaluate", "plan": t["plan"], "log": [], "now": now}))
+            ["requests"][0]
+            .take();
+        reply = json!({"cycle": asked["cycle"], "nonce": asked["nonce"],
+            "purpose": asked["purpose"], "verifier": signer["signer"], "expires_at": asked["expires_at"]});
+        evidence = reply.clone();
+        evidence["type"] = "response".into();
+        evidence["channel"] = t["channel"].clone();
+        evidence["proof"] = "".into();
+    } else {
+        evidence["type"] = "attestation".into();
+        evidence["signature"] = "".into();
+    }
     reply["signature"] = signature(text(
         &json!({"op": "statement", "plan": t["plan"], "evidence": evidence}),
     ))
