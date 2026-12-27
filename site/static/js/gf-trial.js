@@ -3,6 +3,8 @@
 // reader's own application. No request, address or storage ever holds the challenge or the answer.
 document.addEventListener('alpine:init', () => {
   const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  /** A plan that hands something over once people agree. */
+  const acts = (plans) => plans.find((p) => p.nodes.some((n) => n.spec.type === 'quorum'));
   const random = () => hex(crypto.getRandomValues(new Uint8Array(16)));
   const now = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
@@ -18,6 +20,7 @@ document.addEventListener('alpine:init', () => {
       body: '',
       answer: '',
       verdict: null,
+      file: { name: '', digest: '' },
       /** One action: a new challenge, and the reader's application opened with it. */
       async start() {
         this.state = 'loading';
@@ -28,7 +31,7 @@ document.addEventListener('alpine:init', () => {
             window.gfEngine(),
             fetch(source).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))),
           ]);
-          if (words.notice) return void (await this.notice(engine, plans));
+          if (words.notice) return void (await (words.file ? this.make(engine, plans) : this.notice(engine, plans)));
           const proof = words.signed ? 'signature' : 'code';
           const reads = (c) => (c.proof || 'code') === proof;
           // An attestation is asked of a friend, on no channel of the person's, by a plan that counts them.
@@ -58,9 +61,27 @@ document.addEventListener('alpine:init', () => {
         if (this.link) this.$root.querySelector('[data-trial-link]').click();
         else await this.share();
       },
+      /** The file a publishing connector would hand over, saved on the reader's device. */
+      async make(engine, plans) {
+        this.file = engine({ op: 'file_open', id: connector, plan: acts(plans), random: random(), now: now() });
+        this.body = this.file.body;
+        URL.revokeObjectURL(this.link);
+        this.link = URL.createObjectURL(new Blob([this.body], { type: this.file.media }));
+        this.show();
+        await this.$nextTick();
+        this.$root.querySelector('[data-trial-link]').click();
+      },
+      /** The file the reader brought back, by a fingerprint the browser computes itself. */
+      async compare(input) {
+        const [back] = input.files;
+        if (!back) return;
+        const digest = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', await back.arrayBuffer())));
+        input.value = '';
+        this.verdict = digest === this.file.digest ? { outcome: 'confirmed', rule: 'file_whole' } : { outcome: 'refused', rule: 'file_changed' };
+      },
       /** The message a sending connector words once a plan that asks people has acted. */
       async notice(engine, plans) {
-        const plan = plans.find((p) => p.nodes.some((n) => n.spec.type === 'quorum'));
+        const plan = acts(plans);
         const sent = engine({ op: 'notice_open', id: connector, plan, message: words.body, random: random(), now: now() });
         this.body = sent.text;
         await this.hand(sent.subject);

@@ -1,26 +1,3 @@
 # The parts a built connector still lacks, each under the issue that adds it. Read by
 # `cargo xtask connectors --matrix --check`, which refuses a part that is missing and not here, an
 # entry whose part is there by now, and, against the list of main, a new entry: it only shrinks.
-
-# A real trial in the reader's own browser, from the generated form.
-[[gap]]
-part = "trial"
-issue = "I0512"
-connectors = [
-  "blog-post",
-  "content-addressed-storage",
-  "distributed-node-observation",
-  "emergency-escalation",
-  "event-webhook",
-  "external-workflow-webhook",
-  "github-release",
-  "mobile-push",
-  "monitoring-window-observer",
-  "pages-publication",
-  "provider-health-observer",
-  "public-document",
-  "public-evidence-archive",
-  "scheduled-heartbeat",
-  "social-post",
-  "static-website",
-]

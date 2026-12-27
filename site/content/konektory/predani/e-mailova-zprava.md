@@ -256,6 +256,7 @@ answer_help = "Text zůstává na téhle stránce a zmizí, když ji zavřeš. S
 attests = false
 body = "Tohle je zkušební oznámení Grand Finale. Nic se nestalo a nic se nespustí."
 copied = "Zpráva je zkopírovaná."
+file = false
 judge = "Porovnat zprávu"
 lead = "Jedním klepnutím se otevře tvoje pošta se zprávou, kterou by plán poslal tvému příjemci. Pošli ji sobě a vlož sem, co dorazilo. Stránka pozná, jestli se cestou něco ztratilo. Sama nic neposílá."
 link = "mailto:?subject={subject}&body={body}"

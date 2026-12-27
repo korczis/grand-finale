@@ -190,6 +190,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/pages-publication"
+untried = "Zkouška by zapsala soubor do tvého repozitáře a změnila živý web. K tomu by potřebovala právo zápisu, které stránce nedávej."
 
 [[extra.form.cases]]
 name = "the target as a secret reference"

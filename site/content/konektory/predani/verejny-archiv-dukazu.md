@@ -239,6 +239,29 @@ label = "Kam se zveřejňuje"
 name = "target"
 required = true
 
+[extra.form.trial]
+again = "Uložit soubor znovu"
+attests = false
+back = "Vrátit soubor k porovnání"
+back_help = "Soubor zůstává v prohlížeči. Stránka ho nikam nenahrává."
+digest = "Otisk SHA-256, který by konektor zapsal:"
+file = true
+lead = "Prohlížeč vyrobí přesně ten soubor, který by konektor odeslal ke zveřejnění, a uloží ho k tobě. Nic nezveřejní. Pak soubor vrať sem: stránka přepočítá jeho otisk. Zkus v něm nejdřív změnit jediný znak."
+link = ""
+notice = true
+signed = false
+skipped = ["Že by ho služba přijala a zveřejnila. K tomu je potřeba účet, který zná jen hostitel plánu.", "Tvůj skutečný obsah. V souboru je vymyšlený dokument ze vzorového plánu.", "Že podmínky plánu opravdu nastaly. Zkouška předpokládá ticho, shodu lidí i uplynulou čekací dobu."]
+start = "Vyrobit a uložit soubor"
+title = "Vyzkoušej ho doopravdy"
+
+[extra.form.trial.outcomes]
+confirmed = "Je to přesně tenhle soubor."
+refused = "Tohle není ten soubor."
+
+[extra.form.trial.rules]
+file_changed = "Otisk vyšel jiný. Stačí jeden změněný znak nebo soubor z jiné zkoušky."
+file_whole = "Otisk, který teď spočítal prohlížeč, se shoduje s otiskem z konektoru."
+
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"

@@ -229,6 +229,7 @@ fn check(c) {
 schema = "grand-finale.binding/v1"
 settings = []
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-escalation"
+untried = "Příjemce má odpovědět vlastním klíčem z plánu. Tu odpověď si vyzkoušíš u konektoru nouzového kontaktu."
 
 [[extra.form.cases]]
 name = "two people, two addresses"

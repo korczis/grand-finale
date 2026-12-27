@@ -79,8 +79,9 @@ verdict are never in the reader's hands.
 | None: needs an application and a relay of ours | mobile-push |
 | None: needs an account's secret, or changes something public | github-release, pages-publication, social-post, external-workflow-webhook, emergency-escalation |
 
-The table is the plan. Each row becomes true with its own change, and a pending connector is
-placed when it is built.
+Every built connector is in one row. The reason of a connector with no trial is `untried` in its
+`module.toml`, shown on its page where the trial would be; the matrix of parts counts it as 0. A
+pending connector is placed when it is built.
 
 ## How a message is handed over
 
@@ -98,6 +99,12 @@ arrive whole? The example plan runs to its action over synthetic evidence, with 
 into a notice, and the connector's own code words the message. The reader sends it to themselves and
 pastes what arrived. Quoting and line breaks do not count; a missing or changed character does. That
 the plan's conditions came true is assumed, and the page says so.
+
+## How a published file is judged
+
+A connector that publishes makes its file from the example plan's invented document, and the browser
+saves it. The reader brings it back, changed or not, and the browser computes its SHA-256 itself
+(Web Crypto), apart from the engine that made the first one. The file is never uploaded.
 
 ## How a challenge is signed
 

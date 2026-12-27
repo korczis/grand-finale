@@ -256,6 +256,7 @@ answer_help = "The text stays on this page and is gone when you close it. The pa
 attests = false
 body = "This is a trial notice from Grand Finale. Nothing has happened and nothing will be started."
 copied = "The message is copied."
+file = false
 judge = "Compare the message"
 lead = "One tap opens your mail with the message the plan would send to your recipient. Send it to yourself and paste here what arrived. The page finds out whether anything was lost on the way. It sends nothing itself."
 link = "mailto:?subject={subject}&body={body}"

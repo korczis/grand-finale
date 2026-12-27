@@ -26,7 +26,7 @@ Connectors: how evidence comes in from a provider and how an authorized effect g
 | [journal.rs](journal.rs) | The journal: every event received and every send, written before it happens, append-only. |
 | [lib.rs](lib.rs) | Connectors: how evidence comes in from a provider and how an authorized effect goes out to one. |
 | [modules.rs](modules.rs) | What a connector's own folder (`modules/connectors/<id>/`) adds to its adapter: rules in Rhai that judge its configuration, and the words of what they refuse. |
-| [notice.rs](notice.rs) | A trial of a connector that sends private messages, in the reader's own browser (ADR 0027): the message the connector would send, and whether it arrived whole. |
+| [notice.rs](notice.rs) | A trial of a connector that sends or publishes, in the reader's own browser (ADR 0027): the message it would send, and whether it arrived whole; or the file it would publish. |
 | [registry.rs](registry.rs) | The registry: every connector of `modules/connectors/`, built or pending, once. |
 | [surface.rs](surface.rs) | What every surface shows of the contract, from one function each: the CLI (`grand-finale connectors ...`) and the browser's WASM operations (`connectors`, `connector`, `binding_check`) print the same JSON, so they cannot disagree. Everything here reads: nothing sends, resolves a secret or writes a journal. |
 | [transport.rs](transport.rs) | How a connector reaches a provider: through a transport the host gives. A request names its target by a secret reference (`secret:<name>`), so an address or a token never passes through connector code, a trace or a log; the host resolves it when it sends. |

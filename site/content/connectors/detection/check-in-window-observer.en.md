@@ -204,6 +204,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/monitoring-window-observer"
+untried = "The observer has to watch the whole window, which can last days, and reach the plan's channels. A page sees only the time it is open."
 
 [[extra.form.cases]]
 name = "the key alone"

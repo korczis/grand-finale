@@ -211,6 +211,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/scheduled-heartbeat"
+untried = "A heartbeat has to arrive regularly for days, at a host that keeps running. It would stop when you close the page."
 
 [[extra.form.cases]]
 name = "a plain name"

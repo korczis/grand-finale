@@ -210,6 +210,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/provider-health-observer"
+untried = "Zdraví poskytovatele se pozná z dlouhého měření zvenčí. Jedno připojení z tvého prohlížeče by vypovídalo hlavně o tvé síti."
 
 [[extra.form.cases]]
 name = "the key alone"

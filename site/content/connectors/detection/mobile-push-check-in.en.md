@@ -203,6 +203,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/mobile-push"
+untried = "A phone notification needs an application of its own and a server that hands it to Apple or Google. We have neither yet."
 
 [[extra.form.cases]]
 name = "the key alone"

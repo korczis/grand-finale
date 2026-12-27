@@ -183,6 +183,9 @@ pub struct ConnectorText {
     pub demo: String,
     /// What is not modelled or built yet.
     pub not_built: String,
+    /// Why a built connector cannot be tried in a browser; only one with no trial has it (ADR 0027).
+    #[serde(default)]
+    pub untried: Option<String>,
     pub inputs: Vec<String>,
     pub outputs: Vec<String>,
     /// Five stage labels for the connector's own diagram (xtask/src/nav.rs).
@@ -841,6 +844,7 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
         "connector": c.id,
         "trial": gf_connect::trial::of(&c.id).map(|t| trial(reg, &t, lang))
             .or_else(|| gf_connect::notice::of(&c.id).map(|n| notice(reg, &n, lang))),
+        "untried": c.get(lang).untried,
         "schema": gf_connect::binding::BINDING_SCHEMA,
         "config_version": m.version,
         "channels": d.channels,
@@ -857,7 +861,7 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
 
 /// How the reader's application is opened with a message.
 /// One without a way to hand the message over is reached through the system's own share sheet.
-const CARRIERS: [(&str, &str); 12] = [
+const CARRIERS: [(&str, &str); 13] = [
     ("email", "mailto:?subject={subject}&body={body}"),
     ("sms", "sms:?&body={body}"),
     ("telegram", "tg://msg_url?url={page}&text={body}"),
@@ -870,6 +874,7 @@ const CARRIERS: [(&str, &str); 12] = [
     ("notice_sms", "sms:?&body={body}"),
     ("notice_messenger", ""),
     ("notice_team", ""),
+    ("file", ""),
 ];
 /// The verdicts of a trial by the rule that gave them, and the words for each; a rule with no words
 /// of its own is `other`.
@@ -902,17 +907,32 @@ const NOTICE_RULES: [(&str, &str); 3] = [
     (gf_connect::notice::OTHER, "notice_other"),
 ];
 
+/// Whether a reader can try a connector in a browser.
+pub fn tried(id: &str) -> bool {
+    gf_connect::trial::of(id).is_some() || gf_connect::notice::of(id).is_some()
+}
+
 /// The real trial of a connector that sends (ADR 0027): the words around a message it words itself.
 fn notice(reg: &Registry, n: &gf_connect::notice::Notice, lang: &str) -> Value {
     let ui = |key: String| json!(reg.ui(lang, &format!("ctrial_{key}")));
     let link = CARRIERS.iter().find(|(kind, _)| *kind == n.carrier);
     let mut out = json!({
-        "notice": true, "signed": false, "attests": false, "title": ui("title".into()),
+        "notice": true, "file": n.means == "file", "signed": false, "attests": false, "title": ui("title".into()),
         "link": link.expect("a trial has a way to open its message").1,
         "skipped": n.skipped.iter().map(|s| ui(format!("skip_{s}"))).collect::<Vec<_>>(),
     });
     for part in ["lead", "start"] {
         out[part] = ui(format!("{}_{part}", n.carrier));
+    }
+    if n.means == "file" {
+        for part in ["again", "digest", "back", "back_help"] {
+            out[part] = ui(format!("file_{part}"));
+        }
+        for (outcome, rule) in [("confirmed", "file_whole"), ("refused", "file_changed")] {
+            out["outcomes"][outcome] = ui(format!("outcome_{rule}"));
+            out["rules"][rule] = ui(format!("rule_{rule}"));
+        }
+        return out;
     }
     for part in [
         "sent",
@@ -1209,6 +1229,12 @@ pub fn check(ctx: &mut Ctx) {
                     probs.push(format!("{at} ({lang}): {field} is empty"));
                 }
             }
+            let built = reg.modules.configs.contains_key(&c.id);
+            if (built && !tried(&c.id)) != t.untried.is_some() {
+                probs.push(format!(
+                    "{at} ({lang}): untried says why a built connector has no trial, and only there"
+                ));
+            }
             let faq = t.faq.iter().map(|f| f.a.as_str());
             let own = [
                 &t.what,
@@ -1263,9 +1289,10 @@ fn repeated_limits(connectors: &[Connector]) -> Vec<String> {
         for c in connectors {
             let t = c.get(lang);
             for (field, text) in [
-                ("threats", &t.threats),
+                ("threats", t.threats.as_str()),
                 ("failure", &t.failure),
                 ("not_built", &t.not_built),
+                ("untried", t.untried.as_deref().unwrap_or_default()),
             ] {
                 for s in text.split_inclusive(['.', '!', '?']).map(str::trim) {
                     let first = *said.entry(s).or_insert(&c.id);
@@ -2851,6 +2878,31 @@ mod tests {
             format!("{} (cs): a release connector says what it delivers", ids[1]),
         ] {
             assert!(all.contains(&want), "{want}\n{all}");
+        }
+    }
+
+    /// A built connector is tried for real or says why it cannot be, in both languages (ADR 0027).
+    #[test]
+    fn a_connector_with_neither_a_trial_nor_a_reason_is_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let at = |reg: &Registry, id: &str| reg.connectors.iter().position(|c| c.id == id).unwrap();
+        let (none, tried, pending) = (
+            at(&reg, "event-webhook"),
+            at(&reg, "blog-post"),
+            at(&reg, "blockchain-signed-message"),
+        );
+        reg.connectors[none].cs.untried = None;
+        reg.connectors[tried].en.untried = Some("It can.".into());
+        reg.connectors[pending].en.untried = Some("It is not built.".into());
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        for want in [
+            "event-webhook (cs): untried says",
+            "blog-post (en): untried says",
+            "blockchain-signed-message (en): untried says",
+        ] {
+            assert!(all.contains(want), "{want}\n{all}");
         }
     }
 

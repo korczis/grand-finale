@@ -194,6 +194,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/social-post"
+untried = "The post would go out publicly under your name. A pretend one would confuse the people who follow you."
 
 [[extra.form.cases]]
 name = "the target as a secret reference"

@@ -229,6 +229,7 @@ fn check(c) {
 schema = "grand-finale.binding/v1"
 settings = []
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/emergency-escalation"
+untried = "The recipient has to answer with their own key from the plan. You can try that answer at the emergency contact connector."
 
 [[extra.form.cases]]
 name = "two people, two addresses"

@@ -3626,11 +3626,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/static-website-publication/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -3758,11 +3760,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/blog-post-publication/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -4022,11 +4026,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/public-document-release/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -4154,11 +4160,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/public-evidence-archive/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -4286,11 +4294,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "en/connectors/release/content-addressed-storage/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"

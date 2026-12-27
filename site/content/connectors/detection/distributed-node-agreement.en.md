@@ -205,6 +205,7 @@ fn check(c) {
 schema = "grand-finale.binding/v1"
 settings = []
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/distributed-node-observation"
+untried = "Only the agreement of several independent machines means anything. One browser would agree with itself."
 
 [[extra.form.cases]]
 name = "no settings"

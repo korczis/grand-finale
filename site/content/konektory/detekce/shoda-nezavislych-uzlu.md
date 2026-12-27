@@ -205,6 +205,7 @@ fn check(c) {
 schema = "grand-finale.binding/v1"
 settings = []
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/distributed-node-observation"
+untried = "Smysl má jen shoda několika nezávislých strojů. Jeden prohlížeč by se shodl sám se sebou."
 
 [[extra.form.cases]]
 name = "no settings"

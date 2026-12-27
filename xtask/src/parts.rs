@@ -112,11 +112,16 @@ fn evidence(
         }
         "form" => some(1, format!("{}#configure", c.path(lang))),
         "trial" => some(
-            usize::from(
-                gf_connect::trial::of(&c.id).is_some() || gf_connect::notice::of(&c.id).is_some(),
-            ),
+            usize::from(connectors::tried(&c.id)),
             format!("{}#trial", c.path(lang)),
-        ),
+        )
+        // None, where the page says why a browser cannot: the matrix shows it as 0.
+        .or_else(|| {
+            c.get(lang).untried.as_ref().map(|_| Evidence {
+                count: 0,
+                at: format!("{}#trial", c.path(lang)),
+            })
+        }),
         "example" => s.file(format!(
             "fixtures/bindings/{}.{}.binding.json",
             connectors::EXAMPLE_PLAN,
@@ -337,7 +342,7 @@ mod tests {
         for part in [
             "email-check-in\n  tests    3 modules/connectors/email-check-in/config.toml\n",
             "  api      1 api/v1/en/connectors/email-check-in.json\n",
-            "  trial    missing, I0512\n",
+            "  trial    0 en/connectors/detection/generic-event-webhook/#trial\n",
             "\nnot built: ",
         ] {
             assert!(all.contains(part), "{part} is not in\n{all}");
@@ -398,6 +403,12 @@ mod tests {
         assert!(said.contains("email-check-in has no bench"), "{said}");
         let said = planted(".github", BENCH_RUN.0, BENCH_RUN.1, "true");
         assert!(said.contains("email-check-in has no bench"), "{said}");
+        // The list is empty by now, so an entry is planted: its part is there and its issue is not.
+        let listed = "[[gap]]\npart = \"trial\"\nissue = \"I9999\"\nconnectors = [\"email-check-in\"]\n# The parts";
+        let said = planted("registry", GAPS, "# The parts", listed);
+        for want in ["email-check-in has its trial by now", "no issue I9999"] {
+            assert!(said.contains(want), "{said}");
+        }
     }
 
     #[test]
