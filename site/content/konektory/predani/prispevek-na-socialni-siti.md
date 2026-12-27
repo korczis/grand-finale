@@ -194,6 +194,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/social-post"
+untried = "Příspěvek by vyšel veřejně pod tvým jménem. Falešná zkouška by zmátla lidi, kteří tě sledují."
 
 [[extra.form.cases]]
 name = "the target as a secret reference"

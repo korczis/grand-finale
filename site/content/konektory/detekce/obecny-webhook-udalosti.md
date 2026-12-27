@@ -196,6 +196,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/event-webhook"
+untried = "Událost posílá cizí systém na adresu, na které někdo pořád naslouchá. Stránka v prohlížeči takovou adresu nemá."
 
 [[extra.form.cases]]
 name = "the key alone"

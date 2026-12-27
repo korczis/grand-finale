@@ -28,6 +28,9 @@ A rule may only refuse. The contract judges first, no rule can allow what it ref
 that fails to run refuses the configuration. A secret is given by its name in the host's store
 (`secret:<name>`), never by its value.
 
+A built connector is tried for real in the reader's browser, or says why it cannot be: `untried` in
+both languages of its `module.toml` (ADR 0027). The generator refuses one with neither, or with both.
+
 A connector's status is never typed. `simulated_by` names what the simulator really has and
 `adapter` the real carrier in the engine's adapter registry; the generator derives the status from
 them and refuses any reference the engine does not have.

@@ -90,6 +90,12 @@
     {%- endif %}
   </section>
   {%- if ex.form is defined and ex.form.trial %}{% include "gf/parts/connector-trial.html" %}{% endif %}
+  {%- if ex.form is defined and ex.form.untried %}
+  <section aria-labelledby="trial" data-connector-untried>
+    <h2 id="trial" class="gf-h2 mb-2">{{ trans(key="ctrial_untried_title", lang=lang) }}</h2>
+    <p class="text-base text-body">{{ ex.form.untried }}</p>
+  </section>
+  {%- endif %}
   {%- if ex.form is defined %}{% include "gf/parts/connector-form.html" %}{% endif %}
   <section aria-labelledby="timing">
     <h2 id="timing" class="gf-h2 mb-2">{{ trans(key="c_timing_" ~ fam, lang=lang) }}</h2>

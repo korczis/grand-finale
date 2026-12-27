@@ -112,11 +112,16 @@ fn evidence(
         }
         "form" => some(1, format!("{}#configure", c.path(lang))),
         "trial" => some(
-            usize::from(
-                gf_connect::trial::of(&c.id).is_some() || gf_connect::notice::of(&c.id).is_some(),
-            ),
+            usize::from(connectors::tried(&c.id)),
             format!("{}#trial", c.path(lang)),
-        ),
+        )
+        // None, where the page says why a browser cannot: the matrix shows it as 0.
+        .or_else(|| {
+            c.get(lang).untried.as_ref().map(|_| Evidence {
+                count: 0,
+                at: format!("{}#trial", c.path(lang)),
+            })
+        }),
         "example" => s.file(format!(
             "fixtures/bindings/{}.{}.binding.json",
             connectors::EXAMPLE_PLAN,
@@ -337,7 +342,7 @@ mod tests {
         for part in [
             "email-check-in\n  tests    3 modules/connectors/email-check-in/config.toml\n",
             "  api      1 api/v1/en/connectors/email-check-in.json\n",
-            "  trial    missing, I0512\n",
+            "  trial    0 en/connectors/detection/generic-event-webhook/#trial\n",
             "\nnot built: ",
         ] {
             assert!(all.contains(part), "{part} is not in\n{all}");

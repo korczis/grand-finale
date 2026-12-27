@@ -190,6 +190,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/github-release"
+untried = "Vydání vznikne jen pod tvým účtem na GitHubu a hned ho každý uvidí. Přístupový token do téhle stránky nepatří."
 
 [[extra.form.cases]]
 name = "the target as a secret reference"

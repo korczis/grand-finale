@@ -190,6 +190,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/pages-publication"
+untried = "A trial would write a file into your repository and change a live site. It would need write access, which you should not give to a page."
 
 [[extra.form.cases]]
 name = "the target as a secret reference"

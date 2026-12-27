@@ -3,7 +3,7 @@
 
 mod support;
 
-use gf_connect::notice::{judge, of, open, CHANGED, OTHER, SKIPPED, WHOLE};
+use gf_connect::notice::{file, judge, of, open, CHANGED, OTHER, SKIPPED, WHOLE};
 use gf_connect::trial::{MAX_ANSWER, RANDOM};
 use gf_model::plan::Plan;
 use gf_model::time::{parse_instant, Instant};
@@ -57,12 +57,12 @@ fn a_connector_with_no_message_for_a_person_and_a_plan_that_notifies_nobody_are_
     ] {
         assert!(of(id).is_none(), "{id}");
         let e = open(id, support::journalist(), SAID, &"a".repeat(RANDOM), now()).unwrap_err();
-        assert!(e.to_string().contains("sends no message"), "{e}");
+        assert!(e.to_string().contains("is not tried by a message"), "{e}");
     }
     let refused = |plan: Plan, random: &str| open(TRIED[0], plan, SAID, random, now()).unwrap_err();
     for name in ["away-for-a-while", "walk-home"] {
         let e = refused(plan(name), &"a".repeat(RANDOM));
-        assert!(e.to_string().contains("notifies nobody"), "{name}: {e}");
+        assert!(e.to_string().contains("hands over nothing"), "{name}: {e}");
     }
     assert!(refused(support::journalist(), "a")
         .to_string()
@@ -81,6 +81,52 @@ fn a_message_no_plan_may_carry_is_refused() {
     )
     .unwrap_err();
     assert!(e.to_string().contains("the plan is not valid"), "{e}");
+}
+
+#[test]
+fn the_file_is_the_one_the_connector_would_publish() {
+    let made = |id: &str, name: &str| file(id, plan(name), &"a".repeat(RANDOM), now()).unwrap();
+    for (id, ending, holds) in [
+        ("static-website", "html", "<!DOCTYPE html><title>"),
+        ("content-addressed-storage", "txt", "(synthetic document"),
+        ("blog-post", "json", "h-entry"),
+        ("public-document", "json", "\"document\""),
+        ("public-evidence-archive", "json", "upload_type"),
+    ] {
+        assert_eq!(of(id).unwrap().means, "file", "{id}");
+        for name in [
+            "journalist",
+            "family-legacy",
+            "journalist-cautious",
+            "maintainer-founder",
+        ] {
+            let f = made(id, name);
+            let body = f["body"].as_str().unwrap();
+            assert_eq!(f["name"], format!("{id}.{ending}"));
+            assert!(
+                body.contains(holds) && body.contains("plan trial-aaa"),
+                "{body}"
+            );
+            assert_eq!(f["digest"], gf_connect::sha256_hex(body.as_bytes()));
+            assert_eq!(f["skipped"].as_array().unwrap().len(), 3);
+        }
+    }
+    let refused = |id: &str, random: &str| {
+        let e = file(id, support::journalist(), random, now()).unwrap_err();
+        e.to_string()
+    };
+    for id in [
+        "github-release",
+        "email-message",
+        "email-check-in",
+        "nothing",
+    ] {
+        assert!(
+            refused(id, &"a".repeat(RANDOM)).contains("not tried by a file"),
+            "{id}"
+        );
+    }
+    assert!(refused("blog-post", "a").contains("random"));
 }
 
 #[test]

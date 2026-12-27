@@ -3626,11 +3626,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-webove-stranky/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -3758,11 +3760,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/clanek-na-blogu/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -4022,11 +4026,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/zverejneni-dokumentu/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -4154,11 +4160,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/verejny-archiv-dukazu/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -4286,11 +4294,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/obsahove-adresovane-uloziste/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"

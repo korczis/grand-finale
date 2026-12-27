@@ -211,6 +211,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/scheduled-heartbeat"
+untried = "Tep má chodit pravidelně celé dny a přijímat ho musí běžící hostitel. Po zavření stránky by přestal."
 
 [[extra.form.cases]]
 name = "a plain name"

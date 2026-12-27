@@ -2,6 +2,7 @@
 // message the page hands over and brings an answer back. Which connectors have a trial is read from
 // the built pages, what a page says from registry/site.toml, and the verdict from the engine.
 import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { parse } from 'smol-toml';
 import { BASE, expect, ROOT, siteText, test } from './fixtures.mjs';
@@ -9,13 +10,16 @@ import { BASE, expect, ROOT, siteText, test } from './fixtures.mjs';
 const UI = parse(readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8')).ui;
 const DIR = path.join(ROOT, 'modules/connectors');
 const SECTION = { detection: ['konektory/detekce', 'en/connectors/detection'], release: ['konektory/predani', 'en/connectors/release'] };
-const TRIED = readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'shared').map((d) => {
+const BUILT = readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'shared').map((d) => {
   const m = parse(readFileSync(path.join(DIR, d.name, 'module.toml'), 'utf8'));
   return { id: d.name, cs: `${SECTION[m.family][0]}/${m.slug_cs}/`, en: `${SECTION[m.family][1]}/${m.slug_en}/` };
-}).map((c) => ({ ...c, html: siteText(`${c.cs}index.html`) })).filter((c) => c.html.includes('data-connector-trial='));
+}).map((c) => ({ ...c, html: siteText(`${c.cs}index.html`) })).filter((c) => c.html.includes('data-connector-form'));
+const TRIED = BUILT.filter((c) => c.html.includes('data-connector-trial='));
+const UNTRIED = BUILT.filter((c) => c.html.includes('data-connector-untried'));
+const FILES = TRIED.filter((c) => c.html.includes('data-trial-digest'));
 const SIGNED = TRIED.filter((c) => !c.html.includes('data-trial-message'));
-const NOTICES = TRIED.filter((c) => c.cs.startsWith(SECTION.release[0]));
-const BY_MESSAGE = TRIED.filter((c) => !SIGNED.includes(c) && !NOTICES.includes(c));
+const NOTICES = TRIED.filter((c) => c.cs.startsWith(SECTION.release[0]) && !FILES.includes(c));
+const BY_MESSAGE = TRIED.filter((c) => !SIGNED.includes(c) && !NOTICES.includes(c) && !FILES.includes(c));
 const ATTESTS = ['trusted-friend-attestation', 'emergency-contact', 'independent-witness'];
 /** The application each connector's message goes to; one without is handed to the share sheet. */
 const OPENS = { 'email-check-in': 'mailto:', 'sms-check-in': 'sms:', 'telegram-bot': 'tg:', 'email-message': 'mailto:', 'sms-retrieval-notice': 'sms:' };
@@ -54,11 +58,63 @@ async function answer(page, text, outcome) {
   await expect(verdict(page)).toHaveAttribute('data-outcome', outcome);
 }
 
-test('the connectors with a trial are the ones the list of gaps no longer names', () => {
-  const gaps = parse(readFileSync(path.join(ROOT, 'registry/connector-gaps.toml'), 'utf8')).gap.find((g) => g.part === 'trial').connectors;
-  expect(TRIED.length).toBeGreaterThan(0);
-  for (const { id } of TRIED) expect(gaps).not.toContain(id);
+test('every built connector is tried for real, or says why it cannot be', async ({ page }) => {
+  expect(BUILT.length).toBeGreaterThan(0);
+  for (const c of BUILT) expect(TRIED.includes(c), c.id).not.toBe(UNTRIED.includes(c));
+  for (const c of UNTRIED) {
+    const own = parse(readFileSync(path.join(DIR, c.id, 'module.toml'), 'utf8'));
+    for (const lang of ['cs', 'en']) {
+      await page.goto(BASE + c[lang]);
+      const why = page.locator('[data-connector-untried]');
+      await expect(why).toContainText(UI[lang].ctrial_untried_title);
+      await expect(why).toContainText(own[lang].untried);
+    }
+  }
 });
+
+for (const c of FILES) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
+  test(`${c.id} ${lang} ${width}: the file the connector would publish is saved, and one changed character is found`, async ({ page }) => {
+    const ui = UI[lang];
+    const reason = page.locator('[data-trial-reason]');
+    await page.setViewportSize({ width, height: 844 });
+    const asked = [];
+    page.on('request', (r) => asked.push(r.url() + (r.postData() || '')));
+    await page.goto(BASE + c[lang]);
+    const make = async () => {
+      const [saved] = await Promise.all([page.waitForEvent('download'), page.locator('[data-trial-start]').click()]);
+      return { name: saved.suggestedFilename(), bytes: readFileSync(await saved.path()) };
+    };
+    const bring = async (bytes, outcome) => {
+      await page.locator('#trial-file').setInputFiles({ name: 'back', mimeType: 'text/plain', buffer: bytes });
+      await expect(verdict(page)).toHaveAttribute('data-outcome', outcome);
+    };
+    const first = await make();
+    expect(first.name).toMatch(new RegExp(`^${c.id}\\.(html|json|txt)$`));
+    await expect(page.locator('[data-trial-digest]')).toHaveText(createHash('sha256').update(first.bytes).digest('hex'));
+    await expect(page.locator('[data-trial-message]')).toContainText('plan trial-');
+
+    await bring(first.bytes, 'confirmed');
+    await expect(verdict(page)).toContainText(ui.ctrial_outcome_file_whole);
+    await expect(reason).toHaveText(ui.ctrial_rule_file_whole);
+    await expect(page.locator('[data-trial-skipped]')).toContainText(ui.ctrial_skip_file_published);
+    const changed = Buffer.from(first.bytes);
+    changed[changed.length - 1] ^= 1;
+    await bring(changed, 'refused');
+    await expect(verdict(page)).toContainText(ui.ctrial_outcome_file_changed);
+    await expect(reason).toHaveText(ui.ctrial_rule_file_changed);
+    await expect(page.locator('[data-connector-trial]')).not.toContainText('missing ui.');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+    // another trial makes another file; closing the picker without a choice changes nothing
+    const second = await make();
+    await bring(first.bytes, 'refused');
+    await page.locator('#trial-file').dispatchEvent('change');
+    await bring(second.bytes, 'confirmed');
+    const id = second.bytes.toString().match(/trial-[0-9a-f]{32}/)[0];
+    const kept = await page.evaluate(() => location.href + JSON.stringify({ ...localStorage, ...sessionStorage }));
+    expect(kept + asked.join(' ')).not.toContain(id);
+  });
+}
 
 for (const c of BY_MESSAGE) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
   test(`${c.id} ${lang} ${width}: a challenge leaves in the reader's application and its answer is read`, async ({ page }) => {

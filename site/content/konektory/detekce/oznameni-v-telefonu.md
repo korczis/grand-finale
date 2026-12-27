@@ -203,6 +203,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/mobile-push"
+untried = "Oznámení do telefonu potřebuje vlastní aplikaci a server, který ho předá Applu nebo Googlu. Ani jedno zatím nemáme."
 
 [[extra.form.cases]]
 name = "the key alone"

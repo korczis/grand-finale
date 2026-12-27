@@ -220,6 +220,7 @@ impl Outbound for Message {
             Format::Workflow | Format::Escalation => return None,
         };
         Some(Notice {
+            means: "message",
             carrier,
             skipped: SKIPPED,
         })

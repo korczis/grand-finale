@@ -239,6 +239,29 @@ label = "Where it publishes"
 name = "target"
 required = true
 
+[extra.form.trial]
+again = "Save the file again"
+attests = false
+back = "Bring the file back to compare"
+back_help = "The file stays in the browser. The page uploads it nowhere."
+digest = "The SHA-256 fingerprint the connector would record:"
+file = true
+lead = "The browser makes exactly the file the connector would send to be published, and saves it on your device. It publishes nothing. Then bring the file back here: the page computes its fingerprint again. Try changing a single character in it first."
+link = ""
+notice = true
+signed = false
+skipped = ["That the service would accept and publish it. That needs an account only the plan's host knows.", "Your real content. The file holds an invented document from the example plan.", "That the plan's conditions really came true. The trial assumes the silence, the agreement of people and the waiting time."]
+start = "Make the file and save it"
+title = "Try it for real"
+
+[extra.form.trial.outcomes]
+confirmed = "This is exactly the file."
+refused = "This is not the file."
+
+[extra.form.trial.rules]
+file_changed = "The fingerprint differs. One changed character is enough, or a file from another trial."
+file_whole = "The fingerprint your browser just computed matches the one from the connector."
+
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
 family = "detection"

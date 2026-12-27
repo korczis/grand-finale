@@ -204,6 +204,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/monitoring-window-observer"
+untried = "Pozorovatel musí sledovat celé okno, tedy i několik dní, a mít přístup ke kanálům plánu. Stránka vidí jen chvíli, kdy je otevřená."
 
 [[extra.form.cases]]
 name = "the key alone"

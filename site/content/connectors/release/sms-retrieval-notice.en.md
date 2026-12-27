@@ -263,6 +263,7 @@ answer_help = "The text stays on this page and is gone when you close it. The pa
 attests = false
 body = "This is a trial notice from Grand Finale. Nothing has happened and nothing will be started."
 copied = "The message is copied."
+file = false
 judge = "Compare the message"
 lead = "One tap opens your messages with the text the plan would send to your recipient. Send it to your own number and paste here what arrived. The page finds out whether the operator cut or changed anything. It sends nothing itself."
 link = "sms:?&body={body}"

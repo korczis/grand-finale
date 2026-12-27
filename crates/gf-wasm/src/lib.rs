@@ -19,7 +19,8 @@
 //! "channel", "random", "now"}` gives the trial's own plan, its challenge and the code an answer
 //! carries (with a `"public_key"`, the plan that key's owner has to authorize and what their signed
 //! answer travels in); `{"op": "notice_open", "id", "plan", "message", "random", "now"}` the message a
-//! sending connector words, and `{"op": "notice_judge", "sent", "answer"}` whether it came back whole; `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
+//! sending connector words, and `{"op": "notice_judge", "sent", "answer"}` whether it came back whole;
+//! `{"op": "file_open", "id", "plan", "random", "now"}` the file a publishing connector makes; `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
 //!
 //! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
 //! JavaScript:
@@ -314,6 +315,14 @@ fn notice_open(req: &Value) -> Result<Value, String> {
     gf_connect::notice::open(id, p, message, text(req, "random")?, now).map_err(|e| e.to_string())
 }
 
+/// The file a publishing connector would hand over, for a trial in the reader's browser (ADR 0027).
+fn file_open(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let now = parse_instant(text(req, "now")?).map_err(|e| e.0)?;
+    let (id, random) = (text(req, "id")?, text(req, "random")?);
+    gf_connect::notice::file(id, p, random, now).map_err(|e| e.to_string())
+}
+
 /// Whether the message the reader sent to themselves came back whole.
 fn notice_judge(req: &Value) -> Result<Value, String> {
     gf_connect::notice::judge(text(req, "sent")?, text(req, "answer")?).map_err(|e| e.to_string())
@@ -415,6 +424,7 @@ pub const OPERATIONS: &[Operation] = &[
     op("trial_open", OpClass::TestSign, Offer::Pages, trial_open),
     op("trial_judge", OpClass::Read, Offer::Pages, trial_judge),
     op("notice_open", OpClass::Simulate, Offer::Pages, notice_open),
+    op("file_open", OpClass::Simulate, Offer::Pages, file_open),
     op("notice_judge", OpClass::Read, Offer::Pages, notice_judge),
     op(
         "test_public_key",
@@ -661,7 +671,11 @@ mod tests {
         let v = ask(json!({"op": "notice_judge", "sent": "", "answer": ""}));
         assert_eq!(v["ok"], false, "{v}");
         req["id"] = "email-check-in".into();
-        assert_eq!(ask(req)["ok"], false, "it sends nothing");
+        assert_eq!(ask(req.clone())["ok"], false, "it sends nothing");
+        req["op"] = "file_open".into();
+        assert_eq!(ask(req.clone())["ok"], false, "nor does it publish");
+        req["id"] = "blog-post".into();
+        assert_eq!(ask(req)["result"]["name"], "blog-post.json");
     }
 
     /// The connector contract in the browser: the same JSON the CLI prints, read only.

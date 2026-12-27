@@ -1,15 +1,15 @@
-//! A trial of a connector that sends private messages, in the reader's own browser (ADR 0027): the
-//! message the connector would send, and whether it arrived whole.
+//! A trial of a connector that sends or publishes, in the reader's own browser (ADR 0027): the message
+//! it would send, and whether it arrived whole; or the file it would publish.
 //!
 //! The given plan runs to its action over synthetic evidence, and the connector's own `prepare`
-//! words the message, so the reader sends to themselves exactly what a host would send. What the
+//! makes the message or the file, so the reader holds exactly what a host would send. What the
 //! trial takes as given, that the plan's conditions came true, is named in every verdict.
 //!
 //! Pure like the rest: the random part of the plan's id and the time are given.
 
 use crate::registry::{self, Adapter};
 use crate::trial::{own_plan, valid, waits, MAX_ANSWER, RANDOM};
-use crate::{Binding, ConnectorError, NoSecrets, Order, Outbound};
+use crate::{sha256_hex, Binding, Command, ConnectorError, NoSecrets, Order, Outbound};
 use gf_engine::sim::{run, Act, Scenario, SimEvent};
 use gf_model::evidence::{HealthStatus, Observation};
 use gf_model::plan::{Effect, NodeSpec, Plan};
@@ -19,6 +19,9 @@ use std::collections::BTreeMap;
 
 /// How a connector that sends is tried without its provider.
 pub struct Notice {
+    /// `message`: the reader's own application carries it. `file`: the reader keeps what the
+    /// connector would publish.
+    pub means: &'static str,
     /// What carries the message: how it is opened, and the words of the page.
     pub carrier: &'static str,
     /// What the plan's host does and a browser cannot, each by its code.
@@ -27,6 +30,8 @@ pub struct Notice {
 
 /// What every trial of a message leaves out.
 pub const SKIPPED: &[&str] = &["notice_provider", "notice_recipient", "notice_conditions"];
+/// What every trial of a file leaves out.
+pub const FILE_SKIPPED: &[&str] = &["file_published", "file_content", "notice_conditions"];
 /// The message came back as the connector worded it.
 pub const WHOLE: &str = "trial.notice_whole";
 /// It came back cut or changed.
@@ -107,43 +112,46 @@ fn friends(plan: &Plan) -> impl Iterator<Item = String> + '_ {
     })
 }
 
-/// Start a trial: the message `connector` sends once the plan acts, where `message` stands for the
-/// notice the plan's author wrote.
-pub fn open(
-    connector: &str,
+/// What a trial's action does, made of the release the plan was written with.
+type Becomes<'a> = &'a dyn Fn(&mut String, &mut Vec<String>) -> Effect;
+
+/// The command `connector` prepares once the plan, with its release turned into another effect, acts
+/// after a silence.
+fn acted(
+    outbound: &dyn Outbound,
     mut plan: Plan,
-    message: &str,
+    kind: &str,
+    becomes: Becomes,
     random: &str,
     now: Instant,
-) -> Result<Value, ConnectorError> {
-    let (notice, outbound) = found(connector).ok_or_else(|| {
-        ConnectorError::validation(format!("{connector} sends no message a browser can try"))
-    })?;
+) -> Result<Command, ConnectorError> {
     for n in &mut plan.nodes {
         if let NodeSpec::Action { effect, .. } = &mut n.spec {
-            if let Effect::SimulatedRelease { recipients, .. } = effect {
-                *effect = Effect::SimulatedNotify {
-                    recipients: std::mem::take(recipients),
-                    message: message.into(),
-                };
+            if let Effect::SimulatedRelease {
+                document,
+                recipients,
+            } = effect
+            {
+                *effect = becomes(document, recipients);
             }
         }
     }
     let plan = own_plan(plan, random, now - DAYS * 86_400)?;
     valid(&plan)?;
     let trace = run(&plan, &silence(&plan)).trace;
-    let intent = trace.intents.iter().find(|i| i.kind == "simulated_notify");
+    let intent = trace.intents.iter().find(|i| i.kind == kind);
     let intent = intent
-        .ok_or_else(|| ConnectorError::validation("the plan notifies nobody after a silence"))?;
-    let to = |r: &String| (r.clone(), "the reader".to_string());
+        .ok_or_else(|| ConnectorError::validation("the plan hands over nothing after a silence"))?;
+    let reader = "the reader".to_string();
+    let to = |r: &String| (r.clone(), reader.clone());
     let binding = Binding {
         schema: String::new(),
-        connector: connector.into(),
+        connector: String::new(),
         config_version: 0,
         plan_digest: trace.plan_digest.clone(),
         channels: vec![],
         recipients: intent.recipients.iter().map(to).collect(),
-        settings: BTreeMap::new(),
+        settings: [("target".to_string(), reader.clone())].into(),
     };
     let order = Order {
         binding: &binding,
@@ -153,11 +161,60 @@ pub fn open(
         secrets: &NoSecrets,
     };
     let command = outbound.prepare(&order);
-    let command = command.expect("a valid plan's notice fits every connector (tests/sending.rs)");
+    Ok(command.expect("every connector prepares a valid plan's effect (tests/sending.rs)"))
+}
+
+/// The trial of a connector by the means the caller can serve.
+fn by(id: &str, means: &str) -> Result<(Notice, &'static dyn Outbound), ConnectorError> {
+    let trial = found(id).filter(|(notice, _)| notice.means == means);
+    trial.ok_or_else(|| ConnectorError::validation(format!("{id} is not tried by a {means}")))
+}
+
+/// Start a trial: the message `connector` sends once the plan acts, where `message` stands for the
+/// notice the plan's author wrote.
+pub fn open(
+    connector: &str,
+    plan: Plan,
+    message: &str,
+    random: &str,
+    now: Instant,
+) -> Result<Value, ConnectorError> {
+    let (notice, outbound) = by(connector, "message")?;
+    let notify = |_: &mut String, recipients: &mut Vec<String>| Effect::SimulatedNotify {
+        recipients: std::mem::take(recipients),
+        message: message.into(),
+    };
+    let command = acted(outbound, plan, "simulated_notify", &notify, random, now)?;
     let body: Value = serde_json::from_slice(&command.parts[0].request.body).expect("own JSON");
     Ok(
         json!({"skipped": notice.skipped, "subject": body["subject"].as_str().unwrap_or_default(),
               "text": body["text"].as_str().or(body["message"].as_str())}),
+    )
+}
+
+/// Start a trial of a connector that publishes: the file it would hand over, byte for byte, with a
+/// name for it and its SHA-256, which the page computes again from the file the reader brings back.
+pub fn file(
+    connector: &str,
+    plan: Plan,
+    random: &str,
+    now: Instant,
+) -> Result<Value, ConnectorError> {
+    let (notice, outbound) = by(connector, "file")?;
+    let publish = |document: &mut String, _: &mut Vec<String>| Effect::SimulatedPublish {
+        document: std::mem::take(document),
+    };
+    let command = acted(outbound, plan, "simulated_publish", &publish, random, now)?;
+    let request = &command.parts[0].request;
+    let (_, media) = &request.headers[0];
+    let ending = match media.as_str() {
+        "text/html" => "html",
+        "text/plain" => "txt",
+        _ => "json",
+    };
+    Ok(
+        json!({"skipped": notice.skipped, "name": format!("{connector}.{ending}"), "media": media,
+              "body": String::from_utf8_lossy(&request.body), "digest": sha256_hex(&request.body)}),
     )
 }
 

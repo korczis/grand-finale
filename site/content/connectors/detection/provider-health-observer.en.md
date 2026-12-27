@@ -210,6 +210,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/provider-health-observer"
+untried = "A provider's health shows in long measurements from outside. One connection from your browser would mostly tell you about your own network."
 
 [[extra.form.cases]]
 name = "the key alone"

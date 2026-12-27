@@ -174,13 +174,16 @@ fn requests(op: &str) -> Vec<Value> {
                 .filter_map(of)
                 .collect()
         }
-        "notice_open" | "notice_judge" => {
+        "notice_open" | "notice_judge" | "file_open" => {
             let of = |c: &Value| {
                 let id = c["id"].as_str().expect("an id");
-                gf_connect::notice::of(id)?;
-                let ask = json!({"op": "notice_open", "id": id, "message": "A trial.", "random": "0".repeat(trial::RANDOM),
+                let file = gf_connect::notice::of(id)?.means == "file";
+                if file != (op == "file_open") {
+                    return None;
+                }
+                let ask = json!({"op": if file { op } else { "notice_open" }, "id": id, "message": "A trial.", "random": "0".repeat(trial::RANDOM),
                     "plan": fixture("fixtures/plans/journalist.plan.json"), "now": "2027-01-04T09:00:00Z"});
-                if op == "notice_open" {
+                if op != "notice_judge" {
                     return Some(ask);
                 }
                 let sent = answer(&ask)["text"].take();

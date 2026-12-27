@@ -202,6 +202,7 @@ fn check(c) {
 """
 schema = "grand-finale.binding/v1"
 source = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/external-workflow-webhook"
+untried = "Zpráva pro cizí systém se podepisuje tajným klíčem, který zná jen hostitel plánu a příjemce. Navíc by u příjemce opravdu něco spustila."
 
 [[extra.form.cases]]
 name = "the key and two workflows"

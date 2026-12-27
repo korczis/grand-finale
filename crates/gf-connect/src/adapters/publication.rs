@@ -10,6 +10,7 @@
 
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime, FOREVER};
 use crate::generated;
+use crate::notice::{Notice, FILE_SKIPPED};
 use crate::transport::{http_delivery, Request, Transport};
 use crate::{
     sha256_hex, Command, ConnectorError, Delivery, Grant, Order, Outbound, Part, CONTRACT_VERSION,
@@ -175,6 +176,20 @@ pub fn tag(order: &Order) -> String {
 }
 
 impl Outbound for Publication {
+    fn notice(&self) -> Option<Notice> {
+        match self.format {
+            // Each is a request to an account, not a file somebody could keep.
+            Format::Release | Format::PagesFile | Format::Social => None,
+            Format::Page | Format::Blog | Format::Document | Format::Archive | Format::Content => {
+                Some(Notice {
+                    means: "file",
+                    carrier: "file",
+                    skipped: FILE_SKIPPED,
+                })
+            }
+        }
+    }
+
     fn prepare(&self, order: &Order) -> Result<Command, ConnectorError> {
         let (d, i, plan) = (self.descriptor, order.intent, order.plan);
         let doc_id = i.document.as_deref().ok_or_else(|| {
