@@ -251,6 +251,12 @@ fn a_friend_is_asked_after_a_silence_and_their_signed_word_is_counted_once_it_fi
         assert_eq!(said(&reply, expires).0, "late", "{id}");
         assert!(t["skipped"].as_array().unwrap().contains(&"silence".into()));
     }
+    // The order a plan lists its nodes in changes nothing.
+    let mut reversed = support::journalist();
+    reversed.nodes.reverse();
+    let t = open_signed(ATTESTS[0], reversed, "", &zeros, &key, now()).unwrap();
+    assert_eq!(t["reply"]["observation"], "no_contact");
+
     let mut nobody = support::journalist();
     let asks = |s: &NodeSpec| matches!(s, NodeSpec::Attestation { .. });
     nobody.nodes.retain(|n| !asks(&n.spec));
