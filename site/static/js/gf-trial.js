@@ -29,9 +29,10 @@ document.addEventListener('alpine:init', () => {
           ]);
           const proof = words.signed ? 'signature' : 'code';
           const reads = (c) => (c.proof || 'code') === proof;
-          const plan = plans.find((p) => p.channels.some(reads));
+          // An attestation is asked of a friend, on no channel of the person's, by a plan that counts them.
+          const plan = plans.find((p) => (words.attests ? p.nodes.some((n) => n.spec.type === 'quorum') : p.channels.some(reads)));
           const ask = {
-            op: 'trial_open', id: connector, plan, channel: plan.channels.find(reads).id,
+            op: 'trial_open', id: connector, plan, channel: words.attests ? '' : plan.channels.find(reads).id,
             random: hex(crypto.getRandomValues(new Uint8Array(16))), now: now(),
           };
           await (words.signed ? this.sign(engine, ask) : this.send(engine, ask));
@@ -51,8 +52,9 @@ document.addEventListener('alpine:init', () => {
         if (this.link) this.$root.querySelector('[data-trial-link]').click();
         else await this.share();
       },
-      /** A key made now becomes the person's key in the trial's plan. It authorizes that plan and
-       * signs its challenge; its private half cannot leave the browser and goes with the page. */
+      /** A key made now becomes the person's key in the trial's plan, authorizes that plan and signs
+       * its challenge. For an attestation it is a friend's, and signs what the plan asked them. Its
+       * private half cannot leave the browser and goes with the page. */
       async sign(engine, ask) {
         let pair;
         try {
@@ -65,12 +67,17 @@ document.addEventListener('alpine:init', () => {
         const key = hex(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)));
         open = engine({ ...ask, public_key: key });
         const { plan, channel } = open;
-        const own = engine({ op: 'statement', plan });
-        plan.authorization = { verifier: own.signer, digest: own.digest, signature: await signed(own.text) };
-        const { cycle, nonce, purpose, expires_at } = engine({ op: 'evaluate', plan, log: [], now: ask.now })
-          .requests.find((r) => r.type === 'challenge' && r.channels.includes(channel));
-        const reply = { cycle, nonce, purpose, verifier: own.signer, expires_at };
-        const { text } = engine({ op: 'statement', plan, evidence: { type: 'response', channel, ...reply, proof: '' } });
+        let { reply } = open;
+        let evidence = { type: 'attestation', ...reply, signature: '' };
+        if (!reply) {
+          const own = engine({ op: 'statement', plan });
+          plan.authorization = { verifier: own.signer, digest: own.digest, signature: await signed(own.text) };
+          const { cycle, nonce, purpose, expires_at } = engine({ op: 'evaluate', plan, log: [], now: ask.now })
+            .requests.find((r) => r.type === 'challenge' && r.channels.includes(channel));
+          reply = { cycle, nonce, purpose, verifier: own.signer, expires_at };
+          evidence = { type: 'response', channel, ...reply, proof: '' };
+        }
+        const { text } = engine({ op: 'statement', plan, evidence });
         this.answer = open.carries.replace('{answer}', JSON.stringify({ ...reply, signature: await signed(text) }));
         this.show();
       },

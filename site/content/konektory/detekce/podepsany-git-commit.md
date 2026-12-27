@@ -256,6 +256,7 @@ required = true
 [extra.form.trial]
 answer = "Podepsaná odpověď"
 answer_help = "Můžeš ji změnit. Klíč i odpověď zůstávají na téhle stránce a zmizí, když ji zavřeš."
+attests = false
 lead = "Prohlížeč vytvoří nový klíč, podepíše jím čerstvou výzvu a vloží ji do zprávy commitu. Podpis ověří stejný kód, který by commit četl u hostitele plánu. Pak zkus řádek s odpovědí smazat nebo v podpisu změnit jediný znak. Žádný commit nevznikne."
 link = ""
 signed = true
@@ -269,6 +270,7 @@ late = "Pozdě. Odpověď přišla, až když okno skončilo."
 refused = "Neplatí. Plán by čekal dál."
 
 [extra.form.trial.rules]
+"attestation.no_contact" = "Podpis sedí. Jeden člověk ale nestačí: plán čeká, až se jich shodne víc."
 "evidence.accepted.deliberate_confirmation" = "Podpis sedí k téhle výzvě a přišel včas."
 "evidence.accepted.late_confirmation" = "Cyklus by ještě zastavila, ale nepotvrdí ho."
 "evidence.ignored.activity_is_not_confirmation" = "Commit žádnou odpověď nenese. Běžná práce nic nepotvrzuje."

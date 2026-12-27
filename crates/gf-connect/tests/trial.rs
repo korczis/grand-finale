@@ -7,7 +7,7 @@ use gf_connect::adapters::crypto::TRAILER;
 use gf_connect::registry::{Connector, ALL};
 use gf_connect::trial::{self, judge, open, open_signed, MAX_ANSWER, RANDOM};
 use gf_model::crypto::{sign_statement, test_public_key, test_signing_key};
-use gf_model::plan::Plan;
+use gf_model::plan::{NodeSpec, Plan};
 use gf_model::time::{parse_instant, Instant};
 use serde_json::Value;
 
@@ -204,6 +204,84 @@ fn a_challenge_signed_by_the_readers_own_key_is_confirmed_and_a_changed_one_is_n
     assert!(answer.contains(TRAILER), "the trailer the connector reads");
     let routine = judge("git-signed-commit", &plan, GIT, "Fix a typo", now()).unwrap();
     assert_eq!(routine["rule"], IGNORED);
+}
+
+const ATTESTS: [&str; 3] = [
+    "trusted-friend-attestation",
+    "emergency-contact",
+    "independent-witness",
+];
+
+#[test]
+fn a_friend_is_asked_after_a_silence_and_their_signed_word_is_counted_once_it_fits() {
+    let (me, zeros) = ("a friend's key", "0".repeat(RANDOM));
+    let key = test_public_key(me);
+    for id in ATTESTS {
+        let t = open_signed(id, support::journalist(), "", &zeros, &key, now()).unwrap();
+        let plan: Plan = serde_json::from_value(t["plan"].clone()).unwrap();
+        let mut reply = t["reply"].clone();
+        let mut evidence = reply.clone();
+        evidence["type"] = "attestation".into();
+        evidence["signature"] = "".into();
+        let evidence: gf_model::Evidence = serde_json::from_value(evidence).unwrap();
+        let digest = gf_model::validate::plan_digest(&plan);
+        let (signer, statement) = evidence.statement(&plan, &digest).unwrap();
+        assert_eq!(signer, reply["friend"], "the friend signs, not the person");
+        reply["signature"] = sign_statement(&test_signing_key(me), &statement).into();
+        let said = |answer: &Value, when: Instant| {
+            let v = judge(id, &plan, "", &answer.to_string(), when).unwrap();
+            let of = |k: &str| v[k].as_str().unwrap().to_string();
+            (of("outcome"), of("rule"))
+        };
+        let refused = |rule: &str| ("refused".to_string(), format!("evidence.rejected.{rule}"));
+        let counted = ("confirmed".into(), "attestation.no_contact".into());
+        assert_eq!(said(&reply, now()), counted, "{id}");
+        assert_eq!(said(&reply, now() + 3600), counted, "{id}");
+        let but = |field: &str, value: &str| {
+            let mut changed = reply.clone();
+            changed[field] = value.into();
+            said(&changed, now() + 60)
+        };
+        assert_eq!(but("observation", "contact"), refused("signature_mismatch"));
+        assert_eq!(but("friend", "friend.ben"), refused("signature_mismatch"));
+        assert_eq!(but("friend", "somebody"), refused("not_registered_friend"));
+        assert_eq!(but("observation", "perhaps"), refused("malformed"));
+        let expires = parse_instant(reply["expires_at"].as_str().unwrap()).unwrap();
+        assert_eq!(said(&reply, expires - 1).0, "confirmed", "the last second");
+        assert_eq!(said(&reply, expires).0, "late", "{id}");
+        assert!(t["skipped"].as_array().unwrap().contains(&"silence".into()));
+    }
+    // The order a plan lists its nodes in changes nothing.
+    let mut reversed = support::journalist();
+    reversed.nodes.reverse();
+    let t = open_signed(ATTESTS[0], reversed, "", &zeros, &key, now()).unwrap();
+    assert_eq!(t["reply"]["observation"], "no_contact");
+
+    let mut nobody = support::journalist();
+    let asks = |s: &NodeSpec| matches!(s, NodeSpec::Attestation { .. });
+    nobody.nodes.retain(|n| !asks(&n.spec));
+    let mut alone = support::journalist();
+    for n in &mut alone.nodes {
+        if let NodeSpec::Quorum { threshold, .. } = &mut n.spec {
+            *threshold = 1;
+        }
+    }
+    let id = ATTESTS[0];
+    let mut endless = support::journalist();
+    endless
+        .nodes
+        .retain(|n| !matches!(n.spec, NodeSpec::Window { .. }));
+    // One that asks people only after a second silence asks nobody after the first.
+    let cautious = support::fixture("fixtures/plans/journalist-cautious.plan.json");
+    let cautious: Plan = serde_json::from_str(&cautious).unwrap();
+    for plan in [nobody, alone, endless, cautious] {
+        let refused = open_signed(id, plan, "", &zeros, &key, now()).unwrap_err();
+        assert!(refused.to_string().contains("no agreement of people"));
+    }
+    let refused = open_signed(id, support::journalist(), "", "0", &key, now()).unwrap_err();
+    assert!(refused.to_string().contains("random hex digits"));
+    let refused = open_signed(id, support::journalist(), "", &zeros, "no", now()).unwrap_err();
+    assert!(refused.to_string().contains("not valid"));
 }
 
 #[test]

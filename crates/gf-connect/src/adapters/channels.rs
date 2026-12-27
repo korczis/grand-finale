@@ -80,6 +80,7 @@ fn by_message(carrier: &'static str, skipped: &'static [&'static str]) -> Option
         means: "message",
         carrier,
         carries: "",
+        after_silence: false,
         skipped,
         read: said,
     })

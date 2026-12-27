@@ -28,6 +28,7 @@ fn by_signature(
         means: "signature",
         carrier,
         carries,
+        after_silence: false,
         skipped,
         read,
     })

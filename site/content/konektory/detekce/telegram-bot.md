@@ -253,6 +253,7 @@ required = true
 again = "Otevřít Telegram znovu se stejnou výzvou"
 answer = "Odpověď, která ti přišla"
 answer_help = "Text zůstává na téhle stránce a zmizí, když ji zavřeš. Stránka nepozná, jestli zpráva opravdu cestovala: čte jen to, co vložíš."
+attests = false
 body = """
 Tohle je zkušební výzva, nic se nespustí.
 

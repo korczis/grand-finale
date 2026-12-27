@@ -256,6 +256,7 @@ required = true
 [extra.form.trial]
 answer = "The signed answer"
 answer_help = "You can change it. The key and the answer stay on this page and are gone when you close it."
+attests = false
 lead = "The browser makes a new key, signs a fresh challenge with it and puts it in a commit message. The code that checks the signature is the code that would read the commit at the plan's host. Then try deleting the answer's line, or changing one character of the signature. No commit is made."
 link = ""
 signed = true
@@ -269,6 +270,7 @@ late = "Late. The answer came after the window had ended."
 refused = "Not valid. The plan would go on waiting."
 
 [extra.form.trial.rules]
+"attestation.no_contact" = "The signature fits. One person is not enough, though: the plan waits until more of them agree."
 "evidence.accepted.deliberate_confirmation" = "The signature fits this challenge and came in time."
 "evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
 "evidence.ignored.activity_is_not_confirmation" = "The commit carries no answer. Routine work confirms nothing."

@@ -197,6 +197,24 @@ pub struct Attested {
     pub signature: String,
 }
 
+/// The attestation in the body of a request, from whoever signed it.
+pub fn attested(body: &[u8], what: &str) -> Evidence {
+    match parse::<Attested>(body) {
+        Ok(a) => Evidence::Attestation {
+            friend: a.friend,
+            cycle: a.cycle,
+            nonce: a.nonce,
+            observation: a.observation,
+            basis_digest: a.basis_digest,
+            expires_at: a.expires_at,
+            signature: a.signature,
+        },
+        Err(e) => Evidence::Malformed {
+            reason: format!("{what}: {e}"),
+        },
+    }
+}
+
 /// Read an attestation from someone the binding accepts. `attesters`, when the setting is
 /// present, is the comma-separated list of plan verifiers this connector takes attestations from:
 /// an emergency contact's connector takes none from a friend who is not one.
@@ -206,31 +224,16 @@ pub fn attestation(
     what: &str,
 ) -> Result<Evidence, ConnectorError> {
     require_json(event, what)?;
-    let a: Attested = match parse(&event.body) {
-        Ok(a) => a,
-        Err(e) => {
-            return Ok(Evidence::Malformed {
-                reason: format!("{what}: {e}"),
-            })
-        }
-    };
-    if let Some(list) = ctx.binding.settings.get("attesters") {
-        if !list.split(',').map(str::trim).any(|f| f == a.friend) {
+    let evidence = attested(&event.body, what);
+    let list = ctx.binding.settings.get("attesters");
+    if let (Evidence::Attestation { friend, .. }, Some(list)) = (&evidence, list) {
+        if !list.split(',').map(str::trim).any(|f| f == friend) {
             return Err(ConnectorError::denied(format!(
-                "{} is not one this binding takes attestations from",
-                a.friend
+                "{friend} is not one this binding takes attestations from"
             )));
         }
     }
-    Ok(Evidence::Attestation {
-        friend: a.friend,
-        cycle: a.cycle,
-        nonce: a.nonce,
-        observation: a.observation,
-        basis_digest: a.basis_digest,
-        expires_at: a.expires_at,
-        signature: a.signature,
-    })
+    Ok(evidence)
 }
 
 /// A coordinator's signed acknowledgment of one decision round.

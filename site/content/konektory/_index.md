@@ -2158,11 +2158,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -2290,11 +2292,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nouzovy-kontakt/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -2422,11 +2426,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/detekce/nezavisly-svedek/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"

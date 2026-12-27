@@ -3,10 +3,11 @@
 //! connector takes attestations only from the people its binding lists, so an emergency contact's
 //! connector cannot carry a friend's word, and the reverse.
 
-use super::formats::attestation;
+use super::formats::{attestation, attested};
 use super::reads;
 use crate::descriptor::{Capability, Descriptor};
 use crate::generated;
+use crate::trial::Trial;
 use crate::{ConnectorError, Context, Inbound, RawEvent, Reading};
 
 const ATTESTS: &[Capability] = &[
@@ -51,6 +52,17 @@ pub const WITNESS: Descriptor = reads(
 pub struct Attestation(pub &'static str);
 
 impl Inbound for Attestation {
+    fn trial(&self) -> Option<Trial> {
+        Some(Trial {
+            means: "signature",
+            carrier: "attestation",
+            carries: "{answer}",
+            after_silence: true,
+            skipped: &["silence", "delivery", "friend_key"],
+            read: |_, body| attested(body.as_bytes(), "an attestation"),
+        })
+    }
+
     fn read(&self, ctx: &Context, event: &RawEvent) -> Result<Reading, ConnectorError> {
         let evidence = attestation(ctx, event, self.0)?;
         Ok(Reading {

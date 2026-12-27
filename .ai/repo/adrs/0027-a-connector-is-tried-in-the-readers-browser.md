@@ -97,8 +97,11 @@ The page makes an Ed25519 key that cannot be exported and puts its public half i
 as the person's key. The key authorizes that plan and signs its challenge, over the texts the engine
 gives for both. The answer is then the reader's to change before the connector's code reads it. For
 `git-signed-commit` it stands in a commit message, as the trailer the connector reads; no commit is
-made. The three attestations are asked for only after a silence, so their trial needs a cycle that
-already ran, and comes with its own change.
+made.
+
+An attestation is asked for only after a silence. Its trial starts the first cycle one window ago and
+takes as given that every channel worked and nobody answered; the page names this among what it did
+not check. The key is then the first friend's, and the plan is authorized with the public test key.
 
 ## Consequences
 
