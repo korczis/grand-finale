@@ -403,6 +403,12 @@ mod tests {
         assert!(said.contains("email-check-in has no bench"), "{said}");
         let said = planted(".github", BENCH_RUN.0, BENCH_RUN.1, "true");
         assert!(said.contains("email-check-in has no bench"), "{said}");
+        // The list is empty by now, so an entry is planted: its part is there and its issue is not.
+        let listed = "[[gap]]\npart = \"trial\"\nissue = \"I9999\"\nconnectors = [\"email-check-in\"]\n# The parts";
+        let said = planted("registry", GAPS, "# The parts", listed);
+        for want in ["email-check-in has its trial by now", "no issue I9999"] {
+            assert!(said.contains(want), "{said}");
+        }
     }
 
     #[test]
