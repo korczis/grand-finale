@@ -117,7 +117,7 @@ pub(crate) fn challenges(trace: Trace) -> Vec<Challenge> {
     trace.requests.into_iter().filter_map(of).collect()
 }
 
-fn valid(plan: &Plan) -> Result<Report, ConnectorError> {
+pub(crate) fn valid(plan: &Plan) -> Result<Report, ConnectorError> {
     let report = validate(plan);
     if report.ok {
         Ok(report)

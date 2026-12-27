@@ -8,7 +8,7 @@
 //! Pure like the rest: the random part of the plan's id and the time are given.
 
 use crate::registry::{self, Adapter};
-use crate::trial::{own_plan, waits, MAX_ANSWER, RANDOM};
+use crate::trial::{own_plan, valid, waits, MAX_ANSWER, RANDOM};
 use crate::{Binding, ConnectorError, NoSecrets, Order, Outbound};
 use gf_engine::sim::{run, Act, Scenario, SimEvent};
 use gf_model::evidence::{HealthStatus, Observation};
@@ -130,6 +130,7 @@ pub fn open(
         }
     }
     let plan = own_plan(plan, random, now - DAYS * 86_400)?;
+    valid(&plan)?;
     let trace = run(&plan, &silence(&plan)).trace;
     let intent = trace.intents.iter().find(|i| i.kind == "simulated_notify");
     let intent = intent
@@ -144,13 +145,15 @@ pub fn open(
         recipients: intent.recipients.iter().map(to).collect(),
         settings: BTreeMap::new(),
     };
-    let command = outbound.prepare(&Order {
+    let order = Order {
         binding: &binding,
         plan: &plan,
         trace: &trace,
         intent,
         secrets: &NoSecrets,
-    })?;
+    };
+    let command = outbound.prepare(&order);
+    let command = command.expect("a valid plan's notice fits every connector (tests/sending.rs)");
     let body: Value = serde_json::from_slice(&command.parts[0].request.body).expect("own JSON");
     Ok(
         json!({"skipped": notice.skipped, "subject": body["subject"].as_str().unwrap_or_default(),

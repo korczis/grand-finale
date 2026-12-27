@@ -70,8 +70,8 @@ fn a_connector_with_no_message_for_a_person_and_a_plan_that_notifies_nobody_are_
 }
 
 #[test]
-fn a_message_the_connector_would_not_send_is_refused() {
-    let long = "a".repeat(1100);
+fn a_message_no_plan_may_carry_is_refused() {
+    let long = "a".repeat(gf_model::validate::MAX_LABEL + 1);
     let e = open(
         TRIED[1],
         support::journalist(),
@@ -80,7 +80,7 @@ fn a_message_the_connector_would_not_send_is_refused() {
         now(),
     )
     .unwrap_err();
-    assert!(e.to_string().contains("larger than 1024 bytes"), "{e}");
+    assert!(e.to_string().contains("the plan is not valid"), "{e}");
 }
 
 #[test]
