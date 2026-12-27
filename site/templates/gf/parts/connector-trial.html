@@ -22,7 +22,7 @@
         <a :href="link" class="mt-2 inline-flex min-h-11 items-center text-base text-fg-brand underline" data-trial-link>{{ r.again }}</a>
         {%- else %}
         <button type="button" class="mt-2 inline-flex min-h-11 items-center text-base text-fg-brand underline" @click="share()" data-trial-share>{{ r.again }}</button>
-        <p class="text-base text-body" role="status" x-text="copied ? '{{ trans(key="ctrial_copied", lang=lang) }}' : ''" data-trial-copied></p>
+        <p class="text-base text-body" role="status" x-text="copied ? '{{ r.copied }}' : ''" data-trial-copied></p>
         {%- endif %}
       </div>
       {%- endif %}
@@ -30,7 +30,7 @@
         <label for="trial-answer" class="mb-1 block text-base font-semibold text-heading">{{ r.answer }}</label>
         <textarea id="trial-answer" rows="{% if r.signed %}9{% else %}4{% endif %}" class="{% if r.signed %}font-mono break-all {% endif %}block w-full rounded-base border border-default-medium bg-neutral-secondary-medium p-3 text-base text-heading focus:border-brand focus:ring-brand" x-model="answer" aria-describedby="trial-answer-help" spellcheck="false"></textarea>
         <p id="trial-answer-help" class="mt-1 text-base sm:text-sm text-body">{{ r.answer_help }}</p>
-        <button type="submit" class="{{ btn }} mt-3 border-default bg-neutral-primary text-heading hover:border-brand" data-trial-judge>{{ trans(key="ctrial_judge", lang=lang) }}</button>
+        <button type="submit" class="{{ btn }} mt-3 border-default bg-neutral-primary text-heading hover:border-brand" data-trial-judge>{{ r.judge }}</button>
       </form>
     </div>
     <div aria-live="polite" data-trial-verdict :data-outcome="verdict?.outcome">

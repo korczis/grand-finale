@@ -7,6 +7,7 @@
 use super::formats::hmac_hex;
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime};
 use crate::generated;
+use crate::notice::{Notice, SKIPPED};
 use crate::transport::Request;
 use crate::{sha256_hex, Command, ConnectorError, Order, Outbound, Part, CONTRACT_VERSION};
 use gf_engine::eval::Request as Asked;
@@ -209,6 +210,21 @@ fn escalation(order: &Order) -> Result<Value, ConnectorError> {
 }
 
 impl Outbound for Message {
+    fn notice(&self) -> Option<Notice> {
+        let carrier = match self.format {
+            Format::Mail => "notice_mail",
+            Format::Sms => "notice_sms",
+            Format::Messenger => "notice_messenger",
+            Format::Chat => "notice_team",
+            // Data for a program, and a question only a friend's own key can answer.
+            Format::Workflow | Format::Escalation => return None,
+        };
+        Some(Notice {
+            carrier,
+            skipped: SKIPPED,
+        })
+    }
+
     fn prepare(&self, order: &Order) -> Result<Command, ConnectorError> {
         let (d, i, plan) = (self.descriptor, order.intent, order.plan);
         let prefix = order

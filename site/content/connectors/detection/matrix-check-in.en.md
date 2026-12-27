@@ -269,6 +269,8 @@ Answer this message and keep the code in your answer:
 {code}
 
 Valid until {until}."""
+copied = "The challenge is copied."
+judge = "Judge the answer"
 lead = "One tap hands the challenge to your Matrix application, such as Element. Where the browser cannot share, the challenge is copied. Send it to yourself, answer it and paste the answer here. This page sends nothing."
 link = ""
 sent = "This is your challenge. Send it to a room with only you in it:"

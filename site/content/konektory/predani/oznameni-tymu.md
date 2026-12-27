@@ -252,6 +252,32 @@ label = "Text před zprávou"
 name = "prefix"
 required = false
 
+[extra.form.trial]
+again = "Předat stejnou zprávu znovu"
+answer = "Zpráva, která ti přišla"
+answer_help = "Text zůstává na téhle stránce a zmizí, když ji zavřeš. Stránka nepozná, jestli zpráva opravdu cestovala: porovná jen to, co vložíš."
+attests = false
+body = "Tohle je zkušební oznámení Grand Finale. Nic se nestalo a nic se nespustí."
+copied = "Zpráva je zkopírovaná."
+judge = "Porovnat zprávu"
+lead = "Jedním klepnutím předáš svému týmovému chatu zprávu, kterou by plán poslal tvému týmu. Kde prohlížeč sdílet neumí, zpráva se zkopíruje. Pošli ji jen sobě a vlož sem, co dorazilo. Naše stránka nic neposílá."
+link = ""
+notice = true
+sent = "Tohle by plán poslal. Když se aplikace neotevřela, zprávu zkopíruj a pošli si ji sám:"
+signed = false
+skipped = ["Že by ji doručila služba, kterou bude používat hostitel plánu. Tuhle poslala tvoje vlastní aplikace.", "Že by došla správnému člověku. Poslal sis ji sám.", "Že podmínky plánu opravdu nastaly. Zkouška předpokládá ticho, shodu lidí i uplynulou čekací dobu."]
+start = "Předat zprávu do chatu"
+title = "Vyzkoušej ho doopravdy"
+
+[extra.form.trial.outcomes]
+confirmed = "Dorazila celá. Příjemce by četl přesně to, co plán napsal."
+refused = "Nedorazila tak, jak odešla."
+
+[extra.form.trial.rules]
+"trial.notice_changed" = "Začátek sedí, ale kus chybí nebo je jiný."
+"trial.notice_other" = "Tohle není zpráva z téhle zkoušky. Každá zkouška má svoji."
+"trial.notice_whole" = "Text se shoduje celý, včetně označení plánu."
+
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"

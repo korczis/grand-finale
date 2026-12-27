@@ -256,6 +256,32 @@ shared_address = "Two recipients have the same address, so one person would get 
 source_name = "A source's name is lower-case letters, digits, dots and hyphens."
 too_many = "More than 64 items are chosen."
 
+[extra.form.trial]
+again = "Hand over the same message again"
+answer = "The message that arrived"
+answer_help = "The text stays on this page and is gone when you close it. The page cannot tell whether the message really travelled: it compares only what you paste."
+attests = false
+body = "This is a trial notice from Grand Finale. Nothing has happened and nothing will be started."
+copied = "The message is copied."
+judge = "Compare the message"
+lead = "One tap opens your messages with the text the plan would send to your recipient. Send it to your own number and paste here what arrived. The page finds out whether the operator cut or changed anything. It sends nothing itself."
+link = "sms:?&body={body}"
+notice = true
+sent = "This is what the plan would send. If no application opened, copy the message and send it to yourself:"
+signed = false
+skipped = ["That the service the plan's host will use would deliver it. Your own application sent this one.", "That it would reach the right person. You sent it to yourself.", "That the plan's conditions really came true. The trial assumes the silence, the agreement of people and the waiting time."]
+start = "Open an SMS with the message"
+title = "Try it for real"
+
+[extra.form.trial.outcomes]
+confirmed = "It arrived whole. The recipient would read exactly what the plan wrote."
+refused = "It did not arrive as it was sent."
+
+[extra.form.trial.rules]
+"trial.notice_changed" = "The beginning matches, but a part is missing or different."
+"trial.notice_other" = "This is not the message of this trial. Each trial has its own."
+"trial.notice_whole" = "The whole text matches, the name of the plan included."
+
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
 family = "detection"

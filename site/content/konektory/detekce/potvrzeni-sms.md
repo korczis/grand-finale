@@ -298,6 +298,8 @@ Odpověz na tuhle zprávu a nech v odpovědi kód:
 {code}
 
 Platí do {until}."""
+copied = "Výzva je zkopírovaná."
+judge = "Posoudit odpověď"
 lead = "Jedním klepnutím se otevřou zprávy s připravenou výzvou. Pošli ji na svoje číslo, odpověz a vlož odpověď sem. Posoudí ji stejný kód, který by ji četl u hostitele plánu. Naše stránka nic neposílá; SMS stojí tolik, kolik účtuje tvůj operátor."
 link = "sms:?&body={body}"
 sent = "Tohle je tvoje výzva. Když se zprávy neotevřely, zkopíruj ji a pošli si ji z telefonu:"

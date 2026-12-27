@@ -24,6 +24,7 @@ The connector contract's tests: the registry against the catalog, every built co
 | [guards.rs](guards.rs) | The guards an independent review of the contract asked for (PR #144): each test fails on the code before it. The log a decision is taken over must hold everything the gateway admitted; a changed target needs a new approval; a plan revision does not repeat what was sent; two hosts over one store cannot both send; an answer lost between the journal and the log comes back; forged events do not spend a connector's limit; a 202 is not a delivery; an idempotency window runs from the first attempt; and a mail's sender is proven by DMARC, not by its `From`. |
 | [inbound.rs](inbound.rs) | `signed-webhook` through the gateway: what reaches the log, and what the evaluator then decides. |
 | [modules.rs](modules.rs) | Every connector's folder (`modules/connectors/<id>/`): its rules run on each case its `config.toml` states, a built connector has one, and no rule can allow what the contract refuses. |
+| [notice.rs](notice.rs) | A trial of a connector that sends, in the reader's browser (ADR 0027): the message is the connector's own, and only the whole message of this trial is taken as arrived. |
 | [outbound.rs](outbound.rs) | `team-notification` through the gateway: one send per recipient, the journal before and after it, and every outcome a provider can give. |
 | [properties.proptest-regressions](properties.proptest-regressions) | — |
 | [properties.rs](properties.rs) | Properties over any order of provider faults, repeats and host restarts. |

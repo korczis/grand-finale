@@ -27,6 +27,7 @@ pub mod gateway;
 pub mod generated;
 pub mod journal;
 pub mod modules;
+pub mod notice;
 pub mod registry;
 pub mod surface;
 pub mod transport;
@@ -246,6 +247,10 @@ pub struct Order<'a> {
 
 /// An outbound connector.
 pub trait Outbound: Sync {
+    /// How a reader tries it in a browser, without its provider (ADR 0027). None: a browser cannot.
+    fn notice(&self) -> Option<notice::Notice> {
+        None
+    }
     /// Turn an authorized intent into the provider requests, without sending anything.
     fn prepare(&self, order: &Order) -> Result<Command, ConnectorError>;
     /// Send the part a grant names. It returns `Unknown` whenever the request may have reached

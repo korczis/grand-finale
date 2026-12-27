@@ -14,10 +14,11 @@ const TRIED = readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirect
   return { id: d.name, cs: `${SECTION[m.family][0]}/${m.slug_cs}/`, en: `${SECTION[m.family][1]}/${m.slug_en}/` };
 }).map((c) => ({ ...c, html: siteText(`${c.cs}index.html`) })).filter((c) => c.html.includes('data-connector-trial='));
 const SIGNED = TRIED.filter((c) => !c.html.includes('data-trial-message'));
-const BY_MESSAGE = TRIED.filter((c) => !SIGNED.includes(c));
+const NOTICES = TRIED.filter((c) => c.cs.startsWith(SECTION.release[0]));
+const BY_MESSAGE = TRIED.filter((c) => !SIGNED.includes(c) && !NOTICES.includes(c));
 const ATTESTS = ['trusted-friend-attestation', 'emergency-contact', 'independent-witness'];
 /** The application each connector's message goes to; one without is handed to the share sheet. */
-const OPENS = { 'email-check-in': 'mailto:', 'sms-check-in': 'sms:', 'telegram-bot': 'tg:' };
+const OPENS = { 'email-check-in': 'mailto:', 'sms-check-in': 'sms:', 'telegram-bot': 'tg:', 'email-message': 'mailto:', 'sms-retrieval-notice': 'sms:' };
 const EMAIL = TRIED.find((c) => c.id === 'email-check-in');
 const SHARED = BY_MESSAGE.find((c) => !OPENS[c.id]);
 const verdict = (page) => page.locator('[data-trial-verdict]');
@@ -45,7 +46,7 @@ async function start(page) {
   const sent = await page.evaluate(() => window.__sent.at(-1));
   const link = /^[a-z]+:/.test(sent) ? new URL(sent.replace('sms:?&', 'sms:?')) : null;
   const body = link ? link.searchParams.get('body') || link.searchParams.get('text') : sent;
-  return { sent, subject: link?.searchParams.get('subject'), body, code: body.match(/\b[0-9a-f]{10}\b/)[0] };
+  return { sent, subject: link?.searchParams.get('subject'), body, code: body.match(/\b[0-9a-f]{10}\b/)?.[0] };
 }
 async function answer(page, text, outcome) {
   await page.locator('#trial-answer').fill(text);
@@ -134,6 +135,44 @@ for (const c of SIGNED) for (const lang of ['cs', 'en']) for (const width of [39
     const signature = signed.match(/[0-9a-f]{128}/)[0];
     const kept = await page.evaluate(() => location.href + JSON.stringify({ ...localStorage, ...sessionStorage }));
     expect(kept + asked.join(' ')).not.toContain(signature);
+  });
+}
+
+for (const c of NOTICES) for (const lang of ['cs', 'en']) for (const width of [390, 1280]) {
+  test(`${c.id} ${lang} ${width}: the connector's own message leaves, and only the whole of it has arrived`, async ({ page }) => {
+    const ui = UI[lang];
+    const reason = page.locator('[data-trial-reason]');
+    await page.setViewportSize({ width, height: 844 });
+    const asked = [];
+    page.on('request', (r) => asked.push(r.url() + (r.postData() || '')));
+    await open(page, c[lang]);
+    const first = await start(page);
+    const id = (m) => m.body.match(/trial-([0-9a-f]{32})/)[1];
+    if (OPENS[c.id]) expect(first.sent, 'the page names no recipient').toMatch(new RegExp(`^${OPENS[c.id]}\\?`));
+    if (c.id === 'email-message') expect(first.subject).toMatch(/: notify$/);
+    expect(first.body).toContain(ui.ctrial_notice_body);
+    await expect(page.locator('[data-trial-message]')).toHaveText(first.body);
+
+    await answer(page, first.body.slice(0, -12), 'refused');
+    await expect(reason).toHaveText(ui.ctrial_rule_notice_changed);
+    await answer(page, 'OK', 'refused');
+    await expect(reason).toHaveText(ui.ctrial_rule_notice_other);
+    await expect(verdict(page)).toContainText(ui.ctrial_outcome_notice_refused);
+    await answer(page, `> ${first.body.replace(' (', '\n> (')}`, 'confirmed');
+    await expect(verdict(page)).toContainText(ui.ctrial_outcome_notice_confirmed);
+    await expect(reason).toHaveText(ui.ctrial_rule_notice_whole);
+    await expect(page.locator('[data-trial-skipped]')).toContainText(ui.ctrial_skip_notice_conditions);
+    await expect(page.locator('[data-trial-judge]')).toHaveText(ui.ctrial_notice_judge);
+    await expect(page.locator('[data-connector-trial]')).not.toContainText('missing ui.');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+    // another trial has a message of its own
+    const second = await start(page);
+    expect(id(second)).not.toBe(id(first));
+    await answer(page, first.body, 'refused');
+    await expect(reason).toHaveText(ui.ctrial_rule_notice_other);
+    const kept = await page.evaluate(() => location.href + JSON.stringify({ ...localStorage, ...sessionStorage }));
+    for (const m of [first, second]) expect(kept + asked.join(' ')).not.toContain(id(m));
   });
 }
 

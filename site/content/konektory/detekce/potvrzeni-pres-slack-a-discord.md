@@ -255,6 +255,8 @@ Odpověz na tuhle zprávu a nech v odpovědi kód:
 {code}
 
 Platí do {until}."""
+copied = "Výzva je zkopírovaná."
+judge = "Posoudit odpověď"
 lead = "Jedním klepnutím předáš výzvu Slacku nebo Discordu. Kde prohlížeč sdílet neumí, výzva se zkopíruje. Pošli ji jen sobě, odpověz a vlož odpověď sem. Naše stránka nic neposílá."
 link = ""
 sent = "Tohle je tvoje výzva. Pošli ji do soukromé konverzace se sebou:"

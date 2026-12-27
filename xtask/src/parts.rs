@@ -112,7 +112,9 @@ fn evidence(
         }
         "form" => some(1, format!("{}#configure", c.path(lang))),
         "trial" => some(
-            usize::from(gf_connect::trial::of(&c.id).is_some()),
+            usize::from(
+                gf_connect::trial::of(&c.id).is_some() || gf_connect::notice::of(&c.id).is_some(),
+            ),
             format!("{}#trial", c.path(lang)),
         ),
         "example" => s.file(format!(

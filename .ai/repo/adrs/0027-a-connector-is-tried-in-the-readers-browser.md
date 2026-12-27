@@ -71,13 +71,13 @@ verdict are never in the reader's hands.
 
 | Means | Connectors |
 |---|---|
-| `message` | email-check-in, sms-check-in, telegram-bot, matrix-check-in, team-chat-check-in, email-message, sms-retrieval-notice, secure-messenger-notice, team-notification |
+| `message` | email-check-in, sms-check-in, telegram-bot, matrix-check-in, team-chat-check-in, email-message, sms-retrieval-notice, secure-messenger-notice, team-notification, team-escalation |
 | `signature` | signed-webhook, git-signed-commit, trusted-friend-attestation, emergency-contact, independent-witness |
 | `file` | public-document, public-evidence-archive, content-addressed-storage, blog-post, static-website |
 | None: the browser cannot receive a request | event-webhook, scheduled-heartbeat |
 | None: needs independent machines or a long watch | distributed-node-observation, monitoring-window-observer, provider-health-observer |
 | None: needs an application and a relay of ours | mobile-push |
-| None: needs an account's secret, or changes something public | github-release, pages-publication, social-post, external-workflow-webhook, emergency-escalation, team-escalation |
+| None: needs an account's secret, or changes something public | github-release, pages-publication, social-post, external-workflow-webhook, emergency-escalation |
 
 The table is the plan. Each row becomes true with its own change, and a pending connector is
 placed when it is built.
@@ -90,6 +90,14 @@ placed when it is built.
 | SMS | `sms:?&body=` | RFC 5724 asks for a recipient; without one it is a convention of phones, not the standard. The page does not ask for the reader's number, so it accepts this and offers the message for copying. |
 | Telegram | `tg://msg_url?url=&text=` | Telegram's share link; the address is required and is the connector's page. Its `https://t.me` form is not used, because it would send the challenge to a server. |
 | Matrix, Slack, Discord | the system's share sheet, or the clipboard where the browser has none | Web Share API; none of the three is known to take a ready message from a link |
+
+## How a sent message is judged
+
+A connector that sends has no answer to read, so its trial asks another question: does the message
+arrive whole? The example plan runs to its action over synthetic evidence, with its release turned
+into a notice, and the connector's own code words the message. The reader sends it to themselves and
+pastes what arrived. Quoting and line breaks do not count; a missing or changed character does. That
+the plan's conditions came true is assumed, and the page says so.
 
 ## How a challenge is signed
 
