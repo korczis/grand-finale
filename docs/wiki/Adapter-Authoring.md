@@ -72,6 +72,24 @@ What a connector is, what can be set in it and what its rules refuse stands in
 its settings from the constants generated there. How to add or build one is in that folder's
 README.
 
+## A connector's trial
+
+A built connector is tried for real in the reader's browser, or its page says why it cannot be
+([ADR 0027](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0027-a-connector-is-tried-in-the-readers-browser.md)).
+Its own code declares which:
+
+| The connector | Declares | Tried by |
+|---|---|---|
+| reads an answer to a challenge | `Trial` (`crates/gf-connect/src/trial.rs`) | a message in the reader's own application, or a signature by a key made in the browser |
+| sends a notice | `Notice` with the means `message` (`notice.rs`) | the connector's own message, sent by the reader to themselves |
+| publishes | `Notice` with the means `file` | the file the connector would publish, saved and compared by its SHA-256 |
+| can do none of these in a browser | `untried` in its `module.toml`, in Czech and English | nothing; its page gives the reason |
+
+Every declaration lists what the browser had to skip, and the page shows that list with the verdict.
+`cargo xtask gen` refuses a built connector with neither a trial nor a reason, and one with both. A
+trial never yields evidence for a journal, and does not make a connector verified against its
+provider.
+
 ## Capabilities: how a plan meets the registry
 
 The validator infers the capabilities a plan needs from its nodes and channels

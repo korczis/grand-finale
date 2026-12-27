@@ -198,7 +198,8 @@ configurations and requires the answer its theorem states.
 
 `cargo xtask connectors --matrix` lists each built connector with the evidence of ten parts: the API
 document, the MCP tools, the form, the real trial, the example, the page in both languages, the Rhai
-rules, the tests, the Lean theorem and the benchmark. With `--check` it refuses a part that is
+rules, the tests, the Lean theorem and the benchmark. A trial counted as 0 is a reason given on the page, not a
+trial. With `--check` it refuses a part that is
 missing. `registry/connector-gaps.toml` names the accepted gaps with their issue; CI compares it with
 the list of the commit a change starts from, so it only shrinks. The page of all connectors shows the same matrix.
 
@@ -210,6 +211,10 @@ the list of the commit a change starts from, so it only shrinks. The page of all
   must reach the trace digest the native engine computed when the site was built, and, when
   `GF_CLI` names the `grand-finale` binary, the digest the command line computes now. A failed
   engine load and a digest mismatch are shown, not hidden.
+- `connector-trial.spec.mjs`: every trial of a connector, at phone and desktop width. A true answer is
+  accepted; a changed or cut one and the answer to another trial are refused; nothing of a trial
+  reaches an address, a request or the storage. A built connector without a trial shows its reason.
+  No mail, SMS or messenger application is opened by a test.
 - `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
