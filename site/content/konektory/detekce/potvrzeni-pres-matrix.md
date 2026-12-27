@@ -269,6 +269,8 @@ Odpověz na tuhle zprávu a nech v odpovědi kód:
 {code}
 
 Platí do {until}."""
+copied = "Výzva je zkopírovaná."
+judge = "Posoudit odpověď"
 lead = "Jedním klepnutím předáš výzvu svojí aplikaci pro Matrix, třeba Elementu. Kde prohlížeč sdílet neumí, výzva se zkopíruje. Pošli ji sobě, odpověz a vlož odpověď sem. Naše stránka nic neposílá."
 link = ""
 sent = "Tohle je tvoje výzva. Pošli ji do místnosti, kde jsi jen ty:"

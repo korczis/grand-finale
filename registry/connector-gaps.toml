@@ -10,7 +10,6 @@ connectors = [
   "blog-post",
   "content-addressed-storage",
   "distributed-node-observation",
-  "email-message",
   "emergency-escalation",
   "event-webhook",
   "external-workflow-webhook",
@@ -22,10 +21,6 @@ connectors = [
   "public-document",
   "public-evidence-archive",
   "scheduled-heartbeat",
-  "secure-messenger-notice",
-  "sms-retrieval-notice",
   "social-post",
   "static-website",
-  "team-escalation",
-  "team-notification",
 ]

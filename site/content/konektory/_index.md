@@ -2824,11 +2824,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/upozorneni-tymu/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -2956,11 +2958,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/e-mailova-zprava/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -3088,11 +3092,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/sms-oznameni-o-vyzvednuti/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -3220,11 +3226,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-v-messengeru/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"
@@ -3352,11 +3360,13 @@ zero = false
 connector-part = "form"
 
 [[extra.parts_table.rows.cells]]
+away = false
+href = "konektory/predani/oznameni-tymu/#trial"
 key = "trial"
 kind = "number"
-sort = "0"
-text = "0"
-zero = true
+sort = "1"
+text = "1"
+zero = false
 
 [extra.parts_table.rows.cells.data]
 connector-part = "trial"

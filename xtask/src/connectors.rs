@@ -839,7 +839,8 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
         .collect();
     Some(json!({
         "connector": c.id,
-        "trial": gf_connect::trial::of(&c.id).map(|t| trial(reg, &t, lang)),
+        "trial": gf_connect::trial::of(&c.id).map(|t| trial(reg, &t, lang))
+            .or_else(|| gf_connect::notice::of(&c.id).map(|n| notice(reg, &n, lang))),
         "schema": gf_connect::binding::BINDING_SCHEMA,
         "config_version": m.version,
         "channels": d.channels,
@@ -856,7 +857,7 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
 
 /// How the reader's application is opened with a message.
 /// One without a way to hand the message over is reached through the system's own share sheet.
-const CARRIERS: [(&str, &str); 8] = [
+const CARRIERS: [(&str, &str); 12] = [
     ("email", "mailto:?subject={subject}&body={body}"),
     ("sms", "sms:?&body={body}"),
     ("telegram", "tg://msg_url?url={page}&text={body}"),
@@ -865,6 +866,10 @@ const CARRIERS: [(&str, &str); 8] = [
     ("webhook", ""),
     ("git", ""),
     ("attestation", ""),
+    ("notice_mail", "mailto:?subject={subject}&body={body}"),
+    ("notice_sms", "sms:?&body={body}"),
+    ("notice_messenger", ""),
+    ("notice_team", ""),
 ];
 /// The verdicts of a trial by the rule that gave them, and the words for each; a rule with no words
 /// of its own is `other`.
@@ -890,6 +895,44 @@ const SIGNED_RULES: [(&str, &str); 6] = [
     ("evidence.rejected.bad_signature_encoding", "bad_signature"),
     ("evidence.rejected.malformed", "malformed"),
 ];
+
+const NOTICE_RULES: [(&str, &str); 3] = [
+    (gf_connect::notice::WHOLE, "notice_whole"),
+    (gf_connect::notice::CHANGED, "notice_changed"),
+    (gf_connect::notice::OTHER, "notice_other"),
+];
+
+/// The real trial of a connector that sends (ADR 0027): the words around a message it words itself.
+fn notice(reg: &Registry, n: &gf_connect::notice::Notice, lang: &str) -> Value {
+    let ui = |key: String| json!(reg.ui(lang, &format!("ctrial_{key}")));
+    let link = CARRIERS.iter().find(|(kind, _)| *kind == n.carrier);
+    let mut out = json!({
+        "notice": true, "signed": false, "attests": false, "title": ui("title".into()),
+        "link": link.expect("a trial has a way to open its message").1,
+        "skipped": n.skipped.iter().map(|s| ui(format!("skip_{s}"))).collect::<Vec<_>>(),
+    });
+    for part in ["lead", "start"] {
+        out[part] = ui(format!("{}_{part}", n.carrier));
+    }
+    for part in [
+        "sent",
+        "again",
+        "answer",
+        "answer_help",
+        "body",
+        "judge",
+        "copied",
+    ] {
+        out[part] = ui(format!("notice_{part}"));
+    }
+    for outcome in ["confirmed", "refused"] {
+        out["outcomes"][outcome] = ui(format!("outcome_notice_{outcome}"));
+    }
+    for (rule, word) in NOTICE_RULES {
+        out["rules"][rule] = ui(format!("rule_{word}"));
+    }
+    out
+}
 
 /// The real trial of a connector in the reader's browser (ADR 0027): its words, and how its
 /// message is opened.
@@ -917,7 +960,9 @@ fn trial(reg: &Registry, t: &gf_connect::trial::Trial, lang: &str) -> Value {
     for part in own {
         out[part] = ui(format!("{}_{part}", t.carrier));
     }
-    out["title"] = ui("title".into());
+    for part in ["title", "judge", "copied"] {
+        out[part] = ui(part.into());
+    }
     for part in shared {
         out[part.trim_start_matches("signed_")] = ui(part.to_string());
     }

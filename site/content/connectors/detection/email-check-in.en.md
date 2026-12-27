@@ -297,6 +297,8 @@ Answer this message and keep the code in your answer:
 {code}
 
 Valid until {until}."""
+copied = "The challenge is copied."
+judge = "Judge the answer"
 lead = "One tap opens your mail with a challenge ready. Send it to yourself, answer it and paste the answer here. The code that judges it is the code that would read it at the plan's host. This page sends nothing."
 link = "mailto:?subject={subject}&body={body}"
 sent = "This is your challenge. If your mail did not open, copy the message and send it to yourself:"

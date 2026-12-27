@@ -18,7 +18,8 @@
 //! A connector tried in the reader's browser (ADR 0027): `{"op": "trial_open", "id", "plan",
 //! "channel", "random", "now"}` gives the trial's own plan, its challenge and the code an answer
 //! carries (with a `"public_key"`, the plan that key's owner has to authorize and what their signed
-//! answer travels in); `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
+//! answer travels in); `{"op": "notice_open", "id", "plan", "message", "random", "now"}` the message a
+//! sending connector words, and `{"op": "notice_judge", "sent", "answer"}` whether it came back whole; `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` the verdict on it.
 //!
 //! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
 //! JavaScript:
@@ -305,6 +306,19 @@ fn trial_judge(req: &Value) -> Result<Value, String> {
     gf_connect::trial::judge(id, &p, channel, text(req, "answer")?, now).map_err(|e| e.to_string())
 }
 
+/// The message a sending connector words for a trial in the reader's browser (ADR 0027).
+fn notice_open(req: &Value) -> Result<Value, String> {
+    let (p, _) = plan_of(req)?;
+    let now = parse_instant(text(req, "now")?).map_err(|e| e.0)?;
+    let (id, message) = (text(req, "id")?, text(req, "message")?);
+    gf_connect::notice::open(id, p, message, text(req, "random")?, now).map_err(|e| e.to_string())
+}
+
+/// Whether the message the reader sent to themselves came back whole.
+fn notice_judge(req: &Value) -> Result<Value, String> {
+    gf_connect::notice::judge(text(req, "sent")?, text(req, "answer")?).map_err(|e| e.to_string())
+}
+
 fn binding_check(req: &Value) -> Result<Value, String> {
     use gf_connect::{binding::Binding, surface, ConnectorError};
     let text = match req.get("binding").ok_or("missing binding")? {
@@ -400,6 +414,8 @@ pub const OPERATIONS: &[Operation] = &[
     op("binding_check", OpClass::Read, Offer::Tool, binding_check),
     op("trial_open", OpClass::TestSign, Offer::Pages, trial_open),
     op("trial_judge", OpClass::Read, Offer::Pages, trial_judge),
+    op("notice_open", OpClass::Simulate, Offer::Pages, notice_open),
+    op("notice_judge", OpClass::Read, Offer::Pages, notice_judge),
     op(
         "test_public_key",
         OpClass::TestSign,
@@ -628,6 +644,24 @@ mod tests {
         assert_eq!(ask(req.clone())["ok"], false);
         req["op"] = "trial_open".into();
         assert_eq!(ask(req)["ok"], false);
+    }
+
+    /// A message a connector sends, tried in the browser: worded by the connector, judged as it came.
+    #[test]
+    fn notices() {
+        let ask = |v: Value| -> Value { serde_json::from_str(&call(&v.to_string())).unwrap() };
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let plan =
+            std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap();
+        let mut req = json!({"op": "notice_open", "id": "email-message", "plan": plan,
+            "message": "A trial.", "random": "0".repeat(32), "now": "2026-12-26T18:30:00Z"});
+        let sent = ask(req.clone())["result"]["text"].take();
+        let v = ask(json!({"op": "notice_judge", "sent": sent, "answer": sent}));
+        assert_eq!(v["result"]["outcome"], "confirmed", "{v}");
+        let v = ask(json!({"op": "notice_judge", "sent": "", "answer": ""}));
+        assert_eq!(v["ok"], false, "{v}");
+        req["id"] = "email-check-in".into();
+        assert_eq!(ask(req)["ok"], false, "it sends nothing");
     }
 
     /// The connector contract in the browser: the same JSON the CLI prints, read only.

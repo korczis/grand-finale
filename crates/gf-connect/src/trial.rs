@@ -72,7 +72,7 @@ fn by(id: &str, means: &str) -> Result<Trial, ConnectorError> {
 
 /// A trial's own plan: the given one under an id no other trial has, its first cycle due now, and
 /// authorized with the principal's public test key, which is worth nothing anywhere else.
-fn own_plan(plan: Plan, random: &str, now: Instant) -> Result<Plan, ConnectorError> {
+pub(crate) fn own_plan(plan: Plan, random: &str, now: Instant) -> Result<Plan, ConnectorError> {
     let plan = fresh(plan, random, now)?;
     let key = test_signing_key(&plan.principal.verifier);
     Ok(authorize(plan, &key))
@@ -154,7 +154,7 @@ pub fn open(
 }
 
 /// How long the plan waits for the person before it asks anybody else.
-fn waits(plan: &Plan) -> Option<i64> {
+pub(crate) fn waits(plan: &Plan) -> Option<i64> {
     plan.nodes.iter().find_map(|n| match &n.spec {
         NodeSpec::Window { duration, .. } => parse_span(duration).ok(),
         _ => None,

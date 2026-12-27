@@ -262,6 +262,8 @@ Odpověz na tuhle zprávu a nech v odpovědi kód:
 {code}
 
 Platí do {until}."""
+copied = "Výzva je zkopírovaná."
+judge = "Posoudit odpověď"
 lead = "Jedním klepnutím se otevře Telegram s připravenou výzvou. Pošli ji do Uložených zpráv, odpověz a vlož odpověď sem. Posoudí ji stejný kód, který by ji četl u hostitele plánu. Naše stránka nic neposílá."
 link = "tg://msg_url?url={page}&text={body}"
 sent = "Tohle je tvoje výzva. Když se Telegram neotevřel, zprávu zkopíruj a pošli si ji sám:"

@@ -54,6 +54,8 @@ WebAssembly gives the module a memory of its own and no way out but the function
 | `{"op": "binding_check", "plan": {...}, "binding": {...}}` | whether a binding fits its connector and this plan revision, with every reason why not (`problems`), as `grand-finale connectors check` judges it |
 | `{"op": "trial_open", "id", "plan", "channel", "random", "public_key"?, "now"}` | a trial of a connector in the reader's browser ([ADR 0027](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0027-a-connector-is-tried-in-the-readers-browser.md)): the trial's own plan, its challenge's code and expiry, and the checks a browser skips; with a `public_key`, the plan with that key as the person's, for its owner to authorize and answer, or for an attestation the first friend's, with the `reply` they sign |
 | `{"op": "trial_judge", "id", "plan", "channel", "answer", "now"}` | the verdict on the pasted answer, read by the connector's own code: `confirmed`, `late` or `refused`, with the rule |
+| `{"op": "notice_open", "id", "plan", "message", "random", "now"}` | the same for a connector that sends: the plan runs to its action over synthetic evidence, and the connector words the message (`text`, and `subject` for mail) |
+| `{"op": "notice_judge", "sent", "answer"}` | whether that message came back whole: `confirmed` or `refused`, with the rule; quoting and line breaks do not count |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
 
 `words` are the site's strings for one language (`site/static/gen/words.<lang>.json`, generated from

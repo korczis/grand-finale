@@ -174,6 +174,22 @@ fn requests(op: &str) -> Vec<Value> {
                 .filter_map(of)
                 .collect()
         }
+        "notice_open" | "notice_judge" => {
+            let of = |c: &Value| {
+                let id = c["id"].as_str().expect("an id");
+                gf_connect::notice::of(id)?;
+                let ask = json!({"op": "notice_open", "id": id, "message": "A trial.", "random": "0".repeat(trial::RANDOM),
+                    "plan": fixture("fixtures/plans/journalist.plan.json"), "now": "2027-01-04T09:00:00Z"});
+                if op == "notice_open" {
+                    return Some(ask);
+                }
+                let sent = answer(&ask)["text"].take();
+                Some(json!({"sent": sent, "answer": sent}))
+            };
+            let all = answer(&json!({"op": "connectors"}));
+            let all = all["connectors"].as_array().expect("a list").iter();
+            all.filter_map(of).collect()
+        }
         "simulate" => runs(),
         "evaluate" => {
             let log = |mut r: Value| {
