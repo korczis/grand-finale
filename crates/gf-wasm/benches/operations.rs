@@ -8,6 +8,7 @@
 //! `GF_BENCH_NO_TIME`, which allows no time at all.
 
 use gf_connect::trial;
+use gf_model::crypto::{sign_statement, test_public_key, test_signing_key};
 use gf_model::safety::evaluate::Item;
 use gf_model::safety::scenario::{materialize, SafetyScenario};
 use gf_model::safety::session::SafetySession;
@@ -54,6 +55,37 @@ fn answer(req: &Value) -> Value {
     let mut v: Value = serde_json::from_str(&call(&req.to_string())).expect("an answer");
     assert_eq!(v["ok"], true, "{}: {}", req["op"], v["error"]);
     v["result"].take()
+}
+
+/// Whose test key stands for the one a browser makes.
+const BROWSER: &str = "a browser";
+
+/// What the page does with a trial by a signature: it authorizes the plan and signs the answer.
+fn sign(t: &mut Value, now: &Value) {
+    let text = |of: &Value| answer(of)["text"].as_str().expect("a text").to_string();
+    let signature = |text: String| {
+        let statement = serde_json::from_str(&text).expect("a statement");
+        sign_statement(&test_signing_key(BROWSER), &statement)
+    };
+    let own = json!({"op": "statement", "plan": t["plan"]});
+    let signer = answer(&own);
+    t["plan"]["authorization"] = json!({"verifier": signer["signer"], "digest": signer["digest"],
+        "signature": signature(text(&own))});
+    let asked = answer(&json!({"op": "evaluate", "plan": t["plan"], "log": [], "now": now}))
+        ["requests"][0]
+        .take();
+    let mut reply = json!({"cycle": asked["cycle"], "nonce": asked["nonce"],
+        "purpose": asked["purpose"], "verifier": signer["signer"], "expires_at": asked["expires_at"]});
+    let mut evidence = reply.clone();
+    evidence["type"] = "response".into();
+    evidence["channel"] = t["channel"].clone();
+    evidence["proof"] = "".into();
+    reply["signature"] = signature(text(
+        &json!({"op": "statement", "plan": t["plan"], "evidence": evidence}),
+    ))
+    .into();
+    let carries = t["carries"].as_str().expect("what carries it");
+    t["code"] = carries.replace("{answer}", &reply.to_string()).into();
 }
 
 /// The requests an operation is measured on; none means nobody wrote its benchmark.
@@ -107,16 +139,24 @@ fn requests(op: &str) -> Vec<Value> {
         "trial_open" | "trial_judge" => {
             let of = |c: &Value| {
                 let id = c["id"].as_str().expect("an id");
-                trial::of(id)?;
-                let ask = json!({"op": "trial_open", "id": id, "channel": "ch.email", "random": "0".repeat(trial::RANDOM),
+                let signed = trial::of(id)?.means == "signature";
+                let mut ask = json!({"op": "trial_open", "id": id, "channel": "ch.email", "random": "0".repeat(trial::RANDOM),
                     "plan": fixture("fixtures/plans/journalist.plan.json"), "now": "2027-01-04T09:00:00Z"});
+                if signed {
+                    ask["channel"] = "ch.git".into();
+                    ask["public_key"] = test_public_key(BROWSER).into();
+                }
                 if op == "trial_open" {
                     return Some(ask);
                 }
-                let t = answer(&ask);
-                Some(
-                    json!({"id": id, "channel": "ch.email", "plan": t["plan"], "answer": t["code"], "now": ask["now"]}),
-                )
+                let mut t = answer(&ask);
+                if signed {
+                    sign(&mut t, &ask["now"]);
+                }
+                let judged = json!({"op": "trial_judge", "id": id, "channel": ask["channel"],
+                    "plan": t["plan"], "answer": t["code"], "now": ask["now"]});
+                assert_eq!(answer(&judged)["outcome"], "confirmed", "{id}");
+                Some(judged)
             };
             let all = answer(&json!({"op": "connectors"}));
             all["connectors"]

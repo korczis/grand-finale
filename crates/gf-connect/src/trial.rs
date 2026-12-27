@@ -20,10 +20,13 @@ use std::collections::BTreeMap;
 
 /// How a connector is tried without its provider.
 pub struct Trial {
-    /// `message`: the reader's own application carries the text there and back.
+    /// `message`: the reader's own application carries the text there and back. `signature`: a key
+    /// made in the reader's browser signs the challenge.
     pub means: &'static str,
-    /// The application that carries it: how it is opened, and the words of the page.
+    /// What carries it: how it is opened, and the words of the page.
     pub carrier: &'static str,
+    /// What a signed answer travels in, `{answer}` standing for it; empty for a message.
+    pub carries: &'static str,
     /// What the connector checks at its provider and a browser cannot, each by its code.
     pub skipped: &'static [&'static str],
     /// The reading the connector ends with, once those checks have passed.
@@ -51,9 +54,26 @@ fn found(id: &str) -> Result<Trial, ConnectorError> {
     of(id).ok_or_else(|| ConnectorError::validation(format!("{id} has no trial in a browser")))
 }
 
+/// The trial of a connector by the means the caller can serve.
+fn by(id: &str, means: &str) -> Result<Trial, ConnectorError> {
+    let trial = found(id)?;
+    if trial.means == means {
+        return Ok(trial);
+    }
+    let why = format!("{id} is tried by a {}, not by a {means}", trial.means);
+    Err(ConnectorError::validation(why))
+}
+
 /// A trial's own plan: the given one under an id no other trial has, its first cycle due now, and
 /// authorized with the principal's public test key, which is worth nothing anywhere else.
-fn own_plan(mut plan: Plan, random: &str, now: Instant) -> Result<Plan, ConnectorError> {
+fn own_plan(plan: Plan, random: &str, now: Instant) -> Result<Plan, ConnectorError> {
+    let plan = fresh(plan, random, now)?;
+    let key = test_signing_key(&plan.principal.verifier);
+    Ok(authorize(plan, &key))
+}
+
+/// The given plan under the trial's own id, its first cycle due now, authorized by nobody.
+fn fresh(mut plan: Plan, random: &str, now: Instant) -> Result<Plan, ConnectorError> {
     if random.len() != RANDOM || !random.bytes().all(|b| b.is_ascii_hexdigit()) {
         return Err(ConnectorError::validation(format!(
             "a trial needs {RANDOM} random hex digits"
@@ -65,8 +85,8 @@ fn own_plan(mut plan: Plan, random: &str, now: Instant) -> Result<Plan, Connecto
             *first = format_instant(now);
         }
     }
-    let key = test_signing_key(&plan.principal.verifier);
-    Ok(authorize(plan, &key))
+    plan.authorization = None;
+    Ok(plan)
 }
 
 /// Every challenge a trace sent, oldest first.
@@ -109,7 +129,7 @@ pub fn open(
     random: &str,
     now: Instant,
 ) -> Result<Value, ConnectorError> {
-    let trial = found(connector)?;
+    let trial = by(connector, "message")?;
     let plan = own_plan(plan, random, now)?;
     let report = valid(&plan)?;
     let sent = challenges(evaluate_with(&plan, &report, &[], now));
@@ -124,6 +144,30 @@ pub fn open(
     Ok(
         json!({"means": trial.means, "skipped": trial.skipped, "plan": plan, "channel": channel,
               "code": code, "expires_at": c.expires_at}),
+    )
+}
+
+/// Start a trial by a signature: the trial's own plan with `public_key` as the person's key. Only
+/// the browser holds the other half, so it authorizes the plan and signs the answer itself, over
+/// the texts `gf_model` gives for both; `carries` is what the signed answer travels in.
+pub fn open_signed(
+    connector: &str,
+    plan: Plan,
+    channel: &str,
+    random: &str,
+    public_key: &str,
+    now: Instant,
+) -> Result<Value, ConnectorError> {
+    let trial = by(connector, "signature")?;
+    let mut plan = fresh(plan, random, now)?;
+    let person = plan.principal.verifier.clone();
+    for v in plan.verifiers.iter_mut().filter(|v| v.id == person) {
+        v.public_key = public_key.into();
+    }
+    valid(&plan)?;
+    Ok(
+        json!({"means": trial.means, "skipped": trial.skipped, "plan": plan, "channel": channel,
+              "carries": trial.carries}),
     )
 }
 

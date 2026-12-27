@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # the commit this change starts from, for the list of accepted gaps
 
       - name: Toolchain (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
@@ -56,16 +58,12 @@ jobs:
         run: cargo xtask gen --check
 
       - name: Every connector has its tests, benchmark, theorem and the other parts
-        # Against the list of accepted gaps on main, so that it only shrinks (I0513).
+        # Against the list of accepted gaps this change starts from, so that it only shrinks (I0513):
+        # the first parent, on a pull request's merge and on main alike. Not the newest main: a later
+        # merge that shortened the list would make this commit look as if it had added to it.
         run: |
-          git fetch --quiet --depth 1 origin main
-          if git cat-file -e FETCH_HEAD:registry/connector-gaps.toml 2>/dev/null; then
-            git show FETCH_HEAD:registry/connector-gaps.toml > "$RUNNER_TEMP/gaps.toml"
-            cargo xtask connectors --matrix --check "$RUNNER_TEMP/gaps.toml"
-          else
-            echo "main has no list of gaps yet"
-            cargo xtask connectors --matrix --check
-          fi
+          git show HEAD^1:registry/connector-gaps.toml > "$RUNNER_TEMP/gaps.toml"
+          cargo xtask connectors --matrix --check "$RUNNER_TEMP/gaps.toml"
 
       - name: Every fixture scenario meets its expectation
         run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios

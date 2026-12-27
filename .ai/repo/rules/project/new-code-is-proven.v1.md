@@ -46,7 +46,7 @@ build scripts by the same command. `cargo bench -p gf-wasm --bench operations` m
 the engine and fails on one nobody wrote a request for; CI also runs both benchmarks with no time
 allowed and requires them to fail. `cargo xtask connectors --matrix --check` refuses a connector
 without one of its ten parts, unless `registry/connector-gaps.toml` accepts it under an issue; CI
-compares that list with the one on `main`, so it only shrinks. `cargo test -p xtask` runs the gate over a
+compares that list with the one the change starts from, so it only shrinks. `cargo test -p xtask` runs the gate over a
 planted unrun line, an exemption without a reason, one that is no longer needed, and a file the report does not know.
 
 # Failure behaviour

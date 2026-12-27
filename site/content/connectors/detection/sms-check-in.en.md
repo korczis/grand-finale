@@ -288,6 +288,7 @@ required = true
 [extra.form.trial]
 again = "Open the SMS again with the same challenge"
 answer = "The answer that arrived"
+answer_help = "The text stays on this page and is gone when you close it. The page cannot tell whether the message really travelled: it reads only what you paste."
 body = """
 This is a trial challenge, nothing will be started.
 
@@ -299,6 +300,7 @@ Valid until {until}."""
 lead = "One tap opens your messages with a challenge ready. Send it to your own number, answer it and paste the answer here. The code that judges it is the code that would read it at the plan's host. This page sends nothing; an SMS costs what your operator charges."
 link = "sms:?&body={body}"
 sent = "This is your challenge. If your messages did not open, copy it and send it to yourself from your phone:"
+signed = false
 skipped = ["The signature of the gateway that received the SMS. Only the plan's host holds its key.", "That the answer came from the account, number or address your plan names."]
 start = "Open an SMS with a challenge"
 subject = "Grand Finale trial challenge"
@@ -314,6 +316,7 @@ refused = "Not valid. The plan would go on waiting."
 "evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
 "evidence.ignored.activity_is_not_confirmation" = "There is no code in the text. A message alone confirms nothing."
 "evidence.rejected.bad_code" = "This code does not belong to this challenge. Each trial has its own."
+other = "The answer does not match this challenge."
 "trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
 
 [[extra.other_family]]

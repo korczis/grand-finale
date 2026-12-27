@@ -200,7 +200,7 @@ configurations and requires the answer its theorem states.
 document, the MCP tools, the form, the real trial, the example, the page in both languages, the Rhai
 rules, the tests, the Lean theorem and the benchmark. With `--check` it refuses a part that is
 missing. `registry/connector-gaps.toml` names the accepted gaps with their issue; CI compares it with
-the list on `main`, so it only shrinks. The page of all connectors shows the same matrix.
+the list of the commit a change starts from, so it only shrinks. The page of all connectors shows the same matrix.
 
 ## The browser tests
 

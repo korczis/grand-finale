@@ -11,6 +11,7 @@ document.addEventListener('alpine:init', () => {
     return {
       words,
       state: 'idle',
+      opened: false,
       link: '',
       copied: false,
       body: '',
@@ -26,23 +27,56 @@ document.addEventListener('alpine:init', () => {
             window.gfEngine(),
             fetch(source).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))),
           ]);
-          const reads = (c) => (c.proof || 'code') === 'code';
+          const proof = words.signed ? 'signature' : 'code';
+          const reads = (c) => (c.proof || 'code') === proof;
           const plan = plans.find((p) => p.channels.some(reads));
-          open = engine({
+          const ask = {
             op: 'trial_open', id: connector, plan, channel: plan.channels.find(reads).id,
             random: hex(crypto.getRandomValues(new Uint8Array(16))), now: now(),
-          });
-          const until = new Date(open.expires_at).toLocaleString(document.documentElement.lang, { dateStyle: 'long', timeStyle: 'short' });
-          this.body = words.body.replace('{code}', open.code).replace('{until}', until);
-          const parts = { subject: words.subject, body: this.body, page: location.origin + location.pathname };
-          this.link = words.link.replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(parts[k]));
-          this.state = 'open';
-          await this.$nextTick();
-          if (this.link) this.$root.querySelector('[data-trial-link]').click();
-          else await this.share();
+          };
+          await (words.signed ? this.sign(engine, ask) : this.send(engine, ask));
         } catch {
           this.state = 'failed';
         }
+      },
+      /** The challenge as a message, handed to the reader's own application. */
+      async send(engine, ask) {
+        open = engine(ask);
+        const until = new Date(open.expires_at).toLocaleString(document.documentElement.lang, { dateStyle: 'long', timeStyle: 'short' });
+        this.body = words.body.replace('{code}', open.code).replace('{until}', until);
+        const parts = { subject: words.subject, body: this.body, page: location.origin + location.pathname };
+        this.link = words.link.replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(parts[k]));
+        this.show();
+        await this.$nextTick();
+        if (this.link) this.$root.querySelector('[data-trial-link]').click();
+        else await this.share();
+      },
+      /** A key made now becomes the person's key in the trial's plan. It authorizes that plan and
+       * signs its challenge; its private half cannot leave the browser and goes with the page. */
+      async sign(engine, ask) {
+        let pair;
+        try {
+          pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, false, ['sign', 'verify']);
+        } catch {
+          this.state = 'unsupported';
+          return;
+        }
+        const signed = async (text) => hex(new Uint8Array(await crypto.subtle.sign('Ed25519', pair.privateKey, new TextEncoder().encode(text))));
+        const key = hex(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)));
+        open = engine({ ...ask, public_key: key });
+        const { plan, channel } = open;
+        const own = engine({ op: 'statement', plan });
+        plan.authorization = { verifier: own.signer, digest: own.digest, signature: await signed(own.text) };
+        const { cycle, nonce, purpose, expires_at } = engine({ op: 'evaluate', plan, log: [], now: ask.now })
+          .requests.find((r) => r.type === 'challenge' && r.channels.includes(channel));
+        const reply = { cycle, nonce, purpose, verifier: own.signer, expires_at };
+        const { text } = engine({ op: 'statement', plan, evidence: { type: 'response', channel, ...reply, proof: '' } });
+        this.answer = open.carries.replace('{answer}', JSON.stringify({ ...reply, signature: await signed(text) }));
+        this.show();
+      },
+      show() {
+        this.opened = true;
+        this.state = 'open';
       },
       /** Hand the message to an application the reader picks; where that cannot be, copy it. */
       async share() {

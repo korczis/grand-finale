@@ -91,6 +91,15 @@ placed when it is built.
 | Telegram | `tg://msg_url?url=&text=` | Telegram's share link; the address is required and is the connector's page. Its `https://t.me` form is not used, because it would send the challenge to a server. |
 | Matrix, Slack, Discord | the system's share sheet, or the clipboard where the browser has none | Web Share API; none of the three is known to take a ready message from a link |
 
+## How a challenge is signed
+
+The page makes an Ed25519 key that cannot be exported and puts its public half into the trial's plan
+as the person's key. The key authorizes that plan and signs its challenge, over the texts the engine
+gives for both. The answer is then the reader's to change before the connector's code reads it. For
+`git-signed-commit` it stands in a commit message, as the trailer the connector reads; no commit is
+made. The three attestations are asked for only after a silence, so their trial needs a cycle that
+already ran, and comes with its own change.
+
 ## Consequences
 
 - A `message` trial does not prove that the message travelled: a reader can paste the text without

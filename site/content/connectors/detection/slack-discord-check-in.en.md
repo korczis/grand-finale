@@ -245,6 +245,7 @@ required = true
 [extra.form.trial]
 again = "Hand over the same challenge again"
 answer = "The answer that arrived"
+answer_help = "The text stays on this page and is gone when you close it. The page cannot tell whether the message really travelled: it reads only what you paste."
 body = """
 This is a trial challenge, nothing will be started.
 
@@ -256,6 +257,7 @@ Valid until {until}."""
 lead = "One tap hands the challenge to Slack or Discord. Where the browser cannot share, the challenge is copied. Send it only to yourself, answer it and paste the answer here. This page sends nothing."
 link = ""
 sent = "This is your challenge. Send it to a private conversation with yourself:"
+signed = false
 skipped = ["The signature and time of the request from Slack or Discord. Only the plan's host holds the key.", "That the answer came from the account, number or address your plan names."]
 start = "Hand the challenge to the chat"
 subject = "Grand Finale trial challenge"
@@ -271,6 +273,7 @@ refused = "Not valid. The plan would go on waiting."
 "evidence.accepted.late_confirmation" = "It would still stop the cycle, but it does not confirm it."
 "evidence.ignored.activity_is_not_confirmation" = "There is no code in the text. A message alone confirms nothing."
 "evidence.rejected.bad_code" = "This code does not belong to this challenge. Each trial has its own."
+other = "The answer does not match this challenge."
 "trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
 
 [[extra.other_family]]

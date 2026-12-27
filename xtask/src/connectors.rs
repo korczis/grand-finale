@@ -856,20 +856,37 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
 
 /// How the reader's application is opened with a message.
 /// One without a way to hand the message over is reached through the system's own share sheet.
-const CARRIERS: [(&str, &str); 5] = [
+const CARRIERS: [(&str, &str); 7] = [
     ("email", "mailto:?subject={subject}&body={body}"),
     ("sms", "sms:?&body={body}"),
     ("telegram", "tg://msg_url?url={page}&text={body}"),
     ("matrix", ""),
     ("team_chat", ""),
+    ("webhook", ""),
+    ("git", ""),
 ];
-/// The verdicts of a trial by the rule that gave them, and the words for each.
-const TRIAL_RULES: [(&str, &str); 5] = [
+/// The verdicts of a trial by the rule that gave them, and the words for each; a rule with no words
+/// of its own is `other`.
+const TRIAL_RULES: [(&str, &str); 3] = [
+    ("evidence.accepted.late_confirmation", "late"),
+    (gf_connect::trial::WINDOW_OVER, "window_over"),
+    ("other", "other"),
+];
+/// Those only an answer with a code meets, and those only a signed one does.
+const CODE_RULES: [(&str, &str); 3] = [
     ("evidence.accepted.deliberate_confirmation", "confirmed"),
     ("evidence.ignored.activity_is_not_confirmation", "no_code"),
     ("evidence.rejected.bad_code", "bad_code"),
-    ("evidence.accepted.late_confirmation", "late"),
-    (gf_connect::trial::WINDOW_OVER, "window_over"),
+];
+const SIGNED_RULES: [(&str, &str); 5] = [
+    (
+        "evidence.accepted.deliberate_confirmation",
+        "signed_confirmed",
+    ),
+    ("evidence.ignored.activity_is_not_confirmation", "no_answer"),
+    ("evidence.rejected.signature_mismatch", "bad_signature"),
+    ("evidence.rejected.bad_signature_encoding", "bad_signature"),
+    ("evidence.rejected.malformed", "malformed"),
 ];
 
 /// The real trial of a connector in the reader's browser (ADR 0027): its words, and how its
@@ -881,17 +898,32 @@ fn trial(reg: &Registry, t: &gf_connect::trial::Trial, lang: &str) -> Value {
         "link": link.expect("a trial has a way to open its message").1,
         "skipped": t.skipped.iter().map(|s| ui(format!("skip_{s}"))).collect::<Vec<_>>(),
     });
-    for part in ["lead", "start", "sent", "again"] {
+    let signed = t.means == "signature";
+    out["signed"] = json!(signed);
+    let (own, shared): (&[&str], &[&str]) = if signed {
+        (
+            &["lead"],
+            &["signed_start", "signed_answer", "signed_answer_help"],
+        )
+    } else {
+        (
+            &["lead", "start", "sent", "again"],
+            &["answer", "answer_help", "subject", "body"],
+        )
+    };
+    for part in own {
         out[part] = ui(format!("{}_{part}", t.carrier));
     }
-    for part in ["title", "answer", "subject", "body"] {
-        out[part] = ui(part.to_string());
+    out["title"] = ui("title".into());
+    for part in shared {
+        out[part.trim_start_matches("signed_")] = ui(part.to_string());
     }
     for outcome in ["confirmed", "late", "refused"] {
         out["outcomes"][outcome] = ui(format!("outcome_{outcome}"));
     }
-    for (rule, word) in TRIAL_RULES {
-        out["rules"][rule] = ui(format!("rule_{word}"));
+    let means: &[_] = if signed { &SIGNED_RULES } else { &CODE_RULES };
+    for (rule, word) in TRIAL_RULES.iter().chain(means) {
+        out["rules"][*rule] = ui(format!("rule_{word}"));
     }
     out
 }

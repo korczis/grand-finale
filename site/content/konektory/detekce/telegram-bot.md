@@ -252,6 +252,7 @@ required = true
 [extra.form.trial]
 again = "Otevřít Telegram znovu se stejnou výzvou"
 answer = "Odpověď, která ti přišla"
+answer_help = "Text zůstává na téhle stránce a zmizí, když ji zavřeš. Stránka nepozná, jestli zpráva opravdu cestovala: čte jen to, co vložíš."
 body = """
 Tohle je zkušební výzva, nic se nespustí.
 
@@ -263,6 +264,7 @@ Platí do {until}."""
 lead = "Jedním klepnutím se otevře Telegram s připravenou výzvou. Pošli ji do Uložených zpráv, odpověz a vlož odpověď sem. Posoudí ji stejný kód, který by ji četl u hostitele plánu. Naše stránka nic neposílá."
 link = "tg://msg_url?url={page}&text={body}"
 sent = "Tohle je tvoje výzva. Když se Telegram neotevřel, zprávu zkopíruj a pošli si ji sám:"
+signed = false
 skipped = ["Že zprávu doručil Telegram botovi plánu. Token bota zná jen hostitel.", "Že odpověď přišla z účtu, čísla nebo adresy, které máš v plánu."]
 start = "Otevřít Telegram s výzvou"
 subject = "Zkušební výzva Grand Finale"
@@ -278,6 +280,7 @@ refused = "Neplatí. Plán by čekal dál."
 "evidence.accepted.late_confirmation" = "Cyklus by ještě zastavila, ale nepotvrdí ho."
 "evidence.ignored.activity_is_not_confirmation" = "V textu není žádný kód. Samotná zpráva nic nepotvrzuje."
 "evidence.rejected.bad_code" = "Tenhle kód k téhle výzvě nepatří. Každá zkouška má svůj vlastní."
+other = "Odpověď se neshoduje s touhle výzvou."
 "trial.window_over" = "Plán už na odpověď nečeká. Začni novou zkoušku."
 
 [[extra.other_family]]

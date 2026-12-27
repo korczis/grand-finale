@@ -3,8 +3,10 @@
 
 mod support;
 
+use gf_connect::adapters::crypto::TRAILER;
 use gf_connect::registry::{Connector, ALL};
-use gf_connect::trial::{self, judge, open, MAX_ANSWER, RANDOM};
+use gf_connect::trial::{self, judge, open, open_signed, MAX_ANSWER, RANDOM};
+use gf_model::crypto::{sign_statement, test_public_key, test_signing_key};
 use gf_model::plan::Plan;
 use gf_model::time::{parse_instant, Instant};
 use serde_json::Value;
@@ -131,6 +133,92 @@ fn what_cannot_be_tried_is_refused_before_anything_happens() {
     assert!(judged("event-webhook", &plan(), "").contains("no trial"));
     assert!(judged(EMAIL, &broken, "").contains("not valid"));
     assert!(judged(EMAIL, &plan(), &"x".repeat(MAX_ANSWER + 1)).contains("larger"));
+}
+
+const BY_KEY: [&str; 2] = ["signed-webhook", "git-signed-commit"];
+const GIT: &str = "ch.git";
+
+/// A trial by a key of the reader's own, as their browser runs it: the plan they authorized and
+/// the answer they signed.
+fn signed(id: &str, digit: &str) -> (Plan, String) {
+    let me = "a key made in a browser";
+    let random = digit.repeat(RANDOM);
+    let (plan, key) = (support::journalist(), test_public_key(me));
+    let t = open_signed(id, plan, GIT, &random, &key, now()).unwrap();
+    assert_eq!(t["means"], "signature");
+    let unsigned: Plan = serde_json::from_value(t["plan"].clone()).unwrap();
+    assert!(unsigned.authorization.is_none(), "only the reader signs it");
+    let plan = gf_model::validate::authorize(unsigned, &test_signing_key(me));
+    let sent = gf_engine::eval::evaluate(&plan, &[], now()).requests;
+    let mut reply = serde_json::to_value(&sent).unwrap()[0].clone();
+    let evidence = |proof: &str, r: &Value| {
+        serde_json::from_value::<gf_model::Evidence>(serde_json::json!({
+            "type": "response", "channel": GIT, "cycle": r["cycle"], "nonce": r["nonce"],
+            "purpose": r["purpose"], "verifier": plan.principal.verifier,
+            "expires_at": r["expires_at"], "proof": proof,
+        }))
+        .unwrap()
+    };
+    let digest = gf_model::validate::plan_digest(&plan);
+    let (_, statement) = evidence("", &reply).statement(&plan, &digest).unwrap();
+    let signature = sign_statement(&test_signing_key(me), &statement);
+    reply = serde_json::json!({
+        "cycle": reply["cycle"], "nonce": reply["nonce"], "purpose": reply["purpose"],
+        "verifier": plan.principal.verifier, "expires_at": reply["expires_at"],
+        "signature": signature,
+    });
+    let answer = t["carries"].as_str().unwrap();
+    (plan, answer.replace("{answer}", &reply.to_string()))
+}
+
+#[test]
+fn a_challenge_signed_by_the_readers_own_key_is_confirmed_and_a_changed_one_is_not() {
+    for id in BY_KEY {
+        let ((plan, answer), (_, other)) = (signed(id, "a"), signed(id, "b"));
+        let said = |text: &str, when: &str| {
+            let v = judge(id, &plan, GIT, text, at(when)).unwrap();
+            let of = |k: &str| v[k].as_str().unwrap().to_string();
+            (of("outcome"), of("rule"))
+        };
+        let soon = "2026-12-26T18:35:00Z";
+        let (outcome, rule) = said(&answer, soon);
+        assert_eq!(outcome, "confirmed", "{id}: {rule}");
+        // One digit of the signature.
+        let digit = answer.find("signature").unwrap() + "signature\":\"".len();
+        let other_digit = if &answer[digit..=digit] == "0" {
+            "1"
+        } else {
+            "0"
+        };
+        let mut changed = answer.clone();
+        changed.replace_range(digit..=digit, other_digit);
+        let mismatch = "evidence.rejected.signature_mismatch";
+        assert_eq!(said(&changed, soon), ("refused".into(), mismatch.into()));
+        assert_eq!(said(&other, soon).0, "refused", "another trial's answer");
+        let cut = answer.replace("\"nonce\"", "\"once\"");
+        let malformed = "evidence.rejected.malformed";
+        assert_eq!(said(&cut, soon), ("refused".into(), malformed.into()));
+        assert_eq!(said(&answer, "2027-01-02T18:30:00Z").0, "late");
+    }
+    let (plan, answer) = signed("git-signed-commit", "a");
+    assert!(answer.contains(TRAILER), "the trailer the connector reads");
+    let routine = judge("git-signed-commit", &plan, GIT, "Fix a typo", now()).unwrap();
+    assert_eq!(routine["rule"], IGNORED);
+}
+
+#[test]
+fn a_trial_is_started_only_by_its_own_means_and_with_a_real_key() {
+    let (plan, zeros) = (support::journalist, "0".repeat(RANDOM));
+    let key = test_public_key("anyone");
+    let by_key = |id: &str, random: &str, key: &str| {
+        let refused = open_signed(id, plan(), GIT, random, key, now());
+        refused.unwrap_err().to_string()
+    };
+    assert!(by_key(EMAIL, &zeros, &key).contains("tried by a message"));
+    assert!(by_key("signed-webhook", "0", &key).contains("random"));
+    assert!(by_key("signed-webhook", &zeros, "not a key").contains("not valid"));
+    let without = open("signed-webhook", plan(), GIT, &zeros, now()).unwrap_err();
+    assert!(without.to_string().contains("tried by a signature"));
 }
 
 /// The connector's own provider checks still stand: a trial opens no way around them.
