@@ -168,23 +168,26 @@ fn silence(plan: &Plan) -> Vec<LogEntry> {
         NodeSpec::Schedule { first, .. } => parse_instant(first).ok(),
         _ => None,
     });
-    let (Some(from), Some(wait)) = (first, waits(plan)) else {
-        return vec![];
+    let window = first.zip(waits(plan));
+    let healthy = |(seq, channel): (usize, &gf_model::plan::Channel)| {
+        window.map(|(from, wait)| LogEntry {
+            seq: seq as u64,
+            at: format_instant(from + wait),
+            source: "trial:given".into(),
+            evidence: Evidence::ChannelHealth {
+                channel: channel.id.clone(),
+                from: format_instant(from),
+                to: format_instant(from + wait),
+                status: HealthStatus::Healthy,
+                complete: true,
+            },
+        })
     };
-    let end = format_instant(from + wait);
-    let healthy = |(seq, channel): (usize, &gf_model::plan::Channel)| LogEntry {
-        seq: seq as u64,
-        at: end.clone(),
-        source: "trial:given".into(),
-        evidence: Evidence::ChannelHealth {
-            channel: channel.id.clone(),
-            from: format_instant(from),
-            to: end.clone(),
-            status: HealthStatus::Healthy,
-            complete: true,
-        },
-    };
-    plan.channels.iter().enumerate().map(healthy).collect()
+    plan.channels
+        .iter()
+        .enumerate()
+        .filter_map(healthy)
+        .collect()
 }
 
 /// A trial of an attestation: a plan whose window has just ended in silence, where the first person

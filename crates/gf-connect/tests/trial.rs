@@ -251,6 +251,12 @@ fn a_friend_is_asked_after_a_silence_and_their_signed_word_is_counted_once_it_fi
         assert_eq!(said(&reply, expires).0, "late", "{id}");
         assert!(t["skipped"].as_array().unwrap().contains(&"silence".into()));
     }
+    // The order a plan lists its nodes in changes nothing.
+    let mut reversed = support::journalist();
+    reversed.nodes.reverse();
+    let t = open_signed(ATTESTS[0], reversed, "", &zeros, &key, now()).unwrap();
+    assert_eq!(t["reply"]["observation"], "no_contact");
+
     let mut nobody = support::journalist();
     let asks = |s: &NodeSpec| matches!(s, NodeSpec::Attestation { .. });
     nobody.nodes.retain(|n| !asks(&n.spec));
@@ -261,10 +267,19 @@ fn a_friend_is_asked_after_a_silence_and_their_signed_word_is_counted_once_it_fi
         }
     }
     let id = ATTESTS[0];
-    for plan in [nobody, alone] {
+    let mut endless = support::journalist();
+    endless
+        .nodes
+        .retain(|n| !matches!(n.spec, NodeSpec::Window { .. }));
+    // One that asks people only after a second silence asks nobody after the first.
+    let cautious = support::fixture("fixtures/plans/journalist-cautious.plan.json");
+    let cautious: Plan = serde_json::from_str(&cautious).unwrap();
+    for plan in [nobody, alone, endless, cautious] {
         let refused = open_signed(id, plan, "", &zeros, &key, now()).unwrap_err();
         assert!(refused.to_string().contains("no agreement of people"));
     }
+    let refused = open_signed(id, support::journalist(), "", "0", &key, now()).unwrap_err();
+    assert!(refused.to_string().contains("random hex digits"));
     let refused = open_signed(id, support::journalist(), "", &zeros, "no", now()).unwrap_err();
     assert!(refused.to_string().contains("not valid"));
 }
