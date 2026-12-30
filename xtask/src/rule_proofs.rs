@@ -65,7 +65,7 @@ const CHECKS: [Check; 7] = [
         lists: "",
         trims: false,
         accepts:
-            "($1.length ≤ 64 ∧ (∀ c ∈ $1.head?, opens c = true) ∧ ∀ c ∈ $1.tail, follows c = true)",
+            "($1 ≠ [] ∧ $1.length ≤ 64 ∧ (∀ c ∈ $1.head?, opens c = true) ∧ ∀ c ∈ $1.tail, follows c = true)",
     },
     Check {
         name: "one_successor",

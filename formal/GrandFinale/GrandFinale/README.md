@@ -25,7 +25,7 @@ and their witnesses.
 | [`Static.lean`](Static.lean) | The validator's verdict on the routes of a plan is exact: an accepted plan has no route the evaluator would refuse (INV-018). |
 | [`Rules.lean`](Rules.lean) | The checks connectors share, each with the theorem that says when it finds nothing. |
 | [`Connectors.lean`](Connectors.lean) | Generated: for every built connector, exactly which configurations its rules accept, and its cases. |
-| [`Effects.lean`](Effects.lean) | `plan.rs` `Effect::class`, `reversibility`, `recipients` and `validate.rs` `path_refusal` over every effect, with the delegation and state-change effects of I0302: each is class C or D, unreachable from an SOS, and reached only by the full path. |
+| [`Effects.lean`](Effects.lean) | `plan.rs` `Effect::class`, `reversibility`, `recipients` and `validate.rs` `path_refusal` over every effect, with the delegation and state-change effects of I0302: each is class C or D, unreachable from an SOS, and reached only by the full path; the judgement is the one of `Static.lean`, and a cycle of `Eval.lean` that ends with one had verified silence, the quorum, the coordinators and the whole hold (INV-019). |
 | [`Invariants.lean`](Invariants.lean) | INV-001 to INV-016; INV-017 is in `Sos.lean`, INV-018 in `Static.lean`, INV-019 in `Effects.lean`. |
 | [`Witnesses.lean`](Witnesses.lean) | One satisfiable instance per invariant, checked by `decide`. |
 

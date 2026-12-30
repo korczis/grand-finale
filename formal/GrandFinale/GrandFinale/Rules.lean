@@ -112,13 +112,14 @@ def opens (c : Char) : Bool :=
 def follows (c : Char) : Bool :=
   "abcdefghijklmnopqrstuvwxyz0123456789._-".toList.contains c
 
-/-- The id a plan names a resource by; whether one is given at all is not asked here. -/
+/-- The id a plan names a resource by. An empty one names nothing. -/
 def named (resource : Text) : List Code :=
-  if resource.length ≤ 64 ∧ resource.head?.all opens = true ∧ resource.tail.all follows = true
+  if resource ≠ [] ∧ resource.length ≤ 64 ∧ resource.head?.all opens = true ∧
+      resource.tail.all follows = true
   then [] else [.resource_name]
 
 theorem named_accepts (resource : Text) :
-    named resource = [] ↔ resource.length ≤ 64 ∧ (∀ c ∈ resource.head?, opens c = true) ∧
+    named resource = [] ↔ resource ≠ [] ∧ resource.length ≤ 64 ∧ (∀ c ∈ resource.head?, opens c = true) ∧
       ∀ c ∈ resource.tail, follows c = true := by
   cases resource <;> simp [named]
 

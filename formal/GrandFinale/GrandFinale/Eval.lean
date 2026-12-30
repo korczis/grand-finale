@@ -18,7 +18,7 @@ namespace GrandFinale
 
 /-- The effect kinds an intent names (`eval.rs`, `Intent.kind`). -/
 inductive IntentKind
-  | challenge | escalationNotice | release | notify
+  | challenge | escalationNotice | release | notify | grantAccess | transferOwnership | stateChange
   deriving DecidableEq, Repr
 
 /-- What a policy answers (`crates/gf-engine/src/policy.rs`); `none` is any policy failure
@@ -656,6 +656,9 @@ def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : I
 def effectParts : Effect → IntentKind × List Ident × Option Ident
   | .release d rs => (.release, rs, some d)
   | .notify rs => (.notify, rs, none)
+  | .grantAccess _ rs _ _ => (.grantAccess, rs, none)
+  | .transferOwnership _ rs _ => (.transferOwnership, rs, none)
+  | .changeState .. => (.stateChange, [], none)
 
 /-- `Ev::action`: R1 on the path taken, then coordination rounds, then the hold. A stand-down
 received at or before the end of the hold wins, and so does an outage that leaves a window's silence

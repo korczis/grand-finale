@@ -1,4 +1,5 @@
-import GrandFinale.Model
+import GrandFinale.Invariants
+import GrandFinale.Static
 
 /-!
 # Effect classes, and the effects for delegation and state change
@@ -9,11 +10,18 @@ Models `crates/gf-model/src/plan.rs` (`Effect`, `EffectClass`, `Effect::class`,
 with the three effects of I0302: granting access, handing over ownership and making a resource
 public.
 
-The evaluator's model (`Model.lean`, `Effect`) keeps the two effects the fixtures use. This module
-states every effect of `plan.rs` and proves, for every one of them and every path, that a class C
-or D effect is reached only through a window's `elapsed`, a friends' quorum `met` and no `unknown`
-or `sos` edge. The runtime checks the same function on the path a cycle took (`eval.rs`,
-`Ev::action`, which calls `path_refusal`), so what is proved here holds statically and at runtime.
+This module states every effect of `plan.rs` and proves, for every one of them and every path, that
+a class C or D effect is reached only through a window's `elapsed`, a friends' quorum `met` and no
+`unknown` or `sos` edge. That is a statement about four flags. Two theorems tie it to the rest:
+
+- `refusal_agrees_with_the_validator`: `pathRefusal` is the judgement the route model of `Static.lean`
+  makes, so INV-018 speaks of these effects too;
+- INV-019, over the evaluator's own model (`Eval.lean`, `runCycle`), which carries the three effects:
+  a cycle that ends with one of them had verified silence, the friends' quorum, the coordinators'
+  agreement and a hold that ran out with no stand-down.
+
+The evaluator's model has no `sos` outcome; that a call for help never leads here is
+`delegation_unreachable_from_sos` with INV-017.
 -/
 
 namespace GrandFinale
@@ -27,16 +35,6 @@ inductive EffectClass
 def EffectClass.guarded : EffectClass → Bool
   | .sensitiveRelease | .publicDisclosure => true
   | .safetyNotice | .locationDisclosure => false
-
-/-- `plan.rs`, `Access`. -/
-inductive Access
-  | read | write | admin
-  deriving DecidableEq, Repr
-
-/-- `plan.rs`, `StateChange`. -/
-inductive StateChange
-  | makePublic
-  deriving DecidableEq, Repr
 
 /-- `plan.rs`, `Reversibility`. -/
 inductive Reversibility
@@ -85,12 +83,7 @@ def PlanEffect.delegation : PlanEffect → Bool
   | _ => false
 
 /-- The path flags `validate.rs` and `eval.rs` compute for one schedule-to-action path. -/
-structure PathFlags where
-  elapsed : Bool
-  met : Bool
-  unknown : Bool
-  sos : Bool
-  deriving DecidableEq, Repr
+abbrev PathFlags := Static.Flags
 
 /-- The refusal codes of `path_refusal`. -/
 inductive Refusal
@@ -153,13 +146,80 @@ theorem delegation_needs_the_full_path {e : PlanEffect} {f : PathFlags}
     f.elapsed = true ∧ f.met = true ∧ f.unknown = false ∧ f.sos = false :=
   guarded_needs_the_full_path ((guarded_iff_c_or_d _).mpr (delegation_class_c_or_d h)) hn
 
-/-- INV-019. Access, ownership and visibility change only after the full path: whatever the plan, a
-route on which one of these effects is not refused passed a window's verified silence and the
-friends' quorum, and took neither an unknown outcome nor a call for help. -/
-theorem inv019_delegation_needs_the_full_path (e : PlanEffect) (f : PathFlags)
-    (h : e.delegation = true) (hn : pathRefusal e f = none) :
-    f.elapsed = true ∧ f.met = true ∧ f.unknown = false ∧ f.sos = false :=
-  delegation_needs_the_full_path h hn
+/-- Which question the route model asks about an effect: the two notices have their own. -/
+def PlanEffect.asked : PlanEffect → Sos.Effect
+  | .safetyNotice _ .sos => .sosNotice
+  | .safetyNotice _ .contactLost => .lostContactNotice
+  | _ => .other
+
+/-- `pathRefusal` refuses exactly the flags `Static.allows` does not allow. The validator's verdict of
+INV-018 is therefore about these effects as well. -/
+theorem refusal_agrees_with_the_validator (e : PlanEffect) (f : PathFlags) :
+    pathRefusal e f = none ↔ Static.allows e.asked f = true := by
+  obtain ⟨el, me, un, so⟩ := f
+  rcases e with _ | _ | _ | ⟨_, _ | _⟩ | _ | _ | _ <;>
+    cases el <;> cases me <;> cases un <;> cases so <;>
+    simp [pathRefusal, PlanEffect.asked, Static.allows]
+
+/-- An effect of the evaluator's model, as `plan.rs` has it. -/
+def Effect.inPlan : Effect → PlanEffect
+  | .release d rs => .release d rs
+  | .notify rs => .notify rs
+  | .grantAccess res rs a p => .grantAccess res rs a p
+  | .transferOwnership res rs p => .transferOwnership res rs p
+  | .changeState res c p => .changeState res c p
+
+/-- The flags of the path a cycle took. The evaluator's model has no `sos` outcome. -/
+def flagsTaken (path : List Step) : PathFlags :=
+  ⟨path.any (fun st => st.kind == .window && st.outcome == .elapsed),
+    path.any (fun st => st.kind == .quorum && st.outcome == .met),
+    path.any (fun st => st.outcome == .unknown), false⟩
+
+/-- R1 of the evaluator's model is `pathRefusal` on the path taken, for every effect it carries. -/
+theorem r1_iff_not_refused (e : Effect) (path : List Step) :
+    r1 path = true ↔ pathRefusal e.inPlan (flagsTaken path) = none := by
+  cases e <;> simp [r1, Effect.inPlan, pathRefusal, flagsTaken, and_assoc]
+
+/-- **INV-019 Access, ownership and visibility change only after the full path.**
+Models `crates/gf-engine/src/eval.rs`, fn `Ev::run_cycle` and fn `Ev::action`, for the effects of
+I0302 (`crates/gf-model/src/plan.rs`, `Effect`).
+
+If a cycle ends at an action that grants access, hands over ownership or makes a resource public,
+then its path is one `path_refusal` allows; a channel was reported healthy and complete, and a window
+on the path stood on verified channels; a quorum on the path was met by the friends' valid
+attestations; `threshold` distinct coordinators acknowledged exactly this action within one round; and
+the effect happened at the end of the hold, with no stand-down received up to that second. Hypothesis:
+positive windows (`validate.rs`, fn `validate`). -/
+theorem inv019_delegation_needs_the_full_path {cfg : Cfg} {k m fuel : Nat} {sched : Ident}
+    {opn he : Instant} {ints : List Intent} {vs : List Vouched} {s' : St} {n : Node} {eff : Effect}
+    {coord : Coordination} {hold : Span} (hw : WindowsPositive cfg.plan)
+    (h : runCycle cfg k m fuel (St.init sched opn ints vs) = (.effected he, s'))
+    (hn : cfg.plan.node? s'.node = some n) (hs : n.spec = .action eff coord hold)
+    (hd : eff.inPlan.delegation = true) :
+    (pathRefusal eff.inPlan (flagsTaken s'.path) = none ∧ (flagsTaken s'.path).elapsed = true ∧
+      (flagsTaken s'.path).met = true ∧ (flagsTaken s'.path).unknown = false) ∧
+    VerifiedReport cfg ∧ (∃ w ∈ s'.path, WindowMet cfg w.node) ∧
+    (∃ q ∈ s'.path, QuorumMet cfg k q.node) ∧
+    ∃ agreed r, r < coord.rounds ∧
+      (∃ S : List Ident, S.Nodup ∧ coord.threshold ≤ S.length ∧ ∀ c ∈ S, ∃ e ∈ cfg.log,
+        s'.t + coord.ackWindow * r ≤ e.recv ∧
+        e.recv < s'.t + coord.ackWindow * r + coord.ackWindow ∧
+        GoodAck cfg k s'.node coord r (positionAt cfg.rawTimes (s'.t + coord.ackWindow * r))
+          (s'.t + coord.ackWindow * r + coord.ackWindow) c e) ∧
+      he = agreed + hold ∧ he < cfg.now ∧
+      ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
+        standDown cfg k s'.challenges e ≠ some true := by
+  obtain ⟨-, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints vs) h
+  have hnone := (r1_iff_not_refused eff s'.path).mp hr1
+  obtain ⟨h1, h2, h3, -⟩ := delegation_needs_the_full_path hd hnone
+  obtain ⟨hv, hwin, hquo⟩ := inv012_insufficient_evidence_never_authorizes hw h
+  obtain ⟨-, -, -, n1, eff1, coord1, hold1, agreed, r, hn1, hs1, hrest⟩ :=
+    inv001_no_effect_without_authorization h
+  rw [hn] at hn1
+  cases hn1
+  rw [hs] at hs1
+  cases hs1
+  exact ⟨⟨hnone, h1, h2, h3⟩, hv, hwin, hquo, agreed, r, hrest⟩
 
 /-- Only a granted access can be taken back. -/
 theorem revocable_only_access {e : PlanEffect} (h : e.reversibility = .revocable) :
