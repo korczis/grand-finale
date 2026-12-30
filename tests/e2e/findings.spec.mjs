@@ -181,11 +181,15 @@ async function hold(page, glob) {
 }
 
 test('the check mark comes with the editor\'s own words, however late they arrive', async ({ page }) => {
-  await page.route('**/gen/words.en.json', async (route) => {
-    await new Promise((done) => setTimeout(done, 1500));
-    await route.fallback();
-  });
-  await open(page);
+  const release = await hold(page, '**/gen/words.en.json');
+  const asked = page.waitForRequest('**/gen/words.en.json');
+  await page.goto(`${BASE}en/simulate/#editor`);
+  await page.locator('#editor').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-editor=save]')).toBeVisible();
+  await asked;
+  await expect(page.locator('[data-editor=status]').getByText('✓')).toBeHidden();
+  release();
+  await checked(page);
   const t = await page.evaluate(() => window.Alpine.$data(document.getElementById('editor'))
     .explain({ code: 'bad_algorithm', path: 'nodes.window', message: "'x' is not in 1..=3" }, true));
   expect(t.text).toBe(words('en').issue_bad_algorithm);
@@ -243,3 +247,27 @@ test('a Save pressed while a file is read that is then refused saves nothing', a
   await expect.poll(kept).not.toBeNull();
   expect(page.consoleErrors).toEqual([]);
 });
+
+for (const [name, second, kept] of [
+  ['the second file\'s plan', (plan) => JSON.stringify({ ...plan, id: 'second' }), 'second'],
+  ['nothing when the second file is refused', () => '{\n "nodes": oops }', null],
+]) {
+  test(`two files chosen one after the other are read in that order, and Save keeps ${name}`, async ({ page }) => {
+    const release = await hold(page, '**/gf_wasm.wasm');
+    await page.goto(`${BASE}en/simulate/#editor`);
+    await page.locator('#editor').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-editor=save]')).toBeVisible();
+    const editor = page.locator('#editor');
+    const plan = await editor.evaluate((el) => JSON.parse(JSON.stringify(window.Alpine.$data(el).plan)));
+    const choose = (text) => page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+    await choose(JSON.stringify({ ...plan, id: 'first' }));
+    await choose(second(plan));
+    await page.locator('[data-editor=save]').click();
+    release();
+    await expect.poll(() => editor.evaluate((el) => window.Alpine.$data(el).importing)).toBeNull();
+    expect(await editor.evaluate((el) => window.Alpine.$data(el).plan.id)).toBe(kept ?? 'first');
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('grand-finale.editor.plan/v1') ?? 'null')?.id ?? null);
+    await expect.poll(saved).toBe(kept);
+    expect(page.consoleErrors).toEqual([]);
+  });
+}

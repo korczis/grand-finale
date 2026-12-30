@@ -213,20 +213,22 @@ test('Enter right after N, before the next frame, opens what is said about the s
   const fig = page.locator('[data-graph]').first();
   const canvas = fig.locator('[data-graph-canvas]');
   await canvas.focus();
-  const chosen = await canvas.evaluate((el) => new Promise((done) => {
+  const { chosen, shown } = await canvas.evaluate((el) => new Promise((done) => {
     el.__gf.select(null, false);
     const key = (k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
-    // At the start of a frame N chooses a step; Enter comes as the next task, before the frame.
+    // N chooses a step; Enter comes once Alpine has taken the choice in and before any frame is
+    // drawn: microtasks run to their end first.
     requestAnimationFrame(() => {
       key('n');
-      const { port1, port2 } = new MessageChannel();
-      port1.onmessage = () => {
+      queueMicrotask(() => queueMicrotask(() => {
+        const about = el.closest('[data-graph]').querySelector('[data-graph-inspector]');
+        const shown = about.checkVisibility();
         key('Enter');
-        done(el.__gf.selected.sub);
-      };
-      port2.postMessage(null);
+        done({ chosen: el.__gf.selected.sub, shown });
+      }));
     });
   }));
+  expect(shown, 'Enter came before the frame that shows it').toBe(false);
   const inspector = fig.locator('[data-graph-inspector]');
   await expect(inspector).toBeFocused();
   await expect(inspector.locator('h3')).toHaveText(chosen);

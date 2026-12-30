@@ -47,6 +47,8 @@ async function useThePlan(page, lang) {
 
   await page.goto(BASE + PAGES[lang].editor);
   await page.locator('#editor').scrollIntoViewIfNeeded();
+  // The editor has begun its first plan: only then can a reader see the button that chooses a file.
+  await expect(page.locator('[data-editor=save]')).toBeVisible();
   await page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
   // Save waits for the file being read, so it is pressed at once, as a reader may.
   await page.locator('[data-editor=save]').click();

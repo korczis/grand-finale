@@ -16,7 +16,7 @@ minutes = 6
 og_alt = "Nech plán zkontrolovat, než mu uvěříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si…"
 og_image = "social/cs/lesson-check-the-plan.png"
 path = "akademie/zkontroluj-plan/"
-prompt = "Marek nechce, aby se plán při výpadku spojení zasekl. Přidá proto cestu z výsledku „nevím“ rovnou k předání projektu. Co udělá kontrola plánu?"
+prompt = "Plán na předání projektu kontrolou prošel. Čím musel při zkoušce projít, než k simulovanému předání došlo?"
 readers = ["maintainers-founders", "self-hosters"]
 title_tag = "Nech plán zkontrolovat, než mu uvěříš · Grand Finale"
 view = "story"
@@ -142,18 +142,18 @@ title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.choices]]
 right = false
-text = "Přijme ho, nová cesta je jen záloha."
-why = "Pro kontrolu záloha neexistuje. Stačí jediná nebezpečná cesta a plán neprojde, i kdyby se po ní mělo jít jen výjimečně."
+text = "Stačilo, že vypršel čas na odpověď."
+why = "Vypršelý čas sám nic nepředá. Ticho musí být ověřené a po něm se plán ještě ptá přátel."
 
 [[extra.choices]]
 right = true
-text = "Odmítne ho a pojmenuje porušené pravidlo."
-why = "„Nevím“ není ticho. Každá cesta k předání musí projít ověřeným tichem a shodou přátel. Záznam níže ukazuje simulované předání, ke kterému plán došel cestou, která obojím prošla."
+text = "Ověřeným tichem i shodou přátel."
+why = "Kontrola předem ověřila, že obojím vede každá cesta k předání. Záznam níže ukazuje, že tudy zkouška opravdu prošla, než k simulovanému předání došlo."
 
 [[extra.choices]]
 right = false
-text = "Přijme ho a zastaví se až za běhu."
-why = "Za běhu se cesta ověřuje znovu, ale jen jako druhá pojistka. Takový plán odmítne už kontrola předem."
+text = "Výsledkem „nevím“, protože spojení vypadlo."
+why = "„Nevím“ není ticho. Plán, ve kterém by od něj vedla cesta k předání, kontrola odmítne, i kdyby měla být jen záložní."
 
 [[extra.connectors]]
 description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
@@ -296,7 +296,7 @@ Kroky plánu jsou místa a výsledky kroků jsou cesty mezi nimi. Jeden cyklus p
 
 ## Vyzkoušej si je
 
-[Spusť algoritmy přímo na stránce](/architektura/majordomus-prismatic-algoglyph/#learn): u každého uvidíš zadání, výsledek a čas, který potřeboval tvůj prohlížeč. Cvičení pak otevře jeho kód s jednou záměrnou chybou a nezávislá kontrola řekne, co přestalo platit.
+[Spusť algoritmy přímo na stránce](/architektura/majordomus-prismatic-algoglyph/#learn): u každého uvidíš zadání, výsledek a čas, který potřeboval tvůj prohlížeč. Cvičení pak otevře jeho kód s jednou záměrnou změnou a nezávislá kontrola řekne, co dál platí a co ne.
 
 Potom si níže přehraj výpadek kontaktu. Uvidíš, jak se plán při nejistotě zastaví a k předání nedojde.
 

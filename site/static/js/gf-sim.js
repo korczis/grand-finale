@@ -788,11 +788,13 @@
         if (!file) return;
         // Otherwise the same file, repaired as told, could not be chosen again.
         ev.target.value = '';
-        this.importing = this.take(file);
+        // Files are read in the order they were chosen: the last one stays, however long each takes.
+        const reading = Promise.allSettled([this.importing]).then(() => this.take(file));
+        this.importing = reading;
         try {
-          await this.importing;
+          await reading;
         } finally {
-          this.importing = null;
+          if (this.importing === reading) this.importing = null;
         }
       },
       async take(file) {

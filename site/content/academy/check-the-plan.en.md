@@ -16,7 +16,7 @@ minutes = 6
 og_alt = "Have the plan checked before you trust it – A Grand Finale card picturing the made-up people the page is for: Walk through four questions a plan must answer before it ever runs, and try the…"
 og_image = "social/en/lesson-check-the-plan.png"
 path = "en/academy/check-the-plan/"
-prompt = 'Marek does not want the plan to get stuck when a connection fails, so he adds a route from the outcome "unknown" straight to the handover. What does the plan check do?'
+prompt = "A plan for handing over a project passed the check. What did it have to go through in the rehearsal before the simulated handover?"
 readers = ["maintainers-founders", "self-hosters"]
 title_tag = "Have the plan checked before you trust it · Grand Finale"
 view = "story"
@@ -142,18 +142,18 @@ title = "Contact outage: unknown, not escalation"
 
 [[extra.choices]]
 right = false
-text = "It accepts the plan, the new route is only a fallback."
-why = "To the check there is no such thing as a fallback. One unsafe route is enough to refuse the plan, however rarely it would be taken."
+text = "It was enough that the time to answer ran out."
+why = "Time running out hands over nothing by itself. The silence must be verified, and after it the plan still asks the friends."
 
 [[extra.choices]]
 right = true
-text = "It refuses the plan and names the broken rule."
-why = """"Unknown" is not silence. Every route to the handover must pass verified silence and the friends' agreement. The recording below shows a simulated handover whose route passed both."""
+text = "Verified silence and the friends' agreement."
+why = "The check had made sure beforehand that every route to the handover passes both. The recording below shows the rehearsal going that way before the simulated handover."
 
 [[extra.choices]]
 right = false
-text = "It accepts the plan and stops only when it runs."
-why = "The route is verified again at run time, but only as a second safeguard. The check beforehand already refuses such a plan."
+text = 'The outcome "unknown", because the connection failed.'
+why = '"Unknown" is not silence. The check refuses a plan with a route from it to the handover, even one meant only as a fallback.'
 
 [[extra.connectors]]
 description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
@@ -296,7 +296,7 @@ The steps are places and their outcomes are the routes between them. One cycle w
 
 ## Try them
 
-[Run the algorithms on the page](/en/architecture/majordomus-prismatic-algoglyph/#learn): each shows its input, its answer and the time your browser needed. An exercise then opens its code with one deliberate mistake, and an independent check names what stopped holding.
+[Run the algorithms on the page](/en/architecture/majordomus-prismatic-algoglyph/#learn): each shows its input, its answer and the time your browser needed. An exercise then opens its code with one deliberate change, and an independent check says what still holds and what does not.
 
 Then play the contact outage below. You will see the plan stop when it cannot tell, with no handover.
 

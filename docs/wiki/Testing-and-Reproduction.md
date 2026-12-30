@@ -34,10 +34,16 @@ that site without a new build:
 
 ```sh
 gh run list --workflow pages.yml --branch main --status success   # the last good run
-gh run view <run> --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId'
-gh run rerun --job <that id>                                      # its verify runs again after it
-curl -fsS https://ifever.dev/revision.txt                         # the commit now served
+run=<its id>
+# its site must still be there: github-pages, expired false
+gh api "repos/korczis/grand-finale/actions/runs/$run/artifacts" --jq '.artifacts[] | [.name, .expired, .expires_at]'
+job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId')
+gh run rerun --job "$job"
+gh run watch "$run" --exit-status                                 # deploy, then verify on production
+test "$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)")" = "$(gh run view "$run" --json headSha --jq .headSha)" && echo back
 ```
+
+A site whose artifact has expired is built again by `gh run rerun "$run"`, which takes as long as a deploy.
 
 `main` still holds the fault, and the next merge would serve it again, so its revert or repair follows at
 once.
