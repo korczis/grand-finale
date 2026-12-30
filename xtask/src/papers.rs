@@ -361,6 +361,14 @@ fn validator_codes(source: &str) -> BTreeSet<&str> {
     out
 }
 
+/// Every capability on every surface (ADR 0028); a tree without a registry has none.
+fn capabilities(root: &Path) -> Result<String, String> {
+    if !root.join("registry/capabilities.toml").is_file() {
+        return Ok(String::new());
+    }
+    crate::site::capability_matrix(root)
+}
+
 /// Writes the regions of every document and refuses what the documents claim falsely.
 pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let read = |p: &str| std::fs::read_to_string(root.join(p)).map_err(|e| format!("{p}: {e}"));
@@ -391,6 +399,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         ("adapters", adapters()),
         ("node-kinds", node_kinds()),
         ("usage", usage(&read(CLI)?)?),
+        ("capabilities", capabilities(root)?),
     ]
     .into();
     let mut used = BTreeSet::new();

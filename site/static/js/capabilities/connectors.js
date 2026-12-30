@@ -1,7 +1,7 @@
 // The connectors module (ADR 0025): what a tool may ask about the connector contract (ADR 0018).
 // The engine answers from its own registry, the one the command line prints; each export is the
 // handler of the capability of the same name in registry/capabilities/connectors.toml. Nothing here
-// connects anywhere: a binding names a secret and never holds one.
+// connects anywhere. `check_connector_binding` has no handler: the engine's answer is its answer.
 
 // The page of each connector, by id: what a person calls it and where to set it up.
 async function pages(lang, read) {
@@ -23,8 +23,4 @@ export async function describe_connector({ connector, lang }, { ask, read, refus
   const about = await ask('connector', { id: known.id });
   const page = await pages(lang, read);
   return { ...about, ...page[known.id], example: known.state === 'built' ? await read(`gen/bindings/${known.id}.json`) : null };
-}
-
-export async function check_connector_binding({ plan, binding }, { ask }) {
-  return ask('binding_check', { plan, binding });
 }

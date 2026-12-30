@@ -57,6 +57,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [page-inventory.test.mjs](page-inventory.test.mjs) | node --test scripts/page-inventory.test.mjs: the page inventory on planted sites, each defect alone. |
 | [pages-address.mjs](pages-address.mjs) | The site's one address (I0473). |
 | [pages-address.test.mjs](pages-address.test.mjs) | The site's one address (I0473): each refusal of scripts/pages-address.mjs on a fixture, and the repository's own address accepted against the Pages address GitHub names for it. |
+| [parity.test.mjs](parity.test.mjs) | One tool, one answer, whatever asks (ADR 0028). |
 | [pictures.mjs](pictures.mjs) | No picture of this site is a JPEG (owner order 2026-12-19: "nikde nechceme jpeh, chceme png"). |
 | [pictures.test.mjs](pictures.test.mjs) | A JPEG is refused by its name, by its bytes and where a text names one; a PNG and a record that only speaks about the format are not. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |

@@ -23,6 +23,9 @@ gf-wasm = { path = "crates/gf-wasm" }
 algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "76dbcb7d2f41cf48f1e7d1614899edbb5fc7d5a4", default-features = false, features = ["workflow", "one-euro", "geo", "civil", "cover", "path-labels", "dominators", "segments"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
+# The patterns of the public tools' arguments, judged by one implementation in the browser, the MCP
+# server and the command line (ADR 0028). The small engine, because the browser loads it.
+regex-lite = "0.1.9"
 sha2 = "0.10.9"
 hmac = "0.12.1"
 # `alloc`, not `std`: next to the ECDSA crates below, `signature` carries `rand_core`, and

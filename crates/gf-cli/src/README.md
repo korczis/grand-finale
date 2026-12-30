@@ -14,5 +14,8 @@ description: "`grand-finale`: validate, sign, simulate and replay plans locally.
 | File | What it is |
 |---|---|
 | [main.rs](main.rs) | `grand-finale`: validate, sign, simulate and replay plans locally. Every command is offline and has no external effect; simulated effects go to a local outbox. |
+| [tool.rs](tool.rs) | `grand-finale tool`: the public tools on the command line (ADR 0028). |
+| [tools.cs.json](tools.cs.json) | — |
+| [tools.en.json](tools.en.json) | — |
 
 <!-- readme-index:end -->

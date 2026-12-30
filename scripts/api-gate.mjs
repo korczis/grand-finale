@@ -28,7 +28,7 @@ const LANGS = ['cs', 'en'];
 // gate judges: the engine's table (crates/gf-wasm OPERATIONS, its `offer`) decides it, the executor
 // (gf-tools.js) pins it too, and a registry that offers tools any other operation is refused, so a
 // widening is a change a reviewer sees in all three places and in ADR 0025.
-export const TOOL_OPERATIONS = ['validate', 'simulate', 'connectors', 'connector', 'binding_check'];
+export const TOOL_OPERATIONS = ['plan_report', 'simulate', 'connectors', 'connector', 'binding_check'];
 // The surfaces that call a capability by its public name, so no alias may rename it there: the ones
 // tools.json serves, whose schema admits no alias (xtask capabilities.rs `NAMED`, CAP018).
 export const NAMED = ['console', 'webmcp', 'mcp'];
@@ -160,6 +160,9 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
     const listed = list(tools?.tools, file, "'tools'");
     twice(listed, 'name', file, 'tool');
     if (registry && tools && tools.fingerprint !== registry.fingerprint) say(file, "its fingerprint is not the registry's");
+    // The codes a failed call ends with are the registry's, whatever words a language gives them.
+    const codes = list(tools?.errors, file, "'errors'").map(({ id, exit }) => ({ id, exit }));
+    if (registry && tools && !same(codes, list(registry.errors, 'capabilities.json', "'errors'"))) say(file, "its errors are not the registry's");
     for (const c of capabilities) {
       const t = listed.find((x) => x.name === c.name);
       if (!t || t.id !== c.id || t.version !== c.version) {
@@ -170,6 +173,7 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
       const facts = {
         module: [t.module, c.module], behavior: [t.behavior, c.behavior], exposure: [t.exposure, c.exposure],
         engine: [t.engine, list(c.engine, 'capabilities.json', `${c.id}: 'engine'`).map((e) => e?.op)],
+        answer: [t.answer, c.answer],
         inputSchema: [wordless(t.inputSchema), c.input], outputSchema: [t.outputSchema, c.output],
         untrustedContentHint: [t.annotations?.untrustedContentHint, c.untrusted],
       };

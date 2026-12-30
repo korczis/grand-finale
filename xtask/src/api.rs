@@ -62,6 +62,13 @@ pub struct ToolsFile {
     /// The capability modules, in the composition's order.
     #[serde(skip)]
     pub modules: Vec<String>,
+    /// The modules that have a handler file.
+    #[serde(skip)]
+    pub handled: Vec<String>,
+    #[serde(skip)]
+    pub surfaces: Vec<capabilities::Surface>,
+    #[serde(skip)]
+    pub errors: Vec<capabilities::CallError>,
     /// Every capability, the modules' first.
     #[serde(skip)]
     pub capabilities: Vec<Capability>,
@@ -123,6 +130,9 @@ pub fn load(root: &Path) -> Result<ToolsFile, String> {
     let mut file: ToolsFile = super::load(root, FILE)?;
     let loaded = capabilities::load(root)?;
     file.modules = loaded.modules;
+    file.handled = loaded.handled;
+    file.surfaces = loaded.surfaces;
+    file.errors = loaded.errors;
     file.capabilities = loaded.capabilities;
     let mut problems: Vec<String> = loaded.findings.iter().map(ToString::to_string).collect();
     problems.extend(strays(&file.tool).iter().map(ToString::to_string));
@@ -623,6 +633,7 @@ fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
             json!({
                 "id": t.id(), "version": t.version, "name": t.name, "module": t.module,
                 "behavior": t.behavior(), "exposure": t.exposure, "aliases": t.alias, "engine": engine,
+                "answer": t.answer,
                 "untrusted": t.untrusted, "input": input,
                 "output": serde_json::from_str::<Value>(&t.output).expect("checked on load"),
             })
@@ -632,8 +643,12 @@ fn registry(ctx: &mut Ctx, kinds: &[EntryKind]) -> Value {
         .iter()
         .map(|o| json!({"op": o.name, "class": o.class.name(), "public": o.public()}))
         .collect();
+    let errors = reg.tools.errors.iter();
+    let errors: Vec<Value> = errors
+        .map(|e| json!({"id": e.id, "exit": e.exit}))
+        .collect();
     let compiled = json!({
-        "schema": "grand-finale.capabilities/v1", "modules": reg.tools.modules,
+        "schema": "grand-finale.capabilities/v1", "modules": reg.tools.modules, "errors": errors,
         "surfaces": SURFACES, "operations": operations, "capabilities": caps,
     });
     let fingerprint = fingerprint(&compiled);
@@ -687,6 +702,7 @@ fn tools(ctx: &mut Ctx, kinds: &[EntryKind], lang: &str) -> Value {
                 },
                 "engine": t.engine, "example": example(t, lang),
             });
+            d["answer"] = json!(t.answer);
             d["id"] = json!(t.id());
             d["version"] = json!(t.version);
             d["module"] = json!(t.module);
@@ -696,13 +712,119 @@ fn tools(ctx: &mut Ctx, kinds: &[EntryKind], lang: &str) -> Value {
         })
         .collect();
     let page = reg.tools.page.get(lang);
+    let errors = reg.tools.errors.iter();
+    let errors: Vec<Value> = errors
+        .map(|e| json!({"id": e.id, "exit": e.exit, "text": pick(lang, &e.cs, &e.en)}))
+        .collect();
     json!({
-        "schema": "grand-finale.tools/v1", "lang": lang, "fingerprint": fingerprint,
+        "schema": "grand-finale.tools/v1", "lang": lang, "fingerprint": fingerprint, "errors": errors,
         "server": {"name": "grand-finale", "title": SITE_NAME, "version": env!("CARGO_PKG_VERSION"),
                    "websiteUrl": format!("{}{}", base(reg), route(Kind::Api, lang, None))},
         "instructions": format!("{} {}", page.description, page.limit),
         "tools": list,
     })
+}
+
+/// Where the matrix of capabilities and surfaces is written, for the site's page of the API.
+const MATRIX: &str = "site/static/gen/capability-matrix.json";
+
+/// The words of a surface, as the matrix carries them.
+fn surface_words(s: &capabilities::Surface) -> Value {
+    let of = |t: &capabilities::SurfaceText| json!({"name": t.name, "needs": t.needs, "absent": t.absent});
+    json!({"id": s.id, "cs": of(&s.cs), "en": of(&s.en)})
+}
+
+/// How the capability's example is called on a surface, ready to copy.
+fn example_call(t: &Capability, surface: &str) -> String {
+    let (name, args) = (t.name_on(surface), Value::Object(t.example.clone()));
+    match surface {
+        // The form's own address; a plan or a binding is pasted there and never put into it.
+        "console" => {
+            let document = |p: &capabilities::Param| p.ty == "plan" || p.ty == "binding";
+            let given = t.example.iter().filter(|_| !t.param.iter().any(document));
+            let plain = |v: &Value| v.as_str().map_or_else(|| v.to_string(), str::to_string);
+            let given: String = given
+                .map(|(k, v)| format!("&{k}={}", plain(v).replace(' ', "+")))
+                .collect();
+            format!("en/api/?tool={name}{given}#tool-{name}")
+        }
+        "cli" => {
+            let args = args.to_string().replace('\'', "'\\''");
+            format!("grand-finale tool call {name} --input '{args}'")
+        }
+        "mcp" => {
+            json!({"method": "tools/call", "params": {"name": name, "arguments": args}}).to_string()
+        }
+        _ => json!({"name": name, "input": args}).to_string(),
+    }
+}
+
+/// Every capability on every surface: whether it is offered there and how it is called.
+fn matrix(tools: &ToolsFile) -> Value {
+    let rows = tools.capabilities.iter().map(|t| {
+        let on = SURFACES.iter().map(|s| {
+            let offered = t.exposure.iter().any(|e| e == s);
+            json!({"surface": s, "offered": offered, "call": offered.then(|| example_call(t, s))})
+        });
+        json!({"id": t.id(), "name": t.name, "cs": t.cs.title, "en": t.en.title,
+               "on": on.collect::<Vec<_>>()})
+    });
+    json!({"schema": "grand-finale.capability-matrix/v1",
+           "surfaces": tools.surfaces.iter().map(surface_words).collect::<Vec<_>>(),
+           "capabilities": rows.collect::<Vec<_>>()})
+}
+
+/// The same matrix for the wiki: which surface offers what, what a surface needs or why it does not
+/// offer the rest, and an example call for each.
+pub fn matrix_table(root: &Path) -> Result<String, String> {
+    let m = matrix(&load(root)?);
+    let list = |v: &Value| v.as_array().cloned().unwrap_or_default();
+    let text = |v: &Value| v.as_str().unwrap_or_default().replace('|', "\\|");
+    let surfaces = list(&m["surfaces"]);
+    let heads: Vec<String> = surfaces.iter().map(|s| text(&s["en"]["name"])).collect();
+    let rule = "---|".repeat(heads.len());
+    let mut offered = format!("| Capability | {} |\n|---|{rule}\n", heads.join(" | "));
+    let mut calls = String::from("| Capability | Where | Example |\n|---|---|---|\n");
+    for c in list(&m["capabilities"]) {
+        let name = text(&c["name"]);
+        let on = list(&c["on"]);
+        let marks: Vec<&str> = on
+            .iter()
+            .map(|o| if o["offered"] == true { "yes" } else { "no" })
+            .collect();
+        offered.push_str(&format!("| `{name}` | {} |\n", marks.join(" | ")));
+        for (o, head) in on.iter().zip(&heads).filter(|(o, _)| o["offered"] == true) {
+            calls.push_str(&format!("| `{name}` | {head} | `{}` |\n", text(&o["call"])));
+        }
+    }
+    let mut needs = String::from(
+        "| Surface | What a call needs | Why a capability is not there |\n|---|---|---|\n",
+    );
+    for s in surfaces.iter().map(|s| &s["en"]) {
+        let cells = [text(&s["name"]), text(&s["needs"]), text(&s["absent"])];
+        needs.push_str(&format!("| {} |\n", cells.join(" | ")));
+    }
+    Ok(format!("{offered}\n{needs}\n{calls}"))
+}
+
+/// The files of the registry that are kept in the repository: the tools as the command line carries
+/// them, and the matrix.
+pub fn tracked(ctx: &mut Ctx, pages: &[Page]) -> Result<Vec<(String, String)>, String> {
+    let kinds = kinds(ctx.reg, pages)?;
+    let mut out: Vec<(String, String)> = LANGS
+        .iter()
+        .map(|lang| {
+            let doc = tools(ctx, &kinds, lang);
+            (
+                format!("crates/gf-cli/src/tools.{lang}.json"),
+                json_pretty(&doc),
+            )
+        })
+        .collect();
+    let mut m = matrix(&ctx.reg.tools);
+    m["fingerprint"] = registry(ctx, &kinds)["fingerprint"].clone();
+    out.push((MATRIX.into(), json_pretty(&m)));
+    Ok(out)
 }
 
 /// The JSON Schema every one of `values` meets: the fields they have, and as required those all of
@@ -852,6 +974,10 @@ fn schemas(
         json!({"class": {"enum": ["query", "simulation"]}, "effects": {"const": "none"},
                "deterministic": {"const": true}, "cancellation": {"const": "before_and_after"}}),
     );
+    // The operation that answers it, or none when its handler does.
+    let answer = json!({"anyOf": [{"enum": public_ops.clone()}, {"type": "null"}]});
+    let exit = || json!({"type": "integer", "minimum": 1, "maximum": 255});
+    let code = || json!({"enum": gf_wasm::tool::ERRORS});
     let tool = strict(
         &[
             "name",
@@ -861,6 +987,7 @@ fn schemas(
             "outputSchema",
             "annotations",
             "engine",
+            "answer",
             "example",
             "id",
             "version",
@@ -876,6 +1003,7 @@ fn schemas(
                 json!({"readOnlyHint": {"const": true}, "destructiveHint": {"const": false}, "idempotentHint": hint(),
                        "openWorldHint": {"const": false}, "consequentialHint": {"const": false}, "untrustedContentHint": hint()})),
             "engine": {"type": "array", "uniqueItems": true, "items": {"enum": public_ops.clone()}},
+            "answer": answer.clone(),
             "example": {"type": "object"},
             "id": {"type": "string", "pattern": "^gf\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"},
             "version": {"type": "integer", "minimum": 1},
@@ -899,6 +1027,7 @@ fn schemas(
             "exposure",
             "aliases",
             "engine",
+            "answer",
             "untrusted",
             "input",
             "output",
@@ -910,17 +1039,19 @@ fn schemas(
             "aliases": {"type": "object", "additionalProperties": text()},
             "engine": {"type": "array", "items": strict(&["op", "class"],
                 json!({"op": {"enum": public_ops.clone()}, "class": {"enum": ["read", "simulate"]}}))},
-            "untrusted": hint(), "input": schema(), "output": schema(),
+            "answer": answer, "untrusted": hint(), "input": schema(), "output": schema(),
         }),
     );
     out.extend([head(
         "capabilities",
         "The compiled capability registry".into(),
         strict(
-            &["schema", "modules", "surfaces", "operations", "capabilities", "fingerprint"],
+            &["schema", "modules", "surfaces", "errors", "operations", "capabilities", "fingerprint"],
             json!({
                 "schema": {"const": "grand-finale.capabilities/v1"},
                 "modules": {"type": "array", "minItems": 1, "uniqueItems": true, "items": text()},
+                "errors": {"type": "array", "minItems": 1,
+                    "items": strict(&["id", "exit"], json!({"id": code(), "exit": exit()}))},
                 "surfaces": {"const": SURFACES}, "operations": {"type": "array", "items": operation},
                 "capabilities": {"type": "array", "minItems": 1, "items": capability},
                 "fingerprint": fingerprint(),
@@ -931,10 +1062,12 @@ fn schemas(
         "tools",
         "The tools an assistant may call".into(),
         strict(
-            &["schema", "lang", "fingerprint", "server", "instructions", "tools"],
+            &["schema", "lang", "fingerprint", "errors", "server", "instructions", "tools"],
             json!({
                 "schema": {"const": "grand-finale.tools/v1"}, "lang": lang(), "instructions": text(),
                 "fingerprint": fingerprint(),
+                "errors": {"type": "array", "minItems": 1,
+                    "items": strict(&["id", "exit", "text"], json!({"id": code(), "exit": exit(), "text": text()}))},
                 "server": strict(&["name", "title", "version", "websiteUrl"],
                     json!({"name": text(), "title": text(), "version": text(), "websiteUrl": url()})),
                 "tools": {"type": "array", "minItems": 1, "items": tool},

@@ -4417,6 +4417,11 @@ fn api_into(root: &Path, base_url: Option<&str>, site: &Path) -> Result<usize, S
     api::write(site, &docs)
 }
 
+/// Every capability on every surface, for the wiki's page of the tools.
+pub fn capability_matrix(root: &Path) -> Result<String, String> {
+    api::matrix_table(root)
+}
+
 /// `cargo xtask connectors`: every built connector by its parts, or the verdict on them.
 pub fn parts(root: &Path, args: &[String]) -> Result<String, String> {
     parts::run(root, args)
@@ -4612,8 +4617,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     // The module that composes the capabilities' handlers, from registry/capabilities.toml.
-    let composed = api::capabilities::composed(&reg.tools.modules);
+    let composed = api::capabilities::composed(&reg.tools.handled);
     out.write(root, api::capabilities::COMPOSED, &composed)?;
+    for (file, text) in api::tracked(&mut ctx, &pages)? {
+        out.write(root, &file, &text)?;
+    }
     connectors::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(

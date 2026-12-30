@@ -57,6 +57,8 @@ document.addEventListener('alpine:init', () => {
       values: {},
       busy: false,
       error: '',
+      // The registry's code of a failed call; an error without one is a defect.
+      code: '',
       result: null,
       init() {
         const asked = new URLSearchParams(window.location.search);
@@ -109,11 +111,13 @@ document.addEventListener('alpine:init', () => {
       async attempt(what) {
         this.busy = true;
         this.error = '';
+        this.code = '';
         this.result = null;
         try {
           await what();
         } catch (e) {
           this.error = e.message;
+          this.code = e.code ?? 'defect';
         }
         this.busy = false;
       },

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { LEGACY, MODERN, main, open, session } from './mcp-server.mjs';
+import { ERROR, LEGACY, MODERN, main, open, session } from './mcp-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site/public');
@@ -76,11 +76,14 @@ test('what the protocol does not allow is refused with its code', async () => {
   assert.deepEqual([old.code, old.data.requested, old.data.supported], [-32022, '1900-01-01', [...MODERN, ...LEGACY]]);
   assert.match((await code(3, 'tools/list', {}, { [`${M}protocolVersion`]: MODERN[0] })).message, /clientCapabilities/);
   for (const method of ['nothing', 'ping', 'initialize', 'toString']) assert.equal((await code(4, method)).code, -32601, method);
-  assert.deepEqual((await code(5, 'tools/call', { name: 'release_now' })), { code: -32602, message: 'Unknown tool: release_now' });
+  assert.deepEqual((await code(5, 'tools/call', { name: 'release_now' })), { code: -32602, message: 'Unknown tool: release_now', data: { code: 'unknown_tool' } });
   assert.equal(JSON.parse(await receive('{')).error.code, -32700);
   for (const bad of ['[]', '1', 'null', '{"id":7}', '{"jsonrpc":"2.0","id":7}']) assert.equal(JSON.parse(await receive(bad)).error.code, -32600, bad);
   const wrong = (await ask(receive, 6, 'tools/call', { name: 'list_entities', arguments: { kind: 'x' } })).result;
   assert.deepEqual([wrong.isError, /kind must be one of/.test(wrong.content[0].text)], [true, true]);
+  // Its code travels beside the server's own name, in either era.
+  assert.equal(wrong._meta[ERROR].code, 'input_invalid');
+  assert.equal(wrong._meta[`${M}serverInfo`].name, 'grand-finale');
 });
 
 test('a defect is an internal error, and a cancelled request gets no reply', async () => {
@@ -88,7 +91,7 @@ test('a defect is an internal error, and a cancelled request gets no reply', asy
   const slow = new Promise((r) => { release = r; });
   const tools = opened.registry.tools;
   const broken = session({ registry: opened.registry, box: { tools, call: async () => { throw new Error('engine gone'); } } });
-  assert.deepEqual((await ask(broken, 1, 'tools/call', { name: tools[0].name })).error, { code: -32603, message: 'engine gone' });
+  assert.deepEqual((await ask(broken, 1, 'tools/call', { name: tools[0].name })).error, { code: -32603, message: 'engine gone', data: { code: 'defect' } });
   const receive = session({ registry: opened.registry, box: { tools, call: async (_, __, { signal }) => { await slow; signal.throwIfAborted(); } } });
   const pending = receive(request('slow', 'tools/call', { name: tools[0].name }));
   assert.equal(await receive(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 'slow' } })), null);
