@@ -114,18 +114,16 @@ test('zoomed by its buttons, the window kept in the address and opened from it',
 test('back brings the window and the hidden kinds of that address', async ({ page }) => {
   await timeline(page, ARCHIVE.en, '&tl=0-60');
   const kind = await tl(page, (el) => el.__gfTimeline.events[0].kind);
-  await page.evaluate((k) => {
-    const url = new URL(location.href);
-    url.searchParams.set('tl', '0-90');
-    url.searchParams.set('tlhide', k);
-    history.pushState(null, '', url);
-    window.dispatchEvent(new PopStateEvent('popstate'));
-  }, kind);
-  expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 90]);
-  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].selected)).toEqual({ [kind]: false });
+  const shown = () => tl(page, (el) => ({ window: el.__gfTimeline.current(), hidden: Object.keys(el.__gfTimeline.chart.getOption().legend[0].selected) }));
+  // A new entry of the history, in which the reader zooms and hides a kind by hand.
+  await page.evaluate(() => history.pushState(null, '', location.href));
+  await tl(page, (el) => el.__gfTimeline.zoom(0.5) && undefined);
+  await tl(page, (el, name) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name }), kind);
+  await expect.poll(async () => (await shown()).hidden).toEqual([kind]);
+  expect((await shown()).window).not.toEqual([0, 60]);
+  expect(new URL(page.url()).searchParams.get('tlhide')).toBe(kind);
   await page.goBack();
-  await expect.poll(() => tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 60]);
-  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].selected)).toEqual({});
+  await expect.poll(shown).toEqual({ window: [0, 60], hidden: [] });
   expect(new URL(page.url()).searchParams.get('tl')).toBe('0-60');
 });
 
@@ -338,6 +336,22 @@ test('the marked step is said in words, with a link to the rule that decided it'
   await tl(page, (el) => el.__gfTimeline.show([{ n: 1, at: '2027-01-01T00:00:00Z', node_kind: 'a', kind: 'b', kind_label: 'B', label: 'no rule', offset: '+0' }]).mark(1) && undefined);
   await expect(page.locator('[data-tl-chosen] p')).toContainText('1. no rule');
   await expect(page.locator('[data-tl-reason]')).toBeHidden();
+});
+
+test('every colour the chart draws is one the browser knows', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const fills = await tl(page, (el) => [...new Set([...el.querySelectorAll('svg [fill]')].map((x) => x.getAttribute('fill')))]);
+  expect(fills.length).toBeGreaterThan(2);
+  expect(await page.evaluate((l) => l.filter((c) => c !== 'none' && !c.startsWith('url(') && !CSS.supports('color', c)), fills)).toEqual([]);
+});
+
+test('the chart keeps its state to itself: the player around it still runs the engine', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const own = await tl(page, (el) => {
+    const outer = window.Alpine.$data(el.parentElement.closest('[x-data]'));
+    return { run: typeof outer.run, leaked: ['f', 'kinds', 'param', 'names', 'chart', 'window', 'hidden', 'regroup'].filter((k) => k in outer) };
+  });
+  expect(own).toEqual({ run: 'function', leaked: [] });
 });
 
 test('a lesson of the academy proves its point on the chart of its run', async ({ page }) => {

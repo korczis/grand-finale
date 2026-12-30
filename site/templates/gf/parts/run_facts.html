@@ -12,5 +12,5 @@
   <ol class="gf-run-strip relative z-10 mt-2" aria-label="{{ copy.run_strip }}: {{ r.state_label }}" @mouseover="name($event)" @mouseleave="hint = ''" @focusin="name($event)" @keydown="keys($event)" data-run-strip>
     {%- for m in r.marks %}<li><a href="{{ base }}{{ r.flow }}&amp;step={{ m.n }}#s{{ m.n }}" aria-label="{{ m.n }}. {{ m.offset }} {{ m.label }}" data-kind="{{ m.kind }}">{{ m.n }}</a></li>{% endfor %}
   </ol>
-  <p class="flex min-h-5 min-w-0 items-center justify-between gap-2 text-xs text-body-subtle"><span class="min-w-0 flex-1 truncate" x-text="hint || '{{ copy.run_hint }}'">{{ copy.run_hint }}</span><span class="min-w-0 truncate rounded-sm bg-neutral-tertiary px-1.5 py-0.5 font-medium text-heading" data-run-state="{{ r.state }}">{{ r.state_label }}</span></p>
+  <p class="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-body-subtle"><span class="min-w-0 basis-full truncate" x-text="hint || '{{ copy.run_hint }}'">{{ copy.run_hint }}</span><span class="min-w-0 truncate rounded-sm bg-neutral-tertiary px-1.5 py-0.5 font-medium text-heading" data-run-state="{{ r.state }}">{{ r.state_label }}</span></p>
 </div>

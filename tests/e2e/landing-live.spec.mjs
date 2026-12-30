@@ -36,6 +36,8 @@ test('the strip names the step under the pointer or the focus, is one tab stop, 
   const marks = card.locator('[data-run-strip] a');
   const said = card.locator('[data-run] p span').first();
   const name = (i) => marks.nth(i).getAttribute('aria-label');
+  await expect(said).not.toBeEmpty();
+  expect(await said.evaluate((e) => e.scrollWidth <= e.clientWidth), 'the hint is not cut').toBe(true);
   await marks.nth(1).hover();
   await expect(said).toHaveText(await name(1));
   await page.mouse.move(0, 0);
@@ -202,19 +204,25 @@ test('the live band counts the build age and announces a newer deploy', async ({
   // While one answer is on its way no other question is asked.
   answer = { commit: other, built_at: later(1) };
   let release;
+  // It is given up after 20 seconds, and the minute before the next one starts only then.
   held = new Promise((done) => { release = done; });
   await minute(3);
-  await page.clock.runFor(180000);
+  await page.clock.runFor(30000);
+  await page.clock.runFor(45000);
   expect(asked, 'one question at a time').toBe(3);
+  await expect(newer).toBeHidden();
   release();
+  held = null;
+  await page.clock.runFor(15000);
+  await expect.poll(() => asked).toBe(4);
   await expect(newer).toBeVisible();
   // Taken off the page, it asks no more, not even after an answer that comes late.
   held = new Promise((done) => { release = done; });
-  await minute(4);
+  await minute(5);
   await live.evaluate((el) => window.Alpine.destroyTree(el));
   release();
   await page.clock.runFor(180000);
-  expect(asked, 'no question after it is gone').toBe(4);
+  expect(asked, 'no question after it is gone').toBe(5);
   // The reload runs on a page of its own: a navigation drops the coverage of the page it leaves.
   await page.goto(`${BASE}en/`);
   await live.evaluate((el) => { window.Alpine.$data(el).newer = true; });

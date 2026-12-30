@@ -38,18 +38,32 @@
   const SEVERAL = ['--color-heading', 'roundRect'];
   const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule' };
 
+  // Back and forward bring the window and the kinds of that address. The player of the page marks
+  // its step on the same event, and a step outside the window moves it, so the charts must hear it
+  // first: listeners on the window run in the order they were added, and this one is added before
+  // Alpine makes any component.
+  const charts = new Set();
+  window.addEventListener('popstate', () => charts.forEach((c) => c.restore()));
+
   document.addEventListener('alpine:init', () => window.Alpine.data('gfTimeline', (events, opts = {}) => ({
     state: 'idle',
     error: '',
     full: false,
     now: 0,
+    // Everything the chart keeps is declared here: Alpine writes a name it does not find to the
+    // component around, and the player has a `run` of its own.
+    f: { ...FIELDS, ...opts.fields },
+    kinds: { ...KINDS, ...opts.kinds },
+    param: opts.param || 'tl',
+    run: opts.run || '',
+    names: (lane) => lane,
+    events,
+    root: null,
+    chart: null,
+    window: null,
+    hidden: null,
+    regroup: 0,
     init() {
-      this.f = { ...FIELDS, ...opts.fields };
-      this.kinds = { ...KINDS, ...opts.kinds };
-      this.param = opts.param || 'tl';
-      this.run = opts.run || '';
-      this.names = (lane) => lane;
-      this.events = events;
       // The figure itself: inside a method called from a button, Alpine's $el is that button.
       this.root = this.$el;
       this.root.__gfTimeline = this;
@@ -60,14 +74,7 @@
       }, { rootMargin: '300px' });
       io.observe(this.$el);
       window.addEventListener('gf:step', (ev) => this.mark((ev.detail.run || '') === this.run ? ev.detail.n : 0));
-      // Back and forward bring the window and the kinds of that address, before the player of the
-      // page marks its step in them (hence the capture).
-      window.addEventListener('popstate', () => {
-        clearTimeout(this.regroup);
-        this.window = null;
-        this.hidden = null;
-        this.paint();
-      }, { capture: true });
+      charts.add(this);
       new MutationObserver(() => this.paint()).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     },
     async mount() {
@@ -158,7 +165,7 @@
         yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, width: 140, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
         dataZoom: [
           { type: 'inside', start, end, zoomOnMouseWheel: 'ctrl', moveOnMouseWheel: false, moveOnMouseMove: true, preventDefaultMouseMove: false },
-          { type: 'slider', start, end, height: 24, bottom: 12, borderColor: line, fillerColor: `${token('--color-brand')}33`, textStyle: { color: body }, dataBackground: { lineStyle: { color: line }, areaStyle: { color: line } } },
+          { type: 'slider', start, end, height: 24, bottom: 12, borderColor: line, fillerColor: `color-mix(in srgb, ${token('--color-brand')} 20%, transparent)`, textStyle: { color: body }, dataBackground: { lineStyle: { color: line }, areaStyle: { color: line } } },
         ],
         legend: {
           type: 'scroll', top: 0, left: 0, itemGap: 16, itemWidth: 14, itemHeight: 14, textStyle: { color: body, fontSize: 13 },
@@ -191,6 +198,13 @@
           };
         }),
       };
+    },
+    /** The window and the hidden kinds the address names, nothing kept from before. */
+    restore() {
+      clearTimeout(this.regroup);
+      this.window = null;
+      this.hidden = null;
+      return this.paint();
     },
     /** What is said about an event, wherever it is said. */
     told(e) {

@@ -61,6 +61,7 @@
       ids,
       now: ids[0],
       playing: false,
+      timer: 0,
       init() {
         window.addEventListener('gf:go', ({ detail }) => {
           if (detail.run === run) this.now = this.ids.findLast((n) => n <= detail.n) ?? this.ids[0];
@@ -104,6 +105,7 @@
      * is named below them. One tab stop for them all; the arrows, Home and End move between them. */
     Alpine.data('gfRunMarks', () => ({
       hint: '',
+      marks: [],
       init() {
         this.marks = [...this.$root.querySelectorAll('[data-run-strip] a')];
         this.stop(this.marks[0]);
@@ -129,6 +131,9 @@
     Alpine.data('gfLive', (commit, builtAt) => ({
       ago: '',
       newer: false,
+      clock: 0,
+      poll: 0,
+      gone: false,
       init() {
         this.tick();
         this.clock = setInterval(() => this.tick(), 30000);

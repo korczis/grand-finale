@@ -2265,20 +2265,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("timeline".into(), json!(timeline));
         // The whole reference run, for the timeline chart beside the highlighted steps.
         extra.insert("run_steps".into(), json!(steps(ctx, reference, lang)));
-        let named = reg
-            .use_cases
-            .iter()
-            .find(|u| u.scenario == reference)
-            .map(|u| {
-                ctx.link_use_case(&u.id, lang)["title"]
-                    .as_str()
-                    .unwrap_or_default()
-                    .to_string()
-            });
-        extra.insert(
-            "run_label".into(),
-            json!(format!("{}: {}", ui("timeline"), named.unwrap_or_default())),
-        );
+        extra.insert("run".into(), json!(format!("sim/{reference}.json")));
         extra.insert(
             "timeline_sim".into(),
             json!(route(
