@@ -1,6 +1,6 @@
 // I0530: the documentation in both languages. The index leads to every chapter; a chapter has its
 // contents, numbered sections, sources and structured data; the page of the benchmarks shows a report
-// of the very commit the site was built from, or says that there is none.
+// of the very commit the site was built from, or says why it was refused or that there is none.
 import fs from 'node:fs';
 import { parse } from 'smol-toml';
 import { BASE, expect, test } from './fixtures.mjs';
@@ -48,13 +48,13 @@ for (const lang of ['cs', 'en']) {
     await expect(page.locator('[data-paper-figure]')).toHaveCount(1);
   });
 
-  test(`documentation ${lang}: the figures are of this commit, or are said to be missing`, async ({ page, request }) => {
+  test(`documentation ${lang}: the figures are of this commit, or the page says why there are none`, async ({ page, request }) => {
     await page.goto(BASE + at(CHAPTERS.find((c) => c.shows === 'results'), lang));
     const { commit } = await (await request.get(`${BASE}build.json`)).json();
     const benches = page.locator('[data-bench-of]');
     await expect(benches).toHaveCount(2);
     for (const b of await benches.all()) {
-      if (await b.locator('[data-bench-missing]').count()) {
+      if (await b.locator('[data-bench-missing], [data-bench-refused] li[data-why]').count()) {
         await expect(b.locator('table')).toHaveCount(0);
         continue;
       }

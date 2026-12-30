@@ -7,8 +7,11 @@
 //! `registry/references.toml`. The tokens are those of the paper (about.rs). A wiki page a chapter
 //! took over becomes its summary, which keeps the anchors others link to.
 
-use super::about::{plain, As, Facts, Reference, Writer};
-use super::{crumb_home, list_page, other, route, slug, social, Ctx, Kind, Lang, Page};
+use super::about::{page_link, plain, table, As, Facts, Reference, Writer};
+use super::{
+    crumb_home, list_page, other, route, slug, social, status_label, Ctx, Kind, Lang, Page,
+    Registry,
+};
 use crate::papers::{self, Bibliography};
 use gf_bench::METHODS;
 use serde::Deserialize;
@@ -84,9 +87,12 @@ impl Chapter {
         &self.meta.id
     }
 
+    fn slug(&self, lang: &str) -> &str {
+        slug(lang, &self.meta.slug_cs, &self.meta.slug_en)
+    }
+
     pub fn path(&self, lang: &str) -> String {
-        let s = slug(lang, &self.meta.slug_cs, &self.meta.slug_en);
-        route(Kind::Chapter, lang, Some(s))
+        route(Kind::Chapter, lang, Some(self.slug(lang)))
     }
 
     pub fn title(&self, lang: &str) -> &str {
@@ -258,7 +264,7 @@ fn chapter(root: &Path, meta: Meta, problems: &mut Vec<String>) -> Option<Chapte
 
 pub fn load(root: &Path) -> Result<Docs, String> {
     let file: DocsFile = super::load(root, FILE)?;
-    let mut problems = Vec::new();
+    let mut problems = benches(root);
     if file.schema != SCHEMA {
         problems.push(format!("{FILE}: schema is '{}'", file.schema));
     }
@@ -287,6 +293,77 @@ pub fn load(root: &Path) -> Result<Docs, String> {
         chapters,
         books: papers::bibliography(root)?,
     })
+}
+
+/// The counts a chapter may draw on beside those of the paper.
+pub fn counts(reg: &Registry) -> [(&'static str, usize); 2] {
+    let settle = gf_model::time::HEALTH_SETTLE / gf_model::time::HOUR;
+    [
+        ("health_settle_hours", settle as usize),
+        ("bench_max_age_hours", reg.docs.bench_max_age_hours),
+    ]
+}
+
+/// The tokens a chapter has beside those of the paper, written out; none of them is a link.
+pub fn token(reg: &Registry, kind: &str, arg: &str, form: As, lang: &str) -> Option<String> {
+    let ui = |k: &str| reg.ui(lang, k);
+    match (kind, arg) {
+        ("status", "proposed" | "simulated" | "implemented") => Some(status_label(reg, lang, arg)),
+        ("commands", "benches") => Some(METHODS.map(|m| m.command()).join("\n")),
+        ("table", "benches") if form == As::Words => Some(String::new()),
+        ("table", "benches") => {
+            let rows = METHODS.iter().map(|m| {
+                let budgets = m.budgets.iter().map(|(c, ms)| format!("`{c}` {ms} ms"));
+                let budgets: Vec<String> = budgets.collect();
+                let name = ui(&format!("bench_{}", m.id));
+                vec![name, m.runs.to_string(), budgets.join(", ")]
+            });
+            let head = ["tab_bench", "tab_samples", "tab_budget"].map(ui);
+            Some(table(&head, rows.collect()))
+        }
+        _ => None,
+    }
+}
+
+/// Where a link to a chapter or to a page of the wiki leads.
+pub fn target(ctx: &Ctx, kind: &str, id: &str, lang: &str) -> Option<String> {
+    let reg = ctx.reg;
+    match kind {
+        "chapter" => {
+            let c = reg.docs.chapters.iter().find(|c| c.id() == id)?;
+            Some(page_link(Kind::Chapter, lang, Some(c.slug(lang))))
+        }
+        "wiki" => {
+            let there = ctx.exists(&format!("docs/wiki/{id}.md"));
+            there.then(|| format!("{}/wiki/{id}", reg.site.repo))
+        }
+        _ => None,
+    }
+}
+
+/// The benchmarks of the workspace (`crates/*/benches/*.rs`) against `gf_bench::METHODS`, both ways.
+fn benches(root: &Path) -> Vec<String> {
+    let mut there = BTreeSet::new();
+    let list = |dir: &Path| std::fs::read_dir(dir).into_iter().flatten().flatten();
+    for krate in list(&root.join("crates")) {
+        for f in list(&krate.path().join("benches")) {
+            let name = f.file_name().to_string_lossy().into_owned();
+            if let Some(id) = name.strip_suffix(".rs") {
+                there.insert(format!(
+                    "crates/{}/benches/{id}.rs",
+                    krate.file_name().to_string_lossy()
+                ));
+            }
+        }
+    }
+    let known = METHODS.map(|m| format!("crates/{}/benches/{}.rs", m.package, m.id));
+    let known = BTreeSet::from(known);
+    let unlisted = there.difference(&known);
+    let gone = known.difference(&there);
+    unlisted
+        .map(|f| format!("{f}: a benchmark gf_bench::METHODS does not have, so no page shows it"))
+        .chain(gone.map(|f| format!("{f}: gf_bench::METHODS has it and the workspace does not")))
+        .collect()
 }
 
 /// The sources of a chapter in the order it first cites them.
@@ -536,6 +613,24 @@ mod tests {
         assert!(limits.contains("sections of the two"), "{limits}");
         let none = refused("docs-none", &|d| std::fs::remove_dir_all(d).unwrap());
         assert!(none.starts_with(DIR), "{none}");
+    }
+
+    #[test]
+    fn a_benchmark_the_page_does_not_know_is_refused() {
+        assert_eq!(benches(&root()), [""; 0]);
+        let root = broken("docs-benches", "crates");
+        let dir = root.join("crates/gf-wasm/benches");
+        std::fs::rename(dir.join("operations.rs"), dir.join("new.rs")).unwrap();
+        let said = load(&root).err().unwrap();
+        std::fs::remove_dir_all(root).unwrap();
+        assert!(
+            said.contains("gf-wasm/benches/new.rs: a benchmark"),
+            "{said}"
+        );
+        assert!(
+            said.contains("operations.rs: gf_bench::METHODS has it"),
+            "{said}"
+        );
     }
 
     #[test]

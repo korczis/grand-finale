@@ -3,8 +3,9 @@
 //!
 //! A report belongs to the commit the site is built from, to files that were those of the commit, and
 //! to the last hours (`bench_max_age_hours` of registry/documentation.toml); it measures all there is
-//! to measure and states the budgets of `gf_bench::METHODS`. Anything else is refused, so the build
-//! stops. No report is no error: the file the page reads is taken away and the page says so.
+//! to measure and states the budgets of `gf_bench::METHODS`. Anything else is refused: none of its
+//! figures reaches the page, which gives the reason instead. Neither a refused report nor a missing
+//! one stops the build, because the rest of the site does not depend on it.
 
 use super::{Registry, LANGS};
 use crate::table::{Cell, Kind as Column, Table};
@@ -13,6 +14,7 @@ use gf_bench::{Method, Report, Row, METHODS, OPERATIONS as ENGINE, SCHEMA};
 use gf_connect::generated::MODULES;
 use gf_model::time::{parse_instant, HOUR, MINUTE};
 use gf_wasm::OPERATIONS;
+use serde::Serialize;
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -31,48 +33,39 @@ fn expected(m: &Method) -> Vec<&'static str> {
     }
 }
 
-/// What is wrong with a report of `m` for a site built from `commit` at `now`.
-fn problems(r: &Report, m: &Method, commit: &str, now: i64, max_hours: usize) -> Vec<String> {
+/// Why a report is refused: the words `bench_refused_<why>` of registry/site.toml, and what was found.
+#[derive(Debug, PartialEq, Serialize)]
+struct Refusal {
+    why: &'static str,
+    found: String,
+}
+
+/// Why a report of `m` is refused for a site built from `commit` at `now`; empty when it is not.
+fn refusals(r: &Report, m: &Method, commit: &str, now: i64, max_hours: usize) -> Vec<Refusal> {
     let mut out = Vec::new();
-    let mut refuse = |wrong: bool, why: String| {
+    let mut refuse = |wrong: bool, why: &'static str, found: String| {
         if wrong {
-            out.push(why);
+            out.push(Refusal { why, found });
         }
     };
-    refuse(r.schema != SCHEMA, format!("its schema is '{}'", r.schema));
-    refuse(r.id != m.id, format!("it is the report of '{}'", r.id));
-    let other = format!("it measured another commit, {}", r.commit);
-    refuse(r.commit != commit, other);
-    refuse(
-        !r.clean,
-        "it measured files changed after the commit".into(),
-    );
-    refuse(
-        r.target != "native",
-        format!("its target is '{}'", r.target),
-    );
-    let runs = format!("it took {} samples, not {}", r.runs, m.runs);
-    refuse(r.runs != m.runs, runs);
-    match parse_instant(&r.measured_at) {
-        Ok(at) => {
-            let old = format!("it is older than {max_hours} h, from {}", r.measured_at);
-            refuse(now - at > max_hours as i64 * HOUR, old);
-            let ahead = format!("it comes from the future, {}", r.measured_at);
-            refuse(at - now > 5 * MINUTE, ahead);
-        }
-        Err(e) => refuse(true, format!("measured_at: {e}")),
-    }
+    refuse(r.schema != SCHEMA, "schema", r.schema.clone());
+    refuse(r.id != m.id, "id", r.id.clone());
+    refuse(r.commit != commit, "commit", r.commit.clone());
+    refuse(!r.clean, "changed", String::new());
+    refuse(r.target != "native", "target", r.target.clone());
+    refuse(r.runs != m.runs, "runs", r.runs.to_string());
+    let age = parse_instant(&r.measured_at).map(|at| now - at);
+    let fresh = -5 * MINUTE..=max_hours as i64 * HOUR;
+    let fresh = age.is_ok_and(|age| fresh.contains(&age));
+    refuse(!fresh, "time", r.measured_at.clone());
     let names: Vec<&str> = r.rows.iter().map(|x| x.name.as_str()).collect();
-    refuse(
-        names != expected(m),
-        "it does not measure each thing once".into(),
-    );
+    refuse(names != expected(m), "rows", names.len().to_string());
     for x in &r.rows {
         let own = (x.class.as_str(), x.budget_ms);
-        let budget = format!("{}: no such budget, {} {} ms", x.name, x.class, x.budget_ms);
-        refuse(!m.budgets.contains(&own), budget);
-        let spread = format!("{}: its times are no spread", x.name);
-        refuse(!x.spread.ordered() || x.inputs == 0, spread);
+        let budget = format!("{}: {} {} ms", x.name, x.class, x.budget_ms);
+        refuse(!m.budgets.contains(&own), "budget", budget);
+        let spread = x.spread.ordered() && x.inputs > 0;
+        refuse(!spread, "spread", x.name.clone());
     }
     out
 }
@@ -138,40 +131,42 @@ fn name(reg: &Registry, x: &Row, lang: &str) -> Cell {
     }
 }
 
-/// The reports found in `dir`, each judged; the text of the page's data file, or none.
-fn data(
-    reg: &Registry,
-    dir: &Path,
-    commit: &str,
-    now: i64,
-) -> Result<(Vec<&'static str>, Option<String>), String> {
-    let (mut found, mut wrong, mut benches) = (Vec::new(), Vec::new(), Map::new());
+/// The reports found in `dir`: what each came to, and the text of the page's data file, if any.
+fn data(reg: &Registry, dir: &Path, commit: &str, now: i64) -> (Vec<String>, Option<String>) {
+    let (mut said, mut benches) = (Vec::new(), Map::new());
     for m in METHODS {
-        let file = dir.join(format!("{}.json", m.id));
-        let Ok(text) = std::fs::read_to_string(&file) else {
+        let Ok(text) = std::fs::read_to_string(dir.join(format!("{}.json", m.id))) else {
             continue;
         };
-        let at = file.display();
-        let r: Report = serde_json::from_str(&text).map_err(|e| format!("{at}: {e}"))?;
-        let said = problems(&r, m, commit, now, reg.docs.bench_max_age_hours);
-        wrong.extend(said.iter().map(|p| format!("{at}: {p}")));
-        found.push(m.id);
-        if said.is_empty() {
-            let tables: Map<String, Value> = LANGS
-                .iter()
-                .map(|l| (l.to_string(), table(reg, &r, l)))
-                .collect();
-            let of = json!({"measured_at": r.measured_at, "runs": r.runs, "target": r.target,
-                "standing": "diagnostic", "machine": r.machine, "tables": tables, "rows": r.rows});
-            benches.insert(m.id.into(), of);
-        }
-    }
-    if !wrong.is_empty() {
-        return Err(format!("benchmarks:\n  {}", wrong.join("\n  ")));
+        let read = serde_json::from_str::<Report>(&text).map_err(|e| Refusal {
+            why: "unreadable",
+            found: e.to_string(),
+        });
+        let refused = match &read {
+            Ok(r) => refusals(r, m, commit, now, reg.docs.bench_max_age_hours),
+            Err(_) => Vec::new(),
+        };
+        let of = match read {
+            Ok(r) if refused.is_empty() => {
+                said.push(format!("{} accepted", m.id));
+                let tables = LANGS.map(|l| (l.to_string(), table(reg, &r, l)));
+                json!({"measured_at": r.measured_at, "runs": r.runs, "target": r.target,
+                    "standing": "diagnostic", "machine": r.machine, "rows": r.rows,
+                    "tables": Map::from_iter(tables)})
+            }
+            read => {
+                let refused: Vec<Refusal> = refused.into_iter().chain(read.err()).collect();
+                let why = refused.iter().map(|r| format!("{} {}", r.why, r.found));
+                let why: Vec<String> = why.collect();
+                said.push(format!("{} REFUSED ({})", m.id, why.join("; ")));
+                json!({"standing": "refused", "refused": refused})
+            }
+        };
+        benches.insert(m.id.into(), of);
     }
     let all = json!({"schema": "grand-finale.benchmarks/v1", "commit": commit, "benches": benches});
-    let text = (!found.is_empty()).then(|| json_pretty(&all));
-    Ok((found, text))
+    let text = (!said.is_empty()).then(|| json_pretty(&all));
+    (said, text)
 }
 
 /// Puts the data file in its place, or takes an older one away.
@@ -188,12 +183,12 @@ pub fn run(root: &Path, commit: &str) -> Result<String, String> {
     let now = SystemTime::now().duration_since(UNIX_EPOCH);
     let now = now.expect("a clock after 1970").as_secs() as i64;
     let reg = Registry::load(root)?;
-    let (found, text) = data(&reg, &root.join(dir), commit, now)?;
+    let (said, text) = data(&reg, &root.join(dir), commit, now);
     place(&root.join(DATA), text).map_err(|e| format!("{DATA}: {e}"))?;
-    Ok(if found.is_empty() {
+    Ok(if said.is_empty() {
         "benchmarks: no report, and the page says so".into()
     } else {
-        format!("benchmarks: the reports of {}", found.join(" and "))
+        format!("benchmarks: {}", said.join(", "))
     })
 }
 
@@ -253,40 +248,49 @@ mod tests {
     #[test]
     fn a_report_of_this_commit_is_accepted_and_every_other_refused() {
         for m in METHODS {
-            assert_eq!(problems(&report(m), m, COMMIT, now(), 24), [""; 0]);
+            assert_eq!(refusals(&report(m), m, COMMIT, now(), 24), []);
         }
         let said = |change: &dyn Fn(&mut Report)| {
             let mut r = report(&ENGINE);
             change(&mut r);
-            problems(&r, &ENGINE, COMMIT, now(), 24).join("; ")
+            let all = refusals(&r, &ENGINE, COMMIT, now(), 24);
+            assert_eq!(all.len(), 1, "{all:?}");
+            format!("{} {}", all[0].why, all[0].found)
         };
+        let names = expected(&ENGINE);
+        let less = format!("rows {}", names.len() - 1);
+        let first = names[0];
+        let class = report(&ENGINE).rows[0].class.clone();
         let cases: [(&dyn Fn(&mut Report), &str); 14] = [
-            (&|r| r.schema = "x".into(), "its schema is 'x'"),
-            (&|r| r.id = "rules".into(), "the report of 'rules'"),
-            (&|r| r.commit = "f".into(), "another commit, f"),
-            (&|r| r.clean = false, "changed after the commit"),
-            (&|r| r.target = "wasm".into(), "its target is 'wasm'"),
-            (&|r| r.runs = 1, "it took 1 samples, not 31"),
+            (&|r| r.schema = "x".into(), "schema x"),
+            (&|r| r.id = "rules".into(), "id rules"),
+            (&|r| r.commit = "f".into(), "commit f"),
+            (&|r| r.clean = false, "changed "),
+            (&|r| r.target = "wasm".into(), "target wasm"),
+            (&|r| r.runs = 1, "runs 1"),
             (
                 &|r| r.measured_at = "2027-01-03T11:59:59Z".into(),
-                "older than 24 h",
+                "time 2027-01-03T11:59:59Z",
             ),
             (
                 &|r| r.measured_at = "2027-01-04T12:06:00Z".into(),
-                "from the future",
+                "time 2027-01-04T12:06:00Z",
             ),
-            (&|r| r.measured_at = "yesterday".into(), "measured_at: "),
-            (&|r| drop(r.rows.pop()), "each thing once"),
+            (&|r| r.measured_at = "yesterday".into(), "time yesterday"),
+            (&|r| drop(r.rows.pop()), &less),
             (
                 &|r| r.rows[0].budget_ms = 400,
-                "no such budget, read 400 ms",
+                &format!("budget {first}: {class} 400 ms"),
             ),
-            (&|r| r.rows[0].class = "sign".into(), "no such budget, sign"),
-            (&|r| r.rows[0].spread.max_ns = 0, "are no spread"),
-            (&|r| r.rows[0].inputs = 0, "are no spread"),
+            (
+                &|r| r.rows[0].class = "sign".into(),
+                &format!("budget {first}: sign 4 ms"),
+            ),
+            (&|r| r.rows[0].spread.max_ns = 0, &format!("spread {first}")),
+            (&|r| r.rows[0].inputs = 0, &format!("spread {first}")),
         ];
         for (change, why) in cases {
-            assert!(said(change).contains(why), "{why}: {}", said(change));
+            assert_eq!(said(change), why);
         }
     }
 
@@ -296,10 +300,10 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("gf-benchmarks-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let made = || data(&reg, &dir, COMMIT, now());
-        assert_eq!(made().unwrap(), (vec![], None));
+        assert_eq!(made(), (vec![], None));
         report(&gf_bench::RULES).write(&dir).unwrap();
-        let (found, text) = made().unwrap();
-        assert_eq!(found, ["rules"], "one of the two is enough");
+        let (found, text) = made();
+        assert_eq!(found, ["rules accepted"], "one of the two is enough");
         let v: Value = serde_json::from_str(&text.clone().unwrap()).unwrap();
         assert!(v["benches"]["operations"].is_null());
         let rules = &v["benches"]["rules"];
@@ -322,14 +326,21 @@ mod tests {
             assert_eq!(cells[7]["text"], share);
         }
         report(&ENGINE).write(&dir).unwrap();
-        assert_eq!(made().unwrap().0, ["operations", "rules"]);
-        let e = data(&reg, &dir, "other", now()).unwrap_err();
-        assert!(
-            e.contains("operations.json: it measured another commit"),
-            "{e}"
-        );
+        assert_eq!(made().0, ["operations accepted", "rules accepted"]);
+        let (other, _) = data(&reg, &dir, "other", now());
+        assert!(other[0].contains(&format!("operations REFUSED (commit {COMMIT})")));
+        // One refused report takes nothing from the other, and none of its figures is published.
         std::fs::write(dir.join("rules.json"), "{}").unwrap();
-        assert!(made().unwrap_err().contains("rules.json: missing field"));
+        let (said, one) = made();
+        assert!(
+            said[1].starts_with("rules REFUSED (unreadable missing field"),
+            "{said:?}"
+        );
+        let v: Value = serde_json::from_str(&one.unwrap()).unwrap();
+        assert_eq!(v["benches"]["operations"]["standing"], "diagnostic");
+        let rules = &v["benches"]["rules"];
+        assert_eq!(rules["refused"][0]["why"], "unreadable");
+        assert!(rules["rows"].is_null() && rules["tables"].is_null());
 
         let file = dir.join("page.json");
         place(&file, None).unwrap();
@@ -341,6 +352,28 @@ mod tests {
     }
 
     #[test]
+    fn every_refusal_has_its_words_in_both_languages() {
+        let reg = Registry::load(&root()).unwrap();
+        let whys = [
+            "schema",
+            "id",
+            "commit",
+            "changed",
+            "target",
+            "runs",
+            "time",
+            "rows",
+            "budget",
+            "spread",
+            "unreadable",
+        ];
+        for (why, lang) in whys.iter().flat_map(|w| LANGS.map(|l| (w, l))) {
+            let words = reg.ui(lang, &format!("bench_refused_{why}"));
+            assert!(!words.starts_with("[["), "{lang} {why}");
+        }
+    }
+
+    #[test]
     fn the_command_says_what_it_found() {
         let root = crate::util::broken("benchmarks-run", "site");
         let target = root.join("target");
@@ -349,12 +382,12 @@ mod tests {
         let mut r = report(&ENGINE);
         let old = r.clone().write(&target.join("bench"));
         assert!(old.is_ok());
-        assert!(run(&root, COMMIT).unwrap_err().contains("older than"));
+        assert!(run(&root, COMMIT).unwrap().contains("REFUSED (time "));
         r.measured_at = gf_bench::Report::new(&ENGINE, vec![], &self::root())
             .unwrap()
             .measured_at;
         r.write(&target.join("bench")).unwrap();
-        assert!(run(&root, COMMIT).unwrap().ends_with("of operations"));
+        assert!(run(&root, COMMIT).unwrap().ends_with("operations accepted"));
         assert!(root.join(DATA).exists());
         std::fs::remove_dir_all(root).unwrap();
     }

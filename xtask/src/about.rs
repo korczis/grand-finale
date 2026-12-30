@@ -267,7 +267,7 @@ impl Facts {
         let answered = threats.iter().filter(|t| t["operational"] == true).count();
         let situations = cases::played(ctx, REFERENCE).len();
         let reg = ctx.reg;
-        let counts = BTreeMap::from([
+        let mut counts = BTreeMap::from([
             ("invariants", invariants.len()),
             ("invariants_gap", gaps),
             ("threats", threats.len()),
@@ -280,12 +280,8 @@ impl Facts {
             ("max_nodes", gf_model::validate::MAX_NODES),
             ("max_edges", gf_model::validate::MAX_EDGES),
             ("max_cycles", gf_engine::eval::MAX_CYCLES as usize),
-            (
-                "health_settle_hours",
-                (gf_model::time::HEALTH_SETTLE / gf_model::time::HOUR) as usize,
-            ),
-            ("bench_max_age_hours", reg.docs.bench_max_age_hours),
         ]);
+        counts.extend(super::docs::counts(reg));
         Ok(Facts {
             counts,
             invariants,
@@ -349,6 +345,9 @@ impl<'a, 'b> Writer<'a, 'b> {
         let file = self.file;
         let unknown = || format!("{file}: unknown token {{{{{token}}}}}");
         let (kind, arg) = token.split_once(':').ok_or_else(unknown)?;
+        if let Some(said) = super::docs::token(self.ctx.reg, kind, arg, form, self.lang) {
+            return Ok(said);
+        }
         match kind {
             "n" => {
                 let n = self.facts.counts.get(arg).ok_or_else(unknown)?;
@@ -370,13 +369,6 @@ impl<'a, 'b> Writer<'a, 'b> {
                 } else {
                     mark
                 });
-            }
-            "status" if ["proposed", "simulated", "implemented"].contains(&arg) => {
-                return Ok(status_label(self.ctx.reg, self.lang, arg));
-            }
-            "commands" if arg == "benches" => {
-                let all = gf_bench::METHODS.map(|m| m.command());
-                return Ok(all.join("\n"));
             }
             _ => {}
         }
@@ -421,15 +413,7 @@ impl<'a, 'b> Writer<'a, 'b> {
                 let view = if p.is_dir() { "tree" } else { "blob" };
                 Some(format!("{}/{view}/main/{id}", reg.site.repo))
             }
-            "chapter" => {
-                let c = reg.docs.chapters.iter().find(|c| c.id() == id);
-                c.map(|c| format!("@/{}", content_of(Kind::Chapter, &c.path(lang), lang)))
-            }
-            "wiki" => {
-                let there = self.ctx.exists(&format!("docs/wiki/{id}.md"));
-                there.then(|| format!("{}/wiki/{id}", reg.site.repo))
-            }
-            _ => None,
+            _ => super::docs::target(self.ctx, kind, id, lang),
         })
     }
 
@@ -477,18 +461,6 @@ impl<'a, 'b> Writer<'a, 'b> {
                     ]
                 });
                 let head = ["tab_when", "tab_step", "tab_event", "tab_rule", "tab_gate"].map(ui);
-                table(&head, rows.collect())
-            }
-            "benches" => {
-                let rows = gf_bench::METHODS.iter().map(|m| {
-                    let budgets = m.budgets.iter().map(|(c, ms)| format!("`{c}` {ms} ms"));
-                    vec![
-                        ui(&format!("bench_{}", m.id)),
-                        m.runs.to_string(),
-                        budgets.collect::<Vec<_>>().join(", "),
-                    ]
-                });
-                let head = ["tab_bench", "tab_samples", "tab_budget"].map(ui);
                 table(&head, rows.collect())
             }
             "invariants" => {
@@ -611,14 +583,9 @@ fn section(id: &str) -> Option<Kind> {
     })
 }
 
-fn page_link(kind: Kind, lang: &str, slug: Option<&str>) -> String {
-    format!("@/{}", content_of(kind, &route(kind, lang, slug), lang))
-}
-
-/// The content file of a route, as a `@/` link names it.
-fn content_of(kind: Kind, path: &str, lang: &str) -> String {
-    let file = content_file(kind, path, lang);
-    file.trim_start_matches("site/content/").into()
+pub(super) fn page_link(kind: Kind, lang: &str, slug: Option<&str>) -> String {
+    let file = content_file(kind, &route(kind, lang, slug), lang);
+    format!("@/{}", file.trim_start_matches("site/content/"))
 }
 
 /// A situation chosen on the how-it-works page. Zola's `@/` links carry no query, so this one is
@@ -631,7 +598,7 @@ fn case_url(reg: &Registry, lang: &str, id: &str) -> String {
     format!("{root}/{}?case={id}", route(Kind::How, lang, None))
 }
 
-fn table(head: &[String], rows: Vec<Vec<String>>) -> String {
+pub(super) fn table(head: &[String], rows: Vec<Vec<String>>) -> String {
     let line = |cells: &[String]| {
         let cells: Vec<String> = cells.iter().map(|c| c.replace('|', "\\|")).collect();
         format!("| {} |\n", cells.join(" | "))

@@ -14,7 +14,7 @@
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
 //! - `benchmarks <commit>`: the reports a bench run wrote on that commit, for the page that shows them;
-//!   a report of another commit, an old one or a wrong one is refused, and none is said to be missing.
+//!   a report of another commit, an old one or a wrong one is refused, and the page says why.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
 //!   nothing; `gen` refuses the same.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into

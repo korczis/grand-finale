@@ -32,7 +32,7 @@ Operace `evaluate` je ta funkce, která rozhoduje cyklus; co dělá, popisuje {{
 
 ## Naměřené hodnoty {#figures}
 
-Hodnoty pocházejí přesně z toho commitu, ze kterého je sestavený tento web. Zpráva z jiného commitu, ze změněných souborů nebo starší než {{n:bench_max_age_hours}} h sestavení zastaví. Když zpráva chybí, stránka to řekne a zbytek webu vyjde.
+Hodnoty pocházejí přesně z toho commitu, ze kterého je sestavený tento web. Zpráva z jiného commitu, ze změněných souborů nebo starší než {{n:bench_max_age_hours}} h se odmítne: její čísla tu nebudou a stránka napíše proč. Napíše i to, že zpráva chybí. Zbytek webu vyjde v obou případech.
 
 <!-- results -->
 

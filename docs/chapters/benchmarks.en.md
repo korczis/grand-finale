@@ -32,7 +32,7 @@ The operation `evaluate` is the function that decides a cycle; {{chapter:cycle-e
 
 ## Figures {#figures}
 
-These figures were measured on the very commit this site was built from. A report of another commit, of changed files or older than {{n:bench_max_age_hours}} h stops the build. Without a report the page says so, and the rest of the site is published.
+These figures were measured on the very commit this site was built from. A report of another commit, of changed files or older than {{n:bench_max_age_hours}} h is refused: its figures are not shown, and the page gives the reason. The page also says when there is no report. Neither stops the rest of the site.
 
 <!-- results -->
 

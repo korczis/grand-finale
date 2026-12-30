@@ -1,10 +1,19 @@
-{#- The figures of the benchmarks (docs/chapters/benchmarks.*.md): for each, its table from the report cargo xtask benchmarks accepted for this very commit, with the commit, the date, the machine and the samples, or the word that there is none. -#}
+{#- The figures of the benchmarks (docs/chapters/benchmarks.*.md): for each, its table from the report cargo xtask benchmarks accepted for this very commit, with the commit, the date, the machine and the samples, the reason why its report was refused, or the word that there is none. -#}
 {%- set data = load_data(path="static/data/benchmarks.json", required=false) %}
 {%- for b in ex.benches %}
 <section class="gf-section" aria-labelledby="bench-{{ b.id }}" data-bench-of="{{ b.id }}">
   <h3 id="bench-{{ b.id }}" class="gf-h2-box mb-3">{{ b.name }}</h3>
-  {%- if data and data.benches[b.id] is defined %}
-  {%- set r = data.benches[b.id] %}
+  {%- set r = false %}{% if data and data.benches[b.id] is defined %}{% set r = data.benches[b.id] %}{% endif %}
+  {%- if r and r.standing == "refused" %}
+  <div class="gf-card border-warning-subtle bg-warning-soft text-base text-fg-warning" role="note" data-bench-refused>
+    <p>{{ trans(key="bench_refused", lang=lang) }}</p>
+    <ul class="mt-2 list-disc ps-5">
+      {%- for x in r.refused %}
+      <li data-why="{{ x.why }}">{{ trans(key="bench_refused_" ~ x.why, lang=lang) }}{% if x.found %} (<code class="break-all">{{ x.found }}</code>){% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- elif r %}
   <p class="gf-card mb-4 border-warning-subtle bg-warning-soft text-base text-fg-warning" role="note" data-bench-standing="{{ r.standing }}">{{ trans(key="bench_diagnostic", lang=lang) }}</p>
   <dl class="mb-4 grid gap-x-6 gap-y-2 text-base text-body sm:grid-cols-2">
     <div><dt class="font-medium text-heading">{{ trans(key="bench_commit", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center font-mono text-fg-brand hover:underline" href="{{ config.extra.repo_url }}/commit/{{ data.commit }}" data-bench-commit="{{ data.commit }}">{{ data.commit | truncate(length=7, end='') }}</a></dd></div>
