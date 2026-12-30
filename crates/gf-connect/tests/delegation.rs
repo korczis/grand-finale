@@ -155,9 +155,9 @@ fn each_connector_executes_its_effect_in_the_simulator() {
         ),
         (
             "password-manager-emergency-access",
-            grant(Access::Admin),
+            grant(Access::Read),
             "PUT",
-            json!({"type": "takeover"}),
+            json!({"type": "view"}),
             &[EDITOR, LAWYER],
         ),
         (
@@ -207,11 +207,6 @@ fn every_access_level_is_asked_for_in_the_providers_words() {
             ["pull", "push", "admin"],
         ),
         ("ssh-key-handover", "access", ["read", "write", "admin"]),
-        (
-            "password-manager-emergency-access",
-            "type",
-            ["view", "takeover", "takeover"],
-        ),
         (
             "api-token-handover",
             "scopes",
@@ -268,6 +263,28 @@ fn none_runs_on_a_host_or_claims_to_be_operational() {
     }
 }
 
+/// A password manager gives a contact a look at the vault or the whole of it. Taking it over shuts
+/// its owner out, and no access a plan can grant means that, so writing and administering are refused
+/// and never turned into it.
+#[test]
+fn a_password_manager_gives_reading_and_never_a_takeover() {
+    let id = "password-manager-emergency-access";
+    for access in [Access::Write, Access::Admin] {
+        let r = authorized(&grant(access));
+        let mut e = Emulator::default();
+        let b = binding(&r, id, "repo.archive");
+        let err = execute(&r, &b, Runtime::Simulator, &mut e).unwrap_err();
+        assert_eq!(err.code(), "denied", "{access:?}");
+        assert!(err.to_string().contains("grants reading only"), "{err}");
+        assert!(e.received.is_empty(), "{access:?}");
+    }
+    let r = authorized(&grant(Access::Read));
+    let mut e = Emulator::default();
+    let b = binding(&r, id, "repo.archive");
+    execute(&r, &b, Runtime::Simulator, &mut e).unwrap();
+    assert_eq!(body(&e, 0)["type"], "view");
+}
+
 #[test]
 fn an_effect_on_another_resource_is_refused_before_anything_is_sent() {
     let r = authorized(&grant(Access::Admin));
@@ -294,6 +311,18 @@ fn an_effect_on_another_resource_is_refused_before_anything_is_sent() {
         err.to_string().contains("settings.resource is required"),
         "{err}"
     );
+    let codes = |b: &Binding| -> Vec<&'static str> {
+        let d = find("collaborator-access").unwrap().descriptor();
+        b.problems(d, &r.plan, &gf_model::validate::plan_digest(&r.plan))
+            .iter()
+            .map(|p| p.code)
+            .collect()
+    };
+    assert_eq!(codes(&b), ["required"], "one gap is said once");
+    // One given empty is refused too: it would match no effect.
+    b.settings.insert("resource".into(), String::new());
+    assert_eq!(codes(&b), ["resource_name"]);
+    execute(&r, &b, Runtime::Simulator, &mut e).unwrap_err();
     assert!(e.received.is_empty());
 }
 

@@ -43,6 +43,7 @@ pub(crate) const fn publishes(
         idempotency_window,
         public: true,
         awaits: &[],
+        verified_live: None,
     }
 }
 

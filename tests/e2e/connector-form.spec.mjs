@@ -13,7 +13,7 @@ const BUILT = ALL.filter((id) => existsSync(path.join(DIR, id, 'config.toml')));
 const SHARED = toml('shared', 'config.toml');
 const UI = parse(readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8')).ui;
 const PLANS = JSON.parse(siteText('gen/form/plans.json'));
-const OPERATIONAL = new Map(JSON.parse(siteText('data/connectors.json')).connectors.map((c) => [c.id, c.contract?.operational]));
+const HOST_ACCEPTS = new Map(JSON.parse(siteText('data/connectors.json')).connectors.map((c) => [c.id, c.contract?.host_accepts]));
 
 /** A connector's settings, the shared ones filled in. */
 function settings(id) {
@@ -51,7 +51,7 @@ for (const id of BUILT) {
     await page.locator('[data-form-fill]').click();
     await state(page, 'ok');
     // One a host refuses to run is never said to be accepted by a host.
-    await expect(verdict(page)).toContainText(OPERATIONAL.get(id) ? UI.cs.cform_ok : UI.cs.cform_ok_simulator);
+    await expect(verdict(page)).toContainText(HOST_ACCEPTS.get(id) ? UI.cs.cform_ok : UI.cs.cform_ok_simulator);
     const binding = JSON.parse(await page.locator('[data-form-result]').innerText());
     expect(binding.connector).toBe(id);
     for (const [name, s] of settings(id)) {

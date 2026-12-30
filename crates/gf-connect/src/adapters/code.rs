@@ -53,6 +53,7 @@ pub(crate) const fn delegates(
         idempotency_window,
         public,
         awaits: &[Await::SignedBindings],
+        verified_live: None,
     }
 }
 
@@ -112,7 +113,7 @@ pub enum Format {
     DomainTransfer,
     /// Authorize a person's SSH key on a host, with its access.
     SshKey,
-    /// Invite an emergency contact of a password manager: view, or take over.
+    /// Give an emergency contact of a password manager access to view the vault, never to take it over.
     EmergencyAccess,
     /// Issue an API token with scopes to a person; the provider hands it to them, never to us.
     ApiToken,
@@ -153,21 +154,24 @@ fn effect<'a>(order: &'a Order) -> Result<&'a Effect, ConnectorError> {
     }
 }
 
-/// What the provider is asked for, by format and access.
-fn ask(format: Format, access: Option<Access>) -> Value {
+/// What the provider is asked for, by format and access; nothing when the provider has no such level.
+/// A password manager lets a contact view a vault or take it over. Taking over ends the owner's own
+/// access, which no level of `Access` allows, so only reading is asked for.
+fn ask(format: Format, access: Option<Access>) -> Option<Value> {
     let level = |read: &str, write: &str, admin: &str| match access {
         Some(Access::Read) => read.to_string(),
         Some(Access::Write) => write.to_string(),
         _ => admin.to_string(),
     };
-    match format {
+    Some(match format {
         Format::Visibility => json!({"visibility": "public"}),
         Format::RepositoryTransfer | Format::DomainTransfer => json!({"transfer": "ownership"}),
         Format::Collaborator => json!({"permission": level("pull", "push", "admin")}),
         Format::SshKey => json!({"access": level("read", "write", "admin")}),
-        Format::EmergencyAccess => json!({"type": level("view", "takeover", "takeover")}),
+        Format::EmergencyAccess if access == Some(Access::Read) => json!({"type": "view"}),
+        Format::EmergencyAccess => return None,
         Format::ApiToken => json!({"scopes": level("read", "read write", "admin")}),
-    }
+    })
 }
 
 impl Outbound for Delegation {
@@ -192,7 +196,12 @@ impl Outbound for Delegation {
             Effect::GrantAccess { access, .. } => Some(*access),
             _ => None,
         };
-        let mut body = ask(self.format, access);
+        let Some(mut body) = ask(self.format, access) else {
+            return Err(ConnectorError::denied(format!(
+                "{} grants reading only: more would take {resource} over from its owner",
+                d.id
+            )));
+        };
         body["plan"] = json!(plan.id);
         body["cycle"] = json!(i.cycle);
         body["effect_id"] = json!(i.effect_id);

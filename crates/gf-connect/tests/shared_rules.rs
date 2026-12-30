@@ -90,7 +90,7 @@ proptest! {
         let codes = found("collaborator-access", "fn check(c) { named(c.resource) }", binding(&[], &[], &[("resource", &name)]));
         let follows = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || "._-".contains(c);
         let accepted = name.chars().count() <= 64
-            && name.chars().next().is_none_or(|c| c.is_ascii_lowercase())
+            && name.chars().next().is_some_and(|c| c.is_ascii_lowercase())
             && name.chars().skip(1).all(follows);
         prop_assert_eq!(codes.is_empty(), accepted, "{:?}: {:?}", name, codes);
     }

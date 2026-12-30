@@ -17,10 +17,12 @@ fn the_list_holds_every_connector_with_its_state() {
         (l["built"].as_u64(), l["total"].as_u64(), all.len()),
         (Some(38), Some(60), 60)
     );
-    // The code and secrets connectors of I0302 are built and say they are not operational.
-    let waiting: Vec<&str> = all
-        .iter()
-        .filter(|c| c["operational"] == false)
+    // Only emulators have answered, so nothing built says it is operational.
+    let built = || all.iter().filter(|c| c["state"] == "built");
+    assert!(built().all(|c| c["operational"] == false), "{l}");
+    // The code and secrets connectors of I0302 are the ones a host refuses.
+    let waiting: Vec<&str> = built()
+        .filter(|c| c["host_accepts"] == false)
         .map(|c| c["id"].as_str().unwrap())
         .collect();
     assert_eq!(
@@ -133,11 +135,11 @@ fn a_binding_is_judged_as_the_gateway_would() {
     );
 }
 
-/// `operational` is derived from the descriptor, never typed per connector: a built connector
-/// without a host runtime, or one whose safety still waits for signed bindings, never reads as
-/// operational, on any surface.
+/// `operational` is derived from the descriptor, never typed per connector: it takes a host that
+/// accepts the connector and a recorded run against the real provider. A connector only an emulator
+/// has answered never reads as operational, on any surface; what a host does is said apart.
 #[test]
-fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
+fn a_connector_only_an_emulator_answered_never_reads_as_operational() {
     use gf_connect::descriptor::{Await, Descriptor, Runtime};
     use gf_connect::registry::{find, Connector, ALL};
     let Some(Connector::Built {
@@ -147,22 +149,25 @@ fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
     else {
         panic!("email-message is built");
     };
-    let probe = |runtimes: &'static [Runtime], awaits: &'static [Await]| Connector::Built {
+    let probe = |runtimes: &'static [Runtime], awaits: &'static [Await], live| Connector::Built {
         descriptor: Descriptor {
             runtimes,
             awaits,
+            verified_live: live,
             ..*email
         },
         adapter: *adapter,
     };
-    // The same connector, moved to the simulator only or made to wait: no longer operational.
+    // What a host does with it, and whether it is operational.
     let said = |c: &Connector| {
-        (
-            c.descriptor().operational(),
-            c.status()["operational"].clone(),
-        )
+        let (d, s) = (c.descriptor(), c.status());
+        assert_eq!(s["host_accepts"], json!(d.host_accepts()));
+        assert_eq!(s["operational"], json!(d.operational()));
+        (d.host_accepts(), d.operational())
     };
-    assert_eq!(said(&probe(&[Runtime::Host], &[])), (true, json!(true)));
+    let run = Some("docs/runs/email-message.md");
+    assert_eq!(said(&probe(&[Runtime::Host], &[], run)), (true, true));
+    assert_eq!(said(&probe(&[Runtime::Host], &[], None)), (true, false));
     for (runtimes, awaits) in [
         (&[Runtime::Simulator][..], &[][..]),
         (&[][..], &[][..]),
@@ -173,13 +178,13 @@ fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
         ),
     ] {
         assert_eq!(
-            said(&probe(runtimes, awaits)),
-            (false, json!(false)),
+            said(&probe(runtimes, awaits, run)),
+            (false, false),
             "{runtimes:?} {awaits:?}"
         );
     }
-    // Every built connector of the registry says whether it is operational, as a boolean, in the
-    // list, in its description and in its status; one that cannot run on a host says false.
+    // Every built connector of the registry says both, as booleans, in the list, in its description
+    // and in its status, and none has a run against its provider on record.
     let l = list();
     let entry = |id: &str| {
         l["connectors"]
@@ -192,17 +197,24 @@ fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
     };
     let email = entry("email-message");
     assert_eq!(
-        (&email["operational"], &email["awaits"]),
-        (&json!(true), &json!([]))
+        (
+            &email["host_accepts"],
+            &email["operational"],
+            &email["awaits"]
+        ),
+        (&json!(true), &json!(false), &json!([]))
     );
     for c in ALL {
         let Connector::Built { descriptor: d, .. } = c else {
             continue;
         };
         let claims = |v: &serde_json::Value| {
-            v["operational"]
-                .as_bool()
-                .unwrap_or_else(|| panic!("{}: operational is not a boolean in {v}", d.id))
+            let says = |key: &str| {
+                v[key]
+                    .as_bool()
+                    .unwrap_or_else(|| panic!("{}: {key} is not a boolean in {v}", d.id))
+            };
+            (says("host_accepts"), says("operational"))
         };
         let reads = (
             claims(&entry(d.id)),
@@ -210,6 +222,7 @@ fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
             claims(&c.status()),
         );
         let host = d.runtimes.contains(&Runtime::Host) && d.awaits.is_empty();
-        assert_eq!(reads, (host, host, host), "{}", d.id);
+        let said = (host, false);
+        assert_eq!(reads, (said, said, said), "{}", d.id);
     }
 }

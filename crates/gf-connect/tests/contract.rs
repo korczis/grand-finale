@@ -50,6 +50,7 @@ fn descriptor(direction: Direction) -> Descriptor {
         public: false,
         channels: true,
         awaits: &[],
+        verified_live: None,
     }
 }
 
@@ -471,6 +472,7 @@ static LIARS: &[Connector] = &[Connector::Built {
         public: false,
         channels: true,
         awaits: &[],
+        verified_live: None,
     },
     adapter: Adapter::In(&Liar),
 }];

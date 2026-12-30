@@ -89,6 +89,11 @@ pub struct Descriptor {
     /// only the simulator as its runtime, and is not [operational](Descriptor::operational): the
     /// gateway refuses it on a host (ADR 0018 records signed bindings as open).
     pub awaits: &'static [Await],
+    /// The record of a run against the real provider, by its path in this repository; `None` while
+    /// only an emulator has answered. Running on a host is a capability of the code and proves
+    /// nothing about a provider, so without this record nothing is
+    /// [operational](Descriptor::operational).
+    pub verified_live: Option<&'static str>,
 }
 
 /// Something a connector's safety waits for.
@@ -102,11 +107,16 @@ pub enum Await {
 }
 
 impl Descriptor {
-    /// Whether it may act on a real provider, derived and never declared: it runs on a host and
-    /// its safety waits for nothing. A connector that runs only in the simulator, or whose safety
-    /// still waits for signed bindings, is not operational.
-    pub fn operational(&self) -> bool {
+    /// Whether a plan's host accepts a binding for it: it runs on a host and its safety waits for
+    /// nothing. It says what the gateway does, not that a provider was ever reached.
+    pub fn host_accepts(&self) -> bool {
         self.runs_on(Runtime::Host) && self.awaits.is_empty()
+    }
+
+    /// Whether it is known to work with its real provider: a host accepts it and a run against the
+    /// provider is on record. A test against an emulator is not such a run.
+    pub fn operational(&self) -> bool {
+        self.host_accepts() && self.verified_live.is_some()
     }
 
     pub fn answers_to(&self, name: &str) -> bool {

@@ -466,6 +466,7 @@ mod tests {
             idempotency_window: None,
             public: false,
             awaits: &[],
+            verified_live: None,
         }
     }
 

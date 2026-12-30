@@ -72,10 +72,10 @@ fn source(name) {
     []
 }
 
-// The id a plan names a resource by. One a plan can never hold would match no effect, and the
+// The id a plan names a resource by, never empty. One a plan can never hold would match no effect, and the
 // binding would silently do nothing.
 fn named(resource) {
-    let found = resource.len() > 64;
+    let found = resource == "" || resource.len() > 64;
     for (letter, i) in resource {
         let allowed = if i == 0 {
             "abcdefghijklmnopqrstuvwxyz"

@@ -21,6 +21,7 @@ fn state(c: &Connector) -> Value {
         Connector::Built { descriptor, .. } => json!({
             "state": "built",
             "verified": "emulator",
+            "host_accepts": descriptor.host_accepts(),
             "operational": descriptor.operational(),
             "awaits": descriptor.awaits,
         }),

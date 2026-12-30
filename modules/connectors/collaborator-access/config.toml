@@ -25,3 +25,8 @@ name = "two people at one account"
 refused = ["shared_address"]
 recipients = { "rcpt.editor" = "secret:lawyer-account", "rcpt.lawyer" = "secret:lawyer-account" }
 settings = { resource = "repo.archive" }
+
+[[case]]
+name = "a resource left empty"
+refused = ["resource_name"]
+settings = { resource = "" }

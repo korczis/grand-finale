@@ -48,6 +48,7 @@ impl Connector {
         match self {
             Connector::Built { descriptor, .. } => serde_json::json!({
                 "state": "built",
+                "host_accepts": descriptor.host_accepts(),
                 "operational": descriptor.operational(),
                 "awaits": descriptor.awaits,
             }),
@@ -83,6 +84,7 @@ const fn pending(
             public: false,
             channels: false,
             awaits: &[],
+            verified_live: None,
         },
         issue,
         blocker,

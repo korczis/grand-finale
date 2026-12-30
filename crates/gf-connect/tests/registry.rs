@@ -97,7 +97,7 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
                 if d.awaits.is_empty() {
                     assert_eq!(
                         c.status(),
-                        serde_json::json!({"state": "built", "operational": true, "awaits": []}),
+                        serde_json::json!({"state": "built", "host_accepts": true, "operational": false, "awaits": []}),
                         "{}",
                         d.id
                     );
@@ -106,7 +106,7 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
                     // runs it on a host.
                     assert_eq!(
                         c.status(),
-                        serde_json::json!({"state": "built", "operational": false, "awaits": ["signed-bindings"]}),
+                        serde_json::json!({"state": "built", "host_accepts": false, "operational": false, "awaits": ["signed-bindings"]}),
                         "{}",
                         d.id
                     );

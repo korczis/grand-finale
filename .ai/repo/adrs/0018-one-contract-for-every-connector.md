@@ -141,7 +141,9 @@ these questions again, differently.
   manager's emergency access. Their safety depends on **signed bindings**, which stay open (below):
   until then the host's unsigned configuration alone says which account receives an access or an
   ownership. So each declares `awaits: [signed-bindings]`, runs only in the simulator against its
-  provider's emulator, and its status says `operational: false`; the gateway refuses it on a host.
+  provider's emulator, and its status says `host_accepts: false`; the gateway refuses it on a host.
+  `operational` is a stronger word and is false for every connector: it needs a recorded run against
+  the real provider (`verified_live`), and none exists. Emulator tests are not such a record.
   That makes 38 built and 22 not built: 20 pending and the 2 declined.
 - Every connector has one benchmark, `connector/<id>`, derived from `registry::ALL`
   (`cargo xtask bench`): a built inbound connector reads an event that is not an answer through

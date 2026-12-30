@@ -48,6 +48,7 @@ pub(crate) const fn reads(
         idempotency_window: None,
         public: false,
         awaits: &[],
+        verified_live: None,
         channels,
     }
 }

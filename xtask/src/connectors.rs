@@ -762,14 +762,16 @@ pub fn derive(
 pub fn contract(c: &Connector) -> Option<Value> {
     use gf_connect::registry::{find, Connector as C};
     match find(&c.id)? {
-        // Whether it is operational is gf_connect's derivation (a host runtime and nothing
-        // awaited), said on every built connector, true or false.
+        // Both are gf_connect's derivations, said on every built connector, true or false: whether a
+        // host accepts it (a host runtime and nothing awaited), and whether it is operational (a run
+        // against the real provider on record as well).
         C::Built { descriptor, .. } => Some(json!({
             "state": "built",
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
             "config_version": descriptor.config_version,
             "settings": descriptor.settings,
+            "host_accepts": descriptor.host_accepts(),
             "operational": descriptor.operational(),
             "awaits": descriptor.awaits,
         })),
@@ -795,10 +797,13 @@ pub fn waits_for(blocker: &str) -> Vec<String> {
 /// What a page says about the contract, in its language.
 fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
     let k = contract(c)?;
-    Some(if k["operational"] == false {
-        json!({"state": "built", "operational": false, "text": reg.ui(lang, "c_contract_built_simulator")})
-    } else if k["state"] == "built" {
-        json!({"state": "built", "operational": true, "text": reg.ui(lang, "c_contract_built")})
+    Some(if k["state"] == "built" {
+        let text = if k["host_accepts"] == true {
+            "c_contract_built"
+        } else {
+            "c_contract_built_simulator"
+        };
+        json!({"state": "built", "operational": k["operational"], "text": reg.ui(lang, text)})
     } else {
         let waits: Vec<Value> = k["waits_for"]
             .as_array()
@@ -867,7 +872,7 @@ fn form(reg: &Registry, c: &Connector, lang: &str, gh: impl Fn(&str) -> String) 
         "recipients": c.family == "release" && !d.public,
         "fill": fill_recipients(m),
         "proof": d.proof,
-        "operational": d.operational(),
+        "host_accepts": d.host_accepts(),
         "settings": settings,
         "problems": problems,
         "plans": FORM_PLANS,
@@ -2566,13 +2571,26 @@ mod tests {
             if k["state"] == "built" {
                 built += 1;
                 assert_eq!(k["verified"], "emulator");
-                // Every built one says whether it is operational, as a boolean; one that waits for
-                // signed bindings says it is not, in words too.
+                // Only emulators have answered, so none is operational; one that waits for signed
+                // bindings is not accepted by a host either, and says so in words.
                 let waits = !k["awaits"].as_array().unwrap().is_empty();
-                assert_eq!(k["operational"], json!(!waits), "{}", c.id);
-                let said = contract_text(&reg, c, "cs").unwrap();
-                assert_eq!(said["operational"], json!(!waits), "{}", c.id);
+                assert_eq!(k["operational"], json!(false), "{}", c.id);
+                assert_eq!(k["host_accepts"], json!(!waits), "{}", c.id);
                 let said = contract_text(&reg, c, "en").unwrap();
+                assert_eq!(said["operational"], json!(false), "{}", c.id);
+                // The seven were written before they were built: their pages say what they do now.
+                for lang in LANGS.iter().filter(|_| waits) {
+                    let t = c.get(lang);
+                    for old in [
+                        "jen navržený",
+                        "nemodeluje",
+                        "only proposed",
+                        "does not model",
+                    ] {
+                        let stale = [&t.not_built, &t.demo].iter().any(|s| s.contains(old));
+                        assert!(!stale, "{} ({lang}) still says '{old}'", c.id);
+                    }
+                }
                 assert_eq!(
                     said["text"].as_str().unwrap().contains("not operational"),
                     waits,
