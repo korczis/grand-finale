@@ -95,3 +95,67 @@ fn a_plan_of_another_version_is_told_where_the_rule_stands() {
     let heading = format!("## {}", section.trim_matches('\''));
     assert!(text.unwrap().lines().any(|l| l == heading), "{message}");
 }
+
+/// The plan without `field` of the object at `at`: its one finding when the plan no longer reads,
+/// and `None` when the field may be left out.
+fn without(plan: &Value, at: &str, field: &str) -> Option<(String, String)> {
+    let mut p = plan.clone();
+    p.pointer_mut(at)
+        .unwrap()
+        .as_object_mut()
+        .unwrap()
+        .remove(field);
+    let (read, report) = parse_and_validate(&p.to_string());
+    if read.is_some() {
+        return None;
+    }
+    assert!(!report.ok && report.digest.is_none() && report.errors.len() == 1);
+    assert_eq!(report.errors[0].code, "schema");
+    Some((
+        report.errors[0].path.clone(),
+        report.errors[0].message.clone(),
+    ))
+}
+
+#[test]
+fn a_missing_field_is_named_by_the_part_that_lacks_it() {
+    let (mut parts, mut top) = (0, 0);
+    for id in ["away-for-a-while", "motorcycle-ride"] {
+        let plan = plan(id);
+        for (name, value) in plan.as_object().unwrap() {
+            // A field the plan itself lacks lies in no part.
+            if let Some(found) = without(&plan, "", name) {
+                let reason = format!("missing field `{name}`");
+                assert_eq!(found, (String::new(), reason), "{id}");
+                top += 1;
+            }
+            // A field that a list entry, or a field holding an object, lacks: that part is named.
+            let at: Vec<(String, String)> = match value {
+                Value::Array(all) => (0..all.len())
+                    .map(|i| (format!("{name}[{i}]"), format!("/{name}/{i}")))
+                    .collect(),
+                Value::Object(_) => vec![(name.clone(), format!("/{name}"))],
+                _ => vec![],
+            };
+            for (part, pointer) in at {
+                let mut needed = 0;
+                for field in plan.pointer(&pointer).unwrap().as_object().unwrap().keys() {
+                    if let Some(found) = without(&plan, &pointer, field) {
+                        let reason = format!("missing field `{field}`");
+                        assert_eq!(found, (part.clone(), reason), "{id}");
+                        needed += 1;
+                    }
+                }
+                assert!(
+                    needed > 0,
+                    "{id}: {part} reads without any one of its fields"
+                );
+                parts += 1;
+            }
+        }
+    }
+    assert!(
+        parts > 40 && top > 20,
+        "only {parts} parts and {top} fields were read"
+    );
+}
