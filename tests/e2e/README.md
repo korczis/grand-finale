@@ -56,6 +56,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [portable.spec.mjs](portable.spec.mjs) | The same build works under any host and any path (I0490). |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
+| [proofs.spec.mjs](proofs.spec.mjs) | The proofs: one page per invariant of formal/invariants.toml in both languages, read here from the record itself. |
 | [prose.spec.mjs](prose.spec.mjs) | Prose is readable in both themes (I0027). |
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |
 | [relations.spec.mjs](relations.spec.mjs) | Relations derived from the registry, walked both ways: a FAQ answer links the rules and features that answer it and each of those pages links the question back; an architecture page links the rules it enforces and the other technical questions. |

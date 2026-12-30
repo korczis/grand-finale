@@ -61,6 +61,14 @@ cs.text = "Technické části a rozhodnutí za nimi."
 en.text = "The technical parts and the decisions behind them."
 
 [[kind]]
+id = "proofs"
+from = "proof"
+cs.name = "Důkazy"
+en.name = "Proofs"
+cs.text = "Co je dokázané v modelu, co prověřují testy a co zatím chybí."
+en.text = "What is proven in the model, what tests exercise and what is still missing."
+
+[[kind]]
 id = "connectors"
 from = "connector"
 cs.name = "Konektory"
