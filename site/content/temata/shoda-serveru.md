@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 28
+count = 29
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -309,9 +309,9 @@ at = "akademie/"
 title = "Akademie"
 
 [[extra.groups.items]]
-description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
-path = "akademie/duveryhodni-lide/"
-title = "Co mohou potvrdit lidé, kterým věříš"
+description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.groups]]
 at = "konektory/"
@@ -351,6 +351,11 @@ title = "Časově omezené odkazy k souborům v úložišti typu S3"
 description = "Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
 path = "konektory/predani/obsahove-adresovane-uloziste/"
 title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.groups.items]]
+description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
 
 [[extra.groups]]
 at = "lide/"

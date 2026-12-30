@@ -97,6 +97,12 @@
 <script defer src="{{ get_url(path='js/gf-trial.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- endif %}
+{%- if ex.steps is defined or ex.proof is defined or ex.run_steps is defined %}
+<script defer src="{{ get_url(path='js/gf-timeline.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if ex.kind is defined and ex.kind == "home" %}
+<script defer src="{{ get_url(path='js/gf-home.js', cachebust=true) }}"></script>
+{%- endif %}
 {%- if ex.session is defined %}
 <script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>
 {%- endif %}

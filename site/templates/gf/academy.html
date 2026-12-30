@@ -27,7 +27,7 @@
               {%- if c.right %}
               <figure class="mt-4" data-academy-proof>
                 <figcaption class="text-base text-body">{{ trans(key="academy_proof", lang=lang) }}: <span class="font-mono">{{ ex.proof.offset }}</span> <strong class="text-heading">{{ ex.proof.label }}</strong></figcaption>
-                <img src="{{ base }}{{ ex.proof.timeline }}" alt="{{ ex.proof.alt }}" width="960" height="200" loading="lazy" class="mt-3 hidden w-full rounded-base border border-default sm:block">
+                <div class="hidden sm:block">{% set tc_steps = ex.proof.steps %}{% set tc_label = ex.proof.alt %}{% include "gf/parts/timeline_chart.html" %}</div>
               </figure>
               <a href="{{ base }}{{ ex.proof.path }}" class="mt-3 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-semibold text-white hover:bg-brand-strong" data-academy-proof-link>{{ trans(key="academy_proof_open", lang=lang) }}</a>
               {%- endif %}

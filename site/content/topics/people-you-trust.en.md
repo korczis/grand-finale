@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 126
+count = 128
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -459,9 +459,19 @@ path = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.groups.items]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
+
+[[extra.groups.items]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.groups.items]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."

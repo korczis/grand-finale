@@ -273,6 +273,25 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.faq]]
+a = "No. The site has no form, collects no e-mail and runs no analytics. The simulation runs in your browser, which keeps only the theme, the state of the menu, the scenario you came from and a plan you are editing. Feedback and a pilot request go to GitHub, where everything you write is public."
+id = "data"
+q = "Does this site collect anything about me?"
+
+[[extra.faq.links]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
+
+[[extra.faq.links]]
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
+id = "visual-editor"
+path = "en/features/visual-editor/"
+status = "implemented"
+title = "Plan editor"
+
+[[extra.faq]]
 a = "That is not decided yet. Today only the simulation runs, in your browser or on your computer, free and with open code under the MIT licence. There is no hosted service and we state no price. If a hosted node ever appears, it will be one of those that have to agree and will never decide alone."
 id = "hosting"
 q = "Where will Grand Finale run and what will it cost?"
@@ -314,12 +333,12 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
+[[extra.tags]]
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
 +++

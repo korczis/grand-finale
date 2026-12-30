@@ -380,23 +380,14 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.groups.items]]
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
+[[extra.groups.items]]
 description = "Fill in a connector's settings, have them checked at once and see why the password never goes into the form."
 path = "en/academy/connect-a-service/"
 title = "Connect a service and keep the secret at home"
-
-[[extra.groups]]
-at = "en/faq/"
-title = "FAQ"
-
-[[extra.groups.items]]
-description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
-path = "en/faq/"
-title = "FAQ"
-
-[[extra.groups.items]]
-description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
-path = "en/glossary/"
-title = "Glossary"
 
 [[extra.groups]]
 at = "en/connectors/"
@@ -646,6 +637,15 @@ title = "Activity is recorded but confirms nothing"
 description = "An answer for another cycle, someone else's signature, a damaged entry or one with an impossible time is rejected, and the trace says why."
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.groups]]
+at = "en/faq/"
+title = "FAQ"
+
+[[extra.groups.items]]
+description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.groups]]
 at = "en/api/"

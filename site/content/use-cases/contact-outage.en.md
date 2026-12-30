@@ -1018,7 +1018,6 @@ released = []
 scenario = "channel-outage"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
-timeline = "gen/timeline-channel-outage.svg"
 trace_digest = "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
 worded = "paused"
 

@@ -380,23 +380,14 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.groups.items]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.groups.items]]
 description = "Vyplň nastavení konektoru, nech si ho hned zkontrolovat a zjisti, proč se heslo do formuláře nepíše."
 path = "akademie/pripoj-sluzbu/"
 title = "Připoj službu a tajemství nech doma"
-
-[[extra.groups]]
-at = "otazky/"
-title = "Otázky"
-
-[[extra.groups.items]]
-description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé, provozovatel a vztah k závěti."
-path = "otazky/"
-title = "Otázky"
-
-[[extra.groups.items]]
-description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
-path = "slovnik/"
-title = "Slovník pojmů"
 
 [[extra.groups]]
 at = "konektory/"
@@ -646,6 +637,15 @@ title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.groups]]
+at = "otazky/"
+title = "Otázky"
+
+[[extra.groups.items]]
+description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.groups]]
 at = "api/"

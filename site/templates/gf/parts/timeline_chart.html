@@ -1,0 +1,23 @@
+{#- The timeline of one run as a chart (component gfTimeline in js/gf-timeline.js, rule
+    project.timelines-are-one-component): every step of `tc_steps` on a time axis, one row per kind
+    of step in the plan, the mark's colour and shape saying what happened. Set `tc_steps` (the
+    run's steps as the generator writes them: n, at, offset, node_kind, kind, kind_label, label)
+    and `tc_label` (the figure's name). Inside a player it marks the player's step and moves it;
+    the list of the run (timeline.html) beside it carries every fact without JavaScript. -#}
+<div class="mt-4" x-data="gfTimeline({{ tc_steps | json_encode() }}, { words: 'gen/words.{{ lang }}.json', lanePrefix: 'nodename_' })" :class="full && 'fixed inset-0 z-50 flex flex-col bg-neutral-primary p-4'" @keydown.escape.window="full && toggleFull()" :role="full ? 'dialog' : 'figure'" :aria-modal="full ? 'true' : null" aria-label="{{ tc_label }}" data-timeline-chart>
+  <div class="mb-2 flex flex-wrap items-center gap-2" role="toolbar" aria-label="{{ trans(key='graph_toolbar', lang=lang) }}" x-cloak x-show="state === 'ready'">
+    <button type="button" @click="zoom(0.6)" class="inline-flex size-11 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft" aria-label="{{ trans(key='graph_zoom_in', lang=lang) }}" data-tl-in><svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" @click="zoom(1.6)" class="inline-flex size-11 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft" aria-label="{{ trans(key='graph_zoom_out', lang=lang) }}" data-tl-out><svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button type="button" @click="reset()" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base font-medium text-heading hover:bg-neutral-secondary-soft sm:text-sm" data-tl-reset><svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>{{ trans(key="timeline_whole", lang=lang) }}</button>
+    <button type="button" @click="toggleFull()" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base font-medium text-heading hover:bg-neutral-secondary-soft sm:text-sm" :aria-pressed="full" data-tl-full><svg class="size-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><span x-text="full ? '{{ trans(key='graph_exit_full', lang=lang) }}' : '{{ trans(key='graph_full', lang=lang) }}'">{{ trans(key="graph_full", lang=lang) }}</span></button>
+  </div>
+  <div class="relative" :class="full && 'min-h-0 flex-1'">
+    <div x-ref="canvas" role="img" tabindex="0" @keydown="key($event)" aria-label="{{ tc_label }}" aria-describedby="{{ tc_id | default(value='tc') }}-keys" class="h-80 w-full rounded-base border border-default bg-neutral-primary-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium" :class="full && 'h-full!'" data-tl-canvas></div>
+    <p x-cloak x-show="state === 'loading'" class="absolute inset-0 flex items-center justify-center text-base text-body">{{ trans(key="graph_loading", lang=lang) }}</p>
+    <div x-cloak x-show="state === 'error'" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-base text-fg-danger-strong" data-tl-error>
+      <p class="max-w-full break-words">{{ trans(key="graph_error", lang=lang) }}: <span x-text="error"></span></p>
+      <button type="button" @click="mount()" class="inline-flex min-h-11 items-center rounded-base border border-default-medium bg-neutral-primary px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-tl-retry>{{ trans(key="graph_retry", lang=lang) }}</button>
+    </div>
+  </div>
+  <p class="mt-2 text-sm text-body-subtle" x-show="!full" data-tl-caption>{{ tc_label }}. <span id="{{ tc_id | default(value='tc') }}-keys">{{ trans(key="timeline_keys", lang=lang) }}</span></p>
+</div>

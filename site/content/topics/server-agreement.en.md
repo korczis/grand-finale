@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 28
+count = 29
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -309,9 +309,9 @@ at = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
-description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
-path = "en/academy/trusted-people/"
-title = "What the people you trust can confirm"
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
 
 [[extra.groups]]
 at = "en/connectors/"
@@ -351,6 +351,11 @@ title = "Time-limited links to files in S3-compatible storage"
 description = "Proposed. The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 path = "en/connectors/release/content-addressed-storage/"
 title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
+[[extra.groups.items]]
+description = "Proposed. Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
 
 [[extra.groups]]
 at = "en/people/"

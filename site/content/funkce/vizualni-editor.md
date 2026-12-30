@@ -571,6 +571,10 @@ presence-row = "funkce/vizualni-editor/"
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 
+[[extra.questions]]
+path = "otazky/#data"
+title = "Sbírá tento web nějaké údaje o mně?"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
