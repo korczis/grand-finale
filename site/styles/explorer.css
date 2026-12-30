@@ -1,0 +1,37 @@
+/* Swagger UI in the site's own colours, type and sizes. scripts/site-build.mjs appends this to the
+   package's stylesheet, so it is fetched only with the explorer. The id outweighs the package's
+   selectors, and every colour is a Flowbite token, so light and dark follow the page. */
+#explorer-ui .swagger-ui,
+#explorer-ui .swagger-ui :where(*) { font-family: inherit; }
+#explorer-ui .swagger-ui *,
+#explorer-ui .swagger-ui *::placeholder { color: var(--color-heading); border-color: var(--color-default-medium); text-shadow: none; }
+#explorer-ui .swagger-ui :is(code, pre, .microlight, .opblock-summary-path, .opblock-summary-path *, .prop-type, .prop-format, textarea) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+#explorer-ui .swagger-ui :is(p, td, th, label, li, a, button, input, select, textarea, h4, h5, code, pre, .opblock-summary-description, .opblock-summary-path, .parameter__name, .parameter__type, .parameter__in, .response-col_status, .response-col_links) { font-size: var(--text-base); line-height: 1.5; }
+#explorer-ui .swagger-ui .wrapper { max-width: none; padding: 0; }
+#explorer-ui .swagger-ui svg { fill: currentColor; }
+#explorer-ui .swagger-ui a:not(.nostyle) { color: var(--color-fg-brand); text-decoration: underline; }
+#explorer-ui .swagger-ui :is(.opblock, .opblock-section-header, .opblock-body pre, .highlight-code, .highlight-code > *, .responses-inner, .model-box, .model-container, section.models, table, .scheme-container, .parameters-container, .responses-wrapper, .dialog-ux) { background: transparent; box-shadow: none; }
+#explorer-ui .swagger-ui .opblock { border: 1px solid var(--color-default); border-radius: var(--radius-base, .5rem); background: var(--color-neutral-primary); }
+#explorer-ui .swagger-ui .opblock-summary { min-height: 2.75rem; flex-wrap: wrap; gap: .25rem .5rem; padding: .5rem; border-color: var(--color-default); }
+#explorer-ui .swagger-ui .opblock-summary-control { min-height: 2.75rem; flex: 1 1 12rem; flex-wrap: wrap; min-width: 0; text-align: start; }
+#explorer-ui .swagger-ui .opblock-summary-method { min-width: 4rem; background: var(--color-brand); color: #fff; text-align: center; }
+#explorer-ui .swagger-ui .opblock-summary-path { max-width: 100%; padding: 0 .5rem; overflow-wrap: anywhere; word-break: normal; }
+#explorer-ui .swagger-ui .opblock-summary-path * { overflow-wrap: anywhere; }
+#explorer-ui .swagger-ui .opblock-summary-description { white-space: normal; text-align: start; }
+#explorer-ui .swagger-ui .opblock-tag { min-height: 2.75rem; flex-wrap: wrap; gap: .25rem .75rem; padding: .5rem 0; border-color: var(--color-default); }
+#explorer-ui .swagger-ui .opblock-tag small { flex: 1 1 12rem; padding: 0; }
+#explorer-ui .swagger-ui :is(.highlight-code, .microlight, .curl, .request-url pre, pre) { background: var(--color-neutral-secondary-medium) !important; }
+#explorer-ui .swagger-ui :is(pre, .microlight, .request-url pre) { max-width: 100%; overflow: auto; border-radius: var(--radius-base, .5rem); }
+#explorer-ui .swagger-ui .microlight :is(span, code) { background: transparent; }
+#explorer-ui .swagger-ui .microlight { padding: .75rem; white-space: pre-wrap; }
+#explorer-ui .swagger-ui :is(input, select, textarea) { min-height: 2.75rem; max-width: 100%; margin: .25rem 0; border: 1px solid var(--color-default-medium); border-radius: var(--radius-base, .5rem); background-color: var(--color-neutral-secondary-medium); box-shadow: none; }
+#explorer-ui .swagger-ui :is(.btn, .tab button, .expand-operation, .opblock-control-arrow, .copy-to-clipboard, .copy-to-clipboard button, .model-toggle, .model-box-control, .models-control, .download-contents) { min-width: 2.75rem; min-height: 2.75rem; }
+#explorer-ui .swagger-ui .btn { border: 1px solid var(--color-default-medium); border-radius: var(--radius-base, .5rem); background: var(--color-neutral-primary); box-shadow: none; }
+#explorer-ui .swagger-ui .btn.execute { background: var(--color-brand); color: #fff; }
+#explorer-ui .swagger-ui :is(.copy-to-clipboard, .download-contents) { position: static; display: inline-flex; align-items: center; justify-content: center; background: var(--color-neutral-secondary-medium); }
+#explorer-ui .swagger-ui :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+#explorer-ui .swagger-ui :is(.table-container, .responses-inner) { overflow-x: auto; padding: 1rem .5rem; }
+#explorer-ui .swagger-ui .parameter__name.required::after { color: var(--color-heading); }
+#explorer-ui .swagger-ui .opblock-tag { font-size: var(--text-lg); font-weight: 600; }
+#explorer-ui .swagger-ui .opblock-tag small { font-size: var(--text-base); font-weight: 400; }
+#explorer-ui .swagger-ui small { font-size: var(--text-sm); }

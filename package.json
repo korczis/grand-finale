@@ -20,11 +20,15 @@
     "test:algoglyph-lessons": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include=scripts/algoglyph-lessons.mjs scripts/algoglyph-lessons.test.mjs",
     "test:front-matter": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include=scripts/front-matter.mjs scripts/front-matter.test.mjs"
   },
+  "scarfSettings": {
+    "enabled": false
+  },
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@tailwindcss/cli": "4.3.5",
     "ajv": "8.20.0",
     "alpinejs": "3.17.6",
+    "axe-core": "4.14.1",
     "cytoscape": "3.35.1",
     "echarts": "6.1.0",
     "elkjs": "0.12.2",
@@ -32,6 +36,7 @@
     "flowbite-typography": "1.0.5",
     "sharp": "0.35.6",
     "smol-toml": "1.9.1",
+    "swagger-ui-dist": "5.36.0",
     "tailwindcss": "4.3.5"
   },
   "dependencies": {

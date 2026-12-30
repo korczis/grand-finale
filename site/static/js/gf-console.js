@@ -20,6 +20,23 @@ document.addEventListener('alpine:init', () => {
     },
   }));
 
+  // Swagger UI, fetched by the reader's click and not before.
+  window.Alpine.data('gfExplorer', () => ({
+    state: 'closed',
+    error: '',
+    async open() {
+      this.state = 'loading';
+      try {
+        await (await import('./gf-explorer.js')).open(this.$refs.ui, this.$root.dataset);
+        this.state = 'open';
+        this.$refs.ui.focus();
+      } catch (e) {
+        this.error = e.message;
+        this.state = 'failed';
+      }
+    },
+  }));
+
   // Under a checked plan: the same questions put to AlgoGlyph's server, when the reader asks. A new
   // result forgets the old opinion, and an answer that comes late for an old result is dropped.
   window.Alpine.data('gfOpinion', () => ({

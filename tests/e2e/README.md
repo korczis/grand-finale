@@ -28,6 +28,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [csp.spec.mjs](csp.spec.mjs) | Every page carries its own Content-Security-Policy (I0495). |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
+| [explorer.spec.mjs](explorer.spec.mjs) | Swagger UI on the API page: nothing of it is fetched before the reader's click, what the click costs stays in a budget, it reads the site's own files with GET and nothing else, under the policy every page has. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
 | [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |
 | [findings.spec.mjs](findings.spec.mjs) | A finding in the editor says where it is, what follows from it and how to repair it (I0211). |

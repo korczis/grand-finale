@@ -103,11 +103,18 @@ for (const [from, to] of [
   ['cytoscape/dist/cytoscape.min.js', 'cytoscape.min.js'],
   ['elkjs/lib/elk-api.js', 'elk-api.js'],
   ['elkjs/lib/elk-worker.min.js', 'elk-worker.min.js'],
+  // Apache-2.0: its licence and notice are served beside it.
+  ['swagger-ui-dist/swagger-ui-bundle.js', 'swagger-ui-bundle.js'],
+  ['swagger-ui-dist/LICENSE', 'swagger-ui.LICENSE.txt'],
+  ['swagger-ui-dist/NOTICE', 'swagger-ui.NOTICE.txt'],
 ]) {
   fs.copyFileSync(path.join(ROOT, 'node_modules', from), path.join(vendor, to));
 }
 
 run(path.join(ROOT, 'node_modules/.bin/tailwindcss'), ['-i', 'site/styles/app.css', '-o', 'site/static/css/app.css', '--minify']);
+// Swagger UI's own styles, then the site's over them: one file, fetched with the explorer.
+const styles = ['node_modules/swagger-ui-dist/swagger-ui.css', 'site/styles/explorer.css'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8'));
+fs.writeFileSync(path.join(SITE, 'static/css/explorer.css'), styles.join('\n').replace(/\/\*# sourceMappingURL=.*?\*\//g, ''));
 
 if (serve) {
   run('zola', ['--root', 'site', 'serve']);
