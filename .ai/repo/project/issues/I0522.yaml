@@ -1,0 +1,27 @@
+id: I0522
+milestone: M020
+title: "The connectors a reader can try stand apart from the ones that are only planned"
+slug: built-and-planned-connectors-apart
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The main catalogue shows the connectors that can be tried, and the proposed and specified ones have a place of their own as a plan. Every address that exists today still opens its page."
+why: "The owner on 2026-12-30, asked what to do with 60 connectors of which 50 are proposed or specified, chose 'Oddělit od hotových (Recommended)'. The catalogue will look smaller; that is the cost the owner accepted."
+scope:
+  - "registry/"
+  - "xtask/src/"
+  - "site/templates/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Which connector is shown where is derived from its state, never listed by hand"
+  - "Every address of a connector page before the change still answers, checked against the sitemap of the build before it"
+  - "The counts on the pages, the API and the tools agree and say which kind they count"
+  - "A browser test at 390 and 1280 px reaches both places in both languages"
+validation:
+  - "cargo test -p xtask --locked"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "production's connector list compared with the registry, with screenshots at phone and desktop width"
+created_at: 2026-12-30
+updated_at: 2026-12-30

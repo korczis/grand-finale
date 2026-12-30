@@ -66,4 +66,37 @@ Session 32742779-0e14-4568-a129-7f546a182dcf. Times are UTC.
   - A benchmark figure from a shared machine is labelled diagnostic, never a claim of speed.
   - One page for each invariant. Proven in the model and exercised in the code are two facts.
   - A claim names its evidence in the data. There is no quota of links or words.
-- Still open: what "no mock" means for the connectors, none of which delivers to a real service.
+
+## One connector delivers for real, once its safeguards exist (I0523)
+
+- When: answered at about 20:55Z, through the question dialog.
+- Question: "„Nic nesmí být mock“ a skutečné doručování: Grand Finale dnes opravdu vyhodnotí plán, ale
+  nikomu nic neodešle. Omylem odeslané dokumenty nejde vzít zpět. Jak daleko má jít?"
+- Answer: "Jeden konektor (Recommended)"
+- The option as it was shown: "Ostrý webhook na adresu, kterou ovládáš, jen při vlastním provozu, nikdy
+  z veřejného webu. Cena: nejdřív musí vzniknout pojistky (trvalá fronta, souhlas příjemce, nouzové
+  vypnutí, zkušební provoz), takže nebude hned."
+- Not chosen: "Neodesílat nic"; "Všechny konektory".
+
+## The planned connectors stand apart from the built ones (I0522)
+
+- When: in the same dialog.
+- Question: "Na webu je 60 konektorů, ale 50 z nich má stav „navržený“ nebo „popsaný“. Co s nimi, když
+  nic nemá být jen na oko?"
+- Answer: "Oddělit od hotových (Recommended)"
+- The option as it was shown: "Hlavní nabídka ukáže jen to, co jde opravdu vyzkoušet, ostatní budou
+  zvlášť jako plán. Adresy zustanou funkční. Cena: nabídka bude na pohled menší."
+- Not chosen: "Nechat a označit"; "Postavit všechny".
+
+## Every page is written as an expert text, the pages for lay readers too
+
+- When: answered at about 21:30Z, through the question dialog.
+- Question: "„Každá stránka v kvalitě odborného textu“: platí to i pro stránky pro běžné lidi na
+  ifever.dev (scénáře, konektory, pro koho to je)? Tvoje dřívější pravidlo říká, že mají zůstat
+  srozumitelné, ne akademické."
+- Answer: "Odborně úplně všude"
+- The option named its cost: hundreds of pages rewritten in two languages, and a site harder to read for
+  the people it serves.
+- Not chosen: plain language with evidence, which was recommended.
+- Consequence: it replaces the exception for product pages in point F of the quorum and in point 5 of
+  the rule project.documents-are-papers. The stream that writes the documents changes the rule.
