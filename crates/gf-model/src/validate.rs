@@ -963,6 +963,15 @@ pub fn validate(plan: &Plan) -> Report {
                         "an effect names its recipients",
                     ));
                 }
+                // Two owners are no owner: every ownership connector refuses them, so a plan that named
+                // two could be signed and never carried out.
+                if matches!(effect, Effect::TransferOwnership { .. }) && recips.len() > 1 {
+                    errors.push(issue(
+                        "many_successors",
+                        p("effect.recipients"),
+                        "ownership passes to exactly one successor",
+                    ));
+                }
                 for r in recips {
                     if plan.recipients.iter().all(|x| &x.id != r) {
                         errors.push(issue(

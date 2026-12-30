@@ -255,6 +255,27 @@ fn the_validator_refuses_a_bad_resource_purpose_or_recipient() {
         purpose: "p".into(),
     };
     assert!(bad(e).contains(&"unknown_recipient".to_string()));
+    // Ownership has exactly one next owner: two, or one named twice, are refused as such.
+    let hand_over = |to: &[&str]| {
+        bad(Effect::TransferOwnership {
+            resource: "domain.site".into(),
+            recipients: to.iter().map(|r| r.to_string()).collect(),
+            purpose: "p".into(),
+        })
+    };
+    assert_eq!(hand_over(&["rcpt.lawyer"]), Vec::<String>::new());
+    for two in [
+        ["rcpt.lawyer", "rcpt.editor"],
+        ["rcpt.lawyer", "rcpt.lawyer"],
+    ] {
+        assert_eq!(hand_over(&two), ["many_successors"], "{two:?}");
+    }
+    // An access may go to several people.
+    let mut e = grant();
+    if let Effect::GrantAccess { recipients, .. } = &mut e {
+        recipients.push("rcpt.lawyer".into());
+    }
+    assert_eq!(bad(e), Vec::<String>::new());
     // Guarded: a hold shorter than an hour is refused, as for a release.
     let mut p = with(&grant());
     for n in &mut p.nodes {
@@ -359,29 +380,53 @@ fn the_full_path_yields_one_intent_naming_its_recipients() {
 
 #[test]
 fn each_effect_is_said_and_drawn() {
-    // Each sentence is its key and the resource it names, so both can be seen in the result.
-    let words = |key: &str| match key {
-        "say_quote" => "{text}".to_string(),
-        _ => format!("{key} {{document}} {{recipients}}"),
-    };
-    for (e, word) in [
-        (grant(), "say_grant_access"),
-        (transfer(), "say_transfer_ownership"),
-        (make_public(), "say_make_public"),
-    ] {
-        let p = with(&e);
-        let said = serde_json::to_string(&describe(&p, &validate(&p), &words)).unwrap();
-        assert!(said.contains(word), "{word}: {said}");
-        let resource = e.resource().unwrap();
-        assert!(said.contains(resource), "{resource}: {said}");
-        let action = p.node("release").unwrap();
-        let drawn = sub(&action.spec, &p, &words);
-        let sub = if e.recipients().is_empty() {
-            "graph_sub_public"
-        } else {
-            "unit_recipient"
+    // The words are the ones the site, the browser and the command line read, in both languages.
+    for lang in ["cs", "en"] {
+        let file = root().join(format!("site/static/gen/words.{lang}.json"));
+        let dictionary: std::collections::BTreeMap<String, String> =
+            serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap();
+        let words = |key: &str| {
+            dictionary
+                .get(key)
+                .unwrap_or_else(|| panic!("{lang}: no words for {key}"))
+                .clone()
         };
-        assert!(drawn.contains(sub), "{sub}: {drawn}");
+        for (e, word) in [
+            (grant(), "grant_access"),
+            (transfer(), "transfer_ownership"),
+            (make_public(), "make_public"),
+        ] {
+            let p = with(&e);
+            let described = describe(&p, &validate(&p), &words);
+            let lines: Vec<&str> = described["sections"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|s| s["lines"].as_array().unwrap())
+                .map(|l| l["text"].as_str().unwrap())
+                .collect();
+            let said = lines.join("\n");
+            // The effect in its own sentence, and what follows the friends' quorum.
+            let own = words(&format!("say_{word}"));
+            let end = own.rsplit('}').next().unwrap().to_string();
+            let resource = e.resource().unwrap();
+            assert!(
+                lines
+                    .iter()
+                    .any(|l| l.contains(resource) && l.ends_with(&end)),
+                "{lang} {word}: {said}"
+            );
+            let then = words(&format!("say_then_{word}"));
+            assert!(said.contains(&then), "{lang} {then}: {said}");
+            let action = p.node("release").unwrap();
+            let drawn = sub(&action.spec, &p, &words);
+            let to = if e.recipients().is_empty() {
+                words("graph_sub_public")
+            } else {
+                words("unit_recipient").split('|').next().unwrap().into()
+            };
+            assert!(drawn.contains(&to), "{lang} {to}: {drawn}");
+        }
     }
 }
 

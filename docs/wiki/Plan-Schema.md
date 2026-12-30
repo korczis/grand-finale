@@ -134,7 +134,7 @@ lost-contact notice leaves one by `elapsed` and takes no `sos` edge. Neither tak
 `bad_reference`, `missing_reference`, `bad_confirmations`, `bad_routes`, `bad_route`, `grace_bounds`, `no_friends`,
 `not_a_friend`, `bad_contact_threshold`, `bad_threshold`, `unknown_document`, `bad_message`,
 `bad_resource`, `bad_effect_purpose`,
-`no_recipients`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
+`no_recipients`, `many_successors`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
 `dangling_edge`, `bad_outcome`, `duplicate_outcome`, `edge_into_schedule`,
 `unhandled_outcome`, `cycle`, `unsafe_path`, `unsafe_notice_path`, `class_boundary`.
 
