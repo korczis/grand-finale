@@ -103,7 +103,10 @@ expect "$dead" "" "every link between wiki pages opens a page"
 
 # The repository tree is derived: a hand edit inside its markers fails readme-index --check, and the
 # default run restores it. Run on a copy, so the checkout under test is never written.
-mkdir copy && (cd "$SRC" && git ls-files -z --cached --others --exclude-standard | xargs -0 tar -cf -) | tar -xf - -C copy
+# tar reads the names itself: xargs splits a list over 128 KiB into two archives, and the second is lost.
+listed() { (cd "$SRC" && git ls-files -z --cached --others --exclude-standard | while IFS= read -r -d '' p; do if [ -e "$p" ] || [ -L "$p" ]; then printf '%s\0' "$p"; fi; done); }
+mkdir copy && listed > listed.z && tar -C "$SRC" --null -T "$PWD/listed.z" -cf - | tar -xf - -C copy
+expect "$(find copy ! -type d | wc -l | tr -d ' ')" "$(tr -cd '\0' < listed.z | wc -c | tr -d ' ')" "the copy of the checkout holds every file"
 git -C copy init -q && git -C copy add -A && git -C copy commit -qm copy
 node copy/scripts/readme-index.mjs --check >/dev/null 2>&1; expect $? 0 "sidebar tree current in the source"
 sed -i.bak '/wiki-tree:begin/{n;d;}' copy/docs/wiki/_Sidebar.md && rm copy/docs/wiki/_Sidebar.md.bak
