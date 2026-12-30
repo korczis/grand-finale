@@ -66,7 +66,7 @@ for (const [lang, { index, of }] of Object.entries(LANGS)) {
   });
 
   test(`proofs ${lang}: found by search, listed in the sitemap and published as data`, async () => {
-    const found = json(`gen/nav/search.${lang}.json`).map((e) => e.path);
+    const found = json(`gen/nav/search.${lang}.json`).entries.map((e) => e.path);
     const listed = siteText('sitemap.xml');
     const data = json(`api/v1/${lang}/proofs/index.json`).items.map((d) => d.id);
     for (const i of ALL.map(of)) {
@@ -99,3 +99,22 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('[data-statement] pre')).toBeVisible();
   });
 });
+
+for (const width of [390, 1280]) {
+  test(`the drawing of every proof is readable at ${width} px and no name leaves its card`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width, height: 900 });
+    for (const url of ALL.map((i) => `${BASE}en/proofs/${i.slug_en}/`)) {
+      await page.goto(url);
+      const canvas = page.locator('[data-graph-canvas]');
+      await canvas.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('[data-graph-canvas]')?.__gf?.state === 'ready');
+      const seen = await page.evaluate(() => {
+        const { cy } = document.querySelector('[data-graph-canvas]').__gf;
+        return { zoom: cy.zoom(), out: cy.nodes('.node').filter((n) => n.boundingBox({ includeNodes: false, includeEdges: false }).w > n.data('w')).map((n) => n.data('text')) };
+      });
+      expect(seen.zoom, `${url}: readable`).toBeGreaterThanOrEqual(width < 500 ? 0.65 : 0.8);
+      expect(seen.out, `${url}: words inside their card`).toEqual([]);
+    }
+  });
+}

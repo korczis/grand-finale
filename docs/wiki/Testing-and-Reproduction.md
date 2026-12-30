@@ -258,7 +258,8 @@ the list of the commit a change starts from, so it only shrinks. The page of all
 - `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
-- `proofs.spec.mjs`: the page of every invariant against its row (see above).
+- `proofs.spec.mjs`: the page of every invariant against its row (see above)
+  and its drawing: readable at 390 and 1280 px, with no name wider than its card.
 - `top-links.spec.mjs`: the reference links of the top bar in both languages, from 390 to 1536 px, on
   both sides of each breakpoint and in a wide font: nothing wraps, is cut or overlaps, and each
   target is at least 44 px.

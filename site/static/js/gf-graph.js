@@ -133,7 +133,8 @@
       }),
       edges: [
         ...drawable(g).map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
-        ...rows(g, dir === 'DOWN' ? Math.max(1, Math.floor((width - 60) / (size.w + 24))) : g.nodes.length),
+        ...rows(g, dir === 'DOWN' ? perRow(size, width) : g.nodes.length),
+        ...(dir === 'DOWN' ? fans(g, perRow(size, width)) : []),
       ],
     };
   }
@@ -147,6 +148,30 @@
       ids.forEach((id, i) => ties.push({ id: `row:${id}`, sources: [ids[i - per] ?? from], targets: [id] }));
     }
     return ties;
+  }
+
+  /** How many cards of this size stand side by side in the width. */
+  const perRow = (size, width) => Math.max(1, Math.floor((width - 60) / (size.w + 24)));
+
+  /** A tie keeps its two cards under each other, so a column stays one card wide. */
+  const STRAIGHT = { 'elk.layered.priority.straightness': '20', 'elk.layered.priority.shortness': '20' };
+
+  /** Parts that only lead to one part, or only come from one, would stand in one endless row top
+   * to bottom: they stand in rows of `per` instead. Only the layout sees these ties. */
+  function fans(g, per) {
+    const wires = drawable(g).filter((e) => e.from !== e.to);
+    // A tie runs from port to port: from the middle of the card it pushed each card aside.
+    const out = (id) => { const o = g.nodes.find((n) => n.id === id).outcomes[0]; return o === undefined ? id : `${id}>${o}`; };
+    const groups = new Map();
+    for (const n of g.nodes.filter((m) => !m.after)) {
+      const into = wires.filter((e) => e.to === n.id);
+      const from = wires.filter((e) => e.from === n.id);
+      const key = !into.length && from.length === 1 ? `to:${from[0].to}`
+        : !from.length && into.length === 1 ? `from:${into[0].from}:${into[0].outcome}` : null;
+      if (key) groups.set(key, [...(groups.get(key) ?? []), n.id]);
+    }
+    return [...groups.values()].flatMap((ids) => ids.slice(per)
+      .map((id, i) => ({ id: `fan:${id}`, sources: [out(ids[i])], targets: [`${id}>in`], layoutOptions: STRAIGHT })));
   }
 
   /** The edges that have both ends. A plan being edited may wire an outcome or a step it no longer
@@ -196,7 +221,7 @@
       const c = box.get(n.id);
       els.push({
         group: 'nodes',
-        data: { ...n, text: `${n.kind_name}\n${n.sub}`, w: c.width, h: c.height, font: size.font },
+        data: { ...n, text: `${n.kind_name}\n${n.sub}`.replace(/[_-]/g, '$&\u200b'), w: c.width, h: c.height, font: size.font },
         position: centre(c),
         classes: `node kind-${n.kind}${n.status === 'simulated' ? ' simulated' : ''}`,
       });
