@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the merged commit with the new tests run in CI"
 created_at: 2026-12-19
-updated_at: 2026-12-19
+updated_at: 2026-12-20T00:27:52Z
+started_at: 2026-12-20T00:27:35Z
+started_event: sha256:6e0bc7e1cc93013220306867fdcfe814816d57c730f22889e81da7cb90deadd5
+verified_at: 2026-12-20T00:27:42Z
+verified_event: sha256:13f0f4052df84bfc7f7cbdf84c3ad23c896279bf3760436c01b31b0ccffcafcc
+completed_at: 2026-12-20T00:27:52Z
+completed_event: sha256:532da0a64ac28b828469a5fd82a8f19ffe8e305b070bc4f6169f3516848c5393
+evidence:
+  - covers: "the merged commit with the new tests run in CI"
+    type: ci
+    command: "cargo test --workspace --locked; cargo xtask gen --check (engine / rust job of Pages run 50546952421 on main e3de97d3)"
+    result: "I0232 landed on main through #143 (e3de97d3). Production serves e3de97d3 (build.json, built 2026-12-19T22:34:47Z, deployed 2026-12-20T00:04:33Z). In the job, before_its_step.rs passed 7 of 7 at 2026-12-19T23:43:22Z, fixtures.rs 4 of 4 at 23:43:39Z, and gen --check found every generated file current at 23:55:33Z. Criterion 1: an_attestation_before_the_friends_are_asked_is_named_and_counts_for_nothing. Criterion 2: an_acknowledgment_before_its_round_opens_is_named_and_counts_for_nothing. Criterion 3: traced() reads every trace at each earlier moment and in the second each entry came, and each must be the beginning of the later one; the same-second cases are an_attestation_in_the_second_the_friends_are_asked_is_read, an_acknowledgment_in_the_second_its_round_opens_is_read and an_acknowledgment_its_round_skips_in_the_second_it_opens_is_not_named_early. Criterion 4: fixtures.rs every_fixture_scenario_keeps_its_trace; #143 changed neither fixtures.rs nor fixtures/, so no trace digest of a shared example changed."
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50546952421/job/155968680181"
+    commit: e3de97d3e5e31c1d3721cf4cdcefb54dd49814e5
+    recorded_at: 2026-12-20T00:27:48Z

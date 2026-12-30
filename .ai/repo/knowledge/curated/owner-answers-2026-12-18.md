@@ -374,3 +374,31 @@ about 23:17Z, in Czech; quoted as asked.
   ověřím ho na produkci. Cena: další nasazení veřejného webu, asi 40 minut i s kontrolou."
 - Consequence: #133 (I0213) landed as ee0a62a2 at 23:18Z. #135 (I0226) lands when every check of its
   head is green. Neither answer covers #134, which the session that wrote it asks about itself.
+
+## An unreadable plan, an early answer and another version: pull requests #138, #141 and #140
+
+Asked through the question dialog in session f88c6c5f-aeaa-4d03-8ed4-1bcee673c691 on 2026-12-19 at
+about 00:10Z, in Czech; quoted as asked.
+
+- Question: "PR #138: když editor dostane soubor, který není platný plán, řekne přesně, která část je
+  špatně (třeba krok 3 nebo kanály). Rozhodování jádra nemění. Všechny kontroly jsou zelené, 379 testů
+  Rustu prošlo. Mám ho sloučit hned po #134, který jsi už schválil?"
+- Answer: "Sloučit po #134 (Recommended)"
+- What the option said: "Sloučím ho bez dalšího dotazu a ověřím na produkci. Cena: jedno další
+  nasazení, asi 50 minut."
+- Question: "PR #141 mění jádro: když odpověď dorazí dřív, než se její cyklus otevře, a pak znovu včas,
+  dnes se ta včasná zahodí jako duplikát a člověk se počítá jako zticha. Je to vzácné (hostitel s
+  opožděnými hodinami). 71 testů jádra prošlo a otisky všech 22 příkladů zůstaly stejné, celé CI
+  teprve běží. Mám ho sloučit?"
+- Answer: "Ano, po kontrole (Recommended)"
+- What the option said: "Sloučím ho, až bude celé CI zelené a změnu jádra zkontroluje jiná relace bez
+  otevřených námitek. Cena: o něco později."
+- Question: "PR #140 dopisuje pravidlo, co se stane s plánem v jiné verzi formátu (chyba na něj dosud
+  odkazovala, ale neexistovalo), a přidává test, že neplatný plán nic nenaplánuje ani při přímém
+  volání jádra. Chování nemění, jen text jedné chyby. CI běží. Mám ho sloučit, až bude zelené?"
+- Answer: "Ano, až bude zelené (Recommended)"
+- What the option said: "Sloučím ho bez dalšího dotazu po #138, jen když projdou všechny kontroly, a
+  ověřím ho na produkci."
+- Consequence: #138 (I0229) lands right after #134, #140 (I0231) after it when its checks are green,
+  #141 (I0221) when its checks are green and another session has reviewed eval.rs without an open
+  objection. #134 was approved in the dialog of the session that wrote it.

@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:54:30Z
+started_at: 2026-12-19T22:54:21Z
+started_event: sha256:3715ff4d28943e47a830d0cea64a0cf17a9ef8d1234bd6ff3d288a9bae90f35a
+verified_at: 2026-12-19T22:54:24Z
+verified_event: sha256:da5cf76f56b1743d33557b1f7de469c21f12c87a7596d88300bdbe98c12bd701
+completed_at: 2026-12-19T22:54:30Z
+completed_event: sha256:57e564a81182608c2809ecd7a0689283fb57152c621f5bddf7ef2bb35402f6e3
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/llms.spec.mjs (the served commit's tree)"
+    result: "76ee7226 (#139) is inside the served 469f21e6 (build.json, built 2026-12-19T19:49:09Z). llms.spec.mjs passed 56 of 56 against https://ifever.dev/ from this host (EU), the run ending 22:52:04Z, and in the verify job of run 50524884802 (deploy of 469f21e6). scripts/llms-full.test.mjs ran in that run's site job. llms-full.txt is written by every site build (scripts/site-build.mjs) and ignored by .gitignore, so none is committed."
+    artifact: "https://ifever.dev/llms-full.txt"
+    commit: 76ee7226ca2b8e5fc99bfa09ecd010c57726a3a5
+    recorded_at: 2026-12-19T22:54:28Z
