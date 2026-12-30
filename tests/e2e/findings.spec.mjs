@@ -175,7 +175,7 @@ async function hold(page, glob) {
   const released = new Promise((done) => { release = done; });
   await page.route(glob, async (route) => {
     await released;
-    await route.continue();
+    await route.fallback();
   });
   return release;
 }
@@ -183,7 +183,7 @@ async function hold(page, glob) {
 test('the check mark comes with the editor\'s own words, however late they arrive', async ({ page }) => {
   await page.route('**/gen/words.en.json', async (route) => {
     await new Promise((done) => setTimeout(done, 1500));
-    await route.continue();
+    await route.fallback();
   });
   await open(page);
   const t = await page.evaluate(() => window.Alpine.$data(document.getElementById('editor'))
@@ -208,5 +208,38 @@ test('a file chosen while the editor still loads its engine keeps what is said a
   await expect(page.locator('[data-issue=malformed_json]')).toBeVisible();
   await expect(page.locator('[data-editor=status]')).toContainText('muj-plan.json');
   expect(await page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan))).toBe(first);
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a Save pressed while the chosen file is still being read keeps that file\'s plan', async ({ page }) => {
+  const release = await hold(page, '**/gf_wasm.wasm');
+  await page.goto(`${BASE}en/simulate/#editor`);
+  await page.locator('#editor').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-editor=save]')).toBeVisible();
+  const kept = () => page.evaluate(() => JSON.parse(localStorage.getItem('grand-finale.editor.plan/v1') ?? 'null')?.id ?? null);
+  const plan = await page.locator('#editor').evaluate((el) => JSON.parse(JSON.stringify(window.Alpine.$data(el).plan)));
+  plan.id = 'chosen-by-the-reader';
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
+  await page.locator('[data-editor=save]').click();
+  expect(await kept(), 'nothing is saved before the file is read').toBeNull();
+  release();
+  await expect.poll(kept).toBe('chosen-by-the-reader');
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a Save pressed while a file is read that is then refused saves nothing', async ({ page }) => {
+  const release = await hold(page, '**/gf_wasm.wasm');
+  await page.goto(`${BASE}en/simulate/#editor`);
+  await page.locator('#editor').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-editor=save]')).toBeVisible();
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from('{\n "nodes": oops }') });
+  await page.locator('[data-editor=save]').click();
+  release();
+  await expect(page.locator('[data-issue=malformed_json]')).toBeVisible();
+  const kept = () => page.evaluate(() => localStorage.getItem('grand-finale.editor.plan/v1'));
+  expect(await kept()).toBeNull();
+  // The refusal is over: the next Save is the reader's word about the plan in the editor.
+  await page.locator('[data-editor=save]').click();
+  await expect.poll(kept).not.toBeNull();
   expect(page.consoleErrors).toEqual([]);
 });

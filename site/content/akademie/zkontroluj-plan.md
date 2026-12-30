@@ -148,7 +148,7 @@ why = "Pro kontrolu záloha neexistuje. Stačí jediná nebezpečná cesta a pl�
 [[extra.choices]]
 right = true
 text = "Odmítne ho a pojmenuje porušené pravidlo."
-why = "„Nevím“ není ticho. Každá cesta k předání musí projít ověřeným tichem a shodou přátel. Záznam níže ukazuje předání, ke kterému došlo právě takovou cestou."
+why = "„Nevím“ není ticho. Každá cesta k předání musí projít ověřeným tichem a shodou přátel. Záznam níže ukazuje simulované předání, ke kterému plán došel cestou, která obojím prošla."
 
 [[extra.choices]]
 right = false
@@ -291,7 +291,7 @@ Kroky plánu jsou místa a výsledky kroků jsou cesty mezi nimi. Jeden cyklus p
 
 1. **Netočí se plán v kruhu?** Kroky se musí dát seřadit tak, aby každý vedl jen dopředu.
 2. **Dá se ochrana obejít?** Každá cesta k předání musí projít ověřeným tichem a shodou přátel a nesmí použít výsledek „nevím“.
-3. **Ptá se plán dřív, než čeká?** K čekání na odpověď nesmí vést cesta, na které výzva vůbec neodešla.
+3. **Ptá se plán dřív, než čeká?** Na cestu, která vede k čekání bez odeslané výzvy, kontrola upozorní. Plán tím neodmítne, ale po takové cestě k předání nikdy nedojde.
 4. **Kdy nejdřív může k předání dojít?** Kontrola sečte nejkratší možné lhůty. Je to spodní mez, ne předpověď.
 
 ## Vyzkoušej si je

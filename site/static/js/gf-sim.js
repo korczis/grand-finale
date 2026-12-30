@@ -489,6 +489,9 @@
       // The editor's first plan and its checks, begun once the editor is seen: a file the reader
       // chooses meanwhile waits for them, or their check would clear what is said about the file.
       loaded: null,
+      // The file being read, whose promise says whether its plan was taken: a Save pressed meanwhile
+      // keeps the plan the reader chose, and nothing when the file was refused.
+      importing: null,
       // The editor offers only the scenarios written for the plan it holds: a scenario of
       // another plan would replay evidence that plan never asked for.
       fit() {
@@ -742,7 +745,8 @@
         else n.spec[f] = typeof n.spec[f] === 'number' ? Number(value) : value;
         await this.check(this.report && this.report.digest ? { node: n.id, field: f } : this.cause);
       },
-      save() {
+      async save() {
+        if (this.importing && !(await this.importing)) return;
         localStorage.setItem(KEY, JSON.stringify(this.plan));
         this.note = new Date().toISOString();
       },
@@ -784,6 +788,14 @@
         if (!file) return;
         // Otherwise the same file, repaired as told, could not be chosen again.
         ev.target.value = '';
+        this.importing = this.take(file);
+        try {
+          await this.importing;
+        } finally {
+          this.importing = null;
+        }
+      },
+      async take(file) {
         await Promise.allSettled([this.loaded]);
         this.unread = [];
         // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
@@ -803,15 +815,16 @@
             const part = line ? '' : [e.path, kind && `${kind}${step.id ? ` (${step.id})` : ''}`].filter(Boolean).join(' – ');
             this.unread = [{ ...e, text: said, where: [file.name, part].filter(Boolean).join(', '), line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
             this.errors = `${file.name}: ${said} (${e.code})`;
-            return;
+            return false;
           }
           this.remember();
           this.plan = JSON.parse(text);
         } catch (e) {
           this.errors = String(e.message || e);
-          return;
+          return false;
         }
         await this.check();
+        return true;
       },
       /** The command that replays the same plan and scenario in the CLI: the exported file under
        * its own name, the scenario as the repository holds it. */

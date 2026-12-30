@@ -149,10 +149,13 @@ jobs:
           cargo build --quiet --locked -p gf-cli
           GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e
 
+      # Kept 14 days (the action keeps it 1): the way back from a bad deploy is to run the deploy job
+      # of the last good run again, which needs its artifact (docs/wiki/Testing-and-Reproduction.md).
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site/public
+          retention-days: 14
 
   engine:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

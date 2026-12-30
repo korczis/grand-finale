@@ -148,7 +148,7 @@ why = "To the check there is no such thing as a fallback. One unsafe route is en
 [[extra.choices]]
 right = true
 text = "It refuses the plan and names the broken rule."
-why = """"Unknown" is not silence. Every route to the handover must pass verified silence and the friends' agreement. The recording below shows a handover that took exactly such a route."""
+why = """"Unknown" is not silence. Every route to the handover must pass verified silence and the friends' agreement. The recording below shows a simulated handover whose route passed both."""
 
 [[extra.choices]]
 right = false
@@ -291,7 +291,7 @@ The steps are places and their outcomes are the routes between them. One cycle w
 
 1. **Does the plan run in a circle?** The steps must have an order in which each leads only forward.
 2. **Can the protection be bypassed?** Every route to the handover must pass verified silence and the friends' agreement, and none may use the outcome "unknown".
-3. **Does the plan ask before it waits?** No route may reach the wait for an answer without the challenge having been sent.
+3. **Does the plan ask before it waits?** The check warns about a route that reaches the wait without the challenge having been sent. It does not refuse the plan, but no handover ever happens along such a route.
 4. **How soon could the handover happen?** The check adds up the shortest possible waits. That is a lower bound, not a forecast.
 
 ## Try them

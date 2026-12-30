@@ -48,7 +48,7 @@ async function useThePlan(page, lang) {
   await page.goto(BASE + PAGES[lang].editor);
   await page.locator('#editor').scrollIntoViewIfNeeded();
   await page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
-  await expect(page.locator('[data-editor=status]')).toBeVisible();
+  // Save waits for the file being read, so it is pressed at once, as a reader may.
   await page.locator('[data-editor=save]').click();
   // the editor really holds the plan: its saved copy carries the marker (a refused import would not)
   await expect.poll(() => page.evaluate((k) => localStorage.getItem(k) ?? '', KEY)).toContain(MARKER);
@@ -74,8 +74,8 @@ test('the check finds a plan a console puts into the address', async ({ page }) 
   await page.route(/\/js\/gf-console\.js(\?.*)?$/, async (route) => {
     // the build's console (live: production's), served without the line that keeps the plan out
     const text = LIVE ? await (await route.fetch()).text() : fs.readFileSync(fileFor(route.request().url()), 'utf8');
-    const body = text.replace('const { plan: _, ...shared } = this.args;', 'const shared = this.args;');
-    mutated = body.includes('const shared = this.args;');
+    const body = text.replace('.filter(([k]) => !documents.includes(k))', '');
+    mutated = body !== text;
     await route.fulfill({ status: 200, contentType: 'text/javascript', body });
   });
   const addresses = await recordAddresses(page);

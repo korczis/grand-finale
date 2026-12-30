@@ -9,6 +9,7 @@ objective: "When JSON is not a plan, the engine's finding names the part it refu
 why: "The owner's brief of 2026-12-18: an error shows its place, its consequence and its repair. I0211 gave an unreadable file a consequence and a repair; for JSON that is not a plan its place was only the file, and the engine's message said what it met but not where."
 scope:
   - "crates/gf-model/"
+  - "crates/gf-cli/"
   - "site/static/js/gf-sim.js"
   - "tests/e2e/"
 depends_on: [I0211]

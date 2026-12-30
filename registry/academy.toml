@@ -520,7 +520,7 @@ Kroky plánu jsou místa a výsledky kroků jsou cesty mezi nimi. Jeden cyklus p
 
 1. **Netočí se plán v kruhu?** Kroky se musí dát seřadit tak, aby každý vedl jen dopředu.
 2. **Dá se ochrana obejít?** Každá cesta k předání musí projít ověřeným tichem a shodou přátel a nesmí použít výsledek „nevím“.
-3. **Ptá se plán dřív, než čeká?** K čekání na odpověď nesmí vést cesta, na které výzva vůbec neodešla.
+3. **Ptá se plán dřív, než čeká?** Na cestu, která vede k čekání bez odeslané výzvy, kontrola upozorní. Plán tím neodmítne, ale po takové cestě k předání nikdy nedojde.
 4. **Kdy nejdřív může k předání dojít?** Kontrola sečte nejkratší možné lhůty. Je to spodní mez, ne předpověď.
 
 ## Vyzkoušej si je
@@ -542,7 +542,7 @@ The steps are places and their outcomes are the routes between them. One cycle w
 
 1. **Does the plan run in a circle?** The steps must have an order in which each leads only forward.
 2. **Can the protection be bypassed?** Every route to the handover must pass verified silence and the friends' agreement, and none may use the outcome "unknown".
-3. **Does the plan ask before it waits?** No route may reach the wait for an answer without the challenge having been sent.
+3. **Does the plan ask before it waits?** The check warns about a route that reaches the wait without the challenge having been sent. It does not refuse the plan, but no handover ever happens along such a route.
 4. **How soon could the handover happen?** The check adds up the shortest possible waits. That is a lower bound, not a forecast.
 
 ## Try them
@@ -570,8 +570,8 @@ en.why = "To the check there is no such thing as a fallback. One unsafe route is
 right = true
 cs.text = "Odmítne ho a pojmenuje porušené pravidlo."
 en.text = "It refuses the plan and names the broken rule."
-cs.why = "„Nevím“ není ticho. Každá cesta k předání musí projít ověřeným tichem a shodou přátel. Záznam níže ukazuje předání, ke kterému došlo právě takovou cestou."
-en.why = "\"Unknown\" is not silence. Every route to the handover must pass verified silence and the friends' agreement. The recording below shows a handover that took exactly such a route."
+cs.why = "„Nevím“ není ticho. Každá cesta k předání musí projít ověřeným tichem a shodou přátel. Záznam níže ukazuje simulované předání, ke kterému plán došel cestou, která obojím prošla."
+en.why = "\"Unknown\" is not silence. Every route to the handover must pass verified silence and the friends' agreement. The recording below shows a simulated handover whose route passed both."
 
 [[lesson.choice]]
 cs.text = "Přijme ho a zastaví se až za běhu."
