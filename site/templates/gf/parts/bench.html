@@ -1,0 +1,23 @@
+{#- The figures of the benchmarks (docs/chapters/benchmarks.*.md): for each, its table from the report cargo xtask benchmarks accepted for this very commit, with the commit, the date, the machine and the samples, or the word that there is none. -#}
+{%- set data = load_data(path="static/data/benchmarks.json", required=false) %}
+{%- for b in ex.benches %}
+<section class="gf-section" aria-labelledby="bench-{{ b.id }}" data-bench-of="{{ b.id }}">
+  <h3 id="bench-{{ b.id }}" class="gf-h2-box mb-3">{{ b.name }}</h3>
+  {%- if data and data.benches[b.id] is defined %}
+  {%- set r = data.benches[b.id] %}
+  <p class="gf-card mb-4 border-warning-subtle bg-warning-soft text-base text-fg-warning" role="note" data-bench-standing="{{ r.standing }}">{{ trans(key="bench_diagnostic", lang=lang) }}</p>
+  <dl class="mb-4 grid gap-x-6 gap-y-2 text-base text-body sm:grid-cols-2">
+    <div><dt class="font-medium text-heading">{{ trans(key="bench_commit", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center font-mono text-fg-brand hover:underline" href="{{ config.extra.repo_url }}/commit/{{ data.commit }}" data-bench-commit="{{ data.commit }}">{{ data.commit | truncate(length=7, end='') }}</a></dd></div>
+    <div><dt class="font-medium text-heading">{{ trans(key="bench_when", lang=lang) }}</dt><dd><time datetime="{{ r.measured_at }}">{{ r.measured_at | replace(from="T", to=" ") | replace(from="Z", to=" UTC") }}</time></dd></div>
+    <div><dt class="font-medium text-heading">{{ trans(key="bench_machine", lang=lang) }}</dt><dd data-bench-machine>{% if r.machine.cpu %}{{ r.machine.cpu }}, {% endif %}{{ r.machine.cores }} {{ trans(key="bench_cores", lang=lang) }}, {{ r.machine.os }} {{ r.machine.arch }} ({{ r.machine.runner }})</dd></div>
+    <div><dt class="font-medium text-heading">{{ trans(key="bench_samples", lang=lang) }}</dt><dd data-bench-runs>{{ r.runs }}</dd></div>
+  </dl>
+  {% set table = r.tables[lang] %}{% include "gf/parts/table.html" %}
+  {%- else %}
+  <p class="gf-card text-base text-body" role="note" data-bench-missing>{{ trans(key="bench_missing", lang=lang) }}</p>
+  {%- endif %}
+</section>
+{%- endfor %}
+{%- if data %}
+<p class="mt-4"><a class="inline-flex min-h-11 items-center text-base text-fg-brand hover:underline" href="{{ base }}data/benchmarks.json" data-bench-json>{{ trans(key="bench_json", lang=lang) }}</a></p>
+{%- endif %}

@@ -1,31 +1,20 @@
 //! How long every operation of the engine takes: `cargo bench -p gf-wasm`.
 //!
-//! The editor asks for a verdict, a drawing and a description on every edit, so an operation that
-//! reads or signs has to fit well inside a frame of the screen (16 ms), WASM being a few times
-//! slower than this. A run of a scenario answers one click and may take longer. Every operation of
+//! The budgets and the number of samples stand in `gf_bench::OPERATIONS`. Every operation of
 //! `gf_wasm::OPERATIONS` is measured on every fixture it applies to; one without a request here
 //! fails the run, and so does a median over its budget. CI proves the latter with the variable
 //! `GF_BENCH_NO_TIME`, which allows no time at all.
 
+use gf_bench::{Row, Spread, OPERATIONS as METHOD};
 use gf_connect::trial;
 use gf_model::crypto::{sign_statement, test_public_key, test_signing_key};
 use gf_model::safety::evaluate::Item;
 use gf_model::safety::scenario::{materialize, SafetyScenario};
 use gf_model::safety::session::SafetySession;
-use gf_wasm::{call, OpClass, OPERATIONS};
+use gf_wasm::{call, OPERATIONS};
 use serde_json::{json, Value};
 use std::hint::black_box;
 use std::path::PathBuf;
-use std::time::{Duration, Instant};
-
-const RUNS: usize = 31;
-
-fn budget(class: OpClass) -> Duration {
-    Duration::from_millis(match class {
-        OpClass::Read | OpClass::TestSign => 4,
-        OpClass::Simulate => 60,
-    })
-}
 
 fn fixture(path: &str) -> Value {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -255,7 +244,7 @@ fn from<T: serde::de::DeserializeOwned>(v: &Value) -> T {
 }
 
 fn main() {
-    let mut found = vec![];
+    let (mut found, mut rows) = (vec![], vec![]);
     println!(
         "{:<18} {:>6} {:>12} {:>8}",
         "operation", "inputs", "slowest", "budget"
@@ -265,33 +254,28 @@ fn main() {
         if all.is_empty() {
             found.push(format!("{}: no request measures it", op.name));
         }
-        let mut worst = Duration::ZERO;
+        let mut worst = Spread::default();
         for mut req in all.iter().cloned() {
             req["op"] = op.name.into();
             answer(&req);
             let text = req.to_string();
-            let mut took: Vec<Duration> = (0..RUNS)
-                .map(|_| {
-                    let start = Instant::now();
-                    black_box(call(black_box(&text)));
-                    start.elapsed()
-                })
-                .collect();
-            took.sort();
-            worst = worst.max(took[RUNS / 2]);
+            worst = worst.slower(METHOD.measure(|| call(black_box(&text))));
         }
-        let none = std::env::var_os("GF_BENCH_NO_TIME").is_some();
-        let budget = if none {
-            Duration::ZERO
-        } else {
-            budget(op.class)
-        };
-        let (n, us, ms) = (all.len(), worst.as_micros(), budget.as_millis());
+        let budget = METHOD.budget(op.class.name(), gf_bench::no_time());
+        let (n, us, ms) = (all.len(), worst.median().as_micros(), budget.as_millis());
         println!("{:<18} {n:>6} {us:>9} µs {ms:>5} ms", op.name);
-        if worst > budget {
+        if worst.median() > budget {
             found.push(format!("{}: {us} µs, over its {ms} ms", op.name));
         }
+        rows.push(Row {
+            name: op.name.into(),
+            class: op.class.name().into(),
+            inputs: n,
+            budget_ms: ms as u64,
+            spread: worst,
+        });
     }
+    gf_bench::finish(&METHOD, rows, gf_bench::asked().as_deref()).expect("the report");
     if !found.is_empty() {
         eprintln!("{}", found.join("\n"));
         std::process::exit(1);

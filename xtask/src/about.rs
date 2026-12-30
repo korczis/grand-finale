@@ -239,21 +239,21 @@ struct SectionText {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Reference {
-    id: String,
-    text: String,
-    url: String,
+pub(super) struct Reference {
+    pub id: String,
+    pub text: String,
+    pub url: String,
 }
 
 /// What the text may draw on, read once: the counts, and the formal model's two registers.
-struct Facts {
+pub(super) struct Facts {
     counts: BTreeMap<&'static str, usize>,
     invariants: Vec<toml::Value>,
     threats: Vec<Value>,
 }
 
 impl Facts {
-    fn load(ctx: &mut Ctx) -> Result<Facts, String> {
+    pub fn load(ctx: &mut Ctx) -> Result<Facts, String> {
         let file = |name: &str| {
             std::fs::read_to_string(ctx.root.join(name)).map_err(|e| format!("{name}: {e}"))
         };
@@ -280,6 +280,11 @@ impl Facts {
             ("max_nodes", gf_model::validate::MAX_NODES),
             ("max_edges", gf_model::validate::MAX_EDGES),
             ("max_cycles", gf_engine::eval::MAX_CYCLES as usize),
+            (
+                "health_settle_hours",
+                (gf_model::time::HEALTH_SETTLE / gf_model::time::HOUR) as usize,
+            ),
+            ("bench_max_age_hours", reg.docs.bench_max_age_hours),
         ]);
         Ok(Facts {
             counts,
@@ -291,29 +296,48 @@ impl Facts {
 
 /// How a text is expanded: as Markdown for the page, or as plain words to count or to copy.
 #[derive(Clone, Copy, PartialEq)]
-enum As {
+pub(super) enum As {
     Markdown,
     Words,
 }
 
-struct Writer<'a, 'b> {
-    ctx: &'a mut Ctx<'b>,
-    about: &'a AboutFile,
+pub(super) struct Writer<'a, 'b> {
+    pub ctx: &'a mut Ctx<'b>,
+    /// The file a refusal names.
+    file: &'a str,
+    refs: &'a [Reference],
     facts: &'a Facts,
     lang: &'a str,
     cited: BTreeSet<String>,
 }
 
-impl Writer<'_, '_> {
-    fn expand(&mut self, text: &str, form: As) -> Result<String, String> {
+impl<'a, 'b> Writer<'a, 'b> {
+    pub fn new(
+        ctx: &'a mut Ctx<'b>,
+        file: &'a str,
+        refs: &'a [Reference],
+        facts: &'a Facts,
+        lang: &'a str,
+    ) -> Self {
+        Writer {
+            ctx,
+            file,
+            refs,
+            facts,
+            lang,
+            cited: BTreeSet::new(),
+        }
+    }
+
+    pub fn expand(&mut self, text: &str, form: As) -> Result<String, String> {
         let mut out = String::new();
         let mut rest = text;
         while let Some(i) = rest.find("{{") {
             out.push_str(&rest[..i]);
             let after = &rest[i + 2..];
-            let end = after
-                .find("}}")
-                .ok_or_else(|| format!("{FILE}: a token is never closed: {}", head(after)))?;
+            let end = after.find("}}").ok_or_else(|| {
+                format!("{}: a token is never closed: {}", self.file, head(after))
+            })?;
             out.push_str(&self.token(&after[..end], form)?);
             rest = &after[end + 2..];
         }
@@ -322,7 +346,8 @@ impl Writer<'_, '_> {
     }
 
     fn token(&mut self, token: &str, form: As) -> Result<String, String> {
-        let unknown = || format!("{FILE}: unknown token {{{{{token}}}}}");
+        let file = self.file;
+        let unknown = || format!("{file}: unknown token {{{{{token}}}}}");
         let (kind, arg) = token.split_once(':').ok_or_else(unknown)?;
         match kind {
             "n" => {
@@ -334,7 +359,7 @@ impl Writer<'_, '_> {
                 return Ok(if form == As::Words { String::new() } else { t });
             }
             "ref" => {
-                let n = self.about.reference.iter().position(|r| r.id == arg);
+                let n = self.refs.iter().position(|r| r.id == arg);
                 let n = n.ok_or_else(unknown)? + 1;
                 self.cited.insert(arg.to_string());
                 // The list of sources is the template's, so this link is HTML: Zola checks only the
@@ -345,6 +370,13 @@ impl Writer<'_, '_> {
                 } else {
                     mark
                 });
+            }
+            "status" if ["proposed", "simulated", "implemented"].contains(&arg) => {
+                return Ok(status_label(self.ctx.reg, self.lang, arg));
+            }
+            "commands" if arg == "benches" => {
+                let all = gf_bench::METHODS.map(|m| m.command());
+                return Ok(all.join("\n"));
             }
             _ => {}
         }
@@ -384,10 +416,18 @@ impl Writer<'_, '_> {
             "repo" => {
                 let p = self.ctx.root.join(id);
                 if !p.exists() {
-                    return Err(format!("{FILE}: the repository has no {id}"));
+                    return Err(format!("{}: the repository has no {id}", self.file));
                 }
                 let view = if p.is_dir() { "tree" } else { "blob" };
                 Some(format!("{}/{view}/main/{id}", reg.site.repo))
+            }
+            "chapter" => {
+                let c = reg.docs.chapters.iter().find(|c| c.id() == id);
+                c.map(|c| format!("@/{}", content_of(Kind::Chapter, &c.path(lang), lang)))
+            }
+            "wiki" => {
+                let there = self.ctx.exists(&format!("docs/wiki/{id}.md"));
+                there.then(|| format!("{}/wiki/{id}", reg.site.repo))
             }
             _ => None,
         })
@@ -437,6 +477,18 @@ impl Writer<'_, '_> {
                     ]
                 });
                 let head = ["tab_when", "tab_step", "tab_event", "tab_rule", "tab_gate"].map(ui);
+                table(&head, rows.collect())
+            }
+            "benches" => {
+                let rows = gf_bench::METHODS.iter().map(|m| {
+                    let budgets = m.budgets.iter().map(|(c, ms)| format!("`{c}` {ms} ms"));
+                    vec![
+                        ui(&format!("bench_{}", m.id)),
+                        m.runs.to_string(),
+                        budgets.collect::<Vec<_>>().join(", "),
+                    ]
+                });
+                let head = ["tab_bench", "tab_samples", "tab_budget"].map(ui);
                 table(&head, rows.collect())
             }
             "invariants" => {
@@ -519,7 +571,7 @@ impl Writer<'_, '_> {
     }
 
     /// One length of the text with its words and reading time, for the page's table of depths.
-    fn depth(&mut self, id: &str, text: &str) -> Result<Value, String> {
+    pub fn depth(&mut self, id: &str, text: &str) -> Result<Value, String> {
         let words = self.expand(text, As::Words)?.split_whitespace().count();
         Ok(json!({
             "id": id,
@@ -531,7 +583,7 @@ impl Writer<'_, '_> {
 }
 
 /// A text a reader copies: counts only, so nothing of it is lost outside the site.
-fn plain(text: &str) -> Result<&str, String> {
+pub(super) fn plain(text: &str) -> Result<&str, String> {
     let links = text.matches("{{").count() != text.matches("{{n:").count();
     if links || text.contains("](") {
         return Err(format!(
@@ -560,8 +612,13 @@ fn section(id: &str) -> Option<Kind> {
 }
 
 fn page_link(kind: Kind, lang: &str, slug: Option<&str>) -> String {
-    let file = content_file(kind, &route(kind, lang, slug), lang);
-    format!("@/{}", file.trim_start_matches("site/content/"))
+    format!("@/{}", content_of(kind, &route(kind, lang, slug), lang))
+}
+
+/// The content file of a route, as a `@/` link names it.
+fn content_of(kind: Kind, path: &str, lang: &str) -> String {
+    let file = content_file(kind, path, lang);
+    file.trim_start_matches("site/content/").into()
 }
 
 /// A situation chosen on the how-it-works page. Zola's `@/` links carry no query, so this one is
@@ -645,13 +702,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
     for lang in super::LANGS {
         let home = crumb_home(reg, lang);
         let (a, p) = (about.about.get(lang), about.paper.get(lang));
-        let mut w = Writer {
-            ctx,
-            about,
-            facts: &facts,
-            lang,
-            cited: BTreeSet::new(),
-        };
+        let mut w = Writer::new(ctx, FILE, &about.reference, &facts, lang);
         let here = (a.title.clone(), route(Kind::About, lang, None));
 
         // The paper: numbered sections, the sources in the order they are listed.

@@ -29,23 +29,36 @@ const MILESTONES: &str = ".ai/repo/project/milestones";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Bibliography {
+pub struct Bibliography {
     schema: String,
     papers: Vec<String>,
-    reference: Vec<Reference>,
+    pub reference: Vec<Reference>,
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Reference {
-    key: String,
+pub struct Reference {
+    pub key: String,
     cite: String,
-    authors: String,
-    title: String,
+    pub authors: String,
+    pub title: String,
     #[serde(rename = "in")]
-    venue: String,
-    year: u16,
-    url: String,
+    pub venue: String,
+    pub year: u16,
+    pub url: String,
+}
+
+pub fn bibliography(root: &Path) -> Result<Bibliography, String> {
+    let text =
+        std::fs::read_to_string(root.join(REFERENCES)).map_err(|e| format!("{REFERENCES}: {e}"))?;
+    toml::from_str(&text).map_err(|e| format!("{REFERENCES}: {e}"))
+}
+
+/// The keys a chapter of the documentation cites, each as `{{ref:<key>}}` (docs.rs writes the
+/// number and the list).
+pub fn tokens_cited(text: &str) -> impl Iterator<Item = &str> {
+    let after = text.split("{{ref:").skip(1);
+    after.filter_map(|t| Some(t.split_once("}}")?.0))
 }
 
 /// `(text, target)` of every Markdown link of the text.
@@ -65,7 +78,7 @@ fn links(text: &str) -> Vec<(&str, &str)> {
 }
 
 /// The text between backticks, outside fenced blocks.
-fn names(text: &str) -> BTreeSet<&str> {
+pub fn names(text: &str) -> BTreeSet<&str> {
     let mut out = BTreeSet::new();
     for (i, prose) in text.split("```").enumerate() {
         if i % 2 == 0 {
@@ -326,6 +339,12 @@ fn cited(text: &str, b: &Bibliography, probs: &mut Vec<String>) -> Vec<String> {
         }
         keys.insert(key.to_string());
     }
+    for key in tokens_cited(text) {
+        if !b.reference.iter().any(|r| r.key == key) {
+            probs.push(format!("cites '{key}', which {REFERENCES} does not have"));
+        }
+        keys.insert(key.to_string());
+    }
     keys.into_iter().collect()
 }
 
@@ -336,15 +355,22 @@ fn entry(r: &Reference) -> String {
     )
 }
 
-/// The documents judged: the wiki's pages, the proofs', the crates' and the repository's README.
+/// The documents judged: the wiki's pages, the documentation's chapters, the proofs', the crates' and
+/// the repository's README.
 fn is_document(p: &str) -> bool {
     p.ends_with(".md")
         && (p.starts_with("docs/wiki/") && !p.ends_with("/_Sidebar.md")
+            || is_chapter(p)
             || p.starts_with("formal/")
             || p.starts_with("crates/") && p.ends_with("/README.md")
             || p == "README.md"
             || p == "SECURITY.md"
             || p == "xtask/README.md")
+}
+
+/// A chapter's sources are listed by its page, and its headings carry their ids.
+fn is_chapter(p: &str) -> bool {
+    p.starts_with("docs/chapters/") && !p.ends_with("/README.md")
 }
 
 fn validator_codes(source: &str) -> BTreeSet<&str> {
@@ -364,8 +390,7 @@ fn validator_codes(source: &str) -> BTreeSet<&str> {
 /// Writes the regions of every document and refuses what the documents claim falsely.
 pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let read = |p: &str| std::fs::read_to_string(root.join(p)).map_err(|e| format!("{p}: {e}"));
-    let b: Bibliography =
-        toml::from_str(&read(REFERENCES)?).map_err(|e| format!("{REFERENCES}: {e}"))?;
+    let b = bibliography(root)?;
     let repo = Repository::load(root)?;
     let mut probs = vec![];
     if b.schema != "grand-finale.references/v1" {
@@ -405,7 +430,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             .filter(|r| keys.contains(&r.key))
             .map(entry)
             .collect();
-        if !keys.is_empty() && !text.contains("<!-- gf:references:begin") {
+        if !keys.is_empty() && !is_chapter(p) && !text.contains("<!-- gf:references:begin") {
             here.push("cites sources and has no gf:references region".into());
         }
         if b.papers.contains(p) {
@@ -413,7 +438,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             if keys.is_empty() {
                 here.push("argues a design and cites nothing".into());
             }
-            if !text.lines().any(|l| l == "## Limits") {
+            let limits = |l: &str| l == "## Limits" || is_chapter(p) && l.ends_with(" {#limits}");
+            if !text.lines().any(limits) {
                 here.push("has no section '## Limits'".into());
             }
         }
@@ -680,6 +706,26 @@ mod tests {
         std::fs::remove_file(t.0.join(REFERENCES)).unwrap();
         assert!(t.run().unwrap_err().starts_with(REFERENCES));
         assert!(Repository::load(&t.0.join("nowhere")).is_err());
+    }
+
+    #[test]
+    fn a_chapter_cites_by_token_and_its_limits_carry_an_id() {
+        let t = Tree::new("chapter");
+        t.put(
+            REFERENCES,
+            &BOOKS.replace("docs/wiki/P.md", "docs/chapters/p.cs.md"),
+        );
+        t.put("docs/wiki/P.md", "Summary.");
+        let chapter = "# P\n\nJak ukázal {{ref:kahn}}.\n\n## Meze {#limits}\n\nŽádné.\n";
+        t.put("docs/chapters/p.cs.md", chapter);
+        t.put("docs/chapters/README.md", "`gone_name` is not judged.");
+        t.run().unwrap();
+        t.put("docs/chapters/p.cs.md", &chapter.replace("kahn", "nobody"));
+        let e = t.run().unwrap_err();
+        assert!(e.contains("p.cs.md: cites 'nobody'"), "{e}");
+        assert!(e.contains("nothing cites 'kahn'"), "{e}");
+        t.put("docs/chapters/p.cs.md", &chapter.replace("{#limits}", ""));
+        assert!(t.run().unwrap_err().contains("has no section"));
     }
 
     #[test]

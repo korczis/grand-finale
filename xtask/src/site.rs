@@ -18,6 +18,8 @@ use masthead::Masthead as _;
 mod api;
 #[path = "articles.rs"]
 mod articles;
+#[path = "benchmarks.rs"]
+mod benchmarks;
 #[path = "cases.rs"]
 mod cases;
 #[path = "catalog.rs"]
@@ -27,6 +29,8 @@ mod connectors;
 #[cfg(test)]
 pub use connectors::load as load_connectors;
 pub use connectors::Connector;
+#[path = "docs.rs"]
+mod docs;
 #[path = "exceptions.rs"]
 mod exceptions;
 #[path = "glossary.rs"]
@@ -684,6 +688,8 @@ struct LessonText {
 struct Registry {
     site: SiteFile,
     about: about::AboutFile,
+    /// The chapters of the documentation (registry/documentation.toml, docs/chapters/).
+    docs: docs::Docs,
     academy: AcademyFile,
     audiences: Vec<Audience>,
     /// The long texts of the page families in registry/articles/skeletons.toml.
@@ -728,6 +734,7 @@ impl Registry {
         Ok(Registry {
             site: load(root, "registry/site.toml")?,
             about: about::load(root)?,
+            docs: docs::load(root)?,
             academy: load(root, "registry/academy.toml")?,
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
             articles: articles::load(root)?,
@@ -856,6 +863,9 @@ pub enum Kind {
     /// The topics every page is tagged with, and one page per topic.
     Topics,
     Topic,
+    /// The documentation, and one page per chapter below it.
+    Documentation,
+    Chapter,
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
@@ -987,6 +997,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/architecture/"
             }
         }
+        Kind::Documentation | Kind::Chapter => {
+            if cs {
+                "dokumentace/"
+            } else {
+                "en/documentation/"
+            }
+        }
         Kind::About => {
             if cs {
                 "o-projektu/"
@@ -1098,6 +1115,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::DetectionFacet
             | Kind::ReleaseFacet
             | Kind::About
+            | Kind::Documentation
             | Kind::Topics
             | Kind::Catalog
     );
@@ -1554,6 +1572,7 @@ impl Page {
             | Kind::Faq
             | Kind::Glossary
             | Kind::Paper
+            | Kind::Chapter
             | Kind::DetectionConnector
             | Kind::ReleaseConnector
             | Kind::CatalogEntry => "reference",
@@ -1571,6 +1590,7 @@ impl Page {
             | Kind::ReleaseFacetValue
             | Kind::Topics
             | Kind::Topic
+            | Kind::Documentation
             | Kind::Catalog => "overview",
         }
     }
@@ -3298,7 +3318,7 @@ fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
                 Kind::How => (&["/intro"], false),
                 Kind::Rule => (&["/table/*/text"], false),
                 Kind::Feature => (&["/limits"], true),
-                Kind::ArchPage => (&[], true),
+                Kind::ArchPage | Kind::Chapter => (&[], true),
                 Kind::UseCase => (&["/inputs/*", "/outcome"], false),
                 Kind::Faq => (&["/faq/*/a"], false),
                 _ => (&[], false),
@@ -4239,10 +4259,15 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("about", Kind::About),
             ("glossary", Kind::Glossary),
             ("topics", Kind::Topics),
+            ("documentation", Kind::Documentation),
             ("api", Kind::Api),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
+        .chain(reg.docs.chapters.iter().map(|c| {
+            let key = c.id().replace('-', "_");
+            (format!("path_chapter_{key}"), c.path(lang))
+        }))
         .collect()
     };
     for lang in LANGS {
@@ -4343,6 +4368,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     let mut pages = build_pages(&mut ctx);
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
+    docs::pages(&mut ctx, &mut pages)?;
     pages.extend(catalog::pages(&mut ctx));
     nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
@@ -4420,6 +4446,11 @@ fn api_into(root: &Path, base_url: Option<&str>, site: &Path) -> Result<usize, S
 /// `cargo xtask connectors`: every built connector by its parts, or the verdict on them.
 pub fn parts(root: &Path, args: &[String]) -> Result<String, String> {
     parts::run(root, args)
+}
+
+/// `cargo xtask benchmarks`: the reports of a bench run, for the page that shows them.
+pub fn benchmarks(root: &Path, commit: &str) -> Result<String, String> {
+    benchmarks::run(root, commit)
 }
 
 /// What is wrong with the articles named (all of them when none is), without writing anything: an
@@ -4503,6 +4534,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
                 &json_pretty(&case),
             )?;
         }
+    }
+    for (file, text) in docs::wiki(&mut ctx)? {
+        out.write(root, &file, &text)?;
     }
     let doc = "docs/cs/slovnik.md";
     let text = std::fs::read_to_string(root.join(doc)).map_err(|e| format!("{doc}: {e}"))?;
@@ -4792,12 +4826,18 @@ fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
             "faq",
             "glossary",
             "topics",
+            "documentation",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
             write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, &[])?;
         }
         let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
+        for c in &reg.docs.chapters {
+            let name = format!("chapter-{}", c.id());
+            let (title, sub) = (c.title(lang), c.description(lang));
+            write(lang, &name, &k("documentation"), title, sub, &[])?;
+        }
         for lesson in &reg.academy.lesson {
             let who: Vec<&str> = lesson.audiences.iter().map(String::as_str).collect();
             write(

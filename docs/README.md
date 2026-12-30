@@ -11,6 +11,7 @@ description: "Project documentation: architecture decision records and the wiki 
 
 | Folder | What it holds |
 |---|---|
+| [chapters/](chapters/README.md) | The chapters of the site's documentation, each in Czech and English, published only with both. |
 | [cs/](cs/README.md) | Rychlý start v češtině: co Grand Finale je, v jakém je stavu, jak sestavit web, udržet rozcestníky a spustit simulaci jádra. |
 | [wiki/](wiki/README.md) | The source of the GitHub wiki: one Markdown file per wiki page, published by scripts/wiki-sync.sh. |
 

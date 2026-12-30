@@ -187,7 +187,9 @@ they would have run. One file is exempt: `scripts/site-build.mjs` is the build i
 scenarios, the safety sessions and the connector bindings. The median of 31 runs may take 4 ms for an
 operation that reads or signs and 60 ms for one that runs a scenario. An operation nobody wrote a
 request for fails the run. The figures are of the native build on the machine that ran them; the
-WASM build is slower.
+WASM build is slower. Both budgets stand in `crates/gf-bench/src/lib.rs`, and the page
+[Benchmarks](https://ifever.dev/en/documentation/benchmarks/) explains the method and shows the report of
+the run that belongs to the published commit.
 
 ## A call for help: tests and a proof
 

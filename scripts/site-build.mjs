@@ -94,6 +94,9 @@ const build = {
   built_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
 };
 fs.writeFileSync(path.join(SITE, 'static/build.json'), `${JSON.stringify(build, null, 2)}\n`);
+// The reports of a bench run on this commit, when there are any (target/bench or GF_BENCH_REPORT):
+// one of another commit or an old one stops the build, a missing one is said on the page.
+run('cargo', ['xtask', 'benchmarks', commit]);
 
 const vendor = path.join(SITE, 'static/vendor');
 fs.mkdirSync(vendor, { recursive: true });

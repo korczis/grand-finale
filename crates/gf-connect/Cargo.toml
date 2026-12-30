@@ -17,6 +17,7 @@ sha2.workspace = true
 hmac.workspace = true
 
 [dev-dependencies]
+gf-bench.workspace = true
 proptest.workspace = true
 toml = { version = "0.9", default-features = false, features = ["parse", "serde"] }
 

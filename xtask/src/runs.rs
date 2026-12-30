@@ -404,7 +404,7 @@ pub fn problems(graphs: &[(String, Value)]) -> Vec<String> {
 fn about_a_plan(kind: Kind) -> bool {
     matches!(
         kind,
-        Kind::How | Kind::Simulate | Kind::Paper | Kind::OwnKeys
+        Kind::How | Kind::Simulate | Kind::Paper | Kind::Chapter | Kind::OwnKeys
     )
 }
 

@@ -13,6 +13,8 @@
 //!   of each; `--check` refuses one that is missing, or accepted anew in registry/connector-gaps.toml.
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
+//! - `benchmarks <commit>`: the reports a bench run wrote on that commit, for the page that shows them;
+//!   a report of another commit, an old one or a wrong one is refused, and none is said to be missing.
 //! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
 //!   nothing; `gen` refuses the same.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
@@ -102,10 +104,11 @@ fn run(root: PathBuf, args: &[String]) -> Result<String, String> {
         Some("cards") => site::cards(&root).map(|n| format!("cards: {n} social card(s) written")),
         Some("articles") => site::articles(&root, &args[1..])
             .map(|_| "articles: every text meets the bar".into()),
+        Some("benchmarks") if args.len() == 2 => site::benchmarks(&root, &args[1]),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| format!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask formal [--audit] | cargo xtask languages | cargo xtask covered <lcov> | cargo xtask connectors --matrix [--check [<older list>]] | cargo xtask articles [<family>[/<page>]...] | cargo xtask benchmarks <commit> | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     }
@@ -134,7 +137,7 @@ mod root_tests {
         assert!(run(&["covered"])
             .unwrap_err()
             .contains("needs an lcov file"));
-        for args in [&[][..], &["dance"][..]] {
+        for args in [&[][..], &["dance"][..], &["benchmarks"][..]] {
             assert!(run(args).unwrap_err().starts_with("usage: cargo xtask gen"));
         }
     }

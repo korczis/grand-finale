@@ -5,9 +5,10 @@ schema = "grand-finale.references/v1"
 
 # The documents that argue a design: each states its limits and cites what it rests on.
 papers = [
+  "docs/chapters/cycle-evaluation.cs.md",
+  "docs/chapters/cycle-evaluation.en.md",
   "docs/wiki/Actions-and-Recovery.md",
   "docs/wiki/Coordination-and-Distribution.md",
-  "docs/wiki/Cycle-Evaluation.md",
   "docs/wiki/Evidence-and-Trust.md",
   "docs/wiki/Plan-Schema.md",
   "docs/wiki/Rhai-Policy-Sandbox.md",

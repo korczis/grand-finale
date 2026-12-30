@@ -1,0 +1,27 @@
+# The documentation of the site: its chapters, each written in docs/chapters/<id>.cs.md and
+# <id>.en.md and published only with both. xtask/src/docs.rs reads this file. A chapter's title, its
+# abstract and its sections come from its text; here stands only what the text cannot say.
+schema = "grand-finale.documentation/v1"
+
+# A report of a benchmark older than this is refused (cargo xtask benchmarks).
+bench_max_age_hours = 24
+
+[[chapter]]
+id = "cycle-evaluation"
+slug_cs = "vyhodnoceni-cyklu"
+slug_en = "cycle-evaluation"
+# What stands at the marker in the text: `figure` (the reference plan) or `results` (the benchmarks).
+shows = "figure"
+# The wiki page that becomes a summary with a link here, and the anchors others may link to.
+wiki = "Cycle-Evaluation"
+wiki_anchors = ["the-evaluation-loop", "status", "the-cycle", "when-a-cycle-is-due", "the-window", "the-miss-counter", "the-branch", "escalation-to-friends", "pauses", "the-reference-plan-in-numbers", "scenarios-that-exercise-it", "limits", "references", "related"]
+cs.description = "Jak jádro rozhodne jeden cyklus plánu: okno, ověřené mlčení, dotaz na přátele, pauzy a meze. Každé tvrzení s testem, větou nebo zdrojem."
+en.description = "How the engine decides one cycle of a plan: the window, verified silence, the friends, pauses and limits, each claim with its test, theorem or source."
+
+[[chapter]]
+id = "benchmarks"
+slug_cs = "mereni-vykonu"
+slug_en = "benchmarks"
+shows = "results"
+cs.description = "Jak se měří čas operací jádra a pravidel konektorů, jaké mají rozpočty, co čísla neříkají a jak měření zopakovat na vlastním počítači."
+en.description = "How the time of the engine's operations and the connectors' rules is measured, their budgets, what the figures do not say and how to repeat the run."

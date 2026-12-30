@@ -1,20 +1,16 @@
 //! How long the rules of every connector take to judge a configuration: `cargo bench -p gf-connect`.
 //!
-//! The form judges on every keystroke, so one judgement has to fit well inside a frame of the screen
-//! (16 ms), WASM being a few times slower than this. Every built connector is measured on every case
+//! The budget and the number of samples stand in `gf_bench::RULES`. Every built connector is measured on every case
 //! its `config.toml` states; none is named here. The median of a case over the budget fails the run; CI proves that with the
 //! variable `GF_BENCH_NO_TIME`, which allows no time at all.
 
+use gf_bench::{Row, Spread, RULES as METHOD};
 use gf_connect::binding::Binding;
 use gf_connect::generated::MODULES;
 use gf_connect::registry;
 use std::collections::BTreeMap;
 use std::hint::black_box;
 use std::path::PathBuf;
-use std::time::{Duration, Instant};
-
-const BUDGET: Duration = Duration::from_millis(2);
-const RUNS: usize = 101;
 
 fn texts(v: Option<&toml::Value>) -> Vec<String> {
     let list = v.and_then(|v| v.as_array()).cloned().unwrap_or_default();
@@ -31,16 +27,16 @@ fn map(v: Option<&toml::Value>) -> BTreeMap<String, String> {
 
 fn main() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../modules/connectors");
-    let none = std::env::var_os("GF_BENCH_NO_TIME").is_some();
-    let budget = if none { Duration::ZERO } else { BUDGET };
-    let mut slow = vec![];
+    let class = METHOD.budgets[0].0;
+    let budget = METHOD.budget(class, gf_bench::no_time());
+    let (mut slow, mut rows) = (vec![], vec![]);
     println!("{:<32} {:>6} {:>10}", "connector", "cases", "slowest");
     for m in MODULES {
         let text = std::fs::read_to_string(dir.join(m.id).join("config.toml")).expect("config");
         let config: toml::Table = text.parse().expect("TOML");
         let d = registry::find(m.id).expect("registered").descriptor();
         let cases = config["case"].as_array().expect("cases");
-        let mut worst = Duration::ZERO;
+        let mut worst = Spread::default();
         for case in cases {
             let binding = Binding {
                 schema: String::new(),
@@ -51,26 +47,26 @@ fn main() {
                 recipients: map(case.get("recipients")),
                 settings: map(case.get("settings")),
             };
-            let mut took: Vec<Duration> = (0..RUNS)
-                .map(|_| {
-                    let start = Instant::now();
-                    black_box(m.judge(d, black_box(&binding)));
-                    start.elapsed()
-                })
-                .collect();
-            took.sort();
-            worst = worst.max(took[RUNS / 2]);
+            worst = worst.slower(METHOD.measure(|| m.judge(d, black_box(&binding))));
         }
         println!(
             "{:<32} {:>6} {:>8} µs",
             m.id,
             cases.len(),
-            worst.as_micros()
+            worst.median().as_micros()
         );
-        if worst > budget {
+        if worst.median() > budget {
             slow.push(m.id);
         }
+        rows.push(Row {
+            name: m.id.into(),
+            class: class.into(),
+            inputs: cases.len(),
+            budget_ms: budget.as_millis() as u64,
+            spread: worst,
+        });
     }
+    gf_bench::finish(&METHOD, rows, gf_bench::asked().as_deref()).expect("the report");
     if !slow.is_empty() {
         eprintln!("over {} ms: {}", budget.as_millis(), slow.join(", "));
         std::process::exit(1);
