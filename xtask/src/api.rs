@@ -1537,6 +1537,7 @@ mod tests {
                 "gf.catalog.list_entities",
                 "gf.catalog.get_entity",
                 "gf.catalog.search_site",
+                "gf.catalog.describe_api",
                 "gf.plan.validate_plan",
                 "gf.connectors.list_connectors",
                 "gf.connectors.describe_connector",

@@ -110,13 +110,13 @@ jobs:
       - name: A call of a tool on the command line answers within its budget
         run: cargo bench -p gf-cli --bench tool --locked
       - name: A benchmark over its budget is refused
-        # With no time allowed both must fail, and for that reason: a budget nobody can break holds nothing.
+        # With no time allowed each must fail, and for that reason: a budget nobody can break holds nothing.
         run: |
           for bench in "gf-connect --bench rules" "gf-wasm --bench operations" "gf-cli --bench tool"; do
             if GF_BENCH_NO_TIME=1 cargo bench -p $bench --locked > /dev/null 2> said; then
               echo "::error::$bench passed with no time allowed"; exit 1
             fi
-            grep "over" said
+            grep "over" said || { echo "::error::$bench failed for another reason"; cat said; exit 1; }
           done
 
   every-line:
