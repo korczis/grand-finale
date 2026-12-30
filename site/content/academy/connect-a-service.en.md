@@ -228,6 +228,20 @@ minutes = 6
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.lessons]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+minutes = 6
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
+[extra.next]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+minutes = 6
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.previous]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
 id = "rehearse-then-review"

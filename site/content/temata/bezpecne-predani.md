@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 55
+count = 56
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -329,6 +329,11 @@ title = "Nejdřív rozhodni, potom nastav plán"
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.groups.items]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
 
 [[extra.groups]]
 at = "konektory/"

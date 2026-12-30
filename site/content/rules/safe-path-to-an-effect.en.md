@@ -40,6 +40,12 @@ id = "recipient-and-control"
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.adr]
 id = "0006"
 path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"

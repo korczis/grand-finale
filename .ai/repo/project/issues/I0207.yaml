@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merged commit with a scenario for each phase"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:55:07Z
+started_at: 2026-12-19T22:54:58Z
+started_event: sha256:df811cfe678eb24351886e2f3aa191f4214a01c8fe4d85465e29cf26a9d2fe87
+verified_at: 2026-12-19T22:55:01Z
+verified_event: sha256:5d36809f2bd493a24dc2dac81265e2ba0998db4e0e4c1d74060300f5aecb2eb3
+completed_at: 2026-12-19T22:55:07Z
+completed_event: sha256:acda8e04e6f7ffc6c5d568f90c2b4b9dcde6e58e21eae666e806a52b215c2d51
+evidence:
+  - covers: "the merged commit with a scenario for each phase"
+    type: ci
+    command: "cargo test --workspace --locked in the engine / rust job, and the proofs job, of the pages workflow"
+    result: "64bda64e (#110, through #117) is inside the served 469f21e6. registry/exceptions.toml holds a run for each phase: outage-said-late in the friends' time, a round and the hold, each expecting paused with no simulated release, and outage-said-after for a report after the effect. crates/gf-engine/tests/semantics.rs an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle and an_outage_reported_after_the_effect_is_recorded_and_changes_nothing passed in the engine / rust job of run 50524884802 (deploy of 469f21e6); formal/invariants.toml binds them to INV-003, and the proofs job passed."
+    artifact: "registry/exceptions.toml"
+    commit: 64bda64edcb5567ad9f56903db8d6654360ca9af
+    recorded_at: 2026-12-19T22:55:05Z

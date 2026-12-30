@@ -22,6 +22,12 @@ timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenov
 title_tag = "Simulace: Předání projektu jmenovanému nástupci · Grand Finale"
 view = "flow"
 
+[[extra.academy_links]]
+description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+id = "check-the-plan"
+path = "akademie/zkontroluj-plan/"
+title = "Nech plán zkontrolovat, než mu uvěříš"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

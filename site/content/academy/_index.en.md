@@ -14,7 +14,7 @@ og_image = "social/en/page-academy.png"
 path = "en/academy/"
 readers = ["everyone"]
 title_tag = "Academy · Grand Finale"
-total_minutes = 35
+total_minutes = 41
 view = "story"
 
 [[extra.crumbs]]
@@ -70,6 +70,23 @@ minutes = 5
 path = "en/academy/connect-a-service/"
 title = "Connect a service and keep the secret at home"
 
+[[extra.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+minutes = 6
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
@@ -79,14 +96,4 @@ title = "People you trust"
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
-
-[[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
 +++

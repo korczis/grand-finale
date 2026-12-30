@@ -6,12 +6,12 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "The engine stamps coordination.pause with the deadline of the last round, when the missing agreement is known, instead of the time the action was first reached."
-why: "Finding HOW-04 of the independent review of the how-it-works player (2026-12-18): the trace of no-agreement names the pause two days before the rounds it speaks of. The pages work around it (xtask runs::settle), and an audit trail should not have to be reinterpreted. It changes trace digests, so it is its own change."
+why: "Finding HOW-04 of the independent review of the how-it-works player (2026-12-18): the trace of no-agreement names the pause two days before the rounds it speaks of. The pages work around it (xtask runs::settle), and an audit trail should not have to be reinterpreted. It changes trace digests, so it is its own change. It was planned after I0183, where it was found; it was delivered without it (44f7fda3), so the dependency is gone since 2026-12-19. Asked through the question dialog in session 93e53061-3596-4464-986d-2a5835852dce on 2026-12-19 at about 16:30Z, \"Grand Finale I0187 (pauza kvůli chybějící shodě serverů nese čas, kdy bylo rozhodnuto) je na main hotová: všechna kritéria platí a commit 44f7fda3 z PR #128 to dokázal. Commit i titulek #128 ale nesou jen I0210, takže `majordomus plan delivery` čte I0187 jako nedoručenou a pravidlo fleet.landed-work-names-its-issue zakazuje označit ji DONE. Jak ji uzavřít?\", the owner answered \"Doplnit I0187 do #128 (Recommended)\", whose description read: \"Do titulku sloučeného PR #128 přidám I0187 (jeho práci opravdu nesl). Delivery pak I0187 přečte jako sloučenou, označím ji DONE s důkazem a změnu zapíšu do issue. Cena: zpětná úprava veřejného titulku PR.\" The title of #128 named I0187 from 16:30Z on; the live plan delivery reads I0187 merged by #128 (f0b58ab5), while an answer at a commit reads the merge commit's message, which keeps the title as it was at the merge."
 scope:
   - "crates/gf-engine/"
   - "fixtures/"
   - "formal/"
-depends_on: [I0183]
+depends_on: []
 acceptance_criteria:
   - "coordination.pause is stamped at the last round's deadline in every scenario that ends without agreement"
   - "Only the digests of those scenarios change, and the change lists them"
@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the merge commit and the list of changed digests"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T16:33:24Z
+started_at: 2026-12-19T00:45:40Z
+started_event: sha256:c1ea911d9f55dd3a31d3b0c2b95b54533e48a3ac46c19d4008c3eb0b4a2d953f
+verified_at: 2026-12-19T00:45:46Z
+verified_event: sha256:8408300a585279933ea832843ee9d4c493e800bf892d451d7db6d1e64bfbb25c
+completed_at: 2026-12-19T00:45:56Z
+completed_event: sha256:7031d55a8f589f07027bd47a723d02c08c4d1949f818292d008b38d4b5b9b8b7
+evidence:
+  - covers: "the merge commit and the list of changed digests"
+    type: ci
+    command: "cargo test -p gf-engine"
+    result: "a_disputed_round_ends_at_its_deadline_and_the_pause_with_the_last_one, every_fixture_scenario_keeps_its_trace passed (371 passed, 0 failed in the job engine / rust); one digest changed, no-agreement from sha256:363e680e083aeb9d to sha256:759fdcb65e469b23, and xtask has no runs::settle any more; production 4b3f0a94 serves the new digest"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50404415579"
+    commit: 44f7fda37469483469bd5543b2592db6eb975af6
+    recorded_at: 2026-12-19T00:45:52Z

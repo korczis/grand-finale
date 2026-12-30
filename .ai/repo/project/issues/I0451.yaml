@@ -27,4 +27,18 @@ validation:
 evidence_required:
   - "the served commit and GF_LIVE=1 rule-detail.spec.mjs on production, with screenshots at 390 and 1280 px"
 created_at: 2026-12-19
-updated_at: 2026-12-19
+updated_at: 2026-12-19T19:04:40Z
+started_at: 2026-12-19T19:04:32Z
+started_event: sha256:0ca878a439eecaecd5355c86a991960fd160d368fb1b6b3d58facad5282613e0
+verified_at: 2026-12-19T19:04:36Z
+verified_event: sha256:d047acaf8a13e6bc42476bb7d72631664fab4bad1f551f2c73d6eca037de59c0
+completed_at: 2026-12-19T19:04:40Z
+completed_event: sha256:891fac1ead4bd7bdaa83204931cff9ffb11ba61a73c532e65455dbd336ecf5a4
+evidence:
+  - covers: "the served commit and GF_LIVE=1 rule-detail.spec.mjs on production, with screenshots at 390 and 1280 px"
+    type: test
+    command: "GF_LIVE=1 GF_BASE=https://ifever.dev/ npx playwright test -c tests/e2e/playwright.config.mjs tests/e2e/rule-detail.spec.mjs"
+    result: "production serves fae0009a (#168, from 18:54:58Z, read from build.json and revision.txt); rule-detail.spec.mjs of that commit against https://ifever.dev/: 31 passed, 0 failed, every box of the index and of each rule page in both languages, by a tap at 390 px without JavaScript; screenshots at 390 and 1280 px of pravidla/ and pravidla/shoda-pratel/ with a box open: nothing scrolls sideways"
+    artifact: "https://ifever.dev/pravidla/shoda-pratel/"
+    commit: fae0009a3c1b78b8c8207b6d7f9f94fee07db2ba
+    recorded_at: 2026-12-19T19:04:39Z

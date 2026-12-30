@@ -26,6 +26,31 @@ On `main` the Pages workflow (`.github/workflows/pages.yml`) calls the Rust gate
 proofs (`lean.yml`) and deploys only when both and the site job passed, so a commit with a red test
 or proof never reaches production. `scripts/deploy-gates.test.mjs` refuses a deploy that skips one.
 
+### The way back from a bad deploy
+
+The production check (`verify`) runs after the deploy, so a fault it finds is already live. The site of
+every run on `main` is kept for 14 days, and running the `deploy` job of the last good run again serves
+that site without a new build:
+
+```sh
+gh run list --workflow pages.yml --branch main --status success   # the last good run
+run=<its id>
+# its site must still be there: github-pages, expired false
+gh api "repos/korczis/grand-finale/actions/runs/$run/artifacts" --jq '.artifacts[] | [.name, .expired, .expires_at]'
+job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId') &&
+  sha=$(gh run view "$run" --json headSha --jq .headSha) && [ -n "$job" ] && [ -n "$sha" ] &&
+  gh run rerun --job "$job" && sleep 10 &&
+  gh run watch "$run" --exit-status &&                            # deploy, then verify on production
+  served=$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)") && [ "$served" = "$sha" ] && echo "back on $sha"
+```
+
+It is back only when the last line is printed. A site whose artifact has expired is built again by
+`gh run rerun "$run"`, which takes as long as a deploy. GitHub runs a run again for 30 days at most; after
+that the way back is a commit that reverts the fault.
+
+`main` still holds the fault, and the next merge would serve it again, so its revert or repair follows at
+once.
+
 The steps of `.github/workflows/ci.yml`, in order:
 
 <!-- gf:ci:begin: written by cargo xtask gen from .github/workflows/ci.yml -->

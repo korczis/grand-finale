@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the merged commit with a test that cuts every scenario's log"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T00:50:52Z
+started_at: 2026-12-19T00:50:37Z
+started_event: sha256:67cd8a93520e547784b8b4faaab2f72c0b0889e8965d587c5fffb4417c7b8fa0
+verified_at: 2026-12-19T00:50:42Z
+verified_event: sha256:4b7778118f379e0c836ef1b40a34553d91b530e309e2c62d1f995eac218ebb54
+completed_at: 2026-12-19T00:50:52Z
+completed_event: sha256:1533da3ef1a421123f11e60e32a2d0c9e5cb3ec7cc856a9998bfbc60f6ccab15
+evidence:
+  - covers: "the merged commit with a test that cuts every scenario's log"
+    type: ci
+    command: "cargo test -p gf-engine --test semantics"
+    result: "a_trace_holds_no_moment_ahead_of_its_clock_and_only_grows, a_disputed_round_ends_at_its_deadline_and_the_pause_with_the_last_one passed (371 passed, 0 failed in the job engine / rust); production 974ff4f6: 536 readings of 22 shared examples take nothing back"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50404415579"
+    commit: ee0a62a284308843f47d03c94f376529cc841581
+    recorded_at: 2026-12-19T00:50:49Z
