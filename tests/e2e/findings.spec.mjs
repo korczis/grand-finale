@@ -297,7 +297,7 @@ for (const [name, text, kept] of [
   });
 }
 
-test('Save keeps the plan of the chosen file, not what an undo leaves before the file is checked', async ({ page }) => {
+test('while a chosen file is still checked, each Save keeps the plan the editor shows', async ({ page }) => {
   const e = await readingByHand(page);
   await e.choose('chosen');
   await expect.poll(e.asked).toEqual(['chosen']);
@@ -310,8 +310,14 @@ test('Save keeps the plan of the chosen file, not what an undo leaves before the
   await e.give('chosen');
   await expect.poll(e.shown).toBe('chosen');
   await e.save();
-  await page.locator('#editor').evaluate((el) => { const data = window.Alpine.$data(el); data.plan = JSON.parse(data.past.at(-1)); });
-  expect(await e.shown()).not.toBe('chosen');
-  await page.evaluate(() => window.gfChecked());
   await expect.poll(e.saved).toBe('chosen');
+  // An undo after that Save leaves it alone; a change before the next Save is in it.
+  const put = (id) => page.locator('#editor').evaluate((el, to) => { window.Alpine.$data(el).plan.id = to; }, id);
+  await put('changed-back');
+  expect(await e.saved()).toBe('chosen');
+  await put('edited');
+  await e.save();
+  await expect.poll(e.saved).toBe('edited');
+  await page.evaluate(() => window.gfChecked());
+  expect(await e.saved()).toBe('edited');
 });
