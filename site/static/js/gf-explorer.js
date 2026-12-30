@@ -46,9 +46,13 @@ export function here(doc, address) {
 // The page already says what the API is and where it is served from; Swagger UI would say it again.
 const quiet = () => ({ wrapComponents: { InfoContainer: () => () => null, ServersContainer: () => () => null } });
 
-/** A code window may scroll, so the keyboard must reach it (WCAG 2.1.1). */
+/** A code window may scroll, so the keyboard must reach it (WCAG 2.1.1); a list of a parameter's
+ * values is named by the parameter (WCAG 4.1.2). */
 const reachable = (node) => {
   for (const pre of node.querySelectorAll('pre:not([tabindex])')) pre.tabIndex = 0;
+  for (const field of node.querySelectorAll('[data-param-name] :is(select, input):not([aria-label])')) {
+    field.setAttribute('aria-label', field.closest('[data-param-name]').dataset.paramName);
+  }
 };
 
 /** Draws the explorer into `node`; resolves when its operations are there. */

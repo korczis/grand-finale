@@ -112,9 +112,10 @@ for (const [from, to] of [
 }
 
 run(path.join(ROOT, 'node_modules/.bin/tailwindcss'), ['-i', 'site/styles/app.css', '-o', 'site/static/css/app.css', '--minify']);
-// Swagger UI's own styles, then the site's over them: one file, fetched with the explorer.
+// Swagger UI's own styles, then the site's over them: one file, fetched with the explorer. Its
+// `debug-grid` classes draw a designer's grid from a JPEG and nothing uses them, so they stay out.
 const styles = ['node_modules/swagger-ui-dist/swagger-ui.css', 'site/styles/explorer.css'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8'));
-fs.writeFileSync(path.join(SITE, 'static/css/explorer.css'), styles.join('\n').replace(/\/\*# sourceMappingURL=.*?\*\//g, ''));
+fs.writeFileSync(path.join(SITE, 'static/css/explorer.css'), styles.join('\n').replace(/\/\*# sourceMappingURL=.*?\*\//g, '').replace(/\.swagger-ui \.debug-grid[^{}]*\{[^{}]*\}/g, ''));
 
 if (serve) {
   run('zola', ['--root', 'site', 'serve']);
