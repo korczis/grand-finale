@@ -29,9 +29,13 @@ the validator. The security policy said that the engine was not on `main`. No ga
    stands between `gf:<name>:begin` and `gf:<name>:end` and is written by `cargo xtask gen`.
 2. **Argued.** The first paragraphs say what is claimed and on what ground.
 3. **Bounded.** A document listed in `papers` has a section `## Limits` with what its claims do not cover.
-4. **Sourced.** A citation is `[<cite>](#ref-<key>)`. An entry of the bibliography is read back from
+   A chapter of the documentation ends with the section `{#limits}`.
+4. **Sourced.** A citation is `[<cite>](#ref-<key>)`, in a chapter `{{ref:<key>}}`. An entry of the bibliography is read back from
    Crossref or the publisher before it is added; a source nobody opened is not cited.
-5. **Customers' pages stay plain.** The site's product pages are held by
+5. **In both languages.** A chapter (`docs/chapters/<id>.cs.md` and `<id>.en.md`, listed in
+   `registry/documentation.toml`) is published only with both, each with the same sections, tokens and
+   names in code type. The wiki page it took over is its generated summary and keeps its anchors.
+6. **Customers' pages stay plain.** The site's product pages are held by
    `project.long-texts-follow-a-skeleton`; they are accurate, not academic.
 
 # How it is checked
@@ -39,6 +43,9 @@ the validator. The security policy said that the engine was not on `main`. No ga
 `xtask/src/papers.rs`, run by `cargo xtask gen [--check]` in the job `rust` of `ci.yml`. Its tests
 plant each defect: an unknown source, a source in other words, no source, no limits, a missing file,
 a missing rule id, an open region, an unused entry and an undocumented code.
+
+`xtask/src/docs.rs` judges the chapters in the same command. Its tests plant a chapter that lacks one
+language, a file no chapter has, sections, tokens or names that differ, and a lost wiki anchor.
 
 # Failure behaviour
 
