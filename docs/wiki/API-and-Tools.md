@@ -95,6 +95,63 @@ Generated from the registry; the same matrix as data is
 [capability-matrix.json](https://ifever.dev/gen/capability-matrix.json).
 
 <!-- gf:capabilities:begin: written by cargo xtask gen from registry/capabilities -->
+
+| Capability | The form on the API page | WebMCP | The MCP server | Local HTTP | The command line |
+|---|---|---|---|---|---|
+| `list_entities` | yes | yes | yes | no | no |
+| `get_entity` | yes | yes | yes | no | no |
+| `search_site` | yes | yes | yes | no | no |
+| `describe_api` | yes | yes | yes | no | no |
+| `validate_plan` | yes | yes | yes | no | yes |
+| `list_connectors` | yes | yes | yes | no | no |
+| `describe_connector` | yes | yes | yes | no | no |
+| `check_connector_binding` | yes | yes | yes | no | yes |
+| `simulate_scenario` | yes | yes | yes | no | no |
+| `explain_run` | yes | yes | yes | no | no |
+
+| Surface | What a call needs | Why a capability is not there |
+|---|---|---|
+| The form on the API page | A browser. The simulator is loaded with the first call. | Not offered on the API page. |
+| WebMCP | A browser with the WebMCP draft of 16 December 2026 (window.toolManager). Our tests put their own tool manager in its place; it is not verified in a browser that has WebMCP. | Not offered to the browser's assistant. |
+| The MCP server | Node 24 and a built site (site/public). | Not offered by the MCP server. |
+| Local HTTP | It does not exist yet; it is planned (I0482). | The local HTTP host is not built yet. |
+| The command line | The grand-finale program. It needs neither the site nor a network. | Not on the command line yet: its answer is still put together in JavaScript from the site's files. |
+
+| Capability | Where | Example |
+|---|---|---|
+| `list_entities` | The form on the API page | `en/api/?tool=list_entities&kind=rules#tool-list_entities` |
+| `list_entities` | WebMCP | `{"input":{"kind":"rules"},"name":"list_entities"}` |
+| `list_entities` | The MCP server | `{"method":"tools/call","params":{"arguments":{"kind":"rules"},"name":"list_entities"}}` |
+| `get_entity` | The form on the API page | `en/api/?tool=get_entity&id=hold-and-stand-down&kind=rules#tool-get_entity` |
+| `get_entity` | WebMCP | `{"input":{"id":"hold-and-stand-down","kind":"rules"},"name":"get_entity"}` |
+| `get_entity` | The MCP server | `{"method":"tools/call","params":{"arguments":{"id":"hold-and-stand-down","kind":"rules"},"name":"get_entity"}}` |
+| `search_site` | The form on the API page | `en/api/?tool=search_site&query=quorum#tool-search_site` |
+| `search_site` | WebMCP | `{"input":{"query":"quorum"},"name":"search_site"}` |
+| `search_site` | The MCP server | `{"method":"tools/call","params":{"arguments":{"query":"quorum"},"name":"search_site"}}` |
+| `describe_api` | The form on the API page | `en/api/?tool=describe_api#tool-describe_api` |
+| `describe_api` | WebMCP | `{"input":{},"name":"describe_api"}` |
+| `describe_api` | The MCP server | `{"method":"tools/call","params":{"arguments":{},"name":"describe_api"}}` |
+| `validate_plan` | The form on the API page | `en/api/?tool=validate_plan#tool-validate_plan` |
+| `validate_plan` | WebMCP | `{"input":{"plan":"{}"},"name":"validate_plan"}` |
+| `validate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"{}"},"name":"validate_plan"}}` |
+| `validate_plan` | The command line | `grand-finale tool call validate_plan --input '{"plan":"{}"}'` |
+| `list_connectors` | The form on the API page | `en/api/?tool=list_connectors&direction=inbound&state=built#tool-list_connectors` |
+| `list_connectors` | WebMCP | `{"input":{"direction":"inbound","state":"built"},"name":"list_connectors"}` |
+| `list_connectors` | The MCP server | `{"method":"tools/call","params":{"arguments":{"direction":"inbound","state":"built"},"name":"list_connectors"}}` |
+| `describe_connector` | The form on the API page | `en/api/?tool=describe_connector&connector=email-check-in#tool-describe_connector` |
+| `describe_connector` | WebMCP | `{"input":{"connector":"email-check-in"},"name":"describe_connector"}` |
+| `describe_connector` | The MCP server | `{"method":"tools/call","params":{"arguments":{"connector":"email-check-in"},"name":"describe_connector"}}` |
+| `check_connector_binding` | The form on the API page | `en/api/?tool=check_connector_binding#tool-check_connector_binding` |
+| `check_connector_binding` | WebMCP | `{"input":{"binding":"{}","plan":"{}"},"name":"check_connector_binding"}` |
+| `check_connector_binding` | The MCP server | `{"method":"tools/call","params":{"arguments":{"binding":"{}","plan":"{}"},"name":"check_connector_binding"}}` |
+| `check_connector_binding` | The command line | `grand-finale tool call check_connector_binding --input '{"binding":"{}","plan":"{}"}'` |
+| `simulate_scenario` | The form on the API page | `en/api/?tool=simulate_scenario&scenario=late-confirmation#tool-simulate_scenario` |
+| `simulate_scenario` | WebMCP | `{"input":{"scenario":"late-confirmation"},"name":"simulate_scenario"}` |
+| `simulate_scenario` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"late-confirmation"},"name":"simulate_scenario"}}` |
+| `explain_run` | The form on the API page | `en/api/?tool=explain_run&scenario=late-confirmation#tool-explain_run` |
+| `explain_run` | WebMCP | `{"input":{"scenario":"late-confirmation"},"name":"explain_run"}` |
+| `explain_run` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"late-confirmation"},"name":"explain_run"}}` |
+
 <!-- gf:capabilities:end -->
 
 `scripts/parity.test.mjs` puts the same calls, generated from the schemas, to all four and compares the

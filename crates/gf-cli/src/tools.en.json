@@ -1,1 +1,1708 @@
-{"tools":[],"errors":[]}
+{
+  "errors": [
+    {
+      "exit": 2,
+      "id": "unknown_tool",
+      "text": "There is no such tool."
+    },
+    {
+      "exit": 3,
+      "id": "not_offered",
+      "text": "The tool exists and is not offered on this surface."
+    },
+    {
+      "exit": 2,
+      "id": "input_invalid",
+      "text": "The arguments do not fit the tool's schema."
+    },
+    {
+      "exit": 1,
+      "id": "refused",
+      "text": "The arguments are sound and what they ask for cannot be had, such as an entry that is not there."
+    },
+    {
+      "exit": 4,
+      "id": "data_unavailable",
+      "text": "A file of the site or the simulator could not be read."
+    },
+    {
+      "exit": 5,
+      "id": "defect",
+      "text": "A fault of the tool, not of its caller."
+    }
+  ],
+  "fingerprint": "sha256:1e95f328fc9e93a8f1cb9c4318cba6d208a097d36be9a61c73b88901609c88b9",
+  "instructions": "All public data of the site as JSON, tools for a browser or an assistant, and a place to try each one yourself. The tools only read and simulate. No tool can hand anything over, sign, send or give out a key. They only read public data and compute a simulation on made-up data.",
+  "lang": "en",
+  "schema": "grand-finale.tools/v1",
+  "server": {
+    "name": "grand-finale",
+    "title": "Grand Finale",
+    "version": "0.1.0",
+    "websiteUrl": "https://ifever.dev/en/api/"
+  },
+  "tools": [
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Lists every entry of one kind (rules or connectors, say) with its title, description and the address of its page.",
+      "engine": [],
+      "example": {
+        "kind": "rules"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.list_entities",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Which kind of entries to list.",
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lang": {
+            "description": "The language of the texts; the page's own when left out.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "list_entities",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "api": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "title",
+                "description",
+                "url",
+                "api"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "lang",
+          "count",
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "List the entries",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Returns the whole document of one entry: what its page says, links to related entries and the page's address in both languages.",
+      "engine": [],
+      "example": {
+        "id": "hold-and-stand-down",
+        "kind": "rules"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.get_entity",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "The entry's id, as listing or searching returns it.",
+            "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "description": "The kind of the entry.",
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lang": {
+            "description": "The language of the texts; the page's own when left out.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "get_entity",
+      "outputSchema": {
+        "properties": {
+          "alternate": {
+            "type": "object"
+          },
+          "api": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array"
+          },
+          "schema": {
+            "const": "grand-finale.api-entity/v1"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema",
+          "kind",
+          "id",
+          "lang",
+          "title",
+          "description",
+          "url",
+          "api",
+          "alternate",
+          "links",
+          "data"
+        ],
+        "type": "object"
+      },
+      "title": "Read one entry",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Finds the entries whose title, description or id holds every word you give. Letter case and accents do not matter.",
+      "engine": [],
+      "example": {
+        "query": "quorum"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.search_site",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Narrows the search to one kind.",
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "title": "Only this kind",
+            "type": "string"
+          },
+          "lang": {
+            "description": "The language of the texts; the page's own when left out.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "limit": {
+            "description": "The most entries to return; 20 when left out.",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "At most",
+            "type": "integer"
+          },
+          "query": {
+            "description": "One word or more.",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Words to find",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "search_site",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "description": "How many entries match, before the limit.",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "api": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "title",
+                "description",
+                "url",
+                "api"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "lang",
+          "count",
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Search",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Returns the description of the whole public API as OpenAPI 3.1: every path, its parameters and the schema of its answer. It is the very document the site publishes as api/v1/openapi.json.",
+      "engine": [],
+      "example": {},
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.describe_api",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "describe_api",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "externalDocs": {
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "info": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "license": {
+                "type": "object"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "version",
+              "summary",
+              "description",
+              "license"
+            ],
+            "type": "object"
+          },
+          "jsonSchemaDialect": {
+            "type": "string"
+          },
+          "openapi": {
+            "pattern": "^3\\.1\\.",
+            "type": "string"
+          },
+          "paths": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "get": {
+                  "required": [
+                    "operationId",
+                    "summary",
+                    "responses"
+                  ],
+                  "type": "object"
+                },
+                "parameters": {
+                  "type": "array"
+                }
+              },
+              "required": [
+                "get"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "servers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "openapi",
+          "info",
+          "jsonSchemaDialect",
+          "servers",
+          "externalDocs",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "title": "Describe the API",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "plan_report",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds ready questions with which AlgoGlyph's own server can verify that time, and that nothing is reached without silence and the friends' agreement. The plan is neither sent nor stored.",
+      "engine": [
+        "plan_report"
+      ],
+      "example": {
+        "plan": "{}"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.plan.validate_plan",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "description": "A plan in the grand-finale.plan/v1 schema, as an object or as text.",
+            "maxLength": 200000,
+            "title": "Plan (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "module": "plan",
+      "name": "validate_plan",
+      "outputSchema": {
+        "$defs": {
+          "issue": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "path",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "authorization": {
+            "enum": [
+              "valid",
+              "missing",
+              "invalid"
+            ]
+          },
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/$defs/issue"
+            },
+            "type": "array"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "routes": {
+            "additionalProperties": false,
+            "description": "Every route from the check-in to an effect, as a question (invariant S1); null when the plan's graph cannot be walked.",
+            "properties": {
+              "effects": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "may_pass": {
+                      "description": "The labels a route to this effect may have: 1 silence after a whole window, 2 enough friends agreed, 4 an unknown outcome, 8 a call for help. Any other label in the answer is an unsafe route.",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "vertex": {
+                      "description": "Its place in `paths` of the answer.",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "vertex",
+                    "may_pass"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "second_opinion": {
+                "additionalProperties": false,
+                "description": "The question for AlgoGlyph's MCP server; its `paths` lists [label, number of routes] for every vertex.",
+                "properties": {
+                  "arguments": {
+                    "type": "object"
+                  },
+                  "tool": {
+                    "const": "algoglyph_dag-path-labels"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "arguments"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "effects",
+              "second_opinion"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "soonest": {
+            "description": "For each effect, the least time after a due challenge: a lower bound, never a forecast.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "at_least": {
+                  "type": "string"
+                },
+                "route": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "at_least": {
+                        "type": "string"
+                      },
+                      "node": {
+                        "type": "string"
+                      },
+                      "on": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "node",
+                      "at_least"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "second_opinion": {
+                  "additionalProperties": false,
+                  "description": "The same question for AlgoGlyph's MCP server; its `cost` is in seconds.",
+                  "properties": {
+                    "arguments": {
+                      "type": "object"
+                    },
+                    "tool": {
+                      "const": "algoglyph_graph_dijkstra"
+                    }
+                  },
+                  "required": [
+                    "tool",
+                    "arguments"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "action",
+                "at_least",
+                "route",
+                "second_opinion"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/$defs/issue"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok",
+          "digest",
+          "authorization",
+          "errors",
+          "warnings",
+          "soonest",
+          "routes"
+        ],
+        "type": "object"
+      },
+      "title": "Check a plan",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Lists the connectors of the engine's contract: direction, role, what each does and its state. A built one is verified against an emulated provider in the tests, not in live use; a pending one says what it waits for.",
+      "engine": [
+        "connectors"
+      ],
+      "example": {
+        "direction": "inbound",
+        "state": "built"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.connectors.list_connectors",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "description": "An input takes in answers and observations, an output hands over or publishes. Both when left out.",
+            "enum": [
+              "inbound",
+              "outbound"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "state": {
+            "description": "How far the connector is. All when left out.",
+            "enum": [
+              "built",
+              "pending",
+              "declined"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "module": "connectors",
+      "name": "list_connectors",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "built": {
+            "type": "integer"
+          },
+          "connectors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "aliases": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "blocker": {
+                  "type": "string"
+                },
+                "capabilities": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "op": {
+                        "enum": [
+                          "read",
+                          "execute"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "kind"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "direction": {
+                  "enum": [
+                    "inbound",
+                    "outbound"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "issue": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "built",
+                    "pending",
+                    "declined"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "description": "Its page, with the form that makes its settings.",
+                  "type": "string"
+                },
+                "verified": {
+                  "description": "What a built one was verified against.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "url",
+                "aliases",
+                "direction",
+                "role",
+                "capabilities",
+                "state"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "contract": {
+            "type": "integer"
+          },
+          "count": {
+            "description": "How many the filter let through.",
+            "type": "integer"
+          },
+          "schema": {
+            "const": "grand-finale.connector-contract/v1"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema",
+          "contract",
+          "built",
+          "total",
+          "count",
+          "connectors"
+        ],
+        "type": "object"
+      },
+      "title": "List the connectors",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Returns one connector's whole contract: its settings and which of them are secret, its limits, the proof it reads and how long a repeated send is safe. A built one comes with a valid example binding.",
+      "engine": [
+        "connectors",
+        "connector"
+      ],
+      "example": {
+        "connector": "email-check-in"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.connectors.describe_connector",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "connector": {
+            "description": "The connector's id, or the name of its page, such as potvrzeni-e-mailem.",
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "title": "Connector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connector"
+        ],
+        "type": "object"
+      },
+      "module": "connectors",
+      "name": "describe_connector",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "blocker": {
+            "type": "string"
+          },
+          "capabilities": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "op": {
+                  "enum": [
+                    "read",
+                    "execute"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "channels": {
+            "type": "boolean"
+          },
+          "config_version": {
+            "type": "integer"
+          },
+          "contract": {
+            "type": "integer"
+          },
+          "direction": {
+            "enum": [
+              "inbound",
+              "outbound"
+            ]
+          },
+          "example": {
+            "additionalProperties": false,
+            "description": "A binding its own check accepts, and the plan in the repository it is for.",
+            "properties": {
+              "binding": {
+                "type": "object"
+              },
+              "plan": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "binding"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "idempotency_window": {
+            "description": "Seconds in which the provider drops a repeat; null when it never does.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "issue": {
+            "type": "string"
+          },
+          "limits": {
+            "additionalProperties": false,
+            "properties": {
+              "attempts": {
+                "type": "integer"
+              },
+              "max_body_bytes": {
+                "type": "integer"
+              },
+              "per_minute": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "max_body_bytes",
+              "per_minute",
+              "attempts"
+            ],
+            "type": "object"
+          },
+          "proof": {
+            "enum": [
+              "code",
+              "signature",
+              null
+            ]
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string"
+          },
+          "runtimes": {
+            "items": {
+              "enum": [
+                "simulator",
+                "host"
+              ]
+            },
+            "type": "array"
+          },
+          "settings": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "about": {
+                  "type": "string"
+                },
+                "list": {
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "secret": {
+                  "description": "Given only as a reference, secret:<name>, never as a value.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "required",
+                "secret",
+                "list",
+                "about"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "state": {
+            "enum": [
+              "built",
+              "pending",
+              "declined"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "contract",
+          "config_version",
+          "direction",
+          "role",
+          "capabilities",
+          "runtimes",
+          "aliases",
+          "limits",
+          "settings",
+          "proof",
+          "channels",
+          "idempotency_window",
+          "public",
+          "state",
+          "example"
+        ],
+        "type": "object"
+      },
+      "title": "Describe a connector",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "binding_check",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Judges a connector's settings against a plan the way a host does before anything is sent, and returns every problem with the field it is about. A secret is given only by its name. Nothing is sent or stored.",
+      "engine": [
+        "binding_check"
+      ],
+      "example": {
+        "binding": "{}",
+        "plan": "{}"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.connectors.check_connector_binding",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "description": "A document in the grand-finale.binding/v1 schema, as the form on a connector's page makes it.",
+            "maxLength": 40000,
+            "title": "The connector's settings (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "plan": {
+            "description": "The plan the connector is set up for, as an object or as text.",
+            "maxLength": 200000,
+            "title": "Plan (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan",
+          "binding"
+        ],
+        "type": "object"
+      },
+      "module": "connectors",
+      "name": "check_connector_binding",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "connector": {
+            "description": "null when the settings or the plan could not be read.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "additionalProperties": false,
+            "description": "The first reason, in the connectors' one taxonomy of errors.",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "problems": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "field",
+                "why"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok",
+          "connector"
+        ],
+        "type": "object"
+      },
+      "title": "Check a connector's settings",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "simulation",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Runs one of the sample scenarios through the real engine. Returns how it ended, what the plan would do (simulated) and the digest of the run, which must equal the command line's. Nothing is sent anywhere.",
+      "engine": [
+        "simulate"
+      ],
+      "example": {
+        "scenario": "late-confirmation"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.simulation.simulate_scenario",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario": {
+            "description": "Which sample scenario to run.",
+            "enum": [
+              "automated-activity",
+              "cancel-after-effect",
+              "cancel-during-hold",
+              "cautious-policy",
+              "channel-outage",
+              "conflicting-attestations",
+              "early-stand-down",
+              "evening-walk-missed",
+              "family-archive-handover",
+              "forged-and-replayed",
+              "forged-attestations",
+              "friend-confirms-contact",
+              "friends-disagree",
+              "late-confirmation",
+              "maintainer-handover",
+              "malformed-and-duplicates",
+              "no-agreement",
+              "partition-recovery",
+              "ride-without-a-return",
+              "silent-release",
+              "timely-confirmation",
+              "trusted-person-reaches"
+            ],
+            "title": "Scenario",
+            "type": "string"
+          },
+          "until": {
+            "description": "Time since the first challenge, such as 9d or 1d12h; runs to the end when left out.",
+            "pattern": "^([0-9]{1,4}[smhd]){1,4}$",
+            "title": "Stop after",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "module": "simulation",
+      "name": "simulate_scenario",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "as_published": {
+            "description": "Whether the digest equals the one the site was built with; null when the run was cut short with `until`.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "cycles": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "cycle": {
+                  "type": "integer"
+                },
+                "result": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cycle",
+                "result"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "now": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "plan_digest": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "simulated_effects": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "at",
+                "cycle",
+                "kind",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "state": {
+            "type": "string"
+          },
+          "trace_digest": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario",
+          "plan",
+          "plan_digest",
+          "trace_digest",
+          "as_published",
+          "now",
+          "state",
+          "reason",
+          "cycles",
+          "simulated_effects",
+          "url"
+        ],
+        "type": "object"
+      },
+      "title": "Run a scenario",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "simulation",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Runs a scenario and says step by step in plain words what happened, which rule decided and who could still step in. It explains only when the digest of the run matches.",
+      "engine": [
+        "simulate"
+      ],
+      "example": {
+        "scenario": "late-confirmation"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.simulation.explain_run",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lang": {
+            "description": "The language of the texts; the page's own when left out.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "scenario": {
+            "description": "Which sample scenario to explain.",
+            "enum": [
+              "automated-activity",
+              "cancel-after-effect",
+              "cancel-during-hold",
+              "cautious-policy",
+              "channel-outage",
+              "conflicting-attestations",
+              "early-stand-down",
+              "evening-walk-missed",
+              "family-archive-handover",
+              "forged-and-replayed",
+              "forged-attestations",
+              "friend-confirms-contact",
+              "friends-disagree",
+              "late-confirmation",
+              "maintainer-handover",
+              "malformed-and-duplicates",
+              "no-agreement",
+              "partition-recovery",
+              "ride-without-a-return",
+              "silent-release",
+              "timely-confirmation",
+              "trusted-person-reaches"
+            ],
+            "title": "Scenario",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "module": "simulation",
+      "name": "explain_run",
+      "outputSchema": {
+        "$defs": {
+          "step": {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "engine_rule": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "rule": {
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "url"
+                ],
+                "type": "object"
+              },
+              "then": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "where": {
+                "type": "string"
+              },
+              "who_can_step_in": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "n",
+              "at",
+              "offset",
+              "what",
+              "where",
+              "then",
+              "who_can_step_in",
+              "engine_rule"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "decided": {
+            "$ref": "#/$defs/step"
+          },
+          "end": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/$defs/step"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "title": {
+            "type": "string"
+          },
+          "trace_digest": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario",
+          "title",
+          "end",
+          "trace_digest",
+          "decided",
+          "steps",
+          "url"
+        ],
+        "type": "object"
+      },
+      "title": "Explain a run",
+      "version": 1
+    }
+  ]
+}

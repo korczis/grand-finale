@@ -541,6 +541,18 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
+description = "Returns the description of the whole public API as OpenAPI 3.1: every path, its parameters and the schema of its answer. It is the very document the site publishes as api/v1/openapi.json."
+id = "gf.catalog.describe_api"
+name = "describe_api"
+params = []
+title = "Describe the API"
+version = 1
+
+[extra.tools.example]
+
+[extra.tools.types]
+
+[[extra.tools]]
 description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds ready questions with which AlgoGlyph's own server can verify that time, and that nothing is reached without silence and the friends' agreement. The plan is neither sent nor stored."
 id = "gf.plan.validate_plan"
 name = "validate_plan"

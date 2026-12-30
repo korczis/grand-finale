@@ -541,6 +541,18 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
+description = "Vrátí popis celého veřejného API ve formátu OpenAPI 3.1: každou cestu, její parametry a schéma odpovědi. Je to tentýž dokument, který web zveřejňuje jako api/v1/openapi.json."
+id = "gf.catalog.describe_api"
+name = "describe_api"
+params = []
+title = "Popsat API"
+version = 1
+
+[extra.tools.example]
+
+[extra.tools.types]
+
+[[extra.tools]]
 description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotové dotazy, kterými si tento čas i to, že k ničemu nevede cesta bez ticha a shody přátel, můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá."
 id = "gf.plan.validate_plan"
 name = "validate_plan"
