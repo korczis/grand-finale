@@ -38,6 +38,12 @@ id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.adapter]
 id = "channel.git.signed"
 label = "registered, inert"

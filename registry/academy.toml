@@ -494,3 +494,87 @@ cs.text = "Nic, tajemství doplním po spuštění."
 en.text = "Nothing, I will add the secret after the start."
 cs.why = "Bez názvu nastavení není úplné a kontrola ho odmítne dřív, než se cokoli spustí."
 en.why = "Without the name the settings are incomplete, and the check refuses them before anything starts."
+
+[[lesson]]
+id = "check-the-plan"
+slug_cs = "zkontroluj-plan"
+slug_en = "check-the-plan"
+minutes = 6
+use_cases = ["maintainer-handover", "contact-outage"]
+rules = ["safe-path-to-action", "unknown-is-not-silence", "authorized-revision"]
+features = ["visual-editor", "separate-effect-conditions"]
+audiences = ["maintainers-founders", "self-hosters"]
+connectors = ["git-signed-commit"]
+cs.title = "Nech plán zkontrolovat, než mu uvěříš"
+en.title = "Have the plan checked before you trust it"
+cs.description = "Projdi čtyři otázky, na které musí plán odpovědět ještě před spuštěním, a vyzkoušej si algoritmy, které je rozhodují."
+en.description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+cs.prompt = "Marek nechce, aby se plán při výpadku spojení zasekl. Přidá proto cestu z výsledku „nevím“ rovnou k předání projektu. Co udělá kontrola plánu?"
+en.prompt = "Marek does not want the plan to get stuck when a connection fails, so he adds a route from the outcome \"unknown\" straight to the handover. What does the plan check do?"
+cs.body = """
+## Plán je mapa cest
+
+Kroky plánu jsou místa a výsledky kroků jsou cesty mezi nimi. Jeden cyklus projde jedinou cestou. Kontrola proto nehádá, která to bude: prověří všechny, dřív než se plán poprvé spustí.
+
+## Čtyři otázky, které rozhodne výpočet
+
+1. **Netočí se plán v kruhu?** Kroky se musí dát seřadit tak, aby každý vedl jen dopředu.
+2. **Dá se ochrana obejít?** Každá cesta k předání musí projít ověřeným tichem a shodou přátel a nesmí použít výsledek „nevím“.
+3. **Ptá se plán dřív, než čeká?** K čekání na odpověď nesmí vést cesta, na které výzva vůbec neodešla.
+4. **Kdy nejdřív může k předání dojít?** Kontrola sečte nejkratší možné lhůty. Je to spodní mez, ne předpověď.
+
+## Vyzkoušej si je
+
+[Spusť algoritmy přímo na stránce](/architektura/majordomus-prismatic-algoglyph/#learn): u každého uvidíš zadání, výsledek a čas, který potřeboval tvůj prohlížeč. Cvičení pak otevře jeho kód s jednou záměrnou chybou a nezávislá kontrola řekne, co přestalo platit.
+
+Potom si níže přehraj výpadek kontaktu. Uvidíš, jak se plán při nejistotě zastaví a k předání nedojde.
+
+## Co kontrola neříká
+
+Plán, který prošel, má bezpečné cesty. Jestli jsi vybral správné lidi a rozumné lhůty, za tebe neposoudí.
+"""
+en.body = """
+## A plan is a map of routes
+
+The steps are places and their outcomes are the routes between them. One cycle walks a single route. The check does not guess which one: it examines them all, before the plan runs for the first time.
+
+## Four questions a computation decides
+
+1. **Does the plan run in a circle?** The steps must have an order in which each leads only forward.
+2. **Can the protection be bypassed?** Every route to the handover must pass verified silence and the friends' agreement, and none may use the outcome "unknown".
+3. **Does the plan ask before it waits?** No route may reach the wait for an answer without the challenge having been sent.
+4. **How soon could the handover happen?** The check adds up the shortest possible waits. That is a lower bound, not a forecast.
+
+## Try them
+
+[Run the algorithms on the page](/en/architecture/majordomus-prismatic-algoglyph/#learn): each shows its input, its answer and the time your browser needed. An exercise then opens its code with one deliberate mistake, and an independent check names what stopped holding.
+
+Then play the contact outage below. You will see the plan stop when it cannot tell, with no handover.
+
+## What the check does not say
+
+A plan that passes has safe routes. Whether you chose the right people and sensible waits is not something it can judge for you.
+"""
+
+[lesson.proof]
+use_case = "maintainer-handover"
+engine_rule = "effect.simulated_release"
+
+[[lesson.choice]]
+cs.text = "Přijme ho, nová cesta je jen záloha."
+en.text = "It accepts the plan, the new route is only a fallback."
+cs.why = "Pro kontrolu záloha neexistuje. Stačí jediná nebezpečná cesta a plán neprojde, i kdyby se po ní mělo jít jen výjimečně."
+en.why = "To the check there is no such thing as a fallback. One unsafe route is enough to refuse the plan, however rarely it would be taken."
+
+[[lesson.choice]]
+right = true
+cs.text = "Odmítne ho a pojmenuje porušené pravidlo."
+en.text = "It refuses the plan and names the broken rule."
+cs.why = "„Nevím“ není ticho. Každá cesta k předání musí projít ověřeným tichem a shodou přátel. Záznam níže ukazuje předání, ke kterému došlo právě takovou cestou."
+en.why = "\"Unknown\" is not silence. Every route to the handover must pass verified silence and the friends' agreement. The recording below shows a handover that took exactly such a route."
+
+[[lesson.choice]]
+cs.text = "Přijme ho a zastaví se až za běhu."
+en.text = "It accepts the plan and stops only when it runs."
+cs.why = "Za běhu se cesta ověřuje znovu, ale jen jako druhá pojistka. Takový plán odmítne už kontrola předem."
+en.why = "The route is verified again at run time, but only as a second safeguard. The check beforehand already refuses such a plan."

@@ -138,7 +138,7 @@ file = "api/v1/en/connectors/email-check-in.json"
 title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.kinds]]
-count = 7
+count = 8
 id = "lessons"
 index = "api/v1/en/lessons/index.json"
 name = "Lessons"

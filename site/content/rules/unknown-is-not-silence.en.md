@@ -33,6 +33,12 @@ id = "unknown-is-a-state"
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [extra.adr]
 id = "0008"
 path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"

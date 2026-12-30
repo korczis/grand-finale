@@ -138,7 +138,7 @@ file = "api/v1/cs/connectors/email-check-in.json"
 title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 
 [[extra.kinds]]
-count = 7
+count = 8
 id = "lessons"
 index = "api/v1/cs/lessons/index.json"
 name = "Lekce"
