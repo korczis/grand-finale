@@ -326,6 +326,7 @@ alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a o
 label = "Tvoje odvolání: nic se nestane"
 offset = "+10d12h"
 path = "simulace/predani-duverneho-balicku/?step=16#s16"
+run = "sim/cancel-during-hold.json"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.proof.steps]]

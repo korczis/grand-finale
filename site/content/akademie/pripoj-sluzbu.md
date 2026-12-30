@@ -240,6 +240,7 @@ alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpov
 label = "Důkaz odmítnut"
 offset = "+17d"
 path = "simulace/podvrzene-odpovedi/?step=11#s11"
+run = "sim/forged-and-replayed.json"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.proof.steps]]

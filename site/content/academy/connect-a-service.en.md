@@ -240,6 +240,7 @@ alt = "Timeline (derived from the simulation): Forged and replayed replies"
 label = "Evidence rejected"
 offset = "+17d"
 path = "en/simulate/forged-replies/?step=11#s11"
+run = "sim/forged-and-replayed.json"
 title = "Forged and replayed replies"
 
 [[extra.proof.steps]]

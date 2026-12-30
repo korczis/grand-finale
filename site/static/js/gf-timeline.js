@@ -4,8 +4,10 @@
 // `fields` names which property of an event is its id, time, lane, kind and label, `kinds` maps
 // a kind to a theme token and a symbol, `words` is a file of names for the lanes. It follows
 // the theme, zooms and pans (buttons, Ctrl/Cmd + wheel, a drag), opens full screen, keeps its
-// window in the URL, and is chained to a player both ways: it marks the step a `gf:step` names
-// and asks for the step a reader chooses (`gf:go` with `n`, and `gf:timeline` for anyone else).
+// window in the URL, and is chained both ways to a player of the same run (`run`): it marks the
+// step a `gf:step` of that run names and asks for the step a reader chooses (`gf:go` with `n` and
+// `run`, and `gf:timeline` for anyone else). A step of another run is another event: it marks
+// nothing here. The chosen step is said in words under the chart (`chosen`).
 // Every method that changes it returns it, so a script can chain calls on `el.__gfTimeline`.
 // ECharts loads on use, when the figure nears the viewport.
 (() => {
@@ -32,6 +34,8 @@
     rejected: ['--color-fg-danger', 'rect'], ignored: ['--color-body-subtle', 'rect'],
     intent: ['--color-fg-warning', 'diamond'], late: ['--color-fg-warning', 'diamond'],
   };
+  // Events of several kinds at one place: a mark of its own, for it is none of their kinds.
+  const SEVERAL = ['--color-heading', 'roundRect'];
   const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule' };
 
   document.addEventListener('alpine:init', () => window.Alpine.data('gfTimeline', (events, opts = {}) => ({
@@ -43,6 +47,7 @@
       this.f = { ...FIELDS, ...opts.fields };
       this.kinds = { ...KINDS, ...opts.kinds };
       this.param = opts.param || 'tl';
+      this.run = opts.run || '';
       this.names = (lane) => lane;
       this.events = events;
       // The figure itself: inside a method called from a button, Alpine's $el is that button.
@@ -54,7 +59,15 @@
         this.mount();
       }, { rootMargin: '300px' });
       io.observe(this.$el);
-      window.addEventListener('gf:step', (ev) => this.mark(ev.detail.n));
+      window.addEventListener('gf:step', (ev) => this.mark((ev.detail.run || '') === this.run ? ev.detail.n : 0));
+      // Back and forward bring the window and the kinds of that address, before the player of the
+      // page marks its step in them (hence the capture).
+      window.addEventListener('popstate', () => {
+        clearTimeout(this.regroup);
+        this.window = null;
+        this.hidden = null;
+        this.paint();
+      }, { capture: true });
       new MutationObserver(() => this.paint()).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     },
     async mount() {
@@ -67,10 +80,12 @@
         chart.__v_skip = true;
         this.chart = chart;
         chart.on('click', (p) => p.data && this.choose(p.data.id));
-        // The legend hides and shows kinds; the hidden ones are kept in the URL with the window.
+        // The legend hides and shows kinds; the hidden ones are kept in the URL with the window,
+        // and the marks are grouped again from the events that stay.
         chart.on('legendselectchanged', (p) => {
           this.hidden = Object.keys(p.selected).filter((k) => !p.selected[k]);
           this.remember();
+          this.paint();
         });
         // A new window: kept in the URL, and the marks grouped again for it once the reader stops.
         chart.on('datazoom', () => {
@@ -107,8 +122,10 @@
       const mark = (kind) => this.kinds[kind] ?? ['--color-heading', 'circle'];
       const kinds = [...new Set(this.events.map((e) => e[f.kind]))];
       const labels = Object.fromEntries(this.events.map((e) => [e[f.kind], e[f.kindLabel]]));
+      const hidden = this.hidden ?? this.unwanted();
       // Steps of one lane closer in time than a mark's width at the window shown are one mark, so
-      // no two marks overlap; zooming in parts them again. One pass, in the run's order.
+      // no two marks overlap; zooming in parts them again. One pass, in the run's order, over the
+      // kinds the legend shows: a hidden kind never takes a shown step with it.
       const times = this.events.map((e) => Date.parse(e[f.at]));
       const [lo, hi] = [Math.min(...times), Math.max(...times)];
       const [ws, we] = this.window ?? this.asked();
@@ -117,6 +134,7 @@
       const groups = [];
       const open = new Map();
       this.events.forEach((e, i) => {
+        if (hidden.includes(e[f.kind])) return;
         const g = open.get(e[f.lane]);
         if (g && times[i] - g.t <= near) g.list.push(e);
         else {
@@ -134,7 +152,7 @@
           trigger: 'item', enterable: true, confine: true, backgroundColor: card, borderColor: line, textStyle: { color: ink, fontSize: 14 },
           // The step's rule is a link in the tooltip, so a mark leads to the page that explains it.
           formatter: ({ data }) => `${data.steps.map((x) => `<strong>${escape(x.id)}. ${escape(x.label)}</strong>${
-            x.link ? `<br><a class="gf-tl-link" href="${escape(base() + x.link.path)}">${escape(x.link.title)} →</a>` : ''}`).join('<br>')}<br>${escape(data.kindLabel)} · ${escape(data.offset)}`,
+            x.link ? `<br><a class="gf-tl-link" href="${escape(base() + x.link.path)}">${escape(x.link.title)} →</a>` : ''}<br>${escape(x.kindLabel)} · ${escape(x.offset)}`).join('<br>')}`,
         },
         xAxis: { type: 'time', axisLabel: { color: body, fontSize: 13, hideOverlap: true }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
         yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, width: 140, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
@@ -145,32 +163,53 @@
         legend: {
           type: 'scroll', top: 0, left: 0, itemGap: 16, itemWidth: 14, itemHeight: 14, textStyle: { color: body, fontSize: 13 },
           pageTextStyle: { color: body }, inactiveColor: line,
-          selected: Object.fromEntries((this.hidden ?? this.unwanted()).map((k) => [k, false])),
+          selected: Object.fromEntries(hidden.map((k) => [k, false])),
           data: kinds.map((k) => ({ name: k, icon: mark(k)[1], itemStyle: { color: card, borderColor: token(mark(k)[0]), borderWidth: 2 } })),
           formatter: (k) => labels[k] ?? k,
         },
-        // Steps of one lane at one instant are one mark (its label "12-15"), so no two marks
-        // are ever drawn over each other; its tooltip lists every step it holds.
-        series: kinds.map((kind) => {
-          const [color, symbol] = mark(kind);
+        // Steps of one lane at one instant are one mark (its label "12–15", or "12 +2" when they
+        // do not follow each other), so no two marks are ever drawn over each other; its tooltip
+        // lists every step it holds with its own kind and time. Steps of one kind keep its colour
+        // and shape; steps of several kinds are a mark of their own.
+        series: [...kinds, ''].map((kind) => {
+          const [color, symbol] = kind ? mark(kind) : SEVERAL;
           return {
             type: 'scatter', name: kind, symbol,
-            data: groups.filter((g) => g.at(-1)[f.kind] === kind).map((g) => {
-              const [e, last] = [g[0], g.at(-1)];
+            data: groups.filter((g) => (g.every((x) => x[f.kind] === g[0][f.kind]) ? g[0][f.kind] : '') === kind).map((g) => {
+              const e = g[0];
               const ids = g.map((x) => x[f.id]);
               const now = ids.includes(this.now);
               return {
-                value: [e[f.at], lanes.indexOf(e[f.lane])], id: e[f.id], ids, kindLabel: last[f.kindLabel], offset: e[f.offset],
-                steps: g.map((x) => ({ id: x[f.id], label: x[f.label], link: x[f.link] })),
+                value: [e[f.at], lanes.indexOf(e[f.lane])], id: e[f.id], ids,
+                steps: g.map((x) => this.told(x)),
                 symbolSize: now ? 30 : 22,
                 itemStyle: { color: card, borderColor: token(color), borderWidth: now ? 4 : 2, shadowBlur: now ? 12 : 0, shadowColor: token(color) },
               };
             }),
-            label: { show: true, formatter: ({ data }) => (data.ids.length > 1 ? `${data.ids[0]}–${data.ids.at(-1)}` : data.id), color: ink, fontSize: 12, fontWeight: 700 },
+            label: { show: true, formatter: ({ data }) => this.numbers(data.ids), color: ink, fontSize: 12, fontWeight: 700 },
             emphasis: { scale: 1.2 },
           };
         }),
       };
+    },
+    /** What is said about an event, wherever it is said. */
+    told(e) {
+      const { f } = this;
+      return { id: e[f.id], label: e[f.label], kindLabel: e[f.kindLabel], offset: e[f.offset], link: e[f.link] };
+    },
+    /** The step marked now, in words, or null. */
+    get chosen() {
+      const e = this.events.find((x) => x[this.f.id] === this.now);
+      return e ? this.told(e) : null;
+    },
+    /** Where the marked step's rule is explained. */
+    get reason() {
+      return this.chosen?.link ? base() + this.chosen.link.path : null;
+    },
+    /** The steps of one mark: "7", "12–15" when they follow each other, else "12 +2". */
+    numbers(ids) {
+      if (ids.length === 1) return String(ids[0]);
+      return ids.at(-1) - ids[0] === ids.length - 1 ? `${ids[0]}–${ids.at(-1)}` : `${ids[0]} +${ids.length - 1}`;
     },
     paint() {
       this.chart?.setOption(this.option(), true);
@@ -193,14 +232,20 @@
         const [lo, hi] = [Math.min(...times), Math.max(...times)];
         const at = hi > lo ? ((t - lo) / (hi - lo)) * 100 : 50;
         const [s, end] = this.current();
-        if (at < s || at > end) this.window = this.clamp(at - (end - s) / 2, at + (end - s) / 2);
+        if (at < s || at > end) {
+          this.window = this.clamp(at - (end - s) / 2, at + (end - s) / 2);
+          this.remember(this.window);
+        }
       }
       return this.paint();
     },
-    /** The reader chose an event: the player goes to its step, and whoever listens is told. */
+    /** The reader chose an event: it is marked here, a player of this run goes to its step, and
+     * whoever listens is told. */
     choose(n) {
-      window.dispatchEvent(new CustomEvent('gf:go', { detail: { n } }));
-      window.dispatchEvent(new CustomEvent('gf:timeline', { detail: { n } }));
+      this.mark(n);
+      const detail = { n, run: this.run };
+      window.dispatchEvent(new CustomEvent('gf:go', { detail }));
+      window.dispatchEvent(new CustomEvent('gf:timeline', { detail }));
       return this;
     },
     current() {

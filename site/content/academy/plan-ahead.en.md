@@ -234,6 +234,7 @@ alt = "Timeline (derived from the simulation): Passing a digital archive to a de
 label = "Simulated effect (nothing is sent)"
 offset = "+11d1h"
 path = "en/simulate/digital-archive-handover/?step=16#s16"
+run = "sim/family-archive-handover.json"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.proof.steps]]

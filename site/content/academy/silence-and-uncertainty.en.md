@@ -377,6 +377,7 @@ alt = "Timeline (derived from the simulation): Contact outage: unknown, not esca
 label = "Unknown: the observation is incomplete"
 offset = "+7d1h"
 path = "en/simulate/contact-outage/?step=3#s3"
+run = "sim/channel-outage.json"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.proof.steps]]

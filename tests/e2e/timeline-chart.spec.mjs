@@ -98,9 +98,10 @@ test('zoomed by its buttons, the window kept in the address and opened from it',
   await page.goto(`${BASE}${ARCHIVE.en}?view=timeline&tl=20-60`);
   await ready(page);
   expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([20, 60]);
-  // A step outside the window brings the window to it.
+  // A step outside the window brings the window to it, and the address says the window shown.
   await tl(page, (el) => el.__gfTimeline.mark(1));
-  expect((await tl(page, (el) => el.__gfTimeline.current()))[0]).toBe(0);
+  expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 40]);
+  expect(new URL(page.url()).searchParams.get('tl')).toBe('0-40');
   await page.locator('[data-tl-reset]').click();
   expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 100]);
   expect(new URL(page.url()).searchParams.get('tl')).toBeNull();
@@ -108,6 +109,51 @@ test('zoomed by its buttons, the window kept in the address and opened from it',
   await page.goto(`${BASE}${ARCHIVE.en}?view=timeline&tl=70-10`);
   await ready(page);
   expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 100]);
+});
+
+test('back brings the window and the hidden kinds of that address', async ({ page }) => {
+  await timeline(page, ARCHIVE.en, '&tl=0-60');
+  const kind = await tl(page, (el) => el.__gfTimeline.events[0].kind);
+  await page.evaluate((k) => {
+    const url = new URL(location.href);
+    url.searchParams.set('tl', '0-90');
+    url.searchParams.set('tlhide', k);
+    history.pushState(null, '', url);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  }, kind);
+  expect(await tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 90]);
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].selected)).toEqual({ [kind]: false });
+  await page.goBack();
+  await expect.poll(() => tl(page, (el) => el.__gfTimeline.current())).toEqual([0, 60]);
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().legend[0].selected)).toEqual({});
+  expect(new URL(page.url()).searchParams.get('tl')).toBe('0-60');
+});
+
+test('steps of several kinds at one place are one mark that keeps each kind and time, and a hidden kind hides only its own', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const at = '2027-01-01T00:00:00Z';
+  const e = (n, kind, when = at) => ({ n, at: when, node_kind: 'lane', kind, kind_label: kind.toUpperCase(), label: `step ${n}`, offset: `+${n}s` });
+  const drawn = (page) => tl(page, (el) => el.__gfTimeline.chart.getOption().series
+    .flatMap((s) => s.data.map((d) => ({ kind: s.name, ids: d.ids, said: d.steps.map((x) => `${x.id} ${x.kindLabel} ${x.offset}`), label: el.__gfTimeline.numbers(d.ids) }))));
+  await tl(page, (el, list) => el.__gfTimeline.show(list) && undefined, [e(1, 'request'), e(2, 'rejected'), e(3, 'accepted'), e(4, 'accepted', '2027-01-09T00:00:00Z')]);
+  expect(await drawn(page)).toEqual([
+    { kind: 'accepted', ids: [4], said: ['4 ACCEPTED +4s'], label: '4' },
+    { kind: '', ids: [1, 2, 3], said: ['1 REQUEST +1s', '2 REJECTED +2s', '3 ACCEPTED +3s'], label: '1–3' },
+  ]);
+  const tip = await tl(page, (el) => {
+    const o = el.__gfTimeline.chart.getOption();
+    return o.tooltip[0].formatter({ data: o.series.find((s) => s.name === '').data[0] });
+  });
+  for (const said of ['REQUEST · +1s', 'REJECTED · +2s', 'ACCEPTED · +3s']) expect(tip).toContain(said);
+  // The legend hides the middle one: its neighbours stay, and the mark no longer counts it.
+  await tl(page, (el) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: 'rejected' }));
+  await expect.poll(() => drawn(page)).toEqual([
+    { kind: 'accepted', ids: [4], said: ['4 ACCEPTED +4s'], label: '4' },
+    { kind: '', ids: [1, 3], said: ['1 REQUEST +1s', '3 ACCEPTED +3s'], label: '1 +1' },
+  ]);
+  // With the request hidden too, what stays is of one kind and takes its colour and shape.
+  await tl(page, (el) => el.__gfTimeline.chart.dispatchAction({ type: 'legendToggleSelect', name: 'request' }));
+  await expect.poll(async () => (await drawn(page)).map((d) => [d.kind, d.ids])).toEqual([['accepted', [3]], ['accepted', [4]]]);
 });
 
 test('a drag on the slider moves the window, and the address follows', async ({ page }) => {
@@ -145,7 +191,7 @@ test('generic: any events with the same fields, drawn by a script, calls chained
   // One event alone sits in the middle of its window.
   expect(await tl(page, (el, one) => el.__gfTimeline.show(one).mark(1).current(), [events[0]])).toEqual([0, 100]);
   // The tooltip says the label as text, never as markup.
-  const tip = await tl(page, (el) => el.__gfTimeline.chart.getOption().tooltip[0].formatter({ data: { id: 1, steps: [{ id: 1, label: 'x <b>' }], kindLabel: 'k', offset: '+1' } }));
+  const tip = await tl(page, (el) => el.__gfTimeline.chart.getOption().tooltip[0].formatter({ data: { id: 1, steps: [{ id: 1, label: 'x <b>', kindLabel: 'k', offset: '+1' }] } }));
   expect(tip).toContain('x &lt;b&gt;');
   expect(tip).not.toContain('<a');
   // A kind's legend shows its label.
@@ -254,6 +300,45 @@ for (const url of HOW) {
     expect(await marks(page)).toBe(await page.locator('[data-reference] [data-step]').count());
   });
 }
+
+test('the chart follows and moves only the player of its own run', async ({ page }) => {
+  const other = 'channel-outage';
+  await page.goto(`${BASE}en/how-it-works/?step=3`);
+  await page.locator('[data-how-timeline]').scrollIntoViewIfNeeded();
+  await ready(page);
+  const player = (fn) => page.locator('[data-cases]').evaluate(fn);
+  const at = () => player((el) => { const p = window.Alpine.$data(el); return [p.id, p.step]; });
+  const now = () => tl(page, (el) => el.__gfTimeline.now);
+  // The page opens on the reference run, the run of the chart: the two go together both ways.
+  await expect.poll(now).toBe(3);
+  const [reference] = await at();
+  expect(reference).not.toBe(other);
+  await tl(page, (el) => el.__gfTimeline.choose(5) && undefined);
+  await expect.poll(at).toEqual([reference, 5]);
+  // Another situation: its step 3 is another moment, so the chart marks nothing of it.
+  await page.locator('[data-cases]').evaluate((el, id) => window.Alpine.$data(el).choose(id, 3), other);
+  await expect.poll(at).toEqual([other, 3]);
+  await expect.poll(now).toBe(0);
+  await expect(page.locator('[data-tl-chosen] p')).toBeHidden();
+  // And a step chosen on the chart is said there, and leaves that situation where it is.
+  await tl(page, (el) => el.__gfTimeline.choose(4) && undefined);
+  expect(await now()).toBe(4);
+  const said = await tl(page, (el) => el.__gfTimeline.events[3].label);
+  await expect(page.locator('[data-tl-chosen] p')).toContainText(said);
+  expect(await at()).toEqual([other, 3]);
+});
+
+test('the marked step is said in words, with a link to the rule that decided it', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const events = await tl(page, (el) => el.__gfTimeline.events.map((e) => ({ n: e.n, label: e.label, rule: e.rule?.path })));
+  const ruled = events.find((e) => e.rule);
+  await tl(page, (el, n) => el.__gfTimeline.choose(n) && undefined, ruled.n);
+  await expect(page.locator('[data-tl-chosen] p')).toContainText(`${ruled.n}. ${ruled.label}`);
+  expect(fileFor(new URL(await page.locator('[data-tl-reason]').getAttribute('href'), BASE).href)).not.toBeNull();
+  await tl(page, (el) => el.__gfTimeline.show([{ n: 1, at: '2027-01-01T00:00:00Z', node_kind: 'a', kind: 'b', kind_label: 'B', label: 'no rule', offset: '+0' }]).mark(1) && undefined);
+  await expect(page.locator('[data-tl-chosen] p')).toContainText('1. no rule');
+  await expect(page.locator('[data-tl-reason]')).toBeHidden();
+});
 
 test('a lesson of the academy proves its point on the chart of its run', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });

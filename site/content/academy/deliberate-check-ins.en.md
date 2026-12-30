@@ -360,6 +360,7 @@ alt = "Timeline (derived from the simulation): Activity is not confirmation"
 label = "Activity recorded, confirms nothing"
 offset = "+1d"
 path = "en/simulate/activity-is-not-proof/?step=4#s4"
+run = "sim/automated-activity.json"
 title = "Activity is not confirmation"
 
 [[extra.proof.steps]]

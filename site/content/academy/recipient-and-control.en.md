@@ -326,6 +326,7 @@ alt = "Timeline (derived from the simulation): A confidential bundle and a stand
 label = "You stand down: nothing happens"
 offset = "+10d12h"
 path = "en/simulate/confidential-bundle-release/?step=16#s16"
+run = "sim/cancel-during-hold.json"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.proof.steps]]

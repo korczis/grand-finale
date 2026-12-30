@@ -90,22 +90,23 @@
         <p class="gf-section-lead text-body">{{ copy.workflow_intro }}</p>
       </div>
       {#- The six steps that decide the reference run, beside its whole timeline: a step chosen
-          here is marked on the chart, a mark chosen on the chart is chosen here, and play walks the
-          steps (js/gf-home.js gfRunSteps, js/gf-timeline.js). -#}
-      <div class="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" x-data="gfRunSteps([{% for s in ex.timeline %}{{ s.n }}{% if not loop.last %}, {% endif %}{% endfor %}])" data-how-steps>
+          here is marked on the chart, a mark chosen on the chart opens the step it belongs to, and
+          play walks the steps. Without JavaScript each row leads to its moment in the simulation
+          and every explanation is open (js/gf-home.js gfRunSteps, js/gf-timeline.js). -#}
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" x-data="gfRunSteps([{% for s in ex.timeline %}{{ s.n }}{% if not loop.last %}, {% endif %}{% endfor %}], '{{ ex.timeline_sim }}')" data-how-steps>
         <div class="min-w-0">
-          <div class="mb-2 flex items-center gap-2">
+          <div class="mb-2 flex items-center gap-2" data-js>
             <button type="button" @click="play()" :aria-pressed="playing" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-how-play><svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" x-show="!playing"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg><svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" x-cloak x-show="playing"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span x-text="playing ? '{{ copy.how_pause }}' : '{{ copy.how_play }}'">{{ copy.how_play }}</span></button>
           </div>
           <ol class="gf-timeline divide-y divide-default overflow-hidden rounded-base border border-default bg-neutral-primary">
             {% for s in ex.timeline %}
             <li class="min-w-0" data-step="{{ s.engine_rule }}" data-step-n="{{ s.n }}" :class="now === {{ s.n }} && 'bg-brand-softer'" :aria-current="now === {{ s.n }} ? 'step' : false">
-              <button type="button" @click="pick({{ s.n }})" class="flex min-h-11 w-full items-center gap-3 px-3 py-2 text-start hover:bg-neutral-secondary-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-medium">
+              <a href="{{ base }}{{ ex.timeline_sim }}?step={{ s.n }}#s{{ s.n }}" :role="'button'" :aria-expanded="now === {{ s.n }}" @click="take($event, {{ s.n }})" @keydown.space="take($event, {{ s.n }})" class="flex min-h-11 w-full items-center gap-3 px-3 py-2 text-start hover:bg-neutral-secondary-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-medium">
                 <span class="gf-step inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" aria-hidden="true">{{ loop.index }}</span>
                 <span class="w-16 shrink-0 font-mono text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
                 <span class="min-w-0 text-sm font-medium leading-snug text-heading">{{ s.label }}</span>
-              </button>
-              <div class="px-3 pb-3 ps-14 text-sm text-body" x-cloak x-show="now === {{ s.n }}">
+              </a>
+              <div class="px-3 pb-3 ps-14 text-sm text-body" x-cloak x-show="now === {{ s.n }}" data-step-why>
                 {%- if s.intervene %}<p><span class="text-body-subtle">{{ copy.how_who }}:</span> {{ s.intervene }}</p>{% endif %}
                 <p class="mt-1 flex flex-wrap gap-x-4">{% if s.rule %}<a class="inline-flex min-h-11 items-center font-semibold text-fg-brand hover:underline" href="{{ base }}{{ s.rule.path }}">{{ copy.how_rule }}: {{ s.rule.title }} →</a>{% else %}<a class="inline-flex min-h-11 items-center text-fg-brand hover:underline" href="{{ base }}{{ ex.timeline_sim }}#s{{ s.n }}">{{ trans(key="open_simulation", lang=lang) }} →</a>{% endif %}</p>
               </div>
@@ -113,7 +114,7 @@
             {% endfor %}
           </ol>
         </div>
-        <div class="min-w-0">{% set tc_steps = ex.run_steps %}{% set tc_label = ex.run_label %}{% include "gf/parts/timeline_chart.html" %}</div>
+        <div class="min-w-0">{% set tc_steps = ex.run_steps %}{% set tc_run = ex.timeline_sim %}{% set tc_label = ex.run_label %}{% include "gf/parts/timeline_chart.html" %}</div>
       </div>
       <div class="mt-6 flex flex-wrap items-center gap-4">
         <a href="{{ base }}{{ ex.timeline_sim }}" class="inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">{{ trans(key="open_simulation", lang=lang) }} <span class="ms-2" aria-hidden="true">→</span></a>

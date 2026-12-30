@@ -234,6 +234,7 @@ alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu ur
 label = "Simulovaný účinek (nic se neodešle)"
 offset = "+11d1h"
 path = "simulace/predani-digitalniho-archivu/?step=16#s16"
+run = "sim/family-archive-handover.json"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.proof.steps]]

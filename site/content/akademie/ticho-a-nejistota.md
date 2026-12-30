@@ -377,6 +377,7 @@ alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav m
 label = "Neznámý stav: pozorování neúplné"
 offset = "+7d1h"
 path = "simulace/vypadek-kontaktu/?step=3#s3"
+run = "sim/channel-outage.json"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.proof.steps]]

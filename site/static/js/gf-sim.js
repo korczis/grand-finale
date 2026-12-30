@@ -21,6 +21,8 @@
   }
   window.gfEngine = load;
 
+  /** The run a player plays, whatever base its data was asked from: `sim/<scenario>.json`. */
+  const runOf = (data) => data.slice(data.lastIndexOf('sim/'));
   const fetchJson = async (url) => {
     const r = await fetch(url);
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
@@ -63,7 +65,7 @@
       mark(show = false) {
         const i = this.step - 1;
         const past = this.own ? { nodes: this.nodes.slice(0, i + 1), edges: this.edges.slice(0, i + 1) } : null;
-        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: this.step, node: this.nodes[i] || '', edge: this.edges[i] || '', past, show } }));
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { run: runOf(this.data), n: this.step, node: this.nodes[i] || '', edge: this.edges[i] || '', past, show } }));
       },
       /** The step's place in the URL. */
       address(url, n) {
@@ -72,9 +74,13 @@
       },
       /** What other components ask of the player: a step from the graph's full screen (`gf:go`).
        * They ask by an event, because a component nested in this one that called `go` itself would
-       * run it against its own `mark` and `now`. */
+       * run it against its own `mark` and `now`. One that names its run asks only that run's player:
+       * step 3 of another run is another moment. */
       hear() {
-        window.addEventListener('gf:go', (ev) => this.go(ev.detail.n ?? this.step + ev.detail.by));
+        window.addEventListener('gf:go', ({ detail: { run, n, by } }) => {
+          if (run && run !== runOf(this.data)) return;
+          this.go(n ?? this.step + by);
+        });
       },
       /** The step an address asks for: a whole number inside the run, else the nearest one, and
        * then the reader is told (`adjusted`) and the address is put right. */
@@ -256,8 +262,14 @@
           this.mark(Boolean(asked()));
           // A link to a step opens on the player, wherever the browser put the anchor.
           if (asked()) this.focus(false, true);
-          // A link that asks to play (the home page's prepared run, I0432) starts the run.
-          if (new URLSearchParams(location.search).has('play')) this.play();
+          // A link that asks to play (the home page's prepared run, I0432) starts the run once: the
+          // request leaves the address, so a reload never starts a run the reader has paused.
+          const url = new URL(location.href);
+          const play = url.searchParams.get('play');
+          if (play === null) return;
+          url.searchParams.delete('play');
+          history.replaceState(history.state, '', url);
+          if (play === '1') this.play();
         });
       },
     }));

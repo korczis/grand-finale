@@ -49,9 +49,18 @@ for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {
     await choose.click();
     await expect(page.locator('#needs')).toBeInViewport();
     await play.click();
-    await expect(page).toHaveURL(new RegExp(`${simOf(SITE.demo.play, lang)}\\?(.*&)?play=1`));
-    // The run plays: the step in the address moves on by itself.
-    await expect.poll(() => Number(new URL(page.url()).searchParams.get('step') || 1), { timeout: 10000 }).toBeGreaterThan(1);
+    await expect(page).toHaveURL(new RegExp(simOf(SITE.demo.play, lang)));
+    // The run plays: the step in the address moves on by itself. The request to play was taken once.
+    const step = () => Number(new URL(page.url()).searchParams.get('step') || 1);
+    await expect.poll(step, { timeout: 10000 }).toBeGreaterThan(1);
+    expect(new URL(page.url()).searchParams.get('play')).toBeNull();
+    // Reloaded, the run stands where it was left; asked not to play, it does not.
+    const playing = () => page.locator('[data-story]').evaluate((el) => window.Alpine.$data(el).playing);
+    await page.reload();
+    await expect.poll(playing).toBe(false);
+    await page.goto(`${BASE}${simOf(SITE.demo.play, lang)}?play=0`);
+    await expect.poll(() => new URL(page.url()).searchParams.get('play')).toBeNull();
+    expect(await playing()).toBe(false);
     expect(page.consoleErrors).toEqual([]);
   });
 

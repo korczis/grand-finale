@@ -320,6 +320,7 @@ alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshod
 label = "Simulovaný účinek (nic se neodešle)"
 offset = "+12d1h"
 path = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
+run = "sim/partition-recovery.json"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.proof.steps]]

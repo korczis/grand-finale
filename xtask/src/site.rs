@@ -3350,6 +3350,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!({"title": link["title"], "path": format!("{}?step={n}#s{n}", link["sim"].as_str().unwrap_or_default()),
                        "offset": step["offset"], "label": step["label"],
                        "steps": steps(ctx, &proof.scenario, lang),
+                       "run": format!("sim/{}.json", proof.scenario),
                        "alt": format!("{}: {}", reg.ui(lang, "timeline"), link["title"].as_str().unwrap_or_default())}),
             );
             // Each rehearsed situation is played on the page itself, from its own engine run.

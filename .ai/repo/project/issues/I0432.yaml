@@ -6,7 +6,7 @@ priority: p1
 profile: implementation
 parallel_safe: false
 objective: "The home page is ordered around a visitor's first decision: the hero plays one prepared run; a demonstration shows one plan ending three ways (an answer, a trusted person, a channel outage); how it works comes before the catalogue of stories; three needs group every audience; control over the plan, trust and status follow; the next step is a pilot asked for in a public GitHub issue form; the catalogue, connectors, academy and sections come last."
-why: "An external review of the home page (2026-12-19) found 15 persona cards before any explanation (the explanation measured by the reviewer at about 5357 px down a 1920 x 963 window) and no truthful next step for a future customer. The owner chose a pilot request on GitHub the same day (ADR 0022, AskUserQuestion in session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7)."
+why: "An external review of the home page (2026-12-19) found 15 persona cards before any explanation (the explanation measured by the reviewer at about 5357 px down a 1920 x 963 window) and no truthful next step for a future customer. The owner chose a pilot request on GitHub the same day (ADR 0022, AskUserQuestion)."
 scope:
   - "registry/site.toml"
   - "site/landing.toml"

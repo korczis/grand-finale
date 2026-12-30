@@ -27,22 +27,25 @@ player beside it. The same picture was copied into the how page and the academy.
 # Required behaviour
 
 1. **One component, generic.** gfTimeline in `site/static/js/gf-timeline.js`, mounted by
-   `site/templates/gf/parts/timeline_chart.html` (`tc_steps`, `tc_label`). Its options name
+   `site/templates/gf/parts/timeline_chart.html` (`tc_steps`, `tc_label`, `tc_run`). Its options name
    which field of an event is its id, time, lane, kind and label (`fields`), the colour token and
    symbol of each kind (`kinds`), the words file and prefix of the lane names, and the URL key of
-   its window. A new page sets the two variables; it never copies the component.
+   its window. A new page sets the three variables; it never copies the component.
 2. **Derived.** It draws the steps `cargo xtask gen` writes for the page; no number, kind or lane
    is typed in a template. A lane is named from the words file (`nodename_*`).
 3. **Meaning never by colour alone.** A kind has a colour token and a shape (circle, square,
-   diamond); the step number stands on its mark; the tooltip says the step's label, its kind and
-   its offset as text.
+   diamond); the step number stands on its mark; the tooltip says each step's label, kind and
+   offset as text. Steps too close to part are one mark; when they are of several kinds the mark has
+   a colour and shape of its own, and the legend hides a kind before the steps are grouped.
 4. **Theme.** Colours are read from the Flowbite tokens at paint time and painted again when the
    `html` class changes; reduced motion draws without animation.
 5. **Controlled.** Zoom in, zoom out, whole run and full screen buttons (44 px), Ctrl/Cmd + wheel
    and a drag zoom and pan; Escape leaves full screen; the window is kept in the URL (`tl=20-60`)
    and a link opens it.
-6. **Chained.** It marks the step a `gf:step` names and brings it into the window; choosing a mark
-   sends `gf:go` with that step and `gf:timeline` for any other listener. Every method that
+6. **Chained, to its own run only.** `tc_run` names the run (`sim/<scenario>.json`). It marks the
+   step a `gf:step` of that run names, brings it into the window and says it in words; choosing a
+   mark sends `gf:go` with that step and run, and `gf:timeline` for any other listener. A player of
+   another run neither moves it nor is moved by it. Every method that
    changes it returns it (`el.__gfTimeline.show(list).mark(3).zoom(0.5)`).
 7. **Loaded on use.** ECharts (the common build) is copied from `node_modules` by
    `scripts/site-build.mjs` and fetched when the figure nears the viewport; a timeline in a hidden

@@ -54,21 +54,33 @@
       },
     }));
 
-    /** The highlighted steps of the reference run: one is chosen, the chart marks it, a mark
-     * chosen on the chart chooses it here, and play walks them in order. */
-    Alpine.data('gfRunSteps', (ids) => ({
+    /** The highlighted steps of the reference run: one is chosen, the chart of the same run marks
+     * it, and play walks them in order. The chart shows every step of the run: one chosen there
+     * opens the highlighted step it belongs to, the last one at or before it. */
+    Alpine.data('gfRunSteps', (ids, run) => ({
       ids,
       now: ids[0],
       playing: false,
       init() {
-        window.addEventListener('gf:go', (ev) => {
-          const at = this.ids.indexOf(this.now);
-          this.pick(ev.detail.n ?? this.ids[Math.min(this.ids.length - 1, Math.max(0, at + ev.detail.by))]);
+        window.addEventListener('gf:go', ({ detail }) => {
+          if (detail.run === run) this.now = this.ids.findLast((n) => n <= detail.n) ?? this.ids[0];
         });
+        // The chart starts on the step this list starts on.
+        this.$nextTick(() => this.pick(this.now));
+      },
+      destroy() {
+        clearInterval(this.timer);
       },
       pick(n) {
         this.now = n;
-        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n } }));
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n, run } }));
+      },
+      /** A step's row is a link to its moment in the simulation; here it opens in place, unless the
+       * reader asks for a new tab. */
+      take(ev, n) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        this.pick(n);
       },
       play() {
         if (this.playing) {
@@ -88,14 +100,50 @@
       },
     }));
 
-    /** The build this page comes from: its age in words, counted live, and a newer one noticed. */
+    /** The marks of a story's run, each a link to its step: the one under the pointer or the focus
+     * is named below them. One tab stop for them all; the arrows, Home and End move between them. */
+    Alpine.data('gfRunMarks', () => ({
+      hint: '',
+      init() {
+        this.marks = [...this.$root.querySelectorAll('[data-run-strip] a')];
+        this.stop(this.marks[0]);
+      },
+      stop(mark) {
+        for (const m of this.marks) m.tabIndex = m === mark ? 0 : -1;
+      },
+      name(ev) {
+        this.hint = ev.target.closest('a')?.getAttribute('aria-label') ?? '';
+      },
+      keys(ev) {
+        const at = this.marks.indexOf(ev.target);
+        const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: this.marks.length - 1 }[ev.key];
+        if (!this.marks[to]) return;
+        ev.preventDefault();
+        this.stop(this.marks[to]);
+        this.marks[to].focus();
+      },
+    }));
+
+    /** The build this page comes from: its age in words, counted live, and a newer one noticed.
+     * One question at a time: the next one waits for the answer to the last. */
     Alpine.data('gfLive', (commit, builtAt) => ({
       ago: '',
       newer: false,
       init() {
         this.tick();
         this.clock = setInterval(() => this.tick(), 30000);
-        this.poll = setInterval(() => this.check(), 60000);
+        this.next();
+      },
+      destroy() {
+        this.gone = true;
+        clearInterval(this.clock);
+        clearTimeout(this.poll);
+      },
+      next() {
+        this.poll = setTimeout(async () => {
+          await this.check();
+          if (!this.gone) this.next();
+        }, 60000);
       },
       tick(now = Date.now()) {
         const s = Math.round((Date.parse(builtAt) - now) / 1000);
@@ -107,9 +155,10 @@
       async check() {
         if (document.hidden) return this;
         try {
-          const r = await fetch(`${base()}build.json`, { cache: 'no-store' });
+          const r = await fetch(`${base()}build.json`, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
           const b = await r.json();
-          this.newer = Boolean(b.commit) && b.commit !== commit;
+          // Newer is a later build of another commit: an edge may still answer with an older one.
+          this.newer = b.commit !== commit && Date.parse(b.built_at) > Date.parse(builtAt);
         } catch {
           // Offline or a deploy in flight: the next check asks again.
         }

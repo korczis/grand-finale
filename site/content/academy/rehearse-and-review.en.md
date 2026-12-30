@@ -320,6 +320,7 @@ alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 label = "Simulated effect (nothing is sent)"
 offset = "+12d1h"
 path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+run = "sim/partition-recovery.json"
 title = "Recovery after a lost connection"
 
 [[extra.proof.steps]]

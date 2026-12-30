@@ -315,6 +315,7 @@ alt = "Timeline (derived from the simulation): Activity is not confirmation"
 label = "The friends' quorum is not met"
 offset = "+10d"
 path = "en/simulate/activity-is-not-proof/?step=13#s13"
+run = "sim/automated-activity.json"
 title = "Activity is not confirmation"
 
 [[extra.proof.steps]]

@@ -315,6 +315,7 @@ alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 label = "Shoda přátel nesplněna"
 offset = "+10d"
 path = "simulace/aktivita-neni-potvrzeni/?step=13#s13"
+run = "sim/automated-activity.json"
 title = "Aktivita není potvrzení"
 
 [[extra.proof.steps]]

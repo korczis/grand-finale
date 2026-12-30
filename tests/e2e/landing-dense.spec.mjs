@@ -42,11 +42,12 @@ for (const [locale, home] of HOMES) {
         if (key !== 'span') expect(number(facts[key]), `${persona} ${key}`).toBeGreaterThanOrEqual(key === 'cycles' ? 0 : 1);
       }
       await expect(run, `${persona} shows its span`).toContainText(facts.span);
-      // The strip is one link to the run's flow, one mark in it per step.
-      const strip = card.locator('[data-run-strip]');
-      await expect(strip, persona).toHaveAttribute('href', /view=flow/);
-      await expect(strip.locator('[data-label]'), `${persona}: one mark per step`).toHaveCount(number(facts.steps));
-      runs.push({ persona, facts, flow: await strip.getAttribute('href') });
+      // The strip has one mark per step, each a link to its own step of the run's flow.
+      const marks = card.locator('[data-run-strip] a');
+      await expect(marks, `${persona}: one mark per step`).toHaveCount(number(facts.steps));
+      const flow = await marks.last().getAttribute('href');
+      expect(flow, persona).toMatch(new RegExp(`view=flow&step=${facts.steps}#s${facts.steps}$`));
+      runs.push({ persona, facts, flow });
     }
     // Each card against the page its marks lead to: as many steps, as many distinct rules.
     for (const { persona, facts, flow } of runs) {
@@ -62,19 +63,20 @@ for (const [locale, home] of HOMES) {
     expect(page.consoleErrors).toEqual([]);
   });
 
-  test(`the run of a story card on the ${locale} home page names a step on hover and opens the flow`, async ({ page }) => {
+  test(`the run of a story card on the ${locale} home page names a step on hover and opens the flow on it`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE + home);
     const card = page.locator('[data-persona]').filter({ visible: true }).nth(1);
-    const strip = card.locator('[data-run-strip]');
-    const marks = strip.locator('[data-label]');
-    const href = await strip.getAttribute('href');
+    const marks = card.locator('[data-run-strip] a');
+    const href = await marks.last().getAttribute('href');
     await marks.last().hover();
-    await expect(card.locator('[data-run]')).toContainText(await marks.last().getAttribute('data-label'));
+    await expect(card.locator('[data-run]')).toContainText(await marks.last().getAttribute('aria-label'));
     const steps = await marks.count();
-    await strip.click();
+    await marks.last().click();
     await expect(page).toHaveURL(new URL(href, BASE + home).href);
     await expect(page.locator('#view-flow [data-timeline] [data-step]')).toHaveCount(steps);
+    await expect(page.locator('#view-flow [data-timeline] [aria-current=step]').first()).toBeVisible();
+    expect(await page.locator('[data-scenario-views]').evaluate((el) => window.Alpine.$data(el.parentElement).step)).toBe(steps);
     expect(page.consoleErrors).toEqual([]);
   });
 

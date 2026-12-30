@@ -360,6 +360,7 @@ alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 label = "Aktivita zaznamenána, nepotvrzuje"
 offset = "+1d"
 path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+run = "sim/automated-activity.json"
 title = "Aktivita není potvrzení"
 
 [[extra.proof.steps]]

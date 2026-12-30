@@ -28,7 +28,7 @@ design partners (ADR 0013) speaks only to people a project rests on.
 
 ## Question and answer
 
-Asked with AskUserQuestion in session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7 on 2026-12-19, verbatim:
+Asked with AskUserQuestion on 2026-12-19, verbatim:
 
 > Review homepage Grand Finale doporučuje na konec ukázky „jasný a pravdivý další krok pro budoucího
 > zákazníka". Web dnes říká, že nesbírá e-maily. Co má ten další krok nabídnout?
