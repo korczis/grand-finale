@@ -41,7 +41,7 @@ job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").d
   sha=$(gh run view "$run" --json headSha --jq .headSha) && [ -n "$job" ] && [ -n "$sha" ] &&
   gh run rerun --job "$job" && sleep 10 &&
   gh run watch "$run" --exit-status &&                            # deploy, then verify on production
-  [ "$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)")" = "$sha" ] && echo "back on $sha"
+  served=$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)") && [ "$served" = "$sha" ] && echo "back on $sha"
 ```
 
 It is back only when the last line is printed. A site whose artifact has expired is built again by

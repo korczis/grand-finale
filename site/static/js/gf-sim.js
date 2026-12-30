@@ -489,9 +489,11 @@
       // The editor's first plan and its checks, begun once the editor is seen: a file the reader
       // chooses meanwhile waits for them, or their check would clear what is said about the file.
       loaded: null,
-      // The file being read, whose promise brings the plan it held as text, or nothing when it was
-      // refused: a Save pressed meanwhile keeps that very plan, whatever happens to it next.
+      // The file whose plan is not in the editor yet; its promise says whether it was taken. A Save
+      // pressed meanwhile waits for it; from then on Save keeps what the editor shows.
       importing: null,
+      // The same file to the end of its checks, which the next file waits for.
+      reading: null,
       // The editor offers only the scenarios written for the plan it holds: a scenario of
       // another plan would replay evidence that plan never asked for.
       fit() {
@@ -746,9 +748,8 @@
         await this.check(this.report && this.report.digest ? { node: n.id, field: f } : this.cause);
       },
       async save() {
-        const plan = this.importing ? await this.importing : JSON.stringify(this.plan);
-        if (!plan) return;
-        localStorage.setItem(KEY, plan);
+        if (this.importing && !(await this.importing)) return;
+        localStorage.setItem(KEY, JSON.stringify(this.plan));
         this.note = new Date().toISOString();
       },
       async loadSaved() {
@@ -790,18 +791,18 @@
         // Otherwise the same file, repaired as told, could not be chosen again.
         ev.target.value = '';
         // Files are read in the order they were chosen: the last one stays, however long each takes.
-        const reading = Promise.allSettled([this.importing]).then(() => this.take(file));
-        this.importing = reading;
-        try {
-          await reading;
-        } finally {
-          if (this.importing === reading) this.importing = null;
-        }
+        const taking = Promise.allSettled([this.reading]).then(() => this.take(file));
+        this.importing = taking;
+        this.reading = taking.then((taken) => taken && this.check());
+        const { reading } = this;
+        await taking;
+        if (this.importing === taking) this.importing = null;
+        await reading;
       },
+      /** Put the plan of a file into the editor; false when the file is refused, and the editor says why. */
       async take(file) {
         await Promise.allSettled([this.loaded]);
         this.unread = [];
-        let taken;
         // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
           const call = await load();
@@ -819,17 +820,15 @@
             const part = line ? '' : [e.path, kind && `${kind}${step.id ? ` (${step.id})` : ''}`].filter(Boolean).join(' – ');
             this.unread = [{ ...e, text: said, where: [file.name, part].filter(Boolean).join(', '), line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
             this.errors = `${file.name}: ${said} (${e.code})`;
-            return '';
+            return false;
           }
           this.remember();
           this.plan = JSON.parse(text);
-          taken = JSON.stringify(this.plan);
+          return true;
         } catch (e) {
           this.errors = String(e.message || e);
-          return '';
+          return false;
         }
-        await this.check();
-        return taken;
       },
       /** The command that replays the same plan and scenario in the CLI: the exported file under
        * its own name, the scenario as the repository holds it. */
