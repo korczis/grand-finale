@@ -1,0 +1,41 @@
+id: I0532
+milestone: M022
+title: "Every page of the site is written to the quality of a paper, family by family"
+slug: every-page-is-a-paper
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each page of the site, product pages included, has an abstract, its claims with their ground, its limits, its sources and links to the pages it draws on, in both languages and at LIX 40 or below."
+why: "The owner on 2026-12-30, asked whether academic quality holds for the pages for ordinary people too, answered through the question dialog: 'Odborně úplně všude'. Rule project.documents-are-papers version 2 says so, and its gate covers the technical documents only."
+scope:
+  - "registry/"
+  - "registry/articles/"
+  - "xtask/src/articles.rs"
+  - "xtask/src/papers.rs"
+  - "site/templates/gf/"
+  - "tests/e2e/"
+depends_on: [I0530]
+acceptance_criteria:
+  - "The skeletons name the parts abstract, ground, limits and sources, and cargo xtask gen refuses a page of a finished family that lacks one, in either language"
+  - "Family 1: the landing page and how it works (2 page(s) in each language on 2026-12-30)"
+  - "Family 2: who it is for (15 page(s) in each language on 2026-12-30)"
+  - "Family 3: the scenarios (16 page(s) in each language on 2026-12-30)"
+  - "Family 4: the simulations (17 page(s) in each language on 2026-12-30)"
+  - "Family 5: the connectors (60 page(s) in each language on 2026-12-30)"
+  - "Family 6: the features (11 page(s) in each language on 2026-12-30)"
+  - "Family 7: the rules (11 page(s) in each language on 2026-12-30)"
+  - "Family 8: the academy (8 page(s) in each language on 2026-12-30)"
+  - "Family 9: the activity types (12 page(s) in each language on 2026-12-30)"
+  - "Family 10: the actions (10 page(s) in each language on 2026-12-30)"
+  - "Family 11: the topics, the people, the glossary and the questions (18 page(s) in each language on 2026-12-30)"
+  - "The order above follows the reader's way from the landing page, because no count of readers exists: analytics is turned off on ifever.dev by the owner's decision of 2026-12-19. A measured order replaces it when there is one"
+  - "Every source was opened before it was cited, and stands once in registry/references.toml"
+  - "LIX stays at 40 or below on every page; a page that cannot hold it is brought to the owner with its text, and the limit is not raised in silence"
+  - "Each family was read against the plans, the runs and the engine by somebody who did not write it"
+validation:
+  - "cargo test -p xtask --locked articles"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "for each family, the merge and its pages read on production in both languages"
+created_at: 2026-12-30
+updated_at: 2026-12-30T22:00:00Z

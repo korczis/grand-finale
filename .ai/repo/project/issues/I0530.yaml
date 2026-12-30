@@ -23,8 +23,9 @@ depends_on: [I0514]
 acceptance_criteria:
   - "cargo xtask gen refuses a chapter that lacks one language or whose two texts differ in sections, tokens or names"
   - "The wiki page Cycle-Evaluation links to the chapter and keeps every anchor it had"
-  - "The benchmarks page shows figures only from a report of the commit it is built from, labelled diagnostic, and says when there is none"
-  - "cargo xtask benchmarks refuses a report of another commit, of changed files or an old one"
+  - "The benchmarks page shows figures only from a report of the commit it is built from, labelled diagnostic, and says when there is none or why it was refused"
+  - "cargo xtask benchmarks refuses a report of another commit, of changed files or an old one, and the rest of the site is published all the same"
+  - "cargo xtask gen refuses a benchmark of the workspace that the page does not know"
 validation:
   - "cargo test -p gf-bench -p xtask --locked"
   - "cargo xtask gen --check"
