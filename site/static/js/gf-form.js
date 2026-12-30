@@ -143,7 +143,7 @@ document.addEventListener('alpine:init', () => {
       if (!this.plan) return;
       if (form.channels) this.channels = this.readable.slice(0, 1).map((c) => c.id);
       if (form.recipients) {
-        this.chosen = this.people.slice(0, 2).map((p) => p.id);
+        this.chosen = this.people.slice(0, form.fill).map((p) => p.id);
         this.addresses = Object.fromEntries(this.chosen.map((id) => [id, `${id}-address`]));
       }
       for (const s of form.settings) {

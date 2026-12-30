@@ -1,4 +1,4 @@
-# Grand Finale invariants INV-001 .. INV-018: the Lean theorem that proves each one over the
+# Grand Finale invariants INV-001 .. INV-019: the Lean theorem that proves each one over the
 # formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
 # status. `cargo xtask gen --check` validates this file in CI.
 #
@@ -287,4 +287,20 @@ rust_tests = [
 scenarios = []
 scenarios_note = "A scenario replays an accepted plan; a refused one never starts."
 # simulated: the validator refuses synthetic plans; no plan of this release has a real effect.
+status = "simulated"
+
+[[invariant]]
+id = "INV-019"
+title = "Access, ownership and visibility change only after the full path"
+cs.title = "Přístup, vlastnictví a viditelnost se mění jen po celé cestě"
+theorem = "GrandFinale.inv019_delegation_needs_the_full_path"
+rust_tests = [
+  "path_refusal_is_what_the_lean_model_proves",
+  "an_sos_never_grants_transfers_or_publishes",
+  "a_missed_check_in_without_the_quorum_never_grants_transfers_or_publishes",
+  "the_full_path_yields_one_intent_naming_its_recipients",
+]
+scenarios = []
+scenarios_note = "No fixture plan carries these effects; the Rust tests build plans that do."
+# simulated: synthetic plans only; every connector that carries these effects runs on an emulator.
 status = "simulated"

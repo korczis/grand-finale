@@ -71,3 +71,25 @@ fn source(name) {
     }
     []
 }
+
+// The id a plan names a resource by. One a plan can never hold would match no effect, and the
+// binding would silently do nothing.
+fn named(resource) {
+    let found = resource.len() > 64;
+    for (letter, i) in resource {
+        let allowed = if i == 0 {
+            "abcdefghijklmnopqrstuvwxyz"
+        } else {
+            "abcdefghijklmnopqrstuvwxyz0123456789._-"
+        };
+        if !allowed.contains(letter) {
+            found = true;
+        }
+    }
+    if found { [refuse("resource_name", "resource")] } else { [] }
+}
+
+// An ownership has one next owner.
+fn one_successor(c) {
+    if c.recipients.len() > 1 { [refuse("one_successor", "recipients")] } else { [] }
+}

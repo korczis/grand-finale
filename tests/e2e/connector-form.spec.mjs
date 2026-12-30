@@ -13,6 +13,7 @@ const BUILT = ALL.filter((id) => existsSync(path.join(DIR, id, 'config.toml')));
 const SHARED = toml('shared', 'config.toml');
 const UI = parse(readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8')).ui;
 const PLANS = JSON.parse(siteText('gen/form/plans.json'));
+const OPERATIONAL = new Map(JSON.parse(siteText('data/connectors.json')).connectors.map((c) => [c.id, c.contract?.operational]));
 
 /** A connector's settings, the shared ones filled in. */
 function settings(id) {
@@ -49,6 +50,8 @@ for (const id of BUILT) {
     await state(page, 'waiting');
     await page.locator('[data-form-fill]').click();
     await state(page, 'ok');
+    // One a host refuses to run is never said to be accepted by a host.
+    await expect(verdict(page)).toContainText(OPERATIONAL.get(id) ? UI.cs.cform_ok : UI.cs.cform_ok_simulator);
     const binding = JSON.parse(await page.locator('[data-form-result]').innerText());
     expect(binding.connector).toBe(id);
     for (const [name, s] of settings(id)) {
@@ -110,6 +113,21 @@ test('a connector\'s own rule refuses in the browser, in its own words', async (
   await page.locator('#cf-prefix').fill('x'.repeat(150));
   await expect(field(page, 'prefix').locator('[data-form-problem]')).toHaveText(SHARED.refusal.prefix_long.cs);
   await expect(page.locator('[data-form-result]')).toBeHidden();
+});
+
+test('an ownership goes to one successor, and only for a resource a plan can name', async ({ page }) => {
+  await open(page, 'repository-succession', 'en');
+  await page.locator('[data-form-fill]').click();
+  await state(page, 'ok');
+  const who = field(page, 'recipients');
+  await expect(who.locator('input[type=checkbox]:checked')).toHaveCount(1);
+  await who.locator('input[type=checkbox]').nth(1).check();
+  await who.locator('input[type=text]').nth(1).fill('second-successor');
+  await expect(who.locator(':scope > [data-form-problem]')).toHaveText(SHARED.refusal.one_successor.en);
+  await who.locator('input[type=checkbox]').nth(1).uncheck();
+  await state(page, 'ok');
+  await page.locator('#cf-resource').fill('My repository');
+  await expect(field(page, 'resource').locator('[data-form-problem]')).toHaveText(SHARED.refusal.resource_name.en);
 });
 
 test('people chosen for a message each need the name of their address', async ({ page }) => {

@@ -20,9 +20,12 @@ fails until its binding is generated again.
 
 | File | What it is |
 |---|---|
+| [journalist.api-token-handover.binding.json](journalist.api-token-handover.binding.json) | — |
 | [journalist.blog-post.binding.json](journalist.blog-post.binding.json) | — |
+| [journalist.collaborator-access.binding.json](journalist.collaborator-access.binding.json) | — |
 | [journalist.content-addressed-storage.binding.json](journalist.content-addressed-storage.binding.json) | — |
 | [journalist.distributed-node-observation.binding.json](journalist.distributed-node-observation.binding.json) | — |
+| [journalist.domain-dns-handover.binding.json](journalist.domain-dns-handover.binding.json) | — |
 | [journalist.email-check-in.binding.json](journalist.email-check-in.binding.json) | — |
 | [journalist.email-message.binding.json](journalist.email-message.binding.json) | — |
 | [journalist.emergency-contact.binding.json](journalist.emergency-contact.binding.json) | — |
@@ -36,15 +39,19 @@ fails until its binding is generated again.
 | [journalist.mobile-push.binding.json](journalist.mobile-push.binding.json) | — |
 | [journalist.monitoring-window-observer.binding.json](journalist.monitoring-window-observer.binding.json) | — |
 | [journalist.pages-publication.binding.json](journalist.pages-publication.binding.json) | — |
+| [journalist.password-manager-emergency-access.binding.json](journalist.password-manager-emergency-access.binding.json) | — |
 | [journalist.provider-health-observer.binding.json](journalist.provider-health-observer.binding.json) | — |
 | [journalist.public-document.binding.json](journalist.public-document.binding.json) | — |
 | [journalist.public-evidence-archive.binding.json](journalist.public-evidence-archive.binding.json) | — |
+| [journalist.repository-succession.binding.json](journalist.repository-succession.binding.json) | — |
+| [journalist.repository-visibility.binding.json](journalist.repository-visibility.binding.json) | — |
 | [journalist.scheduled-heartbeat.binding.json](journalist.scheduled-heartbeat.binding.json) | — |
 | [journalist.secure-messenger-notice.binding.json](journalist.secure-messenger-notice.binding.json) | — |
 | [journalist.signed-webhook.binding.json](journalist.signed-webhook.binding.json) | — |
 | [journalist.sms-check-in.binding.json](journalist.sms-check-in.binding.json) | — |
 | [journalist.sms-retrieval-notice.binding.json](journalist.sms-retrieval-notice.binding.json) | — |
 | [journalist.social-post.binding.json](journalist.social-post.binding.json) | — |
+| [journalist.ssh-key-handover.binding.json](journalist.ssh-key-handover.binding.json) | — |
 | [journalist.static-website.binding.json](journalist.static-website.binding.json) | — |
 | [journalist.team-chat-check-in.binding.json](journalist.team-chat-check-in.binding.json) | — |
 | [journalist.team-escalation.binding.json](journalist.team-escalation.binding.json) | — |

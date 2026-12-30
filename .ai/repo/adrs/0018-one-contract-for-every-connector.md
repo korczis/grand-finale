@@ -128,10 +128,27 @@ these questions again, differently.
   outbound: a team's notification and escalation, an e-mail, an SMS, a secure messenger, an
   outside workflow, the friends' emergency escalation, and eight publications (a release, Pages, a
   static website, a blog, a social post, a public document, an evidence archive and
-  content-addressed storage). The other 29 are pending. Twenty-seven wait for an issue that adds
+  content-addressed storage). The other 29 were pending. Twenty-seven waited for an issue that adds
   what they need to the core: another response proof (I0301), effects for delegation and state
   changes (I0302), or the encrypted bundle and its delivery (I0098, I0303). Two are declined by the
   owner: an outside document is never evidence (ADR 0024, I0304).
+- I0302 added the effects for delegation and state change (`Effect::GrantAccess`,
+  `TransferOwnership`, `ChangeState`): class C or D by their type, guarded like a release,
+  unreachable from a safety trigger, each with its recipients, purpose and reversibility, and
+  modelled in Lean (`formal/GrandFinale/GrandFinale/Effects.lean`). Seven connectors of the code
+  and secrets groups are built on them: a repository made public, a repository and a domain handed
+  to a successor, a collaborator's access, an API token, an SSH key's access and a password
+  manager's emergency access. Their safety depends on **signed bindings**, which stay open (below):
+  until then the host's unsigned configuration alone says which account receives an access or an
+  ownership. So each declares `awaits: [signed-bindings]`, runs only in the simulator against its
+  provider's emulator, and its status says `operational: false`; the gateway refuses it on a host.
+  That makes 38 built and 22 not built: 20 pending and the 2 declined.
+- Every connector has one benchmark, `connector/<id>`, derived from `registry::ALL`
+  (`cargo xtask bench`): a built inbound connector reads an event that is not an answer through
+  the gateway, a built outbound one executes the effect a fixture plan authorizes against its
+  emulator, and a pending one is listed without a figure. CI runs it once per connector and keeps
+  the raw samples as the `connector-bench` artifact; a built connector whose benchmark cannot run
+  fails the run.
 - Tests run every line, region and function of `gf-connect` (`cargo llvm-cov -p gf-connect`). They
   include a property test over any order of provider faults, repeated calls and host restarts. It
   shows that a recipient is never told twice by a provider without idempotency keys, and it fails

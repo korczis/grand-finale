@@ -12,6 +12,32 @@ namespace GrandFinale.Connectors
 
 open GrandFinale.Rules
 
+/-- `modules/connectors/api-token-handover/rules.rhai`. -/
+def api_token_handover (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource
+
+/-- The configurations the rules of `api-token-handover` accept, exactly. -/
+theorem api_token_handover_accepts (channels addresses : List Text) (the_resource : Text) :
+    api_token_handover channels addresses the_resource = [] ↔
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+  simp only [api_token_handover, List.append_eq_nil_iff, common_accepts, named_accepts]
+
+/-- Case: two people, each at their own account. -/
+example : api_token_handover [] ["secret:editor-account".toList, "secret:lawyer-account".toList] "service.backup".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : api_token_handover [] [] "service backup".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : api_token_handover [] [] "1service.backup".toList =
+    [.resource_name] := by decide
+
+/-- Case: two people at one account. -/
+example : api_token_handover [] ["secret:lawyer-account".toList, "secret:lawyer-account".toList] "service.backup".toList =
+    [.shared_address] := by decide
+
 /-- `modules/connectors/blog-post/rules.rhai`. -/
 def blog_post (channels addresses : List Text) : List Code :=
   common channels addresses
@@ -25,6 +51,32 @@ theorem blog_post_accepts (channels addresses : List Text) :
 /-- Case: the target as a secret reference. -/
 example : blog_post [] [] =
     [] := by decide
+
+/-- `modules/connectors/collaborator-access/rules.rhai`. -/
+def collaborator_access (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource
+
+/-- The configurations the rules of `collaborator-access` accept, exactly. -/
+theorem collaborator_access_accepts (channels addresses : List Text) (the_resource : Text) :
+    collaborator_access channels addresses the_resource = [] ↔
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+  simp only [collaborator_access, List.append_eq_nil_iff, common_accepts, named_accepts]
+
+/-- Case: two people, each at their own account. -/
+example : collaborator_access [] ["secret:editor-account".toList, "secret:lawyer-account".toList] "repo.archive".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : collaborator_access [] [] "repo archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : collaborator_access [] [] "1repo.archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: two people at one account. -/
+example : collaborator_access [] ["secret:lawyer-account".toList, "secret:lawyer-account".toList] "repo.archive".toList =
+    [.shared_address] := by decide
 
 /-- `modules/connectors/content-addressed-storage/rules.rhai`. -/
 def content_addressed_storage (channels addresses : List Text) : List Code :=
@@ -53,6 +105,32 @@ theorem distributed_node_observation_accepts (channels addresses : List Text) :
 /-- Case: no settings. -/
 example : distributed_node_observation [] [] =
     [] := by decide
+
+/-- `modules/connectors/domain-dns-handover/rules.rhai`. -/
+def domain_dns_handover (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource ++ one_successor addresses
+
+/-- The configurations the rules of `domain-dns-handover` accept, exactly. -/
+theorem domain_dns_handover_accepts (channels addresses : List Text) (the_resource : Text) :
+    domain_dns_handover channels addresses the_resource = [] ↔
+      (((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) ∧ addresses.length ≤ 1) := by
+  simp only [domain_dns_handover, List.append_eq_nil_iff, common_accepts, named_accepts, one_successor_accepts]
+
+/-- Case: one resource and one successor. -/
+example : domain_dns_handover [] ["secret:lawyer-account".toList] "domain.example".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : domain_dns_handover [] [] "domain example".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : domain_dns_handover [] [] "1domain.example".toList =
+    [.resource_name] := by decide
+
+/-- Case: two successors. -/
+example : domain_dns_handover [] ["secret:editor-account".toList, "secret:lawyer-account".toList] "domain.example".toList =
+    [.one_successor] := by decide
 
 /-- `modules/connectors/email-check-in/rules.rhai`. -/
 def email_check_in (channels addresses : List Text) (the_signing_secret the_account : Text) : List Code :=
@@ -284,6 +362,32 @@ theorem pages_publication_accepts (channels addresses : List Text) :
 example : pages_publication [] [] =
     [] := by decide
 
+/-- `modules/connectors/password-manager-emergency-access/rules.rhai`. -/
+def password_manager_emergency_access (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource
+
+/-- The configurations the rules of `password-manager-emergency-access` accept, exactly. -/
+theorem password_manager_emergency_access_accepts (channels addresses : List Text) (the_resource : Text) :
+    password_manager_emergency_access channels addresses the_resource = [] ↔
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+  simp only [password_manager_emergency_access, List.append_eq_nil_iff, common_accepts, named_accepts]
+
+/-- Case: two people, each at their own account. -/
+example : password_manager_emergency_access [] ["secret:editor-account".toList, "secret:lawyer-account".toList] "vault.family".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : password_manager_emergency_access [] [] "vault family".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : password_manager_emergency_access [] [] "1vault.family".toList =
+    [.resource_name] := by decide
+
+/-- Case: two people at one account. -/
+example : password_manager_emergency_access [] ["secret:lawyer-account".toList, "secret:lawyer-account".toList] "vault.family".toList =
+    [.shared_address] := by decide
+
 /-- `modules/connectors/provider-health-observer/rules.rhai`. -/
 def provider_health_observer (channels addresses : List Text) : List Code :=
   common channels addresses
@@ -329,6 +433,54 @@ theorem public_evidence_archive_accepts (channels addresses : List Text) :
 /-- Case: the target as a secret reference. -/
 example : public_evidence_archive [] [] =
     [] := by decide
+
+/-- `modules/connectors/repository-succession/rules.rhai`. -/
+def repository_succession (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource ++ one_successor addresses
+
+/-- The configurations the rules of `repository-succession` accept, exactly. -/
+theorem repository_succession_accepts (channels addresses : List Text) (the_resource : Text) :
+    repository_succession channels addresses the_resource = [] ↔
+      (((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) ∧ addresses.length ≤ 1) := by
+  simp only [repository_succession, List.append_eq_nil_iff, common_accepts, named_accepts, one_successor_accepts]
+
+/-- Case: one resource and one successor. -/
+example : repository_succession [] ["secret:lawyer-account".toList] "repo.archive".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : repository_succession [] [] "repo archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : repository_succession [] [] "1repo.archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: two successors. -/
+example : repository_succession [] ["secret:editor-account".toList, "secret:lawyer-account".toList] "repo.archive".toList =
+    [.one_successor] := by decide
+
+/-- `modules/connectors/repository-visibility/rules.rhai`. -/
+def repository_visibility (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource
+
+/-- The configurations the rules of `repository-visibility` accept, exactly. -/
+theorem repository_visibility_accepts (channels addresses : List Text) (the_resource : Text) :
+    repository_visibility channels addresses the_resource = [] ↔
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+  simp only [repository_visibility, List.append_eq_nil_iff, common_accepts, named_accepts]
+
+/-- Case: the resource and the repository as a secret reference. -/
+example : repository_visibility [] [] "repo.archive".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : repository_visibility [] [] "repo archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : repository_visibility [] [] "1repo.archive".toList =
+    [.resource_name] := by decide
 
 /-- `modules/connectors/scheduled-heartbeat/rules.rhai`. -/
 def scheduled_heartbeat (channels addresses : List Text) (the_source : Text) : List Code :=
@@ -441,6 +593,32 @@ theorem social_post_accepts (channels addresses : List Text) :
 /-- Case: the target as a secret reference. -/
 example : social_post [] [] =
     [] := by decide
+
+/-- `modules/connectors/ssh-key-handover/rules.rhai`. -/
+def ssh_key_handover (channels addresses : List Text) (the_resource : Text) : List Code :=
+  common channels addresses ++ named the_resource
+
+/-- The configurations the rules of `ssh-key-handover` accept, exactly. -/
+theorem ssh_key_handover_accepts (channels addresses : List Text) (the_resource : Text) :
+    ssh_key_handover channels addresses the_resource = [] ↔
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+  simp only [ssh_key_handover, List.append_eq_nil_iff, common_accepts, named_accepts]
+
+/-- Case: two people, each at their own account. -/
+example : ssh_key_handover [] ["secret:editor-account".toList, "secret:lawyer-account".toList] "host.archive".toList =
+    [] := by decide
+
+/-- Case: a resource named with a space. -/
+example : ssh_key_handover [] [] "host archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: a resource that starts with a digit. -/
+example : ssh_key_handover [] [] "1host.archive".toList =
+    [.resource_name] := by decide
+
+/-- Case: two people at one account. -/
+example : ssh_key_handover [] ["secret:lawyer-account".toList, "secret:lawyer-account".toList] "host.archive".toList =
+    [.shared_address] := by decide
 
 /-- `modules/connectors/static-website/rules.rhai`. -/
 def static_website (channels addresses : List Text) : List Code :=

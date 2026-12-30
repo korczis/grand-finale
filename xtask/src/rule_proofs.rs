@@ -13,44 +13,66 @@ pub const LEAN: &str = "formal/GrandFinale/GrandFinale/Connectors.lean";
 /// A shared check as `Rules.lean` models it.
 struct Check {
     name: &'static str,
-    /// How many settings it reads; `common` reads the lists of the binding instead.
+    /// How many settings it reads.
     settings: usize,
+    /// The lists of the binding it reads, for one that reads no setting.
+    lists: &'static str,
     /// Whether it trims, and so takes a notion of white space.
     trims: bool,
     /// When it finds nothing: `$1` and `$2` are its settings.
     accepts: &'static str,
 }
 
-const CHECKS: [Check; 5] = [
+const CHECKS: [Check; 7] = [
     Check {
         name: "common",
         settings: 0,
+        lists: "channels addresses",
         trims: false,
         accepts: "(channels.Nodup ∧ addresses.Nodup)",
     },
     Check {
         name: "distinct",
         settings: 2,
+        lists: "",
         trims: false,
         accepts: "($1 = [] ∨ $1 ≠ $2)",
     },
     Check {
         name: "worded",
         settings: 1,
+        lists: "",
         trims: true,
         accepts: "(($1 = [] ∨ trim ws $1 ≠ []) ∧ $1.length ≤ 40)",
     },
     Check {
         name: "attesters",
         settings: 1,
+        lists: "",
         trims: true,
         accepts: "(people ws $1).Nodup",
     },
     Check {
         name: "source",
         settings: 1,
+        lists: "",
         trims: false,
         accepts: "(∀ c ∈ $1, plain c = true)",
+    },
+    Check {
+        name: "named",
+        settings: 1,
+        lists: "",
+        trims: false,
+        accepts:
+            "($1.length ≤ 64 ∧ (∀ c ∈ $1.head?, opens c = true) ∧ ∀ c ∈ $1.tail, follows c = true)",
+    },
+    Check {
+        name: "one_successor",
+        settings: 0,
+        lists: "addresses",
+        trims: false,
+        accepts: "addresses.length ≤ 1",
     },
 ];
 
@@ -154,7 +176,7 @@ fn connector(id: &str, terms: &[Term], cases: &[Case]) -> String {
     for (check, read) in terms {
         let read: Vec<String> = read.iter().map(|s| parameter(s)).collect();
         let given = match check.settings {
-            0 => "channels addresses".to_string(),
+            0 => check.lists.to_string(),
             _ if check.trims => format!("ws {}", read.join(" ")),
             _ => read.join(" "),
         };
@@ -257,6 +279,14 @@ mod tests {
         ] {
             assert!(s.contains(part), "{part}\nis not in\n{s}");
         }
+        let one =
+            terms("fn check(c) { common(c) + named(c.resource) + one_successor(c) }").unwrap();
+        let s = connector("o", &one, &[]);
+        assert!(
+            s.contains(":=\n  common channels addresses ++ named the_resource ++ one_successor addresses\n"),
+            "{s}"
+        );
+        assert!(s.contains("∧ addresses.length ≤ 1) := by\n"), "{s}");
         let one = terms("fn check(c) { worded(c.prefix) }").unwrap();
         let s = connector("w", &one, &[case]);
         assert!(s.contains("simp only [w, worded_accepts]"), "{s}");

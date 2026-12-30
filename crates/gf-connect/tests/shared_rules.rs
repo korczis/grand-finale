@@ -84,4 +84,20 @@ proptest! {
         let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '.' || c == '-';
         prop_assert_eq!(codes.is_empty(), name.chars().all(plain), "{:?}: {:?}", name, codes);
     }
+
+    #[test]
+    fn named_accepts(name in "[a-c0-2._-]{0,6}|[a-cA-C ./ž-]{0,3}|[a-c][a-c0]{61,65}") {
+        let codes = found("collaborator-access", "fn check(c) { named(c.resource) }", binding(&[], &[], &[("resource", &name)]));
+        let follows = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || "._-".contains(c);
+        let accepted = name.chars().count() <= 64
+            && name.chars().next().is_none_or(|c| c.is_ascii_lowercase())
+            && name.chars().skip(1).all(follows);
+        prop_assert_eq!(codes.is_empty(), accepted, "{:?}: {:?}", name, codes);
+    }
+
+    #[test]
+    fn one_successor_accepts(addresses in values()) {
+        let codes = found("repository-succession", "fn check(c) { one_successor(c) }", binding(&[], &addresses, &[]));
+        prop_assert_eq!(codes.is_empty(), addresses.len() <= 1, "{:?}", codes);
+    }
 }

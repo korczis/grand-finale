@@ -13,10 +13,17 @@ use serde_json::{json, Value};
 /// The schema of [`list`]'s answer.
 pub const LIST_SCHEMA: &str = "grand-finale.connector-contract/v1";
 
-/// Where one connector stands: built, or pending with its issue and what that issue waits for.
+/// Where one connector stands: built, or pending with its issue and what that issue waits for. A
+/// built one always says whether it is [operational](crate::descriptor::Descriptor::operational)
+/// and what its safety waits for, so no reader infers either from a missing key.
 fn state(c: &Connector) -> Value {
     match c {
-        Connector::Built { .. } => json!({"state": "built", "verified": "emulator"}),
+        Connector::Built { descriptor, .. } => json!({
+            "state": "built",
+            "verified": "emulator",
+            "operational": descriptor.operational(),
+            "awaits": descriptor.awaits,
+        }),
         Connector::Pending { issue, blocker, .. } => {
             let state = if c.declined() { "declined" } else { "pending" };
             json!({"state": state, "issue": issue, "blocker": blocker})
