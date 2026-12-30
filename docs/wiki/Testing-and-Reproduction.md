@@ -37,13 +37,16 @@ gh run list --workflow pages.yml --branch main --status success   # the last goo
 run=<its id>
 # its site must still be there: github-pages, expired false
 gh api "repos/korczis/grand-finale/actions/runs/$run/artifacts" --jq '.artifacts[] | [.name, .expired, .expires_at]'
-job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId')
-gh run rerun --job "$job"
-gh run watch "$run" --exit-status                                 # deploy, then verify on production
-test "$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)")" = "$(gh run view "$run" --json headSha --jq .headSha)" && echo back
+job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId') &&
+  sha=$(gh run view "$run" --json headSha --jq .headSha) && [ -n "$job" ] && [ -n "$sha" ] &&
+  gh run rerun --job "$job" && sleep 10 &&
+  gh run watch "$run" --exit-status &&                            # deploy, then verify on production
+  [ "$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)")" = "$sha" ] && echo "back on $sha"
 ```
 
-A site whose artifact has expired is built again by `gh run rerun "$run"`, which takes as long as a deploy.
+It is back only when the last line is printed. A site whose artifact has expired is built again by
+`gh run rerun "$run"`, which takes as long as a deploy. GitHub runs a run again for 30 days at most; after
+that the way back is a commit that reverts the fault.
 
 `main` still holds the fault, and the next merge would serve it again, so its revert or repair follows at
 once.

@@ -248,26 +248,70 @@ test('a Save pressed while a file is read that is then refused saves nothing', a
   expect(page.consoleErrors).toEqual([]);
 });
 
-for (const [name, second, kept] of [
-  ['the second file\'s plan', (plan) => JSON.stringify({ ...plan, id: 'second' }), 'second'],
-  ['nothing when the second file is refused', () => '{\n "nodes": oops }', null],
+/** The editor with its first plan checked, each chosen file's text held back until `give(name)`. */
+async function readingByHand(page) {
+  await page.addInitScript(() => {
+    window.gfRead = { asked: [], give: {} };
+    const text = File.prototype.text;
+    File.prototype.text = function read() {
+      window.gfRead.asked.push(this.name);
+      return new Promise((done) => { window.gfRead.give[this.name] = done; }).then(() => text.call(this));
+    };
+  });
+  await open(page);
+  const editor = page.locator('#editor');
+  const plan = await editor.evaluate((el) => JSON.parse(JSON.stringify(window.Alpine.$data(el).plan)));
+  return {
+    choose: (name, text = JSON.stringify({ ...plan, id: name })) => page.locator('[data-editor=import]').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) }),
+    asked: () => page.evaluate(() => window.gfRead.asked),
+    give: (name) => page.evaluate((n) => window.gfRead.give[n](), name),
+    shown: () => editor.evaluate((el) => window.Alpine.$data(el).plan.id),
+    saved: () => page.evaluate(() => JSON.parse(localStorage.getItem('grand-finale.editor.plan/v1') ?? 'null')?.id ?? null),
+    save: () => page.locator('[data-editor=save]').click(),
+    idle: () => expect.poll(() => editor.evaluate((el) => window.Alpine.$data(el).importing)).toBeNull(),
+  };
+}
+
+for (const [name, text, kept] of [
+  ['the second file\'s plan', undefined, 'second'],
+  ['nothing when the second file is refused', '{\n "nodes": oops }', null],
 ]) {
   test(`two files chosen one after the other are read in that order, and Save keeps ${name}`, async ({ page }) => {
-    const release = await hold(page, '**/gf_wasm.wasm');
-    await page.goto(`${BASE}en/simulate/#editor`);
-    await page.locator('#editor').scrollIntoViewIfNeeded();
-    await expect(page.locator('[data-editor=save]')).toBeVisible();
-    const editor = page.locator('#editor');
-    const plan = await editor.evaluate((el) => JSON.parse(JSON.stringify(window.Alpine.$data(el).plan)));
-    const choose = (text) => page.locator('[data-editor=import]').setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(text) });
-    await choose(JSON.stringify({ ...plan, id: 'first' }));
-    await choose(second(plan));
-    await page.locator('[data-editor=save]').click();
-    release();
-    await expect.poll(() => editor.evaluate((el) => window.Alpine.$data(el).importing)).toBeNull();
-    expect(await editor.evaluate((el) => window.Alpine.$data(el).plan.id)).toBe(kept ?? 'first');
-    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('grand-finale.editor.plan/v1') ?? 'null')?.id ?? null);
-    await expect.poll(saved).toBe(kept);
+    const e = await readingByHand(page);
+    await e.choose('first');
+    await expect.poll(e.asked).toEqual(['first']);
+    await e.choose('second', text);
+    // The second file waits: nobody asks for it before the first has been taken and checked.
+    await page.waitForTimeout(200);
+    expect(await e.asked()).toEqual(['first']);
+    await e.give('first');
+    await expect.poll(e.asked).toEqual(['first', 'second']);
+    expect(await e.shown()).toBe('first');
+    await e.save();
+    expect(await e.saved(), 'nothing is saved while the second file is read').toBeNull();
+    await e.give('second');
+    await e.idle();
+    await expect.poll(e.saved).toBe(kept);
+    expect(await e.shown()).toBe(kept ?? 'first');
     expect(page.consoleErrors).toEqual([]);
   });
 }
+
+test('Save keeps the plan of the chosen file, not what an undo leaves before the file is checked', async ({ page }) => {
+  const e = await readingByHand(page);
+  await e.choose('chosen');
+  await expect.poll(e.asked).toEqual(['chosen']);
+  // The check after the import is held, as on a network that still brings its words.
+  await page.locator('#editor').evaluate((el) => {
+    const data = window.Alpine.$data(el);
+    const check = data.check;
+    data.check = () => new Promise((done) => { window.gfChecked = () => { data.check = check; done(); }; });
+  });
+  await e.give('chosen');
+  await expect.poll(e.shown).toBe('chosen');
+  await e.save();
+  await page.locator('#editor').evaluate((el) => { const data = window.Alpine.$data(el); data.plan = JSON.parse(data.past.at(-1)); });
+  expect(await e.shown()).not.toBe('chosen');
+  await page.evaluate(() => window.gfChecked());
+  await expect.poll(e.saved).toBe('chosen');
+});

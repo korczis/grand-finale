@@ -2,6 +2,7 @@
 
 use gf_model::validate::parse_and_validate;
 use serde_json::{json, Map, Value};
+use std::collections::BTreeSet;
 
 fn plan(id: &str) -> Value {
     let path = format!(
@@ -120,6 +121,7 @@ fn without(plan: &Value, at: &str, field: &str) -> Option<(String, String)> {
 #[test]
 fn a_missing_field_is_named_by_the_part_that_lacks_it() {
     let (mut parts, mut top) = (0, 0);
+    let mut optional = BTreeSet::new();
     for id in ["away-for-a-while", "motorcycle-ride"] {
         let plan = plan(id);
         for (name, value) in plan.as_object().unwrap() {
@@ -128,6 +130,8 @@ fn a_missing_field_is_named_by_the_part_that_lacks_it() {
                 let reason = format!("missing field `{name}`");
                 assert_eq!(found, (String::new(), reason), "{id}");
                 top += 1;
+            } else {
+                optional.insert(name.clone());
             }
             // A field that a list entry, or a field holding an object, lacks: that part is named.
             let at: Vec<(String, String)> = match value {
@@ -144,6 +148,8 @@ fn a_missing_field_is_named_by_the_part_that_lacks_it() {
                         let reason = format!("missing field `{field}`");
                         assert_eq!(found, (part.clone(), reason), "{id}");
                         needed += 1;
+                    } else {
+                        optional.insert(format!("{name}.{field}"));
                     }
                 }
                 assert!(
@@ -158,4 +164,7 @@ fn a_missing_field_is_named_by_the_part_that_lacks_it() {
         parts > 40 && top > 20,
         "only {parts} parts and {top} fields were read"
     );
+    // Every other field is required: one that may suddenly be left out changes this list.
+    let optional: Vec<_> = optional.iter().map(String::as_str).collect();
+    assert_eq!(optional, ["authorization", "nodes.ui"]);
 }
