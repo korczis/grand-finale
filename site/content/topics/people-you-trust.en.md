@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 126
+count = 129
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -779,6 +779,25 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/documentation/"
+title = "Documentation"
+
+[[extra.groups.items]]
+description = "How the engine decides one cycle of a plan: the window, verified silence, the friends, pauses and limits, each claim with its test, theorem or source."
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
+[[extra.groups.items]]
+description = "How the time of the engine's operations and the connectors' rules is measured, their budgets, what the figures do not say and how to repeat the run."
+path = "en/documentation/benchmarks/"
+title = "Benchmarks: how long the engine takes"
+
+[[extra.groups.items]]
+description = "Technical chapters about the engine: what is claimed, on what ground, where it ends and which sources it rests on. In Czech and English."
+path = "en/documentation/"
+title = "Documentation"
 
 [[extra.groups]]
 at = "en/people/"

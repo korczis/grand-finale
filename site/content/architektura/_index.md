@@ -9,7 +9,7 @@ alt = "en/architecture/"
 alt_lang = "en"
 kind = "list-architecture"
 lang = "cs"
-more_title = "Pro techniky: podrobný článek"
+more_title = "Pro techniky: článek a dokumentace"
 og_alt = "Mechanismy a principy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pro techniky: jak fungují důkazy, okna, kvórum, ochranná lhůta a odvolání, a co je implementuje. Odkazy…"
 og_image = "social/cs/page-architecture.png"
 path = "architektura/"
@@ -67,6 +67,11 @@ title = "Pravidelné kontroly a eskalace na vlastním počítači"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.more]]
+description = "Technické kapitoly o jádru: co se tvrdí, o co se to opírá, kde to končí a z jakých zdrojů to vychází. Česky i anglicky."
+path = "dokumentace/"
+title = "Dokumentace"
 
 [[extra.tags]]
 id = "silence"

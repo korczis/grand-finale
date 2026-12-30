@@ -9,7 +9,7 @@ alt = "architektura/"
 alt_lang = "cs"
 kind = "list-architecture"
 lang = "en"
-more_title = "For engineers: the detailed paper"
+more_title = "For engineers: the paper and the documentation"
 og_alt = "Mechanisms and principles – A Grand Finale card picturing the made-up people the page is for: For engineers: how evidence, windows, quorum, the hold and stand-down work, and what implements each…"
 og_image = "social/en/page-architecture.png"
 path = "en/architecture/"
@@ -67,6 +67,11 @@ title = "Self-hosted check-in and escalation workflows"
 description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
 path = "en/about/paper/"
 title = "Silence Is Not Evidence: The Design of Grand Finale"
+
+[[extra.more]]
+description = "Technical chapters about the engine: what is claimed, on what ground, where it ends and which sources it rests on. In Czech and English."
+path = "en/documentation/"
+title = "Documentation"
 
 [[extra.tags]]
 id = "silence"

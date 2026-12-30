@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 76
+count = 79
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -560,6 +560,25 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dokumentace/"
+title = "Dokumentace"
+
+[[extra.groups.items]]
+description = "Jak jádro rozhodne jeden cyklus plánu: okno, ověřené mlčení, dotaz na přátele, pauzy a meze. Každé tvrzení s testem, větou nebo zdrojem."
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
+[[extra.groups.items]]
+description = "Jak se měří čas operací jádra a pravidel konektorů, jaké mají rozpočty, co čísla neříkají a jak měření zopakovat na vlastním počítači."
+path = "dokumentace/mereni-vykonu/"
+title = "Měření výkonu: jak dlouho jádru co trvá"
+
+[[extra.groups.items]]
+description = "Technické kapitoly o jádru: co se tvrdí, o co se to opírá, kde to končí a z jakých zdrojů to vychází. Česky i anglicky."
+path = "dokumentace/"
+title = "Dokumentace"
 
 [[extra.groups]]
 at = "lide/"

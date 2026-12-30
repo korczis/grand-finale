@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 87
+count = 88
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
@@ -620,6 +620,15 @@ title = "Předání PGP a kryptografických klíčů nástupci"
 description = "Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.groups]]
+at = "dokumentace/"
+title = "Dokumentace"
+
+[[extra.groups.items]]
+description = "Technické kapitoly o jádru: co se tvrdí, o co se to opírá, kde to končí a z jakých zdrojů to vychází. Česky i anglicky."
+path = "dokumentace/"
+title = "Dokumentace"
 
 [[extra.groups]]
 at = "lide/"

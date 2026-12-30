@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 100
+count = 102
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -705,6 +705,20 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dokumentace/"
+title = "Dokumentace"
+
+[[extra.groups.items]]
+description = "Jak jádro rozhodne jeden cyklus plánu: okno, ověřené mlčení, dotaz na přátele, pauzy a meze. Každé tvrzení s testem, větou nebo zdrojem."
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
+[[extra.groups.items]]
+description = "Jak se měří čas operací jádra a pravidel konektorů, jaké mají rozpočty, co čísla neříkají a jak měření zopakovat na vlastním počítači."
+path = "dokumentace/mereni-vykonu/"
+title = "Měření výkonu: jak dlouho jádru co trvá"
 
 [[extra.groups]]
 at = "lide/"

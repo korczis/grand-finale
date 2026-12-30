@@ -261,7 +261,8 @@ mod tests {
         let less = format!("rows {}", names.len() - 1);
         let first = names[0];
         let class = report(&ENGINE).rows[0].class.clone();
-        let cases: [(&dyn Fn(&mut Report), &str); 14] = [
+        type Change<'a> = &'a dyn Fn(&mut Report);
+        let cases: [(Change, &str); 14] = [
             (&|r| r.schema = "x".into(), "schema x"),
             (&|r| r.id = "rules".into(), "id rules"),
             (&|r| r.commit = "f".into(), "commit f"),

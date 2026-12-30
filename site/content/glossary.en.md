@@ -198,6 +198,10 @@ title = "Only an authorized plan revision runs"
 path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
 id = "friend"
@@ -536,6 +540,10 @@ title = "Password manager emergency access, with no password handed over"
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "Anyone whose signed statements the plan accepts (principal, friend, coordinator), always with a registered public key and a role."
 id = "verifier"
@@ -567,6 +575,10 @@ title = "Independent node agreement: one failed server decides nothing"
 [[extra.groups.terms.uses]]
 path = "en/connectors/release/external-workflow-webhook/"
 title = "A signed event that triggers someone else's system or workflow"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups]]
 id = "plan"
@@ -1014,6 +1026,14 @@ title = "Password manager emergency access, with no password handed over"
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/benchmarks/"
+title = "Benchmarks: how long the engine takes"
+
 [[extra.groups.terms]]
 definition = "A situation described in time (`grand-finale.scenario/v1`) with which the simulator replays a plan on synthetic events and checks the expected result."
 id = "scenario"
@@ -1080,6 +1100,10 @@ title = "Use cases"
 path = "en/faq/"
 title = "FAQ"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/benchmarks/"
+title = "Benchmarks: how long the engine takes"
+
 [[extra.groups.terms]]
 definition = "One particular version of the plan; only a revision the principal authorized may run."
 id = "plan-revision"
@@ -1101,6 +1125,10 @@ title = "Distributed coordination: what is simulated and what is a design"
 [[extra.groups.terms.uses]]
 path = "en/architecture/majordomus-prismatic-algoglyph/"
 title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "SHA-256 of the canonical plan without its authorization and without the editor layout, which is exactly what the principal signed."
@@ -1137,6 +1165,10 @@ title = "The policy proposes, the host enforces"
 [[extra.groups.terms.uses]]
 path = "en/rules/authorized-revision/"
 title = "Only an authorized plan revision runs"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "The one unambiguous way to write the JSON that digests and signatures are computed over, so that the same content always gives the same bytes."
@@ -1190,6 +1222,10 @@ title = "An automatic email to your people if you stop checking in"
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "A static check of the plan before it runs; among other things it refuses a plan that breaks invariant S1."
 id = "validator"
@@ -1207,6 +1243,10 @@ title = "Distributed coordination: what is simulated and what is a design"
 [[extra.groups.terms.uses]]
 path = "en/architecture/majordomus-prismatic-algoglyph/"
 title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups]]
 id = "cycle"
@@ -1458,6 +1498,14 @@ title = "Recovery codes and backup keys for the people close to you"
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/benchmarks/"
+title = "Benchmarks: how long the engine takes"
+
 [[extra.groups.terms]]
 definition = "The entry node of every cycle, by which cycle *k* is due at `first + k * every`."
 id = "schedule"
@@ -1503,6 +1551,10 @@ title = "A planned absence: a stand-down ahead is not enough"
 [[extra.groups.terms.uses]]
 path = "en/architecture/plan-model/"
 title = "What you declare, what is inferred and what the runtime enforces"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "A fresh request for confirmation with its own one-time code (nonce), bound to the plan, the cycle and the purpose, so that an old answer does not count."
@@ -1589,6 +1641,10 @@ title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 [[extra.groups.terms.uses]]
 path = "en/faq/"
 title = "FAQ"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "The time for which the plan waits for the principal's deliberate confirmation."
@@ -1808,6 +1864,10 @@ title = "Giving your people access to a cloud drive folder"
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "The principal's deliberate signed answer to a fresh challenge, received within the window; neither activity nor an opened link is one."
 id = "confirmation"
@@ -1841,6 +1901,10 @@ title = "A scheduled heartbeat, and why automation cannot confirm you"
 [[extra.groups.terms.uses]]
 path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "A node in which a policy picks one of the declared routes."
@@ -1889,6 +1953,10 @@ title = "Evidence is bound to plan, cycle, purpose and challenge"
 [[extra.groups.terms.uses]]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
@@ -2020,6 +2088,10 @@ title = "Farewell letters that reach only the person they are for"
 path = "en/connectors/release/external-workflow-webhook/"
 title = "A signed event that triggers someone else's system or workflow"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "A safe stop of the plan until the principal authorizes a new revision."
 id = "pause"
@@ -2121,6 +2193,10 @@ title = "Detection connectors"
 [[extra.groups.terms.uses]]
 path = "en/connectors/release/static-website-publication/"
 title = "A web page that goes live only when your plan allows it"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "The end of a cycle: `confirmed` resets the count of missed cycles, `missed` raises it."
@@ -2244,6 +2320,10 @@ title = "An encrypted evidence archive for an editor or a lawyer"
 path = "en/connectors/release/emergency-escalation/"
 title = "Alerting your emergency contact when you stop answering"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups]]
 id = "states"
 title = "States and outcomes"
@@ -2295,6 +2375,10 @@ title = "Unknown is not silence"
 [[extra.groups.terms.uses]]
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "The result when it cannot be shown that the observation was complete, or a policy failed; it pauses the plan and never leads to an effect."
@@ -2358,6 +2442,10 @@ title = "A signed event that triggers someone else's system or workflow"
 path = "en/connectors/release/credential-handover/"
 title = "Handing over a password to someone you trust"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "A report whether a channel delivered healthily and completely over a period; without it silence does not count."
 id = "channel-health"
@@ -2372,6 +2460,10 @@ title = "A friend's confirmation closes the cycle"
 path = "en/architecture/majordomus-prismatic-algoglyph/"
 title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "The step from the principal's silence to asking the registered friends."
 id = "escalation"
@@ -2381,6 +2473,10 @@ other = "eskalace"
 [[extra.groups.terms.uses]]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "Met (`met`) when at least *k* different friends with different keys attest that they did not reach the principal."
@@ -2424,6 +2520,10 @@ title = "The policy proposes, the host enforces"
 path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "Independent coordinators sign the same plan revision, cycle, action, round, evidence position and deadline; without agreement the plan pauses."
 id = "node-agreement"
@@ -2441,6 +2541,10 @@ title = "Trusted contacts"
 [[extra.groups.terms.uses]]
 path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "The time between the agreement and the effect in which the principal can still cancel it."
@@ -2740,6 +2844,10 @@ title = "Recovery codes and backup keys for the people close to you"
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
 id = "stand-down"
@@ -2874,6 +2982,10 @@ title = "A Slack or Discord notice to your team when you drop out"
 path = "en/connectors/release/static-website-publication/"
 title = "A web page that goes live only when your plan allows it"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "Every path to an action passes verified silence and a met friends' quorum and never an unknown state: the validator checks S1 statically, the runtime checks R1 on the path taken (`invariant.r1` in the trace)."
 id = "invariants"
@@ -2976,6 +3088,10 @@ title = "An encrypted evidence archive for an editor or a lawyer"
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "The deterministic output of an evaluation: what the system would do and why, with a digest of its own."
 id = "trace"
@@ -3058,6 +3174,10 @@ title = "Giving your people access to a cloud drive folder"
 path = "en/connectors/release/secure-messenger-notice/"
 title = "A Matrix or Telegram message if you go silent"
 
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
 [[extra.groups.terms]]
 definition = "An effect the evaluation would start; the engine only creates intents and sends nothing itself."
 id = "intent"
@@ -3071,6 +3191,10 @@ title = "How it works"
 [[extra.groups.terms.uses]]
 path = "en/rules/authorized-revision/"
 title = "Only an authorized plan revision runs"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "A typed boundary between the engine and its surroundings (clock, evidence, storage, coordination, actions)."
@@ -3101,6 +3225,10 @@ other = "simulovaný účinek"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.groups.terms.uses]]
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
 
 [[extra.groups.terms]]
 definition = "A publicly derivable key the fixtures and the simulator sign with; no service accepts it and a real plan may not use it."

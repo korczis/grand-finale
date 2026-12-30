@@ -522,7 +522,7 @@ pub fn wiki(ctx: &mut Ctx) -> Result<BTreeMap<String, String>, String> {
             .filter_map(|l| l.strip_prefix("## "))
             .map(anchor)
             .collect();
-        for a in c.meta.wiki_anchors.iter().filter(|a| !kept.contains(*a)) {
+        if let Some(a) = c.meta.wiki_anchors.iter().find(|a| !kept.contains(*a)) {
             return Err(format!("{FILE}: docs/wiki/{name}.md loses its anchor #{a}"));
         }
         out.insert(format!("docs/wiki/{name}.md"), page);

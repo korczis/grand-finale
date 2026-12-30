@@ -174,6 +174,18 @@ file = "api/v1/cs/terms/principal.json"
 title = "principál"
 
 [[extra.kinds]]
+count = 2
+id = "documentation"
+index = "api/v1/cs/documentation/index.json"
+name = "Dokumentace"
+path = "dokumentace/"
+text = "Technické kapitoly o jádru: co se tvrdí, o co se to opírá, kde to končí a z jakých zdrojů to vychází. Česky i anglicky."
+
+[extra.kinds.example]
+file = "api/v1/cs/documentation/cycle-evaluation.json"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
+[[extra.kinds]]
 count = 9
 id = "topics"
 index = "api/v1/cs/topics/index.json"
@@ -315,6 +327,10 @@ label = "Slovník"
 value = "terms"
 
 [[extra.tools.params.options]]
+label = "Dokumentace"
+value = "documentation"
+
+[[extra.tools.params.options]]
 label = "Témata"
 value = "topics"
 
@@ -399,6 +415,10 @@ value = "guide"
 [[extra.tools.params.options]]
 label = "Slovník"
 value = "terms"
+
+[[extra.tools.params.options]]
+label = "Dokumentace"
+value = "documentation"
 
 [[extra.tools.params.options]]
 label = "Témata"
@@ -504,6 +524,10 @@ value = "guide"
 [[extra.tools.params.options]]
 label = "Slovník"
 value = "terms"
+
+[[extra.tools.params.options]]
+label = "Dokumentace"
+value = "documentation"
 
 [[extra.tools.params.options]]
 label = "Témata"

@@ -174,6 +174,18 @@ file = "api/v1/en/terms/principal.json"
 title = "principal"
 
 [[extra.kinds]]
+count = 2
+id = "documentation"
+index = "api/v1/en/documentation/index.json"
+name = "Documentation"
+path = "en/documentation/"
+text = "Technical chapters about the engine: what is claimed, on what ground, where it ends and which sources it rests on. In Czech and English."
+
+[extra.kinds.example]
+file = "api/v1/en/documentation/cycle-evaluation.json"
+title = "Cycle Evaluation: how one cycle is decided"
+
+[[extra.kinds]]
 count = 9
 id = "topics"
 index = "api/v1/en/topics/index.json"
@@ -315,6 +327,10 @@ label = "Glossary terms"
 value = "terms"
 
 [[extra.tools.params.options]]
+label = "Documentation"
+value = "documentation"
+
+[[extra.tools.params.options]]
 label = "Topics"
 value = "topics"
 
@@ -399,6 +415,10 @@ value = "guide"
 [[extra.tools.params.options]]
 label = "Glossary terms"
 value = "terms"
+
+[[extra.tools.params.options]]
+label = "Documentation"
+value = "documentation"
 
 [[extra.tools.params.options]]
 label = "Topics"
@@ -504,6 +524,10 @@ value = "guide"
 [[extra.tools.params.options]]
 label = "Glossary terms"
 value = "terms"
+
+[[extra.tools.params.options]]
+label = "Documentation"
+value = "documentation"
 
 [[extra.tools.params.options]]
 label = "Topics"

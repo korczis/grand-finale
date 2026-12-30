@@ -33,7 +33,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | [Adapter-Authoring.md](Adapter-Authoring.md) | Adapter Authoring: the Clock, Store and ActionSink traits, the registry, and why real adapters stay inert |
 | [Build-and-Verify.md](Build-and-Verify.md) | Build and Verify: toolchain, the CI commands, the grand-finale CLI and a first simulated run |
 | [Coordination-and-Distribution.md](Coordination-and-Distribution.md) | Coordination and Distribution: simulated node agreement, partitions, and what a network deployment still needs |
-| [Cycle-Evaluation.md](Cycle-Evaluation.md) | Cycle Evaluation: how evaluate(plan, log, now) decides a cycle, node by node |
+| [Cycle-Evaluation.md](Cycle-Evaluation.md) | Cycle Evaluation: how one cycle is decided |
 | [Derivation-Map.md](Derivation-Map.md) | Derivation Map: what a reader sees, where it comes from, and what keeps it true |
 | [Ecosystem-Dependencies.md](Ecosystem-Dependencies.md) | Ecosystem Dependencies: AlgoGlyph in the build, Majordomus in the development process, Prismatic not used |
 | [Evidence-and-Trust.md](Evidence-and-Trust.md) | Evidence and Trust: log ingestion, statement binding, signatures, and what is refused |

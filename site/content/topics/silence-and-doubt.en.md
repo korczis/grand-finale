@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 87
+count = 88
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -620,6 +620,15 @@ title = "Handing over PGP and cryptographic keys to a successor"
 description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
+
+[[extra.groups]]
+at = "en/documentation/"
+title = "Documentation"
+
+[[extra.groups.items]]
+description = "Technical chapters about the engine: what is claimed, on what ground, where it ends and which sources it rests on. In Czech and English."
+path = "en/documentation/"
+title = "Documentation"
 
 [[extra.groups]]
 at = "en/people/"

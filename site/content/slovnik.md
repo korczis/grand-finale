@@ -198,6 +198,10 @@ title = "Běží jen autorizovaná revize plánu"
 path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Registrovaná osoba s vlastním klíčem, kterou se plán zeptá, zda principála zastihla, když se principál neozve."
 id = "friend"
@@ -468,6 +472,10 @@ title = "Kódy pro obnovu a záložní klíče pro blízké"
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Kdokoli, jehož podepsaná prohlášení plán přijímá (principál, přítel, koordinátor), vždy s registrovaným veřejným klíčem a rolí."
 id = "verifier"
@@ -491,6 +499,10 @@ other = "coordinator"
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups]]
 id = "plan"
@@ -950,6 +962,14 @@ title = "Nouzový přístup ke správci hesel bez předání hesla"
 path = "konektory/predani/balicek-pro-obnovu/"
 title = "Šifrovaný balíček pro obnovu přístupů"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/mereni-vykonu/"
+title = "Měření výkonu: jak dlouho jádru co trvá"
+
 [[extra.groups.terms]]
 definition = "Popis situace v čase (`grand-finale.scenario/v1`), kterým simulátor přehraje plán se syntetickými událostmi a ověří očekávaný výsledek."
 id = "scenario"
@@ -1016,6 +1036,10 @@ title = "Scénáře"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/mereni-vykonu/"
+title = "Měření výkonu: jak dlouho jádru co trvá"
+
 [[extra.groups.terms]]
 definition = "Konkrétní verze plánu; běžet smí jen revize, kterou principál autorizoval."
 id = "plan-revision"
@@ -1033,6 +1057,10 @@ title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 [[extra.groups.terms.uses]]
 path = "architektura/majordomus-prismatic-algoglyph/"
 title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "SHA-256 kanonické podoby plánu bez autorizace a bez rozložení v editoru, tedy přesně to, co principál podepsal."
@@ -1078,6 +1106,10 @@ title = "Politika navrhuje, hostitel rozhoduje"
 path = "pravidla/autorizovana-revize/"
 title = "Běží jen autorizovaná revize plánu"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Jednoznačný zápis JSON, nad kterým se počítají otisky a podpisy, aby stejný obsah dal vždy stejné bajty."
 id = "canonical-json"
@@ -1114,6 +1146,10 @@ title = "Politika navrhuje, hostitel rozhoduje"
 path = "architektura/model-planu/"
 title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Statická kontrola plánu před spuštěním, která mimo jiné odmítne plán porušující invariant S1."
 id = "validator"
@@ -1131,6 +1167,10 @@ title = "Distribuovaná koordinace: co je simulované a co je návrh"
 [[extra.groups.terms.uses]]
 path = "architektura/majordomus-prismatic-algoglyph/"
 title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups]]
 id = "cycle"
@@ -1434,6 +1474,14 @@ title = "Kódy pro obnovu a záložní klíče pro blízké"
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/mereni-vykonu/"
+title = "Měření výkonu: jak dlouho jádru co trvá"
+
 [[extra.groups.terms]]
 definition = "Vstupní uzel každého cyklu, podle kterého je cyklus *k* na řadě v čase `first + k * every`."
 id = "schedule"
@@ -1447,6 +1495,10 @@ title = "Jak to funguje"
 [[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
 title = "Pravidelné výzvy"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Čerstvá žádost o potvrzení s vlastním jednorázovým kódem (nonce), vázaná na plán, cyklus a účel, takže stará odpověď neplatí."
@@ -1730,6 +1782,10 @@ title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Doba, po kterou plán čeká na vědomé potvrzení principála."
 id = "window"
@@ -1948,6 +2004,10 @@ title = "Přístup blízkých ke složce na cloudovém disku"
 path = "konektory/predani/oznameni-tymu/"
 title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Vědomá podepsaná odpověď principála na čerstvou výzvu doručená v okně; aktivita ani otevření odkazu potvrzením nejsou."
 id = "confirmation"
@@ -2029,6 +2089,10 @@ title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 [[extra.groups.terms.uses]]
 path = "konektory/predani/predani-api-tokenu/"
 title = "Přístup k API pro nástupce: nový token místo tvého"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Uzel, ve kterém politika vybere jednu z deklarovaných cest."
@@ -2172,6 +2236,10 @@ title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
 path = "konektory/predani/webhook-externiho-workflow/"
 title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
 id = "pause"
@@ -2246,6 +2314,10 @@ title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 path = "architektura/distribuovana-koordinace/"
 title = "Distribuovaná koordinace: co je simulované a co je návrh"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Konec cyklu: `confirmed` vynuluje počítadlo zmeškání, `missed` ho zvýší."
 id = "complete"
@@ -2267,6 +2339,10 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 [[extra.groups.terms.uses]]
 path = "pravidla/vedome-potvrzeni/"
 title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups]]
 id = "states"
@@ -2316,6 +2392,10 @@ title = "Neznámý stav není mlčení"
 path = "konektory/predani/kody-pro-obnovu/"
 title = "Kódy pro obnovu a záložní klíče pro blízké"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Výsledek, kdy nelze doložit, že pozorování bylo úplné (nebo politika selhala); neznámý stav plán pozastaví a nikdy nevede k účinku."
 id = "unknown"
@@ -2358,6 +2438,10 @@ title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 path = "konektory/predani/predani-prihlasovacich-udaju/"
 title = "Předání hesla a přihlášení důvěryhodné osobě"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Hlášení, zda kanál po dané období doručoval zdravě a úplně; bez něj se mlčení nepočítá."
 id = "channel-health"
@@ -2367,6 +2451,10 @@ other = "channel health"
 [[extra.groups.terms.uses]]
 path = "scenare/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Přechod od mlčení principála k dotazu na registrované přátele."
@@ -2381,6 +2469,10 @@ title = "Simulátor s virtuálním časem"
 [[extra.groups.terms.uses]]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Splněna (`met`), když aspoň *k* různých přátel s různými klíči atestuje, že principála nezastihli."
@@ -2423,6 +2515,10 @@ title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 [[extra.groups.terms.uses]]
 path = "konektory/predani/sifrovany-archiv/"
 title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza."
@@ -2489,6 +2585,10 @@ title = "Upozornění týmu, když se člen přestane ozývat"
 [[extra.groups.terms.uses]]
 path = "konektory/predani/kody-pro-obnovu/"
 title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit."
@@ -2704,6 +2804,10 @@ title = "Předání hesla a přihlášení důvěryhodné osobě"
 path = "konektory/predani/balicek-pro-obnovu/"
 title = "Šifrovaný balíček pro obnovu přístupů"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
 id = "stand-down"
@@ -2842,6 +2946,10 @@ title = "Webová stránka, která vyjde, až to plán dovolí"
 path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Každá cesta k akci projde ověřeným mlčením a splněnou shodou přátel a nikdy neznámým stavem: S1 to kontroluje validátor staticky, R1 runtime na skutečné cestě (v rozhodovací stopě jako `invariant.r1`)."
 id = "invariants"
@@ -2952,6 +3060,10 @@ title = "Upozornění týmu, když se člen přestane ozývat"
 path = "konektory/predani/oznameni-tymu/"
 title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Deterministický výstup vyhodnocení: co by systém udělal a proč, se svým otiskem."
 id = "trace"
@@ -3034,6 +3146,10 @@ title = "Přístup blízkých ke složce na cloudovém disku"
 path = "konektory/predani/oznameni-v-messengeru/"
 title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Účinek, který by vyhodnocení spustilo; jádro záměry jen vytváří a samo nic neodesílá."
 id = "intent"
@@ -3064,6 +3180,10 @@ title = "Konektory předání"
 path = "konektory/detekce/obecny-webhook-udalosti/"
 title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
+
 [[extra.groups.terms]]
 definition = "Typovaná hranice mezi jádrem a okolím (hodiny, důkazy, úložiště, koordinace, akce)."
 id = "adapter"
@@ -3093,6 +3213,10 @@ other = "simulated effect"
 [[extra.groups.terms.uses]]
 path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "dokumentace/vyhodnoceni-cyklu/"
+title = "Vyhodnocení cyklu: jak plán dospěje k rozhodnutí"
 
 [[extra.groups.terms]]
 definition = "Veřejně odvoditelný klíč, kterým podepisují fixtures a simulátor; neplatí pro žádnou službu a skutečný plán ho nesmí použít."

@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 100
+count = 102
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -705,6 +705,20 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/documentation/"
+title = "Documentation"
+
+[[extra.groups.items]]
+description = "How the engine decides one cycle of a plan: the window, verified silence, the friends, pauses and limits, each claim with its test, theorem or source."
+path = "en/documentation/cycle-evaluation/"
+title = "Cycle Evaluation: how one cycle is decided"
+
+[[extra.groups.items]]
+description = "How the time of the engine's operations and the connectors' rules is measured, their budgets, what the figures do not say and how to repeat the run."
+path = "en/documentation/benchmarks/"
+title = "Benchmarks: how long the engine takes"
 
 [[extra.groups]]
 at = "en/people/"
