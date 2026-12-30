@@ -904,6 +904,14 @@ edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confi
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "window.2", "confirmed.2"]
 offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
 
+[[extra.proofs]]
+description = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."
+id = "inv-002"
+path = "dukazy/ticho-neni-smrt/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zmeškané potvrzení nikdy neznamená smrt"
+
 [[extra.read_in]]
 path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"

@@ -904,6 +904,14 @@ edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confi
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "window.2", "confirmed.2"]
 offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
 
+[[extra.proofs]]
+description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+id = "inv-002"
+path = "en/proofs/silence-is-not-death/"
+status = "simulated"
+status_label = "simulated"
+title = "A missed check-in never means death"
+
 [[extra.read_in]]
 path = "en/use-cases/forged-replies/"
 title = "Forged and replayed replies"

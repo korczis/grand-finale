@@ -1949,6 +1949,14 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.proofs]]
+description = "Nastavení, které neprojde společným kontraktem, nezachrání žádné vlastní pravidlo konektoru."
+id = "inv-016"
+path = "dukazy/pravidla-konektoru-jen-odmitaji/"
+status = "simulated"
+status_label = "simulováno"
+title = "Pravidla konektoru umějí jen odmítat"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"

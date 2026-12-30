@@ -1302,6 +1302,30 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.proofs]]
+description = "Odpověď, odvolání i potvrzení platí jen pro ten plán a cyklus, pro který vznikly. Znovu použít nejdou."
+id = "inv-004"
+path = "dukazy/podpis-plati-jen-jednou/"
+status = "simulated"
+status_label = "simulováno"
+title = "Podpis z jiného cyklu nebo plánu neplatí"
+
+[[extra.proofs]]
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+id = "inv-006"
+path = "dukazy/neplatny-dukaz-neprojde/"
+status = "documented"
+status_label = "popsáno"
+title = "Neplatný ani odvolaný důkaz neprojde"
+
+[[extra.proofs]]
+description = "Každý přijatý důkaz má své místo a čas přijetí. Záznam, ze kterého engine rozhoduje, je vždy seřazený."
+id = "inv-014"
+path = "dukazy/zaznam-zustava-v-poradku/"
+status = "simulated"
+status_label = "simulováno"
+title = "Záznam důkazů zůstává v pořádku"
+
 [[extra.read_in]]
 path = "scenare/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"

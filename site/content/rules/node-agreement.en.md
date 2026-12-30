@@ -1702,6 +1702,30 @@ id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
 
+[[extra.proofs]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+id = "inv-001"
+path = "en/proofs/no-effect-without-authorization/"
+status = "simulated"
+status_label = "simulated"
+title = "Nothing happens without authorization"
+
+[[extra.proofs]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+id = "inv-005"
+path = "en/proofs/everyone-speaks-for-themselves/"
+status = "simulated"
+status_label = "simulated"
+title = "Everyone speaks only for themselves"
+
+[[extra.proofs]]
+description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
+id = "inv-007"
+path = "en/proofs/friends-are-not-servers/"
+status = "simulated"
+status_label = "simulated"
+title = "Friends cannot stand in for servers, nor servers for friends"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"

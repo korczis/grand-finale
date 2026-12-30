@@ -1707,6 +1707,30 @@ id = "coordination-round"
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 
+[[extra.proofs]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+id = "inv-001"
+path = "dukazy/ucinek-jen-s-povolenim/"
+status = "simulated"
+status_label = "simulováno"
+title = "Bez povolení se nestane nic"
+
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
+
+[[extra.proofs]]
+description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+id = "inv-007"
+path = "dukazy/pratele-nejsou-servery/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přátelé nenahradí servery a servery přátele"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"

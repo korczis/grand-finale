@@ -9,7 +9,7 @@
 use super::connectors::CardWriter;
 use super::{
     crumb_home, crumb_section, list_page, load, nav, other, route, slug, social, status_label, Ctx,
-    Kind, Page, Registry, LANGS,
+    Kind, Page, Registry, Texts, LANGS,
 };
 use crate::formal::sources;
 use serde::Deserialize;

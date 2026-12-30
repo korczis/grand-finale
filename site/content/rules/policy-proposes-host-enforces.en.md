@@ -1953,6 +1953,14 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.proofs]]
+description = "Settings that fail the shared contract are not saved by any rule of the connector's own."
+id = "inv-016"
+path = "en/proofs/connector-rules-only-refuse/"
+status = "simulated"
+status_label = "simulated"
+title = "A connector's rules can only refuse"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"

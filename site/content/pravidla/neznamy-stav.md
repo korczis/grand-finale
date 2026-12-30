@@ -1975,6 +1975,22 @@ id = "window-closed"
 path = "udalosti/okno-skoncilo/"
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
 
+[[extra.proofs]]
+description = "Ticho se počítá jen na kanálu, o kterém je doložené, že celou dobu fungoval. Jinak se plán zastaví."
+id = "inv-003"
+path = "dukazy/neznamy-stav-pozastavi/"
+status = "simulated"
+status_label = "simulováno"
+title = "Co nejde ověřit, to plán pozastaví"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
+
 [[extra.questions]]
 path = "otazky/#death"
 title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"

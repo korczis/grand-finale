@@ -20,5 +20,7 @@ description: "The navigation derived from registry/navigation.toml by cargo xtas
 | [search.en.json](search.en.json) | — |
 | [sidebar.cs.json](sidebar.cs.json) | — |
 | [sidebar.en.json](sidebar.en.json) | — |
+| [top.cs.json](top.cs.json) | — |
+| [top.en.json](top.en.json) | — |
 
 <!-- readme-index:end -->
