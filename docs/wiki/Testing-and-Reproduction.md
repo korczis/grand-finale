@@ -204,6 +204,21 @@ accepts a plan when, and only when, the evaluator would allow the effect after e
 answer equals that of walking every route, and each of the 16 combinations of outcomes is judged as
 in the proof.
 
+## A page for every invariant
+
+Each row of `formal/invariants.toml` has a page in both languages
+([Proofs](https://ifever.dev/en/proofs/)), written by `xtask/src/proofs.rs`. The page keeps two facts
+apart. "Proven in the model" gives the theorem, its place in the Lean source and what it assumes.
+"Exercised in the code" gives the Rust tests and the scenarios. A recorded gap follows them at once,
+and the index lists the invariants with a gap as a group of their own. The plain wording, the
+assumptions and the rules an invariant stands behind are typed in its row and reviewed by a person:
+no check compares a sentence with the theorem.
+
+`cargo xtask gen --check` refuses a row without its texts in both languages, so no invariant can lack
+its page. It also refuses a theorem, a test or a rule that the repository does not have.
+`proofs.spec.mjs` reads the rows again and compares them with the built pages, and it follows the links
+from an invariant to its rules and scenarios and back.
+
 ## Connector rules: tests, a benchmark and a proof
 
 `crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
@@ -243,6 +258,10 @@ the list of the commit a change starts from, so it only shrinks. The page of all
 - `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
+- `proofs.spec.mjs`: the page of every invariant against its row (see above).
+- `top-links.spec.mjs`: the reference links of the top bar in both languages, from 390 to 1536 px, on
+  both sides of each breakpoint and in a wide font: nothing wraps, is cut or overlaps, and each
+  target is at least 44 px.
 - `coverage.mjs`: a gate that every executable line of every script under `site/static/js` ran. The
   scripts are found by git; the generated output checks are not judged there, with the reason.
 

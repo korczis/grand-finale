@@ -16,5 +16,6 @@ Template partials: navbar, sidebar folder tree, page header, folder cards and th
 | [footer.html](footer.html) | Flowbite sitemap footer (adapted): the sections and audiences of the page's language, the engineers' door (engineers_keys, source, wiki, decisions) and the build that served the page. |
 | [navbar.html](navbar.html) | Flowbite Pro application shell: the top bar. |
 | [sidebar.html](sidebar.html) | The one localized sidebar, a Flowbite Pro collapsible sidebar (admin dashboard shell) on every page: the areas and groups of registry/navigation.toml over the pages the generator built (xtask/src/nav.rs writes gen/nav/sidebar.<lang>.json). |
+| [top_link.html](top_link.html) | One reference link `t` of registry/navigation.toml: a page of the site or an outside address. |
 
 <!-- readme-index:end -->
