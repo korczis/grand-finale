@@ -2,9 +2,26 @@
   "description": "The terminal session of the README's animated picture: the commands scripts/terminal-record.mjs runs, and the lines they printed.",
   "title": "grand-finale",
   "commands": [
-    { "run": "cargo run -q -p gf-cli -- check", "head": 4, "tail": 1 },
-    { "run": "cargo run -q -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json", "head": 1, "tail": 4 },
-    { "run": "cargo run -q -p gf-cli -- digest fixtures/plans/journalist.plan.json", "head": 1, "tail": 0 }
+    {"run":"cargo run -q -p gf-cli -- check","head":4,"tail":1},
+    {"run":"cargo run -q -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json","head":1,"tail":4},
+    {"run":"cargo run -q -p gf-cli -- digest fixtures/plans/journalist.plan.json","head":1,"tail":0}
   ],
-  "lines": []
+  "lines": [
+    {"kind":"cmd","text":"cargo run -q -p gf-cli -- check"},
+    {"kind":"out","text":"scenario                     state      intents  trace digest"},
+    {"kind":"out","text":"automated-activity           paused     2        f5eaa78c247dc1a7 ok"},
+    {"kind":"out","text":"cancel-after-effect          effected   3        a03db5bd9335449a ok"},
+    {"kind":"out","text":"cancel-during-hold           awaiting   2        655c81e25e2c60bf ok"},
+    {"kind":"cut","text":"… 19 more lines"},
+    {"kind":"out","text":"22 scenario(s), 0 failed"},
+    {"kind":"cmd","text":"cargo run -q -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json"},
+    {"kind":"out","text":"scenario silent-release: Verified silence leads to a simulated release"},
+    {"kind":"cut","text":"… 19 more lines"},
+    {"kind":"out","text":"intent fx-e00a321841971a7a simulated_challenge c0 at 2027-01-04T09:00:00Z -> key.principal …"},
+    {"kind":"out","text":"intent fx-c969e0f60c327057 simulated_escalation_notice c0 at 2027-01-11T09:00:00Z -> friend…"},
+    {"kind":"out","text":"intent fx-49137fa79de930ac simulated_release c0 at 2027-01-15T10:00:00Z -> rcpt.editor,rcpt…"},
+    {"kind":"out","text":"trace sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8"},
+    {"kind":"cmd","text":"cargo run -q -p gf-cli -- digest fixtures/plans/journalist.plan.json"},
+    {"kind":"out","text":"sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"}
+  ]
 }
