@@ -2696,6 +2696,8 @@ mod tests {
                 t.threats = format!("What can go wrong with {id} ({lang}).");
                 t.failure = format!("What happens when {id} fails ({lang}).");
                 t.not_built = format!("What {id} does not do yet ({lang}).");
+                // Nothing has built it, so it has no reason why a built one cannot be tried.
+                t.untried = None;
             }
         }
         reg.connectors.push(det);

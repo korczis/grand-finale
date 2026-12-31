@@ -80,7 +80,8 @@ fn plan_for(root: &Path, kind: &str) -> Result<(Plan, Option<String>), String> {
         "simulated_grant_access" => Some(Effect::GrantAccess {
             resource: resource.clone(),
             recipients,
-            access: Access::Write,
+            // The one level every connector that grants access can give.
+            access: Access::Read,
             purpose,
         }),
         "simulated_transfer_ownership" => Some(Effect::TransferOwnership {
