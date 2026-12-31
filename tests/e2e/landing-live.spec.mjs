@@ -34,14 +34,16 @@ test('the strip names the step under the pointer or the focus, is one tab stop, 
   const card = page.locator('[data-personas] [data-persona]').first();
   await card.scrollIntoViewIfNeeded();
   const marks = card.locator('[data-run-strip] a');
-  const said = card.locator('[data-run] p span').first();
+  const said = card.locator('[data-run-hint]');
+  const ended = card.locator('[data-run-state]');
   const name = (i) => marks.nth(i).getAttribute('aria-label');
-  await expect(said).not.toBeEmpty();
-  expect(await said.evaluate((e) => e.scrollWidth <= e.clientWidth), 'the hint is not cut').toBe(true);
+  await expect(ended).toBeVisible();
+  expect(await ended.evaluate((e) => e.scrollWidth <= e.clientWidth), 'how the run ended is not cut').toBe(true);
   await marks.nth(1).hover();
   await expect(said).toHaveText(await name(1));
   await page.mouse.move(0, 0);
-  await expect(said).not.toHaveText(await name(1));
+  await expect(said).toBeHidden();
+  await expect(ended).toBeVisible();
   // The keyboard: one stop for the whole strip, the arrows, Home and End inside it.
   const last = (await marks.count()) - 1;
   await marks.first().focus();

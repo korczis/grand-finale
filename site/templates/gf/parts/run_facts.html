@@ -1,7 +1,8 @@
 {#- What a story's run did, before anyone opens it: how many steps, how long it lasted, how many
     cycles and rules, how it ended, and one mark per step on a strip, each a link to that step of
     the run's flow. Set `r` (an audience's `run`, xtask home_run) and `copy` (the landing's words).
-    The step under the pointer or the focus is named below (js/gf-home.js gfRunMarks). -#}
+    The line below says how the run ended or,
+    while a mark is under the pointer or the focus, that step (js/gf-home.js gfRunMarks). -#}
 <div class="mt-3" x-data="gfRunMarks" data-run data-run-steps="{{ r.steps }}" data-run-span="{{ r.span }}" data-run-cycles="{{ r.cycles }}" data-run-rules="{{ r.rules }}">
   <dl class="grid grid-cols-4 divide-x divide-default rounded-base border border-default bg-neutral-secondary-soft text-center">
     <div class="px-1 py-1.5"><dt class="text-xs text-body-subtle">{{ copy.run_steps }}</dt><dd class="font-mono text-sm font-semibold text-heading">{{ r.steps }}</dd></div>
@@ -12,5 +13,5 @@
   <ol class="gf-run-strip relative z-10 mt-2" aria-label="{{ copy.run_strip }}: {{ r.state_label }}" @mouseover="name($event)" @mouseleave="hint = ''" @focusin="name($event)" @keydown="keys($event)" data-run-strip>
     {%- for m in r.marks %}<li><a href="{{ base }}{{ r.flow }}&amp;step={{ m.n }}#s{{ m.n }}" aria-label="{{ m.n }}. {{ m.offset }} {{ m.label }}" data-kind="{{ m.kind }}">{{ m.n }}</a></li>{% endfor %}
   </ol>
-  <p class="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-body-subtle"><span class="min-w-0 basis-full truncate" x-text="hint || '{{ copy.run_hint }}'">{{ copy.run_hint }}</span><span class="min-w-0 truncate rounded-sm bg-neutral-tertiary px-1.5 py-0.5 font-medium text-heading" data-run-state="{{ r.state }}">{{ r.state_label }}</span></p>
+  <p class="flex min-h-6 min-w-0 items-center text-xs text-body-subtle"><span class="min-w-0 truncate" x-cloak x-show="hint" x-text="hint" data-run-hint></span><span class="min-w-0 truncate rounded-sm bg-neutral-tertiary px-1.5 py-0.5 font-medium text-heading" x-show="!hint" data-run-state="{{ r.state }}">{{ r.state_label }}</span></p>
 </div>
