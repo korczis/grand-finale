@@ -182,7 +182,7 @@ channels = false
 config_version = 1
 connector = "repository-visibility"
 fill = 2
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = false
 rules = """
@@ -447,12 +447,12 @@ title = "Zveřejnit připravený obsah"
 
 [extra.text]
 configure = ["Vyber repozitáře, které se smí zveřejnit; ostatní nech stranou.", "Projdi celou historii: žádná hesla, klíče, tokeny ani soukromá nastavení.", "Odstraň nebo anonymizuj osobní údaje třetích lidí v kódu, issues i commitech.", "Doplň licenci a README, aby bylo jasné, co smí ostatní s kódem dělat.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.", "V simulaci si vyzkoušej, že podepsané odvolání během zadržení efekt zastaví."]
-demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: když během zadržení dorazí tvoje podepsané odvolání, efekt se nespustí. Samotnou změnu viditelnosti simulace zatím nemodeluje."
+demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: když během zadržení dorazí tvoje podepsané odvolání, efekt se nespustí. Změna viditelnosti repozitáře v ní není."
 failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Plán pak nezkouší jiný token ani jiný účet. Když kontrola historie najde tajemství nebo cizí osobní údaje, efekt se nespustí a čeká na novou schválenou verzi plánu."
 inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů povolených ke zveřejnění", "výsledek kontroly historie"]
 interacts = "Obvykle jde spolu s předáním repozitáře nástupci, s posledním vydáním a se zveřejněním stránek. Každý z nich má vlastní pravidlo. Zveřejnění by mělo přijít až po soukromém předání, nikdy jako první krok."
 name = "Zveřejnění repozitáře"
-not_built = "Konektor je zatím jen navržený: simulace změnu viditelnosti nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nezveřejní. Automatická kontrola historie na tajemství a osobní údaje také ještě není postavená."
+not_built = "Konektor je postavený, ale viditelnost zatím měnil jen na emulátoru forge. Skutečný nosič neexistuje, takže se nic opravdu nezveřejní. Automatická kontrola historie na tajemství a osobní údaje také ještě není postavená: konektor sám nic neprohlíží."
 outputs = ["žádost o změnu viditelnosti u forge", "záznam v deníku efektů s odpovědí forge"]
 payload = ["změna viditelnosti vybraného repozitáře ze soukromého na veřejný", "celý obsah a celá historie commitů ve stavu, v jakém je"]
 permissions = ["Token nebo aplikace s právem měnit nastavení jen u vybraných repozitářů, nic víc.", "Token je zašifrovaný pro hostitele plánu; nikdy neleží v repozitáři ani na veřejné stránce.", "Forge musí změnu viditelnosti na tvém účtu nebo v organizaci povolovat; pravidla organizace mají přednost."]

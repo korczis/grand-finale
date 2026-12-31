@@ -483,8 +483,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)>"
-text = "crates/gf-model/src/validate.rs:1245"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1245"
+text = "crates/gf-model/src/validate.rs:1254"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1254"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -515,7 +515,7 @@ label = "Soubor"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 1290 · funkcí: 16"
+text = "řádků: 1299 · funkcí: 16"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -881,10 +881,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1245
+line = 1254
 name = "path_refusal"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1245"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1254"
 
 [extra.enforced.test]
 line = 1195

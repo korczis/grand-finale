@@ -141,7 +141,7 @@ path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [extra.contract]
-operational = true
+operational = false
 state = "built"
 text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
@@ -182,7 +182,7 @@ channels = false
 config_version = 1
 connector = "independent-witness"
 fill = 2
-operational = true
+host_accepts = true
 plans = "gen/form/plans.json"
 recipients = false
 rules = """
@@ -931,7 +931,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -1011,7 +1011,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"

@@ -1,11 +1,11 @@
 ---
 title: "api-token-handover"
-description: "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description: "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 ---
 
 # API token handover
 
-Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. Only where the service cannot do that do you prepare your token, encrypted on your own device for the named successor.
+Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. The plan asks the service for it. Where the service cannot do that, this connector does not help: encrypt your token for your successor yourself and put it in a recovery package.
 
 On the site: [English](https://ifever.dev/en/connectors/release/api-token-handover/), [Czech](https://ifever.dev/konektory/predani/predani-api-tokenu/).
 

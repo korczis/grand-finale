@@ -29,6 +29,7 @@ Configuration version 1. A secret is given only by its name in the host's store.
 | a resource named with a space | refused: A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter. |
 | a resource that starts with a digit | refused: A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter. |
 | two people at one account | refused: Two recipients have the same address, so one person would get both messages. |
+| a resource left empty | refused: A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter. |
 
 Each case runs in `cargo test -p gf-connect --test modules`.
 

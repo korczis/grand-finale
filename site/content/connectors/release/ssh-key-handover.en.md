@@ -182,7 +182,7 @@ channels = false
 config_version = 1
 connector = "ssh-key-handover"
 fill = 2
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -492,7 +492,7 @@ title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -567,7 +567,7 @@ failure = "When a server cannot be reached, the activation is recorded as unfini
 inputs = ["your successor's verified public key", "the list of servers and rights", "the plan's decision"]
 interacts = "Usually part of an operational handover and a recovery procedure. API tokens are handed over separately, each under its own rule."
 name = "SSH access handover"
-not_built = "Adding keys to real servers does not exist yet, and the simulator does not model this connector. The demo never asks for any key."
+not_built = "The connector is built, but it has authorized a key only on an emulator of a server. Adding keys to real servers does not exist yet. The demo never asks for any key."
 outputs = ["your successor's activated access", "an entry in the effect ledger"]
 payload = ["Access to the listed servers for your successor's public key.", "Instructions on which servers to take over and when to remove your key."]
 permissions = ["Your successor's verified public key, registered in the plan.", "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.", "No private key in the plan, the repository or on the web."]

@@ -186,7 +186,7 @@ channels = false
 config_version = 1
 connector = "domain-dns-handover"
 fill = 1
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -466,12 +466,12 @@ title = "Předat správu nebo spustit postup"
 
 [extra.text]
 configure = ["Sepiš domény, u koho jsou registrované a kde běží jejich DNS.", "Zjisti, co registrátor nabízí: přidání uživatele, změnu kontaktu, změnu držitele a jejich lhůty.", "Zaplať doménu na delší dobu dopředu a zapni automatické prodloužení.", "Ověř účet nástupce u registrátora přímo s ním.", "Nastav pro tento efekt přísné podmínky a vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
-demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo důležité právě tady: bez shody se nic nestane. Samotné předání domény simulace zatím nemodeluje."
+demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo důležité právě tady: bez shody se nic nestane. Předání domény v ní není."
 failure = "Když registrátor změnu odmítne nebo vyžaduje potvrzení, které nepřijde, doména zůstává u tebe a plán zapíše výsledek s důvodem. Nic se nesnaží obejít. Když se koordinátoři neshodnou, nic se nepředá a plán počká."
 inputs = ["schválený plán s pravidlem pro tento efekt", "seznam domén, registrátor a ověřený účet nástupce", "zašifrovaný autorizační kód, pokud ho postup vyžaduje"]
 interacts = "Na doméně závisí stránky na vlastní adrese, e-mail i servery, takže jde spolu s provozní příručkou infrastruktury a se zveřejněním stránek. Samotná tajemství k účtu registrátora patří do šifrovaného balíčku obnovy."
 name = "Předání domény a DNS"
-not_built = "Konektor je zatím jen navržený: simulace předání domény nemodeluje a skutečný nosič pro registrátory neexistuje, takže se nic nepředává."
+not_built = "Konektor je postavený a předání domény zkouší jen na emulátoru registrátora. Skutečný nosič pro registrátory neexistuje, takže žádná doména majitele nezmění."
 outputs = ["krok předání podle postupu registrátora", "záznam v deníku efektů s odpovědí registrátora"]
 payload = ["správa domény nebo zóny DNS předaná nástupci", "případně zahájená změna držitele podle pravidel registrátora"]
 permissions = ["Účet u registrátora s právem přidat kontakt nebo uživatele, případně zahájit změnu držitele.", "Přístup ke správě DNS u poskytovatele, kde zóna běží, s co nejužší rolí.", "Autorizační kód nebo jiné tajemství je zašifrované jen pro nástupce, nikdy ne pro veřejnost."]

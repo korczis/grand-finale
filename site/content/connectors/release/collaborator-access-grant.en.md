@@ -189,7 +189,7 @@ channels = false
 config_version = 1
 connector = "collaborator-access"
 fill = 2
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -217,6 +217,10 @@ refused = ["A resource's id is at most 64 characters: lower-case letters, digits
 [[extra.form.cases]]
 name = "two people at one account"
 refused = ["Two recipients have the same address, so one person would get both messages."]
+
+[[extra.form.cases]]
+name = "a resource left empty"
+refused = ["A resource's id is at most 64 characters: lower-case letters, digits, dots, underscores and hyphens, and it starts with a letter."]
 
 [extra.form.problems]
 attester_twice = "The same verifier is named twice; one person counts once."
@@ -457,12 +461,12 @@ title = "Hand over access or recovery"
 
 [extra.text]
 configure = ["Pick the repositories or team, and for each person the smallest role that is enough.", "Verify the collaborator's account with them directly.", "Tell them in advance that an invitation may come, and how long the forge keeps it open.", "Consider whether the access should expire on its own once you check in again.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
-demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The simulator does not model the invitation itself yet."
+demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The invitation of a collaborator is not part of it."
 failure = "When the forge refuses the invitation (the account does not exist, an organisation rule forbids outside collaborators, the plan's seats are used up), the plan records the refusal with its reason and works around nothing. When the collaborator does not accept in time, the invitation expires under the forge's rules and the plan does not repeat it on its own."
 inputs = ["an authorized plan with a rule for this effect", "repositories or team, a verified account and a role"]
 interacts = "Often the first step before transferring a repository to a successor, and paired with the infrastructure runbook so the collaborator knows what to do. Server secrets travel separately and encrypted, never through the repository."
 name = "Collaborator access"
-not_built = "This connector is only proposed: the simulator does not model the invitation and no real forge carrier exists, so nobody is given access."
+not_built = "The connector is built, but only an emulator of a forge has taken its invitations. Without a real forge carrier nobody is given real access."
 outputs = ["an invitation on the forge with the given role", "an entry in the effect log with the forge's answer"]
 payload = ["a collaborator role on the chosen repositories, or team membership", "an invitation they have to accept"]
 permissions = ["The right to invite collaborators on the chosen repositories or to manage the members of one team.", "The collaborator has their own forge account and accepts the invitation themselves.", "The token is encrypted for the plan's host and never sits in a repository."]

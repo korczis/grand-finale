@@ -1355,13 +1355,13 @@ who = "One or two people you name, each with their own key: a partner, a sibling
 words = "Předání přihlašovacích údajů Credential handover Předání přihlašovacích údajů · Předání hesla a přihlášení důvěryhodné osobě · Credential handover · Handing over a password to someone you trust · heslo · password · hesel · hesla · přihlašovací údaje Output connectors Hand over access or recovery"
 
 [[extra.items]]
-description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "api-token-handover"
-inputs = ["the list of services and roles for your successor", "an encrypted bundle with your token, where needed", "the plan's decision"]
-outputs = ["access activated for your successor, or the encrypted bundle delivered", "an entry in the effect ledger"]
+inputs = ["the service and your successor's account", "the scope of access: read, write or admin", "the plan's decision"]
+outputs = ["a token the service issues to your successor directly", "an entry in the effect ledger"]
 path = "en/connectors/release/api-token-handover/"
 reversibility = "revocable"
 reversibility_label = "revocable"
@@ -1377,7 +1377,7 @@ use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 valid = "Only this effect's own rule starts it: proven silence, attestations from friends or colleagues, the coordinators' agreement and a hold. An unknown channel state pauses the plan, and without the coordinators' agreement nothing is issued."
 visibility = "restricted"
 visibility_label = "restricted"
-what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. Only where the service cannot do that do you prepare your token, encrypted on your own device for the named successor."
+what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. The plan asks the service for it. Where the service cannot do that, this connector does not help: encrypt your token for your successor yourself and put it in a recovery package."
 who = "A technical successor you name in advance: a colleague, a business partner, an administrator who takes over operations. They need an account or a key of their own at the service."
 words = "Předání API tokenu API token handover Předání API tokenu · Přístup k API pro nástupce: nový token místo tvého · API token handover · API access for your successor: a new token, not yours Output connectors Hand over access or recovery"
 
@@ -1463,13 +1463,13 @@ who = "Someone close who should really get into the account: a partner, a grown-
 words = "Kódy pro obnovu Recovery codes Kódy pro obnovu · Kódy pro obnovu a záložní klíče pro blízké · Recovery codes · Recovery codes and backup keys for the people close to you Output connectors Hand over access or recovery"
 
 [[extra.items]]
-description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "password-manager-emergency-access"
-inputs = ["an emergency contact set up in the password manager", "a message for that contact", "the plan's decision"]
-outputs = ["a prompt to your contact to request emergency access", "an entry in the effect ledger"]
+inputs = ["an emergency contact set up in the password manager", "reading access to a named vault", "the plan's decision"]
+outputs = ["a request to the password manager for emergency access to view", "an entry in the effect ledger"]
 path = "en/connectors/release/password-manager-emergency-access/"
 reversibility = "revocable"
 reversibility_label = "revocable"
@@ -1482,10 +1482,10 @@ status_label = "proposed"
 title = "Password manager emergency access"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule", "A friend's confirmation closes the cycle"]
 use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
-valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. Only then does the plan write to your contact. The access itself is still guarded by the password manager's waiting period."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. Only then does the plan ask for the access. The access itself is still guarded by the password manager's waiting period."
 visibility = "restricted"
 visibility_label = "restricted"
-what = "Many password managers offer emergency access: you name a trusted person, they can request access to your vault, and after a waiting period you set they get it, unless you deny the request first. The plan hands nothing over here. It only tells your named contact, at the right moment, that it is time to ask, and the password manager decides by its own rules."
+what = "Many password managers offer emergency access: you name a trusted person, and after a waiting period you set they reach your vault, unless you deny it first. At the right moment the plan asks the password manager to give your named contact that access, to view only. It never asks to take the vault over: when a plan wants more than reading, the connector refuses it. No password passes through the plan, and the password manager decides the rest by its own rules."
 who = "The emergency contact you set up in the password manager itself, who has their own account with the same service."
 words = "Nouzový přístup ke správci hesel Password manager emergency access Nouzový přístup ke správci hesel · Nouzový přístup ke správci hesel bez předání hesla · Password manager emergency access · Password manager emergency access, with no password handed over · heslo · password · hesel · hesla · přihlašovací údaje Output connectors Hand over access or recovery"
 

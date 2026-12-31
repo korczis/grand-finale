@@ -189,7 +189,7 @@ channels = false
 config_version = 1
 connector = "repository-succession"
 fill = 1
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -474,12 +474,12 @@ title = "Předat správu nebo spustit postup"
 
 [extra.text]
 configure = ["Vyber repozitáře a pro každý jednoho nástupce.", "Ověř účet nástupce přímo s ním, ne podle jména na profilu.", "Pokud forge nabízí vlastní nastavení nástupce účtu, použij ho; plán ho jen doplní.", "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.", "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou."]
-demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře simulace zatím nemodeluje."
+demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře v ní není, předává se dokument."
 failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji neopakuje a nikomu o tom sám nenapíše, proto se s nástupcem domluv, že bude žádost čekat."
 inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů a ověřený účet nástupce"]
 interacts = "Dobře se doplňuje s předáním archivu zdrojového kódu, které nástupci dá kopii i tehdy, když převod selže, a s přístupem spolupracovníka jako mírnějším prvním krokem. Zveřejnění repozitáře je samostatný efekt s vlastním pravidlem."
 name = "Předání repozitáře nástupci"
-not_built = "Konektor je zatím jen navržený: simulace převod nemodeluje a skutečný nosič pro forge neexistuje, takže se nic nepřevádí."
+not_built = "Konektor je postavený a o převod zatím žádal jen emulátor forge. Skutečný nosič pro forge neexistuje, takže se žádný opravdový repozitář nepřevede."
 outputs = ["žádost o převod u forge", "záznam v deníku efektů s odpovědí forge"]
 payload = ["vlastnictví vybraných repozitářů včetně issues a nastavení", "žádost o převod, kterou nástupce přijme podle pravidel forge"]
 permissions = ["Právo vlastníka nebo správce u vybraných repozitářů, protože převod smí zahájit jen on.", "Nástupce má na forge vlastní účet a právo převod přijmout, případně vytvářet repozitáře v organizaci.", "Token je zašifrovaný pro hostitele plánu a má rozsah jen na tyto repozitáře."]

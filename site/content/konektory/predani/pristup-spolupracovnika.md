@@ -189,7 +189,7 @@ channels = false
 config_version = 1
 connector = "collaborator-access"
 fill = 2
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -217,6 +217,10 @@ refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakr
 [[extra.form.cases]]
 name = "two people at one account"
 refused = ["Dva příjemci mají stejnou adresu, takže by obě zprávy dostal jeden člověk."]
+
+[[extra.form.cases]]
+name = "a resource left empty"
+refused = ["Id zdroje smí mít nejvýš 64 znaků, jen malá písmena bez diakritiky, číslice, tečky, podtržítka a pomlčky a začíná písmenem."]
 
 [extra.form.problems]
 attester_twice = "Stejný ověřovatel je uvedený dvakrát. Jeden člověk se počítá jednou."
@@ -457,12 +461,12 @@ title = "Předat přístup nebo obnovu"
 
 [extra.text]
 configure = ["Vyber repozitáře nebo tým a pro každého člověka nejmenší roli, která stačí.", "Ověř účet spolupracovníka přímo s ním.", "Řekni mu předem, že pozvánka může přijít, a jak dlouho podle forge platí.", "Zvaž, jestli přístup nemá v plánu sám vypršet, když se znovu ozveš.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
-demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Samotnou pozvánku simulace zatím nemodeluje."
+demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Pozvánka spolupracovníka v ní není."
 failure = "Když forge pozvánku odmítne (účet neexistuje, organizace pravidlem zakazuje externí spolupracovníky, došla místa v plánu), plán zapíše odmítnutí s důvodem a nic neobchází. Když spolupracovník pozvánku nepřijme včas, vyprší podle pravidel forge a plán ji sám neopakuje."
 inputs = ["schválený plán s pravidlem pro tento efekt", "repozitáře nebo tým, ověřený účet a role"]
 interacts = "Často je to první krok před převodem repozitáře nástupci a jde spolu s provozní příručkou infrastruktury, aby spolupracovník věděl, co dělat. Tajemství k serverům se předávají zvlášť, šifrovaně, ne přes repozitář."
 name = "Přístup spolupracovníka"
-not_built = "Konektor je zatím jen navržený: simulace pozvánku nemodeluje a skutečný nosič pro forge neexistuje, takže nikdo přístup nedostane."
+not_built = "Konektor je postavený, ale pozvánky zatím přijímal jen emulátor forge. Bez skutečného nosiče pro forge nikdo opravdový přístup nedostane."
 outputs = ["pozvánka u forge s danou rolí", "záznam v deníku efektů s odpovědí forge"]
 payload = ["role spolupracovníka ve vybraných repozitářích nebo členství v týmu", "pozvánka, kterou musí přijmout"]
 permissions = ["Právo zvát spolupracovníky ve vybraných repozitářích nebo spravovat členy jednoho týmu.", "Spolupracovník má vlastní účet na forge a pozvánku musí sám přijmout.", "Token je zašifrovaný pro hostitele plánu a nikdy neleží v repozitáři."]

@@ -19,7 +19,7 @@ def api_token_handover (channels addresses : List Text) (the_resource : Text) : 
 /-- The configurations the rules of `api-token-handover` accept, exactly. -/
 theorem api_token_handover_accepts (channels addresses : List Text) (the_resource : Text) :
     api_token_handover channels addresses the_resource = [] ↔
-      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
   simp only [api_token_handover, List.append_eq_nil_iff, common_accepts, named_accepts]
 
 /-- Case: two people, each at their own account. -/
@@ -59,7 +59,7 @@ def collaborator_access (channels addresses : List Text) (the_resource : Text) :
 /-- The configurations the rules of `collaborator-access` accept, exactly. -/
 theorem collaborator_access_accepts (channels addresses : List Text) (the_resource : Text) :
     collaborator_access channels addresses the_resource = [] ↔
-      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
   simp only [collaborator_access, List.append_eq_nil_iff, common_accepts, named_accepts]
 
 /-- Case: two people, each at their own account. -/
@@ -77,6 +77,10 @@ example : collaborator_access [] [] "1repo.archive".toList =
 /-- Case: two people at one account. -/
 example : collaborator_access [] ["secret:lawyer-account".toList, "secret:lawyer-account".toList] "repo.archive".toList =
     [.shared_address] := by decide
+
+/-- Case: a resource left empty. -/
+example : collaborator_access [] [] "".toList =
+    [.resource_name] := by decide
 
 /-- `modules/connectors/content-addressed-storage/rules.rhai`. -/
 def content_addressed_storage (channels addresses : List Text) : List Code :=
@@ -113,7 +117,7 @@ def domain_dns_handover (channels addresses : List Text) (the_resource : Text) :
 /-- The configurations the rules of `domain-dns-handover` accept, exactly. -/
 theorem domain_dns_handover_accepts (channels addresses : List Text) (the_resource : Text) :
     domain_dns_handover channels addresses the_resource = [] ↔
-      (((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) ∧ addresses.length ≤ 1) := by
+      (((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) ∧ addresses.length ≤ 1) := by
   simp only [domain_dns_handover, List.append_eq_nil_iff, common_accepts, named_accepts, one_successor_accepts]
 
 /-- Case: one resource and one successor. -/
@@ -369,7 +373,7 @@ def password_manager_emergency_access (channels addresses : List Text) (the_reso
 /-- The configurations the rules of `password-manager-emergency-access` accept, exactly. -/
 theorem password_manager_emergency_access_accepts (channels addresses : List Text) (the_resource : Text) :
     password_manager_emergency_access channels addresses the_resource = [] ↔
-      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
   simp only [password_manager_emergency_access, List.append_eq_nil_iff, common_accepts, named_accepts]
 
 /-- Case: two people, each at their own account. -/
@@ -441,7 +445,7 @@ def repository_succession (channels addresses : List Text) (the_resource : Text)
 /-- The configurations the rules of `repository-succession` accept, exactly. -/
 theorem repository_succession_accepts (channels addresses : List Text) (the_resource : Text) :
     repository_succession channels addresses the_resource = [] ↔
-      (((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) ∧ addresses.length ≤ 1) := by
+      (((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) ∧ addresses.length ≤ 1) := by
   simp only [repository_succession, List.append_eq_nil_iff, common_accepts, named_accepts, one_successor_accepts]
 
 /-- Case: one resource and one successor. -/
@@ -467,7 +471,7 @@ def repository_visibility (channels addresses : List Text) (the_resource : Text)
 /-- The configurations the rules of `repository-visibility` accept, exactly. -/
 theorem repository_visibility_accepts (channels addresses : List Text) (the_resource : Text) :
     repository_visibility channels addresses the_resource = [] ↔
-      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
   simp only [repository_visibility, List.append_eq_nil_iff, common_accepts, named_accepts]
 
 /-- Case: the resource and the repository as a secret reference. -/
@@ -601,7 +605,7 @@ def ssh_key_handover (channels addresses : List Text) (the_resource : Text) : Li
 /-- The configurations the rules of `ssh-key-handover` accept, exactly. -/
 theorem ssh_key_handover_accepts (channels addresses : List Text) (the_resource : Text) :
     ssh_key_handover channels addresses the_resource = [] ↔
-      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
+      ((channels.Nodup ∧ addresses.Nodup) ∧ (the_resource ≠ [] ∧ the_resource.length ≤ 64 ∧ (∀ c ∈ the_resource.head?, opens c = true) ∧ ∀ c ∈ the_resource.tail, follows c = true)) := by
   simp only [ssh_key_handover, List.append_eq_nil_iff, common_accepts, named_accepts]
 
 /-- Case: two people, each at their own account. -/

@@ -193,7 +193,7 @@ path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [extra.contract]
-operational = true
+operational = false
 state = "built"
 text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
@@ -234,7 +234,7 @@ channels = false
 config_version = 1
 connector = "trusted-friend-attestation"
 fill = 2
-operational = true
+host_accepts = true
 plans = "gen/form/plans.json"
 recipients = false
 rules = """
@@ -947,7 +947,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -1027,7 +1027,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán o něj ve správnou chvíli požádá, jen k nahlížení; sám žádné heslo nedrží."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"

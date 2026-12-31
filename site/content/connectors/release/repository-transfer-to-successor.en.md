@@ -189,7 +189,7 @@ channels = false
 config_version = 1
 connector = "repository-succession"
 fill = 1
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -474,12 +474,12 @@ title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["Pick the repositories and one successor for each.", "Verify the successor's account with them directly, not by the name on a profile.", "If the forge offers its own account successor setting, use it; the plan only complements it.", "Agree with the successor that they will accept, and how long the forge gives them to do so.", "Try in the simulation what happens when the coordinators do not agree."]
-demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The simulator does not model the repository transfer itself yet."
+demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The repository transfer itself is not part of it; a document is handed over."
 failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it and writes to nobody about it, so agree with the successor that they will watch for the request."
 inputs = ["an authorized plan with a rule for this effect", "the list of repositories and the successor's verified account"]
 interacts = "Pairs well with the source archive handover, which gives the successor a copy even if the transfer fails, and with collaborator access as a gentler first step. Making the repository public is a separate effect with its own rule."
 name = "Repository transfer to a successor"
-not_built = "This connector is only proposed: the simulator does not model a transfer and no real forge carrier exists, so nothing is transferred."
+not_built = "The connector is built, and so far it has asked only an emulator of a forge for a transfer. No real forge carrier exists, so no real repository is transferred."
 outputs = ["a transfer request to the forge", "an entry in the effect log with the forge's answer"]
 payload = ["ownership of the chosen repositories, with their issues and settings", "a transfer request the successor accepts under the forge's rules"]
 permissions = ["Owner or admin rights on the chosen repositories, since only they may start a transfer.", "The successor has their own forge account and may accept the transfer or create repositories in the organisation.", "The token is encrypted for the plan's host and scoped to these repositories only."]

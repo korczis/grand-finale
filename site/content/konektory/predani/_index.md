@@ -1355,13 +1355,13 @@ who = "Jeden nebo dva lidé, které jmenovitě určíš a kteří mají vlastní
 words = "Předání přihlašovacích údajů Credential handover Předání přihlašovacích údajů · Předání hesla a přihlášení důvěryhodné osobě · Credential handover · Handing over a password to someone you trust · heslo · password · hesel · hesla · přihlašovací údaje Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
-description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
 id = "api-token-handover"
-inputs = ["seznam služeb a rolí pro nástupce", "případně šifrovaný balíček s tvým tokenem", "rozhodnutí plánu"]
-outputs = ["nástupci aktivovaný přístup nebo doručený šifrovaný balíček", "záznam v deníku efektů"]
+inputs = ["služba a účet nástupce", "rozsah přístupu: čtení, zápis nebo správa", "rozhodnutí plánu"]
+outputs = ["token vydaný službou přímo nástupci", "záznam v deníku efektů"]
 path = "konektory/predani/predani-api-tokenu/"
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
@@ -1377,7 +1377,7 @@ use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 valid = "Spustí ho jen pravidlo tohoto efektu: prokázané ticho, potvrzení přátel nebo kolegů, souhlas koordinátorů a ochranná lhůta. Neznámý stav kanálů plán pozastaví a bez shody koordinátorů se nevydá nic."
 visibility = "restricted"
 visibility_label = "omezený okruh"
-what = "Automatizace, platby nebo nasazení často stojí na tokenech k API. Bezpečná cesta je, aby nástupce dostal vlastní token s co nejmenšími oprávněními, vydaný přes správu týmu nebo organizace dané služby. Jen kde to služba neumí, připravíš svůj token zašifrovaný na svém zařízení pro jmenovaného nástupce."
+what = "Automatizace, platby nebo nasazení často stojí na tokenech k API. Bezpečná cesta je, aby nástupce dostal vlastní token s co nejmenšími oprávněními, vydaný přes správu týmu nebo organizace dané služby. O to plán službu požádá. Kde to služba neumí, tenhle konektor nepomůže: svůj token pak zašifruj pro nástupce sám a dej ho do balíčku pro obnovu."
 who = "Technický nástupce, kterého předem jmenuješ: kolega, společník, správce, který po tobě převezme provoz. Musí mít u služby vlastní účet nebo vlastní klíč."
 words = "Předání API tokenu API token handover Předání API tokenu · Přístup k API pro nástupce: nový token místo tvého · API token handover · API access for your successor: a new token, not yours Výstupní konektory Předat přístup nebo obnovu"
 
@@ -1463,13 +1463,13 @@ who = "Blízký člověk, který má přístup k účtu opravdu dostat: partner,
 words = "Kódy pro obnovu Recovery codes Kódy pro obnovu · Kódy pro obnovu a záložní klíče pro blízké · Recovery codes · Recovery codes and backup keys for the people close to you Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
-description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán o něj ve správnou chvíli požádá, jen k nahlížení; sám žádné heslo nedrží."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
 id = "password-manager-emergency-access"
-inputs = ["nouzový kontakt nastavený ve správci hesel", "zpráva pro kontakt", "rozhodnutí plánu"]
-outputs = ["výzva kontaktu, aby požádal o nouzový přístup", "záznam v deníku efektů"]
+inputs = ["nouzový kontakt nastavený ve správci hesel", "přístup ke čtení pojmenovaného trezoru", "rozhodnutí plánu"]
+outputs = ["žádost správci hesel o nouzový přístup k nahlížení", "záznam v deníku efektů"]
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
@@ -1482,10 +1482,10 @@ status_label = "navrženo"
 title = "Nouzový přístup ke správci hesel"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Stejné mlčení, opatrnější pravidlo", "Potvrzení přítelem uzavře cyklus"]
 use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
-valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Teprve pak plán kontaktu napíše. Samotný přístup pak ještě hlídá čekací lhůta správce hesel."
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Teprve pak plán o přístup požádá. Samotný přístup pak ještě hlídá čekací lhůta správce hesel."
 visibility = "restricted"
 visibility_label = "omezený okruh"
-what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správnou chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
+what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu a ta se po čekací lhůtě, kterou jsi nastavil, dostane k trezoru, pokud to mezitím neodmítneš. Plán ve správnou chvíli požádá správce hesel, aby jmenované osobě takový přístup dal, a to jen k nahlížení. O převzetí trezoru nežádá nikdy: plán, který chce víc než čtení, konektor odmítne. Žádné heslo přes plán neprojde a o zbytku rozhodne správce hesel podle vlastních pravidel."
 who = "Nouzový kontakt, kterého jsi nastavil přímo ve správci hesel a který má u téže služby vlastní účet."
 words = "Nouzový přístup ke správci hesel Password manager emergency access Nouzový přístup ke správci hesel · Nouzový přístup ke správci hesel bez předání hesla · Password manager emergency access · Password manager emergency access, with no password handed over · heslo · password · hesel · hesla · přihlašovací údaje Výstupní konektory Předat přístup nebo obnovu"
 

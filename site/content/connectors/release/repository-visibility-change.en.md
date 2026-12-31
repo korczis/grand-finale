@@ -182,7 +182,7 @@ channels = false
 config_version = 1
 connector = "repository-visibility"
 fill = 2
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = false
 rules = """
@@ -447,12 +447,12 @@ title = "Publish prepared content"
 
 [extra.text]
 configure = ["Pick the repositories that may go public; leave the rest out.", "Review the whole history: no passwords, keys, tokens or private configuration.", "Remove or anonymise third parties' personal data in code, issues and commits.", "Add a licence and a README so others know what they may do with the code.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Check in the simulation that a signed stand-down during the hold stops the effect."]
-demo = "The confidential bundle simulation shows a rule that applies here too: when your signed stand-down arrives during the hold, the effect does not start. The simulator does not model the visibility change itself yet."
+demo = "The confidential bundle simulation shows a rule that applies here too: when your signed stand-down arrives during the hold, the effect does not start. The change of a repository's visibility is not part of it."
 failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. The plan then tries no other token and no other account. When the history review finds a secret or third-party personal data, the effect does not start and waits for a new authorized plan revision."
 inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public", "the result of the history review"]
 interacts = "Usually paired with handing the repository to a successor, a final release and publishing its pages. Each has its own rule. Going public should come after the private handover, never as the first step."
 name = "Repository visibility change"
-not_built = "This connector is only proposed: the simulator does not model a visibility change and no real forge carrier exists, so nothing is made public. An automated review of the history for secrets and personal data is not built either."
+not_built = "The connector is built, but it has changed visibility only on an emulator of a forge. No real carrier exists, so nothing is truly made public. An automated review of the history for secrets and personal data is not built either: the connector itself inspects nothing."
 outputs = ["a visibility change request to the forge", "an entry in the effect log with the forge's answer"]
 payload = ["the chosen repository's visibility changed from private to public", "its full content and full commit history as they stand"]
 permissions = ["A token or app allowed to change settings of the chosen repositories only, nothing more.", "The token is encrypted for the plan's host; it never sits in a repository or on a public page.", "The forge must allow visibility changes on your account or organisation; the organisation's rules come first."]

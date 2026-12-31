@@ -742,7 +742,7 @@ path = "en/connectors/release/public-document-release/"
 title = "Releasing a prepared statement or document to the public"
 
 [[extra.groups.items]]
-description = "Proposed. Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+description = "Proposed. Your successor gets their own limited API token, not yours. The service issues it directly; the plan never sees a token, and access can be withdrawn."
 path = "en/connectors/release/api-token-handover/"
 title = "API access for your successor: a new token, not yours"
 
@@ -752,7 +752,7 @@ path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
 
 [[extra.groups.items]]
-description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
 

@@ -182,7 +182,7 @@ channels = false
 config_version = 1
 connector = "ssh-key-handover"
 fill = 2
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -492,7 +492,7 @@ title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Vydá mu ho přímo služba; plán žádný token nevidí ani nepřenáší a přístup jde zase odebrat."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -567,7 +567,7 @@ failure = "Když server není dosažitelný, aktivace se zapíše jako nedokonč
 inputs = ["ověřený veřejný klíč nástupce", "seznam serverů a práv", "rozhodnutí plánu"]
 interacts = "Bývá součástí provozního předání a postupu obnovy. Tokeny k API se předávají zvlášť, každý pod vlastním pravidlem."
 name = "Předání SSH přístupu"
-not_built = "Skutečné přidávání klíčů na servery zatím neexistuje a simulace tento kanál nemodeluje. Ukázka nikdy nežádá žádný klíč."
+not_built = "Konektor je postavený, ale klíč zatím povoloval jen na emulátoru serveru. Skutečné přidávání klíčů na servery neexistuje. Ukázka nikdy nežádá žádný klíč."
 outputs = ["aktivovaný přístup nástupce", "záznam v deníku efektů"]
 payload = ["Přístup na vyjmenované servery pro veřejný klíč nástupce.", "Pokyny, které servery převzít a kdy odebrat tvůj klíč."]
 permissions = ["Ověřený veřejný klíč nástupce, zaregistrovaný v plánu.", "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.", "Žádný soukromý klíč v plánu, v repozitáři ani na webu."]

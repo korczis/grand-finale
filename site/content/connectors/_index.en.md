@@ -2768,8 +2768,8 @@ away = true
 href = "https://github.com/korczis/grand-finale/blob/main/modules/connectors/collaborator-access/config.toml"
 key = "tests"
 kind = "number"
-sort = "4"
-text = "4"
+sort = "5"
+text = "5"
 zero = false
 
 [extra.parts_table.rows.cells.data]

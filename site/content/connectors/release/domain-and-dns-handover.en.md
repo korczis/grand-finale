@@ -186,7 +186,7 @@ channels = false
 config_version = 1
 connector = "domain-dns-handover"
 fill = 1
-operational = false
+host_accepts = false
 plans = "gen/form/plans.json"
 recipients = true
 rules = """
@@ -466,12 +466,12 @@ title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["List your domains, where they are registered and where their DNS is hosted.", "Find out what the registrar offers: adding a user, a contact change, a registrant change, and their deadlines.", "Pay for the domain well ahead and turn on auto-renewal.", "Verify the successor's registrar account with them directly.", "Give this effect strict conditions and check in the simulation that nothing happens without coordinator agreement."]
-demo = "The simulation in which the coordinators do not agree shows a rule that matters most here: without agreement nothing happens. The simulator does not model the domain handover itself yet."
+demo = "The simulation in which the coordinators do not agree shows a rule that matters most here: without agreement nothing happens. The domain handover itself is not part of it."
 failure = "When the registrar refuses the change or requires a confirmation that never comes, the domain stays with you and the plan records the outcome with its reason. Nothing tries to work around it. When the coordinators do not agree, nothing is handed over and the plan waits."
 inputs = ["an authorized plan with a rule for this effect", "the domains, their registrar and the successor's verified account", "the encrypted authorization code, if the process needs one"]
 interacts = "Pages on a custom address, email and servers all depend on the domain, so it goes with the infrastructure runbook and the pages publication. The registrar account's own secrets belong in an encrypted recovery package."
 name = "Domain and DNS handover"
-not_built = "This connector is only proposed: the simulator does not model a domain handover and no real registrar carrier exists, so nothing is handed over."
+not_built = "The connector is built, and it tries the domain handover only on an emulator of a registrar. No real registrar carrier exists, so no domain changes its owner."
 outputs = ["a handover step under the registrar's process", "an entry in the effect log with the registrar's answer"]
 payload = ["management of the domain or its DNS zone handed to the successor", "where applicable, a change of registrant started under the registrar's rules"]
 permissions = ["A registrar account allowed to add a contact or user, or to start a change of registrant.", "Access to DNS management where the zone is hosted, with the narrowest role.", "An authorization code or other secret is encrypted for the successor only, never for the public."]

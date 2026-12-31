@@ -1,11 +1,11 @@
 ---
 title: "password-manager-emergency-access"
-description: "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description: "The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 ---
 
 # Password manager emergency access
 
-Many password managers offer emergency access: you name a trusted person, they can request access to your vault, and after a waiting period you set they get it, unless you deny the request first. The plan hands nothing over here. It only tells your named contact, at the right moment, that it is time to ask, and the password manager decides by its own rules.
+Many password managers offer emergency access: you name a trusted person, and after a waiting period you set they reach your vault, unless you deny it first. At the right moment the plan asks the password manager to give your named contact that access, to view only. It never asks to take the vault over: when a plan wants more than reading, the connector refuses it. No password passes through the plan, and the password manager decides the rest by its own rules.
 
 On the site: [English](https://ifever.dev/en/connectors/release/password-manager-emergency-access/), [Czech](https://ifever.dev/konektory/predani/nouzovy-pristup-spravce-hesel/).
 

@@ -146,7 +146,7 @@ path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
 [extra.contract]
-operational = true
+operational = false
 state = "built"
 text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
@@ -187,7 +187,7 @@ channels = true
 config_version = 1
 connector = "telegram-bot"
 fill = 2
-operational = true
+host_accepts = true
 plans = "gen/form/plans.json"
 proof = "code"
 recipients = false
