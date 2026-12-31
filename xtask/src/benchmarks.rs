@@ -83,9 +83,15 @@ fn micros(ns: u64, lang: &str) -> String {
 /// The rows of a report as the one table of the site.
 fn table(reg: &Registry, r: &Report, lang: &str) -> Value {
     let ui = |k: &str| reg.ui(lang, k);
+    // An operation is an identifier, the same in every language; a connector leads to its page.
+    let named = if r.id == ENGINE.id {
+        Column::Code
+    } else {
+        Column::Link
+    };
     let mut t = Table::new(&format!("bench-{}", r.id), ui(&format!("bench_{}", r.id)))
-        .column("name", ui("bench_name"), Column::Link)
-        .column("class", ui("bench_class"), Column::Badge)
+        .column("name", ui("bench_name"), named)
+        .column("class", ui("bench_class"), Column::Code)
         .column("inputs", ui("bench_inputs"), Column::Number)
         .column("median", ui("bench_median"), Column::Number)
         .column("half", ui("bench_half"), Column::Code)
