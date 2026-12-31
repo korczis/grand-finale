@@ -5,7 +5,8 @@
 // says so ("… 19 more lines"), a long line ends in "…", and a command that fails is no recording.
 //
 //   node scripts/terminal-record.mjs           run the commands and write the lines
-//   node scripts/terminal-record.mjs --check   run them and exit 1 when they print something else
+//   node scripts/terminal-record.mjs --check   run them and exit 1 when they print something else;
+//                                              what they print now is then on standard output
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,16 +38,17 @@ function printed({ run }) {
 
 const session = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const lines = session.commands.flatMap((c) => [{ kind: 'cmd', text: c.run }, ...shown(printed(c), c)]);
+const rows = (list) => list.map((x) => `    ${JSON.stringify(x)}`).join(',\n');
+const now = `{\n  "description": ${JSON.stringify(session.description)},\n  "title": ${JSON.stringify(session.title)},\n  "commands": [\n${rows(session.commands)}\n  ],\n  "lines": [\n${rows(lines)}\n  ]\n}\n`;
 if (!process.argv.includes('--check')) {
-  const rows = (list) => list.map((x) => `    ${JSON.stringify(x)}`).join(',\n');
-  fs.writeFileSync(FILE, `{\n  "description": ${JSON.stringify(session.description)},\n  "title": ${JSON.stringify(session.title)},\n  "commands": [\n${rows(session.commands)}\n  ],\n  "lines": [\n${rows(lines)}\n  ]\n}\n`);
+  fs.writeFileSync(FILE, now);
   console.log(`terminal-record: ${lines.length} lines of ${session.commands.length} commands written`);
 } else {
   const at = lines.findIndex((l, i) => JSON.stringify(l) !== JSON.stringify(session.lines[i]));
   const n = at < 0 && lines.length !== session.lines.length ? lines.length : at;
   if (n >= 0) {
     console.error(`terminal-record: line ${n + 1} is recorded as ${JSON.stringify(session.lines[n]?.text)} and is now ${JSON.stringify(lines[n]?.text)}; run node scripts/terminal-record.mjs and node scripts/illustrations.mjs`);
-    process.exit(1);
-  }
-  console.log('terminal-record --check: the commands print what the picture shows');
+    process.stdout.write(now);
+    process.exitCode = 1;
+  } else console.log('terminal-record --check: the commands print what the picture shows');
 }

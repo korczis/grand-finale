@@ -30,6 +30,9 @@ test('a session is recorded, stays true, and is refused once it is not', () => {
     const stale = run('--check');
     assert.equal(stale.status, 1);
     assert.match(stale.stderr, /line 4 is recorded as "five" and is now "six"/);
+    // What it recorded is there to be kept: the same file a run without --check writes.
+    run();
+    assert.equal(stale.stdout, fs.readFileSync(file, 'utf8'));
     // A line too many is no recording either.
     commands({ run: 'cat wide', head: 1, tail: 0 });
     run();

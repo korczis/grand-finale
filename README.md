@@ -215,7 +215,7 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 cargo xtask gen                              # regenerate fixtures, schemas and derived docs
 cargo xtask gen --check                      # write nothing, fail on drift
-cargo build -p gf-wasm --release --target wasm32-unknown-unknown
+cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown
 
 node scripts/readme-index.mjs                # refresh every folder's README.md signpost
 node scripts/readme-index.mjs --check        # fail on a missing, stale or undescribed one
