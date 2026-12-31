@@ -45,11 +45,12 @@ rhai = { version = "=1.27.0", default-features = false, features = ["std", "no_t
 schemars = "1.2.2"
 proptest = "1.11.0"
 
+# No `panic = "abort"` here: a benchmark always unwinds, so `cargo bench -p gf-cli` would build gf-wasm in
+# two variants, and a cdylib has one file name for both (cargo issue 6313).
 [profile.release]
 opt-level = "s"
 lto = true
 codegen-units = 1
-panic = "abort"
 
 # The wasm build profile: every key explicit so a machine-wide `[profile.release]` in a cargo config
 # cannot change what the browser loads (the tested build is the deployed build).
