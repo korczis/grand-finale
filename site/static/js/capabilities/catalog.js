@@ -29,3 +29,8 @@ export async function search_site({ query, kind, limit = 20, lang }, { read }) {
   const ranked = [...found.filter(inTitle), ...found.filter((i) => !inTitle(i))];
   return { query, lang, count: found.length, items: ranked.slice(0, limit) };
 }
+
+// The API's own description, the very file the site publishes.
+export async function describe_api(_, { read }) {
+  return read('api/v1/openapi.json');
+}

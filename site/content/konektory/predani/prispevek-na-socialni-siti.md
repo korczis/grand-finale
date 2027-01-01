@@ -242,6 +242,16 @@ label = "Kam se zveřejňuje"
 name = "target"
 required = true
 
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
+
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"

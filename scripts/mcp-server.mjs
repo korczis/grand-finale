@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { ToolError, toolbox } from '../site/static/js/gf-tools.js';
+import { ToolError, codeOf, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../site/public');
@@ -22,6 +22,10 @@ export const MODERN = ['2026-07-28'];
 export const LEGACY = ['2025-11-25', '2025-06-18'];
 const META = 'io.modelcontextprotocol/';
 const HOUR = 3600000;
+// Where a failed call carries its code of the registry's list.
+export const ERROR = 'dev.ifever.grand-finale/error';
+// A tool this server does not offer is no tool of the protocol, so its error is the protocol's.
+const ABSENT = ['unknown_tool', 'not_offered'];
 
 class RpcError extends Error {
   constructor(code, message, data) {
@@ -77,13 +81,14 @@ export function session({ registry, box }) {
     }),
     'tools/list': () => ({ tools: described(), ttlMs: HOUR, cacheScope: 'public' }),
     'tools/call': async ({ name, arguments: args }, signal) => {
-      if (!box.tools.some((t) => t.name === name)) throw new RpcError(-32602, `Unknown tool: ${name}`);
       try {
         const result = await box.call(name, args, { signal });
         return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result, isError: false };
       } catch (e) {
-        if (!(e instanceof ToolError)) throw e;
-        return { content: [{ type: 'text', text: e.message }], isError: true };
+        const code = codeOf(e);
+        if (ABSENT.includes(code)) throw new RpcError(-32602, `Unknown tool: ${name}`, { code });
+        if (!(e instanceof ToolError)) throw new RpcError(-32603, e.message, { code });
+        return { content: [{ type: 'text', text: e.message }], isError: true, _meta: { [ERROR]: { code } } };
       }
     },
   };
@@ -96,7 +101,7 @@ export function session({ registry, box }) {
       const known = modern ? method !== 'initialize' && method !== 'ping' : method !== 'server/discover';
       if (!known || !Object.hasOwn(methods, method)) throw new RpcError(-32601, `Method not found: ${method}`);
       const result = await methods[method](params, abort.signal);
-      return { jsonrpc: '2.0', id, result: modern ? { resultType: 'complete', ...result, _meta: { [`${META}serverInfo`]: info } } : result };
+      return { jsonrpc: '2.0', id, result: modern ? { resultType: 'complete', ...result, _meta: { ...result._meta, [`${META}serverInfo`]: info } } : result };
     } catch (e) {
       if (abort.signal.aborted) return null;
       const error = e instanceof RpcError ? { code: e.code, message: e.message, ...(e.data && { data: e.data }) } : { code: -32603, message: e.message };

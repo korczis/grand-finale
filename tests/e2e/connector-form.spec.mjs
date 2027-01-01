@@ -158,13 +158,33 @@ test('another plan offers its own channels and people, and a plan of the reader\
   await send('wrong.json', '{"id":"x"}');
   await expect(page.locator('[data-form-plan-bad]')).toBeVisible();
   await file.setInputFiles([]);
-  const own = PLANS.find((p) => signed(p) > 0);
+  const own = { ...PLANS.find((p) => signed(p) > 0), title: 'My own plan' };
   await send('own.json', JSON.stringify(own));
   await expect(page.locator('[data-form-plan-bad]')).toBeHidden();
   await expect(page.locator('#cf-plan')).toHaveValue(own.id);
+  await expect(page.locator('#cf-plan option:checked')).toHaveText('My own plan');
   await page.locator('[data-form-fill]').click();
   await state(page, 'ok');
 });
+
+for (const lang of ['cs', 'en']) {
+  test(`the example plans are offered by their names in the reader's language (${lang})`, async ({ page }) => {
+    await open(page, 'emergency-escalation', lang);
+    const names = await page.locator('#cf-plan option').allTextContents();
+    expect(names).toHaveLength(PLANS.length);
+    expect(new Set(names).size).toBe(names.length);
+    for (const p of PLANS) expect(names, p.id).not.toContain(p.title);
+    expect(names).toContain(UI[lang].cform_plan_walk_home);
+  });
+
+  test(`emergency escalation never promises a message of the reader's own (${lang})`, async ({ page }) => {
+    await page.goto(BASE + url('emergency-escalation', lang));
+    const own = toml('emergency-escalation', 'module.toml')[lang];
+    await expect(page.locator('main')).toContainText(own.who);
+    // Its own words only: the cards of related connectors below speak of their own messages.
+    expect(JSON.stringify(own)).not.toMatch(/napsal předem|předem napsan|you wrote for them|prewritten/i);
+  });
+}
 
 test('the finished configuration is copied and downloaded, and nothing is sent', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

@@ -264,6 +264,16 @@ label = "The provider's signing key"
 name = "signing_secret"
 required = true
 
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
+
 [extra.form.trial]
 answer = "The signed answer"
 answer_help = "You can change it. The key and the answer stay on this page and are gone when you close it."

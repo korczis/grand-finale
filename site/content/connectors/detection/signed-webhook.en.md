@@ -233,6 +233,16 @@ shared_address = "Two recipients have the same address, so one person would get 
 source_name = "A source's name is lower-case letters, digits, dots and hyphens."
 too_many = "More than 64 items are chosen."
 
+[extra.form.titles]
+away-for-a-while = "Away for a while"
+evening-walk = "An evening walk home"
+family-legacy = "A family archive for a brother"
+journalist = "A journalist on assignment"
+journalist-cautious = "A more cautious rule for a journalist"
+maintainer-founder = "A successor for a sole maintainer's project"
+motorcycle-ride = "A motorcycle ride"
+walk-home = "The walk home"
+
 [extra.form.trial]
 answer = "The signed answer"
 answer_help = "You can change it. The key and the answer stay on this page and are gone when you close it."

@@ -1,0 +1,403 @@
+{
+  "capabilities": [
+    {
+      "cs": "Vypsat záznamy",
+      "en": "List the entries",
+      "id": "gf.catalog.list_entities",
+      "name": "list_entities",
+      "on": [
+        {
+          "call": "en/api/?tool=list_entities&kind=rules#tool-list_entities",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"kind\":\"rules\"},\"name\":\"list_entities\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"kind\":\"rules\"},\"name\":\"list_entities\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Načíst jeden záznam",
+      "en": "Read one entry",
+      "id": "gf.catalog.get_entity",
+      "name": "get_entity",
+      "on": [
+        {
+          "call": "en/api/?tool=get_entity&id=hold-and-stand-down&kind=rules#tool-get_entity",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"id\":\"hold-and-stand-down\",\"kind\":\"rules\"},\"name\":\"get_entity\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"id\":\"hold-and-stand-down\",\"kind\":\"rules\"},\"name\":\"get_entity\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Hledat",
+      "en": "Search",
+      "id": "gf.catalog.search_site",
+      "name": "search_site",
+      "on": [
+        {
+          "call": "en/api/?tool=search_site&query=quorum#tool-search_site",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"query\":\"quorum\"},\"name\":\"search_site\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"query\":\"quorum\"},\"name\":\"search_site\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Popsat API",
+      "en": "Describe the API",
+      "id": "gf.catalog.describe_api",
+      "name": "describe_api",
+      "on": [
+        {
+          "call": "en/api/?tool=describe_api#tool-describe_api",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{},\"name\":\"describe_api\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"describe_api\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Zkontrolovat plán",
+      "en": "Check a plan",
+      "id": "gf.plan.validate_plan",
+      "name": "validate_plan",
+      "on": [
+        {
+          "call": "en/api/?tool=validate_plan#tool-validate_plan",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"plan\":\"{}\"},\"name\":\"validate_plan\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"plan\":\"{}\"},\"name\":\"validate_plan\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call validate_plan --input '{\"plan\":\"{}\"}'",
+          "offered": true,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Vypsat konektory",
+      "en": "List the connectors",
+      "id": "gf.connectors.list_connectors",
+      "name": "list_connectors",
+      "on": [
+        {
+          "call": "en/api/?tool=list_connectors&direction=inbound&state=built#tool-list_connectors",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"direction\":\"inbound\",\"state\":\"built\"},\"name\":\"list_connectors\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"direction\":\"inbound\",\"state\":\"built\"},\"name\":\"list_connectors\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Popsat konektor",
+      "en": "Describe a connector",
+      "id": "gf.connectors.describe_connector",
+      "name": "describe_connector",
+      "on": [
+        {
+          "call": "en/api/?tool=describe_connector&connector=email-check-in#tool-describe_connector",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"connector\":\"email-check-in\"},\"name\":\"describe_connector\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"connector\":\"email-check-in\"},\"name\":\"describe_connector\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Zkontrolovat nastavení konektoru",
+      "en": "Check a connector's settings",
+      "id": "gf.connectors.check_connector_binding",
+      "name": "check_connector_binding",
+      "on": [
+        {
+          "call": "en/api/?tool=check_connector_binding#tool-check_connector_binding",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"binding\":\"{}\",\"plan\":\"{}\"},\"name\":\"check_connector_binding\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"binding\":\"{}\",\"plan\":\"{}\"},\"name\":\"check_connector_binding\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": "grand-finale tool call check_connector_binding --input '{\"binding\":\"{}\",\"plan\":\"{}\"}'",
+          "offered": true,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Přehrát situaci",
+      "en": "Run a scenario",
+      "id": "gf.simulation.simulate_scenario",
+      "name": "simulate_scenario",
+      "on": [
+        {
+          "call": "en/api/?tool=simulate_scenario&scenario=late-confirmation#tool-simulate_scenario",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"scenario\":\"late-confirmation\"},\"name\":\"simulate_scenario\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"scenario\":\"late-confirmation\"},\"name\":\"simulate_scenario\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "cs": "Vysvětlit průběh",
+      "en": "Explain a run",
+      "id": "gf.simulation.explain_run",
+      "name": "explain_run",
+      "on": [
+        {
+          "call": "en/api/?tool=explain_run&scenario=late-confirmation#tool-explain_run",
+          "offered": true,
+          "surface": "console"
+        },
+        {
+          "call": "{\"input\":{\"scenario\":\"late-confirmation\"},\"name\":\"explain_run\"}",
+          "offered": true,
+          "surface": "webmcp"
+        },
+        {
+          "call": "{\"method\":\"tools/call\",\"params\":{\"arguments\":{\"scenario\":\"late-confirmation\"},\"name\":\"explain_run\"}}",
+          "offered": true,
+          "surface": "mcp"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "http"
+        },
+        {
+          "call": null,
+          "offered": false,
+          "surface": "cli"
+        }
+      ]
+    }
+  ],
+  "fingerprint": "sha256:fcf4e5885608240e189d3b6d295736cc5514ae477e46b6398923ac9b03b7c93f",
+  "schema": "grand-finale.capability-matrix/v1",
+  "surfaces": [
+    {
+      "cs": {
+        "absent": "Na stránce API se nenabízí.",
+        "name": "Formulář na stránce API",
+        "needs": "Prohlížeč. Simulátor se načte s prvním voláním."
+      },
+      "en": {
+        "absent": "Not offered on the API page.",
+        "name": "The form on the API page",
+        "needs": "A browser. The simulator is loaded with the first call."
+      },
+      "id": "console"
+    },
+    {
+      "cs": {
+        "absent": "Asistentovi v prohlížeči se nenabízí.",
+        "name": "WebMCP",
+        "needs": "Prohlížeč s návrhem WebMCP z 16. 12. 2026 (window.toolManager). Naše testy ho nahrazují vlastním správcem nástrojů, v prohlížeči s WebMCP to ověřené není."
+      },
+      "en": {
+        "absent": "Not offered to the browser's assistant.",
+        "name": "WebMCP",
+        "needs": "A browser with the WebMCP draft of 16 December 2026 (window.toolManager). Our tests put their own tool manager in its place; it is not verified in a browser that has WebMCP."
+      },
+      "id": "webmcp"
+    },
+    {
+      "cs": {
+        "absent": "Server MCP ho nenabízí.",
+        "name": "Server MCP",
+        "needs": "Node 24 a sestavený web (site/public)."
+      },
+      "en": {
+        "absent": "Not offered by the MCP server.",
+        "name": "The MCP server",
+        "needs": "Node 24 and a built site (site/public)."
+      },
+      "id": "mcp"
+    },
+    {
+      "cs": {
+        "absent": "Místní HTTP server zatím není postavený.",
+        "name": "Místní HTTP",
+        "needs": "Zatím neexistuje, je naplánované (I0482)."
+      },
+      "en": {
+        "absent": "The local HTTP host is not built yet.",
+        "name": "Local HTTP",
+        "needs": "It does not exist yet; it is planned (I0482)."
+      },
+      "id": "http"
+    },
+    {
+      "cs": {
+        "absent": "Na příkazové řádce zatím není: jeho odpověď ještě skládá JavaScript ze souborů webu.",
+        "name": "Příkazová řádka",
+        "needs": "Program grand-finale. Web ani síť nepotřebuje."
+      },
+      "en": {
+        "absent": "Not on the command line yet: its answer is still put together in JavaScript from the site's files.",
+        "name": "The command line",
+        "needs": "The grand-finale program. It needs neither the site nor a network."
+      },
+      "id": "cli"
+    }
+  ]
+}

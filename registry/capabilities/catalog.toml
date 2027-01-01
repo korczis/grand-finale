@@ -154,3 +154,28 @@ cs.label = "Jazyk"
 en.label = "Language"
 cs.help = "Jazyk textů; bez volby jazyk stránky."
 en.help = "The language of the texts; the page's own when left out."
+
+[[capability]]
+name = "describe_api"
+version = 1
+exposure = ["console", "webmcp", "mcp"]
+engine = []
+untrusted = false
+example = {}
+param = []
+cs.title = "Popsat API"
+en.title = "Describe the API"
+cs.description = "Vrátí popis celého veřejného API ve formátu OpenAPI 3.1: každou cestu, její parametry a schéma odpovědi. Je to tentýž dokument, který web zveřejňuje jako api/v1/openapi.json."
+en.description = "Returns the description of the whole public API as OpenAPI 3.1: every path, its parameters and the schema of its answer. It is the very document the site publishes as api/v1/openapi.json."
+output = '''
+{"type": "object", "required": ["openapi", "info", "jsonSchemaDialect", "servers", "externalDocs", "tags", "paths"], "additionalProperties": false,
+ "properties": {
+  "openapi": {"type": "string", "pattern": "^3\\.1\\."}, "jsonSchemaDialect": {"type": "string"},
+  "info": {"type": "object", "required": ["title", "version", "summary", "description", "license"], "additionalProperties": false,
+   "properties": {"title": {"type": "string"}, "version": {"type": "string"}, "summary": {"type": "string"}, "description": {"type": "string"}, "license": {"type": "object"}}},
+  "servers": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["url"], "additionalProperties": false, "properties": {"url": {"type": "string"}}}},
+  "externalDocs": {"type": "object", "required": ["url"], "additionalProperties": false, "properties": {"url": {"type": "string"}}},
+  "tags": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "description"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "description": {"type": "string"}}}},
+  "paths": {"type": "object", "additionalProperties": {"type": "object", "required": ["get"], "additionalProperties": false,
+   "properties": {"get": {"type": "object", "required": ["operationId", "summary", "responses"]}, "parameters": {"type": "array"}}}}}}
+'''

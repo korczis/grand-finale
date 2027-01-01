@@ -14,7 +14,7 @@
     <div>
       <label for="cf-plan" class="mb-1 block text-base font-semibold text-heading">{{ trans(key="cform_plan", lang=lang) }}</label>
       <select id="cf-plan" class="{{ input }}" x-model="planId" @change="choose()" aria-describedby="cf-plan-help">
-        <template x-for="p in plans" :key="p.id"><option :value="p.id" x-text="p.title" :selected="p.id === planId"></option></template>
+        <template x-for="p in plans" :key="p.id"><option :value="p.id" x-text="named(p)" :selected="p.id === planId"></option></template>
       </select>
       <p id="cf-plan-help" class="mt-1 text-base sm:text-sm text-body">{{ trans(key="cform_plan_help", lang=lang) }}</p>
       <label class="{{ btn }} mt-2 cursor-pointer focus-within:ring-4 focus-within:ring-brand-medium">{{ trans(key="cform_own_plan", lang=lang) }}<input type="file" accept="application/json,.json" class="sr-only" @change="open($event)" data-form-plan-file></label>

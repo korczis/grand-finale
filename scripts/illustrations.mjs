@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README
 // banner, the hero background, the four cycle slides of the landing carousel and an animated
-// macOS-style terminal playing scripts/terminal-session.json, light and dark.
+// macOS-style terminal playing scripts/terminal-session.json, light and dark. That session is
+// recorded from real commands by scripts/terminal-record.mjs.
 //
 //   node scripts/illustrations.mjs           write site/static/img/*.svg
 //   node scripts/illustrations.mjs --check   write nothing; exit 1 when a file would change
@@ -175,8 +176,8 @@ const SESSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/terminal-ses
 function terminal(theme) {
   const t = THEMES[theme];
   const term = theme === 'dark'
-    ? { win: '#0d1117', bar: '#161b22', text: '#e6edf3', dim: '#8b949e', prompt: '#3fb950', flag: '#79c0ff', ok: '#3fb950', edge: '#30363d' }
-    : { win: '#ffffff', bar: '#f0f3f9', text: '#1f2328', dim: '#57606a', prompt: '#1a7f37', flag: '#0550ae', ok: '#1a7f37', edge: '#d0d7de' };
+    ? { win: '#0d1117', bar: '#161b22', text: '#e6edf3', dim: '#8b949e', prompt: '#3fb950', flag: '#79c0ff', edge: '#30363d' }
+    : { win: '#ffffff', bar: '#f0f3f9', text: '#1f2328', dim: '#57606a', prompt: '#1a7f37', flag: '#0550ae', edge: '#d0d7de' };
   const w = 960;
   const lineH = 30;
   const top = 64;
@@ -200,7 +201,6 @@ function terminal(theme) {
     const x0 = 28;
     css += `@keyframes l${i}{0%,${pct(start)}%{clip-path:inset(0 100% 0 0)}${pct(start + dur)}%,97%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}`;
     css += `.l${i}{animation:l${i} ${total}ms ${l.kind === 'cmd' ? `steps(${l.text.length})` : 'linear'} infinite}`;
-    const color = l.kind === 'ok' ? term.ok : l.kind === 'out' ? term.dim : term.text;
     let spans;
     if (l.kind === 'cmd') {
       const words = l.text.split(' ').map((wd) => {
@@ -209,7 +209,8 @@ function terminal(theme) {
       });
       spans = `<tspan fill="${term.prompt}">❯ </tspan>${words.join(' ')}`;
     } else {
-      spans = `<tspan fill="${color}">${l.kind === 'ok' ? '✓ ' : ''}${esc(l.text)}</tspan>`;
+      // What was left out is said in another ink, so that it is not read as output.
+      spans = `<tspan fill="${l.kind === 'cut' ? term.flag : term.dim}">${esc(l.text)}</tspan>`;
     }
     body += `<g class="l${i}"><text x="${x0}" y="${y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" xml:space="preserve">${spans}</text></g>`;
   });

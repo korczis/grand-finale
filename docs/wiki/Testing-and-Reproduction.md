@@ -67,6 +67,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `rust` | Every connector has its benchmark (cargo xtask bench --smoke) |
 | `rust` | Keep the raw benchmark results |
 | `rust` | Every fixture scenario meets its expectation |
+| `rust` | The README's terminal shows what its commands print (scripts/terminal-record.mjs) |
 | `rust` | Every theorem, test, rule and scenario that formal/ names exists |
 | `rust` | No Python (rule project.no-python) |
 | `rust` | wasm build (the browser engine) |
@@ -76,6 +77,7 @@ The steps of `.github/workflows/ci.yml`, in order:
 | `connectors` | 100 % of gf-connect |
 | `connectors` | The rules of every connector answer within their budget |
 | `connectors` | Every operation of the engine answers within its budget |
+| `connectors` | A call of a tool on the command line answers within its budget |
 | `connectors` | A benchmark over its budget is refused |
 | `every-line` | Toolchain (rust-toolchain.toml) with llvm-tools |
 | `every-line` | cargo-llvm-cov |

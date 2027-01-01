@@ -246,6 +246,16 @@ shared_address = "Dva příjemci mají stejnou adresu, takže by obě zprávy do
 source_name = "Název zdroje smí mít jen malá písmena bez diakritiky, číslice, tečky a pomlčky."
 too_many = "Vybráno je víc než 64 položek."
 
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
+
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 family = "release"

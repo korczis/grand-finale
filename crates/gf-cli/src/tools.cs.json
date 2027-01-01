@@ -1,0 +1,1769 @@
+{
+  "errors": [
+    {
+      "exit": 2,
+      "id": "unknown_tool",
+      "text": "Takový nástroj neexistuje."
+    },
+    {
+      "exit": 3,
+      "id": "not_offered",
+      "text": "Nástroj existuje, ale na tomto rozhraní se nenabízí."
+    },
+    {
+      "exit": 2,
+      "id": "input_invalid",
+      "text": "Argumenty neodpovídají schématu nástroje."
+    },
+    {
+      "exit": 1,
+      "id": "refused",
+      "text": "Argumenty jsou v pořádku, ale požádat o tohle nejde, třeba o záznam, který není."
+    },
+    {
+      "exit": 4,
+      "id": "data_unavailable",
+      "text": "Soubor webu nebo simulátor se nepodařilo načíst."
+    },
+    {
+      "exit": 5,
+      "id": "defect",
+      "text": "Chyba nástroje, ne toho, kdo ho volá."
+    }
+  ],
+  "fingerprint": "sha256:fcf4e5885608240e189d3b6d295736cc5514ae477e46b6398923ac9b03b7c93f",
+  "instructions": "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují. Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji.",
+  "lang": "cs",
+  "schema": "grand-finale.tools/v1",
+  "server": {
+    "name": "grand-finale",
+    "title": "Grand Finale",
+    "version": "0.1.0",
+    "websiteUrl": "https://ifever.dev/api/"
+  },
+  "tools": [
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Vypíše všechny záznamy jednoho druhu (třeba pravidla nebo konektory) s názvem, popisem a adresou stránky.",
+      "engine": [],
+      "example": {
+        "kind": "rules"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.list_entities",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Který druh záznamů vypsat.",
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "proofs",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "title": "Druh",
+            "type": "string"
+          },
+          "lang": {
+            "description": "Jazyk textů; bez volby jazyk stránky.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Jazyk",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "list_entities",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "api": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "title",
+                "description",
+                "url",
+                "api"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "lang",
+          "count",
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Vypsat záznamy",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Vrátí celý dokument jednoho záznamu: text jeho stránky, odkazy na související záznamy a adresu stránky v obou jazycích.",
+      "engine": [],
+      "example": {
+        "id": "hold-and-stand-down",
+        "kind": "rules"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.get_entity",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Označení záznamu, jak je vrací vypsání nebo hledání.",
+            "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$",
+            "title": "Označení",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Druh záznamu.",
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "proofs",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "title": "Druh",
+            "type": "string"
+          },
+          "lang": {
+            "description": "Jazyk textů; bez volby jazyk stránky.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Jazyk",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "get_entity",
+      "outputSchema": {
+        "properties": {
+          "alternate": {
+            "type": "object"
+          },
+          "api": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array"
+          },
+          "schema": {
+            "const": "grand-finale.api-entity/v1"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema",
+          "kind",
+          "id",
+          "lang",
+          "title",
+          "description",
+          "url",
+          "api",
+          "alternate",
+          "links",
+          "data"
+        ],
+        "type": "object"
+      },
+      "title": "Načíst jeden záznam",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Najde záznamy, jejichž název, popis nebo označení obsahuje všechna hledaná slova. Na velikosti písmen a diakritice nezáleží.",
+      "engine": [],
+      "example": {
+        "query": "shoda"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.search_site",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Zúží hledání na jeden druh.",
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "proofs",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "title": "Jen druh",
+            "type": "string"
+          },
+          "lang": {
+            "description": "Jazyk textů; bez volby jazyk stránky.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Jazyk",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Nejvýše kolik záznamů vrátit; bez volby 20.",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Nejvýše výsledků",
+            "type": "integer"
+          },
+          "query": {
+            "description": "Jedno nebo více slov.",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Hledaná slova",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "search_site",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "description": "How many entries match, before the limit.",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "api": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "title",
+                "description",
+                "url",
+                "api"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "lang",
+          "count",
+          "items"
+        ],
+        "type": "object"
+      },
+      "title": "Hledat",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Vrátí popis celého veřejného API ve formátu OpenAPI 3.1: každou cestu, její parametry a schéma odpovědi. Je to tentýž dokument, který web zveřejňuje jako api/v1/openapi.json.",
+      "engine": [],
+      "example": {},
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.catalog.describe_api",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "module": "catalog",
+      "name": "describe_api",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "externalDocs": {
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "info": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "license": {
+                "type": "object"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "version",
+              "summary",
+              "description",
+              "license"
+            ],
+            "type": "object"
+          },
+          "jsonSchemaDialect": {
+            "type": "string"
+          },
+          "openapi": {
+            "pattern": "^3\\.1\\.",
+            "type": "string"
+          },
+          "paths": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "get": {
+                  "required": [
+                    "operationId",
+                    "summary",
+                    "responses"
+                  ],
+                  "type": "object"
+                },
+                "parameters": {
+                  "type": "array"
+                }
+              },
+              "required": [
+                "get"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "servers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "tags": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "openapi",
+          "info",
+          "jsonSchemaDialect",
+          "servers",
+          "externalDocs",
+          "tags",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "title": "Popsat API",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "plan_report",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu, zda je schválený a za jak dlouho po výzvě může nejdřív něco nastat. Přidá hotové dotazy, kterými si tento čas i to, že k ničemu nevede cesta bez ticha a shody přátel, můžeš nechat ověřit serverem AlgoGlyphu. Plán nikam neodesílá ani neukládá.",
+      "engine": [
+        "plan_report"
+      ],
+      "example": {
+        "plan": "{}"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.plan.validate_plan",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "description": "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text.",
+            "maxLength": 200000,
+            "title": "Plán (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "module": "plan",
+      "name": "validate_plan",
+      "outputSchema": {
+        "$defs": {
+          "issue": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "path",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "authorization": {
+            "enum": [
+              "valid",
+              "missing",
+              "invalid"
+            ]
+          },
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/$defs/issue"
+            },
+            "type": "array"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "routes": {
+            "additionalProperties": false,
+            "description": "Every route from the check-in to an effect, as a question (invariant S1); null when the plan's graph cannot be walked.",
+            "properties": {
+              "effects": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "may_pass": {
+                      "description": "The labels a route to this effect may have: 1 silence after a whole window, 2 enough friends agreed, 4 an unknown outcome, 8 a call for help. Any other label in the answer is an unsafe route.",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "vertex": {
+                      "description": "Its place in `paths` of the answer.",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "vertex",
+                    "may_pass"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "second_opinion": {
+                "additionalProperties": false,
+                "description": "The question for AlgoGlyph's MCP server; its `paths` lists [label, number of routes] for every vertex.",
+                "properties": {
+                  "arguments": {
+                    "type": "object"
+                  },
+                  "tool": {
+                    "const": "algoglyph_dag-path-labels"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "arguments"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "effects",
+              "second_opinion"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "soonest": {
+            "description": "For each effect, the least time after a due challenge: a lower bound, never a forecast.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "at_least": {
+                  "type": "string"
+                },
+                "route": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "at_least": {
+                        "type": "string"
+                      },
+                      "node": {
+                        "type": "string"
+                      },
+                      "on": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "node",
+                      "at_least"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "second_opinion": {
+                  "additionalProperties": false,
+                  "description": "The same question for AlgoGlyph's MCP server; its `cost` is in seconds.",
+                  "properties": {
+                    "arguments": {
+                      "type": "object"
+                    },
+                    "tool": {
+                      "const": "algoglyph_graph_dijkstra"
+                    }
+                  },
+                  "required": [
+                    "tool",
+                    "arguments"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "action",
+                "at_least",
+                "route",
+                "second_opinion"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/$defs/issue"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok",
+          "digest",
+          "authorization",
+          "errors",
+          "warnings",
+          "soonest",
+          "routes"
+        ],
+        "type": "object"
+      },
+      "title": "Zkontrolovat plán",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Vypíše konektory z kontraktu jádra: směr, roli, co konektor umí a v jakém je stavu. Postavený je ověřený proti napodobené službě v testech, ne v ostrém provozu; čekající uvádí, na co čeká.",
+      "engine": [
+        "connectors"
+      ],
+      "example": {
+        "direction": "inbound",
+        "state": "built"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.connectors.list_connectors",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "description": "Vstupní přijímá odpovědi a pozorování, výstupní předává nebo zveřejňuje. Bez volby oba.",
+            "enum": [
+              "inbound",
+              "outbound"
+            ],
+            "title": "Směr",
+            "type": "string"
+          },
+          "state": {
+            "description": "Jak daleko konektor je. Bez volby všechny.",
+            "enum": [
+              "built",
+              "pending",
+              "declined"
+            ],
+            "title": "Stav",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "module": "connectors",
+      "name": "list_connectors",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "built": {
+            "type": "integer"
+          },
+          "connectors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "aliases": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "awaits": {
+                  "description": "What its safety still waits for; a host refuses it until then.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "blocker": {
+                  "type": "string"
+                },
+                "capabilities": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "op": {
+                        "enum": [
+                          "read",
+                          "execute"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "kind"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "direction": {
+                  "enum": [
+                    "inbound",
+                    "outbound"
+                  ]
+                },
+                "host_accepts": {
+                  "description": "Whether a plan's host accepts a binding for it. It says nothing about a provider.",
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "issue": {
+                  "type": "string"
+                },
+                "operational": {
+                  "description": "Whether a run against its real provider is recorded too.",
+                  "type": "boolean"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "built",
+                    "pending",
+                    "declined"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "description": "Its page, with the form that makes its settings.",
+                  "type": "string"
+                },
+                "verified": {
+                  "description": "What a built one was verified against.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "url",
+                "aliases",
+                "direction",
+                "role",
+                "capabilities",
+                "state"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "contract": {
+            "type": "integer"
+          },
+          "count": {
+            "description": "How many the filter let through.",
+            "type": "integer"
+          },
+          "schema": {
+            "const": "grand-finale.connector-contract/v1"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema",
+          "contract",
+          "built",
+          "total",
+          "count",
+          "connectors"
+        ],
+        "type": "object"
+      },
+      "title": "Vypsat konektory",
+      "version": 2
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Vrátí celý kontrakt jednoho konektoru: nastavení a které z nich je tajemství, limity, důkaz, který čte, a jak dlouho je opakované odeslání bezpečné. K postavenému přidá platné ukázkové nastavení.",
+      "engine": [
+        "connectors",
+        "connector"
+      ],
+      "example": {
+        "connector": "email-check-in"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.connectors.describe_connector",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "connector": {
+            "description": "Identifikátor konektoru, nebo název jeho stránky, třeba potvrzeni-e-mailem.",
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "title": "Konektor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connector"
+        ],
+        "type": "object"
+      },
+      "module": "connectors",
+      "name": "describe_connector",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "awaits": {
+            "description": "What its safety still waits for; a host refuses it until then.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "blocker": {
+            "type": "string"
+          },
+          "capabilities": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "op": {
+                  "enum": [
+                    "read",
+                    "execute"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "channels": {
+            "type": "boolean"
+          },
+          "config_version": {
+            "type": "integer"
+          },
+          "contract": {
+            "type": "integer"
+          },
+          "direction": {
+            "enum": [
+              "inbound",
+              "outbound"
+            ]
+          },
+          "example": {
+            "additionalProperties": false,
+            "description": "A binding its own check accepts, and the plan in the repository it is for.",
+            "properties": {
+              "binding": {
+                "type": "object"
+              },
+              "plan": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "binding"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "host_accepts": {
+            "description": "Whether a plan's host accepts a binding for it. It says nothing about a provider.",
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "idempotency_window": {
+            "description": "Seconds in which the provider drops a repeat; null when it never does.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "issue": {
+            "type": "string"
+          },
+          "limits": {
+            "additionalProperties": false,
+            "properties": {
+              "attempts": {
+                "type": "integer"
+              },
+              "max_body_bytes": {
+                "type": "integer"
+              },
+              "per_minute": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "max_body_bytes",
+              "per_minute",
+              "attempts"
+            ],
+            "type": "object"
+          },
+          "operational": {
+            "description": "Whether a run against its real provider is recorded too.",
+            "type": "boolean"
+          },
+          "proof": {
+            "enum": [
+              "code",
+              "signature",
+              null
+            ]
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string"
+          },
+          "runtimes": {
+            "items": {
+              "enum": [
+                "simulator",
+                "host"
+              ]
+            },
+            "type": "array"
+          },
+          "settings": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "about": {
+                  "type": "string"
+                },
+                "list": {
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "secret": {
+                  "description": "Given only as a reference, secret:<name>, never as a value.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "required",
+                "secret",
+                "list",
+                "about"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "state": {
+            "enum": [
+              "built",
+              "pending",
+              "declined"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "string"
+          },
+          "verified_live": {
+            "description": "The record of a run against the real provider, by its path in the repository.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "contract",
+          "config_version",
+          "direction",
+          "role",
+          "capabilities",
+          "runtimes",
+          "aliases",
+          "limits",
+          "settings",
+          "proof",
+          "channels",
+          "idempotency_window",
+          "public",
+          "state",
+          "example"
+        ],
+        "type": "object"
+      },
+      "title": "Popsat konektor",
+      "version": 2
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": true
+      },
+      "answer": "binding_check",
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "query",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Posoudí nastavení konektoru proti plánu stejně, jako to udělá hostitel před prvním odesláním, a vrátí každý problém s polem, kterého se týká. Tajemství se zadává jen názvem. Nic nikam neodesílá ani neukládá.",
+      "engine": [
+        "binding_check"
+      ],
+      "example": {
+        "binding": "{}",
+        "plan": "{}"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp",
+        "cli"
+      ],
+      "id": "gf.connectors.check_connector_binding",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "description": "Dokument podle schématu grand-finale.binding/v1, jak ho vytvoří formulář na stránce konektoru.",
+            "maxLength": 40000,
+            "title": "Nastavení konektoru (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "plan": {
+            "description": "Plán, pro který je konektor nastavený, jako objekt nebo jako text.",
+            "maxLength": 200000,
+            "title": "Plán (JSON)",
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan",
+          "binding"
+        ],
+        "type": "object"
+      },
+      "module": "connectors",
+      "name": "check_connector_binding",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "connector": {
+            "description": "null when the settings or the plan could not be read.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "additionalProperties": false,
+            "description": "The first reason, in the connectors' one taxonomy of errors.",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "problems": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "field",
+                "why"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ok",
+          "connector"
+        ],
+        "type": "object"
+      },
+      "title": "Zkontrolovat nastavení konektoru",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "simulation",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Přehraje jednu z ukázkových situací skutečným jádrem. Vrátí, jak skončila, co by plán simulovaně udělal, a otisk průběhu, který musí sedět s příkazovou řádkou. Nic se nikam neposílá.",
+      "engine": [
+        "simulate"
+      ],
+      "example": {
+        "scenario": "late-confirmation"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.simulation.simulate_scenario",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario": {
+            "description": "Která ukázková situace se má přehrát.",
+            "enum": [
+              "automated-activity",
+              "cancel-after-effect",
+              "cancel-during-hold",
+              "cautious-policy",
+              "channel-outage",
+              "conflicting-attestations",
+              "early-stand-down",
+              "evening-walk-missed",
+              "family-archive-handover",
+              "forged-and-replayed",
+              "forged-attestations",
+              "friend-confirms-contact",
+              "friends-disagree",
+              "late-confirmation",
+              "maintainer-handover",
+              "malformed-and-duplicates",
+              "no-agreement",
+              "partition-recovery",
+              "ride-without-a-return",
+              "silent-release",
+              "timely-confirmation",
+              "trusted-person-reaches"
+            ],
+            "title": "Situace",
+            "type": "string"
+          },
+          "until": {
+            "description": "Doba od první výzvy, třeba 9d nebo 1d12h; bez volby běží do konce.",
+            "pattern": "^([0-9]{1,4}[smhd]){1,4}$",
+            "title": "Zastavit po",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "module": "simulation",
+      "name": "simulate_scenario",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "as_published": {
+            "description": "Whether the digest equals the one the site was built with; null when the run was cut short with `until`.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "cycles": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "cycle": {
+                  "type": "integer"
+                },
+                "result": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cycle",
+                "result"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "now": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "plan_digest": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "simulated_effects": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "at",
+                "cycle",
+                "kind",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "state": {
+            "type": "string"
+          },
+          "trace_digest": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario",
+          "plan",
+          "plan_digest",
+          "trace_digest",
+          "as_published",
+          "now",
+          "state",
+          "reason",
+          "cycles",
+          "simulated_effects",
+          "url"
+        ],
+        "type": "object"
+      },
+      "title": "Přehrát situaci",
+      "version": 1
+    },
+    {
+      "annotations": {
+        "consequentialHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "untrustedContentHint": false
+      },
+      "answer": null,
+      "behavior": {
+        "cancellation": "before_and_after",
+        "class": "simulation",
+        "deterministic": true,
+        "effects": "none"
+      },
+      "description": "Přehraje situaci a krok za krokem řekne běžnými slovy, co se stalo, které pravidlo rozhodlo a kdo ještě mohl zasáhnout. Vysvětlení vydá, jen když otisk průběhu sedí.",
+      "engine": [
+        "simulate"
+      ],
+      "example": {
+        "scenario": "late-confirmation"
+      },
+      "exposure": [
+        "console",
+        "webmcp",
+        "mcp"
+      ],
+      "id": "gf.simulation.explain_run",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lang": {
+            "description": "Jazyk textů; bez volby jazyk stránky.",
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "title": "Jazyk",
+            "type": "string"
+          },
+          "scenario": {
+            "description": "Která ukázková situace se má vysvětlit.",
+            "enum": [
+              "automated-activity",
+              "cancel-after-effect",
+              "cancel-during-hold",
+              "cautious-policy",
+              "channel-outage",
+              "conflicting-attestations",
+              "early-stand-down",
+              "evening-walk-missed",
+              "family-archive-handover",
+              "forged-and-replayed",
+              "forged-attestations",
+              "friend-confirms-contact",
+              "friends-disagree",
+              "late-confirmation",
+              "maintainer-handover",
+              "malformed-and-duplicates",
+              "no-agreement",
+              "partition-recovery",
+              "ride-without-a-return",
+              "silent-release",
+              "timely-confirmation",
+              "trusted-person-reaches"
+            ],
+            "title": "Situace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "module": "simulation",
+      "name": "explain_run",
+      "outputSchema": {
+        "$defs": {
+          "step": {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "engine_rule": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "rule": {
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "url"
+                ],
+                "type": "object"
+              },
+              "then": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "where": {
+                "type": "string"
+              },
+              "who_can_step_in": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "n",
+              "at",
+              "offset",
+              "what",
+              "where",
+              "then",
+              "who_can_step_in",
+              "engine_rule"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "decided": {
+            "$ref": "#/$defs/step"
+          },
+          "end": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/$defs/step"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "title": {
+            "type": "string"
+          },
+          "trace_digest": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario",
+          "title",
+          "end",
+          "trace_digest",
+          "decided",
+          "steps",
+          "url"
+        ],
+        "type": "object"
+      },
+      "title": "Vysvětlit průběh",
+      "version": 1
+    }
+  ]
+}

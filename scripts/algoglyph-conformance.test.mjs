@@ -104,10 +104,12 @@ async function judge(trees, { plans, architecture, ask = engine } = {}) {
   return { ...(await conformance({ root, algoglyph: tree, engine: ask, registry })), root };
 }
 
-/** The engine with the validator's answer changed by `edit`. */
+/** The engine with the validator's answer changed by `edit`, in the report itself and in the answer
+ * of the tool `validate_plan`, which the engine writes as an operation of its own. */
 const changed = (edit) => (request) => {
   const r = engine(request);
   if (request.op === 'validate' && r.ok) edit(r.inferred);
+  if (request.op === 'plan_report' && r.ok) edit(r);
   return r;
 };
 
@@ -228,7 +230,9 @@ test('the question about S1 is refused when it, its effects or its answer is wro
     ['AlgoGlyph serves no capability algoglyph.dag-path-labels']);
   assert.deepEqual((await said({ refuses: 'too big' })).failures,
     ['the question breaks the precondition shape: too big']);
-  assert.deepEqual((await said({ edit: (x) => { x.routes.edges[0][2] = 8; } })).failures,
+  // The report keeps the routes at its top, the tool's answer inside the question it hands over.
+  const bent = (x) => { (x.routes.edges ?? x.routes.second_opinion.arguments.edges)[0][2] = 8; };
+  assert.deepEqual((await said({ edit: bent })).failures,
     ["the question is not the plan's routes"]);
   const loose = (x) => x.routes.effects.forEach((e) => { e.may_pass = [3, 4]; });
   assert.match((await said({ edit: loose })).failures[0],

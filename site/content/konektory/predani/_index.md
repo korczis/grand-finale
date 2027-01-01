@@ -1090,7 +1090,7 @@ family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "emergency-escalation"
-inputs = ["ověřené mlčení na zdravých kanálech", "předem napsaná zpráva a nouzový kontakt"]
+inputs = ["ověřené mlčení na zdravých kanálech", "nouzový kontakt"]
 outputs = ["zpráva nouzovému kontaktu (v této verzi simulovaně)", "záznam účinku a případné potvrzení kontaktu"]
 path = "konektory/predani/nouzova-eskalace/"
 reversibility = "irreversible"
@@ -1108,7 +1108,7 @@ valid = "Spustí ji jen ověřené mlčení: výzva vypršela bez odpovědi a ka
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Dřív než se cokoli předá, plán napíše člověku, kterého jsi určil jako nouzový kontakt: neozýváš se, zkus ho zastihnout. Je to prosba o pomoc, ne oznámení, že se ti něco stalo. Mlčení neznamená nedosažitelnost a nedosažitelnost neznamená neštěstí."
-who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat: partner, soused, sourozenec. Dostanou krátkou zprávu, kterou jsi jim napsal předem, a návod, co dělat dál."
+who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat: partner, soused, sourozenec. Dostanou krátkou prosbu, ať tě zkusí zastihnout. Její text zatím napsat nejde."
 words = "Nouzová eskalace Emergency escalation Nouzová eskalace · Upozornění nouzovému kontaktu, že se neozýváš · Emergency escalation · Alerting your emergency contact when you stop answering Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
