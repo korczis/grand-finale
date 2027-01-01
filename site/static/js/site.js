@@ -25,6 +25,8 @@
     const say = document.documentElement.lang === 'cs'
       ? { code: 'Kód', copy: 'Kopírovat', label: 'Kopírovat kód', done: 'Zkopírováno', failed: 'Nešlo zkopírovat: označeno' }
       : { code: 'Code', copy: 'Copy', label: 'Copy the code', done: 'Copied', failed: 'Copy failed: selected' };
+    // A table of a text scrolls in its own box on a narrow screen, so it takes the focus too.
+    for (const table of document.querySelectorAll('main .format table')) table.tabIndex = 0;
     for (const pre of document.querySelectorAll('main pre')) {
       const lang = pre.dataset.lang || pre.querySelector('code')?.dataset.lang || 'text';
       pre.classList.remove(...[...pre.classList].filter((c) => /^(bg-|border|rounded|text-(heading|body))/.test(c)));

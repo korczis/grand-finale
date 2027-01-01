@@ -255,6 +255,16 @@ label = "Text před zprávou"
 name = "prefix"
 required = false
 
+[extra.form.titles]
+away-for-a-while = "Na čas mimo kontakt"
+evening-walk = "Večerní cesta domů"
+family-legacy = "Rodinný archiv pro bratra"
+journalist = "Novinář na reportáži"
+journalist-cautious = "Opatrnější pravidlo pro novináře"
+maintainer-founder = "Nástupce pro projekt jediného správce"
+motorcycle-ride = "Jízda na motorce"
+walk-home = "Cesta domů"
+
 [extra.form.trial]
 again = "Předat stejnou zprávu znovu"
 answer = "Zpráva, která ti přišla"
