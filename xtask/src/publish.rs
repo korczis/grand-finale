@@ -366,7 +366,9 @@ mod tests {
                 vec![],
                 json!({"scope": "s", "included": [], "excluded": [],
                 "lines": some(2, 3), "functions": some(0, 0), "regions": some(1, 1),
-                "branches": {"state": "not_measured", "because": "stable"}, "files": []}),
+                "branches": {"state": "not_measured", "because": "stable"}, "files": [
+                    {"path": "crates/a/src/b.rs", "lines": some(2, 3), "functions": some(0, 0),
+                     "regions": some(1, 1), "missed": [[3, 3]], "hit": [[1, 2]]}]}),
                 json!([]),
             ),
             run(
@@ -447,6 +449,29 @@ mod tests {
             (&data["state"], &data["commit"]),
             (&json!("passed"), &json!(SHA))
         );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_command_reads_the_kept_report_and_fills_the_site() {
+        let mut r = report();
+        r.runs[4].proofs[1].gaps = vec!["another gap".into()];
+        let dir = site("command", &r);
+        let kept = serde_json::to_string(&r).unwrap();
+        std::fs::write(dir.join("report.json"), kept).unwrap();
+        let at = dir.to_str().unwrap();
+        let run = |args: &[&str]| {
+            let args: Vec<String> = args.iter().map(|a| a.to_string()).collect();
+            crate::verify::main(&root(), &args)
+        };
+        run(&["publish", at, "--out", at]).unwrap();
+        let cs = dir.join(verification_page("cs")).join("index.html");
+        assert!(std::fs::read_to_string(cs)
+            .unwrap()
+            .contains("2 z nich mají"));
+        assert!(run(&["publish", "--out", at])
+            .unwrap_err()
+            .contains("usage"));
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

@@ -31,12 +31,14 @@ for (const [lang, { at, pending, passed, rule }] of Object.entries(LANGS)) {
       expect(DATA.state).toBe('passed');
       expect(told).not.toContain(pending);
       await expect(cells(page, 'commit')).toHaveText(siteText('revision.txt').trim());
-      await expect(cells(page, 'digest')).toHaveText(DATA.digest);
+      await expect(cells(page, 'digest')).toHaveText(process.env.GF_DIGEST || DATA.digest);
       expect(await cells(page, 'check:').count()).toBe(DATA.checks.length);
       expect(await cells(page, 'producer:').count()).toBe(DATA.producers.length);
       const ok = DATA.checks.filter((c) => c.outcome === 'passed').length;
       expect((await cells(page, 'check:').allTextContents()).filter((t) => t === passed)).toHaveLength(ok);
     }
+    const code = await page.locator('[data-table="checks"] th a').evaluateAll((all) => all.map((a) => a.href));
+    expect(code.filter((href) => !href.includes(`/blob/${DATA.commit}/`))).toEqual([]);
     expect(DATA.commit).toBe(siteText('revision.txt').trim());
     expect(page.consoleErrors).toEqual([]);
   });

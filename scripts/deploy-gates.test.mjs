@@ -96,7 +96,7 @@ test('the deploy takes the tree the report published, and no other job uploads o
   const named = 'site-published-${{ github.run_attempt }}';
   assert.ok(pages.report.includes(`      published: ${named}\n`) && pages.report.includes(`          name: ${named}\n`));
   // No step that checks or fills may be skipped: only what is kept after a failure has a condition.
-  const conditions = [...pages.report.matchAll(/^ {8}if: (.*)$/gm)].map((m) => m[1]);
+  const conditions = [...pages.report.matchAll(/^ {6}(?:- | {2})if: (.*)$/gm)].map((m) => m[1]);
   assert.deepEqual(conditions, ['${{ !cancelled() }}', '${{ !cancelled() }}']);
   assert.match(pages.report, /^ {10}GF_FILLED: '1'$/m);
   const at = (step) => { const i = pages.report.indexOf(step); assert.ok(i > 0, step); return i; };

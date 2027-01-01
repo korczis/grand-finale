@@ -386,6 +386,7 @@ jobs:
         env:
           GF_LIVE: '1'
           GF_BASE: ${{ steps.address.outputs.base_url }}
+          GF_DIGEST: ${{ needs.report.outputs.digest }}
         run: |
           cargo build --quiet --locked -p gf-cli
           GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e

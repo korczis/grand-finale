@@ -102,17 +102,15 @@ fn checks(reg: &Registry, root: &Path) -> Result<Checks, String> {
         for t in i.rust_tests() {
             // A helper or an ignored test runs in no report, and a name in two files names neither:
             // both are refused here, in the pull request, not by the report on main.
+            let declares = format!("fn {t}(");
             let at: Vec<&String> = rust
                 .iter()
                 .filter(|(_, text)| locate(text, t, true).is_some())
-                .map(|(file, _)| file)
+                .flat_map(|(file, text)| text.matches(&declares).map(move |_| file))
                 .collect();
             let [file] = at[..] else {
                 let n = at.len();
-                return Err(format!(
-                    "{}: {t} is a running test in {n} files, not in one",
-                    i.id()
-                ));
+                return Err(format!("{}: {t} names {n} running tests, not one", i.id()));
             };
             named.push(format!("{file}::{t}"));
         }
@@ -288,10 +286,7 @@ mod tests {
         // A function of the engine, and no test.
         reg.proofs[0].set_rust_tests(vec!["evaluate".into()]);
         let said = checks(&reg, &root()).unwrap_err();
-        assert!(
-            said.contains("evaluate is a running test in 0 files"),
-            "{said}"
-        );
+        assert!(said.contains("evaluate names 0 running tests"), "{said}");
     }
 
     #[test]
