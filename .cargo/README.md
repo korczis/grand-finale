@@ -13,6 +13,7 @@ Cargo configuration of the workspace: the cargo xtask alias.
 
 | File | What it is |
 |---|---|
+| [audit.toml](audit.toml) | Published advisories that do not apply here, each with its reason (I0537). |
 | [config.toml](config.toml) | — |
 
 <!-- readme-index:end -->
