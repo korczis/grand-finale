@@ -37,9 +37,10 @@ const NAMED: [&str; 3] = ["console", "webmcp", "mcp"];
 /// network), and a cancellation is honoured before the handler starts and after it returns.
 const EFFECTS: &str = "none";
 const CANCELLATION: &str = "before_and_after";
-/// The types an argument may have; a plan and a connector's binding are given as an object or as
-/// their JSON text.
-const TYPES: [&str; 4] = ["string", "integer", "plan", "binding"];
+/// The types an argument may have: a text, a whole number, or JSON. A plan, a connector's binding
+/// and any other document are given as an object or as their JSON text, a list as an array or as
+/// its text.
+const TYPES: [&str; 6] = ["string", "integer", "plan", "binding", "document", "list"];
 /// The site's lists an argument may take its allowed values from.
 const FILLS: [&str; 3] = ["kinds", "langs", "scenarios"];
 /// A word of a name that starts with one of these names an effect or a secret, which no
@@ -118,7 +119,11 @@ pub struct Capability {
     pub answer: Option<String>,
     /// The result repeats text the caller gave.
     pub untrusted: bool,
+    #[serde(default)]
     pub example: Map<String, Value>,
+    /// The arguments of the example that are files of this repository, by their paths.
+    #[serde(default)]
+    pub example_files: BTreeMap<String, String>,
     /// The Czech example, where the words differ.
     pub example_cs: Option<Map<String, Value>>,
     pub cs: Text,
@@ -129,6 +134,18 @@ pub struct Capability {
     /// The module that declares it, from the name of its file.
     #[serde(skip)]
     pub module: String,
+}
+
+impl Param {
+    /// The JSON types of a value that is JSON itself and may come as its text too. Such a value is
+    /// pasted into a form and never put into an address.
+    pub fn json(&self) -> Option<&'static str> {
+        match self.ty.as_str() {
+            "plan" | "binding" | "document" => Some("object"),
+            "list" => Some("array"),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Deserialize)]
@@ -228,7 +245,7 @@ impl Capability {
 /// | CAP008 | a contract version below 1 |
 /// | CAP009 | an argument of an unknown type |
 /// | CAP010 | an argument filled from a list the site does not have |
-/// | CAP011 | an example without a required argument |
+/// | CAP011 | an example without a required argument, or whose file is no JSON |
 /// | CAP012 | a result schema that is no JSON Schema of an object |
 /// | CAP013 | a module of the composition without its contract file |
 /// | CAP014 | a contract file the composition does not list |
@@ -243,6 +260,7 @@ impl Capability {
 /// | CAP025 | error codes that are not the engine's, or one that exits as a success |
 /// | CAP026 | surfaces that are not the known ones, in their order, or one without its words |
 /// | CAP027 | a debt to an issue that is closed or not in the plan, or for a surface nobody built |
+/// | CAP028 | an engine operation offered to tools that no capability binds |
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Finding {
     pub code: &'static str,
@@ -374,6 +392,21 @@ fn unanswered(caps: &[Capability]) -> Vec<Finding> {
     out
 }
 
+/// Each operation the engine offers to tools is bound by a capability; one that none binds is
+/// offered by name and reached by nobody.
+fn unbound(caps: &[Capability]) -> Vec<Finding> {
+    let bound = |name: &str| caps.iter().any(|c| c.engine.iter().any(|op| op == name));
+    gf_wasm::OPERATIONS
+        .iter()
+        .filter(|o| o.public() && !bound(o.name))
+        .map(|o| {
+            let what = format!("no capability binds the engine operation {}", o.name);
+            let repair = "declare its tool, or keep it with its reason in gf-wasm OPERATIONS";
+            Finding::new("CAP028", CONTRACTS, o.name, what, repair)
+        })
+        .collect()
+}
+
 /// Every gap is a debt to an open issue: a surface nobody built, a capability a surface lacks and
 /// an engine operation no tool offers. A debt to an issue that is not there, or is closed, is
 /// refused, and so is one written twice.
@@ -396,11 +429,6 @@ fn debts(root: &Path, surfaces: &[Surface], caps: &[Capability]) -> Vec<Finding>
                 let repair = "drop it: nothing is offered there before the surface is built";
                 out.push(Finding::new("CAP027", c.file(), c.id(), what, repair));
             }
-        }
-    }
-    for o in gf_wasm::OPERATIONS {
-        if let Some(gf_wasm::Why::Owed(issue)) = o.kept() {
-            owed.push(("crates/gf-wasm/src/lib.rs".into(), o.name.into(), issue));
         }
     }
     for (file, who, issue) in owed {
@@ -451,11 +479,24 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
         };
         match file {
             Some(file) => {
-                capabilities.extend(file.capability.into_iter().map(|mut c| {
+                for mut c in file.capability {
                     c.module = m.clone();
                     c.exposure = offered_on(&composition.surface, &c.owed);
-                    c
-                }));
+                    for (argument, path) in &c.example_files {
+                        let said = read(path).map_err(|e| e.to_string());
+                        match said.and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string()))
+                        {
+                            Ok(value) => _ = c.example.insert(argument.clone(), value),
+                            Err(e) => {
+                                let why = format!("the example's {argument}, {path}: {e}");
+                                let repair = "name a JSON file of this repository";
+                                findings
+                                    .push(Finding::new("CAP011", &contracts, &c.name, why, repair));
+                            }
+                        }
+                    }
+                    capabilities.push(c);
+                }
             }
             None => {
                 let repair = "write its contracts, or take the module out of the composition";
@@ -481,6 +522,7 @@ pub fn load(root: &Path) -> Result<Loaded, String> {
         }
     }
     findings.extend(unanswered(&capabilities));
+    findings.extend(unbound(&capabilities));
     findings.extend(debts(root, &composition.surface, &capabilities));
     findings.sort();
     Ok(Loaded {
@@ -728,6 +770,9 @@ mod tests {
         for issue in ["I0482", "I0521", "I0538"] {
             copy(&format!("{ISSUES}/{issue}.yaml"));
         }
+        for c in &load(Path::new(REPO)).unwrap().capabilities {
+            c.example_files.values().for_each(|file| copy(file));
+        }
         let contracts = std::fs::read_dir(Path::new(REPO).join(CONTRACTS)).unwrap();
         for e in contracts.flatten() {
             copy(&format!("{CONTRACTS}/{}", e.file_name().to_string_lossy()));
@@ -780,6 +825,13 @@ mod tests {
         let one = with("unbuilt", "owed.http = \"I0482\"\n").findings[0].to_string();
         assert!(one.contains("it owes http, which is not built"), "{one}");
         let closed = planted("closed", |root: &Path| {
+            let name = "name = \"explain_run\"\n";
+            edit(
+                root,
+                SIMULATION,
+                name,
+                &format!("{name}owed.cli = \"I0538\"\n"),
+            );
             let file = root.join(ISSUES).join("I0538.yaml");
             let text = std::fs::read_to_string(&file).unwrap();
             std::fs::write(file, format!("{text}completed_at: 2027-01-01\n")).unwrap();
@@ -789,7 +841,7 @@ mod tests {
         let said: Vec<String> = said.collect();
         assert!(
             said.iter()
-                .any(|s| s.contains("describe") && s.contains("is closed")),
+                .any(|s| s.contains("explain_run") && s.contains("is closed")),
             "{said:?}"
         );
     }
@@ -819,6 +871,20 @@ mod tests {
         });
         assert_eq!(codes(&loaded.findings), ["CAP014"]);
         assert!(loaded.findings[0].repair.contains("\"moon\""));
+        // An example that names a file carries what the file holds, or is refused.
+        const WALK: &str = "fixtures/safety/walk-home.session.json";
+        let whole = load(Path::new(REPO)).unwrap();
+        let check = |l: &Loaded| {
+            let found = l.capabilities.iter().find(|c| c.name == "check_session");
+            found.unwrap().example.get("session").cloned()
+        };
+        assert_eq!(check(&whole).unwrap()["id"], "walk-home-2027-03-01");
+        let loaded = planted("unread", |root| {
+            std::fs::write(root.join(WALK), "no JSON").unwrap();
+        });
+        assert!(codes(&loaded.findings).iter().all(|c| *c == "CAP011"));
+        assert!(loaded.findings[0].what.contains(WALK));
+        assert_eq!(check(&loaded), None);
     }
 
     /// Changes one word of a file of the planted registry.
@@ -921,9 +987,9 @@ mod tests {
             // An operation that only reads or simulates is still not a tool's unless the engine's
             // table offers it to tools.
             (
-                Box::new(|c: &mut Capability| c.engine = vec!["evaluate".into()]),
+                Box::new(|c: &mut Capability| c.engine = vec!["validate".into()]),
                 "CAP005",
-                "'evaluate' (class simulate) is not offered to tools",
+                "'validate' (class read) is not offered to tools",
             ),
             (
                 Box::new(|c: &mut Capability| _ = c.owed.insert("radio".into(), "I0521".into())),
@@ -1080,6 +1146,16 @@ mod tests {
             )
         });
         assert_eq!(codes(&loaded.findings), ["CAP020"]);
+    }
+
+    #[test]
+    fn an_operation_offered_to_tools_has_its_tool() {
+        let mut caps = load(Path::new(REPO)).unwrap().capabilities;
+        assert_eq!(unbound(&caps), vec![]);
+        caps.retain(|c| c.name != "draw_plan");
+        let found = unbound(&caps);
+        assert_eq!(codes(&found), ["CAP028"]);
+        assert!(found[0].what.contains("project"), "{}", found[0]);
     }
 
     #[test]

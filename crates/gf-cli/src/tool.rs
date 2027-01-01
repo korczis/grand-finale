@@ -103,6 +103,11 @@ fn call(registry: &Value, name: &str, input: &str, site: Option<&str>) -> Result
                          "args": args, "files": {}});
     let mut folder = None;
     answered(name, request, &gf_wasm::call, &mut |path| {
+        // The site's words are in this program, so a plan is told without a built site.
+        let own = path.strip_prefix("gen/words.");
+        if let Some(lang) = own.and_then(|p| p.strip_suffix(".json")) {
+            return crate::words(lang).map_err(|e| ("defect", e));
+        }
         if folder.is_none() {
             folder = Some(same_build(registry, site)?);
         }

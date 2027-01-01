@@ -1,0 +1,191 @@
+# The safety module (ADR 0025): what a tool may ask about a watched journey, its recorded run, the
+# positions of its observers and the zones on its map. The engine decides and shapes each answer
+# (`answer`), so the module has no handler. Every alert in an answer is simulated. Each record is
+# one capability, gf.safety.<name>; its example is read from the fixtures it names.
+
+[[capability]]
+name = "check_session"
+version = 1
+engine = ["safety_validate"]
+answer = "safety_validate"
+untrusted = true
+example_files = { session = "fixtures/safety/walk-home.session.json" }
+cs.title = "Zkontrolovat cestu"
+en.title = "Check a journey"
+cs.description = "Zkontroluje hlídanou cestu, třeba cestu domů: kdo ji schválil, kdo smí posílat polohu, kdo dostane upozornění, jaké má lhůty a zóny. Vrátí každou chybu a otisk cesty. Nic neodesílá ani neukládá."
+en.description = "Checks a watched journey, such as a walk home: who approved it, who may send positions, who is alerted, its deadlines and its zones. Returns every problem and the journey's digest. Nothing is sent or stored."
+output = '''
+{"type": "object", "required": ["ok", "digest", "problems"], "additionalProperties": false, "properties": {
+  "ok": {"type": "boolean"}, "digest": {"type": "string"},
+  "problems": {"type": "array", "items": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
+   "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "session"
+type = "document"
+required = true
+max_length = 200000
+cs.label = "Cesta (JSON)"
+en.label = "Journey (JSON)"
+cs.help = "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text."
+en.help = "A journey in the grand-finale.safety-session/v1 schema, as an object or as text."
+
+[[capability]]
+name = "simulate_session"
+version = 1
+engine = ["safety_simulate"]
+answer = "safety_simulate"
+untrusted = true
+example_files = { session = "fixtures/safety/walk-home.session.json", scenario = "fixtures/safety/walk-home/arrives-and-confirms.scenario.json" }
+cs.title = "Přehrát cestu"
+en.title = "Run a journey"
+cs.description = "Přehraje hlídanou cestu podle scénáře: co kdo udělal a kdy. Vrátí, jak cesta skončila, které pravidlo kdy rozhodlo, koho by plán upozornil a v čem se průběh liší od toho, co scénář čeká. Upozornění jsou jen simulovaná."
+en.description = "Runs a watched journey through a scenario: who did what, and when. Returns how it ended, which rule decided at each moment, whom it would alert, and where the run differs from what the scenario expects. Every alert is only simulated."
+output = '''
+{"type": "object", "required": ["trace", "trace_digest", "moments", "failures"], "additionalProperties": false, "properties": {
+  "trace_digest": {"type": "string"},
+  "failures": {"type": "array", "items": {"type": "string"}, "description": "What the scenario expected and the run did not do."},
+  "moments": {"type": "array", "description": "The run as a person reads it.", "items": {"type": "object", "required": ["at", "rule", "phase", "told"], "additionalProperties": false, "properties": {
+    "at": {"type": "string"}, "rule": {"type": "string"}, "phase": {"type": "string"},
+    "told": {"type": "array", "items": {"type": "object", "required": ["recipient", "event", "certainty"], "additionalProperties": false, "properties": {
+     "recipient": {"type": "string"}, "event": {"type": "string"}, "certainty": {"type": "string"}, "position": {"type": "string", "description": "How precisely they were told where; absent when they were not."}}}}}}},
+  "trace": {"type": "object", "required": ["schema", "session", "now", "phase", "transitions", "events", "alerts"], "additionalProperties": false, "properties": {
+    "schema": {"type": "string"}, "session": {"type": "string"}, "now": {"type": "string"}, "phase": {"type": "string"},
+    "transitions": {"type": "array", "items": {"type": "object", "required": ["at", "from", "to", "rule"], "additionalProperties": false,
+     "properties": {"at": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"}, "rule": {"type": "string"}}}},
+    "events": {"type": "array", "items": {"type": "object", "required": ["at", "rule"], "additionalProperties": false,
+     "properties": {"seq": {"type": "integer"}, "at": {"type": "string"}, "rule": {"type": "string"}, "code": {"type": "string"}}}},
+    "alerts": {"type": "array", "items": {"type": "object", "required": ["recipient", "event", "raised_at", "delivery"]}},
+    "geo": {"type": "object", "description": "What the positions showed; the answer of evaluate_positions."},
+    "last_observation_at": {"type": "string"}}}}}
+'''
+
+[[capability.param]]
+name = "session"
+type = "document"
+required = true
+max_length = 200000
+cs.label = "Cesta (JSON)"
+en.label = "Journey (JSON)"
+cs.help = "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text."
+en.help = "A journey in the grand-finale.safety-session/v1 schema, as an object or as text."
+
+[[capability.param]]
+name = "scenario"
+type = "document"
+required = true
+max_length = 200000
+cs.label = "Scénář (JSON)"
+en.label = "Scenario (JSON)"
+cs.help = "Kroky s časy a očekávaný konec podle schématu grand-finale.safety-scenario/v1."
+en.help = "The steps with their times and the expected end, in the grand-finale.safety-scenario/v1 schema."
+
+[[capability]]
+name = "evaluate_positions"
+version = 1
+engine = ["geo_evaluate"]
+answer = "geo_evaluate"
+untrusted = true
+example = { entries = [], now = "2027-03-01T15:30:00Z" }
+example_files = { session = "fixtures/safety/walk-home.session.json" }
+cs.title = "Vyhodnotit polohy"
+en.title = "Evaluate positions"
+cs.description = "Projde podepsané polohy, které k cestě přišly, a řekne, kterou z nich uznal, kterou odmítl a proč, a zda byla osoba v dané chvíli uvnitř zón. Chybějící poloha je neznámá, ne důkaz nepřítomnosti."
+en.description = "Reads the signed positions received for a journey and says which it accepted, which it refused and why, and whether the person was inside each zone at that moment. A missing position is unknown, never proof of absence."
+output = '''
+{"type": "object", "required": ["schema", "session", "now", "events", "fences", "admitted"], "additionalProperties": false, "properties": {
+  "schema": {"type": "string"}, "session": {"type": "string"}, "now": {"type": "string"},
+  "admitted": {"type": "integer", "description": "How many positions were accepted."},
+  "events": {"type": "array", "items": {"type": "object", "required": ["at", "kind"], "additionalProperties": false, "properties": {
+    "seq": {"type": "integer"}, "at": {"type": "string"}, "kind": {"type": "string"}, "fence": {"type": "string"}, "margin_m": {"type": "integer"},
+    "observer": {"type": "string"}, "speed_mps": {"type": "integer"}, "code": {"type": "string"}}}},
+  "fences": {"type": "array", "items": {"type": "object", "required": ["fence", "known", "latest"], "additionalProperties": false, "properties": {
+    "fence": {"type": "string"}, "known": {"type": "string"}, "latest": {"type": "string"}, "since": {"type": "string"}, "margin_m": {"type": "integer"}}}}}}
+'''
+
+[[capability.param]]
+name = "session"
+type = "document"
+required = true
+max_length = 200000
+cs.label = "Cesta (JSON)"
+en.label = "Journey (JSON)"
+cs.help = "Cesta podle schématu grand-finale.safety-session/v1, jako objekt nebo jako text."
+en.help = "A journey in the grand-finale.safety-session/v1 schema, as an object or as text."
+
+[[capability.param]]
+name = "entries"
+type = "list"
+required = true
+max_length = 1000000
+cs.label = "Polohy (JSON)"
+en.label = "Positions (JSON)"
+cs.help = "Seznam přijatých poloh: pořadí, čas přijetí a podepsané pozorování. Prázdný seznam je [] ."
+en.help = "The list of received positions: the order, the time of receipt and the signed observation. An empty list is [] ."
+
+[[capability.param]]
+name = "now"
+type = "string"
+required = true
+pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+cs.label = "K času"
+en.label = "As of"
+cs.help = "Čas v UTC, ke kterému se polohy vyhodnotí, třeba 2027-03-01T15:30:00Z."
+en.help = "The time in UTC at which the positions are judged, such as 2027-03-01T15:30:00Z."
+
+[[capability]]
+name = "zones_to_geojson"
+version = 1
+engine = ["geo_to_geojson"]
+answer = "geo_to_geojson"
+untrusted = true
+example = { geofences = [{ id = "home", kind = "circle", role = "destination", label = "Home", hysteresis_m = 15, min_dwell_s = 60, center = { lat_e7 = 1000000, lon_e7 = 1000000 }, radius_m = 60 }] }
+cs.title = "Převést zóny na GeoJSON"
+en.title = "Turn zones into GeoJSON"
+cs.description = "Převede zóny cesty na GeoJSON, který otevře běžný mapový program. Kruh zůstane bodem s poloměrem."
+en.description = "Turns a journey's zones into GeoJSON that a common map program opens. A circle stays a point with a radius."
+output = '''
+{"type": "object", "required": ["type", "features"], "properties": {
+  "type": {"const": "FeatureCollection"},
+  "features": {"type": "array", "items": {"type": "object", "required": ["type", "geometry", "properties"],
+   "properties": {"type": {"const": "Feature"}, "geometry": {"type": ["object", "null"], "description": "Null for a zone without its shape."}, "properties": {"type": "object"}}}}}}
+'''
+
+[[capability.param]]
+name = "geofences"
+type = "list"
+required = true
+max_length = 1000000
+cs.label = "Zóny (JSON)"
+en.label = "Zones (JSON)"
+cs.help = "Seznam zón, jak ho má cesta v poli geofences."
+en.help = "The list of zones, as a journey has it in its geofences field."
+
+[[capability]]
+name = "zones_from_geojson"
+version = 1
+engine = ["geo_from_geojson"]
+answer = "geo_from_geojson"
+untrusted = true
+example = { geojson = { type = "FeatureCollection", features = [] } }
+cs.title = "Načíst zóny z GeoJSON"
+en.title = "Read zones from GeoJSON"
+cs.description = "Přečte zóny nakreslené v mapovém programu a vrátí je tak, jak je cesta potřebuje, i s chybami, které v nich najde."
+en.description = "Reads zones drawn in a map program and returns them as a journey needs them, with every problem found in them."
+output = '''
+{"type": "object", "required": ["geofences", "problems"], "additionalProperties": false, "properties": {
+  "geofences": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "role", "label", "hysteresis_m", "min_dwell_s"]}},
+  "problems": {"type": "array", "items": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
+   "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}}
+'''
+
+[[capability.param]]
+name = "geojson"
+type = "document"
+required = true
+max_length = 1000000
+cs.label = "GeoJSON"
+en.label = "GeoJSON"
+cs.help = "Dokument FeatureCollection, jako objekt nebo jako text."
+en.help = "A FeatureCollection document, as an object or as text."

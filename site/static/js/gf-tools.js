@@ -50,7 +50,7 @@ export async function outputProblem(tool, result) {
 // What a tool may read, whatever the engine names: the API and its description, the recorded runs,
 // their explanations and the example bindings. This and ROUNDS are crates/gf-tools' own; a test
 // compares them.
-export const READABLE = /^(?:(?:api\/v1\/(?:cs|en)|sim|gen\/cases|gen\/bindings)\/[a-z0-9/.-]+|api\/v1\/openapi)\.json$/;
+export const READABLE = /^(?:(?:api\/v1\/(?:cs|en)|sim|gen\/cases|gen\/bindings)\/[a-z0-9/.-]+|api\/v1\/openapi|gen\/words\.(?:cs|en))\.json$/;
 // How many times files are read for one call.
 export const ROUNDS = 2;
 
