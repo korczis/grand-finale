@@ -592,7 +592,7 @@ description = "Lists the connectors of the engine's contract: direction, role, w
 id = "gf.connectors.list_connectors"
 name = "list_connectors"
 title = "List the connectors"
-version = 1
+version = 2
 
 [extra.tools.example]
 direction = "inbound"
@@ -643,7 +643,7 @@ description = "Returns one connector's whole contract: its settings and which of
 id = "gf.connectors.describe_connector"
 name = "describe_connector"
 title = "Describe a connector"
-version = 1
+version = 2
 
 [extra.tools.example]
 connector = "email-check-in"

@@ -5,7 +5,7 @@
 
 [[capability]]
 name = "list_connectors"
-version = 1
+version = 2
 exposure = ["console", "webmcp", "mcp"]
 engine = ["connectors"]
 untrusted = false
@@ -29,6 +29,9 @@ output = '''
      "properties": {"op": {"enum": ["read", "execute"]}, "kind": {"type": "string"}}}},
     "state": {"enum": ["built", "pending", "declined"]},
     "verified": {"type": "string", "description": "What a built one was verified against."},
+    "host_accepts": {"type": "boolean", "description": "Whether a plan's host accepts a binding for it. It says nothing about a provider."},
+    "operational": {"type": "boolean", "description": "Whether a run against its real provider is recorded too."},
+    "awaits": {"type": "array", "items": {"type": "string"}, "description": "What its safety still waits for; a host refuses it until then."},
     "issue": {"type": "string"}, "blocker": {"type": "string"}}}}}}
 '''
 
@@ -59,7 +62,7 @@ en.help = "How far the connector is. All when left out."
 
 [[capability]]
 name = "describe_connector"
-version = 1
+version = 2
 exposure = ["console", "webmcp", "mcp"]
 engine = ["connectors", "connector"]
 untrusted = false
@@ -84,7 +87,11 @@ output = '''
   "proof": {"enum": ["code", "signature", null]}, "channels": {"type": "boolean"},
   "idempotency_window": {"type": ["integer", "null"], "description": "Seconds in which the provider drops a repeat; null when it never does."},
   "public": {"type": "boolean"}, "state": {"enum": ["built", "pending", "declined"]},
-  "verified": {"type": "string"}, "issue": {"type": "string"}, "blocker": {"type": "string"},
+  "verified": {"type": "string"},
+  "host_accepts": {"type": "boolean", "description": "Whether a plan's host accepts a binding for it. It says nothing about a provider."},
+  "operational": {"type": "boolean", "description": "Whether a run against its real provider is recorded too."},
+  "awaits": {"type": "array", "items": {"type": "string"}, "description": "What its safety still waits for; a host refuses it until then."},
+  "verified_live": {"type": ["string", "null"], "description": "The record of a run against the real provider, by its path in the repository."}, "issue": {"type": "string"}, "blocker": {"type": "string"},
   "example": {"type": ["object", "null"], "required": ["plan", "binding"], "additionalProperties": false, "description": "A binding its own check accepts, and the plan in the repository it is for.",
    "properties": {"plan": {"type": "string"}, "binding": {"type": "object"}}}}}
 '''
