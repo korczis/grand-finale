@@ -444,7 +444,7 @@ impl Writer<'_, '_> {
                     let status = i["status"].as_str().unwrap_or_default();
                     vec![
                         i["id"].as_str().unwrap_or_default().to_string(),
-                        word(i, "title"),
+                        format!("[{}]({})", word(i, "title"), proof_link(i, lang)),
                         status_label(reg, lang, status),
                     ]
                 });
@@ -562,6 +562,12 @@ fn section(id: &str) -> Option<Kind> {
 fn page_link(kind: Kind, lang: &str, slug: Option<&str>) -> String {
     let file = content_file(kind, &route(kind, lang, slug), lang);
     format!("@/{}", file.trim_start_matches("site/content/"))
+}
+
+/// The page that says what is proven of an invariant, what the tests run and what is missing.
+fn proof_link(invariant: &toml::Value, lang: &str) -> String {
+    let own = invariant[format!("slug_{lang}").as_str()].as_str();
+    page_link(Kind::Proof, lang, own)
 }
 
 /// A situation chosen on the how-it-works page. Zola's `@/` links carry no query, so this one is
@@ -954,6 +960,17 @@ mod tests {
             let inv = inv["invariant"].as_array().unwrap();
             let gaps = inv.iter().filter(|i| i.get("gap").is_some()).count();
             assert_eq!(rows("| INV-"), inv.len() + gaps);
+            let lang = match p.path.starts_with("en/") {
+                true => "en",
+                false => "cs",
+            };
+            for i in inv {
+                let (id, to) = (i["id"].as_str().unwrap(), proof_link(i, lang));
+                let row = |l: &str| l.starts_with(&format!("| {id} | [")) && l.contains(&to);
+                assert!(p.body.lines().any(row), "{lang}: {id} links {to}");
+                let file = to.replace("@/", &format!("{ROOT}/site/content/"));
+                assert!(Path::new(&file).is_file(), "{file}");
+            }
             assert!(
                 rows("| [") >= 10,
                 "the situations link to where they are played"

@@ -1,12 +1,13 @@
 // I0190: the project told at five lengths. The short ones are copied as plain text, the page and
 // the paper are read, and the paper's tables, figure, sources and links lead somewhere.
 import fs from 'node:fs';
+import path from 'node:path';
 import { parse } from 'smol-toml';
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, siteText, test } from './fixtures.mjs';
 
 const PAGES = {
-  cs: { about: 'o-projektu/', paper: 'o-projektu/clanek/', title: 'O projektu', copied: 'Zkopírováno' },
-  en: { about: 'en/about/', paper: 'en/about/paper/', title: 'About', copied: 'Copied' },
+  cs: { about: 'o-projektu/', paper: 'o-projektu/clanek/', proofs: 'dukazy/', title: 'O projektu', copied: 'Zkopírováno' },
+  en: { about: 'en/about/', paper: 'en/about/paper/', proofs: 'en/proofs/', title: 'About', copied: 'Copied' },
 };
 
 for (const [lang, p] of Object.entries(PAGES)) {
@@ -50,6 +51,21 @@ for (const [lang, p] of Object.entries(PAGES)) {
       const hash = new URL(href).hash;
       if (hash) await expect(page.locator(hash)).toBeVisible();
     }
+  });
+
+  // What the paper calls proven leads to the page of its proof, one link per invariant (I0053).
+  test(`paper ${lang}: each invariant leads to the page of its proof`, async ({ page }) => {
+    const { invariant } = parse(fs.readFileSync(path.join(ROOT, 'formal/invariants.toml'), 'utf8'));
+    await page.goto(BASE + p.paper);
+    const rows = page.locator('[data-paper] article tr:has(td:first-child + td a)').filter({ hasText: /^\s*INV-/ });
+    await expect(rows).toHaveCount(invariant.length);
+    for (const i of invariant) {
+      const link = rows.filter({ hasText: i.id }).locator('a');
+      await expect(link, i.id).toLinkTo(`${BASE}${p.proofs}${i[`slug_${lang}`]}/`);
+    }
+    await rows.first().locator('a').click();
+    await expect(page.locator('[data-theorem]')).toBeVisible();
+    expect(page.consoleErrors).toEqual([]);
   });
 
   test(`paper ${lang}: contents, tables, sources and citation`, async ({ page }) => {

@@ -376,25 +376,25 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 
 | Id | Invariant | Status |
 |---|---|---|
-| INV-001 | No effect without authorization (runtime invariant R1) | simulated |
-| INV-002 | A missed check-in never yields a death assertion | simulated |
-| INV-003 | Unknown completeness never satisfies verified completeness; unknown pauses | simulated |
-| INV-004 | Replay isolation by nonce, cycle and plan digest | simulated |
-| INV-005 | Identity binding of responses, attestations and acknowledgments | simulated |
-| INV-006 | An invalid or revoked proof is never accepted | documented |
-| INV-007 | Friend attestation is not node agreement | simulated |
-| INV-008 | An active cycle keeps its pinned plan version | documented |
-| INV-009 | Recipient authorization | simulated |
-| INV-010 | Private-delivery authorization never implies public | documented |
-| INV-011 | Cancel before the end of the hold wins (inclusive tie) | simulated |
-| INV-012 | Insufficient evidence never authorizes an irreversible effect | simulated |
-| INV-013 | Idempotent effect intent | simulated |
-| INV-014 | Well-formed state is preserved | simulated |
-| INV-015 | A secret is never released through a public connector without declassification | documented |
-| INV-016 | A connector's own rules can only refuse | simulated |
-| INV-017 | A call for help raises a notice and nothing else | simulated |
-| INV-018 | An accepted plan has no unsafe route (static invariant S1) | simulated |
-| INV-019 | Access, ownership and visibility change only after the full path | simulated |
+| INV-001 | [No effect without authorization (runtime invariant R1)](@/proofs/no-effect-without-authorization.en.md) | simulated |
+| INV-002 | [A missed check-in never yields a death assertion](@/proofs/silence-is-not-death.en.md) | simulated |
+| INV-003 | [Unknown completeness never satisfies verified completeness; unknown pauses](@/proofs/unknown-pauses.en.md) | simulated |
+| INV-004 | [Replay isolation by nonce, cycle and plan digest](@/proofs/a-signature-cannot-be-replayed.en.md) | simulated |
+| INV-005 | [Identity binding of responses, attestations and acknowledgments](@/proofs/everyone-speaks-for-themselves.en.md) | simulated |
+| INV-006 | [An invalid or revoked proof is never accepted](@/proofs/an-invalid-proof-is-refused.en.md) | documented |
+| INV-007 | [Friend attestation is not node agreement](@/proofs/friends-are-not-servers.en.md) | simulated |
+| INV-008 | [An active cycle keeps its pinned plan version](@/proofs/a-cycle-keeps-its-plan.en.md) | documented |
+| INV-009 | [Recipient authorization](@/proofs/only-named-recipients.en.md) | simulated |
+| INV-010 | [Private-delivery authorization never implies public](@/proofs/private-is-never-public.en.md) | documented |
+| INV-011 | [Cancel before the end of the hold wins (inclusive tie)](@/proofs/a-stand-down-wins.en.md) | simulated |
+| INV-012 | [Insufficient evidence never authorizes an irreversible effect](@/proofs/too-little-evidence.en.md) | simulated |
+| INV-013 | [Idempotent effect intent](@/proofs/an-effect-runs-once.en.md) | simulated |
+| INV-014 | [Well-formed state is preserved](@/proofs/the-log-stays-in-order.en.md) | simulated |
+| INV-015 | [A secret is never released through a public connector without declassification](@/proofs/a-secret-stays-in.en.md) | documented |
+| INV-016 | [A connector's own rules can only refuse](@/proofs/connector-rules-only-refuse.en.md) | simulated |
+| INV-017 | [A call for help raises a notice and nothing else](@/proofs/a-call-for-help.en.md) | simulated |
+| INV-018 | [An accepted plan has no unsafe route (static invariant S1)](@/proofs/no-unsafe-route.en.md) | simulated |
+| INV-019 | [Access, ownership and visibility change only after the full path](@/proofs/handover-needs-the-full-path.en.md) | simulated |
 
 **A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
 
