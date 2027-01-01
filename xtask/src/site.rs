@@ -80,7 +80,7 @@ use std::path::Path;
 
 pub const LANGS: [&str; 2] = ["cs", "en"];
 
-pub use checks::{key as check_key, named as named_checks};
+pub use checks::{key as check_key, named as named_checks, place as check_place};
 
 /// Where the verification of this version stands, below the site.
 pub fn verification_page(lang: &str) -> String {

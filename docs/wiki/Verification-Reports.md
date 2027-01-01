@@ -113,7 +113,7 @@ results, because the browser suite tests the built page and is one of the result
    `data-fill` cell. The browser suite walks that site.
 2. The job `report` collects. After a pass, `cargo xtask verify publish` replaces those texts on the two
    pages and writes the data file. A cell with no result and a result with no cell are both refused.
-3. The job compares the digest of every file before and after: only the two pages, the data file and
+3. The job compares the tree with the digest of the one the browser walked, and again after filling: only the two pages, the data file and
    `llms-full.txt` may differ. Then the content policy, the language parity and the page's own browser
    test run on the filled site, and that tree is deployed.
 

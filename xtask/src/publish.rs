@@ -35,8 +35,11 @@ fn word(o: Outcome, cs: bool) -> &'static str {
 fn share(name: &str, m: &Measurement, cs: bool) -> String {
     match m {
         Measurement::Measured { covered, total } => {
-            let tenths = (covered * 1000).checked_div(*total).unwrap_or(0);
             let (of, point) = if cs { ("z", ',') } else { ("of", '.') };
+            // Nothing to cover has no share.
+            let Some(tenths) = (covered * 1000).checked_div(*total) else {
+                return format!("{name} 0 {of} 0");
+            };
             format!(
                 "{name} {covered} {of} {total} ({}{point}{} %)",
                 tenths / 10,
@@ -48,13 +51,17 @@ fn share(name: &str, m: &Measurement, cs: bool) -> String {
     }
 }
 
-/// How many tests a cell names; the rest stays a number, and the report names them all.
+/// How many tests a cell names; the data file names them all.
 const NAMED: usize = 5;
+
+fn listed(r: &ProducerRun, outcome: Outcome) -> Vec<&str> {
+    let all = r.tests.iter().filter(|t| t.outcome == outcome);
+    all.map(|t| t.name.as_str()).collect()
+}
 
 /// The names of the tests that did not simply pass, in brackets, or nothing.
 fn names(r: &ProducerRun, outcome: Outcome) -> String {
-    let all = r.tests.iter().filter(|t| t.outcome == outcome);
-    let all: Vec<&str> = all.map(|t| t.name.as_str()).collect();
+    let all = listed(r, outcome);
     match all.len() {
         0 => String::new(),
         n => {
@@ -97,7 +104,14 @@ fn said(r: &ProducerRun, cs: bool) -> String {
             let open = r.proofs.iter().filter(|p| !p.gaps.is_empty()).count();
             let all = r.proofs.len();
             if cs {
-                format!("přijato {all} vět, {open} z nich má zapsanou mezeru mezi modelem a kódem")
+                let have = if (2..=4).contains(&open) {
+                    "mají"
+                } else {
+                    "má"
+                };
+                format!(
+                    "přijato {all} vět, {open} z nich {have} zapsanou mezeru mezi modelem a kódem"
+                )
             } else {
                 format!("{all} theorems accepted, {open} of them with a recorded gap between the model and the code")
             }
@@ -109,26 +123,35 @@ fn said(r: &ProducerRun, cs: bool) -> String {
 
 /// The outcome of a check a page names: a scenario by its file, a Rust test by its file's suite and
 /// its function. None and more than one are both refused.
-fn outcome(report: &Report, check: &str) -> Result<Outcome, String> {
+fn outcome(root: &Path, report: &Report, check: &str) -> Result<Outcome, String> {
     let tests = report.runs.iter().flat_map(|r| &r.tests);
-    let found: Vec<Outcome> = match check.split_once("::") {
-        None => tests
+    let found: Vec<Outcome> = if check.contains("::") {
+        let (suite, whole, module, name) = crate::site::check_place(check)?;
+        let here = |t: &str| t == suite || (!whole && t.starts_with(&suite));
+        // In the file itself or in a module written inside it, such as `tests`; never in another file's.
+        let file = check.split("::").next().unwrap_or(check);
+        let text = std::fs::read_to_string(root.join(file)).map_err(|e| format!("{file}: {e}"))?;
+        let ours = |full: &str| {
+            let inner = match module.as_str() {
+                "" => Some(full),
+                m => full.strip_prefix(m).and_then(|r| r.strip_prefix("::")),
+            };
+            inner.is_some_and(|i| {
+                let mut parts: Vec<&str> = i.split("::").collect();
+                let last = parts.pop();
+                let inside = |m: &&str| text.contains(&format!("mod {m} {{"));
+                last == Some(name) && parts.iter().all(inside)
+            })
+        };
+        tests
+            .filter(|t| here(&t.suite) && ours(&t.name))
+            .map(|t| t.outcome)
+            .collect()
+    } else {
+        tests
             .filter(|t| t.defined_at.as_ref().is_some_and(|l| l.path == check))
             .map(|t| t.outcome)
-            .collect(),
-        Some((file, name)) => {
-            let parts: Vec<&str> = file.trim_end_matches(".rs").split('/').collect();
-            let suite = match parts.as_slice() {
-                ["crates", package, "tests", test] => format!("{package}::{test}"),
-                ["crates", package, ..] => package.to_string(),
-                _ => return Err(format!("{check}: no suite runs this file")),
-            };
-            let inner = format!("::{name}");
-            tests
-                .filter(|t| t.suite == suite && (t.name == name || t.name.ends_with(&inner)))
-                .map(|t| t.outcome)
-                .collect()
-        }
+            .collect()
     };
     match found.as_slice() {
         [one] => Ok(*one),
@@ -233,7 +256,7 @@ pub fn publish(
     }
     let mut checks = BTreeMap::new();
     for check in crate::site::named_checks(root)? {
-        checks.insert(check.clone(), outcome(report, &check)?);
+        checks.insert(check.clone(), outcome(root, report, &check)?);
     }
     let date = gf_model::time::format_instant(report.execution.ended_ms / 1000);
     let mut files = vec![];
@@ -246,7 +269,8 @@ pub fn publish(
     let producers: Vec<Value> = report
         .runs
         .iter()
-        .map(|r| json!({"id": r.id, "kind": r.kind, "producer": r.producer, "version": r.producer_version, "result": said(r, false)}))
+        .map(|r| json!({"id": r.id, "kind": r.kind, "producer": r.producer, "version": r.producer_version, "result": said(r, false),
+                      "retried": listed(r, Outcome::Flaky), "skipped": listed(r, Outcome::Skipped)}))
         .collect();
     let named: Vec<Value> = checks
         .iter()
@@ -278,14 +302,6 @@ mod tests {
 
     const SHA: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
-    fn suite_of(file: &str) -> String {
-        let p: Vec<&str> = file.trim_end_matches(".rs").split('/').collect();
-        match p.as_slice() {
-            ["crates", package, "tests", test] => format!("{package}::{test}"),
-            other => other[1].to_string(),
-        }
-    }
-
     /// A passed report that holds every check the registries name, as the producers would write it.
     fn report() -> Report {
         let case = |id: &str, suite: &str, name: &str, outcome: &str, at: Option<&str>| {
@@ -296,8 +312,15 @@ mod tests {
         let (mut rust, mut scenarios) = (vec![], vec![]);
         for check in crate::site::named_checks(&root()).unwrap() {
             match check.split_once("::") {
-                Some((file, name)) => {
-                    let (suite, name) = (suite_of(file), format!("tests::{name}"));
+                Some((_, name)) => {
+                    let (suite, whole, module, _) = crate::site::check_place(&check).unwrap();
+                    let suite = if whole { suite } else { format!("{suite}x") };
+                    // An integration test stands in its file, a unit test in its module `tests`.
+                    let inner = if check.contains("/src/") { "tests" } else { "" };
+                    let name = [module.as_str(), inner, name]
+                        .into_iter()
+                        .filter(|p| !p.is_empty());
+                    let name = name.collect::<Vec<_>>().join("::");
                     rust.push(case(
                         &format!("nextest:{suite}::{name}"),
                         &suite,
@@ -406,14 +429,15 @@ mod tests {
         };
         let (cs, en) = (page("cs"), page("en"));
         assert!(!cs.contains(">open<") && !en.contains(">open<"));
-        assert!(en.contains("lines 2 of 3 (66.6 %); functions 0 of 0 (0.0 %); regions 1 of 1 (100.0 %); branches not measured"));
+        assert!(en.contains("lines 2 of 3 (66.6 %); functions 0 of 0; regions 1 of 1 (100.0 %); branches not measured"));
         assert!(cs.contains("řádky 2 z 3 (66,6 %)") && cs.contains("větve neměřeno"));
         assert!(en.contains(
             "1 passed on a retry (flaky), 6 skipped (left 0; left 1; left 2; left 3; left 4; …)"
         ));
         assert!(cs.contains("až na další pokus 1 (flaky), přeskočeno 6 (left 0;"));
         assert!(
-            en.contains("2 theorems accepted, 1 of them") && cs.contains("přijato 2 vět, 1 z nich")
+            en.contains("2 theorems accepted, 1 of them")
+                && cs.contains("přijato 2 vět, 1 z nich má")
         );
         assert!(en.contains("1970-01-01T00:00:01Z") && en.contains(SHA));
         let data: Value =
@@ -490,7 +514,19 @@ mod tests {
         assert!(fill("<span data-fill=\"k", &one)
             .unwrap_err()
             .contains("without an end"));
-        let odd = outcome(&report(), "xtask/src/a.rs::b").unwrap_err();
+        let odd = outcome(&root(), &report(), "xtask/src/a.rs::b").unwrap_err();
         assert!(odd.contains("no suite"), "{odd}");
+        // A test of the same name in another file of the crate is another test.
+        let mut r = report();
+        let mut other = r.runs[0].tests[0].clone();
+        other.suite = "gf-engine".into();
+        other.name = "elsewhere::tests::store_is_append_only".into();
+        r.runs[0].tests.push(other);
+        let one = outcome(
+            &root(),
+            &r,
+            "crates/gf-engine/src/adapters.rs::store_is_append_only",
+        );
+        assert_eq!(one, Ok(Outcome::Passed));
     }
 }

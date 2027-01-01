@@ -80,6 +80,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [tool-outputs.mjs](tool-outputs.mjs) | The output contract of the public tools (I0471), compiled once from the capability registry (ADR 0025): the capabilities of the modules registry/capabilities.toml composes. |
 | [tool-outputs.test.mjs](tool-outputs.test.mjs) | The compiled output checks: the command writes them from the registry it is given, notices a stale file, and refuses two capabilities of one name. |
 | [tools.test.mjs](tools.test.mjs) | The public tools over the built site (rule project.public-data-has-an-api): every tool does what its schemas say on every entry and every scenario, the command line gives the same digests, and no tool can reach further than its record. |
+| [tree-digest.mjs](tree-digest.mjs) | One SHA-256 over a folder: every file's path and bytes, in the order of the paths, without the files named after the folder. |
+| [tree-digest.test.mjs](tree-digest.test.mjs) | The digest that ties the deployed tree to the tested one: any other byte, name or file changes it. |
 | [typography.mjs](typography.mjs) | The site's typography, derived: typography.js (https://github.com/KyleAMathews/typography.js) over registry/typography.json writes site/styles/typography.gen.css. |
 | [typography.test.mjs](typography.test.mjs) | The type scale: a wrong configuration is refused by name, a size typed beside the scale is found, and the command line writes, checks and prints over a tree of its own. |
 | [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |

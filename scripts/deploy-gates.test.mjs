@@ -95,6 +95,10 @@ test('the deploy takes the tree the report published, and no other job uploads o
   assert.match(pages.deploy, /^ {10}artifact_name: \$\{\{ needs\.report\.outputs\.published \}\}$/m);
   const named = 'site-published-${{ github.run_attempt }}';
   assert.ok(pages.report.includes(`      published: ${named}\n`) && pages.report.includes(`          name: ${named}\n`));
+  // No step that checks or fills may be skipped: only what is kept after a failure has a condition.
+  const conditions = [...pages.report.matchAll(/^ {8}if: (.*)$/gm)].map((m) => m[1]);
+  assert.deepEqual(conditions, ['${{ !cancelled() }}', '${{ !cancelled() }}']);
+  assert.match(pages.report, /^ {10}GF_FILLED: '1'$/m);
   const at = (step) => { const i = pages.report.indexOf(step); assert.ok(i > 0, step); return i; };
   const order = ['xtask verify collect', 'xtask verify publish', 'verification.spec.mjs', 'upload-pages-artifact'].map(at);
   assert.deepEqual(order, [...order].sort((a, b) => a - b));

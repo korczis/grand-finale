@@ -38,7 +38,7 @@ align = "start"
 facets = []
 key = "behind"
 kind = "text"
-label = "O co se opírá"
+label = "Co se o ni opírá"
 sortable = true
 
 [[extra.checks.columns]]

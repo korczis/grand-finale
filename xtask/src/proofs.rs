@@ -92,6 +92,15 @@ impl Invariant {
         slug(lang, cs, en)
     }
 
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+
+    #[cfg(test)]
+    pub fn set_rust_tests(&mut self, tests: Vec<String>) {
+        self.rust_tests = tests;
+    }
+
     pub fn rust_tests(&self) -> &[String] {
         &self.rust_tests
     }

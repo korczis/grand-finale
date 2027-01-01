@@ -6,6 +6,7 @@
 //! cells from the report of the same commit once it passed, and changes nothing else. A rule page
 //! links to its check's row and states no outcome itself.
 
+use super::rule_examples::locate;
 use super::{
     crumb_home, list_page, load, route, Ctx, Kind, Page, Registry, TableCell as Cell, LANGS,
 };
@@ -48,6 +49,27 @@ pub fn key(check: &str) -> String {
     path.to_lowercase().chars().map(word).collect()
 }
 
+/// Where cargo-nextest reports a Rust check: the start of its suite's name, whether that is the whole
+/// name, the module its file stands for, and the test. Another layout of files is refused.
+pub fn place(check: &str) -> Result<(String, bool, String, &str), String> {
+    let (file, name) = check.split_once("::").unwrap_or((check, ""));
+    let parts: Vec<&str> = file.trim_end_matches(".rs").split('/').collect();
+    Ok(match parts.as_slice() {
+        ["crates", package, "tests", test] => {
+            (format!("{package}::{test}"), true, String::new(), name)
+        }
+        ["crates", package, "src", "main"] => {
+            (format!("{package}::bin/"), false, String::new(), name)
+        }
+        ["crates", package, "src", "lib"] => (package.to_string(), true, String::new(), name),
+        ["crates", package, "src", module @ .., "mod"]
+        | ["crates", package, "src", module @ ..] => {
+            (package.to_string(), true, module.join("::"), name)
+        }
+        _ => return Err(format!("{check}: no suite is known for this file")),
+    })
+}
+
 /// A check, and the rules and invariants that rest on it, each by its place in its registry.
 type Checks = BTreeMap<String, BTreeSet<(Kind, usize)>>;
 
@@ -66,18 +88,34 @@ fn checks(reg: &Registry, root: &Path) -> Result<Checks, String> {
         }
     }
     for (n, i) in reg.proofs.iter().enumerate() {
-        let tests = i.rust_tests().iter().filter_map(|t| {
-            let declares = format!("fn {t}(");
-            let file = rust.iter().find(|(_, text)| text.contains(&declares))?;
-            Some(format!("{}::{t}", file.0))
-        });
+        let mut named = vec![];
+        for t in i.rust_tests() {
+            // A helper or an ignored test runs in no report, and a name in two files names neither:
+            // both are refused here, in the pull request, not by the report on main.
+            let at: Vec<&String> = rust
+                .iter()
+                .filter(|(_, text)| locate(text, t, true).is_some())
+                .map(|(file, _)| file)
+                .collect();
+            let [file] = at[..] else {
+                let n = at.len();
+                return Err(format!(
+                    "{}: {t} is a running test in {n} files, not in one",
+                    i.id()
+                ));
+            };
+            named.push(format!("{file}::{t}"));
+        }
         let runs = i
             .scenarios()
             .iter()
             .map(|s| format!("fixtures/scenarios/{s}.scenario.json"));
-        for check in tests.chain(runs) {
+        for check in named.into_iter().chain(runs) {
             out.entry(check).or_default().insert((Kind::Proof, n));
         }
+    }
+    for check in out.keys().filter(|c| c.contains("::")) {
+        place(check)?;
     }
     let keys: BTreeSet<String> = out.keys().map(|c| key(c)).collect();
     if keys.len() != out.len() {
@@ -207,6 +245,33 @@ mod tests {
         pages(&mut ctx, &mut all);
         assert!(all.is_empty());
         assert_eq!(ctx.problems, ["two checks a page names share one key"]);
+    }
+
+    #[test]
+    fn a_test_is_placed_by_its_file_and_an_unknown_layout_is_refused() {
+        let at = |c| {
+            place(c).map(|(suite, whole, module, name)| format!("{suite} {whole} {module} {name}"))
+        };
+        assert_eq!(at("crates/a/tests/t.rs::x").unwrap(), "a::t true  x");
+        assert_eq!(at("crates/a/src/main.rs::x").unwrap(), "a::bin/ false  x");
+        assert_eq!(at("crates/a/src/lib.rs::x").unwrap(), "a true  x");
+        assert_eq!(at("crates/a/src/b/mod.rs::x").unwrap(), "a true b x");
+        assert_eq!(at("crates/a/src/b/c.rs::x").unwrap(), "a true b::c x");
+        for odd in ["xtask/src/a.rs::x", "crates/a/tests/d/t.rs::x"] {
+            assert!(at(odd).unwrap_err().contains("no suite is known"));
+        }
+    }
+
+    #[test]
+    fn an_invariant_names_a_test_that_runs() {
+        let mut reg = Registry::load(&root()).unwrap();
+        // A function of the engine, and no test.
+        reg.proofs[0].set_rust_tests(vec!["evaluate".into()]);
+        let said = checks(&reg, &root()).unwrap_err();
+        assert!(
+            said.contains("evaluate is a running test in 0 files"),
+            "{said}"
+        );
     }
 
     #[test]

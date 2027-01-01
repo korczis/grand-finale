@@ -36,6 +36,7 @@ jobs:
     outputs:
       tested: site-tested-${{ github.run_attempt }}
       base_url: ${{ steps.address.outputs.base_url }}
+      tree: ${{ steps.tree.outputs.digest }}
     runs-on: ubuntu-latest
     env:
       CARGO_TERM_COLOR: always
@@ -100,7 +101,7 @@ jobs:
         run: bash scripts/wiki-sync.test.sh
 
       - name: Link-graph, page inventory, language-parity, deploy gate, container, llms-full, CSP and image manifest self-tests
-        run: node --test scripts/images.test.mjs scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/production-current.test.mjs scripts/containers.test.mjs scripts/lists.test.mjs scripts/composition.test.mjs scripts/llms-full.test.mjs scripts/pages-address.test.mjs scripts/relativize.test.mjs scripts/csp.test.mjs
+        run: node --test scripts/images.test.mjs scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/production-current.test.mjs scripts/containers.test.mjs scripts/lists.test.mjs scripts/composition.test.mjs scripts/llms-full.test.mjs scripts/pages-address.test.mjs scripts/relativize.test.mjs scripts/csp.test.mjs scripts/tree-digest.test.mjs
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.address.outputs.base_url }}"
@@ -168,6 +169,10 @@ jobs:
           path: target/verification/raw/
           if-no-files-found: warn
 
+      - name: The digest of the tree the browser walked
+        id: tree
+        run: echo "digest=$(node scripts/tree-digest.mjs site/public)" >> "$GITHUB_OUTPUT"
+
       # The tree the browser just walked. `report` fills the results in and hands it to `deploy`. Its
       # name carries the attempt, so a job run again never meets two artifacts of one name.
       - name: Keep the tested site
@@ -196,6 +201,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       published: site-published-${{ github.run_attempt }}
+      digest: ${{ steps.report.outputs.digest }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -221,7 +227,10 @@ jobs:
           path: target/verification/raw
 
       - name: One report, and only a pass is a pass (cargo xtask verify collect)
-        run: cargo xtask verify collect
+        id: report
+        run: |
+          cargo xtask verify collect
+          echo "digest=$(cat target/verification/digest)" >> "$GITHUB_OUTPUT"
 
       - name: The summary of this run
         if: ${{ !cancelled() }}
@@ -259,25 +268,27 @@ jobs:
       - name: The results, and nothing else, into the tested site
         env:
           SITE: ${{ needs.site.outputs.base_url }}
+          TESTED: ${{ needs.site.outputs.tree }}
         run: |
-          digests() { (cd site/public && find . -type f -print0 | sort -z | xargs -0 sha256sum); }
-          digests > "$RUNNER_TEMP/tested"
+          filled=(overeni/index.html en/verification/index.html verification/report.json llms-full.txt)
+          test "$(node scripts/tree-digest.mjs site/public)" = "$TESTED"
+          rest="$(node scripts/tree-digest.mjs site/public "${filled[@]}")"
           cargo xtask verify publish site/public
           node scripts/llms-full.mjs site/public --site "$SITE"
-          digests > "$RUNNER_TEMP/published"
-          changed="$(diff "$RUNNER_TEMP/tested" "$RUNNER_TEMP/published" | awk '/^[<>]/ { print $3 }' | sort -u | tr '\n' ' ')"
-          echo "changed: $changed"
-          test "$changed" = "./en/verification/index.html ./llms-full.txt ./overeni/index.html ./verification/report.json "
+          test "$(node scripts/tree-digest.mjs site/public "${filled[@]}")" = "$rest"
+          echo "FILLED_TREE=$(node scripts/tree-digest.mjs site/public)" >> "$GITHUB_ENV"
 
       - name: The filled pages pass what the built ones passed
         env:
           SITE: ${{ needs.site.outputs.base_url }}
           GF_BASE: ${{ needs.site.outputs.base_url }}
           GF_COVERAGE_GATE: '0'
+          GF_FILLED: '1'
         run: |
           node scripts/language-parity.mjs site/public --site "$SITE" --policy site/language-parity.json
           node scripts/csp.mjs site/public --check
           npm run test:e2e -- verification.spec.mjs
+          test "$(node scripts/tree-digest.mjs site/public)" = "$FILLED_TREE"
 
       # Kept 14 days (the action keeps it 1): the way back from a bad deploy is to run the deploy job
       # of the last good run again, which needs its artifact (docs/wiki/Testing-and-Reproduction.md).
@@ -306,7 +317,7 @@ jobs:
           artifact_name: ${{ needs.report.outputs.published }}
 
   verify:
-    needs: deploy
+    needs: [report, deploy]
     runs-on: ubuntu-latest
     # A normal check takes 16 to 22 minutes. Without a bound, a production that stopped answering
     # (2026-12-19: assets blocked as mixed content) held the Pages group, and every deploy behind
@@ -347,6 +358,7 @@ jobs:
       - name: Production serves this commit
         env:
           URL: ${{ steps.address.outputs.base_url }}
+          DIGEST: ${{ needs.report.outputs.digest }}
         run: |
           for i in $(seq 1 30); do
             served="$(curl -fsS "${URL}revision.txt?nocache=$(date +%s)" | tr -d '[:space:]' || true)"
@@ -354,8 +366,8 @@ jobs:
             echo "attempt $i: served '${served}', want $GITHUB_SHA"; sleep 10
           done
           [ "$served" = "$GITHUB_SHA" ] || { echo "::error::production does not serve $GITHUB_SHA"; exit 1; }
-          # The published results are of this commit, not the open cells the site was built with.
-          curl -fsS "${URL}verification/report.json?nocache=$(date +%s)" | jq -e --arg c "$GITHUB_SHA" '.state == "passed" and .commit == $c' > /dev/null \
+          # The published results are of this report, not of an earlier attempt and not the open cells.
+          curl -fsS "${URL}verification/report.json?nocache=$(date +%s)" | jq -e --arg c "$GITHUB_SHA" --arg d "$DIGEST" '.state == "passed" and .commit == $c and .digest == $d' > /dev/null \
             || { echo "::error::production does not show the results of $GITHUB_SHA"; exit 1; }
           for p in "" en/ 404.html sitemap.xml robots.txt llms.txt search_index.cs.json search_index.en.json sim/plan.json wasm/gf_wasm.wasm wasm/algoglyph_lab.wasm; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "${URL}${p}")"
