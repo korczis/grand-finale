@@ -36,6 +36,35 @@
   };
   // Events of several kinds at one place: a mark of its own, for it is none of their kinds.
   const SEVERAL = ['--color-heading', 'roundRect'];
+  // How much of its width a shape offers a label of this height; a rectangle offers all of it.
+  const INSIDE = { circle: 0.85, diamond: 0.5 };
+  let pen = null;
+  const measure = (text, font) => {
+    pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = font;
+    return pen.measureText(text).width;
+  };
+  const MINUTE = 60e3;
+  /** A time since the first step, as the run's list writes it: "+10d1h", "+45m", "+0m". */
+  const since = (ms) => {
+    const m = Math.round(ms / MINUTE);
+    const parts = [[Math.floor(m / 1440), 'd'], [Math.floor(m / 60) % 24, 'h'], [m % 60, 'm']].filter(([n]) => n);
+    return `+${parts.map((p) => p.join('')).join('') || '0m'}`;
+  };
+  /** The time between two labels of the axis: the shortest round one at which they stand apart. */
+  const STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 5760, 7200, 10080];
+  const tick = (from, shown, plot, size) => {
+    const fits = (step) => {
+      const apart = (step / shown) * plot;
+      if (apart < 24) return false;
+      for (let v = Math.ceil(from / step) * step; v <= from + shown; v += step) if (size(since(v)) + 8 > apart) return false;
+      return true;
+    };
+    let step = STEPS.map((m) => m * MINUTE).find(fits);
+    // A run of many months: weeks, doubled until they fit.
+    for (step ??= STEPS.at(-1) * 2 * MINUTE; !fits(step);) step *= 2;
+    return step;
+  };
   const FIELDS = { id: 'n', at: 'at', lane: 'node_kind', kind: 'kind', kindLabel: 'kind_label', label: 'label', offset: 'offset', link: 'rule' };
 
   // Back and forward bring the window and the kinds of that address. The player of the page marks
@@ -103,7 +132,11 @@
             this.paint();
           }, 150);
         });
-        new ResizeObserver(() => chart.resize()).observe(this.$refs.canvas);
+        // Another width parts the marks and spaces the axis anew.
+        new ResizeObserver(() => {
+          chart.resize();
+          this.paint();
+        }).observe(this.$refs.canvas);
         this.paint();
         this.state = 'ready';
         this.root.dataset.ready = '';
@@ -130,44 +163,70 @@
       const kinds = [...new Set(this.events.map((e) => e[f.kind]))];
       const labels = Object.fromEntries(this.events.map((e) => [e[f.kind], e[f.kindLabel]]));
       const hidden = this.hidden ?? this.unwanted();
-      // Steps of one lane closer in time than a mark's width at the window shown are one mark, so
-      // no two marks overlap; zooming in parts them again. One pass, in the run's order, over the
-      // kinds the legend shows: a hidden kind never takes a shown step with it.
       const times = this.events.map((e) => Date.parse(e[f.at]));
       const [lo, hi] = [Math.min(...times), Math.max(...times)];
-      const [ws, we] = this.window ?? this.asked();
-      const plot = Math.max(200, (this.chart?.getWidth() ?? 800) - 200);
-      const near = (((hi - lo) * (we - ws)) / 100 / plot) * 26;
-      const groups = [];
-      const open = new Map();
-      this.events.forEach((e, i) => {
-        if (hidden.includes(e[f.kind])) return;
-        const g = open.get(e[f.lane]);
-        if (g && times[i] - g.t <= near) g.list.push(e);
-        else {
-          open.set(e[f.lane], { t: times[i], list: [e] });
-          groups.push(open.get(e[f.lane]).list);
-        }
-      });
+      const span = hi - lo || 1;
       const [start, end] = this.window ?? this.asked();
+      // The real font, not "inherit": the lanes, the legend and the marks are measured with it, and
+      // a name measured too short is cut at the edge.
+      const { fontFamily } = getComputedStyle(this.$refs.canvas);
+      // A mark is as wide as its label needs in its shape.
+      const wide = (m) => {
+        const symbol = m.kind ? mark(m.kind)[1] : SEVERAL[1];
+        return Math.max(22, Math.ceil(measure(this.numbers(m.ids), `700 12px ${fontFamily}`) / (INSIDE[symbol] ?? 1)) + 8);
+      };
+      // Steps of one lane whose marks would touch at the window shown are one mark, so no two marks
+      // overlap; zooming in parts them again. One pass, in the run's order, over the kinds the
+      // legend shows: a hidden kind never takes a shown step with it.
+      const placed = (plot) => {
+        const rows = new Map(lanes.map((lane) => [lane, []]));
+        this.events.forEach((e, i) => {
+          if (hidden.includes(e[f.kind])) return;
+          const row = rows.get(e[f.lane]);
+          const x = ((((times[i] - lo) / span) * 100 - start) / (end - start)) * plot;
+          row.push({ x, value: [times[i] - lo, lanes.indexOf(e[f.lane])], kind: e[f.kind], ids: [e[f.id]], steps: [this.told(e)] });
+          while (row.length > 1) {
+            const [m, next] = row.slice(-2);
+            if (next.x - m.x >= (wide(m) + wide(next)) / 2 + 6) break;
+            row.pop();
+            m.ids.push(...next.ids);
+            m.steps.push(...next.steps);
+            if (m.kind !== next.kind) m.kind = '';
+          }
+        });
+        return [...rows.values()].flat();
+      };
+      // The room between the names and the axis, and after it: what the marks at either end reach
+      // over, the marked step's bigger mark included.
+      const left = 8 + Math.min(200, Math.max(...lanes.map((lane) => measure(this.names(lane), `13px ${fontFamily}`))));
+      const room = (marks, plot) => [(m) => m.x, (m) => plot - m.x].map((from) => Math.ceil(Math.max(16, ...marks
+        .filter((m) => m.x >= 0 && m.x <= plot).map((m) => wide(m) / 2 + 12 - from(m)))));
+      const width = this.chart.getWidth() - left;
+      // A figure in a closed view has no width; it is painted again when it opens.
+      const plot = Math.max(120, width - room(placed(width - 32), width - 32).reduce((x, y) => x + y));
+      const groups = placed(plot);
+      const [before, after] = room(groups, plot);
+      const every = tick((span * start) / 100, (span * (end - start)) / 100, plot, (text) => measure(text, `13px ${fontFamily}`));
+      const round = Array.from({ length: Math.floor(span / every) + 1 }, (_, i) => i * every);
       return {
         animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
         aria: { enabled: false },
-        grid: { left: 8, right: 16, top: 44, bottom: 64, containLabel: true },
-        // The real font, not "inherit": ECharts measures the lanes and the legend with it, and a
-        // name it measures too short is cut at the edge.
-        textStyle: { fontFamily: getComputedStyle(this.$refs.canvas).fontFamily },
+        grid: { left: 8, right: after, top: 44, bottom: 64, containLabel: true },
+        textStyle: { fontFamily },
         tooltip: {
           trigger: 'item', enterable: true, confine: true, backgroundColor: card, borderColor: line, textStyle: { color: ink, fontSize: 14 },
           // The step's rule is a link in the tooltip, so a mark leads to the page that explains it.
           formatter: ({ data }) => `${data.steps.map((x) => `<strong>${escape(x.id)}. ${escape(x.label)}</strong>${
             x.link ? `<br><a class="gf-tl-link" href="${escape(base() + x.link.path)}">${escape(x.link.title)} →</a>` : ''}<br>${escape(x.kindLabel)} · ${escape(x.offset)}`).join('<br>')}`,
         },
-        xAxis: { type: 'time', axisLabel: { color: body, fontSize: 13, hideOverlap: true }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
-        yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: 18, width: 200, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
+        // The time since the first step, in the words of the run's list ("+2d", "+10d1h"): a bare
+        // number would read as the number of a step. The round times are named one by one, because
+        // ECharts counts its own from the edge of a zoomed window.
+        xAxis: { type: 'value', min: 0, max: span, axisTick: { customValues: round }, axisLabel: { color: body, fontSize: 13, customValues: round, formatter: (v) => since(v) }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
+        yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: before, width: 200, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
         dataZoom: [
           { type: 'inside', start, end, zoomOnMouseWheel: 'ctrl', moveOnMouseWheel: false, moveOnMouseMove: true, preventDefaultMouseMove: false },
-          { type: 'slider', start, end, height: 24, bottom: 12, borderColor: line, fillerColor: `color-mix(in srgb, ${token('--color-brand')} 20%, transparent)`, textStyle: { color: body }, dataBackground: { lineStyle: { color: line }, areaStyle: { color: line } } },
+          { type: 'slider', start, end, height: 24, bottom: 12, showDataShadow: false, labelFormatter: (v) => since(v), borderColor: line, fillerColor: `color-mix(in srgb, ${token('--color-brand')} 20%, transparent)`, textStyle: { color: body } },
         ],
         legend: {
           type: 'scroll', top: 0, left: 0, itemGap: 16, itemWidth: 14, itemHeight: 14, textStyle: { color: body, fontSize: 13 },
@@ -184,15 +243,14 @@
           const [color, symbol] = kind ? mark(kind) : SEVERAL;
           return {
             type: 'scatter', name: kind, symbol,
-            data: groups.filter((g) => (g.every((x) => x[f.kind] === g[0][f.kind]) ? g[0][f.kind] : '') === kind).map((g) => {
-              const e = g[0];
-              const ids = g.map((x) => x[f.id]);
+            data: groups.filter((m) => m.kind === kind).map((m) => {
+              const { value, ids, steps } = m;
               const now = ids.includes(this.now);
               return {
-                value: [e[f.at], lanes.indexOf(e[f.lane])], id: e[f.id], ids,
-                steps: g.map((x) => this.told(x)),
-                symbolSize: now ? 30 : 22,
-                itemStyle: { color: card, borderColor: token(color), borderWidth: now ? 4 : 2, shadowBlur: now ? 12 : 0, shadowColor: token(color) },
+                value, id: ids[0], ids, steps,
+                symbolSize: [wide(m) + (now ? 4 : 0), now ? 26 : 22],
+                // Opaque: through a mark less than that its own glow shows, and the number loses contrast.
+                itemStyle: { opacity: 1, color: card, borderColor: token(color), borderWidth: now ? 3 : 2, shadowBlur: now ? 12 : 0, shadowColor: token(color) },
               };
             }),
             label: { show: true, formatter: ({ data }) => this.numbers(data.ids), color: ink, fontSize: 12, fontWeight: 700 },

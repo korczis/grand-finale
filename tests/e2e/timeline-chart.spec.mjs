@@ -83,7 +83,7 @@ test('chained with the player both ways: a step marks the chart, a mark moves th
   await expect.poll(() => tl(page, (el) => el.__gfTimeline.now)).toBe(free);
   // The marked step stands out: a bigger mark with a thicker border.
   const sizes = await tl(page, (el) => Object.fromEntries(el.__gfTimeline.chart.getOption().series.flatMap((x) => x.data).map((d) => [d.id, d.symbolSize])));
-  expect(sizes[free]).toBeGreaterThan(sizes[1]);
+  expect(sizes[free][1]).toBeGreaterThan(sizes[1][1]);
 });
 
 test('zoomed by its buttons, the window kept in the address and opened from it', async ({ page }) => {
@@ -314,7 +314,7 @@ for (const [font, url] of [['own', HOW[0]], ['own', HOW[1]], ['wide', HOW[0]], [
         const box = el.querySelector('[data-tl-canvas]').getBoundingClientRect();
         // The edge of the leftmost mark: its centre less half its size.
         const edge = box.left + Math.min(...o.series.flatMap((x, seriesIndex) => x.data
-          .map((d) => c.convertToPixel({ seriesIndex }, d.value)[0] - d.symbolSize / 2)));
+          .map((d) => c.convertToPixel({ seriesIndex }, d.value)[0] - d.symbolSize[0] / 2)));
         const at = [...el.querySelectorAll('[data-tl-canvas] svg text')].filter((x) => o.yAxis[0].data.includes(x.textContent))
           .map((x) => [x.textContent, x.getBoundingClientRect()]);
         return {
@@ -329,6 +329,92 @@ for (const [font, url] of [['own', HOW[0]], ['own', HOW[1]], ['wide', HOW[0]], [
     });
   }
 }
+
+/** What the chart draws, read from its SVG: each mark with its label, and the labels of the axis. */
+const drawing = (page) => tl(page, (el) => {
+  const c = el.__gfTimeline.chart;
+  c.getZr().flush(); // what was just painted, not the frame before
+  const canvas = el.querySelector('[data-tl-canvas]');
+  const box = (x) => { const r = x.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; };
+  const texts = [...canvas.querySelectorAll('svg text')].map((t) => ({ said: t.textContent, ...box(t) }));
+  const paths = [...canvas.querySelectorAll('svg path')].map((p) => ({ p, ...box(p) })).filter((p) => p.right - p.left >= 20 && p.bottom - p.top >= 20 && p.bottom - p.top < 40);
+  const marks = c.getOption().series.flatMap((s) => s.data).map((d) => {
+    const label = el.__gfTimeline.numbers(d.ids);
+    const at = texts.filter((t) => t.said === label);
+    // The mark is the shape whose middle is the label's.
+    const found = at.flatMap((t) => paths.filter((p) => Math.abs(p.x - t.x) < 2 && Math.abs(p.y - t.y) < 3).map((m) => ({ t, m })))[0];
+    if (!found) return { label };
+    const { t, m } = found;
+    // The label's middle line from end to end, inside the shape as it is drawn.
+    const into = m.p.getScreenCTM().inverse();
+    const inside = [t.left, t.right].every((x) => m.p.isPointInFill(new DOMPoint(x, t.y).matrixTransform(into)));
+    return { label, text: t, solid: Number(getComputedStyle(m.p).fillOpacity) === 1 && Number(getComputedStyle(m.p).opacity) === 1, mark: { left: m.left, right: m.right, top: m.top, bottom: m.bottom }, inside };
+  });
+  const DAY = 864e5;
+  const ms = (s) => [['d', DAY], ['h', DAY / 24], ['m', DAY / 1440]].reduce((n, [u, k]) => n + Number(s.match(new RegExp(`(\\d+)${u}`))?.[1] ?? 0) * k, 0);
+  // The labels of the axis stand in the strip under the last lane and above the slider.
+  const r = canvas.getBoundingClientRect();
+  const axis = texts.filter((t) => t.said && t.y > r.bottom - 84 && t.y < r.bottom - 40)
+    .map((t) => ({ ...t, off: Math.abs(t.x - r.left - c.convertToPixel({ xAxisIndex: 0 }, ms(t.said))) }));
+  return { canvas: box(canvas), marks, axis };
+});
+const SINCE = /^\+(\d+d)?(\d+h)?(\d+m)?$/;
+const readable = (axis) => {
+  expect(axis.length, 'labels of the axis').toBeGreaterThanOrEqual(3);
+  expect(axis.filter((t) => !SINCE.test(t.said)).map((t) => t.said), 'labels that are not a time since the start').toEqual([]);
+  expect(axis.filter((t) => t.off > 2).map((t) => t.said), 'labels away from their time').toEqual([]);
+  const sorted = axis.toSorted((a, b) => a.left - b.left);
+  expect(sorted.slice(1).filter((t, i) => t.left < sorted[i].right + 4).map((t) => t.said), 'labels that touch').toEqual([]);
+};
+
+for (const [font, url] of [['own', HOW[0]], ['own', HOW[1]], ['wide', HOW[0]], ['wide', HOW[1]]]) {
+  for (const width of [390, 1280]) {
+    test(`a mark holds its whole label and touches no other, and the axis says the time since the start at ${width} px, ${font} font: ${url}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(BASE + url);
+      if (font === 'wide') await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
+      await page.locator('[data-how-timeline]').scrollIntoViewIfNeeded();
+      await ready(page);
+      const look = async () => {
+        const { canvas, marks, axis } = await drawing(page);
+        expect(marks.some((m) => m.label.length > 2), 'a mark of several steps').toBe(true);
+        expect(marks.filter((m) => !m.mark).map((m) => m.label), 'labels without a mark').toEqual([]);
+        expect(marks.filter((m) => m.text.left < m.mark.left + 2 || m.text.right > m.mark.right - 2 || !m.inside).map((m) => m.label), 'labels over the border of their mark').toEqual([]);
+        expect(marks.filter((m) => !m.solid).map((m) => m.label), 'marks one sees through').toEqual([]);
+        expect(marks.filter((m) => m.mark.left < canvas.left || m.mark.right > canvas.right).map((m) => m.label), 'marks cut at the edge').toEqual([]);
+        const touch = marks.flatMap((a, i) => marks.slice(i + 1).filter((b) => a.mark.left < b.mark.right && b.mark.left < a.mark.right
+          && a.mark.top < b.mark.bottom && b.mark.top < a.mark.bottom).map((b) => `${a.label} and ${b.label}`));
+        expect(touch, 'marks over each other').toEqual([]);
+        readable(axis);
+      };
+      await look();
+      // The marked step has a bigger mark; the last one stands at the edge.
+      await tl(page, (el) => void el.__gfTimeline.mark(el.__gfTimeline.events.at(-1).n));
+      await look();
+    });
+  }
+}
+
+test('the axis says hours and minutes of a short run, days of a long one, and the time in a zoomed window', async ({ page }) => {
+  await timeline(page, ARCHIVE.en);
+  const e = (n, hours) => ({ n, at: new Date(Date.UTC(2027, 0, 1) + hours * 3600e3).toISOString(), node_kind: 'lane', kind: 'accepted', kind_label: 'A', label: `step ${n}`, offset: '' });
+  const said = async (hours) => {
+    await tl(page, (el, list) => void el.__gfTimeline.show(list), [e(1, 0), e(2, hours)]);
+    const { axis } = await drawing(page);
+    readable(axis);
+    return axis.map((t) => t.said);
+  };
+  expect((await said(1)).some((t) => /^\+\d+m$/.test(t))).toBe(true);
+  expect((await said(30)).some((t) => /h/.test(t))).toBe(true);
+  expect((await said(24 * 2000)).every((t) => /^\+(0m|\d+d)$/.test(t))).toBe(true);
+  await said(24 * 11);
+  await tl(page, (el) => void el.__gfTimeline.zoom(0.3));
+  const { axis } = await drawing(page);
+  readable(axis);
+  expect(axis.map((t) => t.said)).not.toContain('+0m');
+  // The slider says the same while it is dragged.
+  expect(await tl(page, (el) => el.__gfTimeline.chart.getOption().dataZoom[1].labelFormatter(90 * 60e3))).toBe('+1h30m');
+});
 
 test('the chart follows and moves only the player of its own run', async ({ page }) => {
   const other = 'channel-outage';

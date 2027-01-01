@@ -37,6 +37,9 @@ player beside it. The same picture was copied into the how page and the academy.
    diamond); the step number stands on its mark; the tooltip says each step's label, kind and
    offset as text. Steps too close to part are one mark; when they are of several kinds the mark has
    a colour and shape of its own, and the legend hides a kind before the steps are grouped.
+   A mark is as wide as its label, and no mark touches another, a lane's name or the edge. The axis
+   says the time since the first step in the words of the run's list ("+2d", "+10d1h"), never a bare
+   number, which would read as a step.
 4. **Theme.** Colours are read from the Flowbite tokens at paint time and painted again when the
    `html` class changes; reduced motion draws without animation.
 5. **Controlled.** Zoom in, zoom out, whole run and full screen buttons (44 px), Ctrl/Cmd + wheel
