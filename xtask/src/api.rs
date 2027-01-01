@@ -951,7 +951,10 @@ fn openapi(reg: &Registry, kinds: &[EntryKind], docs: &BTreeMap<String, Value>) 
         json!({"200": {"description": text, "content": {"application/json":
             {"schema": {"$ref": format!("./schemas/{schema}.json")}}}}})
     };
-    let get = |id: String, summary: &str, responses: Value| json!({"get": {"operationId": id, "summary": summary, "responses": responses}});
+    // Every operation stands under the kind it reads, or under the files about the API itself.
+    const ABOUT: &str = "About the API";
+    let under = |tag: &str, id: String, summary: &str, responses: Value| json!({"get": {"operationId": id, "summary": summary, "tags": [tag], "responses": responses}});
+    let get = |id: String, summary: &str, responses: Value| under(ABOUT, id, summary, responses);
     let lang = json!({"name": "lang", "in": "path", "required": true,
                       "description": "The language of the texts.", "schema": {"enum": LANGS}});
     let with = |mut p: Value, params: Vec<Value>| {
@@ -1025,7 +1028,8 @@ fn openapi(reg: &Registry, kinds: &[EntryKind], docs: &BTreeMap<String, Value>) 
         paths.insert(
             format!("/{{lang}}/{}/index.json", k.id),
             with(
-                get(
+                under(
+                    &k.en.name,
                     format!("list_{op}"),
                     &k.en.text,
                     reply("index", "The list."),
@@ -1036,15 +1040,19 @@ fn openapi(reg: &Registry, kinds: &[EntryKind], docs: &BTreeMap<String, Value>) 
         paths.insert(
             format!("/{{lang}}/{}/{{id}}.json", k.id),
             with(
-                get(format!("get_{op}"), &k.en.name, reply(&k.id, "The entry.")),
+                under(&k.en.name, format!("get_{op}"), &k.en.name, reply(&k.id, "The entry.")),
                 vec![lang.clone(), json!({"name": "id", "in": "path", "required": true,
                                           "description": "The entry's id.", "schema": {"enum": ids}})],
             ),
         );
     }
+    let about = json!({"name": ABOUT, "description": "What it holds, its schemas and its tools."});
+    let of_kind = |k: &EntryKind| json!({"name": k.en.name, "description": k.en.text});
+    let tags: Vec<Value> = kinds.iter().map(of_kind).chain([about]).collect();
     let page = &reg.tools.page.en;
     json!({
         "openapi": "3.1.1",
+        "tags": tags,
         "info": {"title": format!("{SITE_NAME} API"), "version": env!("CARGO_PKG_VERSION"),
                  "summary": page.title, "description": format!("{} {}", page.description, page.limit),
                  "license": {"name": "MIT", "identifier": "MIT"}},

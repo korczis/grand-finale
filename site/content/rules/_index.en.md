@@ -62,8 +62,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 
 [[extra.items.detail.facts.items]]
 code = "no_release_without_the_full_path"
-text = "crates/gf-engine/tests/semantics.rs:2279"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2279"
+text = "crates/gf-engine/tests/semantics.rs:2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -104,31 +104,31 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "timely-confirmation"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/silence-is-not-death/"
 text = "INV-002 · A missed check-in never yields a death assertion"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-signature-cannot-be-replayed/"
 text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/everyone-speaks-for-themselves/"
 text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "documented"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-invalid-proof-is-refused/"
 text = "INV-006 · An invalid or revoked proof is never accepted"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -204,13 +204,13 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/silence-is-not-death/"
 text = "INV-002 · A missed check-in never yields a death assertion"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/too-little-evidence/"
 text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
 
 [[extra.items]]
@@ -298,25 +298,25 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-signature-cannot-be-replayed/"
 text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/everyone-speaks-for-themselves/"
 text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "documented"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-invalid-proof-is-refused/"
 text = "INV-006 · An invalid or revoked proof is never accepted"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -474,67 +474,67 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/no-effect-without-authorization/"
 text = "INV-001 · No effect without authorization (runtime invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/silence-is-not-death/"
 text = "INV-002 · A missed check-in never yields a death assertion"
 
 [[extra.items.detail.facts.items]]
 code = "channel-outage"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/unknown-pauses/"
 text = "INV-003 · Unknown completeness never satisfies verified completeness; unknown pauses"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-signature-cannot-be-replayed/"
 text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/everyone-speaks-for-themselves/"
 text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "documented"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-invalid-proof-is-refused/"
 text = "INV-006 · An invalid or revoked proof is never accepted"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/friends-are-not-servers/"
 text = "INV-007 · Friend attestation is not node agreement"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-stand-down-wins/"
 text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity, channel-outage"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/too-little-evidence/"
 text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-effect-runs-once/"
 text = "INV-013 · Idempotent effect intent"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -663,31 +663,31 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/no-effect-without-authorization/"
 text = "INV-001 · No effect without authorization (runtime invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/friends-are-not-servers/"
 text = "INV-007 · Friend attestation is not node agreement"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-stand-down-wins/"
 text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-effect-runs-once/"
 text = "INV-013 · Idempotent effect intent"
 
 [[extra.items.detail.facts.items]]
 code = "early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -807,61 +807,61 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/no-effect-without-authorization/"
 text = "INV-001 · No effect without authorization (runtime invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/silence-is-not-death/"
 text = "INV-002 · A missed check-in never yields a death assertion"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-signature-cannot-be-replayed/"
 text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/everyone-speaks-for-themselves/"
 text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "documented"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-invalid-proof-is-refused/"
 text = "INV-006 · An invalid or revoked proof is never accepted"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/friends-are-not-servers/"
 text = "INV-007 · Friend attestation is not node agreement"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-stand-down-wins/"
 text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/too-little-evidence/"
 text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-effect-runs-once/"
 text = "INV-013 · Idempotent effect intent"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -980,31 +980,31 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/no-effect-without-authorization/"
 text = "INV-001 · No effect without authorization (runtime invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/friends-are-not-servers/"
 text = "INV-007 · Friend attestation is not node agreement"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-stand-down-wins/"
 text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-effect-runs-once/"
 text = "INV-013 · Idempotent effect intent"
 
 [[extra.items.detail.facts.items]]
 code = "early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -1056,8 +1056,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 
 [[extra.items.detail.facts.items]]
 code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
-text = "crates/gf-engine/tests/semantics.rs:1758"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1758"
+text = "crates/gf-engine/tests/semantics.rs:1800"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1098,13 +1098,13 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-stand-down-wins/"
 text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
 
 [[extra.items.detail.facts.items]]
 code = "early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]
@@ -1190,13 +1190,13 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/no-effect-without-authorization/"
 text = "INV-001 · No effect without authorization (runtime invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-effect-runs-once/"
 text = "INV-013 · Idempotent effect intent"
 
 [[extra.items]]
@@ -1236,8 +1236,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 
 [[extra.items.detail.facts.items]]
 code = "policies_only_propose_and_the_host_enforces_bounds"
-text = "crates/gf-engine/tests/semantics.rs:1456"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1456"
+text = "crates/gf-engine/tests/semantics.rs:1498"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1498"
 
 [[extra.items.detail.facts]]
 id = "adr"
@@ -1318,61 +1318,61 @@ source = "formal/invariants.toml"
 [[extra.items.detail.facts.items]]
 code = "partition-recovery, no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/no-effect-without-authorization/"
 text = "INV-001 · No effect without authorization (runtime invariant R1)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/silence-is-not-death/"
 text = "INV-002 · A missed check-in never yields a death assertion"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-signature-cannot-be-replayed/"
 text = "INV-004 · Replay isolation by nonce, cycle and plan digest"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/everyone-speaks-for-themselves/"
 text = "INV-005 · Identity binding of responses, attestations and acknowledgments"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed"
 note = "documented"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-invalid-proof-is-refused/"
 text = "INV-006 · An invalid or revoked proof is never accepted"
 
 [[extra.items.detail.facts.items]]
 code = "no-agreement"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/friends-are-not-servers/"
 text = "INV-007 · Friend attestation is not node agreement"
 
 [[extra.items.detail.facts.items]]
 code = "cancel-during-hold, late-confirmation"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/a-stand-down-wins/"
 text = "INV-011 · Cancel before the end of the hold wins (inclusive tie)"
 
 [[extra.items.detail.facts.items]]
 code = "automated-activity"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/too-little-evidence/"
 text = "INV-012 · Insufficient evidence never authorizes an irreversible effect"
 
 [[extra.items.detail.facts.items]]
 code = "partition-recovery"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/an-effect-runs-once/"
 text = "INV-013 · Idempotent effect intent"
 
 [[extra.items.detail.facts.items]]
 code = "forged-and-replayed, early-stand-down"
 note = "simulated"
-path = "en/about/paper/#proofs"
+path = "en/proofs/the-log-stays-in-order/"
 text = "INV-014 · Well-formed state is preserved"
 
 [[extra.items]]

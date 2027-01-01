@@ -920,7 +920,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 54"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts]]
@@ -1676,6 +1676,30 @@ description = "After verified silence the plan asks your friends for a signed at
 id = "attestation-received"
 path = "en/activity/attestation-received/"
 title = "A friend's attestation: did they reach you or not?"
+
+[[extra.proofs]]
+description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+id = "inv-002"
+path = "en/proofs/silence-is-not-death/"
+status = "simulated"
+status_label = "simulated"
+title = "A missed check-in never means death"
+
+[[extra.proofs]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+id = "inv-005"
+path = "en/proofs/everyone-speaks-for-themselves/"
+status = "simulated"
+status_label = "simulated"
+title = "Everyone speaks only for themselves"
+
+[[extra.proofs]]
+description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+id = "inv-006"
+path = "en/proofs/an-invalid-proof-is-refused/"
+status = "documented"
+status_label = "documented"
+title = "An invalid or revoked proof is refused"
 
 [[extra.questions]]
 path = "en/faq/#friends"

@@ -920,7 +920,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 54"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts]]
@@ -1676,6 +1676,30 @@ description = "Po ověřeném mlčení plán požádá tvé přátele o podepsan
 id = "attestation-received"
 path = "udalosti/svedectvi-pritele/"
 title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
+
+[[extra.proofs]]
+description = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."
+id = "inv-002"
+path = "dukazy/ticho-neni-smrt/"
+status = "simulated"
+status_label = "simulováno"
+title = "Zmeškané potvrzení nikdy neznamená smrt"
+
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
+
+[[extra.proofs]]
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+id = "inv-006"
+path = "dukazy/neplatny-dukaz-neprojde/"
+status = "documented"
+status_label = "popsáno"
+title = "Neplatný ani odvolaný důkaz neprojde"
 
 [[extra.questions]]
 path = "otazky/#friends"

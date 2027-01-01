@@ -411,8 +411,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");'
-text = "crates/gf-engine/tests/semantics.rs:1621"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1621"
+text = "crates/gf-engine/tests/semantics.rs:1663"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1663"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -469,8 +469,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'const RULE: &str = "cancel.cycle_not_open";'
-text = "crates/gf-engine/tests/semantics.rs:1594"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1594"
+text = "crates/gf-engine/tests/semantics.rs:1636"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1636"
 
 [[extra.detail.engine]]
 id = "cancel.after_effect"
@@ -500,8 +500,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&r.trace).contains(&"cancel.after_effect"));'
-text = "crates/gf-engine/tests/semantics.rs:1555"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1555"
+text = "crates/gf-engine/tests/semantics.rs:1597"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1597"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -564,6 +564,11 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 code = '!rs.contains(&"evidence.accepted.late_confirmation"),'
 text = "crates/gf-engine/tests/semantics.rs:1395"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1395"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'rs.contains(&"evidence.accepted.late_confirmation"),'
+text = "crates/gf-engine/tests/semantics.rs:1438"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1438"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -697,8 +702,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
-text = "crates/gf-engine/tests/semantics.rs:1758"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1758"
+text = "crates/gf-engine/tests/semantics.rs:1800"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -731,7 +736,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 54"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -755,19 +760,24 @@ text = "crates/gf-engine/tests/semantics.rs:1395"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1395"
 
 [[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/tests/semantics.rs:1438"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1438"
+
+[[extra.detail.evidence.tests.facts.items]]
 code = "cancel.after_effect"
-text = "crates/gf-engine/tests/semantics.rs:1555"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1555"
+text = "crates/gf-engine/tests/semantics.rs:1597"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1597"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.cycle_not_open"
-text = "crates/gf-engine/tests/semantics.rs:1594"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1594"
+text = "crates/gf-engine/tests/semantics.rs:1636"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1636"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "cancel.stand_down"
-text = "crates/gf-engine/tests/semantics.rs:1621"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1621"
+text = "crates/gf-engine/tests/semantics.rs:1663"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1663"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1257,10 +1267,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L512"
 
 [extra.enforced.test]
-line = 1758
+line = 1800
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1758"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1800"
 
 [[extra.examples]]
 changes = []
@@ -1434,6 +1444,22 @@ description = "Your signed stand-down, or a valid late reply, stops the cycle at
 id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
+
+[[extra.proofs]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+id = "inv-001"
+path = "en/proofs/no-effect-without-authorization/"
+status = "simulated"
+status_label = "simulated"
+title = "Nothing happens without authorization"
+
+[[extra.proofs]]
+description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+id = "inv-011"
+path = "en/proofs/a-stand-down-wins/"
+status = "simulated"
+status_label = "simulated"
+title = "A stand-down within the hold always wins"
 
 [[extra.questions]]
 path = "en/faq/#late"

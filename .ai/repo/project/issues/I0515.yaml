@@ -1,0 +1,34 @@
+id: I0515
+milestone: M022
+title: "The API, the documentation and the proofs are one click from every page"
+slug: quorum-reference-surfaces
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The top bar leads to the API, the documentation and the proofs in both languages, the API page opens Swagger UI over the site's own OpenAPI file, and every invariant of formal/invariants.toml has a page that states what is proven in the model, what the code's tests exercise and what is missing."
+why: "The owner on 2026-12-30, verbatim: 'do horniho menu pridej odkaz na embedee swqgger ui with derived surfaces ve stejnym sryle, dstejn tak tam pridej link na docs, benches, prfoofs'. The benchmarks have no page of measured results yet, so their link comes with that page."
+scope:
+  - "formal/invariants.toml"
+  - "registry/"
+  - "site/"
+  - "scripts/site-build.mjs"
+  - "package.json"
+  - "package-lock.json"
+  - "tests/e2e/"
+  - "xtask/src/"
+  - "docs/"
+depends_on: [I0514]
+acceptance_criteria:
+  - "The links come from registry/navigation.toml and are whole and reachable in both languages at 390, 480, 768, 1024 and 1280 px, on both sides of every breakpoint and at 200 % zoom"
+  - "Nothing of Swagger UI is fetched before the reader's click; after it the bytes stay in their budget, only GET is offered, no other origin is asked and the content policy is unchanged"
+  - "cargo xtask gen --check refuses an invariant without its page, and proven and exercised are two separate facts on each page, with the recorded gap beside them"
+  - "The checks of Swagger UI run before the deploy and stop it"
+  - "A person went through Swagger UI with a screen reader"
+validation:
+  - "cargo test -p xtask --locked"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the pages run on the merge, with the production check passed"
+created_at: 2026-12-30
+updated_at: 2026-12-30T21:03:03Z

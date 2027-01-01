@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 93
+count = 95
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -632,6 +632,20 @@ title = "Recovery codes and backup keys for the people close to you"
 description = "Documented. Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+path = "en/proofs/no-effect-without-authorization/"
+title = "Nothing happens without authorization"
+
+[[extra.groups.items]]
+description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+path = "en/proofs/a-stand-down-wins/"
+title = "A stand-down within the hold always wins"
 
 [[extra.groups]]
 at = "en/people/"

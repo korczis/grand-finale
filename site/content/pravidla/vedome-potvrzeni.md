@@ -460,8 +460,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
-text = "crates/gf-engine/tests/semantics.rs:2299"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2299"
+text = "crates/gf-engine/tests/semantics.rs:2341"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -537,8 +537,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
-text = "crates/gf-engine/tests/semantics.rs:2298"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2298"
+text = "crates/gf-engine/tests/semantics.rs:2340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -649,8 +649,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
-text = "crates/gf-engine/tests/semantics.rs:2279"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2279"
+text = "crates/gf-engine/tests/semantics.rs:2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -671,7 +671,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 54"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -691,13 +691,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:2298"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2298"
+text = "crates/gf-engine/tests/semantics.rs:2340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:2299"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2299"
+text = "crates/gf-engine/tests/semantics.rs:2341"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1194,10 +1194,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
 
 [extra.enforced.test]
-line = 2279
+line = 2321
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2279"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.examples]]
 changes = []
@@ -1370,6 +1370,14 @@ description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapí�
 id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
 
 [[extra.questions]]
 path = "otazky/#activity"

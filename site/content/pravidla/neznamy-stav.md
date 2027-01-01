@@ -820,8 +820,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
-text = "crates/gf-engine/tests/semantics.rs:2293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2293"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -957,8 +957,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
-text = "crates/gf-engine/tests/semantics.rs:2290"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2290"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1224,7 +1224,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 54"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -1274,13 +1274,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:2290"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2290"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/tests/semantics.rs:2293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2293"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1994,6 +1994,22 @@ description = "Na konci okna plán rozhodne jen podle toho, co do té doby přij
 id = "window-closed"
 path = "udalosti/okno-skoncilo/"
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[[extra.proofs]]
+description = "Ticho se počítá jen na kanálu, o kterém je doložené, že celou dobu fungoval. Jinak se plán zastaví."
+id = "inv-003"
+path = "dukazy/neznamy-stav-pozastavi/"
+status = "simulated"
+status_label = "simulováno"
+title = "Co nejde ověřit, to plán pozastaví"
+
+[[extra.proofs]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+id = "inv-012"
+path = "dukazy/malo-dukazu-nestaci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Málo důkazů nikdy nestačí"
 
 [[extra.questions]]
 path = "otazky/#death"

@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 126
+count = 132
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -779,6 +779,40 @@ title = "Ticho není důkaz: návrh a ověření Grand Finale"
 description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
 path = "o-projektu/autor/"
 title = "Autor"
+
+[[extra.groups]]
+at = "dukazy/"
+title = "Důkazy"
+
+[[extra.groups.items]]
+description = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."
+path = "dukazy/ticho-neni-smrt/"
+title = "Zmeškané potvrzení nikdy neznamená smrt"
+
+[[extra.groups.items]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+path = "dukazy/kazdy-mluvi-za-sebe/"
+title = "Každý mluví jen za sebe"
+
+[[extra.groups.items]]
+description = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+path = "dukazy/neplatny-dukaz-neprojde/"
+title = "Neplatný ani odvolaný důkaz neprojde"
+
+[[extra.groups.items]]
+description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+path = "dukazy/pratele-nejsou-servery/"
+title = "Přátelé nenahradí servery a servery přátele"
+
+[[extra.groups.items]]
+description = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+path = "dukazy/malo-dukazu-nestaci/"
+title = "Málo důkazů nikdy nestačí"
+
+[[extra.groups.items]]
+description = "Tvrzení o bezpečnosti plánu, u každého zvlášť: co je dokázané v modelu, co prověřují testy a simulace a co zatím chybí."
+path = "dukazy/"
+title = "Důkazy"
 
 [[extra.groups]]
 at = "lide/"

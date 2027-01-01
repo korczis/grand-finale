@@ -169,7 +169,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 54"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -558,6 +558,22 @@ description = "Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. 
 id = "cycle-opened"
 path = "udalosti/novy-cyklus/"
 title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
+
+[[extra.proofs]]
+description = "Nepodepsaná změna plánu nevyvolá nic. Pro novou podepsanou verzi ale důkaz úplný není."
+id = "inv-008"
+path = "dukazy/cyklus-drzi-svuj-plan/"
+status = "documented"
+status_label = "popsáno"
+title = "Cyklus se drží plánu, se kterým začal"
+
+[[extra.proofs]]
+description = "Předání i oznámení míří na příjemce z podepsaného plánu, výzva na majitele a prosba na zapsané přátele."
+id = "inv-009"
+path = "dukazy/jen-zapsani-prijemci/"
+status = "simulated"
+status_label = "simulováno"
+title = "Dostane to jen ten, koho plán jmenuje"
 
 [[extra.questions]]
 path = "otazky/#operator"

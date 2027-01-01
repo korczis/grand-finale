@@ -460,8 +460,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
-text = "crates/gf-engine/tests/semantics.rs:2299"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2299"
+text = "crates/gf-engine/tests/semantics.rs:2341"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -537,8 +537,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
-text = "crates/gf-engine/tests/semantics.rs:2298"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2298"
+text = "crates/gf-engine/tests/semantics.rs:2340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -649,8 +649,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
-text = "crates/gf-engine/tests/semantics.rs:2279"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2279"
+text = "crates/gf-engine/tests/semantics.rs:2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -671,7 +671,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 54"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -691,13 +691,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:2298"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2298"
+text = "crates/gf-engine/tests/semantics.rs:2340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:2299"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2299"
+text = "crates/gf-engine/tests/semantics.rs:2341"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1190,10 +1190,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
 
 [extra.enforced.test]
-line = 2279
+line = 2321
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2279"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.examples]]
 changes = []
@@ -1366,6 +1366,14 @@ description = "Being online, reading mail or pushing a commit is recorded, but t
 id = "activity-ignored"
 path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
+
+[[extra.proofs]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+id = "inv-005"
+path = "en/proofs/everyone-speaks-for-themselves/"
+status = "simulated"
+status_label = "simulated"
+title = "Everyone speaks only for themselves"
 
 [[extra.questions]]
 path = "en/faq/#activity"

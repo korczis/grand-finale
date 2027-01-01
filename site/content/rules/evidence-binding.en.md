@@ -281,13 +281,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);'
-text = "crates/gf-engine/tests/semantics.rs:1679"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1679"
+text = "crates/gf-engine/tests/semantics.rs:1721"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1721"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.wrong_cycle"] => of_cycle == 1,'
-text = "crates/gf-engine/tests/semantics.rs:1850"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1850"
+text = "crates/gf-engine/tests/semantics.rs:1892"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1892"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -328,8 +328,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '["evidence.rejected.signature_mismatch"] => true,'
-text = "crates/gf-engine/tests/semantics.rs:1848"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1848"
+text = "crates/gf-engine/tests/semantics.rs:1890"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1890"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -419,8 +419,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(rules(&t).contains(&"evidence.duplicate"));'
-text = "crates/gf-engine/tests/semantics.rs:1585"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1585"
+text = "crates/gf-engine/tests/semantics.rs:1627"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1627"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -534,7 +534,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 54"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -544,23 +544,23 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.duplicate"
-text = "crates/gf-engine/tests/semantics.rs:1585"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1585"
+text = "crates/gf-engine/tests/semantics.rs:1627"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1627"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1679"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1679"
+text = "crates/gf-engine/tests/semantics.rs:1721"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1721"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.signature_mismatch"
-text = "crates/gf-engine/tests/semantics.rs:1848"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1848"
+text = "crates/gf-engine/tests/semantics.rs:1890"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1890"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.rejected.wrong_cycle"
-text = "crates/gf-engine/tests/semantics.rs:1850"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1850"
+text = "crates/gf-engine/tests/semantics.rs:1892"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1892"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1297,6 +1297,30 @@ description = "An answer for another cycle, someone else's signature, a damaged 
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.proofs]]
+description = "A reply, a stand-down and an acknowledgment count only for the plan and cycle they were made for. They cannot be reused."
+id = "inv-004"
+path = "en/proofs/a-signature-cannot-be-replayed/"
+status = "simulated"
+status_label = "simulated"
+title = "A signature from another cycle or plan is refused"
+
+[[extra.proofs]]
+description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+id = "inv-006"
+path = "en/proofs/an-invalid-proof-is-refused/"
+status = "documented"
+status_label = "documented"
+title = "An invalid or revoked proof is refused"
+
+[[extra.proofs]]
+description = "Every accepted piece of evidence has its place and time of receipt. The log the engine decides from is always in order."
+id = "inv-014"
+path = "en/proofs/the-log-stays-in-order/"
+status = "simulated"
+status_label = "simulated"
+title = "The evidence log stays in order"
 
 [[extra.read_in]]
 path = "en/use-cases/no-node-agreement/"

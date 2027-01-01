@@ -820,8 +820,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.unknown_observation"));'
-text = "crates/gf-engine/tests/semantics.rs:2293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2293"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -957,8 +957,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"window.elapsed_healthy"));'
-text = "crates/gf-engine/tests/semantics.rs:2290"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2290"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -1224,7 +1224,7 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Tests in the file: 54"
+text = "Tests in the file: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
@@ -1274,13 +1274,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.elapsed_healthy"
-text = "crates/gf-engine/tests/semantics.rs:2290"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2290"
+text = "crates/gf-engine/tests/semantics.rs:2332"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2332"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.unknown_observation"
-text = "crates/gf-engine/tests/semantics.rs:2293"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2293"
+text = "crates/gf-engine/tests/semantics.rs:2335"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2335"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1994,6 +1994,22 @@ description = "When the window ends, the plan decides only on what it received b
 id = "window-closed"
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.proofs]]
+description = "Silence counts only on a channel that is shown to have worked the whole time. Otherwise the plan stops."
+id = "inv-003"
+path = "en/proofs/unknown-pauses/"
+status = "simulated"
+status_label = "simulated"
+title = "What cannot be verified pauses the plan"
+
+[[extra.proofs]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+id = "inv-012"
+path = "en/proofs/too-little-evidence/"
+status = "simulated"
+status_label = "simulated"
+title = "Too little evidence is never enough"
 
 [[extra.questions]]
 path = "en/faq/#death"
