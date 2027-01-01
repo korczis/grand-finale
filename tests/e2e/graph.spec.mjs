@@ -20,7 +20,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     test(`fits ${w}px, no sideways scroll, nodes apart: ${url}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto(`${BASE}${url}`);
-      if (url === 'funkce/') await page.locator(`main a >> ${linkTo('/funkce/', '*=')}`).first().click();
+      if (url === 'funkce/') await page.locator(`main [data-list-view="cards"] a >> ${linkTo('/funkce/', '*=')}`).first().click();
       await ready(page);
       const m = await page.evaluate(() => {
         const fig = document.querySelector('[data-graph]');

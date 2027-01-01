@@ -60,7 +60,7 @@ for (const topic of TOPICS) {
 
     const items = page.locator('[data-list-view="cards"] [data-list-item]');
     const all = await items.count();
-    const shown = page.locator('[data-table-count] b').first();
+    const shown = page.locator('#pages-table [data-table-count] b').first();
     await expect(shown).toHaveText(String(all));
     // A page is found by its own title, typed without accents and in capitals.
     const title = (await page.locator('[data-list-view="table"] tbody tr').last().locator('th').textContent()).trim();
@@ -68,7 +68,7 @@ for (const topic of TOPICS) {
     await expect(items.last()).toBeVisible();
     await expect.poll(async () => Number(await shown.textContent())).toBe(await items.filter({ visible: true }).count());
     await page.locator('#pages-q').fill('qqqq');
-    await expect(page.locator('[data-table-none]')).toBeVisible();
+    await expect(page.locator('#pages-table [data-table-none]')).toBeVisible();
     await expect(page.locator('[data-list-group]').filter({ visible: true })).toHaveCount(0);
     await page.locator('#pages-q').fill('');
     await expect(shown).toHaveText(String(all));

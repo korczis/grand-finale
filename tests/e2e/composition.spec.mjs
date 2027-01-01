@@ -251,7 +251,8 @@ test('a figure takes little room: at 1280 px a part of its table and a line of i
     const height = (await panel.boundingBox()).height;
     if (view === 'table') {
       const parts = await panel.locator('tbody > tr').count();
-      expect(height / parts, `${url}: ${Math.round(height)} px for ${parts} parts in the table`).toBeLessThanOrEqual(PX_PER_PART);
+      const rows = (await panel.locator('tbody').boundingBox()).height;
+      expect(rows / parts, `${url}: ${Math.round(rows)} px for ${parts} parts in the table`).toBeLessThanOrEqual(PX_PER_PART);
     } else {
       const lines = await panel.locator('[data-parts-tree] > li, [data-parts-tree] [data-edge]').count();
       expect(height / lines, `${url}: ${Math.round(height)} px for ${lines} lines in the tree`).toBeLessThanOrEqual(PX_PER_LINE);

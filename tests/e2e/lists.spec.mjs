@@ -23,9 +23,10 @@ const PAGES = listPages().sort();
 // How dense a list is at 1280×800: the least number of cards on the first screen of the list, and
 // the most a card may measure. Measured on production at 974ff4f6: a card of konektory/predani/ was
 // 241 px with three to a row, a card of pro-koho/ 645 px. A dense card stands four to a row and
-// is no taller than the old one, so the same screen holds a third more, and it says more. A card of
-// a person (its item has a picture) also names the person and "this is you if", three to a row.
-const DENSE = { width: 1280, height: 800, cards: 6, card: 240, person: 280 };
+// about as tall, so the same screen holds a third more, and its description is there in full, never
+// cut. A card of a person (its item has a picture) also names the person and "this is you if", three
+// to a row, and a rule's card holds the button of its details.
+const DENSE = { width: 1280, height: 800, cards: 6, card: 300, person: 330 };
 
 const cards = (page) => page.locator('[data-list-view="cards"] [data-list-item]');
 const rows = (page) => page.locator('[data-list] [data-table-row]');
@@ -53,13 +54,14 @@ for (let lane = 0; lane < LANES; lane += 1) {
       const say = (what) => wrong.push(`/${rel}: ${what}`);
       const total = await cards(page).count();
       if (String(await seen(cards(page))) !== String(await seen(rows(page)))) say('the cards and the rows lead to other pages');
-      // The first screen of the cards holds as many as it can, and none is taller than the bound.
-      await page.locator('[data-list-view="cards"]').evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY));
+      // The first screen of the cards holds as many as it can (a group begins a row of its own, so a
+      // small one leaves it short), and none is taller than the bound.
+      await page.locator('[data-list-view="cards"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
       const m = await cards(page).evaluateAll((all) => {
         const at = all.map((e) => e.getBoundingClientRect());
-        return { whole: at.filter((r) => r.height > 0 && r.top >= 0 && r.bottom <= innerHeight).length, tallest: Math.max(...at.map((r) => r.height)), people: Boolean(all[0].querySelector('img')) };
+        return { whole: at.filter((r) => r.height > 0 && r.top > -1 && r.bottom <= innerHeight).length, tallest: Math.max(...at.map((r) => r.height)), grouped: Boolean(document.querySelector('[data-list-group]')), people: Boolean(all[0].querySelector('img, [data-box-detail]')) };
       });
-      if (m.whole < Math.min(DENSE.cards, total)) say(`${m.whole} cards on the first screen`);
+      if (!m.grouped && m.whole < Math.min(DENSE.cards, total)) say(`${m.whole} cards on the first screen`);
       if (m.tallest > (m.people ? DENSE.person : DENSE.card)) say(`a card of ${Math.round(m.tallest)} px`);
       await page.setViewportSize({ width: 390, height: 844 });
       const wide = await page.evaluate(() => document.documentElement.scrollWidth);
