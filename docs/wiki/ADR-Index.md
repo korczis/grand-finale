@@ -36,6 +36,7 @@ The reader's version: [Architecture overview](https://ifever.dev/en/architecture
 | [0025](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0025-one-capability-registry.md) | One capability registry, composed by module, every surface derived from it | proposed |
 | [0026](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0026-a-connector-is-a-folder.md) | A connector is a folder: its text, settings, rules and form come from one place | accepted |
 | [0027](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0027-a-connector-is-tried-in-the-readers-browser.md) | A connector is tried for real in the reader's browser, or its page says why it cannot be | accepted |
+| [0028](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0028-one-implementation-behind-every-interface.md) | A tool has one implementation, and an interface that cannot run it does not offer it | proposed |
 
 <!-- gf:adrs:end -->
 

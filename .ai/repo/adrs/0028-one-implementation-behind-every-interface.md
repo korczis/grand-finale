@@ -1,0 +1,104 @@
+---
+schema: adr/v1
+id: adr-0028
+kind: adr
+title: "A tool has one implementation, and an interface that cannot run it does not offer it"
+status: proposed
+date: 2026-12-30
+tags:
+  - tools
+  - engine
+  - cli
+provenance:
+  origin: authored
+---
+
+# 28. A tool has one implementation, and an interface that cannot run it does not offer it
+
+- **Status:** proposed. It becomes accepted when I0520 lands. It completes ADR 0025, which made the
+  declaration one and left the implementation open, and changes its list of operations.
+- **Date:** 2026-12-30
+- **Scope:** `registry/capabilities.toml`, `registry/capabilities/`, `crates/gf-wasm/src/tool.rs`,
+  `crates/gf-cli/src/tool.rs`, `site/static/js/gf-tools.js`, `scripts/mcp-server.mjs`.
+
+## Context
+
+The owner on 2026-12-30: nothing in the application may be a mock, a stub or typed by hand, and
+MCP, WebMCP, the API and the command line must all reach the tools. Codex, DeepSeek and two Claude
+reviewers argued the design until none objected.
+
+ADR 0025 declared every tool once and ran it on three surfaces through one JavaScript executor. The
+command line could not run that executor. A command written beside it would have been a second
+implementation of the same tool: the same name, and nothing that makes the answers equal.
+
+Two parts of a call were written in JavaScript although the engine is Rust: the check of the
+arguments, and the shape of `validate_plan`'s answer.
+
+## Decision
+
+1. **One implementation.** A tool's answer is computed by one piece of code. The command line calls
+   `gf_wasm::call`, the entry point the browser and the MCP server use, and has no logic of its own.
+   A tool whose answer is still put together in JavaScript is listed there as not offered. The
+   generator refuses to expose it (CAP024).
+2. **`answer`.** A capability may name the engine operation whose answer is its answer. It then has
+   no handler, and a handler file may not stand in for it (CAP020, CAP023).
+3. **The arguments are checked once, in Rust** (`tool_input`), for every surface. The check covers
+   the part of JSON Schema the registry can write. A keyword it does not know is a defect, never a
+   check left out. ADR 0025 rejected "our own partial JSON Schema interpreter" for results, and that
+   stands: results are still checked by validators Ajv compiles. For arguments such a check already
+   existed in JavaScript; this decision moves it and adds no second one, and Ajv judges the same
+   arguments in the tests (`scripts/parity.test.mjs`, `scripts/tools.test.mjs`).
+4. **The ways to fail are declared**: a code, its meaning and the command line's exit code
+   (`[[error]]` in `registry/capabilities.toml`). The engine holds the list of codes, and the
+   generator refuses another (CAP025). An answer that says no, such as an invalid plan, is an answer
+   and exits with 0. Every surface gives the same code: the exception's `code` in WebMCP, `_meta` or
+   `error.data` in MCP, the JSON line on standard error on the command line.
+5. **Two allowlists stay apart from the registry** (ADR 0025 decision 2), and the command line has a
+   third (`TOOL_OPERATIONS` in `crates/gf-cli/src/tool.rs`). `plan_report` takes the place of
+   `validate` in the table, the gate and the executor: no tool asks for the whole report any more.
+   Tests put the name of every operation the engine keeps to itself to all four surfaces, as a tool
+   and as an argument.
+6. **Parity is shown by generated cases.** Valid, boundary and malformed arguments come from the
+   schemas, a tool a surface does not offer from the exposure. Answers are compared in canonical
+   form. Agreement is not correctness, so expected results are written or computed without the
+   engine, and planted faults must be caught.
+
+## A tool that needs published files
+
+Seven tools read the site's files, and so does the new `describe_api`. The engine has no access to
+files or to a network, and it gets none: no host function, no import. Such a tool is split in two
+pure functions, both in the engine:
+
+- `reads(args) -> paths`: which published files this call needs, each inside the allowed paths;
+- `answer(args, documents) -> result`: the answer from exactly those files.
+
+An interface only fetches: the browser with `fetch`, the MCP server and the command line from a
+built site given by its folder. A path whose name depends on a file's content (`describe_connector`
+reads an example only for a built connector) asks again with what it has, until no path is missing,
+at most twice. The files carry the registry's fingerprint, so an answer from another build is
+refused. I0521 builds this. `describe_api` returns one file unchanged and would need only the first
+half; it waits for I0521 rather than give the command line a door of its own.
+
+## Consequences
+
+- The first call of any tool loads the engine, the catalogue's tools included, because the engine
+  checks the arguments. Nothing is loaded before the first call.
+- The command line carries the compiled registry (`crates/gf-cli/src/tools.en.json` and its Czech
+  twin, written by `cargo xtask gen`), so `tool describe` works without the site.
+- The command line does not repeat the check of results against the output schema. The engine is the
+  same code, and the parity test compares its answers with checked ones.
+- The matrix of tools and surfaces is generated (`site/static/gen/capability-matrix.json` and the
+  wiki page API and Tools).
+
+## Alternatives rejected
+
+- **A JavaScript runtime in the command line.** It would run the same handlers, and add an engine to
+  a program whose promise is that it can be read.
+- **Commands written by hand beside the tools.** That is what this decision removes.
+- **Offering all ten tools on the command line at once, with adapters.** An adapter that rebuilds an
+  answer is a second implementation.
+
+## Limits
+
+WebMCP is tested with an injected tool manager, not in a browser that has WebMCP. The local HTTP
+host does not exist (I0482).

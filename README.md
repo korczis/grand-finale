@@ -117,12 +117,14 @@ simulated.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="site/static/img/terminal-dark.svg">
-    <img src="site/static/img/terminal-light.svg" alt="A terminal session: clone, cargo test, cargo xtask gen --check, the README signpost check and the site build, each ending green." width="100%">
+    <img src="site/static/img/terminal-light.svg" alt="A terminal session of three commands: every fixture scenario meets its expectation, one scenario runs to its simulated release, and a plan's digest is printed." width="100%">
   </picture>
 </p>
 
-The recording is generated from [`scripts/terminal-session.json`](scripts/terminal-session.json):
-real commands with their real closing lines.
+The recording is made by [`scripts/terminal-record.mjs`](scripts/terminal-record.mjs), which runs the
+three commands in this checkout and keeps what they printed in
+[`scripts/terminal-session.json`](scripts/terminal-session.json); where lines are left out, the
+picture says how many. CI runs the commands again and refuses a picture that no longer tells the truth.
 
 ## The cycle in four acts
 
@@ -199,9 +201,10 @@ Rules every change keeps:
 Every entry the site publishes is also a JSON document under
 [`/api/v1/`](https://ifever.dev/api/v1/index.json), in both languages, with JSON
 Schemas and an OpenAPI 3.1 file. The tools list, read, search, check a plan, simulate a scenario and
-explain a run. [`registry/tools.toml`](registry/tools.toml) declares them once, and they are offered
-three ways: as forms on the [API page](https://ifever.dev/en/api/), to browsers
-with WebMCP, and by a local MCP server over stdio. No tool releases, signs, sends or reads a key.
+explain a run. [`registry/capabilities/`](registry/capabilities/README.md) declares them once, and
+they are offered four ways: as forms on the [API page](https://ifever.dev/en/api/), to browsers with
+WebMCP, by a local MCP server over stdio and, for the two the engine answers by itself, by
+`grand-finale tool`. No tool releases, signs, sends or reads a key.
 
 ## Commands
 
@@ -213,7 +216,7 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 cargo xtask gen                              # regenerate fixtures, schemas and derived docs
 cargo xtask gen --check                      # write nothing, fail on drift
-cargo build -p gf-wasm --release --target wasm32-unknown-unknown
+cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown
 
 node scripts/readme-index.mjs                # refresh every folder's README.md signpost
 node scripts/readme-index.mjs --check        # fail on a missing, stale or undescribed one

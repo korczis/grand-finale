@@ -21,7 +21,7 @@ the list when its step lands.
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |
 | In the technical documents: the references, the steps of CI, the scenarios, the decision records, the milestones, the adapters, the node kinds and the usage of the command line | `registry/references.toml`, `ci.yml`, `fixtures/scenarios/`, `.ai/repo/`, `adapters::REGISTRY`, `NODE_KINDS`, `gf-cli` | `xtask/src/papers.rs` | `gen --check`; a name in code type the repository lacks, a validator code or a WASM operation left out are refused |
-| Terminal recording pictures | `scripts/terminal-session.json` | `scripts/illustrations.mjs` | `illustrations --check` (picture against JSON only) |
+| Terminal recording and its pictures | the commands of `scripts/terminal-session.json`, run | `scripts/terminal-record.mjs`, `scripts/illustrations.mjs` | `terminal-record --check` in `ci.yml` runs them again; `illustrations --check` |
 
 ## Candidates: typed by hand while a source exists
 
@@ -43,7 +43,6 @@ Ordered by how stale they already are.
 | README "Who it is for", "What a plan can do", "First milestone" | `registry/audiences.toml`, the release families in `connectors.rs`, `M001.yaml` | typed; the audiences are grouped differently from the registry | S43 |
 | Status vocabulary: five-plus copies (`connectors.rs`, `formal.rs` in another order, `rules.toml`'s comment, `status.html`) and typed statuses in `features.toml`, `rules.toml`, `architecture.toml` | `project.honest-status` v2 | typed; only the label set is validated | S44 |
 | Wiki WASM request table, Ecosystem Dependencies | `gf-wasm/src/lib.rs`, `Cargo.toml` | typed | S26 |
-| `scripts/terminal-session.json` | the real commands | typed: the `cargo test`, "Compiling" and site-build lines are not real output | S34 |
 | README badges and the "scaffold" note, the site's status note | build, plan records | static | S44 |
 | Folder descriptions inside signpost regions (`site/README.md` "rendered as one page per folder", `formal/README.md` "INV-001 to INV-017") | the folder's content | typed; `--check` refuses only an empty one | each folder's owner |
 
@@ -57,7 +56,7 @@ Ordered by how stale they already are.
 | CLI and browser digests | `simulation.spec.mjs` with `GF_CLI` | runs in the Pages workflow on the same 11 scenarios | no golden file (S04); no test for an edited plan |
 | Registry and pages | `registry/*.toml` into `xtask/src/site.rs` and `connectors.rs` | `gen --check`; `the_registry_is_valid`, `a_connector_is_added_by_data_alone`; `routes.spec.mjs`, `atlas.spec.mjs` | none known |
 | Editor round trip | `gf-sim.js` editor through the wasm `validate`, `sign_test` and `simulate` | `editor.spec.mjs`; Rust `export_and_reimport_keep_semantics` | no browser test that export and import keep the plan digest, or that an edited plan gives the CLI's digest (M001, I0011, S36) |
-| Terminal recording and real commands | `scripts/terminal-session.json` against the commands it names | none | its closing lines are typed (S34) |
+| Terminal recording and real commands | `scripts/terminal-session.json` against the commands it names | `terminal-record --check` runs every command again | none known |
 | Wiki and code | `docs/wiki/` against the code | `cargo xtask gen --check` (`xtask/src/papers.rs`): lists are generated and names exist; `wiki-sync.sh --check` compares the folder with the GitHub wiki | the sentences themselves: a reviewer reads them against the code |
 
 ## Related

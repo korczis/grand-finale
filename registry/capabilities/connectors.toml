@@ -102,8 +102,9 @@ en.help = "The connector's id, or the name of its page, such as potvrzeni-e-mail
 [[capability]]
 name = "check_connector_binding"
 version = 1
-exposure = ["console", "webmcp", "mcp"]
+exposure = ["console", "webmcp", "mcp", "cli"]
 engine = ["binding_check"]
+answer = "binding_check"
 untrusted = true
 example = { plan = "{}", binding = "{}" }
 cs.title = "Zkontrolovat nastavení konektoru"
