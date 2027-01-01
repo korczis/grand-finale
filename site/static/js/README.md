@@ -29,7 +29,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 | [gf-session.js](gf-session.js) | A recorded safety session, minute by minute (parts/session.html). |
 | [gf-sim.js](gf-sim.js) | The simulation pages' Alpine components. |
 | [gf-table.js](gf-table.js) | The one table of the site (parts/table.html, rule project.tables-are-one-component). |
-| [gf-timeline.js](gf-timeline.js) | The one timeline component of the site (rule project.timelines-are-one-component): any list of timed events drawn on a time axis by ECharts, one row per lane, one mark per event whose colour and shape both say its kind (so the meaning never rests on colour alone). |
+| [gf-timeline.js](gf-timeline.js) | The one timeline component of the site: any timed events on a time axis, drawn by ECharts, which loads when the figure nears the viewport. |
 | [gf-tools.js](gf-tools.js) | The public tools (rule project.public-data-has-an-api). |
 | [gf-trial.js](gf-trial.js) | A real trial of a connector (parts/connector-trial.html, ADR 0027). |
 | [gf-wasm.js](gf-wasm.js) | The Rust engine as a function, from the bytes of gf_wasm.wasm (crates/gf-wasm, raw C ABI. |

@@ -1,15 +1,7 @@
-// The one timeline component of the site (rule project.timelines-are-one-component): any list
-// of timed events drawn on a time axis by ECharts, one row per lane, one mark per event whose
-// colour and shape both say its kind (so the meaning never rests on colour alone). It is generic:
-// `fields` names which property of an event is its id, time, lane, kind and label, `kinds` maps
-// a kind to a theme token and a symbol, `words` is a file of names for the lanes. It follows
-// the theme, zooms and pans (buttons, Ctrl/Cmd + wheel, a drag), opens full screen, keeps its
-// window in the URL, and is chained both ways to a player of the same run (`run`): it marks the
-// step a `gf:step` of that run names and asks for the step a reader chooses (`gf:go` with `n` and
-// `run`, and `gf:timeline` for anyone else). A step of another run is another event: it marks
-// nothing here. The chosen step is said in words under the chart (`chosen`).
-// Every method that changes it returns it, so a script can chain calls on `el.__gfTimeline`.
-// ECharts loads on use, when the figure nears the viewport.
+// The one timeline component of the site: any timed events on a time axis, drawn by ECharts, which
+// loads when the figure nears the viewport. What it must do, and its options, are in the rule
+// project.timelines-are-one-component. Every method that changes it returns it, so a script can
+// chain calls on `el.__gfTimeline`.
 (() => {
   const base = () => document.body.dataset.base || '/';
   let library = null;
@@ -175,9 +167,8 @@
         const symbol = m.kind ? mark(m.kind)[1] : SEVERAL[1];
         return Math.max(22, Math.ceil(measure(this.numbers(m.ids), `700 12px ${fontFamily}`) / (INSIDE[symbol] ?? 1)) + 8);
       };
-      // Steps of one lane whose marks would touch at the window shown are one mark, so no two marks
-      // overlap; zooming in parts them again. One pass, in the run's order, over the kinds the
-      // legend shows: a hidden kind never takes a shown step with it.
+      // Steps of one lane whose marks would touch are one mark; zooming in parts them again. Only the
+      // kinds the legend shows count: a hidden one never takes a shown step with it.
       const placed = (plot) => {
         const rows = new Map(lanes.map((lane) => [lane, []]));
         this.events.forEach((e, i) => {
@@ -196,8 +187,7 @@
         });
         return [...rows.values()].flat();
       };
-      // The room between the names and the axis, and after it: what the marks at either end reach
-      // over, the marked step's bigger mark included.
+      // The room before the axis and after it: what the marks at either end reach over.
       const left = 8 + Math.min(200, Math.max(...lanes.map((lane) => measure(this.names(lane), `13px ${fontFamily}`))));
       const room = (marks, plot) => [(m) => m.x, (m) => plot - m.x].map((from) => Math.ceil(Math.max(16, ...marks
         .filter((m) => m.x >= 0 && m.x <= plot).map((m) => wide(m) / 2 + 12 - from(m)))));
@@ -219,9 +209,8 @@
           formatter: ({ data }) => `${data.steps.map((x) => `<strong>${escape(x.id)}. ${escape(x.label)}</strong>${
             x.link ? `<br><a class="gf-tl-link" href="${escape(base() + x.link.path)}">${escape(x.link.title)} →</a>` : ''}<br>${escape(x.kindLabel)} · ${escape(x.offset)}`).join('<br>')}`,
         },
-        // The time since the first step, in the words of the run's list ("+2d", "+10d1h"): a bare
-        // number would read as the number of a step. The round times are named one by one, because
-        // ECharts counts its own from the edge of a zoomed window.
+        // The time since the first step, as the run's list says it. The round times are named one by
+        // one: ECharts counts its own from the edge of a zoomed window.
         xAxis: { type: 'value', min: 0, max: span, axisTick: { customValues: round }, axisLabel: { color: body, fontSize: 13, customValues: round, formatter: (v) => since(v) }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
         yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: before, width: 200, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
         dataZoom: [
@@ -235,10 +224,8 @@
           data: kinds.map((k) => ({ name: k, icon: mark(k)[1], itemStyle: { color: card, borderColor: token(mark(k)[0]), borderWidth: 2 } })),
           formatter: (k) => labels[k] ?? k,
         },
-        // Steps of one lane at one instant are one mark (its label "12–15", or "12 +2" when they
-        // do not follow each other), so no two marks are ever drawn over each other; its tooltip
-        // lists every step it holds with its own kind and time. Steps of one kind keep its colour
-        // and shape; steps of several kinds are a mark of their own.
+        // Steps of one kind keep its colour and shape in one mark; steps of several kinds are a mark
+        // of their own. The tooltip lists each step with its kind and time.
         series: [...kinds, ''].map((kind) => {
           const [color, symbol] = kind ? mark(kind) : SEVERAL;
           return {
@@ -249,7 +236,7 @@
               return {
                 value, id: ids[0], ids, steps,
                 symbolSize: [wide(m) + (now ? 4 : 0), now ? 26 : 22],
-                // Opaque: through a mark less than that its own glow shows, and the number loses contrast.
+                // Opaque, or its own glow shows through it and the number loses contrast.
                 itemStyle: { opacity: 1, color: card, borderColor: token(color), borderWidth: now ? 3 : 2, shadowBlur: now ? 12 : 0, shadowColor: token(color) },
               };
             }),
