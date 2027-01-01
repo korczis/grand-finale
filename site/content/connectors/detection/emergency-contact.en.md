@@ -285,7 +285,7 @@ other = "The answer does not match this challenge."
 "trial.window_over" = "The plan no longer waits for an answer. Start a new trial."
 
 [[extra.other_family]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

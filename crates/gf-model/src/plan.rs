@@ -624,6 +624,41 @@ impl Plan {
     pub fn policy(&self, id: &str) -> Option<&Policy> {
         self.policies.iter().find(|p| p.id == id)
     }
+    /// Whether any edge leads to `node`.
+    pub fn led_to(&self, node: &str) -> bool {
+        self.edges.iter().any(|e| e.to == node)
+    }
+    /// Whether a route leads from an issued `challenge` to `node`. For a plan with no cycle.
+    pub fn issued_reaches(&self, challenge: &str, node: &str) -> bool {
+        let mut next: Vec<&str> = self
+            .edge(challenge, "issued")
+            .map(|e| e.to.as_str())
+            .into_iter()
+            .collect();
+        let mut seen = std::collections::BTreeSet::new();
+        while let Some(at) = next.pop() {
+            if at == node {
+                return true;
+            }
+            if seen.insert(at) {
+                let out = self.edges.iter().filter(|e| e.from == at);
+                next.extend(out.map(|e| e.to.as_str()));
+            }
+        }
+        false
+    }
+    /// The window that waits for the answer to `challenge`, and its duration: the first one an
+    /// edge leads to, so a loose copy in the editor sets nobody's time.
+    pub fn window_of(&self, challenge: &str) -> Option<(&Node, &str)> {
+        self.nodes.iter().find_map(|n| match &n.spec {
+            NodeSpec::Window {
+                challenge: c,
+                duration,
+                ..
+            } if c == challenge && self.led_to(&n.id) => Some((n, duration.as_str())),
+            _ => None,
+        })
+    }
     /// The edge taken from `node` on `outcome`.
     pub fn edge(&self, node: &str, outcome: &str) -> Option<&Edge> {
         self.edges

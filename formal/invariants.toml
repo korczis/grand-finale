@@ -13,11 +13,31 @@
 # scenarios_note: why the scenario list is empty while Rust tests cover the invariant.
 # cs.title, cs.gap: the Czech twins of title and gap (project.bilingual-parity); every row has
 #   cs.title, and cs.gap exactly when it has gap.
+# slug_cs, slug_en, name, lead, plain: the page of the invariant (xtask/src/proofs.rs): its address,
+#   its title, one sentence and the statement in plain words; name, lead and plain have cs twins.
+# assumes: what the theorem takes for granted, in plain words; empty when it assumes nothing beyond
+#   the model. cs.assumes has as many entries.
+# rules: the rules of registry/rules.toml the invariant stands behind; both pages link each other.
 
 [[invariant]]
 id = "INV-001"
 title = "No effect without authorization (runtime invariant R1)"
 cs.title = "Žádný účinek bez povolení (běhový invariant R1)"
+slug_cs = "ucinek-jen-s-povolenim"
+slug_en = "no-effect-without-authorization"
+name = "Nothing happens without authorization"
+cs.name = "Bez povolení se nestane nic"
+lead = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+cs.lead = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+plain = "When a cycle ends with an effect, it passed verified silence and the friends' quorum and met no unknown outcome on the way. Enough distinct coordinators confirmed this very plan, cycle, step and round, in time and each with their own key. Then the whole hold passed and nobody stood the effect down."
+cs.plain = "Když cyklus skončí účinkem, prošel ověřeným tichem i shodou přátel a nikde nenarazil na neznámý výsledek. Dost různých koordinátorů potvrdilo právě tento plán, cyklus, krok a kolo, a to včas a vlastním klíčem. Potom uplynula celá ochranná lhůta a nikdo účinek neodvolal."
+assumes = [
+  "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+]
+cs.assumes = [
+  "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+]
+rules = ["safe-path-to-action", "node-agreement", "hold-and-stand-down"]
 theorem = "GrandFinale.inv001_no_effect_without_authorization"
 rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
@@ -34,6 +54,23 @@ status = "simulated"
 id = "INV-002"
 title = "A missed check-in never yields a death assertion"
 cs.title = "Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+slug_cs = "ticho-neni-smrt"
+slug_en = "silence-is-not-death"
+name = "A missed check-in never means death"
+cs.name = "Zmeškané potvrzení nikdy neznamená smrt"
+lead = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+cs.lead = "Engine smrt vůbec neumí vyslovit. Bez platného svědectví přátel ani dlouhé ticho nevede k předání."
+plain = "A cycle can wait, close, be cancelled, pause or end with an effect. None of those states says that a person died. If no friend validly attested that they have no contact, the cycle never ends with an effect, however long the silence lasts."
+cs.plain = "Cyklus může čekat, být uzavřený, odvolaný, pozastavený nebo skončit účinkem. Žádný z těch stavů netvrdí, že člověk zemřel. Pokud žádný přítel platně nepotvrdil, že s člověkem není ve spojení, cyklus účinkem neskončí, ať ticho trvá jakkoli dlouho."
+assumes = [
+  "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "Every friends' quorum in the plan asks for at least one friend. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Každá shoda přátel v plánu žádá aspoň jednoho přítele. Jiný plán validátor odmítne.",
+]
+rules = ["friend-attestation", "quorum-of-friends"]
 theorem = "GrandFinale.inv002_missed_checkin_never_asserts_death"
 rust_tests = ["no_release_without_the_full_path", "every_fixture_scenario_meets_its_expectation"]
 scenarios = ["automated-activity", "forged-attestations", "timely-confirmation"]
@@ -45,6 +82,23 @@ status = "simulated"
 id = "INV-003"
 title = "Unknown completeness never satisfies verified completeness; unknown pauses"
 cs.title = "Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje"
+slug_cs = "neznamy-stav-pozastavi"
+slug_en = "unknown-pauses"
+name = "What cannot be verified pauses the plan"
+cs.name = "Co nejde ověřit, to plán pozastaví"
+lead = "Silence counts only on a channel that is shown to have worked the whole time. Otherwise the plan stops."
+cs.lead = "Ticho se počítá jen na kanálu, o kterém je doložené, že celou dobu fungoval. Jinak se plán zastaví."
+plain = "One report of an outage or of incomplete observation is enough for a channel not to count in that window. Only a report received after the window ended, saying the channel was healthy and seen completely, verifies it. Without such a report no cycle ends with an effect. This also holds for an outage reported later, as long as the report arrives before the effect."
+cs.plain = "Jediná zpráva o výpadku nebo neúplném sledování stačí, aby se kanál za dané okno nepočítal. Ověřený je jen kanál, o kterém po skončení okna přišla zpráva, že byl v pořádku a sledovaný celý. Bez takové zprávy žádný cyklus účinkem neskončí. Platí to i pro výpadek ohlášený později, pokud zpráva dorazí před účinkem."
+assumes = [
+  "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "A window lasts a positive time and needs at least one healthy channel. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Okno trvá kladnou dobu a žádá aspoň jeden zdravý kanál. Jiný plán validátor odmítne.",
+]
+rules = ["unknown-is-not-silence"]
 theorem = "GrandFinale.inv003_unknown_completeness_pauses"
 rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
@@ -65,6 +119,23 @@ status = "simulated"
 id = "INV-004"
 title = "Replay isolation by nonce, cycle and plan digest"
 cs.title = "Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+slug_cs = "podpis-plati-jen-jednou"
+slug_en = "a-signature-cannot-be-replayed"
+name = "A signature from another cycle or plan is refused"
+cs.name = "Podpis z jiného cyklu nebo plánu neplatí"
+lead = "A reply, a stand-down and an acknowledgment count only for the plan and cycle they were made for. They cannot be reused."
+cs.lead = "Odpověď, odvolání i potvrzení platí jen pro ten plán a cyklus, pro který vznikly. Znovu použít nejdou."
+plain = "A stand-down signed for another plan or cycle stops nothing. A coordinator's acknowledgment for another plan does not count. A reply to another challenge or from another cycle is refused before its proof is even read."
+cs.plain = "Odvolání podepsané pro jiný plán nebo cyklus nic neodvolá. Potvrzení koordinátora pro jiný plán se nepočítá. Odpověď na jinou výzvu nebo z jiného cyklu engine odmítne dřív, než začne číst podpis."
+assumes = [
+  "A signature is valid only for the exact statement that was signed.",
+  "Two different challenges never get the same one-time code.",
+]
+cs.assumes = [
+  "Podpis platí jen pro přesně to sdělení, které někdo podepsal.",
+  "Dvě různé výzvy nikdy nedostanou stejný jednorázový kód.",
+]
+rules = ["evidence-binding"]
 theorem = "GrandFinale.inv004_replay_isolation"
 rust_tests = [
   "code_is_bound_to_the_statement",
@@ -81,6 +152,23 @@ status = "simulated"
 id = "INV-005"
 title = "Identity binding of responses, attestations and acknowledgments"
 cs.title = "Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+slug_cs = "kazdy-mluvi-za-sebe"
+slug_en = "everyone-speaks-for-themselves"
+name = "Everyone speaks only for themselves"
+cs.name = "Každý mluví jen za sebe"
+lead = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+cs.lead = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+plain = "An accepted reply comes from the key that may answer on that channel. An accepted attestation was signed by a friend registered in the plan, and an accepted acknowledgment by a coordinator registered for that step. None of them can answer for another."
+cs.plain = "Přijatá odpověď pochází od klíče, který na daném kanálu smí odpovídat. Přijaté svědectví podepsal přítel zapsaný v plánu a přijaté potvrzení koordinátor zapsaný u daného kroku. Nikdo z nich nemůže odpovědět za druhého."
+assumes = [
+  "That a response key really belongs to the principal is checked by the validator. The proof does not model it.",
+  "On a channel where a code is copied back no signature is verified; the code itself decides.",
+]
+cs.assumes = [
+  "Že klíč pro odpovědi patří opravdu majiteli plánu, kontroluje validátor. Důkaz to nemodeluje.",
+  "Na kanálu s opsaným kódem se podpis neověřuje, rozhoduje shoda kódu.",
+]
+rules = ["deliberate-confirmation", "friend-attestation", "node-agreement"]
 theorem = "GrandFinale.inv005_identity_binding"
 rust_tests = [
   "sign_and_verify_with_test_keys",
@@ -99,6 +187,21 @@ status = "simulated"
 id = "INV-006"
 title = "An invalid or revoked proof is never accepted"
 cs.title = "Neplatný nebo odvolaný důkaz se nikdy nepřijme"
+slug_cs = "neplatny-dukaz-neprojde"
+slug_en = "an-invalid-proof-is-refused"
+name = "An invalid or revoked proof is refused"
+cs.name = "Neplatný ani odvolaný důkaz neprojde"
+lead = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+cs.lead = "Podpis, který nesedí na přesné znění, engine odmítne. Odvolání klíče zatím umí jen model."
+plain = "The engine rebuilds the statement that should have been signed and checks the signature against it. When it does not match, the reply, attestation, stand-down or acknowledgment does not count. The other half of the claim, that a revoked key verifies nothing any more, holds only in the model."
+cs.plain = "Engine si sám sestaví znění, které mělo být podepsané, a podpis porovná s ním. Když nesedí, odpověď, svědectví, odvolání ani potvrzení se nepočítá. Druhá polovina tvrzení, že odvolaný klíč už neověří nic, platí jen v modelu."
+assumes = [
+  "The list of revoked keys is given to the model in advance. The engine has no such list.",
+]
+cs.assumes = [
+  "Seznam odvolaných klíčů je v modelu dopředu daný. Engine žádný takový seznam nemá.",
+]
+rules = ["evidence-binding", "friend-attestation"]
 theorem = "GrandFinale.inv006_invalid_or_revoked_proof_rejected"
 rust_tests = [
   "sign_and_verify_with_test_keys",
@@ -117,6 +220,17 @@ status = "documented"
 id = "INV-007"
 title = "Friend attestation is not node agreement"
 cs.title = "Potvrzení přátel není shoda uzlů"
+slug_cs = "pratele-nejsou-servery"
+slug_en = "friends-are-not-servers"
+name = "Friends cannot stand in for servers, nor servers for friends"
+cs.name = "Přátelé nenahradí servery a servery přátele"
+lead = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
+cs.lead = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+plain = "Remove every friend's attestation from the log and the coordinators' agreement comes out the same. Remove every coordinator's acknowledgment and the friends' quorum comes out the same. So no number on one side helps the other."
+cs.plain = "Když ze záznamu odebereš všechna svědectví přátel, souhlas koordinátorů vyjde stejně. Když odebereš všechna potvrzení koordinátorů, stejně vyjde shoda přátel. Sebevětší počet na jedné straně proto nepomůže druhé."
+assumes = []
+cs.assumes = []
+rules = ["quorum-of-friends", "node-agreement"]
 theorem = "GrandFinale.inv007_attestation_is_not_agreement"
 rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
@@ -130,6 +244,17 @@ status = "simulated"
 id = "INV-008"
 title = "An active cycle keeps its pinned plan version"
 cs.title = "Aktivní cyklus si drží připnutou verzi plánu"
+slug_cs = "cyklus-drzi-svuj-plan"
+slug_en = "a-cycle-keeps-its-plan"
+name = "A cycle keeps the plan it started with"
+cs.name = "Cyklus se drží plánu, se kterým začal"
+lead = "An unsigned change of the plan triggers nothing. For a new signed version, however, the proof is not complete."
+cs.lead = "Nepodepsaná změna plánu nevyvolá nic. Pro novou podepsanou verzi ale důkaz úplný není."
+plain = "A version of the plan without a valid signature produces no intent. Every intent carries an identifier derived from the digest of the plan the evaluation started with."
+cs.plain = "Verze plánu bez platného podpisu nevytvoří žádný záměr. Každý záměr nese označení odvozené z otisku plánu, se kterým vyhodnocení začalo."
+assumes = []
+cs.assumes = []
+rules = ["authorized-revision"]
 theorem = "GrandFinale.inv008_cycle_keeps_pinned_plan"
 rust_tests = [
   "unauthorized_or_stale_revisions_pause",
@@ -148,6 +273,21 @@ cs.gap = "Slabší než specifikace: věta dokazuje jen to, že nepovolená revi
 id = "INV-009"
 title = "Recipient authorization"
 cs.title = "Povolení příjemce"
+slug_cs = "jen-zapsani-prijemci"
+slug_en = "only-named-recipients"
+name = "Only the people the plan names receive anything"
+cs.name = "Dostane to jen ten, koho plán jmenuje"
+lead = "Handovers and notices go to recipients of the signed plan, challenges to the principal, requests to registered friends."
+cs.lead = "Předání i oznámení míří na příjemce z podepsaného plánu, výzva na majitele a prosba na zapsané přátele."
+plain = "Every handover and notice goes only to people listed in the signed plan. A challenge to confirm goes only to the principal. A request to attest goes only to the friends the plan names for that step."
+cs.plain = "Každé předání a oznámení jde jen lidem zapsaným v podepsaném plánu. Výzva k potvrzení jde jen majiteli plánu. Prosba o svědectví jde jen přátelům, které plán uvádí u daného kroku."
+assumes = [
+  "Every recipient a step names is declared in the plan. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Každý příjemce, kterého krok jmenuje, je v plánu zapsaný. Jiný plán validátor odmítne.",
+]
+rules = ["authorized-revision"]
 theorem = "GrandFinale.inv009_recipient_authorization"
 rust_tests = ["each_simulation_only_guard_refuses_its_mutation"]
 scenarios = []
@@ -160,6 +300,21 @@ status = "simulated"
 id = "INV-010"
 title = "Private-delivery authorization never implies public"
 cs.title = "Povolení soukromého doručení nikdy neznamená veřejné"
+slug_cs = "soukrome-neni-verejne"
+slug_en = "private-is-never-public"
+name = "Permission to deliver privately is never permission to publish"
+cs.name = "Soukromé doručení nikdy neznamená zveřejnění"
+lead = "Being allowed to hand something to one person does not allow publishing it. So far this holds only in the model."
+cs.lead = "Kdo smí něco předat jednomu člověku, nesmí to tím zveřejnit. Zatím to platí jen v modelu."
+plain = "No number of permissions for private delivery adds up to a permission to publish. Adding more private permissions changes nothing about that."
+cs.plain = "Žádný počet povolení k soukromému doručení nedá dohromady povolení zveřejnit. Přidání dalších soukromých povolení na tom nic nezmění."
+assumes = [
+  "A permission in the model says whether delivery is private or public. The engine does not make that distinction yet.",
+]
+cs.assumes = [
+  "Povolení v modelu rozlišuje soukromé a veřejné doručení. Engine takové rozlišení zatím nemá.",
+]
+rules = ["safe-path-to-action"]
 theorem = "GrandFinale.inv010_private_never_implies_public"
 rust_tests = []
 scenarios = []
@@ -172,6 +327,23 @@ status = "documented"
 id = "INV-011"
 title = "Cancel before the end of the hold wins (inclusive tie)"
 cs.title = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+slug_cs = "odvolani-vyhrava"
+slug_en = "a-stand-down-wins"
+name = "A stand-down within the hold always wins"
+cs.name = "Odvolání v ochranné lhůtě vždy vyhraje"
+lead = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+cs.lead = "Odvolání přijaté do konce ochranné lhůty účinek zastaví, i když přijde přesně v poslední okamžik."
+plain = "The hold starts when the coordinators agree. A valid stand-down received at any time within it, even exactly at its end, prevents the effect. The cycle ends cancelled. If an outage cast doubt on the silence in the meantime, it ends paused."
+cs.plain = "Od souhlasu koordinátorů běží ochranná lhůta. Platné odvolání přijaté kdykoli v ní, i přesně na jejím konci, účinku zabrání. Cyklus skončí jako odvolaný. Pokud mezitím výpadek zpochybnil ticho, skončí jako pozastavený."
+assumes = [
+  "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "The hold is not negative. The validator asks for at least an hour.",
+]
+cs.assumes = [
+  "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Ochranná lhůta není záporná. Validátor žádá aspoň hodinu.",
+]
+rules = ["hold-and-stand-down"]
 theorem = "GrandFinale.inv011_cancel_before_hold_end_wins"
 rust_tests = [
   "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release",
@@ -190,6 +362,23 @@ status = "simulated"
 id = "INV-012"
 title = "Insufficient evidence never authorizes an irreversible effect"
 cs.title = "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+slug_cs = "malo-dukazu-nestaci"
+slug_en = "too-little-evidence"
+name = "Too little evidence is never enough"
+cs.name = "Málo důkazů nikdy nestačí"
+lead = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+cs.lead = "Každé předání stojí na ověřeném kanálu, ověřeném tichu a dostatku různých přátel. Bez nich se nestane."
+plain = "For a cycle to end with an effect, its log must hold a report of a healthy, completely observed channel, a window in which enough channels were verified, and enough distinct friends with a valid attestation for this cycle. If any of these is missing, there is no effect."
+cs.plain = "Aby cyklus skončil účinkem, musí mít v záznamu zprávu o zdravém a celém sledovaném kanálu, okno, ve kterém bylo ověřených dost kanálů, a dost různých přátel s platným svědectvím pro tento cyklus. Když cokoli z toho chybí, účinek nenastane."
+assumes = [
+  "The plan sends no safety notice. The engine can send one without the friends' quorum, and this part of the model does not cover it.",
+  "Every window lasts a positive time. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Plán neposílá bezpečnostní upozornění. To engine smí poslat i bez shody přátel a tahle část modelu ho nezahrnuje.",
+  "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne.",
+]
+rules = ["unknown-is-not-silence", "quorum-of-friends", "safe-path-to-action"]
 theorem = "GrandFinale.inv012_insufficient_evidence_never_authorizes"
 rust_tests = [
   "no_release_without_the_full_path",
@@ -204,6 +393,17 @@ status = "simulated"
 id = "INV-013"
 title = "Idempotent effect intent"
 cs.title = "Idempotentní záměr účinku"
+slug_cs = "ucinek-jen-jednou"
+slug_en = "an-effect-runs-once"
+name = "The same effect runs only once"
+cs.name = "Stejný účinek se provede jen jednou"
+lead = "Processing the same intents again executes nothing more, not even after a restart."
+cs.lead = "Opakované zpracování stejných záměrů neprovede nic navíc, ani po restartu."
+plain = "Every effect has an identifier derived from the plan, cycle, step and kind. The ledger of executed effects remembers them, so processing the same intents a second time executes nothing. No identifier is in it twice."
+cs.plain = "Každý účinek má označení odvozené z plánu, cyklu, kroku a druhu. Evidence provedených účinků si je pamatuje, takže druhé zpracování stejných záměrů neprovede nic. Žádné označení v ní není dvakrát."
+assumes = []
+cs.assumes = []
+rules = ["safe-path-to-action"]
 theorem = "GrandFinale.inv013_idempotent_effect_intent"
 rust_tests = [
   "restart_replays_the_log_and_runs_each_effect_once",
@@ -218,6 +418,17 @@ status = "simulated"
 id = "INV-014"
 title = "Well-formed state is preserved"
 cs.title = "Správně utvořený stav se zachová"
+slug_cs = "zaznam-zustava-v-poradku"
+slug_en = "the-log-stays-in-order"
+name = "The evidence log stays in order"
+cs.name = "Záznam důkazů zůstává v pořádku"
+lead = "Every accepted piece of evidence has its place and time of receipt. The log the engine decides from is always in order."
+cs.lead = "Každý přijatý důkaz má své místo a čas přijetí. Záznam, ze kterého engine rozhoduje, je vždy seřazený."
+plain = "No accepted evidence came from the future. Times of receipt never go down and positions always rise. The same evidence is not stored twice, except for kinds that may have arrived too early. Those are stored again, yet count once."
+cs.plain = "Žádný přijatý důkaz nepřišel z budoucnosti. Časy přijetí neklesají a pořadová čísla rostou. Stejný důkaz se neuloží dvakrát, s výjimkou těch, které mohly přijít předčasně. Ty se uloží znovu, ale počítají se jednou."
+assumes = []
+cs.assumes = []
+rules = ["evidence-binding"]
 theorem = "GrandFinale.inv014_wellformed_state_preserved"
 rust_tests = [
   "non_monotonic_and_misnumbered_entries_are_refused",
@@ -235,6 +446,21 @@ status = "simulated"
 id = "INV-015"
 title = "A secret is never released through a public connector without declassification"
 cs.title = "Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění"
+slug_cs = "tajemstvi-nejde-ven"
+slug_en = "a-secret-stays-in"
+name = "A secret never leaves without being declassified"
+cs.name = "Tajemství nejde ven bez odtajnění"
+lead = "A secret document does not pass a public connector until someone declassifies it. So far only in the model."
+cs.lead = "Tajný dokument se přes veřejný konektor nedostane, dokud ho někdo neodtajní. Zatím jen v modelu."
+plain = "Every document an intent names is declared in the plan and synthetic, so this release has nothing real to leak. The other half holds only in the model: a secret document passes a public connector only if it was declassified."
+cs.plain = "Každý dokument, který záměr jmenuje, je v plánu zapsaný a je smyšlený, takže tahle verze nemá co vyzradit. Druhá polovina platí jen v modelu: tajný dokument projde veřejným konektorem, jen když byl odtajněný."
+assumes = [
+  "The plan names only declared, synthetic documents. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Plán jmenuje jen zapsané, smyšlené dokumenty. Jiný plán validátor odmítne.",
+]
+rules = ["safe-path-to-action"]
 theorem = "GrandFinale.inv015_secret_needs_declassification"
 rust_tests = []
 scenarios = []
@@ -247,6 +473,17 @@ status = "documented"
 id = "INV-016"
 title = "A connector's own rules can only refuse"
 cs.title = "Vlastní pravidla konektoru umějí jen odmítat"
+slug_cs = "pravidla-konektoru-jen-odmitaji"
+slug_en = "connector-rules-only-refuse"
+name = "A connector's rules can only refuse"
+cs.name = "Pravidla konektoru umějí jen odmítat"
+lead = "Settings that fail the shared contract are not saved by any rule of the connector's own."
+cs.lead = "Nastavení, které neprojde společným kontraktem, nezachrání žádné vlastní pravidlo konektoru."
+plain = "A connector's settings are accepted only when they pass the shared contract and the connector's own rules raise no objection. The rules can refuse more. They cannot allow what the contract refused."
+cs.plain = "Nastavení konektoru se přijme, jen když projde společným kontraktem a vlastní pravidla konektoru k němu nemají výhradu. Pravidla mohou něco odmítnout navíc. Povolit, co kontrakt odmítl, nemohou."
+assumes = []
+cs.assumes = []
+rules = ["policy-proposes-host-enforces"]
 theorem = "GrandFinale.inv016_connector_rules_only_refuse"
 rust_tests = [
   "every_case_of_every_module_is_judged_as_it_says",
@@ -260,6 +497,17 @@ status = "simulated"
 id = "INV-017"
 title = "A call for help raises a notice and nothing else"
 cs.title = "Volání o pomoc vyvolá upozornění a nic jiného"
+slug_cs = "volani-o-pomoc"
+slug_en = "a-call-for-help"
+name = "A call for help only alerts"
+cs.name = "Volání o pomoc jen upozorní"
+lead = "A verified call for help alerts the people the plan chose. It hands nothing over and publishes nothing."
+cs.lead = "Ověřené volání o pomoc pošle upozornění lidem, které plán určí. Nic nepředá a nic nezveřejní."
+plain = "A window ends in a call for help only when the principal signed it for that very cycle and the plan routes one. On such a route the engine may only send a notice and no other effect."
+cs.plain = "Okno skončí voláním o pomoc jen tehdy, když ho v daném cyklu podepsal majitel plánu a plán pro ně má cestu. Na takové cestě smí engine jen poslat upozornění, žádný jiný účinek."
+assumes = []
+cs.assumes = []
+rules = ["safe-path-to-action"]
 theorem = "GrandFinale.inv017_sos_raises_only_a_notice"
 rust_tests = [
   "a_verified_sos_raises_a_notice_without_a_friend_quorum",
@@ -278,6 +526,21 @@ status = "simulated"
 id = "INV-018"
 title = "An accepted plan has no unsafe route (static invariant S1)"
 cs.title = "Přijatý plán nemá žádnou nebezpečnou cestu (statický invariant S1)"
+slug_cs = "plan-bez-nebezpecne-cesty"
+slug_en = "no-unsafe-route"
+name = "An accepted plan has no unsafe shortcut"
+cs.name = "Přijatý plán nemá nebezpečnou zkratku"
+lead = "Whichever way a cycle takes through the plan, it reaches a handover only by verified silence and the friends' quorum."
+cs.lead = "Ať cyklus projde plánem jakkoli, k předání se dostane jen přes ověřené ticho a shodu přátel."
+plain = "The validator walks every route to an effect that is more than a notice. It accepts only a plan in which each such route passes verified silence and a met quorum of friends, and passes neither an unknown outcome nor a call for help."
+cs.plain = "Validátor projde každou cestu k účinku, který není pouhým upozorněním. Přijme jen plán, ve kterém každá taková cesta vede přes ověřené ticho a splněnou shodu přátel a nevede přes neznámý výsledek ani přes volání o pomoc."
+assumes = [
+  "The steps of the plan can be ordered so that no route leads back. The validator checks that first.",
+]
+cs.assumes = [
+  "Kroky plánu jde seřadit tak, že žádná cesta nevede zpátky. Validátor to ověřuje jako první.",
+]
+rules = ["safe-path-to-action"]
 theorem = "GrandFinale.inv018_accepted_plan_has_no_unsafe_route"
 rust_tests = [
   "static_invariant_s1_refuses_unsafe_graphs",
@@ -293,6 +556,23 @@ status = "simulated"
 id = "INV-019"
 title = "Access, ownership and visibility change only after the full path"
 cs.title = "Přístup, vlastnictví a viditelnost se mění jen po celé cestě"
+slug_cs = "predani-jen-po-cele-ceste"
+slug_en = "handover-needs-the-full-path"
+name = "Access and ownership pass only after the full path"
+cs.name = "Přístup a vlastnictví přejdou jen po celé cestě"
+lead = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+cs.lead = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+plain = "For a cycle to end with such an effect, a window on its way must have stood on verified channels, the friends' quorum must have been met, and enough different coordinators must have acknowledged this very action in one round. Then the hold must have run out with no stand-down received during it."
+cs.plain = "Aby cyklus skončil takovým účinkem, muselo okno na jeho cestě stát na ověřených kanálech, musela být splněná shoda přátel a dost různých koordinátorů muselo v jednom kole potvrdit právě tuto akci. Pak musela doběhnout ochranná lhůta, během které nepřišlo odvolání."
+assumes = [
+  "The model has no call for help. That an SOS never leads to such an effect is a theorem of its own, and tests of the engine run it.",
+  "Every window lasts a positive time. The validator refuses any other plan.",
+]
+cs.assumes = [
+  "Model nezná volání o pomoc. Že SOS k takovému účinku nikdy nevede, říká samostatná věta a testy enginu to zkoušejí.",
+  "Každé okno trvá kladnou dobu. Jiný plán validátor odmítne.",
+]
+rules = ["safe-path-to-action", "quorum-of-friends", "node-agreement", "hold-and-stand-down"]
 theorem = "GrandFinale.inv019_delegation_needs_the_full_path"
 rust_tests = [
   "path_refusal_is_what_the_lean_model_proves",

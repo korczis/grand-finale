@@ -561,7 +561,7 @@ path = "en/connectors/release/#hand-over-access-or-recovery"
 title = "Hand over access or recovery"
 
 [extra.text]
-configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and register it in the plan.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]
+configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and store the key with the plan's host.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]
 demo = "The contact outage simulation shows that silence on a channel not proven to be working ends as unknown and no access is added."
 failure = "When a server cannot be reached, the activation is recorded as unfinished. Today's version cannot retry it; a later attempt would do no harm, because adding the same key twice changes nothing. Without enough evidence nothing is added."
 inputs = ["your successor's verified public key", "the list of servers and rights", "the plan's decision"]
@@ -570,16 +570,16 @@ name = "SSH access handover"
 not_built = "The connector is built, but it has authorized a key only on an emulator of a server. Adding keys to real servers does not exist yet. The demo never asks for any key."
 outputs = ["your successor's activated access", "an entry in the effect ledger"]
 payload = ["Access to the listed servers for your successor's public key.", "Instructions on which servers to take over and when to remove your key."]
-permissions = ["Your successor's verified public key, registered in the plan.", "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.", "No private key in the plan, the repository or on the web."]
+permissions = ["Your successor's verified public key in the store of the plan's host; the connector's binding only refers to it.", "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.", "No private key in the plan, the repository or on the web."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Successor key activated", "Outcome record"]
-retention = "The log records the added public key's fingerprint, the servers and the time. Nobody stores a private key."
-story = "Ondra runs a small newsroom's servers on his own. He registers his colleague Eva's public key in the plan, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan cannot tell, but the window is longer than a weekend and nothing starts. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
+retention = "The log records the time and digests of the request and the answer. Neither the key nor the names of the servers can be read from it. Nobody stores a private key."
+story = "Ondra runs a small newsroom's servers on his own. He stores his colleague Eva's public key with the plan's host, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan cannot tell, but the window is longer than a weekend and nothing starts. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
 story_title = "A server opens to another key"
 threats = "Whoever knows your private key is you, as far as a server can tell; so it is not handed over and your successor gets their own. A forged public key would open your servers to a stranger, so check it with your successor in person. Their access should carry only the rights they need. If your own key must go after all, it is encrypted for your successor on your device, then removed and replaced on every server after the handover."
 timing = "Your successor signs in with their key and takes over following the operational handover. Then they remove your key from the servers, so access stays with them and whoever they choose."
 valid = "Only this effect's own rule starts it: silence on channels proven to be working, friends' attestations, the coordinators' agreement and a hold. A channel outage gives an unknown outcome, and unknown pauses the plan."
 visibility_note = "Restricted to your successor and the listed servers. No key and no server address is published."
-what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you."
+what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You store their public key in advance with the plan's host, and once the plan decides, it is added to the allowed keys. The plan itself does not hold the key. Your private key stays with you."
 who = "An administrator or colleague you name, whose public key you checked with them in person. Or two people, each with a key of their own."
 
 [[extra.text.faq]]
@@ -588,7 +588,7 @@ id = "q1"
 q = "Does my successor need my private key?"
 
 [[extra.text.faq]]
-a = "You can register two successors, each with their own key. A new key needs a new authorized revision of the plan; it is never added through a web page."
+a = "You can name two successors in the plan and store a key for each with its host. A new successor needs a new authorized revision of the plan; none is added through a web page."
 id = "q2"
 q = "What if my successor loses their key?"
 

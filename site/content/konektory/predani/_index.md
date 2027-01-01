@@ -464,12 +464,12 @@ label = "Kontinuita a provoz"
 path = "konektory/predani/skupina/kontinuita-a-provoz/"
 
 [[extra.items]]
-description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+description = "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
 id = "repository-visibility"
-inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů povolených ke zveřejnění", "výsledek kontroly historie"]
+inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů povolených ke zveřejnění"]
 outputs = ["žádost o změnu viditelnosti u forge", "záznam v deníku efektů s odpovědí forge"]
 path = "konektory/predani/zverejneni-repozitare/"
 reversibility = "irreversible"
@@ -486,7 +486,7 @@ use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech, jejichž zdraví je prokázané, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější podmínky než pro soukromé předání, třeba víc přátel a delší zadržení. Ticho na kanálu, o jehož zdraví nic nevíme, je neznámo a plán počká."
 visibility = "public"
 visibility_label = "veřejné"
-what = "Plán přepne vybraný soukromý repozitář na veřejný, třeba aby tvůj projekt mohl žít dál i bez tebe. Neudělá to hned: repozitář musí nejdřív projít kontrolou, kterou sis připravil předem, a splnit přísnější a nezávislé podmínky než soukromé předání. Samotnou změnu provede forge podle svých pravidel; plán o ni jen požádá s oprávněním, které mu dáš."
+what = "Plán přepne vybraný soukromý repozitář na veřejný, třeba aby tvůj projekt mohl žít dál i bez tebe. Neudělá to hned: nejdřív musí platit podmínky, které sis v plánu nastavil. Obsah ani historii repozitáře přitom nikdo nekontroluje, to musíš udělat předem. Samotnou změnu provede forge podle svých pravidel; plán o ni jen požádá s oprávněním, které mu dáš."
 who = "Kdokoli. Jakmile je repozitář veřejný, může ho číst, klonovat a kopírovat celý svět, i s celou historií commitů. Typicky komunita, uživatelé tvého kódu a lidé, kteří ho budou dál udržovat."
 words = "Zveřejnění repozitáře Repository visibility change Zveřejnění repozitáře · Zveřejnění soukromého repozitáře, když se neozveš · Repository visibility change · Making a private repository public if you go silent · GitHub · GitLab · repo Výstupní konektory Zveřejnit připravený obsah"
 
@@ -1404,7 +1404,7 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 valid = "Spustí ho jen pravidlo tohoto efektu: ticho na prokazatelně funkčních kanálech, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a ten plán pozastaví."
 visibility = "restricted"
 visibility_label = "omezený okruh"
-what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč máš zaregistrovaný předem a po rozhodnutí plánu se přidá mezi povolené. Tvůj soukromý klíč zůstává jen u tebe."
+what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč předem uložíš v nastavení hostitele plánu a po rozhodnutí plánu se přidá mezi povolené. V samotném plánu klíč není. Tvůj soukromý klíč zůstává jen u tebe."
 who = "Správce nebo kolega, kterého jmenuješ a jehož veřejný klíč jsi s ním ověřil osobně. Případně dva lidé, z nichž každý má vlastní klíč."
 words = "Předání SSH přístupu SSH access handover Předání SSH přístupu · SSH přístup k serverům pro nástupce bez sdílení klíče · SSH access handover · SSH access to your servers without sharing your key Výstupní konektory Předat přístup nebo obnovu"
 

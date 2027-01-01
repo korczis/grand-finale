@@ -391,10 +391,20 @@ fn each_effect_is_said_and_drawn() {
                 .unwrap_or_else(|| panic!("{lang}: no words for {key}"))
                 .clone()
         };
-        for (e, word) in [
-            (grant(), "grant_access"),
-            (transfer(), "transfer_ownership"),
-            (make_public(), "make_public"),
+        let level = |to: Access| {
+            let mut e = grant();
+            if let Effect::GrantAccess { access, .. } = &mut e {
+                *access = to;
+            }
+            e
+        };
+        let mut sentences = std::collections::BTreeSet::new();
+        for (e, word, own) in [
+            (level(Access::Read), "grant_access", "grant_access_read"),
+            (level(Access::Write), "grant_access", "grant_access_write"),
+            (level(Access::Admin), "grant_access", "grant_access_admin"),
+            (transfer(), "transfer_ownership", "transfer_ownership"),
+            (make_public(), "make_public", "make_public"),
         ] {
             let p = with(&e);
             let described = describe(&p, &validate(&p), &words);
@@ -407,15 +417,14 @@ fn each_effect_is_said_and_drawn() {
                 .collect();
             let said = lines.join("\n");
             // The effect in its own sentence, and what follows the friends' quorum.
-            let own = words(&format!("say_{word}"));
+            let own = words(&format!("say_{own}"));
             let end = own.rsplit('}').next().unwrap().to_string();
-            let resource = e.resource().unwrap();
-            assert!(
-                lines
-                    .iter()
-                    .any(|l| l.contains(resource) && l.ends_with(&end)),
-                "{lang} {word}: {said}"
-            );
+            let (resource, purpose) = (e.resource().unwrap(), e.purpose().unwrap());
+            let line = lines
+                .iter()
+                .find(|l| l.contains(resource) && l.contains(purpose) && l.ends_with(&end));
+            let line = line.unwrap_or_else(|| panic!("{lang} {word}: {said}"));
+            assert!(sentences.insert(line.to_string()), "said twice: {line}");
             let then = words(&format!("say_then_{word}"));
             assert!(said.contains(&then), "{lang} {then}: {said}");
             let action = p.node("release").unwrap();
@@ -427,6 +436,16 @@ fn each_effect_is_said_and_drawn() {
             };
             assert!(drawn.contains(&to), "{lang} {to}: {drawn}");
         }
+        // A resource under a document's id is still named by its id, never by the document's label.
+        let document = journalist().documents[0].clone();
+        let mut e = transfer();
+        if let Effect::TransferOwnership { resource, .. } = &mut e {
+            *resource = document.id.clone();
+        }
+        let p = with(&e);
+        let said = describe(&p, &validate(&p), &words)["sections"].to_string();
+        assert!(said.contains(&document.id), "{lang}: {said}");
+        assert!(!said.contains(&document.label), "{lang}: {said}");
     }
 }
 

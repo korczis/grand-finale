@@ -1,11 +1,11 @@
 ---
 title: "repository-visibility"
-description: "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description: "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 ---
 
 # Repository visibility change
 
-The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the repository first passes a review you prepared in advance and meets stricter, independent conditions than a private delivery. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it.
+The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the conditions you set in the plan must hold first. Nobody checks the content or the history of the repository then, so you do that in advance. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it.
 
 On the site: [English](https://ifever.dev/en/connectors/release/repository-visibility-change/), [Czech](https://ifever.dev/konektory/predani/zverejneni-repozitare/).
 

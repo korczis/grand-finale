@@ -404,7 +404,8 @@ fn a_lost_answer_is_held_until_a_person_resolves_it() {
 fn prepare_refuses_an_intent_its_node_does_not_carry_and_an_oversized_request() {
     let plan = plan_with(&grant(Access::Read));
     let run = scenario(&plan, "silent-release");
-    let trace = evaluate(&plan, &run.log, now(&run));
+    let granted = evaluate(&plan, &run.log, now(&run));
+    let trace = &granted;
     let mut intent = trace
         .intents
         .iter()
@@ -421,7 +422,7 @@ fn prepare_refuses_an_intent_its_node_does_not_carry_and_an_oversized_request() 
         COLLABORATOR_ACCESS_GRANTOR.prepare(&Order {
             binding: &b,
             plan: &plan,
-            trace: &trace,
+            trace,
             intent,
             secrets: &NoSecrets,
         })
@@ -436,6 +437,24 @@ fn prepare_refuses_an_intent_its_node_does_not_carry_and_an_oversized_request() 
     );
     intent.node = "missing".into();
     assert!(prepare(&intent).is_err());
+    // Called without the gateway, an access connector refuses a transfer: it asks for no access.
+    let r = authorized(&transfer());
+    let trace = evaluate(&r.plan, &r.run.log, now(&r.run));
+    let kind = "simulated_transfer_ownership";
+    let err = COLLABORATOR_ACCESS_GRANTOR
+        .prepare(&Order {
+            binding: &b,
+            plan: &r.plan,
+            trace: &trace,
+            intent: trace.intents.iter().find(|i| i.kind == kind).unwrap(),
+            secrets: &NoSecrets,
+        })
+        .unwrap_err();
+    assert!(
+        err.to_string()
+            .contains(&format!("does not execute {kind}")),
+        "{err}"
+    );
     // A purpose no valid plan has makes the request too large; it is refused, never cut.
     let mut big = plan_with(&Effect::GrantAccess {
         resource: "repo.archive".into(),
@@ -444,6 +463,7 @@ fn prepare_refuses_an_intent_its_node_does_not_carry_and_an_oversized_request() 
         purpose: "x".repeat(20 * 1024),
     });
     big.authorization = None;
+    let trace = &granted;
     let intent = trace
         .intents
         .iter()
@@ -452,7 +472,7 @@ fn prepare_refuses_an_intent_its_node_does_not_carry_and_an_oversized_request() 
     let order = Order {
         binding: &b,
         plan: &big,
-        trace: &trace,
+        trace,
         intent,
         secrets: &NoSecrets,
     };

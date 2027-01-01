@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 99
+count = 103
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -403,6 +403,11 @@ description = "Test normal confirmation, forgery, outages, late replies and your
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.groups.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [[extra.groups]]
 at = "en/connectors/"
 title = "Connectors"
@@ -700,6 +705,25 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "An unsigned change of the plan triggers nothing. For a new signed version, however, the proof is not complete."
+path = "en/proofs/a-cycle-keeps-its-plan/"
+title = "A cycle keeps the plan it started with"
+
+[[extra.groups.items]]
+description = "Handovers and notices go to recipients of the signed plan, challenges to the principal, requests to registered friends."
+path = "en/proofs/only-named-recipients/"
+title = "Only the people the plan names receive anything"
+
+[[extra.groups.items]]
+description = "Settings that fail the shared contract are not saved by any rule of the connector's own."
+path = "en/proofs/connector-rules-only-refuse/"
+title = "A connector's rules can only refuse"
 
 [[extra.groups]]
 at = "en/people/"

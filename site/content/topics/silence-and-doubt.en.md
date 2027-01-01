@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 85
+count = 89
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
@@ -404,9 +404,19 @@ at = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
+description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
+path = "en/academy/"
+title = "Academy"
+
+[[extra.groups.items]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
+
+[[extra.groups.items]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
 
 [[extra.groups]]
 at = "en/faq/"
@@ -610,6 +620,20 @@ title = "Handing over PGP and cryptographic keys to a successor"
 description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan asks for it at the right time, to view only; it holds no password."
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "Silence counts only on a channel that is shown to have worked the whole time. Otherwise the plan stops."
+path = "en/proofs/unknown-pauses/"
+title = "What cannot be verified pauses the plan"
+
+[[extra.groups.items]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+path = "en/proofs/too-little-evidence/"
+title = "Too little evidence is never enough"
 
 [[extra.groups]]
 at = "en/people/"

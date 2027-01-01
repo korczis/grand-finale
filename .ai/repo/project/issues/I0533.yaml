@@ -1,0 +1,30 @@
+id: I0533
+milestone: M022
+title: "Silence, time and place: the engine holes the quorum found"
+slug: engine-safety-holes
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "No plan and no log makes the engine take one healthy channel for two, refuse a reply given in the time the person was told, or tell where somebody is after they withdrew the permission."
+why: "The owner on 2026-12-31, verbatim: 'nahod quorum, udelejte pruzkum a dotahnet e to do produkcni kvality'. Two independent reviewers (GPT-6 and a second Claude) opposed the proposal in rounds; each defect was confirmed by a test that fails on f890d4bc."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "formal/GrandFinale/"
+  - "registry/site.toml"
+  - "docs/wiki/Plan-Schema.md"
+depends_on: [I0133, I0124]
+acceptance_criteria:
+  - "A challenge that names a channel twice is refused (duplicate_channel), and with validation bypassed the channel counts once; WindowMet in the Lean model asks for distinct channels"
+  - "A second window of one challenge (shared_challenge) and a step between a challenge and its window (window_delayed) are refused, and with validation bypassed the window is unknown, in Rust and in Lean"
+  - "After a withdrawn permission no observer brings back a position, an arrival or a deviation, and an alert carries a position only of its session, within it and never from after the alert"
+  - "An entry with a repeated number never removes the position from an alert already raised"
+  - "A policy's grace too large to count is refused and never overflows"
+  - "The simulator gives a reply only to a question asked on its channel, and friends nobody asked attest nothing"
+validation:
+  - "cargo test --workspace --locked"
+  - "cargo xtask formal --audit"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2027-01-01
+updated_at: 2027-01-01

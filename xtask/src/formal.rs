@@ -32,9 +32,16 @@ const INVARIANTS: usize = 19;
 const ALLOWED_AXIOMS: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];
 const REJECTED: &str = "evidence.rejected.";
 
-const INVARIANT_KEYS: [&str; 9] = [
+const INVARIANT_KEYS: [&str; 16] = [
     "id",
     "title",
+    "slug_cs",
+    "slug_en",
+    "name",
+    "lead",
+    "plain",
+    "assumes",
+    "rules",
     "theorem",
     "rust_tests",
     "scenarios",
@@ -57,6 +64,8 @@ const THREAT_KEYS: [&str; 12] = [
     "gap",
     "cs",
 ];
+/// The texts of an invariant a page shows, each with its Czech twin.
+const INVARIANT_TWINS: [&str; 4] = ["title", "name", "lead", "plain"];
 const TWINS: [&str; 3] = ["threat", "failure", "mitigation"];
 
 /// Everything the two tables are judged against.
@@ -137,7 +146,7 @@ impl Evidence {
 }
 
 /// Every file under `dir` with this ending, sorted by path, without build output.
-fn sources(
+pub fn sources(
     root: &Path,
     dir: &str,
     ending: &str,
@@ -297,7 +306,7 @@ impl Findings<'_> {
         if text(&cs, "gap").is_empty() != text(row, "gap").is_empty() {
             self.add("cs.gap must exist exactly when gap does");
         }
-        self.unknown_keys(&cs, &[keys, &["gap"]].concat(), "cs.");
+        self.unknown_keys(&cs, &[keys, &["gap", "assumes"]].concat(), "cs.");
     }
 
     fn evidence(&mut self, e: &Evidence, tests: &[&str], scenarios: &[&str]) {
@@ -350,8 +359,17 @@ fn judge_invariants(e: &Evidence, out: &mut Vec<String>) {
             all: out,
         };
         f.unknown_keys(row, &INVARIANT_KEYS, "");
-        f.missing(row, &["title", "theorem", "status"]);
-        f.twins(row, &["title"]);
+        f.missing(row, &["theorem", "status", "slug_cs", "slug_en"]);
+        f.missing(row, &INVARIANT_TWINS);
+        f.twins(row, &INVARIANT_TWINS);
+        let twins = czech(row);
+        match (list(row, "assumes"), list(&twins, "assumes")) {
+            (Some(en), Some(cs)) if en.len() == cs.len() => {}
+            _ => f.add("assumes and cs.assumes must be lists of the same length"),
+        }
+        if list(row, "rules").is_none_or(|r| r.is_empty()) {
+            f.add("rules must name at least one rule of registry/rules.toml");
+        }
         let theorem = text(row, "theorem");
         if !theorem
             .strip_prefix("GrandFinale.")
@@ -797,6 +815,23 @@ mod tests {
             ),
             ("id = \"INV-015\"", "id = \"INV-016\"", "invariant ids"),
             ("title = \"Identity", "title = \"\" #", "missing title"),
+            (
+                "lead = \"A handover",
+                "lead = \"\" #",
+                "INV-001: missing lead",
+            ),
+            ("cs.lead = ", "# ", "INV-001: missing cs.lead"),
+            ("slug_en = ", "# ", "INV-001: missing slug_en"),
+            (
+                "cs.assumes = []",
+                "cs.assumes = [\"x\"]",
+                "assumes and cs.assumes must be lists of the same length",
+            ),
+            (
+                "rules = [\"safe-path-to-action\", \"node-agreement\", \"hold-and-stand-down\"]",
+                "rules = []",
+                "INV-001: rules must name at least one rule",
+            ),
             (
                 "rust_tests = []",
                 "rust_tests = 1",

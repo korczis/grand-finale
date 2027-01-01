@@ -26,6 +26,31 @@ On `main` the Pages workflow (`.github/workflows/pages.yml`) calls the Rust gate
 proofs (`lean.yml`) and deploys only when both and the site job passed, so a commit with a red test
 or proof never reaches production. `scripts/deploy-gates.test.mjs` refuses a deploy that skips one.
 
+### The way back from a bad deploy
+
+The production check (`verify`) runs after the deploy, so a fault it finds is already live. The site of
+every run on `main` is kept for 14 days, and running the `deploy` job of the last good run again serves
+that site without a new build:
+
+```sh
+gh run list --workflow pages.yml --branch main --status success   # the last good run
+run=<its id>
+# its site must still be there: github-pages, expired false
+gh api "repos/korczis/grand-finale/actions/runs/$run/artifacts" --jq '.artifacts[] | [.name, .expired, .expires_at]'
+job=$(gh run view "$run" --json jobs --jq '.jobs[] | select(.name == "deploy").databaseId') &&
+  sha=$(gh run view "$run" --json headSha --jq .headSha) && [ -n "$job" ] && [ -n "$sha" ] &&
+  gh run rerun --job "$job" && sleep 10 &&
+  gh run watch "$run" --exit-status &&                            # deploy, then verify on production
+  served=$(curl -fsS "https://ifever.dev/revision.txt?t=$(date +%s)") && [ "$served" = "$sha" ] && echo "back on $sha"
+```
+
+It is back only when the last line is printed. A site whose artifact has expired is built again by
+`gh run rerun "$run"`, which takes as long as a deploy. GitHub runs a run again for 30 days at most; after
+that the way back is a commit that reverts the fault.
+
+`main` still holds the fault, and the next merge would serve it again, so its revert or repair follows at
+once.
+
 The steps of `.github/workflows/ci.yml`, in order:
 
 <!-- gf:ci:begin: written by cargo xtask gen from .github/workflows/ci.yml -->
@@ -181,6 +206,21 @@ accepts a plan when, and only when, the evaluator would allow the effect after e
 answer equals that of walking every route, and each of the 16 combinations of outcomes is judged as
 in the proof.
 
+## A page for every invariant
+
+Each row of `formal/invariants.toml` has a page in both languages
+([Proofs](https://ifever.dev/en/proofs/)), written by `xtask/src/proofs.rs`. The page keeps two facts
+apart. "Proven in the model" gives the theorem, its place in the Lean source and what it assumes.
+"Exercised in the code" gives the Rust tests and the scenarios. A recorded gap follows them at once,
+and the index lists the invariants with a gap as a group of their own. The plain wording, the
+assumptions and the rules an invariant stands behind are typed in its row and reviewed by a person:
+no check compares a sentence with the theorem.
+
+`cargo xtask gen --check` refuses a row without its texts in both languages, so no invariant can lack
+its page. It also refuses a theorem, a test or a rule that the repository does not have.
+`proofs.spec.mjs` reads the rows again and compares them with the built pages, and it follows the links
+from an invariant to its rules and scenarios and back.
+
 ## Connector rules: tests, a benchmark and a proof
 
 `crates/gf-connect/tests/modules.rs` runs every case each connector's `config.toml` states.
@@ -220,6 +260,11 @@ the list of the commit a change starts from, so it only shrinks. The page of all
 - `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
+- `proofs.spec.mjs`: the page of every invariant against its row (see above)
+  and its drawing: readable at 390 and 1280 px, with no name wider than its card.
+- `top-links.spec.mjs`: the reference links of the top bar in both languages, from 390 to 1536 px, on
+  both sides of each breakpoint and in a wide font: nothing wraps, is cut or overlaps, and each
+  target is at least 44 px.
 - `coverage.mjs`: a gate that every executable line of every script under `site/static/js` ran. The
   scripts are found by git; the generated output checks are not judged there, with the reason.
 

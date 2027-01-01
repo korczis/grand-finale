@@ -622,8 +622,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.agreed",'
-text = "crates/gf-engine/src/eval.rs:1996"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1996"
+text = "crates/gf-engine/src/eval.rs:2023"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2023"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -632,8 +632,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(rs.contains(&"coordination.agreed"));'
-text = "crates/gf-engine/tests/semantics.rs:2059"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
+text = "crates/gf-engine/tests/semantics.rs:2334"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2334"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -710,8 +710,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1900"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1900"
+text = "crates/gf-engine/src/eval.rs:1927"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1927"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -720,8 +720,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'let dispute = at(&full.trace, "coordination.disagreement").remove(0);'
-text = "crates/gf-engine/tests/semantics.rs:1750"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1750"
+text = "crates/gf-engine/tests/semantics.rs:2025"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2025"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -767,8 +767,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.round_failed",'
-text = "crates/gf-engine/src/eval.rs:1958"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1958"
+text = "crates/gf-engine/src/eval.rs:1985"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1985"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -777,13 +777,13 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'at(&full.trace, "coordination.round_failed"),'
-text = "crates/gf-engine/tests/semantics.rs:1743"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1743"
+text = "crates/gf-engine/tests/semantics.rs:2018"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2018"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert!(at(&t, "coordination.round_failed").is_empty());'
-text = "crates/gf-engine/tests/semantics.rs:1763"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1763"
+text = "crates/gf-engine/tests/semantics.rs:2038"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2038"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -830,8 +830,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.pause",'
-text = "crates/gf-engine/src/eval.rs:1975"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1975"
+text = "crates/gf-engine/src/eval.rs:2002"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2002"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -840,8 +840,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'assert_eq!(at(&full.trace, "coordination.pause"), [deadline(1)]);'
-text = "crates/gf-engine/tests/semantics.rs:1746"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1746"
+text = "crates/gf-engine/tests/semantics.rs:2021"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2021"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -893,8 +893,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn action("
-text = "crates/gf-engine/src/eval.rs:1739"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1739"
+text = "crates/gf-engine/src/eval.rs:1766"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1766"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -903,23 +903,23 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.disagreement"
-text = "crates/gf-engine/src/eval.rs:1900"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1900"
+text = "crates/gf-engine/src/eval.rs:1927"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1927"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/src/eval.rs:1958"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1958"
+text = "crates/gf-engine/src/eval.rs:1985"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1985"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.pause"
-text = "crates/gf-engine/src/eval.rs:1975"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1975"
+text = "crates/gf-engine/src/eval.rs:2002"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2002"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.agreed"
-text = "crates/gf-engine/src/eval.rs:1996"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1996"
+text = "crates/gf-engine/src/eval.rs:2023"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2023"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -927,7 +927,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2561 · funkcí: 39"
+text = "řádků: 2588 · funkcí: 39"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -946,33 +946,33 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 49"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/tests/semantics.rs:1743"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1743"
+text = "crates/gf-engine/tests/semantics.rs:2018"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2018"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.pause"
-text = "crates/gf-engine/tests/semantics.rs:1746"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1746"
+text = "crates/gf-engine/tests/semantics.rs:2021"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2021"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.disagreement"
-text = "crates/gf-engine/tests/semantics.rs:1750"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1750"
+text = "crates/gf-engine/tests/semantics.rs:2025"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2025"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.round_failed"
-text = "crates/gf-engine/tests/semantics.rs:1763"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1763"
+text = "crates/gf-engine/tests/semantics.rs:2038"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2038"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "coordination.agreed"
-text = "crates/gf-engine/tests/semantics.rs:2059"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
+text = "crates/gf-engine/tests/semantics.rs:2334"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2334"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1536,10 +1536,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1739
+line = 1766
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1739"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1766"
 
 [extra.enforced.test]
 line = 60
@@ -1706,6 +1706,38 @@ description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři 
 id = "coordination-round"
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
+[[extra.proofs]]
+description = "Předání nastane jen po ověřeném tichu, shodě přátel, souhlasu koordinátorů a celé ochranné lhůtě."
+id = "inv-001"
+path = "dukazy/ucinek-jen-s-povolenim/"
+status = "simulated"
+status_label = "simulováno"
+title = "Bez povolení se nestane nic"
+
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
+
+[[extra.proofs]]
+description = "Svědectví přátel a souhlas koordinátorů jsou dvě oddělené podmínky. Jedna druhou nikdy nesplní."
+id = "inv-007"
+path = "dukazy/pratele-nejsou-servery/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přátelé nenahradí servery a servery přátele"
+
+[[extra.proofs]]
+description = "Dát přístup, předat něco natrvalo nebo to zveřejnit vyžaduje stejné důkazy jako vydání dokumentu."
+id = "inv-019"
+path = "dukazy/predani-jen-po-cele-ceste/"
+status = "simulated"
+status_label = "simulováno"
+title = "Přístup a vlastnictví přejdou jen po celé cestě"
 
 [[extra.questions]]
 path = "otazky/#operator"

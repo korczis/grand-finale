@@ -420,13 +420,14 @@ impl<'p> Ev<'p> {
             .collect()
     }
 
-    /// Whether an earlier copy of these words was accepted: they counted once, and the copy stands
-    /// nothing down. The earlier copy is the original. The model's `hasHeard` (`Eval.lean`) says
+    /// Whether these words were accepted before, in an earlier copy or in this very entry, which the
+    /// next step reads again when it starts in the second that ended the last one: they counted
+    /// once, and stand nothing down. The earlier copy is the original. The model's `hasHeard` (`Eval.lean`) says
     /// the same only of the responses to one challenge inside a stand-down; for attestations,
     /// acknowledgments and copies across steps, `tests/early_entries.rs` is the evidence.
     fn counted_before(&self, i: usize) -> bool {
         let e = &self.log[i];
-        counted_by_a_step(e.ev).is_some() && self.accepted.get(&e.first).is_some_and(|&j| j < i)
+        counted_by_a_step(e.ev).is_some() && self.accepted.get(&e.first).is_some_and(|&j| j <= i)
     }
 
     /// Whether this step skips the entry: its words counted before, or this step has read them. A
@@ -525,7 +526,7 @@ impl<'p> Ev<'p> {
                 let ok = self
                     .challenges
                     .values()
-                    .any(|ch| self.check_response(cycle, ch, ch.expires, ev).is_ok());
+                    .any(|ch| self.check_response(cycle, ch, ev).is_ok());
                 if !ok {
                     None
                 } else if *verifier != self.plan.principal.verifier {
@@ -700,7 +701,6 @@ impl<'p> Ev<'p> {
         &self,
         cycle: u32,
         ch: &ChallengeInfo,
-        expires: Instant,
         ev: &Evidence,
     ) -> Result<String, String> {
         let Evidence::Response {
@@ -731,7 +731,7 @@ impl<'p> Ev<'p> {
         if purpose != &ch.purpose {
             return Err("wrong_purpose".into());
         }
-        if expires_at != &format_instant(expires) {
+        if expires_at != &format_instant(ch.expires) {
             return Err("wrong_expiry".into());
         }
         let st = response_statement(
@@ -758,8 +758,12 @@ impl<'p> Ev<'p> {
         let limit = to + HEALTH_SETTLE;
         let ended = self.log.partition_point(|e| e.at < to);
         let last = self.log.partition_point(|e| e.at < limit);
+        // Each channel once: one named twice is still one way to the person.
         let mut said: Vec<(String, Observed)> = channels
             .iter()
+            .enumerate()
+            .filter(|(i, c)| !channels[..*i].contains(c))
+            .map(|(_, c)| c)
             .map(|c| (c.clone(), Observed::new(from, to)))
             .collect();
         let mut at = to;
@@ -830,19 +834,9 @@ impl<'p> Ev<'p> {
                     } else {
                         let nonce = derive_nonce(&self.digest, k, &node, purpose);
                         // The window that follows sets the expiry; find it now so the request is complete.
-                        let expires = plan
-                            .nodes
-                            .iter()
-                            .find_map(|w| match &w.spec {
-                                NodeSpec::Window {
-                                    challenge,
-                                    duration,
-                                    ..
-                                } if challenge == &node => parse_span(duration).ok(),
-                                _ => None,
-                            })
-                            .map(|d| t + d)
-                            .unwrap_or(t);
+                        let window = plan.window_of(&node);
+                        let expires =
+                            t + window.map_or(0, |(_, d)| parse_span(d).expect("validated"));
                         self.challenges.insert(
                             node.clone(),
                             ChallengeInfo {
@@ -915,6 +909,19 @@ impl<'p> Ev<'p> {
                         );
                         return self.route(k, &node, "unknown", t, &mut path, summary);
                     };
+                    if we != ch.expires {
+                        // The validator refuses such a plan; here nothing is counted as silence.
+                        self.ev(
+                            t,
+                            Some(k),
+                            Some(&node),
+                            "violation",
+                            "window.no_challenge",
+                            "the challenge was issued for a window that ends at another time",
+                            None,
+                        );
+                        return self.route(k, &node, "unknown", t, &mut path, summary);
+                    }
                     let ch = &ch;
                     let mut confirmed_on: BTreeSet<String> = BTreeSet::new();
                     let mut confirmed_at = None;
@@ -1004,7 +1011,7 @@ impl<'p> Ev<'p> {
                         }
                         match ev {
                             Evidence::Response { channel, .. } => {
-                                match self.check_response(k, ch, we, ev) {
+                                match self.check_response(k, ch, ev) {
                                     Ok(c) => {
                                         self.accept(i);
                                         if confirmed_on.insert(c.clone()) {
@@ -1028,6 +1035,25 @@ impl<'p> Ev<'p> {
                                         }
                                     }
                                     Err(code) => {
+                                        // A late reply to an earlier question of this cycle stands
+                                        // it down here as it does after the window.
+                                        let code = match self.stand_down(k, ev) {
+                                            Some(Ok((rule, why))) => {
+                                                self.accept(i);
+                                                self.ev(
+                                                    at,
+                                                    Some(k),
+                                                    Some(&node),
+                                                    "accepted",
+                                                    rule,
+                                                    why,
+                                                    Some(seq),
+                                                );
+                                                return End::Cancelled { at };
+                                            }
+                                            Some(Err(late)) => late,
+                                            None => code,
+                                        };
                                         rejected += 1;
                                         let rule = format!("evidence.rejected.{code}");
                                         self.ev(
@@ -1260,7 +1286,8 @@ impl<'p> Ev<'p> {
                             .policy(&call.policy)
                             .and_then(|p| p.call_int(&call.function, &ctx))
                         {
-                            Ok(h) if h * HOUR >= lo && h * HOUR <= hi => {
+                            // Hours too many to count in seconds are outside the bounds too.
+                            Ok(h) if h.checked_mul(HOUR).is_some_and(|s| lo <= s && s <= hi) => {
                                 dur = h * HOUR;
                                 self.ev(
                                     t,

@@ -188,8 +188,10 @@ If a cycle ends at an action that grants access, hands over ownership or makes a
 then its path is one `path_refusal` allows; a channel was reported healthy and complete, and a window
 on the path stood on verified channels; a quorum on the path was met by the friends' valid
 attestations; `threshold` distinct coordinators acknowledged exactly this action within one round; and
-the effect happened at the end of the hold, with no stand-down received up to that second. Hypothesis:
-positive windows (`validate.rs`, fn `validate`). -/
+the effect happened at the end of the hold, with no stand-down received from the second of the
+agreement up to that second. The statement does not say when in the round the agreement came, and a
+stand-down before it is the subject of the earlier invariants. Hypothesis: positive windows
+(`validate.rs`, fn `validate`). -/
 theorem inv019_delegation_needs_the_full_path {cfg : Cfg} {k m fuel : Nat} {sched : Ident}
     {opn he : Instant} {ints : List Intent} {vs : List Vouched} {s' : St} {n : Node} {eff : Effect}
     {coord : Coordination} {hold : Span} (hw : WindowsPositive cfg.plan)

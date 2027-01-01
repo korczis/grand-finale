@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the merged commit with a test that cuts a log at every second around the end of a hold"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T22:55:20Z
+started_at: 2026-12-19T22:55:10Z
+started_event: sha256:3cdbad795e6704d738bb0cbcb8a26eeae6d92a223e44e6035517bc55bc7ff453
+verified_at: 2026-12-19T22:55:13Z
+verified_event: sha256:26b0c9657b7920922d5572fb9899499f5179cb5181d77b074bd59a5a80629c65
+completed_at: 2026-12-19T22:55:20Z
+completed_event: sha256:38ae790bc892a112c0fdc85bb971288426f1d32fbd8b73183719188dc1414185
+evidence:
+  - covers: "the merged commit with a test that cuts a log at every second around the end of a hold"
+    type: ci
+    command: "cargo test --workspace --locked in the engine / rust job, and the proofs job, of the pages workflow"
+    result: "ee0a62a2 (#133) is inside the served 469f21e6. crates/gf-engine/tests/semantics.rs an_effect_once_given_is_not_taken_back_by_a_later_entry cuts the log at end-1, end, end+1 and end+2 of the hold and asserts next_deadline is end+1; nothing_given_is_taken_back_by_an_entry_of_the_same_second and a_host_that_wakes_at_the_named_deadline_reaches_the_effect complete it. All passed in the engine / rust job of run 50524884802 (deploy of 469f21e6); INV-011 in formal/invariants.toml binds them, and the proofs job passed."
+    artifact: "crates/gf-engine/tests/semantics.rs"
+    commit: ee0a62a284308843f47d03c94f376529cc841581
+    recorded_at: 2026-12-19T22:55:18Z

@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 126
+count = 133
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -779,6 +779,45 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "The engine has no way to say that someone died. Without a friend's valid word, no length of silence leads to a handover."
+path = "en/proofs/silence-is-not-death/"
+title = "A missed check-in never means death"
+
+[[extra.groups.items]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+path = "en/proofs/everyone-speaks-for-themselves/"
+title = "Everyone speaks only for themselves"
+
+[[extra.groups.items]]
+description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+path = "en/proofs/an-invalid-proof-is-refused/"
+title = "An invalid or revoked proof is refused"
+
+[[extra.groups.items]]
+description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
+path = "en/proofs/friends-are-not-servers/"
+title = "Friends cannot stand in for servers, nor servers for friends"
+
+[[extra.groups.items]]
+description = "Every handover rests on a verified channel, verified silence and enough distinct friends. Without them it never happens."
+path = "en/proofs/too-little-evidence/"
+title = "Too little evidence is never enough"
+
+[[extra.groups.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+path = "en/proofs/handover-needs-the-full-path/"
+title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
+path = "en/proofs/"
+title = "Proofs"
 
 [[extra.groups]]
 at = "en/people/"

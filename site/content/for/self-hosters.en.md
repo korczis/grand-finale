@@ -47,6 +47,12 @@ id = "connect-a-service"
 path = "en/academy/connect-a-service/"
 title = "Connect a service and keep the secret at home"
 
+[[extra.academy_links]]
+description = "Walk through four questions a plan must answer before it ever runs, and try the algorithms that decide them."
+id = "check-the-plan"
+path = "en/academy/check-the-plan/"
+title = "Have the plan checked before you trust it"
+
 [[extra.also]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
@@ -407,7 +413,7 @@ title = "Distributed node agreement"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.connectors_release]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

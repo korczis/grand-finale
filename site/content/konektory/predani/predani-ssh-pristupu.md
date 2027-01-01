@@ -561,7 +561,7 @@ path = "konektory/predani/#predat-pristup-nebo-obnovu"
 title = "Předat přístup nebo obnovu"
 
 [extra.text]
-configure = ["Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.", "Ověř s nástupcem otisk jeho veřejného klíče a zaregistruj ho v plánu.", "Připrav na serverech účet nebo záznam, který plán jen aktivuje.", "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí."]
+configure = ["Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.", "Ověř s nástupcem otisk jeho veřejného klíče a ulož klíč u hostitele plánu.", "Připrav na serverech účet nebo záznam, který plán jen aktivuje.", "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí."]
 demo = "Simulace výpadku kontaktu ukáže, že ticho na kanálu, o kterém není prokázáno, že funguje, skončí stavem neznámo a žádný přístup se nepřidá."
 failure = "Když server není dosažitelný, aktivace se zapíše jako nedokončená. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože přidání téhož klíče podruhé nic nezmění. Bez dostatečných důkazů se nic nepřidá."
 inputs = ["ověřený veřejný klíč nástupce", "seznam serverů a práv", "rozhodnutí plánu"]
@@ -570,16 +570,16 @@ name = "Předání SSH přístupu"
 not_built = "Konektor je postavený, ale klíč zatím povoloval jen na emulátoru serveru. Skutečné přidávání klíčů na servery neexistuje. Ukázka nikdy nežádá žádný klíč."
 outputs = ["aktivovaný přístup nástupce", "záznam v deníku efektů"]
 payload = ["Přístup na vyjmenované servery pro veřejný klíč nástupce.", "Pokyny, které servery převzít a kdy odebrat tvůj klíč."]
-permissions = ["Ověřený veřejný klíč nástupce, zaregistrovaný v plánu.", "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.", "Žádný soukromý klíč v plánu, v repozitáři ani na webu."]
+permissions = ["Ověřený veřejný klíč nástupce v úložišti hostitele plánu; vazba konektoru na něj jen odkazuje.", "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.", "Žádný soukromý klíč v plánu, v repozitáři ani na webu."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Aktivace klíče nástupce", "Záznam výsledku"]
-retention = "Deník zapíše otisk přidaného veřejného klíče, servery a čas. Soukromé klíče nikdo neukládá."
-story = "Ondra sám drží servery malé redakce. Do plánu zaregistruje veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán to nepozná, ale okno je delší než víkend a nic se nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
+retention = "Deník zapíše čas a otisky žádosti a odpovědi. Klíč ani jména serverů v něm čitelně nejsou. Soukromé klíče nikdo neukládá."
+story = "Ondra sám drží servery malé redakce. U hostitele plánu uloží veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán to nepozná, ale okno je delší než víkend a nic se nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
 story_title = "Server se otevře jinému klíči"
 threats = "Kdo zná tvůj soukromý klíč, je pro server tebou; proto se nepředává a nástupce dostane vlastní. Podvržený veřejný klíč by otevřel servery cizímu člověku, a proto ho ověř s nástupcem osobně. Přístup nástupce má mít jen ta práva, která potřebuje. Kdyby přece jen musel jít tvůj klíč, šifruje se pro nástupce na tvém zařízení a po předání se na všech serverech odebere a nahradí."
 timing = "Nástupce se přihlásí svým klíčem a převezme správu podle provozního předání. Pak tvůj klíč ze serverů odebere, takže přístup zůstane jen jemu a dalším, které sám určí."
 valid = "Spustí ho jen pravidlo tohoto efektu: ticho na prokazatelně funkčních kanálech, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a ten plán pozastaví."
 visibility_note = "Omezené na nástupce a vyjmenované servery. Žádný klíč ani adresa serveru se nezveřejňuje."
-what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč máš zaregistrovaný předem a po rozhodnutí plánu se přidá mezi povolené. Tvůj soukromý klíč zůstává jen u tebe."
+what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč předem uložíš v nastavení hostitele plánu a po rozhodnutí plánu se přidá mezi povolené. V samotném plánu klíč není. Tvůj soukromý klíč zůstává jen u tebe."
 who = "Správce nebo kolega, kterého jmenuješ a jehož veřejný klíč jsi s ním ověřil osobně. Případně dva lidé, z nichž každý má vlastní klíč."
 
 [[extra.text.faq]]
@@ -588,7 +588,7 @@ id = "q1"
 q = "Musí nástupce znát můj soukromý klíč?"
 
 [[extra.text.faq]]
-a = "Do plánu můžeš zaregistrovat dva nástupce s vlastními klíči. Nový klíč vyžaduje novou schválenou revizi plánu; přes web se nepřidává."
+a = "V plánu můžeš jmenovat dva nástupce a u hostitele uložit každému jeho klíč. Nový nástupce vyžaduje novou schválenou revizi plánu; přes web se nepřidává."
 id = "q2"
 q = "Co když nástupce svůj klíč ztratí?"
 

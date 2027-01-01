@@ -464,12 +464,12 @@ label = "Continuity and operations"
 path = "en/connectors/release/group/continuity/"
 
 [[extra.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
 id = "repository-visibility"
-inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public", "the result of the history review"]
+inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public"]
 outputs = ["a visibility change request to the forge", "an entry in the effect log with the forge's answer"]
 path = "en/connectors/release/repository-visibility-change/"
 reversibility = "irreversible"
@@ -486,7 +486,7 @@ use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publishing stricter conditions than a private delivery, such as more friends and a longer hold. Silence on a channel whose health is not known is unknown, and the plan waits."
 visibility = "public"
 visibility_label = "public"
-what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the repository first passes a review you prepared in advance and meets stricter, independent conditions than a private delivery. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
+what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the conditions you set in the plan must hold first. Nobody checks the content or the history of the repository then, so you do that in advance. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
 who = "Anyone. Once the repository is public, the whole world can read, clone and copy it, with its entire commit history. Typically the community, the people who use your code and whoever maintains it next."
 words = "Zveřejnění repozitáře Repository visibility change Zveřejnění repozitáře · Zveřejnění soukromého repozitáře, když se neozveš · Repository visibility change · Making a private repository public if you go silent · GitHub · GitLab · repo Output connectors Publish prepared content"
 
@@ -1404,7 +1404,7 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 valid = "Only this effect's own rule starts it: silence on channels proven to be working, friends' attestations, the coordinators' agreement and a hold. A channel outage gives an unknown outcome, and unknown pauses the plan."
 visibility = "restricted"
 visibility_label = "restricted"
-what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you."
+what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You store their public key in advance with the plan's host, and once the plan decides, it is added to the allowed keys. The plan itself does not hold the key. Your private key stays with you."
 who = "An administrator or colleague you name, whose public key you checked with them in person. Or two people, each with a key of their own."
 words = "Předání SSH přístupu SSH access handover Předání SSH přístupu · SSH přístup k serverům pro nástupce bez sdílení klíče · SSH access handover · SSH access to your servers without sharing your key Output connectors Hand over access or recovery"
 

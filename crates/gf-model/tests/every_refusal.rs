@@ -123,6 +123,42 @@ const REFUSED: &[Case] = &[
         "nodes[2].spec.min_healthy_channels",
         |p| spec(p, WINDOW)["min_healthy_channels"] = 4.into(),
     ),
+    // One channel named twice would count as two healthy ones.
+    ("duplicate_channel", "nodes[1].spec.channels", |p| {
+        spec(p, CHALLENGE)["channels"] = json!(["ch.email", "ch.email"])
+    }),
+    // The question names one expiry, so a second window could never be confirmed.
+    ("shared_challenge", "nodes[10].spec.challenge", |p| {
+        let mut second = p["nodes"][WINDOW].clone();
+        second["id"] = "window-2".into();
+        push(&mut p["nodes"], second);
+        push(
+            &mut p["edges"],
+            json!({"from": "window-2", "on": "confirmed", "to": "confirmed"}),
+        );
+        for e in p["edges"].as_array_mut().unwrap() {
+            if e["from"] == "policy" && e["on"] == "recheck" {
+                e["to"] = "window-2".into();
+            }
+        }
+    }),
+    // The challenge leads to a pause of its own policy first, and only then to its window.
+    ("window_delayed", "nodes[2].spec.challenge", |p| {
+        let mut second = p["nodes"][POLICY].clone();
+        second["id"] = "policy-2".into();
+        push(&mut p["nodes"], second);
+        for e in p["edges"].as_array_mut().unwrap() {
+            if e["from"] == "challenge" && e["on"] == "issued" {
+                e["to"] = "policy-2".into();
+            }
+        }
+        for on in ["escalate", "recheck", "review", "unknown"] {
+            push(
+                &mut p["edges"],
+                json!({"from": "policy-2", "on": on, "to": "window"}),
+            );
+        }
+    }),
     ("bad_reference", "nodes[2].spec.challenge", |p| {
         spec(p, WINDOW)["challenge"] = "review".into()
     }),
@@ -308,6 +344,29 @@ fn each_change_is_refused_with_its_code_at_its_place() {
         let pair = |i: &gf_model::validate::Issue| (i.code.clone(), i.path.clone());
         r.errors.iter().map(pair).collect()
     });
+}
+
+/// A copy of a window that nothing leads to waits for nobody: the plan stays valid, and the
+/// challenge keeps the expiry of the window in use.
+#[test]
+fn a_loose_copy_of_a_window_shares_no_challenge() {
+    let mut p = reference();
+    let mut copy = p["nodes"][WINDOW].clone();
+    copy["id"] = "window-2".into();
+    copy["spec"]["duration"] = "1d".into();
+    p["nodes"].as_array_mut().unwrap().insert(0, copy);
+    // As the editor copies a step: with the connections that follow it.
+    for mut e in p["edges"].as_array().unwrap().clone() {
+        if e["from"] == "window" {
+            e["from"] = "window-2".into();
+            push(&mut p["edges"], e);
+        }
+    }
+    let (plan, r) = parse_and_validate(&p.to_string());
+    assert!(r.ok, "{:?}", r.errors);
+    let plan = plan.unwrap();
+    assert_eq!(plan.window_of("challenge").unwrap().0.id, "window");
+    assert!(plan.window_of("review").is_none());
 }
 
 #[test]

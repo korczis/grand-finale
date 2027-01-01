@@ -1302,8 +1302,8 @@
       "simulated_by": [],
       "status": "proposed",
       "summary": {
-        "cs": "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde.",
-        "en": "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+        "cs": "Soukromý repozitář se zveřejní, jen když to plán povolí. Tajemství v historii plán nehledá, projdi ji předem. Vzít zpět to nejde.",
+        "en": "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
       },
       "url": {
         "cs": "https://ifever.dev/konektory/predani/zverejneni-repozitare/",

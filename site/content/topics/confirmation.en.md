@@ -335,11 +335,6 @@ at = "en/academy/"
 title = "Academy"
 
 [[extra.groups.items]]
-description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
-path = "en/academy/"
-title = "Academy"
-
-[[extra.groups.items]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
@@ -515,6 +510,15 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+path = "en/proofs/everyone-speaks-for-themselves/"
+title = "Everyone speaks only for themselves"
 
 [[extra.groups]]
 at = "en/people/"

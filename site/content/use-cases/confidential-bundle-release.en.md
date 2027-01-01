@@ -184,7 +184,7 @@ title = "Human rights defenders: a forged answer does not pass"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -1380,6 +1380,14 @@ waiting = "Waiting for the next cycle or evidence"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
+[[extra.proofs]]
+description = "A stand-down received before the hold ends stops the effect, even when it arrives at the very last moment."
+id = "inv-011"
+path = "en/proofs/a-stand-down-wins/"
+status = "simulated"
+status_label = "simulated"
+title = "A stand-down within the hold always wins"
 
 [[extra.read_in]]
 path = "en/use-cases/digital-archive-handover/"

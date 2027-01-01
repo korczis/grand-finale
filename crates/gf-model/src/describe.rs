@@ -5,7 +5,7 @@
 //! call the same function with the same words.
 
 use crate::graph::count;
-use crate::plan::{CycleResult, Effect, Node, NodeSpec, NoticeReason, Plan, ResponseProof};
+use crate::plan::{Access, CycleResult, Effect, Node, NodeSpec, NoticeReason, Plan, ResponseProof};
 use crate::soonest::Soonest;
 use crate::time::{format_instant, format_span, parse_instant, parse_span, HEALTH_SETTLE};
 use crate::validate::Report;
@@ -292,15 +292,32 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
             Effect::SimulatedNotify { recipients, .. }
             | Effect::SafetyNotice { recipients, .. } => ("", recipients),
         };
-        let label = self.plan.documents.iter().find(|x| x.id == document);
+        // A resource is no document of the plan, even under the same id.
+        let named = effect.resource().is_none();
+        let label = self
+            .plan
+            .documents
+            .iter()
+            .find(|x| named && x.id == document);
         let vals = [
             (
                 "document",
                 self.quoted(label.map_or(document, |x| &x.label)),
             ),
             ("names", self.recipients(to)),
+            ("purpose", self.quoted(effect.purpose().unwrap_or_default())),
         ];
-        self.line("effect", id, &format!("say_{}", effect_word(effect)), &vals);
+        // Reading, changing and running a resource are three different things to hand over.
+        let level = match effect {
+            Effect::GrantAccess { access, .. } => match access {
+                Access::Read => "_read",
+                Access::Write => "_write",
+                Access::Admin => "_admin",
+            },
+            _ => "",
+        };
+        let key = format!("say_{}{level}", effect_word(effect));
+        self.line("effect", id, &key, &vals);
     }
 
     /// What follows when `node` ends with `outcome`. An outcome with no connection pauses the plan,

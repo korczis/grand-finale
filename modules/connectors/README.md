@@ -95,7 +95,7 @@ generator refuses credential-shaped text.
 | [recovery-package/](recovery-package/README.md) | Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes. |
 | [recovery-procedure/](recovery-procedure/README.md) | The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict. |
 | [repository-succession/](repository-succession/README.md) | The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it. |
-| [repository-visibility/](repository-visibility/README.md) | A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone. |
+| [repository-visibility/](repository-visibility/README.md) | A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo. |
 | [scheduled-heartbeat/](scheduled-heartbeat/README.md) | A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation. |
 | [secure-messenger-notice/](secure-messenger-notice/README.md) | A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it. |
 | [shared/](shared/README.md) | What several connectors use: common settings, what any connector's rules may refuse, and the functions their rules call. |

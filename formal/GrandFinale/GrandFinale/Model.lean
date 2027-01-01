@@ -332,6 +332,16 @@ def dedupNat : List Nat → List Nat
   | [] => []
   | a :: l => if (dedupNat l).contains a then dedupNat l else a :: dedupNat l
 
+theorem nodup_dedupNat (l : List Nat) : (dedupNat l).Nodup := by
+  induction l with
+  | nil => simp [dedupNat]
+  | cons a l ih =>
+    simp only [dedupNat]
+    split
+    · exact ih
+    · rename_i h
+      exact List.nodup_cons.mpr ⟨fun hm => h (List.contains_iff_mem.mpr hm), ih⟩
+
 theorem mem_dedupNat (l : List Nat) : ∀ x, x ∈ dedupNat l ↔ x ∈ l := by
   induction l with
   | nil => simp [dedupNat]

@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 28
+count = 33
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -351,6 +351,35 @@ title = "Time-limited links to files in S3-compatible storage"
 description = "Proposed. The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 path = "en/connectors/release/content-addressed-storage/"
 title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "A handover happens only after verified silence, the friends' quorum, the coordinators' agreement and the whole hold."
+path = "en/proofs/no-effect-without-authorization/"
+title = "Nothing happens without authorization"
+
+[[extra.groups.items]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+path = "en/proofs/everyone-speaks-for-themselves/"
+title = "Everyone speaks only for themselves"
+
+[[extra.groups.items]]
+description = "The friends' word and the coordinators' agreement are two separate conditions. One never satisfies the other."
+path = "en/proofs/friends-are-not-servers/"
+title = "Friends cannot stand in for servers, nor servers for friends"
+
+[[extra.groups.items]]
+description = "Giving access, handing something over for good or making it public needs the same evidence as releasing a document."
+path = "en/proofs/handover-needs-the-full-path/"
+title = "Access and ownership pass only after the full path"
+
+[[extra.groups.items]]
+description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
+path = "en/proofs/"
+title = "Proofs"
 
 [[extra.groups]]
 at = "en/people/"

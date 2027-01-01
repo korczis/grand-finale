@@ -24,11 +24,11 @@ def QuorumMet (cfg : Cfg) (k : Nat) (q : Ident) : Prop :=
   ∃ n att thr raise, cfg.plan.node? q = some n ∧ n.spec = .quorum att thr raise ∧
     ∃ fs : List Ident, (∀ f ∈ fs, ValidNoContact cfg k f) ∧ thr ≤ distinctKeys cfg.plan fs
 
-/-- Window node `w` elapsed on evidence: at least `minHealthy` channels verified healthy and
+/-- Window node `w` elapsed on evidence: at least `minHealthy` distinct channels verified healthy and
 complete, by entries of the log, for a whole window of its duration. -/
 def WindowMet (cfg : Cfg) (w : Ident) : Prop :=
   ∃ n c d req mh, cfg.plan.node? w = some n ∧ n.spec = .window c d req mh ∧
-    ∃ (chs : List Ident) (a : Instant) (seen : List Entry), (∀ e ∈ seen, e ∈ cfg.log) ∧
+    ∃ (chs : List Ident) (a : Instant) (seen : List Entry), chs.Nodup ∧ (∀ e ∈ seen, e ∈ cfg.log) ∧
       mh ≤ (chs.filter (fun c => healthy c a (a + d) seen)).length
 
 /-- A step of the path is backed by evidence. -/
@@ -190,12 +190,12 @@ theorem windowOver_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : 
             · split
               · rename_i hh
                 have hv : Inv cfg k base { s with vouched := ⟨s.node, s.t, s.t + d,
-                    ch.channels.filter (fun c => healthy c s.t (s.t + d)
+                    (dedupNat ch.channels).filter (fun c => healthy c s.t (s.t + d)
                       (cfg.log.filter (fun e => decide (e.recv < s.t + d)) ++ got)), mh⟩ :: s.vouched } :=
                   ⟨⟨h.1.path, h.1.attests, h.1.challenges⟩, h.2⟩
                 apply inv_advance hv
-                refine ⟨fun hk => by simp at hk, fun _ _ => ⟨n, c, d, req, mh, hn, hsp, ch.channels,
-                  s.t, _, ?_, hh⟩⟩
+                refine ⟨fun hk => by simp at hk, fun _ _ => ⟨n, c, d, req, mh, hn, hsp, dedupNat ch.channels,
+                  s.t, _, nodup_dedupNat _, ?_, hh⟩⟩
                 intro e he
                 rcases List.mem_append.mp he with he | he
                 · exact (List.mem_filter.mp he).1
@@ -210,7 +210,9 @@ theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : 
   unfold windowStep; dsimp only
   split
   · exact inv_routeUnknown h
-  · exact windowOver_inv hn hsp (inv_hears _ _ h)
+  · split
+    · exact inv_routeUnknown h
+    · exact windowOver_inv hn hsp (inv_hears _ _ h)
 
 theorem branchStep_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} {rs : List Ident} (h : Inv cfg k base s) :
     Inv cfg k base (branchStep cfg k m s rs).state := by
@@ -497,7 +499,9 @@ theorem windowStep_vouch {cfg : Cfg} {vs : List Vouched} {k : Nat} {s : St} {c :
   unfold windowStep; dsimp only
   split
   · exact vouch_routeUnknown h
-  · exact windowOver_vouch hn hsp (vouch_same h rfl rfl)
+  · split
+    · exact vouch_routeUnknown h
+    · exact windowOver_vouch hn hsp (vouch_same h rfl rfl)
 
 /-- The step function keeps what every elapsed window stands on. -/
 theorem stepNode_vouch {cfg : Cfg} {vs : List Vouched} {k m : Nat} {s : St} (h : VouchInv cfg vs s) :

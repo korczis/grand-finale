@@ -5,7 +5,7 @@ description: "Your successor reaches your servers with their own key: the plan a
 
 # SSH access handover
 
-Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you.
+Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You store their public key in advance with the plan's host, and once the plan decides, it is added to the allowed keys. The plan itself does not hold the key. Your private key stays with you.
 
 On the site: [English](https://ifever.dev/en/connectors/release/ssh-key-handover/), [Czech](https://ifever.dev/konektory/predani/predani-ssh-pristupu/).
 

@@ -247,7 +247,7 @@ source_name = "A source's name is lower-case letters, digits, dots and hyphens."
 too_many = "More than 64 items are chosen."
 
 [[extra.other_family]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it. It looks for no secrets in the history, so review it first. No undo."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

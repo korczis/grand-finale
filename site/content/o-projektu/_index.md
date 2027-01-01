@@ -41,7 +41,7 @@ path = "jak-to-funguje/"
 [[extra.facts]]
 label = "dokázaných invariantů modelu"
 n = 19
-path = "o-projektu/clanek/#proofs"
+path = "dukazy/"
 
 [[extra.facts]]
 label = "popsaných hrozeb"

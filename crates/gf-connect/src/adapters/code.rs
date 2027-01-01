@@ -158,11 +158,13 @@ fn effect<'a>(order: &'a Order) -> Result<&'a Effect, ConnectorError> {
 /// A password manager lets a contact view a vault or take it over. Taking over ends the owner's own
 /// access, which no level of `Access` allows, so only reading is asked for.
 fn ask(format: Format, access: Option<Access>) -> Option<Value> {
-    let level = |read: &str, write: &str, admin: &str| match access {
-        Some(Access::Read) => read.to_string(),
-        Some(Access::Write) => write.to_string(),
-        _ => admin.to_string(),
-    };
+    // Only a grant asks for a level, and `prepare` has checked that the effect is one.
+    let level =
+        |read: &str, write: &str, admin: &str| match access.expect("a grant names its level") {
+            Access::Read => read.to_string(),
+            Access::Write => write.to_string(),
+            Access::Admin => admin.to_string(),
+        };
     Some(match format {
         Format::Visibility => json!({"visibility": "public"}),
         Format::RepositoryTransfer | Format::DomainTransfer => json!({"transfer": "ownership"}),
@@ -184,6 +186,14 @@ impl Outbound for Delegation {
     fn prepare(&self, order: &Order) -> Result<Command, ConnectorError> {
         let (d, i, plan) = (self.descriptor, order.intent, order.plan);
         let effect = effect(order)?;
+        // The gateway checks this too; an adapter called directly must not turn a transfer into a grant.
+        if !d.executes(effect.intent_kind()) {
+            return Err(ConnectorError::validation(format!(
+                "{} does not execute {}",
+                d.id,
+                effect.intent_kind()
+            )));
+        }
         let resource = effect.resource().expect("a delegation names its resource");
         let bound = order.binding.settings.get("resource").map(String::as_str);
         if bound != Some(resource) {

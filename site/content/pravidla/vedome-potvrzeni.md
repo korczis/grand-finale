@@ -450,8 +450,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
-text = "crates/gf-engine/src/eval.rs:1011"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1011"
+text = "crates/gf-engine/src/eval.rs:1018"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1018"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -460,8 +460,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
-text = "crates/gf-engine/tests/semantics.rs:2066"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2066"
+text = "crates/gf-engine/tests/semantics.rs:2341"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -512,8 +512,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"window.confirmed",'
-text = "crates/gf-engine/src/eval.rs:1107"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1107"
+text = "crates/gf-engine/src/eval.rs:1133"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1133"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -521,9 +521,24 @@ label = "Kde ho jmenuje kód"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.engine.detail.facts.items]]
+code = 'let given = t.events.iter().find(|e| e.rule == "window.confirmed");'
+text = "crates/gf-engine/tests/semantics.rs:820"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L820"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(!rules(&r.trace).contains(&"window.confirmed"));'
+text = "crates/gf-engine/tests/semantics.rs:826"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L826"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert_eq!(rs.iter().filter(|r| **r == "window.confirmed").count(), 2);'
+text = "crates/gf-engine/tests/semantics.rs:1398"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1398"
+
+[[extra.detail.engine.detail.facts.items]]
 code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
-text = "crates/gf-engine/tests/semantics.rs:2065"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2065"
+text = "crates/gf-engine/tests/semantics.rs:2340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
 
 [[extra.detail.engine.detail.facts]]
 id = "expected"
@@ -600,8 +615,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn check_response("
-text = "crates/gf-engine/src/eval.rs:699"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
+text = "crates/gf-engine/src/eval.rs:700"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L700"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -610,13 +625,13 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/src/eval.rs:1011"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1011"
+text = "crates/gf-engine/src/eval.rs:1018"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1018"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/src/eval.rs:1107"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1107"
+text = "crates/gf-engine/src/eval.rs:1133"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1133"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -624,7 +639,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2561 · funkcí: 39"
+text = "řádků: 2588 · funkcí: 39"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -634,8 +649,8 @@ source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.test.facts.items]]
 code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
-text = "crates/gf-engine/tests/semantics.rs:2046"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+text = "crates/gf-engine/tests/semantics.rs:2321"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.detail.evidence.test.facts]]
 id = "doc"
@@ -656,18 +671,33 @@ label = "crates/gf-engine/tests/semantics.rs"
 source = "crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
-text = "Počet testů v souboru: 49"
+text = "Počet testů v souboru: 55"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "window.confirmed"
-text = "crates/gf-engine/tests/semantics.rs:2065"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2065"
+text = "crates/gf-engine/tests/semantics.rs:820"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L820"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/tests/semantics.rs:826"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L826"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/tests/semantics.rs:1398"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1398"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/tests/semantics.rs:2340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2340"
 
 [[extra.detail.evidence.tests.facts.items]]
 code = "evidence.accepted.deliberate_confirmation"
-text = "crates/gf-engine/tests/semantics.rs:2066"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2066"
+text = "crates/gf-engine/tests/semantics.rs:2341"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2341"
 
 [[extra.detail.evidence.tests.facts]]
 id = "file"
@@ -1158,16 +1188,16 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 699
+line = 700
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L700"
 
 [extra.enforced.test]
-line = 2046
+line = 2321
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2321"
 
 [[extra.examples]]
 changes = []
@@ -1340,6 +1370,14 @@ description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapí�
 id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.proofs]]
+description = "Přijatý důkaz vždy nese klíč člověka, kterému patří: majitele plánu, přítele, nebo koordinátora."
+id = "inv-005"
+path = "dukazy/kazdy-mluvi-za-sebe/"
+status = "simulated"
+status_label = "simulováno"
+title = "Každý mluví jen za sebe"
 
 [[extra.questions]]
 path = "otazky/#activity"

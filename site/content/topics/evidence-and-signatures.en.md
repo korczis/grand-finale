@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 76
+count = 81
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -560,6 +560,35 @@ title = "Silence Is Not Evidence: The Design of Grand Finale"
 description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
 path = "en/about/author/"
 title = "The author"
+
+[[extra.groups]]
+at = "en/proofs/"
+title = "Proofs"
+
+[[extra.groups.items]]
+description = "A reply, a stand-down and an acknowledgment count only for the plan and cycle they were made for. They cannot be reused."
+path = "en/proofs/a-signature-cannot-be-replayed/"
+title = "A signature from another cycle or plan is refused"
+
+[[extra.groups.items]]
+description = "Accepted evidence always carries the key of the person it belongs to: the principal, a friend or a coordinator."
+path = "en/proofs/everyone-speaks-for-themselves/"
+title = "Everyone speaks only for themselves"
+
+[[extra.groups.items]]
+description = "A signature that does not match the exact statement is refused. Key revocation exists only in the model so far."
+path = "en/proofs/an-invalid-proof-is-refused/"
+title = "An invalid or revoked proof is refused"
+
+[[extra.groups.items]]
+description = "Every accepted piece of evidence has its place and time of receipt. The log the engine decides from is always in order."
+path = "en/proofs/the-log-stays-in-order/"
+title = "The evidence log stays in order"
+
+[[extra.groups.items]]
+description = "The safety claims of the plan, one by one: what is proven in the model, what tests and simulations exercise, and what is still missing."
+path = "en/proofs/"
+title = "Proofs"
 
 [[extra.groups]]
 at = "en/people/"

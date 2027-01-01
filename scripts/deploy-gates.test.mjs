@@ -66,6 +66,13 @@ test('a deploy waits for the site and for every workflow that judges a change', 
   assert.deepEqual(holes(files), []);
 });
 
+// Running the deploy job of the last good run again is the way back, and it needs that run's site.
+test('the site of a run is kept long enough to go back to it', () => {
+  const upload = plain(read()[DEPLOY]).split('actions/upload-pages-artifact')[1] ?? '';
+  const days = Number(upload.split(/^ {6}- /m)[0].match(/^ {10}retention-days: (\d+)$/m)?.[1]);
+  assert.ok(days >= 14, `kept ${days} days`);
+});
+
 // Most of these were found by a reviewer who tried to get a red gate past the first version.
 test('each way around a gate is named', () => {
   const files = read();
