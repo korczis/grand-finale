@@ -164,7 +164,7 @@
             x.link ? `<br><a class="gf-tl-link" href="${escape(base() + x.link.path)}">${escape(x.link.title)} →</a>` : ''}<br>${escape(x.kindLabel)} · ${escape(x.offset)}`).join('<br>')}`,
         },
         xAxis: { type: 'time', axisLabel: { color: body, fontSize: 13, hideOverlap: true }, axisLine: { lineStyle: { color: line } }, splitLine: { show: true, lineStyle: { color: line, type: 'dashed' } } },
-        yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: 18, width: 160, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
+        yAxis: { type: 'category', inverse: true, data: lanes.map(this.names), axisLabel: { color: ink, fontSize: 13, margin: 18, width: 200, overflow: 'truncate' }, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: line } } },
         dataZoom: [
           { type: 'inside', start, end, zoomOnMouseWheel: 'ctrl', moveOnMouseWheel: false, moveOnMouseMove: true, preventDefaultMouseMove: false },
           { type: 'slider', start, end, height: 24, bottom: 12, borderColor: line, fillerColor: `color-mix(in srgb, ${token('--color-brand')} 20%, transparent)`, textStyle: { color: body }, dataBackground: { lineStyle: { color: line }, areaStyle: { color: line } } },

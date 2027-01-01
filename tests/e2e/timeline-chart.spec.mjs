@@ -299,11 +299,13 @@ for (const url of HOW) {
   });
 }
 
-for (const url of HOW) {
+for (const [font, url] of [['own', HOW[0]], ['own', HOW[1]], ['wide', HOW[0]], ['wide', HOW[1]]]) {
   for (const width of [390, 1280]) {
-    test(`every lane's name is whole and stands clear of the marks at ${width} px: ${url}`, async ({ page }) => {
+    test(`every lane's name is whole and stands clear of the marks at ${width} px, ${font} font: ${url}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(BASE + url);
+      // A reader without the site's font gets a wider one, as the hosted runner does.
+      if (font === 'wide') await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
       await page.locator('[data-how-timeline]').scrollIntoViewIfNeeded();
       await ready(page);
       const { names, seen, cut, under } = await tl(page, (el) => {

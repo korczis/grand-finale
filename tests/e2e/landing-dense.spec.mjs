@@ -128,9 +128,12 @@ for (const [locale, home] of HOMES) {
       await page.goto(BASE + home);
       const cells = page.locator('[data-run]:visible dl > div');
       expect(await cells.count()).toBeGreaterThanOrEqual(AUDIENCES * 4);
-      const over = await cells.evaluateAll((all) => all.filter((c) => c.scrollWidth > c.clientWidth || c.closest('dl').scrollWidth > c.closest('dl').clientWidth)
+      const wider = () => cells.evaluateAll((all) => all.filter((c) => c.scrollWidth > c.clientWidth || c.closest('dl').scrollWidth > c.closest('dl').clientWidth)
         .map((c) => c.textContent));
-      expect(over, 'facts wider than their cell').toEqual([]);
+      expect(await wider(), 'facts wider than their cell').toEqual([]);
+      // A reader without the site's font gets a wider one, as the hosted runner does.
+      await page.evaluate(() => document.documentElement.style.setProperty('--font-sans', "Verdana, 'DejaVu Sans', sans-serif"));
+      expect(await wider(), 'facts wider than their cell in a wide font').toEqual([]);
     });
   }
 

@@ -284,7 +284,7 @@
             <p class="mt-2 text-sm leading-relaxed text-body" :class="open ? '' : 'line-clamp-3'">{{ a.situation }}</p>
             <button type="button" @click="open = !open" :aria-expanded="open" class="relative z-10 inline-flex min-h-11 min-w-11 items-center self-start text-sm font-medium text-fg-brand hover:underline" data-story-more><span x-text="open ? '{{ copy.less }}' : '{{ copy.more }}'">{{ copy.more }}</span></button>
             {% set r = a.run %}{% include "gf/parts/run_facts.html" %}
-            <a href="{{ base }}{{ a.opens.path }}" class="relative z-10 mt-1 inline-flex min-h-11 items-center gap-2 self-start text-sm text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a>
+            <a href="{{ base }}{{ a.opens.path }}" class="relative z-10 inline-flex min-h-11 items-center gap-2 self-start text-sm text-body sm:mt-1 hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a>
           </article>
         </li>{% endif %}{% endfor %}
       </ul>
