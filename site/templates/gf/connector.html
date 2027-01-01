@@ -74,7 +74,7 @@
   </section>
   <section aria-labelledby="path">
     <h2 id="path" class="gf-h2 mb-3">{{ trans(key="cpipeline", lang=lang) }}</h2>
-    {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+    {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% set c_id = "pipeline" %}{% set c_key = "pipeline" %}{% include "gf/parts/composition.html" %}
   </section>
   <section aria-labelledby="threats">
     <h2 id="threats" class="gf-h2 mb-2">{{ trans(key="c_threats_" ~ fam, lang=lang) }}</h2>

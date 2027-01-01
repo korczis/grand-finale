@@ -14,6 +14,7 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "release"
 kind = "connector-facet"
 lang = "cs"
+list_table = '{"caption":"Citlivost · Konektory předání","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Název","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"O čem","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Citlivost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší…"
 og_image = "social/cs/facet-release-sensitivity.png"
 path = "konektory/predani/citlivost/"

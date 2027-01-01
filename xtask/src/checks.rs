@@ -104,8 +104,10 @@ pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
         let rule = reg.rules.iter().find(|r| Some(r.id.as_str()) == id);
         if let Some(test) = rule.and_then(|r| r.test.as_ref()) {
             let to = route(Kind::Verification, &p.lang, None);
-            p.extra
-                .insert("result_path".into(), json!(format!("{to}#{}", key(test))));
+            p.extra.insert(
+                "result_path".into(),
+                json!(format!("{to}#checks-{}", key(test))),
+            );
         }
     }
     for lang in LANGS {
@@ -129,6 +131,7 @@ pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             );
         }
         let mut named = Table::new("checks", ui("checks"))
+            .anchored()
             .column("check", ui("check"), Column::Link)
             .column("behind", ui("behind"), Column::Text)
             .column("result", ui("result"), Column::Text);
@@ -150,14 +153,13 @@ pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             } else {
                 name.to_string()
             };
-            named.row_at(
-                key(check),
+            named.row(
                 vec![
                     Cell::link(shown, ctx.gh(file)),
                     Cell::text(words.join("; ")),
                     Cell::filled(&empty, format!("check:{}", key(check))),
                 ],
-                Some(("check", check.clone())),
+                Some(("check", key(check))),
             );
         }
         let mut page = list_page(

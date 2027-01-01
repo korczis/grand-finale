@@ -35,10 +35,12 @@ Other commands work on what is already there and run nothing:
 ```sh
 cargo xtask verify collect                           # rebuild the report from raw/
 cargo xtask verify validate target/verification/report.json
+cargo xtask verify publish site/public               # fill the results into the built site
 ```
 
 `run` fails when a command of a step fails. `collect`, and a `run` of every step, fail for any report
 that did not pass, an incomplete one included. A step that ran on another commit is refused.
+`publish` takes only a report that passed, of a clean tree and of the commit the site was built from.
 
 ## The steps
 
@@ -101,6 +103,24 @@ summary and keeps `verification-report` for 90 days. It fails unless the report 
 waits for it. A pull request gets no report of its own, because its checks are separate runs; its raw
 output is kept with each of them.
 
+## The page
+
+<https://ifever.dev/en/verification/> tells how the checks of the served version ended, and
+<https://ifever.dev/verification/report.json> holds the same as data. The page cannot be built with its
+results, because the browser suite tests the built page and is one of the results. So:
+
+1. The build writes every row, id and link, and each result as the text *not collected yet* in a
+   `data-fill` cell. The browser suite walks that site.
+2. The job `report` collects. After a pass, `cargo xtask verify publish` replaces those texts on the two
+   pages and writes the data file. A cell with no result and a result with no cell are both refused.
+3. The job compares the digest of every file before and after: only the two pages, the data file and
+   `llms-full.txt` may differ. Then the content policy, the language parity and the page's own browser
+   test run on the filled site, and that tree is deployed.
+
+A failed or incomplete report deploys nothing, so the page never shows one. Failed runs and the history are
+in the [list of runs](https://github.com/korczis/grand-finale/actions/workflows/pages.yml?query=branch%3Amain).
+Each rule page links to the row of its own test and states no result itself.
+
 ## Troubleshooting
 
 | Message | What to do |
@@ -111,4 +131,6 @@ output is kept with each of them.
 | `list exited 2 with no failed test` | A command of the step failed although no test did. Read that command's output in the job log; the run is incomplete until it passes. |
 | `llvm-cov's JSON line summary counts some lines more than once` | Expected: the summary counts a line once per function that spans it. The report counts each line once. |
 | `step … ran on …, not on …: run it again` | The raw folder holds a step of another commit. Run that step again. |
+| `the report has no result for this cell`, `the report holds no such test` | A rule or an invariant names a test that did not run under that name. Correct the name in `registry/rules.toml` or `formal/invariants.toml`. |
+| `the site is of …, the report of …` | The site was built from another commit. Build it again. |
 | `the report is not valid` | A producer wrote something the contract refuses; the listed problems name it. |

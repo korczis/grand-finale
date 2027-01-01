@@ -8,8 +8,8 @@ import { BASE, expect, siteText, test } from './fixtures.mjs';
 const DATA = JSON.parse(siteText('verification/report.json'));
 const OPEN = DATA.state === 'not_collected';
 const LANGS = {
-  cs: { at: 'overeni/', pending: 'zatím nesebráno', passed: 'prošel', rule: 'pravidla/vcasne-potvrzeni/' },
-  en: { at: 'en/verification/', pending: 'not collected yet', passed: 'passed', rule: 'en/rules/timely-confirmation/' },
+  cs: { at: 'overeni/', pending: 'zatím nesebráno', passed: 'prošel', rule: 'pravidla/aktivita-neni-potvrzeni/' },
+  en: { at: 'en/verification/', pending: 'not collected yet', passed: 'passed', rule: 'en/rules/activity-is-not-confirmation/' },
 };
 const cells = (page, prefix = '') => page.locator(`[data-fill^="${prefix}"]`);
 

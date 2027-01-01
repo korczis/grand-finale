@@ -14,6 +14,7 @@ facet_text = "Whether the effect can be undone. What cannot be undone needs stro
 family = "release"
 kind = "connector-facet"
 lang = "en"
+list_table = '{"caption":"Reversibility · Release connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Reversibility · Release connectors – A Grand Finale card picturing the made-up people the page is for: Whether the effect can be undone. What cannot be undone needs stronger evidence and a longer…"
 og_image = "social/en/facet-release-reversibility.png"
 path = "en/connectors/release/reversibility/"

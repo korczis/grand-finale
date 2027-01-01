@@ -25,6 +25,9 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [box_test.html](box_test.html) | The test that exercises a rule opens to its line and doc comment, `ex.detail.evidence.test` (I0451). |
 | [box_tests.html](box_tests.html) | A rule's test files open to what each holds and expects, `ex.detail.evidence.tests` (I0451). |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, count, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
+| [collection.html](collection.html) | The one list of the site (rule project.lists-are-one-component, component gfList in js/gf-views.js). |
+| [composition.html](composition.html) | What a thing consists of and how its parts connect (rule project.composition-is-one-component, I0237; component gfParts in js/gf-views.js): one compact figure with three views of one grand-finale.graph/v1 projection, and the only template that includes gf/parts/graph.html or lists a projection's parts and connections. |
+| [composition_head.html](composition_head.html) | The head of a figure of parts (gf/parts/composition.html, rule project.composition-is-one-component): its counts, the status its parts share, the one file they come from, its data and its view switch. |
 | [connector-form.html](connector-form.html) | The configuration form of any connector, made from its own settings (modules/connectors/<id>/config.toml, xtask/src/connectors.rs `form`, component gfForm in js/gf-form.js). |
 | [connector-trial.html](connector-trial.html) | A real trial of a connector in the reader's browser (ADR 0027, crates/gf-connect/src/trial.rs, component gfTrial in js/gf-trial.js). |
 | [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
@@ -32,10 +35,11 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [detail.html](detail.html) | What a box opens to (I0451): the facts xtask/src/rule_detail.rs derived for it, each with its items and the file it was read from. |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
-| [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |
+| [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js), the drawing view of the composition (gf/parts/composition.html, rule project.composition-is-one-component), which alone includes it. |
 | [guide.html](guide.html) | The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per kind, read from `ex.guide`; nothing when no entry links here. |
 | [lessons.html](lessons.html) | What a reader can learn about each algorithm this page's parts use (I0510): where it is used here, what to look for and exercises that open ready to run in AlgoGlyph. |
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
+| [list_item.html](list_item.html) | One item of a list (rule project.lists-are-one-component): a dense card, the link to the item's page, with its status, state, role, persona, length, its description and its facts. |
 | [masthead.html](masthead.html) | The picture of a page's head (rule project.masthead-picture-fills-its-edge). |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [partner.html](partner.html) | The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. |
@@ -55,7 +59,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [timeline.html](timeline.html) | The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.moments`, its moments in order, each with the steps it holds. |
 | [timeline_chart.html](timeline_chart.html) | The timeline of one run as a chart (component gfTimeline in js/gf-timeline.js, rule project.timelines-are-one-component): every step of `tc_steps` on a time axis, one row per kind of step in the plan, the mark's colour and shape saying what happened. |
 | [view_a4.html](view_a4.html) | The view `?view=a4`: the story on one printable sheet, with the button that prints it. |
-| [views.html](views.html) | The switch between the views of a page (`ex.views`), inside a gfViews component: tabs, and one select on a phone. |
+| [views.html](views.html) | The one view switch (gfViews, gfParts and gfList in js/gf-views.js): tabs from md up, one select on a phone. |
 | [walks.html](walks.html) | Where the simulation shows this feature or connector: every scenario that names it, opened on the step that shows it, with what that run really covers (xtask/src/nav.rs: direct, explains or intended). |
 
 <!-- readme-index:end -->

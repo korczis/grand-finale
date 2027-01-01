@@ -268,7 +268,7 @@ pub fn pages(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             );
             extra.insert(
                 "graph_src".into(),
-                json!(format!("gen/graph/proof-{}.{lang}.json", i.key())),
+                json!(super::topology::src(&format!("proof-{}", i.key()), lang)),
             );
             extra.insert(
                 "graph_alt".into(),

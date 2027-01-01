@@ -86,6 +86,20 @@ test('the site of a run is kept long enough to go back to it', () => {
   assert.ok(days >= 14, `kept ${days} days`);
 });
 
+// What is served is the tested site with its results, so the one tree `deploy` can take is the one
+// `report` uploads after a pass, by a name that says which attempt made it (ADR 0023).
+test('the deploy takes the tree the report published, and no other job uploads one', () => {
+  const pages = jobs(plain(read()[DEPLOY]));
+  const uploads = Object.entries(pages).filter(([, job]) => job.includes('actions/upload-pages-artifact')).map(([id]) => id);
+  assert.deepEqual(uploads, ['report']);
+  assert.match(pages.deploy, /^ {10}artifact_name: \$\{\{ needs\.report\.outputs\.published \}\}$/m);
+  const named = 'site-published-${{ github.run_attempt }}';
+  assert.ok(pages.report.includes(`      published: ${named}\n`) && pages.report.includes(`          name: ${named}\n`));
+  const at = (step) => { const i = pages.report.indexOf(step); assert.ok(i > 0, step); return i; };
+  const order = ['xtask verify collect', 'xtask verify publish', 'verification.spec.mjs', 'upload-pages-artifact'].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+});
+
 // Most of these were found by a reviewer who tried to get a red gate past the first version.
 test('each way around a gate is named', () => {
   const files = read();

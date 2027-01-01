@@ -79,6 +79,17 @@ whether a proof was checked. A visitor could not tell a test, a proof and a simu
 7. **Source links name the tested commit**, built from the validated repository, the full commit
    and a percent-encoded relative path. Every producer text in Markdown or HTML is escaped as text.
 
+8. **The page is built open and filled after the tests** (2027-01-01, `xtask/src/checks.rs`,
+   `xtask/src/publish.rs`). The browser suite tests the built site and is itself a result, so the results
+   cannot be in the site it tests. The build writes every row with its final id and link, and the text
+   *not collected yet* where a result will stand. After a pass, `verify publish` replaces only those texts
+   on the two pages and writes `verification/report.json`. The job `report` refuses any other changed
+   file except `llms-full.txt`, checks the filled pages again and uploads the tree the deploy takes.
+   Generating whole pages after the tests was rejected: it would serve markup no test had seen.
+9. **The page shows the served version only.** A report that did not pass deploys nothing, so it has no
+   page, and the page says so and links to the list of runs, which is the history. Coverage is shown as
+   totals with its counts; the counts per file are in the kept report.
+
 ## Consequences
 
 - A test that never ran is `not_run`, an ignored one is `skipped`, and a flaky one is listed. Their
@@ -89,8 +100,7 @@ whether a proof was checked. A visitor could not tell a test, a proof and a simu
   against production, where it existed before.
 - `gf-verify` is held at 100 % of its lines under cargo-llvm-cov. Its verdict has property tests:
   the order of runs does not matter, and no failure hides behind a run state.
-- The pages that show a report read it as data, under this contract and no other. They are a change of
-  their own (I0450).
+- A rule or an invariant that names a test which did not run under that name stops the deploy.
 
 ## History
 
@@ -98,4 +108,5 @@ Two lines implemented this in parallel in December 2026 (pull requests 155, 160,
 called their contract `grand-finale.verification/v1`. This record keeps the one of 157, because its
 verdict is decided from a matrix declared beforehand and has a model in Lean. Its publisher for pull
 requests, its comparison with a base and its timing command were left out: nothing would have called
-them. The pages of 166 follow on this contract.
+them. The pages of 166 are not taken over: they showed one page per run, per test and per file, and a history.
+Point 9 says what stands instead (two reviewers agreed on it, 2027-01-01).

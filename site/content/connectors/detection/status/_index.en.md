@@ -14,6 +14,7 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "detection"
 kind = "connector-facet"
 lang = "en"
+list_table = '{"caption":"Status · Detection connectors","columns":[{"align":"start","facets":[],"key":"name","kind":"link","label":"Name","sortable":false},{"align":"start","facets":[],"key":"about","kind":"prose","label":"What it is","sortable":false}],"id":"list","rows":[],"tools":false}'
 og_alt = "Status · Detection connectors – A Grand Finale card picturing the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and never…"
 og_image = "social/en/facet-detection-status.png"
 path = "en/connectors/detection/status/"

@@ -4,6 +4,7 @@
 //! it was weighed in. Nothing is typed per scenario: a new fixture draws itself, and `twins`
 //! refuses two runs that would draw the same picture (rule project.every-simulation-is-its-own).
 
+use super::topology::{Topology, Use};
 use super::{
     node_kind, offset, topology, who_label, ArchEdge, ArchNode, Ctx, Kind, Page, Registry, Sim,
 };
@@ -13,7 +14,43 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// The file of a run's flowchart, under `site/static/`.
 pub fn src(scenario: &str, lang: &str) -> String {
-    format!("gen/graph/run-{scenario}.{lang}.json")
+    topology::src(&format!("run-{scenario}"), lang)
+}
+
+/// A run's flowchart in every language, drawn before anything is written: `run` judges all of
+/// them together first.
+pub struct Flowchart {
+    pub scenario: String,
+    pub drawn: BTreeMap<String, Value>,
+}
+
+/// The step of a run is shown on its flowchart, which the player moves along.
+impl Topology for Flowchart {
+    fn stem(&self) -> String {
+        format!("run-{}", self.scenario)
+    }
+
+    fn project(&self, _: &Ctx, lang: &str) -> Value {
+        self.drawn[lang].clone()
+    }
+
+    fn role(&self) -> Use {
+        Use::Played
+    }
+}
+
+/// The flowcharts of the runs, by scenario, from what `run` drew in each language.
+pub fn charts(graphs: &BTreeMap<&str, Vec<(String, Value)>>) -> Vec<Flowchart> {
+    let mut by: BTreeMap<String, BTreeMap<String, Value>> = BTreeMap::new();
+    for (lang, drawn) in graphs {
+        for (scenario, g) in drawn {
+            let of = by.entry(scenario.clone()).or_default();
+            of.insert(lang.to_string(), g.clone());
+        }
+    }
+    by.into_iter()
+        .map(|(scenario, drawn)| Flowchart { scenario, drawn })
+        .collect()
 }
 
 /// A run as the graph component and the player read it: the projection and, for every step of the

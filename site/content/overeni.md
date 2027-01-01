@@ -50,7 +50,7 @@ label = "Výsledek"
 sortable = true
 
 [[extra.checks.rows]]
-id = "gf-connect-modules-every-case-of-every-module-is-judged-as-it-says"
+anchor = "gf-connect-modules-every-case-of-every-module-is-judged-as-it-says"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -77,10 +77,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-connect/tests/modules.rs::every_case_of_every_module_is_judged_as_it_says"
+check = "gf-connect-modules-every-case-of-every-module-is-judged-as-it-says"
 
 [[extra.checks.rows]]
-id = "gf-engine-adapters-store-is-append-only"
+anchor = "gf-engine-adapters-store-is-append-only"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -107,10 +107,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/src/adapters.rs::store_is_append_only"
+check = "gf-engine-adapters-store-is-append-only"
 
 [[extra.checks.rows]]
-id = "gf-engine-class-a-a-forged-sos-is-rejected"
+anchor = "gf-engine-class-a-a-forged-sos-is-rejected"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -137,10 +137,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/class_a.rs::a_forged_sos_is_rejected"
+check = "gf-engine-class-a-a-forged-sos-is-rejected"
 
 [[extra.checks.rows]]
-id = "gf-engine-class-a-a-release-can-never-follow-an-sos"
+anchor = "gf-engine-class-a-a-release-can-never-follow-an-sos"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -167,10 +167,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/class_a.rs::a_release_can_never_follow_an_sos"
+check = "gf-engine-class-a-a-release-can-never-follow-an-sos"
 
 [[extra.checks.rows]]
-id = "gf-engine-class-a-a-verified-sos-raises-a-notice-without-a-friend-quorum"
+anchor = "gf-engine-class-a-a-verified-sos-raises-a-notice-without-a-friend-quorum"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -197,10 +197,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/class_a.rs::a_verified_sos_raises_a_notice_without_a_friend_quorum"
+check = "gf-engine-class-a-a-verified-sos-raises-a-notice-without-a-friend-quorum"
 
 [[extra.checks.rows]]
-id = "gf-engine-class-a-an-sos-the-plan-does-not-route-is-recorded-and-changes-nothing"
+anchor = "gf-engine-class-a-an-sos-the-plan-does-not-route-is-recorded-and-changes-nothing"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -227,10 +227,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/class_a.rs::an_sos_the_plan_does_not_route_is_recorded_and_changes_nothing"
+check = "gf-engine-class-a-an-sos-the-plan-does-not-route-is-recorded-and-changes-nothing"
 
 [[extra.checks.rows]]
-id = "gf-engine-class-boundary-an-sos-never-releases-or-publishes"
+anchor = "gf-engine-class-boundary-an-sos-never-releases-or-publishes"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -257,10 +257,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/class_boundary.rs::an_sos_never_releases_or_publishes"
+check = "gf-engine-class-boundary-an-sos-never-releases-or-publishes"
 
 [[extra.checks.rows]]
-id = "gf-engine-class-boundary-whatever-rhai-proposes-after-an-sos-no-release-or-publication-follows"
+anchor = "gf-engine-class-boundary-whatever-rhai-proposes-after-an-sos-no-release-or-publication-follows"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -287,10 +287,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/class_boundary.rs::whatever_rhai_proposes_after_an_sos_no_release_or_publication_follows"
+check = "gf-engine-class-boundary-whatever-rhai-proposes-after-an-sos-no-release-or-publication-follows"
 
 [[extra.checks.rows]]
-id = "gf-engine-delegation-a-missed-check-in-without-the-quorum-never-grants-transfers-or-publishes"
+anchor = "gf-engine-delegation-a-missed-check-in-without-the-quorum-never-grants-transfers-or-publishes"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -317,10 +317,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/delegation.rs::a_missed_check_in_without_the_quorum_never_grants_transfers_or_publishes"
+check = "gf-engine-delegation-a-missed-check-in-without-the-quorum-never-grants-transfers-or-publishes"
 
 [[extra.checks.rows]]
-id = "gf-engine-delegation-an-sos-never-grants-transfers-or-publishes"
+anchor = "gf-engine-delegation-an-sos-never-grants-transfers-or-publishes"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -347,10 +347,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/delegation.rs::an_sos_never_grants_transfers_or_publishes"
+check = "gf-engine-delegation-an-sos-never-grants-transfers-or-publishes"
 
 [[extra.checks.rows]]
-id = "gf-engine-delegation-path-refusal-is-what-the-lean-model-proves"
+anchor = "gf-engine-delegation-path-refusal-is-what-the-lean-model-proves"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -377,10 +377,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/delegation.rs::path_refusal_is_what_the_lean_model_proves"
+check = "gf-engine-delegation-path-refusal-is-what-the-lean-model-proves"
 
 [[extra.checks.rows]]
-id = "gf-engine-delegation-the-full-path-yields-one-intent-naming-its-recipients"
+anchor = "gf-engine-delegation-the-full-path-yields-one-intent-naming-its-recipients"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -407,10 +407,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/delegation.rs::the_full_path_yields_one_intent_naming_its_recipients"
+check = "gf-engine-delegation-the-full-path-yields-one-intent-naming-its-recipients"
 
 [[extra.checks.rows]]
-id = "gf-engine-early-entries-an-answer-sent-too-early-and-again-in-time-confirms-the-cycle"
+anchor = "gf-engine-early-entries-an-answer-sent-too-early-and-again-in-time-confirms-the-cycle"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -437,10 +437,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/early_entries.rs::an_answer_sent_too_early_and_again_in_time_confirms_the_cycle"
+check = "gf-engine-early-entries-an-answer-sent-too-early-and-again-in-time-confirms-the-cycle"
 
 [[extra.checks.rows]]
-id = "gf-engine-early-entries-the-same-answer-twice-in-one-window-counts-once"
+anchor = "gf-engine-early-entries-the-same-answer-twice-in-one-window-counts-once"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -467,10 +467,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/early_entries.rs::the_same_answer_twice_in_one_window_counts_once"
+check = "gf-engine-early-entries-the-same-answer-twice-in-one-window-counts-once"
 
 [[extra.checks.rows]]
-id = "gf-engine-response-proofs-a-forged-malformed-or-stale-answer-is-refused-with-its-rule"
+anchor = "gf-engine-response-proofs-a-forged-malformed-or-stale-answer-is-refused-with-its-rule"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -497,10 +497,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/response_proofs.rs::a_forged_malformed_or_stale_answer_is_refused_with_its_rule"
+check = "gf-engine-response-proofs-a-forged-malformed-or-stale-answer-is-refused-with-its-rule"
 
 [[extra.checks.rows]]
-id = "gf-engine-response-proofs-a-reply-by-a-key-the-channel-does-not-name-is-not-the-principals"
+anchor = "gf-engine-response-proofs-a-reply-by-a-key-the-channel-does-not-name-is-not-the-principals"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -527,10 +527,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/response_proofs.rs::a_reply_by_a_key_the_channel_does_not_name_is_not_the_principals"
+check = "gf-engine-response-proofs-a-reply-by-a-key-the-channel-does-not-name-is-not-the-principals"
 
 [[extra.checks.rows]]
-id = "gf-engine-response-proofs-an-answer-replayed-in-a-later-cycle-closes-nothing"
+anchor = "gf-engine-response-proofs-an-answer-replayed-in-a-later-cycle-closes-nothing"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -557,10 +557,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/response_proofs.rs::an_answer_replayed_in_a_later_cycle_closes_nothing"
+check = "gf-engine-response-proofs-an-answer-replayed-in-a-later-cycle-closes-nothing"
 
 [[extra.checks.rows]]
-id = "gf-engine-response-proofs-each-own-key-closes-its-cycle-on-its-own-channel"
+anchor = "gf-engine-response-proofs-each-own-key-closes-its-cycle-on-its-own-channel"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -587,10 +587,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/response_proofs.rs::each_own_key_closes_its_cycle_on_its_own_channel"
+check = "gf-engine-response-proofs-each-own-key-closes-its-cycle-on-its-own-channel"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-a-later-window-reads-an-outage-in-an-earlier-one-and-still-listens"
+anchor = "gf-engine-semantics-a-later-window-reads-an-outage-in-an-earlier-one-and-still-listens"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -617,10 +617,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens"
+check = "gf-engine-semantics-a-later-window-reads-an-outage-in-an-earlier-one-and-still-listens"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-a-miss-that-was-an-outage-never-counts-towards-a-release"
+anchor = "gf-engine-semantics-a-miss-that-was-an-outage-never-counts-towards-a-release"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -647,10 +647,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::a_miss_that_was_an_outage_never_counts_towards_a_release"
+check = "gf-engine-semantics-a-miss-that-was-an-outage-never-counts-towards-a-release"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-a-report-vouches-for-no-moment-after-it-was-received"
+anchor = "gf-engine-semantics-a-report-vouches-for-no-moment-after-it-was-received"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -677,10 +677,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::a_report_vouches_for_no_moment_after_it_was_received"
+check = "gf-engine-semantics-a-report-vouches-for-no-moment-after-it-was-received"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-a-stand-down-at-any-hour-before-the-hold-ends-prevents-the-release"
+anchor = "gf-engine-semantics-a-stand-down-at-any-hour-before-the-hold-ends-prevents-the-release"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -707,10 +707,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
+check = "gf-engine-semantics-a-stand-down-at-any-hour-before-the-hold-ends-prevents-the-release"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-an-early-stand-down-does-not-swallow-the-same-one-in-time"
+anchor = "gf-engine-semantics-an-early-stand-down-does-not-swallow-the-same-one-in-time"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -737,10 +737,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::an_early_stand_down_does_not_swallow_the_same_one_in_time"
+check = "gf-engine-semantics-an-early-stand-down-does-not-swallow-the-same-one-in-time"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-an-effect-once-given-is-not-taken-back-by-a-later-entry"
+anchor = "gf-engine-semantics-an-effect-once-given-is-not-taken-back-by-a-later-entry"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -767,10 +767,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::an_effect_once_given_is_not_taken_back_by_a_later_entry"
+check = "gf-engine-semantics-an-effect-once-given-is-not-taken-back-by-a-later-entry"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-an-outage-reported-after-the-effect-is-recorded-and-changes-nothing"
+anchor = "gf-engine-semantics-an-outage-reported-after-the-effect-is-recorded-and-changes-nothing"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -797,10 +797,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::an_outage_reported_after_the_effect_is_recorded_and_changes_nothing"
+check = "gf-engine-semantics-an-outage-reported-after-the-effect-is-recorded-and-changes-nothing"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-an-outage-reported-at-any-hour-before-the-effect-pauses-the-cycle"
+anchor = "gf-engine-semantics-an-outage-reported-at-any-hour-before-the-effect-pauses-the-cycle"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -827,10 +827,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle"
+check = "gf-engine-semantics-an-outage-reported-at-any-hour-before-the-effect-pauses-the-cycle"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-cancellation-versus-decision-ordering"
+anchor = "gf-engine-semantics-cancellation-versus-decision-ordering"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -857,10 +857,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::cancellation_versus_decision_ordering"
+check = "gf-engine-semantics-cancellation-versus-decision-ordering"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-evaluation-is-deterministic-and-replays-from-the-log"
+anchor = "gf-engine-semantics-evaluation-is-deterministic-and-replays-from-the-log"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -887,10 +887,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::evaluation_is_deterministic_and_replays_from_the_log"
+check = "gf-engine-semantics-evaluation-is-deterministic-and-replays-from-the-log"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-event-order-in-the-input-does-not-change-decisions"
+anchor = "gf-engine-semantics-event-order-in-the-input-does-not-change-decisions"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -917,10 +917,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::event_order_in_the_input_does_not_change_decisions"
+check = "gf-engine-semantics-event-order-in-the-input-does-not-change-decisions"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
+anchor = "gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -947,10 +947,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
+check = "gf-engine-semantics-every-fixture-scenario-meets-its-expectation"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-every-scenario-with-verified-silence-has-reports-from-after-the-window"
+anchor = "gf-engine-semantics-every-scenario-with-verified-silence-has-reports-from-after-the-window"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -977,10 +977,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::every_scenario_with_verified_silence_has_reports_from_after_the_window"
+check = "gf-engine-semantics-every-scenario-with-verified-silence-has-reports-from-after-the-window"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-export-and-reimport-keep-semantics"
+anchor = "gf-engine-semantics-export-and-reimport-keep-semantics"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1007,10 +1007,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::export_and_reimport_keep_semantics"
+check = "gf-engine-semantics-export-and-reimport-keep-semantics"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-no-release-without-the-full-path"
+anchor = "gf-engine-semantics-no-release-without-the-full-path"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1037,10 +1037,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::no_release_without_the_full_path"
+check = "gf-engine-semantics-no-release-without-the-full-path"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-non-monotonic-and-misnumbered-entries-are-refused"
+anchor = "gf-engine-semantics-non-monotonic-and-misnumbered-entries-are-refused"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1067,10 +1067,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::non_monotonic_and_misnumbered_entries_are_refused"
+check = "gf-engine-semantics-non-monotonic-and-misnumbered-entries-are-refused"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-policies-only-propose-and-the-host-enforces-bounds"
+anchor = "gf-engine-semantics-policies-only-propose-and-the-host-enforces-bounds"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1097,10 +1097,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::policies_only_propose_and_the_host_enforces_bounds"
+check = "gf-engine-semantics-policies-only-propose-and-the-host-enforces-bounds"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-restart-replays-the-log-and-runs-each-effect-once"
+anchor = "gf-engine-semantics-restart-replays-the-log-and-runs-each-effect-once"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1127,10 +1127,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::restart_replays_the_log_and_runs_each_effect_once"
+check = "gf-engine-semantics-restart-replays-the-log-and-runs-each-effect-once"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
+anchor = "gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1157,10 +1157,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::runtime_invariant_r1_holds_even_if_validation_is_bypassed"
+check = "gf-engine-semantics-runtime-invariant-r1-holds-even-if-validation-is-bypassed"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-static-invariant-s1-refuses-unsafe-graphs"
+anchor = "gf-engine-semantics-static-invariant-s1-refuses-unsafe-graphs"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1187,10 +1187,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::static_invariant_s1_refuses_unsafe_graphs"
+check = "gf-engine-semantics-static-invariant-s1-refuses-unsafe-graphs"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-unauthorized-or-stale-revisions-pause"
+anchor = "gf-engine-semantics-unauthorized-or-stale-revisions-pause"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1217,10 +1217,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::unauthorized_or_stale_revisions_pause"
+check = "gf-engine-semantics-unauthorized-or-stale-revisions-pause"
 
 [[extra.checks.rows]]
-id = "gf-engine-semantics-unknown-fields-and-bad-inputs-are-refused"
+anchor = "gf-engine-semantics-unknown-fields-and-bad-inputs-are-refused"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1247,10 +1247,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-engine/tests/semantics.rs::unknown_fields_and_bad_inputs_are_refused"
+check = "gf-engine-semantics-unknown-fields-and-bad-inputs-are-refused"
 
 [[extra.checks.rows]]
-id = "gf-model-canonical-layout-does-not-change-the-digest-but-content-does"
+anchor = "gf-model-canonical-layout-does-not-change-the-digest-but-content-does"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1277,10 +1277,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/src/canonical.rs::layout_does_not_change_the_digest_but_content_does"
+check = "gf-model-canonical-layout-does-not-change-the-digest-but-content-does"
 
 [[extra.checks.rows]]
-id = "gf-model-crypto-code-is-bound-to-the-statement"
+anchor = "gf-model-crypto-code-is-bound-to-the-statement"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1307,10 +1307,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/src/crypto.rs::code_is_bound_to_the_statement"
+check = "gf-model-crypto-code-is-bound-to-the-statement"
 
 [[extra.checks.rows]]
-id = "gf-model-crypto-sign-and-verify-with-test-keys"
+anchor = "gf-model-crypto-sign-and-verify-with-test-keys"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1337,10 +1337,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/src/crypto.rs::sign_and_verify_with_test_keys"
+check = "gf-model-crypto-sign-and-verify-with-test-keys"
 
 [[extra.checks.rows]]
-id = "gf-model-passes-every-combination-of-outcomes-is-judged-as-the-proof-says"
+anchor = "gf-model-passes-every-combination-of-outcomes-is-judged-as-the-proof-says"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1367,10 +1367,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/tests/passes.rs::every_combination_of_outcomes_is_judged_as_the_proof_says"
+check = "gf-model-passes-every-combination-of-outcomes-is-judged-as-the-proof-says"
 
 [[extra.checks.rows]]
-id = "gf-model-passes-the-kernels-and-every-route-agree"
+anchor = "gf-model-passes-the-kernels-and-every-route-agree"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1397,10 +1397,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/tests/passes.rs::the_kernels_and_every_route_agree"
+check = "gf-model-passes-the-kernels-and-every-route-agree"
 
 [[extra.checks.rows]]
-id = "gf-model-proofs-interop-any-change-to-the-commit-its-statement-or-its-key-is-refused"
+anchor = "gf-model-proofs-interop-any-change-to-the-commit-its-statement-or-its-key-is-refused"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1427,10 +1427,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/tests/proofs_interop.rs::any_change_to_the_commit_its_statement_or_its_key_is_refused"
+check = "gf-model-proofs-interop-any-change-to-the-commit-its-statement-or-its-key-is-refused"
 
 [[extra.checks.rows]]
-id = "gf-model-proofs-validate-each-rule-refuses-its-mutation"
+anchor = "gf-model-proofs-validate-each-rule-refuses-its-mutation"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1457,10 +1457,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/tests/proofs_validate.rs::each_rule_refuses_its_mutation"
+check = "gf-model-proofs-validate-each-rule-refuses-its-mutation"
 
 [[extra.checks.rows]]
-id = "gf-model-simulation-only-each-simulation-only-guard-refuses-its-mutation"
+anchor = "gf-model-simulation-only-each-simulation-only-guard-refuses-its-mutation"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1487,10 +1487,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "crates/gf-model/tests/simulation_only.rs::each_simulation_only_guard_refuses_its_mutation"
+check = "gf-model-simulation-only-each-simulation-only-guard-refuses-its-mutation"
 
 [[extra.checks.rows]]
-id = "scenarios-automated-activity"
+anchor = "scenarios-automated-activity"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1517,10 +1517,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/automated-activity.scenario.json"
+check = "scenarios-automated-activity"
 
 [[extra.checks.rows]]
-id = "scenarios-cancel-after-effect"
+anchor = "scenarios-cancel-after-effect"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1547,10 +1547,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/cancel-after-effect.scenario.json"
+check = "scenarios-cancel-after-effect"
 
 [[extra.checks.rows]]
-id = "scenarios-cancel-during-hold"
+anchor = "scenarios-cancel-during-hold"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1577,10 +1577,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/cancel-during-hold.scenario.json"
+check = "scenarios-cancel-during-hold"
 
 [[extra.checks.rows]]
-id = "scenarios-cautious-policy"
+anchor = "scenarios-cautious-policy"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1607,10 +1607,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/cautious-policy.scenario.json"
+check = "scenarios-cautious-policy"
 
 [[extra.checks.rows]]
-id = "scenarios-channel-outage"
+anchor = "scenarios-channel-outage"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1637,10 +1637,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/channel-outage.scenario.json"
+check = "scenarios-channel-outage"
 
 [[extra.checks.rows]]
-id = "scenarios-conflicting-attestations"
+anchor = "scenarios-conflicting-attestations"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1667,10 +1667,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/conflicting-attestations.scenario.json"
+check = "scenarios-conflicting-attestations"
 
 [[extra.checks.rows]]
-id = "scenarios-early-stand-down"
+anchor = "scenarios-early-stand-down"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1697,10 +1697,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/early-stand-down.scenario.json"
+check = "scenarios-early-stand-down"
 
 [[extra.checks.rows]]
-id = "scenarios-forged-and-replayed"
+anchor = "scenarios-forged-and-replayed"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1727,10 +1727,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/forged-and-replayed.scenario.json"
+check = "scenarios-forged-and-replayed"
 
 [[extra.checks.rows]]
-id = "scenarios-forged-attestations"
+anchor = "scenarios-forged-attestations"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1757,10 +1757,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/forged-attestations.scenario.json"
+check = "scenarios-forged-attestations"
 
 [[extra.checks.rows]]
-id = "scenarios-friend-confirms-contact"
+anchor = "scenarios-friend-confirms-contact"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1787,10 +1787,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+check = "scenarios-friend-confirms-contact"
 
 [[extra.checks.rows]]
-id = "scenarios-late-confirmation"
+anchor = "scenarios-late-confirmation"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1817,10 +1817,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/late-confirmation.scenario.json"
+check = "scenarios-late-confirmation"
 
 [[extra.checks.rows]]
-id = "scenarios-malformed-and-duplicates"
+anchor = "scenarios-malformed-and-duplicates"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1847,10 +1847,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/malformed-and-duplicates.scenario.json"
+check = "scenarios-malformed-and-duplicates"
 
 [[extra.checks.rows]]
-id = "scenarios-no-agreement"
+anchor = "scenarios-no-agreement"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1877,10 +1877,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/no-agreement.scenario.json"
+check = "scenarios-no-agreement"
 
 [[extra.checks.rows]]
-id = "scenarios-partition-recovery"
+anchor = "scenarios-partition-recovery"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1907,10 +1907,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/partition-recovery.scenario.json"
+check = "scenarios-partition-recovery"
 
 [[extra.checks.rows]]
-id = "scenarios-silent-release"
+anchor = "scenarios-silent-release"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1937,10 +1937,10 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/silent-release.scenario.json"
+check = "scenarios-silent-release"
 
 [[extra.checks.rows]]
-id = "scenarios-timely-confirmation"
+anchor = "scenarios-timely-confirmation"
 
 [[extra.checks.rows.cells]]
 away = true
@@ -1967,7 +1967,7 @@ text = "zatím nesebráno"
 zero = false
 
 [extra.checks.rows.data]
-check = "fixtures/scenarios/timely-confirmation.scenario.json"
+check = "scenarios-timely-confirmation"
 
 [[extra.crumbs]]
 label = "Domů"
