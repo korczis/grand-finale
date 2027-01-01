@@ -3,7 +3,7 @@
     and connections (gf/parts/composition.html) and a list (gf/parts/collection.html) set `v_for` to their
     id while they include this, `v_views` to their views, each the panel `#<id>-view-<view>`, `v_name` to
     the prefix of the views' words and `v_say` to the switch's name; the tabs are one compact group with
-    icons. -#}
+    icons, each with data-look, so that data-tab names the page's own views alone. -#}
 {%- set v_of = v_for | default(value="") %}
 {%- if v_of %}{% set v_pre = v_of ~ "-" %}{% set v_all = v_views %}
 {%- else %}{% set v_pre = "" %}{% set v_all = ex.views %}{% set v_name = "view_" %}{% set v_say = trans(key="views_label", lang=lang) %}{% endif %}
@@ -15,7 +15,7 @@
   <div role="tablist" aria-label="{{ v_say }}" class="hidden {% if v_of %}gap-0.5 rounded-base border border-default bg-neutral-primary p-0.5{% else %}flex-wrap gap-2{% endif %} md:flex" @keydown="tab($event)">
     {%- for v in v_all %}
     {%- if v_of %}
-    <button type="button" role="tab" id="{{ v_pre }}tab-{{ v }}" aria-controls="{{ v_pre }}view-{{ v }}" :aria-selected="view === '{{ v }}'" :tabindex="view === '{{ v }}' ? 0 : -1" @click="look('{{ v }}')" class="inline-flex min-h-11 items-center gap-2 rounded-base px-3 text-sm font-medium" :class="view === '{{ v }}' ? 'bg-brand text-white' : 'text-heading hover:bg-neutral-secondary-soft'" data-tab="{{ v }}"><svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" role="tab" id="{{ v_pre }}tab-{{ v }}" aria-controls="{{ v_pre }}view-{{ v }}" :aria-selected="view === '{{ v }}'" :tabindex="view === '{{ v }}' ? 0 : -1" @click="look('{{ v }}')" class="inline-flex min-h-11 items-center gap-2 rounded-base px-3 text-sm font-medium" :class="view === '{{ v }}' ? 'bg-brand text-white' : 'text-heading hover:bg-neutral-secondary-soft'" data-look="{{ v }}"><svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       {%- if v == "graph" %}<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/>
       {%- elif v == "cards" %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
       {%- elif v == "tree" %}<path d="M4 5h7M8 12h8M8 19h8M5 5v14h3M5 12h3"/>

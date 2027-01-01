@@ -46,7 +46,7 @@ function render(table, sets = '') {
   return html;
 }
 // What only a list, or only a figure of parts, puts into the table.
-const EXTRA = /data-list-view|data-twin|data-table-sort|data-tab=|data-view-select|data-edge|data-locate|aria-\[current|group-target|view ===|<tr id=/;
+const EXTRA = /data-list-view|data-twin|data-table-sort|data-look=|data-view-select|data-edge|data-locate|aria-\[current|group-target|view ===|<tr id=/;
 
 test('without table_id and t_views the table is the plain one, under its own id', () => {
   const html = render(model());
@@ -76,10 +76,10 @@ test('table_id names the table on its page, and its rows are anchors when the mo
 
 test('t_views puts the table into a list: the switch, the sort of the cards and the words of a list', () => {
   const html = render(model(), '{% set t_views = ["cards", "table"] %}');
-  for (const has of [/id="things-view-table"[^>]*data-list-view="table" data-twin/, /data-tab="cards"/, /data-table-sort/,
+  for (const has of [/id="things-view-table"[^>]*data-list-view="table" data-twin/, /data-look="cards"/, /data-table-sort/,
     /placeholder="Hledat v seznamu"/, /<span>Položek<\/span>/]) assert.match(html, has);
   // A short list keeps the switch and gets nothing to search or sort with.
   const short = render(model({ tools: false }), '{% set t_views = ["cards", "table"] %}');
-  assert.match(short, /data-tab="table"/);
+  assert.match(short, /data-look="table"/);
   assert.doesNotMatch(short, /data-table-search|data-table-sort|data-table-count/);
 });

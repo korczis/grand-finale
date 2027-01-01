@@ -42,7 +42,7 @@ for (const [lang, home, audience, index] of [
     await page.goto(BASE + home);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await page.locator(`main a >> ${linkTo(BASE + index)}`).first().click();
-    await page.locator(`main a >> ${linkTo(BASE + audience)}`).first().click();
+    await page.locator(`main [data-list-item] a >> ${linkTo(BASE + audience)}`).first().click();
     await expect(page).toHaveURL(BASE + audience);
     const template = page.locator(`[data-template="${PLAN}"]`);
     await expect(template.locator('[data-template-persona]')).not.toBeEmpty();

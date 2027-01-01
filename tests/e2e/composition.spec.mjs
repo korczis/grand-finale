@@ -29,7 +29,7 @@ const census = () => [...document.querySelectorAll('[data-composition]')].map((c
   id: c.dataset.composition,
   first: c.dataset.first,
   json: c.querySelector('[data-graph-json]').href,
-  views: [...c.querySelectorAll('[data-tab]')].map((t) => t.dataset.tab),
+  views: [...c.querySelectorAll('[data-look]')].map((t) => t.dataset.look),
   tree: [...c.querySelectorAll('[data-parts-tree] > li')].map((li) => li.dataset.node),
   treeEdges: [...c.querySelectorAll('[data-parts-tree] [data-edge]')].map((e) => e.dataset.edge),
   rows: [...c.querySelectorAll('[data-part-view="table"] tbody > tr')].map((tr) => tr.dataset.node),
@@ -107,8 +107,8 @@ for (const [width, scheme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [
           expect(room.left, `${url} ${v}: the name fits beside the arrow`).toBeGreaterThanOrEqual(0);
         } else {
           await expect(select).toBeHidden();
-          await fig.locator(`[data-tab="${v}"]`).click();
-          await expect(fig.locator(`[data-tab="${v}"]`)).toHaveAttribute('aria-selected', 'true');
+          await fig.locator(`[data-look="${v}"]`).click();
+          await expect(fig.locator(`[data-look="${v}"]`)).toHaveAttribute('aria-selected', 'true');
         }
         await expect.poll(() => shown(fig), { message: `${url} ${v}` }).toEqual([v]);
         expect(asked(page, key), `${url}: the address keeps the view`).toBe(v);
@@ -132,10 +132,10 @@ test('the address keeps a figure\'s view, a view nobody knows leaves it, and Bac
   await page.goto(`${BASE}${PLAN}?part=sideways`);
   await expect.poll(() => shown(fig)).toEqual(['graph']);
   await expect.poll(() => asked(page, 'part'), 'the unknown view leaves the address').toBeNull();
-  await fig.locator('[data-tab="table"]').click();
+  await fig.locator('[data-look="table"]').click();
   expect(asked(page, 'part')).toBe('table');
   // The view already shown is no new step in the history.
-  await fig.locator('[data-tab="table"]').click();
+  await fig.locator('[data-look="table"]').click();
   await page.goBack();
   await expect.poll(() => shown(fig)).toEqual(['graph']);
   await page.goForward();
@@ -151,7 +151,7 @@ test('a link into a view opens that view, and a connection leads to its part', a
   await fig.locator('[data-part-view="table"] tr[data-node="plan"] a[href="#part-validate"]').click();
   await expect(page.locator('#part-validate')).toBeInViewport();
   expect(new URL(page.url()).hash).toBe('#part-validate');
-  await fig.locator('[data-tab="tree"]').click();
+  await fig.locator('[data-look="tree"]').click();
   await fig.locator('[data-parts-tree] li[data-node="plan"] a[href="#part-tree-validate"]').click();
   await expect(page.locator('#part-tree-validate')).toBeInViewport();
 });
@@ -160,7 +160,7 @@ test('the arrows, Home and End move between a figure\'s tabs, and with a modifie
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(BASE + PLAN);
   const fig = page.locator('[data-composition="part"]');
-  const tab = (v) => fig.locator(`[data-tab="${v}"]`);
+  const tab = (v) => fig.locator(`[data-look="${v}"]`);
   await tab('graph').focus();
   for (const [key, view] of [['ArrowRight', 'tree'], ['End', 'table'], ['ArrowRight', 'graph'], ['Home', 'graph'], ['ArrowLeft', 'table'], ['ArrowLeft', 'tree'], ['Shift+ArrowLeft', 'tree'], ['a', 'tree']]) {
     await page.keyboard.press(key);
@@ -195,7 +195,7 @@ test('a part chosen in the table or the tree is shown chosen in the drawing', as
   await expect.poll(chosen, { timeout: 15000 }).toBe('validate');
   await expect(fig.locator('[data-graph-inspector]')).toBeVisible();
   // Once it is drawn: the choice moves at once.
-  await fig.locator('[data-tab="tree"]').click();
+  await fig.locator('[data-look="tree"]').click();
   await fig.locator('[data-parts-tree] li[data-node="digest"] [data-locate]').click();
   await expect.poll(() => shown(fig)).toEqual(['graph']);
   await expect.poll(chosen).toBe('digest');
@@ -219,7 +219,7 @@ test('a played figure marks in its tree and its table the part the current step 
     const node = await page.evaluate(() => window.gfSteps.at(-1));
     await expect.poll(() => marked('[data-parts-tree]'), `step ${i + 2}`).toEqual(node ? [node] : []);
   }
-  await fig.locator('[data-tab="table"]').click();
+  await fig.locator('[data-look="table"]').click();
   const node = await page.evaluate(() => window.gfSteps.at(-1));
   await expect.poll(() => marked('[data-part-view="table"]')).toEqual(node ? [node] : []);
 });
@@ -234,7 +234,7 @@ test('the figures of one player share one switch, and another figure keeps its o
   const own = await context.getAttribute('data-first');
   const shownChart = charts.filter({ visible: true }).first();
   await shownChart.scrollIntoViewIfNeeded();
-  await shownChart.locator('[data-tab="tree"]').click();
+  await shownChart.locator('[data-look="tree"]').click();
   expect(await views(charts)).toEqual(['tree', 'tree']);
   expect(asked(page, 'chart')).toBe('tree');
   expect(await views(context)).toEqual([own]);

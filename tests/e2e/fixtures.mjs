@@ -295,7 +295,7 @@ export async function partsTree(scope) {
   const fig = scope.locator('[data-composition]').first();
   const select = fig.locator('[data-view-select]');
   if (await select.isVisible()) await select.selectOption('tree');
-  else await fig.locator('[data-tab="tree"]').click();
+  else await fig.locator('[data-look="tree"]').click();
   const tree = fig.locator('[data-part-view="tree"]');
   await expect(tree).toBeVisible();
   return tree;

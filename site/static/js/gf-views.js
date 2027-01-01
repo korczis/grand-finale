@@ -55,7 +55,7 @@
       ev.preventDefault();
       ev.stopPropagation();
       this.look(views[(n + views.length) % views.length]);
-      ev.currentTarget.querySelector(`[data-tab="${this.view}"]`).focus();
+      ev.currentTarget.querySelector(`[data-tab="${this.view}"], [data-look="${this.view}"]`).focus();
     },
   });
 

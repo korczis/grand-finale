@@ -14,8 +14,9 @@ const PAGES = sitemapUrls().map((u) => u.slice(BASE.length)).filter((rel) => sit
 // 241 px with three to a row, a card of pro-koho/ 645 px. A dense card stands four to a row and
 // about as tall, so the same screen holds a third more, and its description is there in full, never
 // cut. A card of a person (its item has a picture) also names the person and "this is you if", three
-// to a row, and a rule's card holds the button of its details.
-const DENSE = { width: 1280, height: 800, cards: 6, card: 300, person: 330 };
+// to a row, and a rule's card holds the button of its details. The fonts of the CI host are wider
+// than a Mac's, so the tallest card is a line or two taller there (322 and 343 px).
+const DENSE = { width: 1280, height: 800, cards: 6, card: 340, person: 360 };
 
 const cards = (page) => page.locator('[data-list-view="cards"] [data-list-item]');
 const rows = (page) => page.locator('[data-list] [data-table-row]');
@@ -39,7 +40,7 @@ for (let lane = 0; lane < LANES; lane += 1) {
       await page.setViewportSize({ width: DENSE.width, height: DENSE.height });
       expect((await page.goto(BASE + rel)).status()).toBe(200);
       const list = page.locator('[data-list]').first();
-      await expect(list.locator('[data-tab="cards"]')).toBeVisible();
+      await expect(list.locator('[data-look="cards"]')).toBeVisible();
       const say = (what) => wrong.push(`/${rel}: ${what}`);
       const total = await cards(page).count();
       if (String(await seen(cards(page))) !== String(await seen(rows(page)))) say('the cards and the rows lead to other pages');
@@ -120,12 +121,12 @@ for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/
     await expect.poll(() => heads.evaluateAll((all) => all.filter((h) => !h.hidden).length)).toBe(1);
     expect(await seen(cards(page))).toEqual(await seen(rows(page)));
     // Sorted in the table by a head, downwards: the cards follow, and so they do from the address.
-    await page.locator('[data-tab="table"]').click();
+    await page.locator('[data-look="table"]').click();
     await expect(sort).toBeHidden();
     await page.locator('#list-table [data-sort-by="name"]').click();
     await page.locator('#list-table [data-sort-by="name"]').click();
     expect(query(page).get('list-sort')).toBe('-name');
-    await page.locator('[data-tab="cards"]').click();
+    await page.locator('[data-look="cards"]').click();
     const down = await seen(cards(page));
     expect(down).toEqual(await seen(rows(page)));
     await page.reload();
@@ -135,7 +136,7 @@ for (const [lang, flat, grouped] of [['cs', 'simulace/', 'funkce/'], ['en', 'en/
 
   test(`a ${lang} list shows a table, by click, by key and from the address`, async ({ page }) => {
     await page.goto(BASE + flat);
-    const tab = (v) => page.locator(`[data-list] [data-tab="${v}"]`);
+    const tab = (v) => page.locator(`[data-list] [data-look="${v}"]`);
     const table = page.locator('[data-list-view="table"]');
     await expect(table).toBeHidden();
     await tab('table').click();
@@ -177,7 +178,7 @@ test('without JavaScript every list shows its cards in their groups', async ({ b
     const visible = await page.locator('[data-list-view="cards"] [data-list-item]').evaluateAll((all) => all.filter((e) => e.getClientRects().length).length);
     expect(visible, rel).toBe(await page.locator('[data-list-view="cards"] [data-list-item]').count());
     await expect(page.locator('[data-list-view="table"]'), rel).toBeHidden();
-    await expect(page.locator('[data-table-tools]:has([data-tab])'), rel).toBeHidden();
+    await expect(page.locator('[data-table-tools]:has([data-look])'), rel).toBeHidden();
   }
   await context.close();
 });
