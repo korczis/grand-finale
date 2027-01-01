@@ -72,11 +72,16 @@ compares each tool in both languages with its capability there, fact by fact: th
 its words, the output, the untrusted-content hint, the engine operations and the exposure. It
 refuses a tool or a capability listed twice.
 
-In the browser and on the MCP server every call crosses one boundary, `toolbox.call` in
-`site/static/js/gf-tools.js`. The arguments are checked against the input schema before the tool
-runs, by the engine (`tool_input`, `crates/gf-wasm/src/tool.rs`), which the command line asks too, and
-the result
-is checked against the output schema before anybody gets it. A result outside its schema is a
+Every call on every surface is one question to the engine, `tool_answer`
+(`crates/gf-wasm/src/tool.rs`). The engine carries the registry it was built with. It checks the
+arguments against the input schema, then answers: with one of its operations, or with the tool's
+handler in `crates/gf-tools`, which reaches only the operations the tool declares. The engine reads
+no file. When a tool needs published data, the engine names the files, the surface reads them and asks
+again, at most twice. The browser fetches them, the MCP server and the command line read them from a
+built site, and each reads only the published API, runs, explanations and example bindings.
+
+In the browser and on the MCP server the result is checked against the output schema before anybody
+gets it (`toolbox.call` in `site/static/js/gf-tools.js`). A result outside its schema is a
 `ContractError`, a defect of the tool and never a result. MCP answers it as an internal error
 (`-32603`), and the console and WebMCP show it. The output checks are compiled by Ajv from the
 registry's schemas into `site/static/js/gen/tool-outputs.js` (`node
@@ -105,7 +110,12 @@ grand-finale tool list                       # every tool, and whether it can be
 grand-finale tool describe validate_plan     # its arguments, its answer and its example
 grand-finale tool call validate_plan --input '{"plan": "{}"}'
 jq '{plan: .}' my.plan.json | grand-finale tool call validate_plan --input -
+grand-finale tool call search_site --input '{"query": "hold"}' --site site/public
 ```
+
+A tool that reads published data takes it from a built site: the folder in `--site`, in `GF_SITE`, or
+`site/public` of the checkout the command runs in. A site built with other tools is refused. That does
+not show that its texts are current: build it again after a change.
 
 The answer is JSON on standard output and the exit code is 0, also when the answer is that a plan is
 not valid. A call without an answer prints `{"error": {"code", "message"}}` on standard error. Its code
@@ -122,16 +132,16 @@ Generated from the registry; the same matrix as data is
 
 | Capability | The form on the API page | WebMCP | The MCP server | Local HTTP | The command line |
 |---|---|---|---|---|---|
-| `list_entities` | yes | yes | yes | no (I0482) | no (I0521) |
-| `get_entity` | yes | yes | yes | no (I0482) | no (I0521) |
-| `search_site` | yes | yes | yes | no (I0482) | no (I0521) |
-| `describe_api` | yes | yes | yes | no (I0482) | no (I0521) |
+| `list_entities` | yes | yes | yes | no (I0482) | yes |
+| `get_entity` | yes | yes | yes | no (I0482) | yes |
+| `search_site` | yes | yes | yes | no (I0482) | yes |
+| `describe_api` | yes | yes | yes | no (I0482) | yes |
 | `validate_plan` | yes | yes | yes | no (I0482) | yes |
-| `list_connectors` | yes | yes | yes | no (I0482) | no (I0521) |
-| `describe_connector` | yes | yes | yes | no (I0482) | no (I0521) |
+| `list_connectors` | yes | yes | yes | no (I0482) | yes |
+| `describe_connector` | yes | yes | yes | no (I0482) | yes |
 | `check_connector_binding` | yes | yes | yes | no (I0482) | yes |
-| `simulate_scenario` | yes | yes | yes | no (I0482) | no (I0521) |
-| `explain_run` | yes | yes | yes | no (I0482) | no (I0521) |
+| `simulate_scenario` | yes | yes | yes | no (I0482) | yes |
+| `explain_run` | yes | yes | yes | no (I0482) | yes |
 
 | Surface | What a call needs | Why a capability is not there |
 |---|---|---|
@@ -139,22 +149,26 @@ Generated from the registry; the same matrix as data is
 | WebMCP | A browser with the WebMCP draft of 16 December 2026 (window.toolManager). Our tests put their own tool manager in its place; it is not verified in a browser that has WebMCP. | Not offered to the browser's assistant. |
 | The MCP server | Node 24 and a built site (site/public). | Not offered by the MCP server. |
 | Local HTTP | It does not exist yet; it is planned (I0482). | The local HTTP host is not built yet. |
-| The command line | The grand-finale program. It needs neither the site nor a network. | Not on the command line yet: its answer is still put together in JavaScript from the site's files. |
+| The command line | The grand-finale program. A tool that reads the published data also needs the folder of a built site (--site). None needs a network. | Not offered on the command line. |
 
 | Capability | Where | Example |
 |---|---|---|
 | `list_entities` | The form on the API page | `en/api/?tool=list_entities&kind=rules#tool-list_entities` |
 | `list_entities` | WebMCP | `{"input":{"kind":"rules"},"name":"list_entities"}` |
 | `list_entities` | The MCP server | `{"method":"tools/call","params":{"arguments":{"kind":"rules"},"name":"list_entities"}}` |
+| `list_entities` | The command line | `grand-finale tool call list_entities --input '{"kind":"rules"}'` |
 | `get_entity` | The form on the API page | `en/api/?tool=get_entity&id=hold-and-stand-down&kind=rules#tool-get_entity` |
 | `get_entity` | WebMCP | `{"input":{"id":"hold-and-stand-down","kind":"rules"},"name":"get_entity"}` |
 | `get_entity` | The MCP server | `{"method":"tools/call","params":{"arguments":{"id":"hold-and-stand-down","kind":"rules"},"name":"get_entity"}}` |
+| `get_entity` | The command line | `grand-finale tool call get_entity --input '{"id":"hold-and-stand-down","kind":"rules"}'` |
 | `search_site` | The form on the API page | `en/api/?tool=search_site&query=quorum#tool-search_site` |
 | `search_site` | WebMCP | `{"input":{"query":"quorum"},"name":"search_site"}` |
 | `search_site` | The MCP server | `{"method":"tools/call","params":{"arguments":{"query":"quorum"},"name":"search_site"}}` |
+| `search_site` | The command line | `grand-finale tool call search_site --input '{"query":"quorum"}'` |
 | `describe_api` | The form on the API page | `en/api/?tool=describe_api#tool-describe_api` |
 | `describe_api` | WebMCP | `{"input":{},"name":"describe_api"}` |
 | `describe_api` | The MCP server | `{"method":"tools/call","params":{"arguments":{},"name":"describe_api"}}` |
+| `describe_api` | The command line | `grand-finale tool call describe_api --input '{}'` |
 | `validate_plan` | The form on the API page | `en/api/?tool=validate_plan#tool-validate_plan` |
 | `validate_plan` | WebMCP | `{"input":{"plan":"{}"},"name":"validate_plan"}` |
 | `validate_plan` | The MCP server | `{"method":"tools/call","params":{"arguments":{"plan":"{}"},"name":"validate_plan"}}` |
@@ -162,9 +176,11 @@ Generated from the registry; the same matrix as data is
 | `list_connectors` | The form on the API page | `en/api/?tool=list_connectors&direction=inbound&state=built#tool-list_connectors` |
 | `list_connectors` | WebMCP | `{"input":{"direction":"inbound","state":"built"},"name":"list_connectors"}` |
 | `list_connectors` | The MCP server | `{"method":"tools/call","params":{"arguments":{"direction":"inbound","state":"built"},"name":"list_connectors"}}` |
+| `list_connectors` | The command line | `grand-finale tool call list_connectors --input '{"direction":"inbound","state":"built"}'` |
 | `describe_connector` | The form on the API page | `en/api/?tool=describe_connector&connector=email-check-in#tool-describe_connector` |
 | `describe_connector` | WebMCP | `{"input":{"connector":"email-check-in"},"name":"describe_connector"}` |
 | `describe_connector` | The MCP server | `{"method":"tools/call","params":{"arguments":{"connector":"email-check-in"},"name":"describe_connector"}}` |
+| `describe_connector` | The command line | `grand-finale tool call describe_connector --input '{"connector":"email-check-in"}'` |
 | `check_connector_binding` | The form on the API page | `en/api/?tool=check_connector_binding#tool-check_connector_binding` |
 | `check_connector_binding` | WebMCP | `{"input":{"binding":"{}","plan":"{}"},"name":"check_connector_binding"}` |
 | `check_connector_binding` | The MCP server | `{"method":"tools/call","params":{"arguments":{"binding":"{}","plan":"{}"},"name":"check_connector_binding"}}` |
@@ -172,9 +188,11 @@ Generated from the registry; the same matrix as data is
 | `simulate_scenario` | The form on the API page | `en/api/?tool=simulate_scenario&scenario=late-confirmation#tool-simulate_scenario` |
 | `simulate_scenario` | WebMCP | `{"input":{"scenario":"late-confirmation"},"name":"simulate_scenario"}` |
 | `simulate_scenario` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"late-confirmation"},"name":"simulate_scenario"}}` |
+| `simulate_scenario` | The command line | `grand-finale tool call simulate_scenario --input '{"scenario":"late-confirmation"}'` |
 | `explain_run` | The form on the API page | `en/api/?tool=explain_run&scenario=late-confirmation#tool-explain_run` |
 | `explain_run` | WebMCP | `{"input":{"scenario":"late-confirmation"},"name":"explain_run"}` |
 | `explain_run` | The MCP server | `{"method":"tools/call","params":{"arguments":{"scenario":"late-confirmation"},"name":"explain_run"}}` |
+| `explain_run` | The command line | `grand-finale tool call explain_run --input '{"scenario":"late-confirmation"}'` |
 
 <!-- gf:capabilities:end -->
 
@@ -198,17 +216,17 @@ provider in the tests; none of these tools connects anywhere, and a secret is on
 1. Add a `[[capability]]` record to its module, `registry/capabilities/<module>.toml`: its name,
    `version = 1`, texts in both languages, parameters, the output
    schema, an example, and in `engine` only operations of class `read` or `simulate`. A new module
-   is that file, its handler file and its name in `registry/capabilities.toml`.
-2. When the engine can give the whole answer, name its operation in `answer`: the tool then has no
-   handler, and it is on the command line too. Otherwise owe that surface to an open issue
-   (`owed.cli = "I0521"`), which the generator checks, and export its handler from `site/static/js/capabilities/<module>.js` under the same name. It gets
-   `{ read, ask, refuse }` and imports nothing. `cargo xtask gen` refuses a capability without its
-   handler and a handler without its capability, each with its code, and writes
-   `site/static/js/gen/capabilities.js`. No line of `gf-tools.js`, the console, WebMCP or the MCP
-   server changes.
-3. Compile the output checks: `node scripts/tool-outputs.mjs`. The pre-commit hook and the site build
+   is that file and its name in `registry/capabilities.toml`.
+2. When an engine operation gives the whole answer, name it in `answer`. Otherwise write the tool's
+   handler in `crates/gf-tools`, a pure function of its arguments and of a context that gives it the
+   published files and the operations it declares, and list it in `HANDLERS`.
+3. Run `cargo xtask gen`. The tool is then on every built surface, and no line of `gf-tools.js`, the
+   console, WebMCP, the MCP server or the command line changes. The generator refuses a tool nothing
+   answers and a handler nobody declares. A surface that cannot have the tool yet is a debt to an open
+   issue, `owed.<surface> = "<issue>"`, and a debt to a closed one is refused.
+4. Compile the output checks: `node scripts/tool-outputs.mjs`. The pre-commit hook and the site build
    refuse a stale `site/static/js/gen/tool-outputs.js`.
-4. Build the site: `scripts/api-gate.mjs`, `scripts/tools.test.mjs`, `scripts/parity.test.mjs`
+5. Build the site: `scripts/api-gate.mjs`, `scripts/tools.test.mjs`, `scripts/parity.test.mjs`
    and `scripts/mcp-server.test.mjs` run in it.
 
 The rule is

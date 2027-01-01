@@ -36,9 +36,9 @@
 //! - `{"op": "geo_to_geojson", "geofences": [...]}`: a GeoJSON FeatureCollection;
 //! - `{"op": "geo_from_geojson", "geojson": {...}}`: `{"geofences", "problems"}`.
 //!
-//! The public tools (ADR 0025, ADR 0028; [`tool`]): `{"op": "tool_input", "schema": {...}, "args":
-//! {...}}` gives `{"problems": [...]}`, what is wrong with a call's arguments, or `{"defect": "..."}`
-//! for a schema this check cannot judge; `{"op": "plan_report", "plan": {...}}` is the answer of the
+//! The public tools (ADR 0025, ADR 0028; [`tool`]): `{"op": "tool_answer", "name": "...",
+//! "lang": "en", "args": {...}, "files": {...}}` is one call of a tool: its `{"result"}`, the published
+//! files it `{"need"}`s first, or its `{"error": {"code", "message"}}`; `{"op": "plan_report", "plan": {...}}` is the answer of the
 //! tool `validate_plan`.
 //!
 //! Every response is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`.
@@ -206,15 +206,10 @@ fn plan_report(req: &Value) -> Result<Value, String> {
     Ok(tool::plan_answer(&r))
 }
 
-/// What is wrong with a tool call's arguments. Any error here is a request that cannot be read; a
-/// schema that cannot be judged is a defect of the registry, told apart in the answer.
-fn tool_input(req: &Value) -> Result<Value, String> {
-    let schema = req.get("schema").ok_or("missing schema")?;
-    let args = req.get("args").ok_or("missing args")?;
-    Ok(match tool::problems(schema, args) {
-        Ok(problems) => json!({"problems": problems}),
-        Err(defect) => json!({"defect": defect}),
-    })
+/// One call of a public tool: every surface asks here and nowhere else. An error is a request that
+/// cannot be read; how the call ended is in the answer.
+fn tool_answer(req: &Value) -> Result<Value, String> {
+    tool::answer(tool::registry(), req)
 }
 
 fn sign_test(req: &Value) -> Result<Value, String> {
@@ -478,10 +473,10 @@ pub const OPERATIONS: &[Operation] = &[
     ),
     op("plan_report", OpClass::Read, Offer::Tool, plan_report),
     op(
-        "tool_input",
+        "tool_answer",
         OpClass::Read,
         Offer::Kept(Why::Serves),
-        tool_input,
+        tool_answer,
     ),
     op(
         "sign_test",
@@ -774,27 +769,15 @@ mod tests {
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
     }
 
-    /// The tools' own two operations: the check of a call's arguments, whose defect is no fault of
-    /// the caller, and the report as the tool `validate_plan` gives it.
+    /// A call of a tool through the one entry point, and the report as `validate_plan` gives it.
     #[test]
-    fn a_tools_arguments_are_checked_and_its_report_is_shaped() {
+    fn a_tool_is_called_and_its_report_is_shaped() {
         let ask = |v: Value| -> Value { serde_json::from_str(&call(&v.to_string())).unwrap() };
-        let schema = json!({"required": ["plan"], "properties": {"plan": {"type": "string"}}});
-        let judged = |args: Value| {
-            ask(json!({"op": "tool_input", "schema": schema, "args": args}))["result"].take()
-        };
-        assert_eq!(judged(json!({"plan": ""})), json!({"problems": []}));
-        assert_eq!(judged(json!({})), json!({"problems": ["plan is required"]}));
-        let odd = json!({"op": "tool_input", "schema": {"properties": {"a": {"format": "uri"}}}, "args": {"a": 1}});
-        assert_eq!(
-            ask(odd)["result"]["defect"],
-            "unknown schema keyword 'format'"
-        );
-        assert_eq!(
-            ask(json!({"op": "tool_input", "schema": {}}))["error"],
-            "missing args"
-        );
-        assert_eq!(ask(json!({"op": "tool_input"}))["error"], "missing schema");
+        let all =
+            ask(json!({"op": "tool_answer", "name": "describe_api", "lang": "en", "args": {}}));
+        assert_eq!(all["result"]["need"], json!(["api/v1/openapi.json"]));
+        let nameless = ask(json!({"op": "tool_answer"}));
+        assert_eq!(nameless["error"], "missing name");
 
         let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
         let text =

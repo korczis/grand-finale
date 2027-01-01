@@ -1,13 +1,11 @@
 # The catalog module (ADR 0025): what a tool may read from the site's published entries, in either
-# language. Its handlers, site/static/js/capabilities/catalog.js, read the static API and nothing
-# else; they ask the engine for nothing. Each record is one capability, gf.catalog.<name>: its
+# language. Its handlers, crates/gf-tools/src/catalog.rs, read the static API and nothing else; they ask the engine for nothing. Each record is one capability, gf.catalog.<name>: its
 # contract version, the surfaces that offer it, its texts, example, arguments and the normative JSON
 # Schema of its result.
 
 [[capability]]
 name = "list_entities"
 version = 1
-owed.cli = "I0521"
 engine = []
 untrusted = false
 example = { kind = "rules" }
@@ -47,7 +45,6 @@ en.help = "The language of the texts; the page's own when left out."
 [[capability]]
 name = "get_entity"
 version = 1
-owed.cli = "I0521"
 engine = []
 untrusted = false
 example = { kind = "rules", id = "hold-and-stand-down" }
@@ -96,7 +93,6 @@ en.help = "The language of the texts; the page's own when left out."
 [[capability]]
 name = "search_site"
 version = 1
-owed.cli = "I0521"
 engine = []
 untrusted = false
 example = { query = "quorum" }
@@ -139,6 +135,7 @@ en.help = "Narrows the search to one kind."
 [[capability.param]]
 name = "limit"
 type = "integer"
+default = 20
 minimum = 1
 maximum = 50
 cs.label = "Nejvýše výsledků"
@@ -158,7 +155,6 @@ en.help = "The language of the texts; the page's own when left out."
 [[capability]]
 name = "describe_api"
 version = 1
-owed.cli = "I0521"
 engine = []
 untrusted = false
 example = {}

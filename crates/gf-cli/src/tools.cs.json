@@ -31,7 +31,7 @@
       "text": "Chyba nástroje, ne toho, kdo ho volá."
     }
   ],
-  "fingerprint": "sha256:675c080ce383beab91deede7dc42267d94b37ecbf1eeb1325d823fc0d2b0d220",
+  "fingerprint": "sha256:bfcb42a5891ee8c54c55ae653c0946abd9c57b8c09d2f3faa64225431c89928f",
   "instructions": "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují. Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji.",
   "lang": "cs",
   "schema": "grand-finale.tools/v1",
@@ -66,7 +66,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.catalog.list_entities",
       "inputSchema": {
@@ -193,7 +194,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.catalog.get_entity",
       "inputSchema": {
@@ -321,7 +323,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.catalog.search_site",
       "inputSchema": {
@@ -357,6 +360,7 @@
             "type": "string"
           },
           "limit": {
+            "default": 20,
             "description": "Nejvýše kolik záznamů vrátit; bez volby 20.",
             "maximum": 50,
             "minimum": 1,
@@ -460,7 +464,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.catalog.describe_api",
       "inputSchema": {
@@ -860,7 +865,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.connectors.list_connectors",
       "inputSchema": {
@@ -1034,7 +1040,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.connectors.describe_connector",
       "inputSchema": {
@@ -1401,7 +1408,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.simulation.simulate_scenario",
       "inputSchema": {
@@ -1575,7 +1583,8 @@
       "exposure": [
         "console",
         "webmcp",
-        "mcp"
+        "mcp",
+        "cli"
       ],
       "id": "gf.simulation.explain_run",
       "inputSchema": {

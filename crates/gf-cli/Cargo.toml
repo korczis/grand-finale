@@ -20,5 +20,6 @@ harness = false
 gf-model.workspace = true
 gf-engine.workspace = true
 gf-connect.workspace = true
+gf-tools.workspace = true
 gf-wasm.workspace = true
 serde_json.workspace = true

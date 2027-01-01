@@ -2,18 +2,17 @@
 //!
 //! The list, the schemas and the exit codes are the compiled registry's (`tools.<lang>.json` beside
 //! this file, written by `cargo xtask gen`), and a call goes through [`gf_wasm::call`], the entry
-//! point the browser and the MCP server use. Nothing here decides anything about a tool: a tool
-//! whose answer is still put together in JavaScript is listed and not offered.
+//! point the browser and the MCP server use. Nothing here decides anything about a tool. What a tool
+//! needs of the site's published files is read from a folder: `--site`, `GF_SITE`, or the built site
+//! of the checkout the command runs in. There is no network.
 
 use serde_json::{json, Value};
 use std::io::Read;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-pub const USAGE: &str = "tool list | describe <name> | call <name> --input <json|->";
-
-/// The engine operations a tool may have as its answer here. Pinned apart from the registry, as in
-/// the browser's executor and the site's gate (ADR 0025): a registry that names another is refused.
-const TOOL_OPERATIONS: [&str; 2] = ["plan_report", "binding_check"];
+pub const USAGE: &str =
+    "tool list | describe <name> | call <name> --input <json|-> [--site <folder>]";
 
 /// Why a call has no answer: a code of the registry's list and the reason in words.
 type Refusal = (&'static str, String);
@@ -38,31 +37,48 @@ fn find<'a>(registry: &'a Value, name: &str) -> Result<&'a Value, Refusal> {
     found.ok_or_else(|| ("unknown_tool", format!("there is no tool '{name}'")))
 }
 
-/// One request to the engine, as the browser makes it.
-fn ask(request: &Value) -> Result<Value, Refusal> {
-    let reply: Value = serde_json::from_str(&gf_wasm::call(&request.to_string()))
-        .expect("the engine answers in JSON");
-    match &reply["error"] {
-        Value::Null => Ok(reply["result"].clone()),
-        why => Err(("defect", why.as_str().unwrap_or_default().into())),
-    }
+/// The built site a call reads: the folder given, `GF_SITE`, or `site/public` of the nearest folder
+/// above this one that has it.
+fn site(given: Option<&str>) -> Option<PathBuf> {
+    let named = given.map(PathBuf::from);
+    let named = named.or_else(|| std::env::var_os("GF_SITE").map(PathBuf::from));
+    named.or_else(|| {
+        let here = std::env::current_dir().ok()?;
+        let all = here.ancestors().map(|d| d.join("site/public"));
+        all.into_iter().find(|d| d.join("api/v1").is_dir())
+    })
 }
 
-/// JSON has one kind of number: `2.0` is the whole number 2, as the browser and the MCP server read
-/// it, and `1e16` is 10000000000000000. A whole number no contract field can hold stays a float.
-fn whole(value: &mut Value) {
-    match value {
-        Value::Number(n) => {
-            let exact = n.as_f64().filter(|f| n.is_f64() && f.fract() == 0.0);
-            // Every float below 2^63 in size is an i64, exactly.
-            if let Some(f) = exact.filter(|f| f.abs() < 9_223_372_036_854_775_808.0) {
-                *value = (f as i64).into();
-            }
-        }
-        Value::Array(items) => items.iter_mut().for_each(whole),
-        Value::Object(fields) => fields.values_mut().for_each(whole),
-        _ => {}
+/// One published file of the site, inside its folder whatever links stand there.
+fn published(site: &Path, path: &str) -> Result<Value, Refusal> {
+    let gone = |why: String| ("data_unavailable", format!("{path}: {why}"));
+    let root = site.canonicalize().map_err(|e| gone(e.to_string()))?;
+    let file = root.join(path).canonicalize();
+    let file = file.map_err(|e| gone(e.to_string()))?;
+    if !file.starts_with(&root) {
+        return Err(gone("it leads out of the site's folder".into()));
     }
+    let text = std::fs::read_to_string(file).map_err(|e| gone(e.to_string()))?;
+    serde_json::from_str(&text).map_err(|e| gone(e.to_string()))
+}
+
+/// The site, when it was built from the registry this program carries: another build's files may
+/// answer another question. It does not show that the site's texts are current.
+fn same_build(registry: &Value, given: Option<&str>) -> Result<PathBuf, Refusal> {
+    let Some(site) = site(given) else {
+        let why = "this tool reads the built site: give its folder with --site or GF_SITE";
+        return Err(("data_unavailable", why.into()));
+    };
+    let lang = registry["lang"].as_str().unwrap_or_default();
+    let theirs = published(&site, &format!("api/v1/{lang}/tools.json"))?;
+    if theirs["fingerprint"] != registry["fingerprint"] {
+        let why = format!(
+            "{}: it was built with other tools; build it again",
+            site.display()
+        );
+        return Err(("data_unavailable", why));
+    }
+    Ok(site)
 }
 
 /// Every tool with its title and whether it can be called here.
@@ -75,32 +91,45 @@ fn list(registry: &Value) -> Value {
     json!({"fingerprint": registry["fingerprint"], "tools": tools.collect::<Vec<_>>()})
 }
 
-fn call(registry: &Value, name: &str, input: &str) -> Result<Value, Refusal> {
+fn call(registry: &Value, name: &str, input: &str, site: Option<&str>) -> Result<Value, Refusal> {
     let tool = find(registry, name)?;
     if !offered(tool) {
         let why = format!("the tool '{name}' is not offered on the command line yet");
         return Err(("not_offered", why));
     }
-    let mut args: Value =
+    let args: Value =
         serde_json::from_str(input).map_err(|e| ("input_invalid", format!("--input: {e}")))?;
-    whole(&mut args);
-    let judged = ask(&json!({"op": "tool_input", "schema": tool["inputSchema"], "args": args}))?;
-    if let Some(defect) = judged["defect"].as_str() {
-        return Err(("defect", defect.into()));
+    let mut request = json!({"op": "tool_answer", "name": name, "lang": registry["lang"],
+                             "args": args, "files": {}});
+    let mut folder = None;
+    for _ in 0..=gf_tools::ROUNDS {
+        let reply: Value = serde_json::from_str(&gf_wasm::call(&request.to_string()))
+            .expect("the engine answers in JSON");
+        // A request the engine cannot read is nested too deep: the caller's arguments.
+        if let Some(why) = reply["error"].as_str() {
+            return Err(("input_invalid", why.into()));
+        }
+        let said = &reply["result"];
+        if let Some(code) = said["error"]["code"].as_str() {
+            let known = gf_wasm::tool::ERRORS.iter().find(|e| **e == code);
+            let why = said["error"]["message"].as_str().unwrap_or_default();
+            return Err((known.unwrap_or(&"defect"), why.into()));
+        }
+        let Some(paths) = said["need"].as_array() else {
+            return Ok(said["result"].clone());
+        };
+        if folder.is_none() {
+            folder = Some(same_build(registry, site)?);
+        }
+        let folder = folder.as_deref().expect("just found");
+        for path in paths.iter().filter_map(Value::as_str) {
+            if !gf_tools::readable(path) {
+                return Err(("defect", format!("{name} may not read {path}")));
+            }
+            request["files"][path] = published(folder, path)?;
+        }
     }
-    let problems = judged["problems"].as_array().into_iter().flatten();
-    let problems: Vec<&str> = problems.filter_map(Value::as_str).collect();
-    if !problems.is_empty() {
-        return Err(("input_invalid", problems.join("; ")));
-    }
-    let answer = tool["answer"].as_str().unwrap_or_default();
-    if !TOOL_OPERATIONS.contains(&answer) {
-        let why = format!("{name} may not ask the engine to '{answer}'");
-        return Err(("defect", why));
-    }
-    let mut request = args;
-    request["op"] = answer.into();
-    ask(&request)
+    Err(("defect", format!("{name} asks for files without end")))
 }
 
 /// The exit code the registry declares for an error.
@@ -125,12 +154,13 @@ fn input(given: &str) -> Result<String, Refusal> {
 /// Runs `tool <args>`: the answer as JSON on standard output, or one line of JSON with the error's
 /// code on standard error and the exit code the registry declares for it.
 pub fn run(args: &[String]) -> Result<ExitCode, String> {
-    let (mut words, mut lang, mut given) = (Vec::new(), "en", None);
+    let (mut words, mut lang, mut given, mut site) = (Vec::new(), "en", None, None);
     let mut it = args.iter().map(String::as_str);
     while let Some(a) = it.next() {
         match a {
             "--lang" => lang = it.next().ok_or("--lang needs cs or en")?,
             "--input" => given = Some(it.next().ok_or("--input needs JSON or -")?),
+            "--site" => site = Some(it.next().ok_or("--site needs a folder")?),
             word => words.push(word),
         }
     }
@@ -138,7 +168,7 @@ pub fn run(args: &[String]) -> Result<ExitCode, String> {
     let said = match (words.as_slice(), given) {
         (["list"], None) => Ok(list(&registry)),
         (["describe", name], None) => find(&registry, name).cloned(),
-        (["call", name], Some(given)) => input(given).and_then(|i| call(&registry, name, &i)),
+        (["call", name], Some(given)) => input(given).and_then(|i| call(&registry, name, &i, site)),
         _ => {
             eprintln!("grand-finale {USAGE}");
             return Ok(ExitCode::from(2));
@@ -160,79 +190,24 @@ pub fn run(args: &[String]) -> Result<ExitCode, String> {
 mod tests {
     use super::*;
 
-    /// ADR 0025's allowlist, apart from the registry: whatever a registry declares, a call reaches
-    /// no operation the engine keeps from tools, by its name, as an answer or inside a request.
+    /// A surface the registry takes a tool from does not offer it, and an error the registry does not
+    /// list still exits as a failure.
     #[test]
-    fn no_call_reaches_an_operation_kept_from_tools() {
-        let registry = registry("en").unwrap();
-        let mut kept = 0;
-        for o in gf_wasm::OPERATIONS.iter().filter(|o| !o.public()) {
-            kept += 1;
-            assert!(!TOOL_OPERATIONS.contains(&o.name), "{}", o.name);
-            assert_eq!(call(&registry, o.name, "{}").unwrap_err().0, "unknown_tool");
-            // Smuggled as an argument beside sound ones.
-            let input = json!({"plan": "{}", "op": o.name}).to_string();
-            let said = call(&registry, "validate_plan", &input).unwrap_err();
-            assert_eq!(said, ("input_invalid", "there is no parameter op".into()));
-            // Declared by a registry somebody changed.
-            let mut forged = registry.clone();
-            let tools = forged["tools"].as_array_mut().unwrap();
-            let tool = tools.iter_mut().find(|t| t["name"] == "validate_plan");
-            tool.unwrap()["answer"] = o.name.into();
-            let said = call(&forged, "validate_plan", r#"{"plan": "{}"}"#).unwrap_err();
-            assert_eq!(said.0, "defect");
-            assert!(said.1.contains("may not ask"), "{}", said.1);
-        }
-        assert!(kept > 5, "{kept}");
-        for op in TOOL_OPERATIONS {
-            assert!(gf_wasm::operation(op).unwrap().public(), "{op}");
-        }
-    }
-
-    #[test]
-    fn a_whole_number_written_with_a_point_is_that_number() {
-        let mut v: Value = serde_json::from_str(
-            r#"{"a": [2.0, -3.0, 1.5, 1e16, 1e19, 7], "b": {"c": 1e2, "d": "2.0"}}"#,
-        )
-        .unwrap();
-        whole(&mut v);
-        let said = r#"{"a":[2,-3,1.5,10000000000000000,1e+19,7],"b":{"c":100,"d":"2.0"}}"#;
-        assert_eq!(v.to_string(), said);
-    }
-
-    /// Every tool the registry offers here can be called here, and its example is answered.
-    #[test]
-    fn every_offered_tool_answers_its_example_in_both_languages() {
+    fn what_the_registry_says_is_what_happens() {
         for lang in ["cs", "en"] {
-            let registry = registry(lang).unwrap();
-            let tools = registry["tools"].as_array().unwrap().iter();
-            let here: Vec<&Value> = tools.filter(|t| offered(t)).collect();
-            assert!(!here.is_empty());
-            for t in here {
-                let name = t["name"].as_str().unwrap();
-                assert!(
-                    call(&registry, name, &t["example"].to_string()).is_ok(),
-                    "{name}"
-                );
-            }
+            let mut registry = registry(lang).unwrap();
+            assert_eq!(registry["lang"], lang);
+            assert_eq!(
+                (exit(&registry, "defect"), exit(&registry, "nobody")),
+                (5, 1)
+            );
+            let tools = registry["tools"].as_array_mut().unwrap();
+            assert!(tools.iter().all(offered));
+            let tool = tools.iter_mut().find(|t| t["name"] == "validate_plan");
+            tool.unwrap()["exposure"] = json!(["mcp"]);
+            let said = call(&registry, "validate_plan", r#"{"plan": "{}"}"#, None);
+            assert_eq!(said.unwrap_err().0, "not_offered");
         }
         assert!(registry("de").is_err());
-    }
-
-    /// A registry the check cannot judge and an engine that refuses are defects, not the caller's
-    /// fault; an error the registry does not list still exits as a failure.
-    #[test]
-    fn a_fault_of_the_tool_is_told_apart_from_a_fault_of_the_call() {
-        let mut broken = registry("en").unwrap();
-        let tools = broken["tools"].as_array_mut().unwrap();
-        let tool = tools
-            .iter_mut()
-            .find(|t| t["name"] == "validate_plan")
-            .unwrap();
-        tool["inputSchema"]["properties"]["plan"] = json!({"format": "uri"});
-        let said = call(&broken, "validate_plan", r#"{"plan": "{}"}"#).unwrap_err();
-        assert_eq!(said, ("defect", "unknown schema keyword 'format'".into()));
-        assert_eq!(ask(&json!({"op": "nothing"})).unwrap_err().0, "defect");
-        assert_eq!((exit(&broken, "defect"), exit(&broken, "nobody")), (5, 1));
     }
 }

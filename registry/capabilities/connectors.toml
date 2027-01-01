@@ -1,12 +1,11 @@
 # The connectors module (ADR 0025): what a tool may ask about the connector contract (ADR 0018). The
 # engine answers from its own registry, the one `grand-finale connectors` prints;
-# site/static/js/capabilities/connectors.js adds the filter and the example binding. Nothing connects
+# crates/gf-tools/src/connectors.rs adds the filter and the example binding. Nothing connects
 # anywhere, and a binding names a secret and never holds one.
 
 [[capability]]
 name = "list_connectors"
 version = 1
-owed.cli = "I0521"
 engine = ["connectors"]
 untrusted = false
 example = { direction = "inbound", state = "built" }
@@ -60,7 +59,6 @@ en.help = "How far the connector is. All when left out."
 [[capability]]
 name = "describe_connector"
 version = 1
-owed.cli = "I0521"
 engine = ["connectors", "connector"]
 untrusted = false
 example = { connector = "email-check-in" }

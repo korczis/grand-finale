@@ -62,9 +62,6 @@ pub struct ToolsFile {
     /// The capability modules, in the composition's order.
     #[serde(skip)]
     pub modules: Vec<String>,
-    /// The modules that have a handler file.
-    #[serde(skip)]
-    pub handled: Vec<String>,
     #[serde(skip)]
     pub surfaces: Vec<capabilities::Surface>,
     #[serde(skip)]
@@ -130,7 +127,6 @@ pub fn load(root: &Path) -> Result<ToolsFile, String> {
     let mut file: ToolsFile = super::load(root, FILE)?;
     let loaded = capabilities::load(root)?;
     file.modules = loaded.modules;
-    file.handled = loaded.handled;
     file.surfaces = loaded.surfaces;
     file.errors = loaded.errors;
     file.capabilities = loaded.capabilities;
@@ -579,6 +575,7 @@ fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Capability, lang: &str) -> Valu
             ("pattern", p.pattern.as_ref().map(|v| json!(v))),
             ("minLength", p.min_length.map(|v| json!(v))),
             ("maxLength", p.max_length.map(|v| json!(v))),
+            ("default", p.default.map(|v| json!(v))),
             ("minimum", p.minimum.map(|v| json!(v))),
             ("maximum", p.maximum.map(|v| json!(v))),
         ] {
@@ -828,8 +825,18 @@ pub fn tracked(ctx: &mut Ctx, pages: &[Page]) -> Result<Vec<(String, String)>, S
             )
         })
         .collect();
+    let compiled = registry(ctx, &kinds);
+    // What the engine itself believes of each tool, whatever registry a surface was served.
+    let engine = compiled["capabilities"].as_array().into_iter().flatten();
+    let engine = engine.map(|c| {
+        let ops = c["engine"].as_array().into_iter().flatten();
+        let ops: Vec<&Value> = ops.map(|o| &o["op"]).collect();
+        json!({"name": c["name"], "engine": ops, "answer": c["answer"], "input": c["input"]})
+    });
+    let engine = json!({"tools": engine.collect::<Vec<_>>()});
+    out.push(("crates/gf-wasm/src/tools.json".into(), json_pretty(&engine)));
     let mut m = matrix(&ctx.reg.tools);
-    m["fingerprint"] = registry(ctx, &kinds)["fingerprint"].clone();
+    m["fingerprint"] = compiled["fingerprint"].clone();
     out.push((MATRIX.into(), json_pretty(&m)));
     Ok(out)
 }

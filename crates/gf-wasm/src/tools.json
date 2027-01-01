@@ -1,0 +1,349 @@
+{
+  "tools": [
+    {
+      "answer": null,
+      "engine": [],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "proofs",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "type": "string"
+          },
+          "lang": {
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "name": "list_entities"
+    },
+    {
+      "answer": null,
+      "engine": [],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "proofs",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "type": "string"
+          },
+          "lang": {
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_entity"
+    },
+    {
+      "answer": null,
+      "engine": [],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "audiences",
+              "use-cases",
+              "simulations",
+              "scenarios",
+              "features",
+              "rules",
+              "architecture",
+              "proofs",
+              "connectors",
+              "lessons",
+              "guide",
+              "terms",
+              "topics"
+            ],
+            "type": "string"
+          },
+          "lang": {
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "maxLength": 120,
+            "minLength": 2,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search_site"
+    },
+    {
+      "answer": null,
+      "engine": [],
+      "input": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "describe_api"
+    },
+    {
+      "answer": "plan_report",
+      "engine": [
+        "plan_report"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "name": "validate_plan"
+    },
+    {
+      "answer": null,
+      "engine": [
+        "connectors"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "inbound",
+              "outbound"
+            ],
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "built",
+              "pending",
+              "declined"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "list_connectors"
+    },
+    {
+      "answer": null,
+      "engine": [
+        "connectors",
+        "connector"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "connector": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connector"
+        ],
+        "type": "object"
+      },
+      "name": "describe_connector"
+    },
+    {
+      "answer": "binding_check",
+      "engine": [
+        "binding_check"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "maxLength": 40000,
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "plan": {
+            "maxLength": 200000,
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "plan",
+          "binding"
+        ],
+        "type": "object"
+      },
+      "name": "check_connector_binding"
+    },
+    {
+      "answer": null,
+      "engine": [
+        "simulate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario": {
+            "enum": [
+              "automated-activity",
+              "cancel-after-effect",
+              "cancel-during-hold",
+              "cautious-policy",
+              "channel-outage",
+              "conflicting-attestations",
+              "early-stand-down",
+              "evening-walk-missed",
+              "family-archive-handover",
+              "forged-and-replayed",
+              "forged-attestations",
+              "friend-confirms-contact",
+              "friends-disagree",
+              "late-confirmation",
+              "maintainer-handover",
+              "malformed-and-duplicates",
+              "no-agreement",
+              "partition-recovery",
+              "ride-without-a-return",
+              "silent-release",
+              "timely-confirmation",
+              "trusted-person-reaches"
+            ],
+            "type": "string"
+          },
+          "until": {
+            "pattern": "^([0-9]{1,4}[smhd]){1,4}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "name": "simulate_scenario"
+    },
+    {
+      "answer": null,
+      "engine": [
+        "simulate"
+      ],
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "lang": {
+            "enum": [
+              "cs",
+              "en"
+            ],
+            "type": "string"
+          },
+          "scenario": {
+            "enum": [
+              "automated-activity",
+              "cancel-after-effect",
+              "cancel-during-hold",
+              "cautious-policy",
+              "channel-outage",
+              "conflicting-attestations",
+              "early-stand-down",
+              "evening-walk-missed",
+              "family-archive-handover",
+              "forged-and-replayed",
+              "forged-attestations",
+              "friend-confirms-contact",
+              "friends-disagree",
+              "late-confirmation",
+              "maintainer-handover",
+              "malformed-and-duplicates",
+              "no-agreement",
+              "partition-recovery",
+              "ride-without-a-return",
+              "silent-release",
+              "timely-confirmation",
+              "trusted-person-reaches"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "type": "object"
+      },
+      "name": "explain_run"
+    }
+  ]
+}

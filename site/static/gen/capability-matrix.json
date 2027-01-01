@@ -31,9 +31,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call list_entities --input '{\"kind\":\"rules\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -69,9 +69,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call get_entity --input '{\"id\":\"hold-and-stand-down\",\"kind\":\"rules\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -107,9 +107,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call search_site --input '{\"query\":\"quorum\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -145,9 +145,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call describe_api --input '{}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -221,9 +221,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call list_connectors --input '{\"direction\":\"inbound\",\"state\":\"built\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -259,9 +259,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call describe_connector --input '{\"connector\":\"email-check-in\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -335,9 +335,9 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call simulate_scenario --input '{\"scenario\":\"late-confirmation\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
@@ -373,15 +373,15 @@
           "surface": "http"
         },
         {
-          "call": null,
-          "offered": false,
-          "owed": "I0521",
+          "call": "grand-finale tool call explain_run --input '{\"scenario\":\"late-confirmation\"}'",
+          "offered": true,
+          "owed": null,
           "surface": "cli"
         }
       ]
     }
   ],
-  "fingerprint": "sha256:675c080ce383beab91deede7dc42267d94b37ecbf1eeb1325d823fc0d2b0d220",
+  "fingerprint": "sha256:bfcb42a5891ee8c54c55ae653c0946abd9c57b8c09d2f3faa64225431c89928f",
   "schema": "grand-finale.capability-matrix/v1",
   "surfaces": [
     {
@@ -438,14 +438,14 @@
     },
     {
       "cs": {
-        "absent": "Na příkazové řádce zatím není: jeho odpověď ještě skládá JavaScript ze souborů webu.",
+        "absent": "Na příkazové řádce se nenabízí.",
         "name": "Příkazová řádka",
-        "needs": "Program grand-finale. Web ani síť nepotřebuje."
+        "needs": "Program grand-finale. Nástroj, který čte zveřejněná data, potřebuje i složku sestaveného webu (--site). Síť nepotřebuje žádný."
       },
       "en": {
-        "absent": "Not on the command line yet: its answer is still put together in JavaScript from the site's files.",
+        "absent": "Not offered on the command line.",
         "name": "The command line",
-        "needs": "The grand-finale program. It needs neither the site nor a network."
+        "needs": "The grand-finale program. A tool that reads the published data also needs the folder of a built site (--site). None needs a network."
       },
       "id": "cli"
     }
